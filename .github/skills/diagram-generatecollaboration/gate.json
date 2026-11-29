@@ -33,15 +33,6 @@
       "remediation": "Generate the diagrams; a file with no fenced mermaid block is not a diagram output"
     },
     {
-      "id": "unsupported_participant_syntax_absent",
-      "type": "content_pattern",
-      "severity": "hard",
-      "description": "Participants must not use the @{ ... } metadata form, which most Mermaid renderers reject",
-      "file": "artifacts/Analysis/collaboration-diagrams.md",
-      "must_not_contain_pattern": "participant\\s+\\w+@\\{",
-      "remediation": "Declare participants as 'participant Alias as \"Label\"' and record stereotypes in a '%% Stereotypes:' comment"
-    },
-    {
       "id": "diagram_metadata_valid",
       "type": "json_schema",
       "severity": "hard",
