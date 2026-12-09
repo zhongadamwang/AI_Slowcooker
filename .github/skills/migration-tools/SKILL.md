@@ -125,7 +125,7 @@ Use the palette from `diagram-generatecollaboration` ([box-syntax.md](../diagram
 
 ### Step 4 — Build Enhanced Diagram Block
 
-For each source diagram, produce an enhanced `sequenceDiagram` block:
+For each source diagram, produce an enhanced `sequenceDiagram` block. Apply the shared [Mermaid generation rules](../diagram-generatecollaboration/SKILL.md#3-mermaid-generation-rules): escape literal semicolons in visible diagram text as `#59;` without changing the original files or the structured JSON message records.
 
 ```
 ### <Original Title> — Enhanced *(Diagram <id>-E)*
@@ -146,16 +146,14 @@ sequenceDiagram
     end
     participant <ActorAlias> as "<ActorLabel>"
 
-    %% --- messages preserved verbatim from original ---
-    <all original message lines, alt/loop/note blocks unchanged>
+    %% --- message text preserved with Mermaid escaping ---
+    <all original message lines and alt/loop/note blocks in source order>
 ```
 ```
 
 **Preservation rules**:
-- Every message line from the original must appear in the enhanced version unchanged.
-- `Note over`, `Note left of`, `Note right of` blocks preserved verbatim.
-- `alt/else/end`, `loop/end`, `opt/end`, `par/and/end`, `critical/option/end` blocks preserved verbatim.
-- Only the `participant` declarations change (reordered by boundary grouping, annotations added).
+- Preserve every message, note, and control-flow block (`alt`, `loop`, `opt`, `par`, `critical`) in source order; the only change to their text is Mermaid semicolon escaping.
+- Reorder `participant` declarations by boundary grouping and add annotations.
 
 ---
 
@@ -309,7 +307,7 @@ When `--mode apply`:
 After `--mode apply` completes, verify:
 1. `collaboration-diagrams.md` and `collaboration-diagrams.json` are **unchanged** (bit-for-bit).
 2. Every `**Source Requirements**: [R-xxx]` reference from the original appears in the corresponding enhanced block.
-3. No message lines are missing, reordered, or altered in content.
+3. No message lines are missing, reordered, or altered in content beyond escaping semicolons in enhanced Mermaid text.
 4. Every non-actor participant belongs to exactly one boundary box.
 5. The `migration-log.md` lists every diagram processed and shows zero omitted requirement links.
 6. If any LOW-confidence participants were noted, they are listed in the `## Human Review Required` section of the log.

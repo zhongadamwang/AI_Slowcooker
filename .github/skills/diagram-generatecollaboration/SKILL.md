@@ -79,14 +79,19 @@ The complete templates are in [references/output-format.md](references/output-fo
 
 ### 3. Mermaid Generation Rules
 
+**Mermaid text and render checks:**
+- Escape literal semicolons in visible diagram text (labels, messages, and notes) as Mermaid's numeric entity `#59;`, not `&#59;`. For example, write `Note over User: Request received#59; validation pending` to render "Request received; validation pending". Leave Mermaid syntax, existing entity codes, and non-diagram text unchanged.
+- Use the same escaped Mermaid source in Markdown blocks and JSON `mermaid_code` fields.
+- Before finalizing output, parse and render every fenced Mermaid block with the target renderer (for example, the project's VS Code Markdown preview). Fix render errors and repeat the check; EDPS boundary validation does not validate Mermaid syntax.
+
 **Class Diagrams:**
 ```
 classDiagram
     class [EntityName]:::[styleCategory] {
-        +attribute_name: Type
-        -private_attribute: Type
-        +operation_name()
-        -private_operation()
+        +AttributeName: Type
+        -PrivateAttribute: Type
+        +OperationName()
+        -PrivateOperation()
     }
     
     %% UML Relationship Notation (MANDATORY — do NOT use ER notation like ||--o{ )
@@ -107,8 +112,8 @@ classDiagram
     [Client] ..> [Service] : uses
     
     %% Apply :::style directly on class body declarations
-    %% RIGHT:  class User:::core { +name: String }
-    %% WRONG:  class User { +name: String }  then  User:::core
+    %% RIGHT:  class User:::core { +Name: String }
+    %% WRONG:  class User { +Name: String }  then  User:::core
     
     %% Styling Definitions
     classDef [styleCategory] fill:#[color]
@@ -119,9 +124,8 @@ classDiagram
 ```
 
 **Naming Conventions for Class Diagrams:**
-- Entity names: PascalCase (User, UserProfile, PaymentGateway)
-- Attributes: snake_case (user_id, created_at, is_active)
-- Methods: camelCase (authenticate(), updateProfile(), calculateTotal())
+- Use PascalCase for class names (`UserProfile`), property names (`UserId`, `CreatedAt`), and method names (`Authenticate()`, `UpdateProfile()`). Capitalize the first letter of every word and join them without separators.
+- Use the same PascalCase class names in relationship endpoints and type references. Preserve source entity IDs, built-in types, and style categories.
 - Relationships: **Use UML notation only** — `-->` (association), `*--` (composition), `o--` (aggregation), `<|--` (inheritance), `..>` (dependency)
 - Multiplicity: Always annotate with `"1"`, `"*"`, `"0..1"`, etc. on both sides of the relationship
 - **NEVER use ER notation** (`||--o{`, `}o--||`, `}o--o{`, `||--||`) in class diagrams — those belong in `erDiagram` blocks only
@@ -147,10 +151,6 @@ end
 - Messages: Action-oriented (Validate credentials, Process payment)
 - Notes: Clarify business rules, timeouts, constraints
 - Alt blocks: Show error handling and edge cases
-
-**Mermaid text and render checks:**
-- Do not place literal semicolons (`;`) inside Mermaid labels, messages, or notes, especially sequence-diagram text. Mermaid can interpret them as statement separators and fail to parse the diagram; use a comma, conjunction, or a separate statement instead.
-- Before finalizing output, parse and render every fenced Mermaid block with the target renderer (for example, the project's VS Code Markdown preview). Fix render errors and repeat the check; EDPS boundary validation does not validate Mermaid syntax.
 
 **Hierarchical Sequence Diagrams (with Boundaries):**
 ```

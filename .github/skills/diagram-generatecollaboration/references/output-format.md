@@ -19,28 +19,28 @@ The complete templates for `collaboration-diagrams.md` and `collaboration-diagra
 ```mermaid
 classDiagram
     class User:::core {
-        +user_id: String
-        +name: String
-        +email: String
-        +role: UserRole
-        +authenticate()
-        +updateProfile()
+        +UserId: String
+        +Name: String
+        +Email: String
+        +Role: UserRole
+        +Authenticate()
+        +UpdateProfile()
     }
     
     class UserRole:::core {
-        +role_id: String
-        +name: String
-        +permissions: String[]
-        +grantAccess()
+        +RoleId: String
+        +Name: String
+        +Permissions: String[]
+        +GrantAccess()
     }
     
     class Session:::entity {
-        +session_id: String
-        +start_time: DateTime
-        +expiry_time: DateTime
-        +is_active: Boolean
-        +extend()
-        +terminate()
+        +SessionId: String
+        +StartTime: DateTime
+        +ExpiryTime: DateTime
+        +IsActive: Boolean
+        +Extend()
+        +Terminate()
     }
     
     User "1" --> "1" UserRole : has
@@ -71,7 +71,7 @@ sequenceDiagram
     AS->>AS: Generate JWT token
     AS-->>U: Authentication response (token)
     
-    Note over AS: Token valid for 24 hours
+    Note over AS: Token valid for 24 hours#59; sign in again after expiry
     Note over U,DB: Secure HTTPS communication
 ```
 

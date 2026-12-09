@@ -56,7 +56,7 @@ If the schedule misses a required date, offer the options with their cost: run c
 
 ### 6. Write and check
 
-Render the Gantt chart as a Mermaid `gantt` block. Then check:
+Render the Gantt chart as a Mermaid `gantt` block. Escape semicolons in chart labels as `#59;` per the shared [Mermaid generation rules](../diagram-generatecollaboration/SKILL.md#3-mermaid-generation-rules). Then check:
 
 ```bash
 python3 .github/skills/edps-workflow-orchestrator/scripts/run_gate.py plan-buildschedule \

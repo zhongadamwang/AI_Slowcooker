@@ -246,6 +246,7 @@ hierarchy-management --op migrate
 4. **Emit enhanced variants** with box annotations following Project 3 syntax:
    - `box [BoundaryName]` … `end` wrapping
    - `@{ "type": "[stereotype]", "label": "..." }` participant annotations
+   - Escape literal semicolons in enhanced Mermaid text as `#59;` per the shared [Mermaid generation rules](../diagram-generatecollaboration/SKILL.md#3-mermaid-generation-rules); preserve message content and order.
 5. **Write** output to `*-enhanced.md` / `*-enhanced.json` counterparts (originals **never modified**).
 6. **Write** `migration-log.md` summarising per-diagram changes, boundary inferences, and any warnings.
 

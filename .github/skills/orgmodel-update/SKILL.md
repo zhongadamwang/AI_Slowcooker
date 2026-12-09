@@ -132,6 +132,8 @@ orgModel/[NN] - [Process Name]/
 
 The templates for `main.md`, `domain-model.md`, `process.md`, `collaboration.md`, `vocabulary.md`, and `test-case-list.md` are in [references/document-templates.md](references/document-templates.md). Follow them when creating a document; when updating one, change only the sections the update concerns.
 
+Apply the shared [Mermaid generation rules](../diagram-generatecollaboration/SKILL.md#3-mermaid-generation-rules) to generated or updated diagrams: escape semicolons in visible text as `#59;` and use PascalCase for class names, properties, and methods.
+
 ### 3. Content Update Logic
 
 **Preservation Strategy**:
@@ -167,12 +169,12 @@ When updating `domain-model.md`, this skill now integrates with diagram generati
 
 ```mermaid
 classDiagram
-    class Entity:::category {
-        +attribute: Type
-        +operation()
+    class DomainEntity:::category {
+        +PropertyName: Type
+        +MethodName()
     }
     
-    Entity --> RelatedEntity
+    DomainEntity --> RelatedEntity
     
     %% Styling Definitions
     classDef actor fill:#e1f5fe

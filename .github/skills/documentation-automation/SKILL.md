@@ -55,6 +55,8 @@ Four files written or overwritten in `[process-folder]/`:
 
 ## Workflow
 
+Apply the shared [Mermaid generation rules](../diagram-generatecollaboration/SKILL.md#3-mermaid-generation-rules) to every Mermaid block written in Steps 4–6, including diagrams annotated in place.
+
 ### 1. Determine Hierarchy Level and Process Name
 
 1. If `hierarchy-metadata.json` exists, read `level` and `process_name` from the current node entry.
@@ -265,8 +267,8 @@ classDiagram
 ```
 
 **Class diagram inference rules:**
-- Each participant record → one `class [Alias]:::[type]` block.
-- Infer 2–3 attributes from message labels (e.g., a message "Submit Order" → `order_id: String`, `submit()`).
+- Each participant record → one `class [PascalCaseAlias]:::[type]` block. Reuse that name in class diagram relationships without renaming the collaboration participant.
+- Infer PascalCase properties and methods from message labels (e.g., "Submit Order" → `OrderId: String`, `SubmitOrder()`).
 - Infer relationships from directional message arrows: `->>` becomes `-->` association; `-->>` becomes `..>` dependency.
 
 ---
@@ -316,6 +318,7 @@ After generating all files, confirm:
 - [ ] `process.md` flowchart entry/terminal nodes match collaboration.md first/last messages
 - [ ] `collaboration.md` every participant has a stereotype listed in the `%% Stereotypes:` comment
 - [ ] `domain-model.md` class count equals participant count in collaboration.md
+- [ ] Class names, properties, and methods use PascalCase
 - [ ] VR-1 and VR-2 status in `main.md` correctly reflects collaboration.md structure
 - [ ] Every Mermaid block in `process.md`, `collaboration.md`, and `domain-model.md` parses and renders with the target renderer
-- [ ] Mermaid labels and text contain no literal semicolons (`;`) that could be interpreted as statement separators; rephrase with commas/conjunctions or split into separate statements
+- [ ] Literal semicolons in Mermaid labels, messages, and notes are encoded as `#59;`

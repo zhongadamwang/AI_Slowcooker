@@ -103,6 +103,8 @@ When the user has an existing folder tree without navigation links, rebuild all 
 
 ### Hierarchy Index at Root Level (FR-T7.3)
 
+For both the hierarchy index and tree visualization, escape semicolons in Mermaid node labels as `#59;` per the shared [Mermaid generation rules](../../diagram-generatecollaboration/SKILL.md#3-mermaid-generation-rules). Leave link targets unchanged.
+
 When the user requests a hierarchy index (or after any decomposition), generate or update `hierarchy-index.md` in the **root process folder**:
 
 ```markdown
