@@ -196,6 +196,21 @@ class BuildTest(unittest.TestCase):
         self.assertFalse(any(n["folder"] == "02-UnknownBoundary" for n in doc["nodes"].values()))
 
 
+class IndexTest(unittest.TestCase):
+    def test_index_lists_processes_and_skips_folders_without_diagram(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            make_process(tmp)
+            (Path(tmp) / "02 - Empty Process").mkdir()
+            (Path(tmp) / "02 - Empty Process" / "main.md").write_text("# Empty\n", encoding="utf-8")
+            (Path(tmp) / "03 - Bare Folder").mkdir()  # completely empty: not listed at all
+            self.assertEqual(main(["--index", tmp]), 0)
+            index = json.loads((Path(tmp) / "hierarchy-index.json").read_text(encoding="utf-8"))
+            self.assertEqual([p["folder"] for p in index["processes"]], ["01 - Order Process"])
+            self.assertTrue((Path(tmp) / index["processes"][0]["metadata"]).exists())
+            self.assertEqual(index["skipped"], [{"folder": "02 - Empty Process", "reason": "no collaboration.md"}])
+            self.assertEqual(main(["--check", "--index", tmp]), 0)
+
+
 class RealOrgModelTest(unittest.TestCase):
     def test_every_orgmodel_process_builds_a_valid_document(self):
         org = REPO_ROOT / "OrgDocument" / "orgModel"

@@ -1,0 +1,746 @@
+{
+  "schema_version": "1.3",
+  "root_process": {
+    "id": "skill-development-process",
+    "name": "Skill Development Process",
+    "folder": "01 - Skill Development Process",
+    "level": 0
+  },
+  "generated_at": "2026-12-10T18:14:40Z",
+  "last_updated": "2026-12-10T18:14:40Z",
+  "complexity_thresholds": {
+    "level_0_max_interactions": 7,
+    "level_n_max_interactions": 12,
+    "decomposition_candidate_min_interactions": 5
+  },
+  "nodes": {
+    "TM": {
+      "id": "TM",
+      "label": "Team Member",
+      "type": "actor",
+      "level": 0,
+      "status": "leaf",
+      "folder": null,
+      "parent_id": null,
+      "children": [],
+      "source_diagram": "collaboration.md",
+      "decomposition_link": null,
+      "box_boundary": null,
+      "complexity_metrics": null
+    },
+    "TL": {
+      "id": "TL",
+      "label": "Team Lead",
+      "type": "actor",
+      "level": 0,
+      "status": "leaf",
+      "folder": null,
+      "parent_id": null,
+      "children": [],
+      "source_diagram": "collaboration.md",
+      "decomposition_link": null,
+      "box_boundary": null,
+      "complexity_metrics": null
+    },
+    "PO": {
+      "id": "PO",
+      "label": "Project Owner",
+      "type": "actor",
+      "level": 0,
+      "status": "leaf",
+      "folder": null,
+      "parent_id": null,
+      "children": [],
+      "source_diagram": "collaboration.md",
+      "decomposition_link": null,
+      "box_boundary": null,
+      "complexity_metrics": null
+    },
+    "SM": {
+      "id": "SM",
+      "label": "Skill Manager",
+      "type": "control",
+      "level": 0,
+      "status": "available",
+      "folder": null,
+      "parent_id": null,
+      "children": [],
+      "source_diagram": "collaboration.md",
+      "decomposition_link": null,
+      "box_boundary": null,
+      "complexity_metrics": {
+        "interaction_count": 14,
+        "participant_count": 39,
+        "nesting_depth": 1,
+        "complexity_warning": "critical",
+        "decomposition_candidates": []
+      }
+    },
+    "M": {
+      "id": "M",
+      "label": "Mentor",
+      "type": "control",
+      "level": 0,
+      "status": "available",
+      "folder": null,
+      "parent_id": null,
+      "children": [],
+      "source_diagram": "collaboration.md",
+      "decomposition_link": null,
+      "box_boundary": null,
+      "complexity_metrics": {
+        "interaction_count": 3,
+        "participant_count": 39,
+        "nesting_depth": 1,
+        "complexity_warning": "none",
+        "decomposition_candidates": []
+      }
+    },
+    "HR": {
+      "id": "HR",
+      "label": "HR / Learning Dept",
+      "type": "entity",
+      "level": 0,
+      "status": "leaf",
+      "folder": null,
+      "parent_id": null,
+      "children": [],
+      "source_diagram": "collaboration.md",
+      "decomposition_link": null,
+      "box_boundary": null,
+      "complexity_metrics": null
+    },
+    "Dev": {
+      "id": "Dev",
+      "label": "Developer",
+      "type": "actor",
+      "level": 0,
+      "status": "leaf",
+      "folder": null,
+      "parent_id": null,
+      "children": [],
+      "source_diagram": "collaboration.md",
+      "decomposition_link": null,
+      "box_boundary": null,
+      "complexity_metrics": null
+    },
+    "SF": {
+      "id": "SF",
+      "label": "Skill Framework",
+      "type": "control",
+      "level": 0,
+      "status": "available",
+      "folder": null,
+      "parent_id": null,
+      "children": [],
+      "source_diagram": "collaboration.md",
+      "decomposition_link": null,
+      "box_boundary": null,
+      "complexity_metrics": {
+        "interaction_count": 11,
+        "participant_count": 39,
+        "nesting_depth": 1,
+        "complexity_warning": "critical",
+        "decomposition_candidates": []
+      }
+    },
+    "Report": {
+      "id": "Report",
+      "label": "Assessment Report",
+      "type": "entity",
+      "level": 0,
+      "status": "leaf",
+      "folder": null,
+      "parent_id": null,
+      "children": [],
+      "source_diagram": "collaboration.md",
+      "decomposition_link": null,
+      "box_boundary": null,
+      "complexity_metrics": null,
+      "domain_class": "Assessment"
+    },
+    "User": {
+      "id": "User",
+      "label": "Developer",
+      "type": "actor",
+      "level": 0,
+      "status": "leaf",
+      "folder": null,
+      "parent_id": null,
+      "children": [],
+      "source_diagram": "collaboration.md",
+      "decomposition_link": null,
+      "box_boundary": null,
+      "complexity_metrics": null
+    },
+    "Navigator": {
+      "id": "Navigator",
+      "label": "Skill Navigator",
+      "type": "boundary",
+      "level": 0,
+      "status": "leaf",
+      "folder": null,
+      "parent_id": null,
+      "children": [],
+      "source_diagram": "collaboration.md",
+      "decomposition_link": null,
+      "box_boundary": "EDPS Skill Navigator System",
+      "complexity_metrics": null
+    },
+    "Skills": {
+      "id": "Skills",
+      "label": "AI Agent Skills",
+      "type": "control",
+      "level": 0,
+      "status": "available",
+      "folder": null,
+      "parent_id": null,
+      "children": [],
+      "source_diagram": "collaboration.md",
+      "decomposition_link": null,
+      "box_boundary": "EDPS Skill Navigator System",
+      "complexity_metrics": {
+        "interaction_count": 2,
+        "participant_count": 39,
+        "nesting_depth": 1,
+        "complexity_warning": "none",
+        "decomposition_candidates": []
+      }
+    },
+    "Registry": {
+      "id": "Registry",
+      "label": "Skill Registry",
+      "type": "entity",
+      "level": 0,
+      "status": "leaf",
+      "folder": null,
+      "parent_id": null,
+      "children": [],
+      "source_diagram": "collaboration.md",
+      "decomposition_link": null,
+      "box_boundary": "EDPS Skill Navigator System",
+      "complexity_metrics": null
+    },
+    "Context": {
+      "id": "Context",
+      "label": "Project Context",
+      "type": "entity",
+      "level": 0,
+      "status": "leaf",
+      "folder": null,
+      "parent_id": null,
+      "children": [],
+      "source_diagram": "collaboration.md",
+      "decomposition_link": null,
+      "box_boundary": "EDPS Skill Navigator System",
+      "complexity_metrics": null
+    },
+    "Stakeholder": {
+      "id": "Stakeholder",
+      "label": "Requirement Source",
+      "type": "actor",
+      "level": 0,
+      "status": "leaf",
+      "folder": null,
+      "parent_id": null,
+      "children": [],
+      "source_diagram": "collaboration.md",
+      "decomposition_link": null,
+      "box_boundary": null,
+      "complexity_metrics": null
+    },
+    "CM": {
+      "id": "CM",
+      "label": "Change Management",
+      "type": "boundary",
+      "level": 0,
+      "status": "leaf",
+      "folder": null,
+      "parent_id": null,
+      "children": [],
+      "source_diagram": "collaboration.md",
+      "decomposition_link": null,
+      "box_boundary": "Change Management Pipeline",
+      "complexity_metrics": null
+    },
+    "RI": {
+      "id": "RI",
+      "label": "Requirements Ingest",
+      "type": "control",
+      "level": 0,
+      "status": "available",
+      "folder": null,
+      "parent_id": null,
+      "children": [],
+      "source_diagram": "collaboration.md",
+      "decomposition_link": null,
+      "box_boundary": "Change Management Pipeline",
+      "complexity_metrics": {
+        "interaction_count": 4,
+        "participant_count": 39,
+        "nesting_depth": 1,
+        "complexity_warning": "none",
+        "decomposition_candidates": []
+      }
+    },
+    "Analysis": {
+      "id": "Analysis",
+      "label": "Analysis Artifacts",
+      "type": "entity",
+      "level": 0,
+      "status": "leaf",
+      "folder": null,
+      "parent_id": null,
+      "children": [],
+      "source_diagram": "collaboration.md",
+      "decomposition_link": null,
+      "box_boundary": "Change Management Pipeline",
+      "complexity_metrics": null
+    },
+    "OrgModel": {
+      "id": "OrgModel",
+      "label": "Org Model",
+      "type": "entity",
+      "level": 0,
+      "status": "leaf",
+      "folder": null,
+      "parent_id": null,
+      "children": [],
+      "source_diagram": "collaboration.md",
+      "decomposition_link": null,
+      "box_boundary": "Change Management Pipeline",
+      "complexity_metrics": null
+    },
+    "Copilot": {
+      "id": "Copilot",
+      "label": "GitHub Copilot",
+      "type": "actor",
+      "level": 0,
+      "status": "leaf",
+      "folder": null,
+      "parent_id": null,
+      "children": [],
+      "source_diagram": "collaboration.md",
+      "decomposition_link": null,
+      "box_boundary": null,
+      "complexity_metrics": null
+    },
+    "CreateSkill": {
+      "id": "CreateSkill",
+      "label": "github-issue-create-update",
+      "type": "boundary",
+      "level": 0,
+      "status": "leaf",
+      "folder": null,
+      "parent_id": null,
+      "children": [],
+      "source_diagram": "collaboration.md",
+      "decomposition_link": null,
+      "box_boundary": "Local Task Management",
+      "complexity_metrics": null
+    },
+    "SyncSkill": {
+      "id": "SyncSkill",
+      "label": "github-issue-sync-status",
+      "type": "control",
+      "level": 0,
+      "status": "available",
+      "folder": null,
+      "parent_id": null,
+      "children": [],
+      "source_diagram": "collaboration.md",
+      "decomposition_link": null,
+      "box_boundary": "Local Task Management",
+      "complexity_metrics": {
+        "interaction_count": 4,
+        "participant_count": 39,
+        "nesting_depth": 1,
+        "complexity_warning": "none",
+        "decomposition_candidates": []
+      }
+    },
+    "TaskFiles": {
+      "id": "TaskFiles",
+      "label": "Local Task Files",
+      "type": "entity",
+      "level": 0,
+      "status": "leaf",
+      "folder": null,
+      "parent_id": null,
+      "children": [],
+      "source_diagram": "collaboration.md",
+      "decomposition_link": null,
+      "box_boundary": "Local Task Management",
+      "complexity_metrics": null
+    },
+    "API": {
+      "id": "API",
+      "label": "GitHub REST API",
+      "type": "boundary",
+      "level": 0,
+      "status": "leaf",
+      "folder": null,
+      "parent_id": null,
+      "children": [],
+      "source_diagram": "collaboration.md",
+      "decomposition_link": null,
+      "box_boundary": "GitHub",
+      "complexity_metrics": null
+    },
+    "Issues": {
+      "id": "Issues",
+      "label": "GitHub Issues",
+      "type": "entity",
+      "level": 0,
+      "status": "leaf",
+      "folder": null,
+      "parent_id": null,
+      "children": [],
+      "source_diagram": "collaboration.md",
+      "decomposition_link": null,
+      "box_boundary": "GitHub",
+      "complexity_metrics": null
+    },
+    "Classifier": {
+      "id": "Classifier",
+      "label": "Participant Classifier",
+      "type": "boundary",
+      "level": 0,
+      "status": "leaf",
+      "folder": null,
+      "parent_id": null,
+      "children": [],
+      "source_diagram": "collaboration.md",
+      "decomposition_link": null,
+      "box_boundary": "diagram-generatecollaboration Skill",
+      "complexity_metrics": null
+    },
+    "BoxGen": {
+      "id": "BoxGen",
+      "label": "Box Syntax Generator",
+      "type": "control",
+      "level": 0,
+      "status": "available",
+      "folder": null,
+      "parent_id": null,
+      "children": [],
+      "source_diagram": "collaboration.md",
+      "decomposition_link": null,
+      "box_boundary": "diagram-generatecollaboration Skill",
+      "complexity_metrics": {
+        "interaction_count": 7,
+        "participant_count": 39,
+        "nesting_depth": 1,
+        "complexity_warning": "advisory",
+        "decomposition_candidates": []
+      }
+    },
+    "Validator": {
+      "id": "Validator",
+      "label": "Boundary Validator",
+      "type": "control",
+      "level": 0,
+      "status": "available",
+      "folder": null,
+      "parent_id": null,
+      "children": [],
+      "source_diagram": "collaboration.md",
+      "decomposition_link": null,
+      "box_boundary": "diagram-generatecollaboration Skill",
+      "complexity_metrics": {
+        "interaction_count": 7,
+        "participant_count": 39,
+        "nesting_depth": 1,
+        "complexity_warning": "advisory",
+        "decomposition_candidates": []
+      }
+    },
+    "DiagramOut": {
+      "id": "DiagramOut",
+      "label": "Diagram Output",
+      "type": "entity",
+      "level": 0,
+      "status": "leaf",
+      "folder": null,
+      "parent_id": null,
+      "children": [],
+      "source_diagram": "collaboration.md",
+      "decomposition_link": null,
+      "box_boundary": "diagram-generatecollaboration Skill",
+      "complexity_metrics": null
+    },
+    "HierarchyGateway": {
+      "id": "HierarchyGateway",
+      "label": "Hierarchy Gateway",
+      "type": "boundary",
+      "level": 0,
+      "status": "leaf",
+      "folder": null,
+      "parent_id": null,
+      "children": [],
+      "source_diagram": "collaboration.md",
+      "decomposition_link": null,
+      "box_boundary": "Hierarchy Management System",
+      "complexity_metrics": null
+    },
+    "DecompEngine": {
+      "id": "DecompEngine",
+      "label": "Decomposition Engine",
+      "type": "control",
+      "level": 0,
+      "status": "available",
+      "folder": null,
+      "parent_id": null,
+      "children": [],
+      "source_diagram": "collaboration.md",
+      "decomposition_link": null,
+      "box_boundary": "Hierarchy Management System",
+      "complexity_metrics": {
+        "interaction_count": 11,
+        "participant_count": 39,
+        "nesting_depth": 1,
+        "complexity_warning": "critical",
+        "decomposition_candidates": []
+      }
+    },
+    "MetadataStore": {
+      "id": "MetadataStore",
+      "label": "Hierarchy Metadata",
+      "type": "entity",
+      "level": 0,
+      "status": "leaf",
+      "folder": null,
+      "parent_id": null,
+      "children": [],
+      "source_diagram": "collaboration.md",
+      "decomposition_link": null,
+      "box_boundary": "Hierarchy Management System",
+      "complexity_metrics": null,
+      "domain_class": "HierarchyMetadata"
+    },
+    "FolderOut": {
+      "id": "FolderOut",
+      "label": "Sub-Folder Output",
+      "type": "entity",
+      "level": 0,
+      "status": "leaf",
+      "folder": null,
+      "parent_id": null,
+      "children": [],
+      "source_diagram": "collaboration.md",
+      "decomposition_link": null,
+      "box_boundary": "Hierarchy Management System",
+      "complexity_metrics": null
+    },
+    "CompGateway": {
+      "id": "CompGateway",
+      "label": "Compliance Gateway",
+      "type": "boundary",
+      "level": 0,
+      "status": "leaf",
+      "folder": null,
+      "parent_id": null,
+      "children": [],
+      "source_diagram": "collaboration.md",
+      "decomposition_link": null,
+      "box_boundary": "EDPS Compliance System",
+      "complexity_metrics": null
+    },
+    "CompChecker": {
+      "id": "CompChecker",
+      "label": "Compliance Checker",
+      "type": "control",
+      "level": 0,
+      "status": "available",
+      "folder": null,
+      "parent_id": null,
+      "children": [],
+      "source_diagram": "collaboration.md",
+      "decomposition_link": null,
+      "box_boundary": "EDPS Compliance System",
+      "complexity_metrics": {
+        "interaction_count": 10,
+        "participant_count": 39,
+        "nesting_depth": 1,
+        "complexity_warning": "critical",
+        "decomposition_candidates": []
+      }
+    },
+    "CompReport": {
+      "id": "CompReport",
+      "label": "Compliance Report",
+      "type": "entity",
+      "level": 0,
+      "status": "leaf",
+      "folder": null,
+      "parent_id": null,
+      "children": [],
+      "source_diagram": "collaboration.md",
+      "decomposition_link": null,
+      "box_boundary": "EDPS Compliance System",
+      "complexity_metrics": null
+    },
+    "DelegRouter": {
+      "id": "DelegRouter",
+      "label": "Delegation Router",
+      "type": "boundary",
+      "level": 0,
+      "status": "leaf",
+      "folder": null,
+      "parent_id": null,
+      "children": [],
+      "source_diagram": "collaboration.md",
+      "decomposition_link": null,
+      "box_boundary": "Delegation Layer",
+      "complexity_metrics": null
+    },
+    "DiagramSkill": {
+      "id": "DiagramSkill",
+      "label": "diagram-generatecollaboration",
+      "type": "control",
+      "level": 0,
+      "status": "available",
+      "folder": null,
+      "parent_id": null,
+      "children": [],
+      "source_diagram": "collaboration.md",
+      "decomposition_link": null,
+      "box_boundary": "Delegation Layer",
+      "complexity_metrics": {
+        "interaction_count": 2,
+        "participant_count": 39,
+        "nesting_depth": 1,
+        "complexity_warning": "none",
+        "decomposition_candidates": []
+      }
+    },
+    "HierarchyVal": {
+      "id": "HierarchyVal",
+      "label": "hierarchy-validation",
+      "type": "control",
+      "level": 0,
+      "status": "available",
+      "folder": null,
+      "parent_id": null,
+      "children": [],
+      "source_diagram": "collaboration.md",
+      "decomposition_link": null,
+      "box_boundary": "Delegation Layer",
+      "complexity_metrics": {
+        "interaction_count": 2,
+        "participant_count": 39,
+        "nesting_depth": 1,
+        "complexity_warning": "none",
+        "decomposition_candidates": []
+      }
+    }
+  },
+  "box_boundaries": {
+    "collaboration.md": [
+      {
+        "label": "EDPS Skill Navigator System",
+        "color": "rgb(235, 245, 255)",
+        "participants": [
+          "Navigator",
+          "Skills",
+          "Registry",
+          "Context"
+        ]
+      },
+      {
+        "label": "Change Management Pipeline",
+        "color": "rgb(235, 245, 255)",
+        "participants": [
+          "CM",
+          "RI",
+          "Analysis",
+          "OrgModel"
+        ]
+      },
+      {
+        "label": "Local Task Management",
+        "color": "rgb(235, 245, 255)",
+        "participants": [
+          "CreateSkill",
+          "SyncSkill",
+          "TaskFiles"
+        ]
+      },
+      {
+        "label": "GitHub",
+        "color": "rgb(235, 255, 240)",
+        "participants": [
+          "API",
+          "Issues"
+        ]
+      },
+      {
+        "label": "diagram-generatecollaboration Skill",
+        "color": "rgb(235, 245, 255)",
+        "participants": [
+          "Classifier",
+          "BoxGen",
+          "Validator",
+          "DiagramOut"
+        ]
+      },
+      {
+        "label": "Hierarchy Management System",
+        "color": "rgb(235, 245, 255)",
+        "participants": [
+          "HierarchyGateway",
+          "DecompEngine",
+          "MetadataStore",
+          "FolderOut"
+        ]
+      },
+      {
+        "label": "EDPS Compliance System",
+        "color": "rgb(235, 245, 255)",
+        "participants": [
+          "CompGateway",
+          "CompChecker",
+          "CompReport"
+        ]
+      },
+      {
+        "label": "Delegation Layer",
+        "color": "rgb(235, 255, 240)",
+        "participants": [
+          "DelegRouter",
+          "DiagramSkill",
+          "HierarchyVal"
+        ]
+      }
+    ]
+  },
+  "hierarchy_statistics": {
+    "total_nodes": 39,
+    "max_depth": 0,
+    "leaf_count": 39,
+    "decomposed_count": 0,
+    "available_count": 12,
+    "boundary_count": 8,
+    "box_boundary_count": 8,
+    "nodes_by_level": {
+      "0": 39
+    },
+    "breadth_at_deepest_level": 39,
+    "scale_management": {
+      "critical_warnings": [
+        "SM",
+        "SF",
+        "DecompEngine",
+        "CompChecker"
+      ],
+      "advisory_warnings": [
+        "BoxGen",
+        "Validator"
+      ],
+      "decomposition_candidates": [],
+      "total_interactions_by_level": {
+        "0": 120
+      }
+    }
+  }
+}

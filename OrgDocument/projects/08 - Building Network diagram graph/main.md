@@ -7,7 +7,7 @@ Build standalone software that creates and displays network diagram graphs (node
 
 **Archetype**: standard  
 **Collaboration Mode**: Solo  
-**Status**: In Progress — started 2026-12-10; T01–T03 done  
+**Status**: In Progress — started 2026-12-10; T01–T03, T05 done  
 **Created**: 2026-12-09  
 
 ## Structure
@@ -32,6 +32,6 @@ See [goals.md](artifacts/Analysis/goals.md) — 8 success criteria (SC-001 to SC
 See [project-plan.md](project-plan.md): started 2026-12-10; planned finish 2027-02-15 including buffer (one person, holidays not deducted)
 
 ---
-**Project Status**: In Progress — started 2026-12-10; T01–T03 done  
+**Project Status**: In Progress — started 2026-12-10; T01–T03, T05 done  
 **Last Updated**: 2026-12-10  
-**Next Steps**: T05 — generate hierarchy-metadata.json for the existing orgModel processes, then T04 (T01–T03 completed 2026-12-10)
+**Next Steps**: T04 — update the skills that read or write hierarchy-metadata.json for schema 1.3, which closes M2 (T01–T03, T05 completed 2026-12-10)

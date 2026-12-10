@@ -4,11 +4,14 @@
 **Phase**: Phase 1 - Decisions & Data Foundation  
 **Priority**: P0  
 **Estimated Effort**: 2.48 person-days (PERT 1.5/2/4, confidence 71%)  
-**Status**: Not Started  
-**Assigned**: Unassigned  
+**Status**: Completed  
+**Assigned**: Project owner  
 **Category**: integration  
 **Created**: 2026-12-10  
-**Last Updated**: 2026-12-10
+**Last Updated**: 2026-12-10  
+**Started**: 2026-12-10  
+**Completed**: 2026-12-10  
+**Actual Effort**: under 1 day (started and finished the same day)
 
 ## Description
 
@@ -21,9 +24,9 @@ Run the build operation on every orgModel process (01 Skill Development, 02 UI P
 
 ## Acceptance Criteria
 
-- [ ] Every orgModel process folder with a collaboration.md has a schema 1.3 hierarchy-metadata.json — *Done when: Files present and valid against the schema*
-- [ ] An orgModel index lists each process and the path to its hierarchy-metadata.json — *Done when: Index file present; every listed path exists*
-- [ ] Every entity-type participant either matches a domain-model class by name or appears in a recorded mismatch list with a decision — *Done when: Mismatch report saved in artifacts/Analysis*
+- [x] Every orgModel process folder with a collaboration.md has a schema 1.3 hierarchy-metadata.json — *Done when: Files present and valid against the schema*
+- [x] An orgModel index lists each process and the path to its hierarchy-metadata.json — *Done when: Index file present; every listed path exists*
+- [x] Every entity-type participant either matches a domain-model class by name or appears in a recorded mismatch list with a decision — *Done when: Mismatch report saved in artifacts/Analysis*
 
 ## Deliverables
 
@@ -38,3 +41,12 @@ Run the build operation on every orgModel process (01 Skill Development, 02 UI P
 ## Risks
 
 - Empty or placeholder processes (for example 03, and the empty '01 - Skill Development Process 2' folder) give an empty tree — *Mitigation: Decide whether to include, skip or remove them and record it*
+
+## Outcome
+
+- Metadata files (schema 1.3, valid):
+  - `orgModel/01 - Skill Development Process/hierarchy-metadata.json`: 39 nodes, 8 box boundaries.
+  - `orgModel/02 - UI Prototype Skill Development Process/hierarchy-metadata.json` and `orgModel/03 - Network Diagram Graph Process/hierarchy-metadata.json`: empty, because both still have template diagrams.
+- Index: `orgModel/hierarchy-index.json`, written by the new `build_metadata.py --index` option (G-05). Every listed path exists, and `--check --index` passes.
+- Mismatch report: [entity-class-mismatch.md](../artifacts/Analysis/entity-class-mismatch.md). It links 2 entities through `domain_class` (MetadataStore → HierarchyMetadata, Report → Assessment) and records 10 entities that have no class.
+- Owner decisions: unify the `Dev` label to "Developer"; skip the empty local folder `01 - Skill Development Process 2`.

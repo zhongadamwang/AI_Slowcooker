@@ -6,7 +6,10 @@
 python3 .github/skills/hierarchy-management/scripts/build_metadata.py "OrgDocument/orgModel/01 - Skill Development Process"
 python3 .github/skills/hierarchy-management/scripts/build_metadata.py OrgDocument/orgModel/*/            # every process
 python3 .github/skills/hierarchy-management/scripts/build_metadata.py --check OrgDocument/orgModel/*/    # exit 1 if any file is missing or stale
+python3 .github/skills/hierarchy-management/scripts/build_metadata.py --index OrgDocument/orgModel        # every process, plus the orgModel index
 ```
+
+`--index ORGMODEL_FOLDER` refreshes every process folder in it, then writes `ORGMODEL_FOLDER/hierarchy-index.json`. The index lists each process (`folder`, `name`, `metadata` path, `schema_version`, `total_nodes`, `last_updated`) and, under `skipped`, any non-empty folder without a `collaboration.md`. Completely empty folders are left out, because git does not track them and listing them would make the index differ between machines. Readers such as the Org Model Map start from this index (G-05). With `--check`, the index is compared too.
 
 Each folder gets one status line: `CREATED`, `UPDATED`, `UNCHANGED`, `MISSING` or `STALE` (with `--check`), `INVALID`, or `SKIP` (no `collaboration.md`), followed by any warnings.
 

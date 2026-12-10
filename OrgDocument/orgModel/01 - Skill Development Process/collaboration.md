@@ -64,7 +64,7 @@ sequenceDiagram
     %% Report   : data output artifact (entity)
     %% ─────────────────────────────────────────────────────
 
-    participant Dev@{ "type": "actor", "label": "Developer Team Member" }
+    participant Dev@{ "type": "actor", "label": "Developer" }
     participant PO@{ "type": "actor", "label": "Project Owner" }
     participant SF@{ "type": "control", "label": "Skill Framework" }
     participant Report@{ "type": "entity", "label": "Assessment Report" }

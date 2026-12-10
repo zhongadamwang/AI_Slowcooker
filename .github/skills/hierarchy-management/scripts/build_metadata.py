@@ -8,6 +8,7 @@ unchanged. See ../references/build-refresh.md for the rules.
 Usage:
   python3 build_metadata.py PROCESS_FOLDER [PROCESS_FOLDER ...]   build or refresh
   python3 build_metadata.py --check PROCESS_FOLDER ...            exit 1 if any file is missing or stale
+  python3 build_metadata.py --index ORGMODEL_FOLDER               refresh every process and ORGMODEL_FOLDER/hierarchy-index.json
 """
 import argparse
 import datetime
@@ -355,13 +356,53 @@ def refresh(process_dir, check=False, now=None):
     return ("created" if existing is None else "updated"), warnings, []
 
 
+INDEX_FILE = "hierarchy-index.json"
+
+
+def build_index(orgmodel_dir):
+    """Return the orgModel-level index of process metadata files (G-05)."""
+    orgmodel_dir = Path(orgmodel_dir)
+    processes, skipped = [], []
+    for proc in sorted(p for p in orgmodel_dir.iterdir() if p.is_dir()):
+        meta = proc / METADATA_FILE
+        if not any(proc.iterdir()):
+            continue  # empty folders are not tracked by git, so listing them would make the index machine-specific
+        if not (proc / "collaboration.md").exists():
+            skipped.append({"folder": proc.name, "reason": "no collaboration.md"})
+            continue
+        doc = json.loads(meta.read_text(encoding="utf-8")) if meta.exists() else {}
+        processes.append({"folder": proc.name, "name": (doc.get("root_process") or {}).get("name"),
+                          "metadata": f"{proc.name}/{METADATA_FILE}" if meta.exists() else None,
+                          "schema_version": doc.get("schema_version"),
+                          "total_nodes": (doc.get("hierarchy_statistics") or {}).get("total_nodes"),
+                          "last_updated": doc.get("last_updated")})
+    return {"index_version": "1.0", "description": "Every orgModel process and its hierarchy-metadata.json, "
+            "written by hierarchy-management build_metadata.py --index.", "processes": processes, "skipped": skipped}
+
+
+def write_index(orgmodel_dir):
+    path = Path(orgmodel_dir) / INDEX_FILE
+    text = json.dumps(build_index(orgmodel_dir), indent=2, ensure_ascii=False) + "\n"
+    if path.exists() and path.read_text(encoding="utf-8") == text:
+        return "unchanged"
+    status = "updated" if path.exists() else "created"
+    path.write_text(text, encoding="utf-8")
+    return status
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.strip().splitlines()[0])
-    parser.add_argument("folders", nargs="+", help="orgModel process folders")
+    parser.add_argument("folders", nargs="*", help="orgModel process folders")
     parser.add_argument("--check", action="store_true", help="report missing or stale files without writing")
+    parser.add_argument("--index", metavar="ORGMODEL_FOLDER", help="refresh every process in this folder and its index")
     args = parser.parse_args(argv)
+    folders = list(args.folders)
+    if args.index:
+        folders += [str(p) for p in sorted(Path(args.index).iterdir()) if p.is_dir()]
+    if not folders:
+        parser.error("give process folders or --index")
     failed = False
-    for folder in args.folders:
+    for folder in folders:
         try:
             status, warnings, errors = refresh(folder, check=args.check)
         except FileNotFoundError as exc:
@@ -373,6 +414,16 @@ def main(argv=None):
         for e in errors:
             print(f"  ERROR {e}")
         failed |= status == "invalid" or (args.check and status in ("missing", "stale"))
+    if args.index:
+        index = Path(args.index) / INDEX_FILE
+        if args.check:
+            current = index.read_text(encoding="utf-8") if index.exists() else None
+            fresh = json.dumps(build_index(args.index), indent=2, ensure_ascii=False) + "\n"
+            status = "unchanged" if current == fresh else ("missing" if current is None else "stale")
+            failed |= status != "unchanged"
+        else:
+            status = write_index(args.index)
+        print(f"{status.upper():9} {index}")
     return 1 if failed else 0
 
 

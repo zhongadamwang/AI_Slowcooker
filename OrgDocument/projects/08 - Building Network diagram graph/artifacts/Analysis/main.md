@@ -12,7 +12,8 @@ Generated analysis outputs for the project, such as requirements.md/.json, goals
 - [`domain-concepts.json`](domain-concepts.json) — The same domain concepts in machine-readable form for downstream skills
 - [`domain-alignment.md`](domain-alignment.md) — Comparison with the existing orgModel: 2 direct matches, 6 partial matches, 4 new entities, 4 conflicts (all resolved) and 6 recommendations
 - [`domain-alignment.json`](domain-alignment.json) — The same alignment in machine-readable form for downstream skills
-- [`design-decisions.md`](design-decisions.md) — Decisions DD-001 to DD-005 (boundary, entity, properties, data source, levels) and the hierarchy-metadata.json gap analysis
+- [`design-decisions.md`](design-decisions.md) — Decisions DD-001 to DD-009 (boundary, entity, properties, data source, levels, related models, shared selection, delivery, quality checks) and the hierarchy-metadata.json gap analysis
+- [`entity-class-mismatch.md`](entity-class-mismatch.md) — Business entities and their domain-model classes (T05)
 - [`task-breakdown.md`](task-breakdown.md) — 16 tasks in four phases with acceptance criteria, dependencies, critical path and risks
 - [`task-breakdown.json`](task-breakdown.json) — The same task breakdown in machine-readable form
 - [`effort-estimates.md`](effort-estimates.md) — PERT estimates per task: 43.38 person-days expected, critical path 28.34
