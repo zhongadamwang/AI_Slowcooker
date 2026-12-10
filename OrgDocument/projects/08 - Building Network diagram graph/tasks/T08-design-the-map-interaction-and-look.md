@@ -1,0 +1,40 @@
+# T08 - Design the Map Interaction and Look
+
+**Task ID**: T08  
+**Phase**: Phase 2 - Map Data & Design  
+**Priority**: P0  
+**Estimated Effort**: 4.0 person-days (PERT 2/3/6, confidence 63%)  
+**Status**: Not Started  
+**Assigned**: Unassigned  
+**Category**: design  
+**Created**: 2026-12-10  
+**Last Updated**: 2026-12-10
+
+## Description
+
+Design the two-view layout and the exploration behaviour: the tree beside the relationship view, the bubble enlarging and related models shrinking into a shared level, boundaries and lines staying visible, entity property reveal, cross-boundary highlighting, and the game-like but simple feel. Produce a clickable mockup and walk through it with the project owner.
+
+## Detailed Requirements
+
+- **Requirements**: R-007, R-009, R-010, R-011, R-012, R-013, R-015, R-016, R-017, R-018, R-019 (see [requirements.md](../artifacts/Analysis/requirements.md))
+- **Success criteria**: SC-005, SC-007 (see [goals.md](../artifacts/Analysis/goals.md))
+
+## Acceptance Criteria
+
+- [ ] A clickable mockup shows every interaction in R-009 to R-016 on sample data — *Done when: Mockup saved in artifacts/UI Prototype or Documentation*
+- [ ] The project owner has walked through the mockup and the feedback is recorded with a decision for each item — *Done when: Feedback log saved*
+- [ ] The design states what technical detail is deliberately hidden (R-019) — *Done when: Section present in the design notes*
+
+## Deliverables
+
+- Interaction and visual design notes
+- Clickable mockup
+- Walkthrough feedback
+
+## Dependencies
+
+- T01 - Resolve Remaining Open Questions
+
+## Risks
+
+- Game-like visuals add complexity — *Mitigation: Check each effect against R-018 and R-019 during the walkthrough*

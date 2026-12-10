@@ -1,0 +1,178 @@
+{
+  "project_id": "PRJ-08",
+  "goal_statement": "Help people understand how the Org models fit together by letting them explore the model hierarchy, boundaries and cross-boundary relationships in an engaging, easy-to-use web page that stays in step with the Org model document.",
+  "success_criteria": [
+    {
+      "id": "SC-001",
+      "criteria": "Users can navigate the model hierarchy level by level in a model tree shown alongside the relationship view.",
+      "source_refs": [
+        "R-002",
+        "R-007"
+      ]
+    },
+    {
+      "id": "SC-002",
+      "criteria": "For any model level, users can see its boundaries, submodels, entities and the relationships between entities.",
+      "source_refs": [
+        "R-003",
+        "R-004",
+        "R-005",
+        "R-006"
+      ]
+    },
+    {
+      "id": "SC-003",
+      "criteria": "Users can focus on a model and drill down to an entity's properties.",
+      "source_refs": [
+        "R-009",
+        "R-013"
+      ]
+    },
+    {
+      "id": "SC-004",
+      "criteria": "Users can select a link between entities in different boundaries and see both containing boundaries highlighted.",
+      "source_refs": [
+        "R-014",
+        "R-015"
+      ]
+    },
+    {
+      "id": "SC-005",
+      "criteria": "While a model is in focus, related models, boundaries and relationship lines stay visible so context is not lost.",
+      "source_refs": [
+        "R-010",
+        "R-011",
+        "R-012"
+      ]
+    },
+    {
+      "id": "SC-006",
+      "criteria": "Users can move from one model to another, and between the two views, without starting over.",
+      "source_refs": [
+        "R-008",
+        "R-016"
+      ]
+    },
+    {
+      "id": "SC-007",
+      "criteria": "Users find the map engaging and easy to operate, and it shows no technical detail they do not need.",
+      "source_refs": [
+        "R-017",
+        "R-018",
+        "R-019"
+      ]
+    },
+    {
+      "id": "SC-008",
+      "criteria": "When the Org model document changes, the web page can be brought up to date with little effort.",
+      "source_refs": [
+        "R-020"
+      ]
+    }
+  ],
+  "kpis": [],
+  "constraints": [
+    {
+      "constraint": "The Org Model Map is delivered as a web page.",
+      "source_refs": [
+        "R-021"
+      ]
+    },
+    {
+      "constraint": "The map's content comes from the Org model document's hierarchy and collaboration diagrams.",
+      "source_refs": [
+        "R-001"
+      ]
+    }
+  ],
+  "assumptions": [
+    {
+      "assumption": "The Org model document contains the levels, boundaries, submodels, entities, properties and relationships the map displays, in a form that can be read reliably.",
+      "source_refs": [
+        "R-001",
+        "R-005",
+        "R-013",
+        "R-020"
+      ]
+    },
+    {
+      "assumption": "The main users want to understand the model structure rather than edit it or study its technical detail.",
+      "source_refs": [
+        "R-019"
+      ]
+    }
+  ],
+  "open_questions": [
+    {
+      "question": "What format is the Org model document in? Answered 2026-12-10 (DD-004): the model tree comes from hierarchy-metadata.json, entities from collaboration.md, properties and relationships from domain-model.md.",
+      "source_refs": [
+        "R-001",
+        "R-020"
+      ]
+    },
+    {
+      "question": "How should changes to the Org model document reach the web page? Partly answered 2026-12-10 (DD-004): hierarchy-metadata.json is refreshed by hierarchy-management; how the page picks up the refreshed file is still open.",
+      "source_refs": [
+        "R-020"
+      ]
+    },
+    {
+      "question": "Which models count as \"related\" to a selected model, and what does \"shrink into a shared level\" look like?",
+      "source_refs": [
+        "R-010"
+      ]
+    },
+    {
+      "question": "Should selecting a model in one view also select it in the other view?",
+      "source_refs": [
+        "R-008"
+      ]
+    },
+    {
+      "question": "No measurable targets are stated. How will \"game-like\", \"easy to operate\", \"not technically heavy\" and \"straightforward to update\" be judged?",
+      "source_refs": [
+        "R-017",
+        "R-018",
+        "R-019",
+        "R-020"
+      ]
+    },
+    {
+      "question": "Who are the intended users of the map, and what decisions or tasks will it help them with?",
+      "source_refs": [
+        "R-001",
+        "R-019"
+      ]
+    }
+  ],
+  "traceability": {
+    "source_requirements": [
+      "R-001",
+      "R-002",
+      "R-003",
+      "R-004",
+      "R-005",
+      "R-006",
+      "R-007",
+      "R-008",
+      "R-009",
+      "R-010",
+      "R-011",
+      "R-012",
+      "R-013",
+      "R-014",
+      "R-015",
+      "R-016",
+      "R-017",
+      "R-018",
+      "R-019",
+      "R-020",
+      "R-021"
+    ],
+    "extraction_timestamp": "2026-12-10T00:00:00Z",
+    "confidence_scores": {
+      "goal_statement": 0.75,
+      "overall": 0.7
+    }
+  }
+}

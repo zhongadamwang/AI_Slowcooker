@@ -1,0 +1,294 @@
+{
+  "project_id": "PRJ-08",
+  "generated_at": "2026-12-10T00:00:00Z",
+  "total_requirements": 21,
+  "requirements": [
+    {
+      "id": "R-001",
+      "source_file": "org-model-map-requirements.md",
+      "location_hint": "Core Synopsis, para 1, sentence 1",
+      "section": "Core Synopsis",
+      "text": "The Org Model Map shall present the Org model document's hierarchy and collaboration diagrams as an interactive, navigable visual map.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.85
+    },
+    {
+      "id": "R-002",
+      "source_file": "org-model-map-requirements.md",
+      "location_hint": "The Map's Core Structure, bullet 'Hierarchy view'",
+      "section": "The Map's Core Structure",
+      "text": "The Org Model Map shall provide a hierarchy view: a model tree that presents the models in levels.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.9
+    },
+    {
+      "id": "R-003",
+      "source_file": "org-model-map-requirements.md",
+      "location_hint": "The Map's Core Structure, bullet 'Relationship view'",
+      "section": "The Map's Core Structure",
+      "text": "The relationship view shall show the boundaries of each model level.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.85
+    },
+    {
+      "id": "R-004",
+      "source_file": "org-model-map-requirements.md",
+      "location_hint": "The Map's Core Structure, bullet 'Relationship view'",
+      "section": "The Map's Core Structure",
+      "text": "The relationship view shall show the submodels of each model level.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.85
+    },
+    {
+      "id": "R-005",
+      "source_file": "org-model-map-requirements.md",
+      "location_hint": "The Map's Core Structure, bullet 'Relationship view'",
+      "section": "The Map's Core Structure",
+      "text": "The relationship view shall show the entities of each model level.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.85
+    },
+    {
+      "id": "R-006",
+      "source_file": "org-model-map-requirements.md",
+      "location_hint": "The Map's Core Structure, bullet 'Relationship view'",
+      "section": "The Map's Core Structure",
+      "text": "The relationship view shall show the relationships between entities of each model level.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.85
+    },
+    {
+      "id": "R-007",
+      "source_file": "org-model-map-requirements.md",
+      "location_hint": "Core Synopsis, para 1, sentence 2",
+      "section": "Core Synopsis",
+      "text": "The hierarchy tree shall be displayed alongside the relationship view.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.75
+    },
+    {
+      "id": "R-008",
+      "source_file": "org-model-map-requirements.md",
+      "location_hint": "The Map's Core Structure, bullet 'Connected system'",
+      "section": "The Map's Core Structure",
+      "text": "The hierarchy view and the relationship view shall provide complementary ways to navigate the same model landscape.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.6
+    },
+    {
+      "id": "R-009",
+      "source_file": "org-model-map-requirements.md",
+      "location_hint": "Progressive Exploration, bullet 1",
+      "section": "Progressive Exploration",
+      "text": "Selecting a model shall enlarge that model's bubble.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.9
+    },
+    {
+      "id": "R-010",
+      "source_file": "org-model-map-requirements.md",
+      "location_hint": "Progressive Exploration, bullet 1",
+      "section": "Progressive Exploration",
+      "text": "When a model is selected, its related models shall shrink into a shared level.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.7
+    },
+    {
+      "id": "R-011",
+      "source_file": "org-model-map-requirements.md",
+      "location_hint": "Progressive Exploration, bullet 2",
+      "section": "Progressive Exploration",
+      "text": "Boundaries shall remain visible while a model is selected, to preserve context.",
+      "tags": [
+        "functional",
+        "nonfunctional"
+      ],
+      "confidence": 0.85
+    },
+    {
+      "id": "R-012",
+      "source_file": "org-model-map-requirements.md",
+      "location_hint": "Progressive Exploration, bullet 2",
+      "section": "Progressive Exploration",
+      "text": "Relationship lines shall remain visible while a model is selected, to preserve context.",
+      "tags": [
+        "functional",
+        "nonfunctional"
+      ],
+      "confidence": 0.85
+    },
+    {
+      "id": "R-013",
+      "source_file": "org-model-map-requirements.md",
+      "location_hint": "Progressive Exploration, bullet 3",
+      "section": "Progressive Exploration",
+      "text": "Selecting an entity shall reveal that entity's properties.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.9
+    },
+    {
+      "id": "R-014",
+      "source_file": "org-model-map-requirements.md",
+      "location_hint": "Progressive Exploration, bullet 4",
+      "section": "Progressive Exploration",
+      "text": "A link between entities in different boundaries shall be selectable.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.85
+    },
+    {
+      "id": "R-015",
+      "source_file": "org-model-map-requirements.md",
+      "location_hint": "Progressive Exploration, bullet 4",
+      "section": "Progressive Exploration",
+      "text": "Selecting a cross-boundary link shall highlight the boundaries that contain both linked entities.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.9
+    },
+    {
+      "id": "R-016",
+      "source_file": "org-model-map-requirements.md",
+      "location_hint": "Progressive Exploration, bullet 5",
+      "section": "Progressive Exploration",
+      "text": "The user shall be able to continue exploring by selecting another model.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.8
+    },
+    {
+      "id": "R-017",
+      "source_file": "org-model-map-requirements.md",
+      "location_hint": "Design Constraint: Engaging, Not Technically Heavy, para 1, sentence 1",
+      "section": "Design Constraint: Engaging, Not Technically Heavy",
+      "text": "The map's interaction shall feel active and game-like.",
+      "tags": [
+        "nonfunctional"
+      ],
+      "confidence": 0.6
+    },
+    {
+      "id": "R-018",
+      "source_file": "org-model-map-requirements.md",
+      "location_hint": "Design Constraint: Engaging, Not Technically Heavy, para 1, sentence 1",
+      "section": "Design Constraint: Engaging, Not Technically Heavy",
+      "text": "The map shall remain easy to operate.",
+      "tags": [
+        "nonfunctional"
+      ],
+      "confidence": 0.6
+    },
+    {
+      "id": "R-019",
+      "source_file": "org-model-map-requirements.md",
+      "location_hint": "Design Constraint: Engaging, Not Technically Heavy, para 1, sentence 2",
+      "section": "Design Constraint: Engaging, Not Technically Heavy",
+      "text": "The map shall make model structure and relationships clearer without exposing unnecessary technical complexity.",
+      "tags": [
+        "nonfunctional"
+      ],
+      "confidence": 0.6
+    },
+    {
+      "id": "R-020",
+      "source_file": "org-model-map-requirements.md",
+      "location_hint": "Maintenance Requirement, para 1, sentence 1",
+      "section": "Maintenance Requirement",
+      "text": "The Org Model Map shall be delivered as a web page.",
+      "tags": [
+        "constraint"
+      ],
+      "confidence": 0.7
+    },
+    {
+      "id": "R-021",
+      "source_file": "org-model-map-requirements.md",
+      "location_hint": "Maintenance Requirement, para 1, sentence 1",
+      "section": "Maintenance Requirement",
+      "text": "The web page shall be straightforward to update when the Org model document changes.",
+      "tags": [
+        "nonfunctional"
+      ],
+      "confidence": 0.6
+    }
+  ],
+  "glossary_suspects": [
+    "Org model",
+    "Org model document",
+    "Org Model Map",
+    "model",
+    "submodel",
+    "model level",
+    "boundary",
+    "entity",
+    "property",
+    "relationship",
+    "cross-boundary link",
+    "hierarchy view",
+    "relationship view",
+    "collaboration diagram",
+    "bubble"
+  ],
+  "open_questions": [
+    {
+      "id": "OQ-1",
+      "related": "R-001, R-020",
+      "question": "What format is the Org model document in (e.g. this repository's orgModel Markdown files with Mermaid diagrams, or something else)? The source says it is not defined.",
+      "status": "answered",
+      "answer": "2026-12-10 (DD-004): the model tree comes from each orgModel process's hierarchy-metadata.json; boundaries and business entities from collaboration.md, properties and relationships from domain-model.md (see design-decisions.md)."
+    },
+    {
+      "id": "OQ-2",
+      "related": "R-020",
+      "question": "How should changes to the Org model document reach the web page: manual regeneration, an automated build step, or reading the document live? The source says it is not defined.",
+      "status": "partly answered",
+      "answer": "2026-12-10 (DD-004): hierarchy-metadata.json is kept current by hierarchy-management (gap G-03 adds a refresh after orgModel edits); how the page picks up a refreshed file is still open."
+    },
+    {
+      "id": "OQ-3",
+      "related": "R-010",
+      "question": "Which models count as \"related\" to a selected model (parent, children, siblings, linked models), and what does \"shrink into a shared level\" look like?",
+      "status": "open",
+      "answer": ""
+    },
+    {
+      "id": "OQ-4",
+      "related": "R-008",
+      "question": "Should selecting a model in one view also select it in the other view?",
+      "status": "open",
+      "answer": ""
+    },
+    {
+      "id": "OQ-5",
+      "related": "R-017, R-018, R-019, R-020",
+      "question": "How will \"game-like\", \"easy to operate\", \"not technically heavy\" and \"straightforward to update\" be judged? No measurable target is given.",
+      "status": "open",
+      "answer": ""
+    }
+  ]
+}

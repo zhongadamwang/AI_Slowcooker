@@ -1,0 +1,32 @@
+{
+  "project_id": "PRJ-08",
+  "project_name": "Building Network diagram graph",
+  "project_number": "08",
+  "archetype": "standard",
+  "collaboration_mode": "solo",
+  "created": "2026-12-09",
+  "last_updated": "2026-12-10",
+  "status": "Analysis",
+  "version": "1.0.0",
+  "evolution_history": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-09",
+      "change": "Initial project structure created",
+      "archetype": "standard",
+      "collaboration_mode": "solo",
+      "changed_by": "project-document-management"
+    }
+  ],
+  "linked_orgmodel": "OrgDocument/orgModel/03 - Network Diagram Graph Process",
+  "skills_used": [
+    "requirements-ingest",
+    "goals-extract",
+    "domain-extractconcepts",
+    "domain-alignentities",
+    "plan-derivetasks",
+    "plan-estimateeffort",
+    "plan-buildschedule",
+    "project-planning-tracking"
+  ]
+}
