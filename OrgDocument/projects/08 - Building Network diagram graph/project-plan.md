@@ -99,3 +99,4 @@ Review points for the project owner: **M1** (confirm answers to OQ-2 to OQ-5), *
 - 2026-12-09: Project initialized (project-document-management).
 - 2026-12-10: Plan written from task-breakdown.json, effort-estimates.json and project-schedule.json after requirements, goals, domain analysis and design decisions DD-001 to DD-005. Start date and staffing left uncommitted.
 - 2026-12-10: Kickoff. Start date set to 2026-12-10; plan-buildschedule re-run to add calendar dates (finish 2027-02-15 with buffer). Status Planned → In Progress. T01 completed the same day: OQ-2 to OQ-5 and the delivery form settled as DD-006 to DD-009; M1 reached.
+- 2026-12-10: T02 completed: hierarchy-metadata.json schema 1.3 (box_boundary, box_boundaries, domain_class, box_boundary_count, root convention) with a validator and unit tests in hierarchy-management/scripts.

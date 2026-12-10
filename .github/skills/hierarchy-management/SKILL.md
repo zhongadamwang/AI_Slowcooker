@@ -146,7 +146,7 @@ Add a **Sub-Processes** section (or entry) to:
 ### 6. Update `hierarchy-metadata.json`
 
 Read existing metadata (create if absent) and add an entry for the new sub-process.  
-See [references/hierarchy-metadata-schema.md](references/hierarchy-metadata-schema.md) for schema details.
+See [references/hierarchy-metadata-schema.md](references/hierarchy-metadata-schema.md) for schema details. Write schema 1.3: also record each new participant's `box_boundary` (its `box ... end` block, or null) and the diagram's `box_boundaries` entry, and set `domain_class` on an entity whose domain-model class has a different name. Check the result with `python3 scripts/metadata_schema.py [process-folder]/hierarchy-metadata.json`.
 
 Key fields to set/update:
 - `nodes.[id].status` of the parent participant → `"decomposed"`
@@ -260,7 +260,8 @@ Once migration is complete, run `diagram-generatecollaboration` boundary validat
 
 ## References
 
-- **[Hierarchy Metadata Schema](references/hierarchy-metadata-schema.md)** — JSON schema for `hierarchy-metadata.json`, field definitions, and example document
+- **[Hierarchy Metadata Schema](references/hierarchy-metadata-schema.md)** — JSON schema (v1.3) for `hierarchy-metadata.json`, field definitions, example document, and compatibility rules
+- [scripts/metadata_schema.py](scripts/metadata_schema.py) — validates a root `hierarchy-metadata.json` against schema 1.2/1.3 (tests: `scripts/test_metadata_schema.py`)
 - **[Decomposition Patterns](references/decomposition-patterns.md)** — Participant inference heuristics, multi-boundary patterns, and worked examples at each hierarchy level
 - [references/stub-files.md](references/stub-files.md) — the four stub file templates
 - [references/navigation.md](references/navigation.md) — breadcrumbs, link maintenance, hierarchy index, tree visualization
