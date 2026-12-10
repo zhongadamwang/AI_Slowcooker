@@ -4,11 +4,14 @@
 **Phase**: Phase 1 - Decisions & Data Foundation  
 **Priority**: P0  
 **Estimated Effort**: 1.12 person-days (PERT 0.75/1/2, confidence 68%)  
-**Status**: Not Started  
-**Assigned**: Unassigned  
+**Status**: Completed  
+**Assigned**: Project owner  
 **Category**: research  
 **Created**: 2026-12-10  
-**Last Updated**: 2026-12-10
+**Last Updated**: 2026-12-10  
+**Started**: 2026-12-10  
+**Completed**: 2026-12-10  
+**Actual Effort**: under 1 day (started and finished the same day)
 
 ## Description
 
@@ -21,9 +24,9 @@ Answer the open questions that block design: which models count as related to a 
 
 ## Acceptance Criteria
 
-- [ ] OQ-2, OQ-3, OQ-4 and OQ-5 each have a recorded answer in design-decisions.md and a status of answered in requirements.md — *Done when: design-decisions.md has new DD entries citing each OQ*
-- [ ] Each of R-017, R-018, R-019 and R-020 has at least one agreed check (for example a walkthrough task list or a step count for updating) recorded in design-decisions.md — *Done when: The checks are referenced by T15*
-- [ ] The page delivery form is decided and recorded — *Done when: A DD entry names the delivery form and how it is opened*
+- [x] OQ-2, OQ-3, OQ-4 and OQ-5 each have a recorded answer in design-decisions.md and a status of answered in requirements.md — *Done when: design-decisions.md has new DD entries citing each OQ*
+- [x] Each of R-017, R-018, R-019 and R-021 has at least one agreed check (for example a walkthrough task list or a step count for updating) recorded in design-decisions.md — *Done when: The checks are referenced by T15*
+- [x] The page delivery form is decided and recorded — *Done when: A DD entry names the delivery form and how it is opened*
 
 ## Deliverables
 

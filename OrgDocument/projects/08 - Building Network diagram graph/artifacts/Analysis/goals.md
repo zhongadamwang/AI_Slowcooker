@@ -28,10 +28,10 @@ Help people understand how the Org models fit together by letting them explore t
 
 ## Open Questions
 - What format is the Org model document in? Answered 2026-12-10 (DD-004): the model tree comes from hierarchy-metadata.json, entities from collaboration.md, properties and relationships from domain-model.md. *(Ref: R-001, R-020)*
-- How should changes to the Org model document reach the web page? Partly answered 2026-12-10 (DD-004): hierarchy-metadata.json is refreshed by hierarchy-management; how the page picks up the refreshed file is still open. *(Ref: R-020)*
-- Which models count as "related" to a selected model, and what does "shrink into a shared level" look like? *(Ref: R-010)*
-- Should selecting a model in one view also select it in the other view? *(Ref: R-008)*
-- No measurable targets are stated. How will "game-like", "easy to operate", "not technically heavy" and "straightforward to update" be judged? *(Ref: R-017, R-018, R-019, R-020)*
+- How should changes to the Org model document reach the web page? Answered 2026-12-10 (DD-004, DD-008): hierarchy-metadata.json is refreshed by hierarchy-management, and re-running the build regenerates the single self-contained HTML page. *(Ref: R-021)*
+- Which models count as "related" to a selected model? Answered 2026-12-10 (DD-006): parent, direct children and models linked by a relationship line; the rest shrink into one shared bubble per level. *(Ref: R-010)*
+- Should selecting a model in one view also select it in the other view? Answered 2026-12-10 (DD-007): yes, one shared selection. *(Ref: R-008)*
+- No measurable targets are stated. How will "game-like", "easy to operate", "not technically heavy" and "straightforward to update" be judged? Answered 2026-12-10 (DD-009): by project-owner sign-off at M3 and M6; no numeric targets were set. *(Ref: R-017, R-018, R-019, R-021)*
 - Who are the intended users of the map, and what decisions or tasks will it help them with? *(Ref: R-001, R-019)*
 
 ---

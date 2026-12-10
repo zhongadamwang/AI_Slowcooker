@@ -37,4 +37,4 @@ Validate the finished map against the real orgModel and every success criterion 
 
 ## Risks
 
-- Subjective criteria are disputed — *Mitigation: Use the checks agreed in T01*
+- Subjective criteria are disputed — *Mitigation: Use the checks agreed in T01: project-owner sign-off per requirement for R-017, R-018, R-019 and R-021, recorded pass/fail in the validation report (DD-009 in [design-decisions.md](../artifacts/Analysis/design-decisions.md))*

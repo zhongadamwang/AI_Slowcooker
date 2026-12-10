@@ -20,7 +20,7 @@
   - **Description**: Answer the open questions that block design: which models count as related to a selected model and how they shrink into a shared level (OQ-3), whether the two views share one selection (OQ-4), how game-like, easy and not technically heavy will be judged (OQ-5), how the page picks up a refreshed hierarchy-metadata.json (OQ-2), and the delivery form of the page (REC-005: standalone HTML opened via file:// or hosted).
   - **Acceptance Criteria**:
     - [ ] OQ-2, OQ-3, OQ-4 and OQ-5 each have a recorded answer in design-decisions.md and a status of answered in requirements.md
-    - [ ] Each of R-017, R-018, R-019 and R-020 has at least one agreed check (for example a walkthrough task list or a step count for updating) recorded in design-decisions.md
+    - [ ] Each of R-017, R-018, R-019 and R-021 has at least one agreed check (for example a walkthrough task list or a step count for updating) recorded in design-decisions.md
     - [ ] The page delivery form is decided and recorded
   - **Dependencies**: None
   - **Requirements**: R-008, R-010, R-017, R-018, R-019, R-020, R-021

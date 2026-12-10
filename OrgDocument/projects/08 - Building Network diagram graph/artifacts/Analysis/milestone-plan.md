@@ -1,11 +1,11 @@
 # Milestone Plan
 
 **Project**: PRJ-08  
-**Calendar**: uncommitted — target times are working days from day 0 for one person; set a start date to turn them into dates.
+**Calendar**: start 2026-12-10, one person, Mon–Fri working days; public holidays and leave not deducted.
 
 ## M1 - Open questions settled
 **Type**: review  
-**Target**: working day 1.12 (one person); 1.12 (two people); 1.12 (unlimited)  
+**Target**: **2026-12-11** (working day 1.12, one person); 1.12 (two people); 1.12 (unlimited)  
 **Tasks**: T01  
 **Depends on**: —  
 **Stakeholders**: Project owner
@@ -21,7 +21,7 @@
 
 ## M2 - Metadata foundation ready
 **Type**: phase_completion  
-**Target**: working day 13.1 (one person); 10.12 (two people); 9.5 (unlimited)  
+**Target**: **2026-12-29** (working day 13.1, one person); 10.12 (two people); 9.5 (unlimited)  
 **Tasks**: T02, T03, T04, T05  
 **Depends on**: —  
 **Stakeholders**: Project owner, Skill maintainers
@@ -44,7 +44,7 @@
 
 ## M3 - Map design approved
 **Type**: approval  
-**Target**: working day 18.77 (one person); 6.79 (two people); 5.12 (unlimited)  
+**Target**: **2027-01-05** (working day 18.77, one person); 6.79 (two people); 5.12 (unlimited)  
 **Tasks**: T06, T08  
 **Depends on**: M1, M2  
 **Stakeholders**: Project owner
@@ -63,7 +63,7 @@
 
 ## M4 - Map data available
 **Type**: delivery  
-**Target**: working day 22.1 (one person); 11.98 (two people); 11.98 (unlimited)  
+**Target**: **2027-01-11** (working day 22.1, one person); 11.98 (two people); 11.98 (unlimited)  
 **Tasks**: T07  
 **Depends on**: M2, M3  
 **Stakeholders**: Project owner
@@ -79,7 +79,7 @@
 
 ## M5 - Map explorable end to end
 **Type**: delivery  
-**Target**: working day 35.66 (one person); 23.29 (two people); 23.29 (unlimited)  
+**Target**: **2027-01-28** (working day 35.66, one person); 23.29 (two people); 23.29 (unlimited)  
 **Tasks**: T09, T10, T11, T12  
 **Depends on**: M3, M4  
 **Stakeholders**: Project owner, Map users
@@ -100,7 +100,7 @@
 
 ## M6 - Release
 **Type**: delivery  
-**Target**: working day 43.38 (one person); 28.34 (two people); 28.34 (unlimited)  
+**Target**: **2027-02-09** (working day 43.38, one person); 28.34 (two people); 28.34 (unlimited)  
 **Tasks**: T13, T14, T15, T16  
 **Depends on**: M2, M4, M5  
 **Stakeholders**: Project owner, Map users

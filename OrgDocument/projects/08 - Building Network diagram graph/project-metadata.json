@@ -6,8 +6,8 @@
   "collaboration_mode": "solo",
   "created": "2026-12-09",
   "last_updated": "2026-12-10",
-  "status": "Analysis",
-  "version": "1.0.0",
+  "status": "In Progress",
+  "version": "1.0.2",
   "evolution_history": [
     {
       "version": "1.0.0",
@@ -16,6 +16,18 @@
       "archetype": "standard",
       "collaboration_mode": "solo",
       "changed_by": "project-document-management"
+    },
+    {
+      "version": "1.0.1",
+      "date": "2026-12-10",
+      "change": "Kickoff: start date set to 2026-12-10, schedule dated (finish 2027-02-15 with buffer), T01 started",
+      "changed_by": "project-planning-tracking"
+    },
+    {
+      "version": "1.0.2",
+      "date": "2026-12-10",
+      "change": "T01 completed: OQ-2 to OQ-5 and delivery form decided (DD-006 to DD-009); M1 reached",
+      "changed_by": "project-planning-tracking"
     }
   ],
   "linked_orgmodel": "OrgDocument/orgModel/03 - Network Diagram Graph Process",
@@ -28,5 +40,6 @@
     "plan-estimateeffort",
     "plan-buildschedule",
     "project-planning-tracking"
-  ]
+  ],
+  "implementation_start": "2026-12-10"
 }

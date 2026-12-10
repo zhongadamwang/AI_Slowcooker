@@ -3,50 +3,50 @@
 **Project**: 08 - Building Network diagram graph
 **Last Updated**: 2026-12-10
 **Total Tasks**: 16
-**Completed**: 0
+**Completed**: 1
 **In Progress**: 0
-**Not Started**: 16
+**Not Started**: 15
 **Blocked**: 0
 
 ## Summary Dashboard
 
 ```
-Progress: [░░░░░░░░░░░░░░░░░░░░░░] 0% Complete (0/16 tasks)
+Progress: [█░░░░░░░░░░░░░░░░░░░░░] 6% Complete (1/16 tasks)
 ```
 
 ### Phase Completion Status
-- **Phase 1 - Decisions & Data Foundation**: 0/5 (T01, T02, T03, T04, T05)
+- **Phase 1 - Decisions & Data Foundation**: 1/5 (T01, T02, T03, T04, T05)
 - **Phase 2 - Map Data & Design**: 0/3 (T06, T07, T08)
 - **Phase 3 - Map Web Page**: 0/5 (T09, T10, T11, T12, T13)
 - **Phase 4 - Maintenance, Validation & Release**: 0/3 (T14, T15, T16)
 
 ## Task List
 
-| Task | Title | Phase | Priority | Estimate (person-days) | Status | Depends On |
-|---|---|---|---|---|---|---|
-| [T01](T01-resolve-remaining-open-questions.md) | Resolve Remaining Open Questions | 1 | P0 | 1.12 | ⬜ Not Started | None |
-| [T02](T02-extend-hierarchy-metadata-json-schema-v1-3.md) | Extend hierarchy-metadata.json Schema (v1.3) | 1 | P0 | 1.0 | ⬜ Not Started | None |
-| [T03](T03-add-build-refresh-operation-to-hierarchy-management.md) | Add Build/Refresh Operation to hierarchy-management | 1 | P0 | 5.17 | ⬜ Not Started | T02 |
-| [T04](T04-update-related-skills-for-schema-1-3.md) | Update Related Skills for Schema 1.3 | 1 | P1 | 3.33 | ⬜ Not Started | T03 |
-| [T05](T05-generate-metadata-for-existing-orgmodel-processes.md) | Generate Metadata for Existing orgModel Processes | 1 | P0 | 2.48 | ⬜ Not Started | T03 |
-| [T06](T06-design-the-map-data-format.md) | Design the Map Data Format | 2 | P0 | 1.67 | ⬜ Not Started | T01, T02 |
-| [T07](T07-build-the-map-data-builder.md) | Build the Map Data Builder | 2 | P0 | 3.33 | ⬜ Not Started | T05, T06 |
-| [T08](T08-design-the-map-interaction-and-look.md) | Design the Map Interaction and Look | 2 | P0 | 4.0 | ⬜ Not Started | T01 |
-| [T09](T09-build-page-shell-and-hierarchy-view.md) | Build Page Shell and Hierarchy View | 3 | P0 | 2.25 | ⬜ Not Started | T07, T08 |
-| [T10](T10-build-the-relationship-view.md) | Build the Relationship View | 3 | P0 | 4.95 | ⬜ Not Started | T07, T08 |
-| [T11](T11-build-focus-and-exploration.md) | Build Focus and Exploration | 3 | P0 | 4.11 | ⬜ Not Started | T09, T10 |
-| [T12](T12-build-entity-properties-and-cross-boundary-highlighting.md) | Build Entity Properties and Cross-Boundary Highlighting | 3 | P0 | 2.25 | ⬜ Not Started | T11 |
-| [T13](T13-polish-the-game-like-feel-and-ease-of-use.md) | Polish the Game-like Feel and Ease of Use | 3 | P1 | 2.8 | ⬜ Not Started | T12 |
-| [T14](T14-make-map-updates-routine.md) | Make Map Updates Routine | 4 | P0 | 1.67 | ⬜ Not Started | T04, T07, T09 |
-| [T15](T15-end-to-end-validation.md) | End-to-End Validation | 4 | P0 | 2.25 | ⬜ Not Started | T12, T13, T14 |
-| [T16](T16-write-user-and-maintainer-guide.md) | Write User and Maintainer Guide | 4 | P2 | 1.0 | ⬜ Not Started | T14 |
+| Task | Title | Phase | Priority | Estimate (person-days) | Status | Planned | Depends On |
+|---|---|---|---|---|---|---|---|
+| [T01](T01-resolve-remaining-open-questions.md) | Resolve Remaining Open Questions | 1 | P0 | 1.12 | ✅ Completed | 2026-12-10 → 2026-12-11 | None |
+| [T02](T02-extend-hierarchy-metadata-json-schema-v1-3.md) | Extend hierarchy-metadata.json Schema (v1.3) | 1 | P0 | 1.0 | ⬜ Not Started | 2026-12-11 → 2026-12-14 | None |
+| [T03](T03-add-build-refresh-operation-to-hierarchy-management.md) | Add Build/Refresh Operation to hierarchy-management | 1 | P0 | 5.17 | ⬜ Not Started | 2026-12-14 → 2026-12-21 | T02 |
+| [T04](T04-update-related-skills-for-schema-1-3.md) | Update Related Skills for Schema 1.3 | 1 | P1 | 3.33 | ⬜ Not Started | 2026-12-23 → 2026-12-29 | T03 |
+| [T05](T05-generate-metadata-for-existing-orgmodel-processes.md) | Generate Metadata for Existing orgModel Processes | 1 | P0 | 2.48 | ⬜ Not Started | 2026-12-21 → 2026-12-23 | T03 |
+| [T06](T06-design-the-map-data-format.md) | Design the Map Data Format | 2 | P0 | 1.67 | ⬜ Not Started | 2026-12-29 → 2026-12-30 | T01, T02 |
+| [T07](T07-build-the-map-data-builder.md) | Build the Map Data Builder | 2 | P0 | 3.33 | ⬜ Not Started | 2027-01-05 → 2027-01-11 | T05, T06 |
+| [T08](T08-design-the-map-interaction-and-look.md) | Design the Map Interaction and Look | 2 | P0 | 4.0 | ⬜ Not Started | 2026-12-30 → 2027-01-05 | T01 |
+| [T09](T09-build-page-shell-and-hierarchy-view.md) | Build Page Shell and Hierarchy View | 3 | P0 | 2.25 | ⬜ Not Started | 2027-01-18 → 2027-01-20 | T07, T08 |
+| [T10](T10-build-the-relationship-view.md) | Build the Relationship View | 3 | P0 | 4.95 | ⬜ Not Started | 2027-01-11 → 2027-01-18 | T07, T08 |
+| [T11](T11-build-focus-and-exploration.md) | Build Focus and Exploration | 3 | P0 | 4.11 | ⬜ Not Started | 2027-01-20 → 2027-01-26 | T09, T10 |
+| [T12](T12-build-entity-properties-and-cross-boundary-highlighting.md) | Build Entity Properties and Cross-Boundary Highlighting | 3 | P0 | 2.25 | ⬜ Not Started | 2027-01-26 → 2027-01-28 | T11 |
+| [T13](T13-polish-the-game-like-feel-and-ease-of-use.md) | Polish the Game-like Feel and Ease of Use | 3 | P1 | 2.8 | ⬜ Not Started | 2027-01-28 → 2027-02-02 | T12 |
+| [T14](T14-make-map-updates-routine.md) | Make Map Updates Routine | 4 | P0 | 1.67 | ⬜ Not Started | 2027-02-02 → 2027-02-04 | T04, T07, T09 |
+| [T15](T15-end-to-end-validation.md) | End-to-End Validation | 4 | P0 | 2.25 | ⬜ Not Started | 2027-02-04 → 2027-02-08 | T12, T13, T14 |
+| [T16](T16-write-user-and-maintainer-guide.md) | Write User and Maintainer Guide | 4 | P2 | 1.0 | ⬜ Not Started | 2027-02-08 → 2027-02-09 | T14 |
 
 ## Progress Against Schedule
 
-- **Status**: Not started; the start date is uncommitted, so there is no calendar to be ahead of or behind.
+- **Status**: Started 2026-12-10. T01 completed 2026-12-10 (planned finish 2026-12-11), so M1 was reached one working day early. Next: T02, planned 2026-12-11 → 2026-12-14. Ahead of schedule by about one working day.
 - **Planned duration**: 43.38 working days + 4.09 buffer = 47.47 for one person ([project-schedule.md](../artifacts/Analysis/project-schedule.md)).
 - **Critical path**: T02 → T03 → T05 → T07 → T10 → T11 → T12 → T13 → T15 — 28.34 working days with unlimited parallel work; with one person every task is critical, so any slip moves the finish.
-- **Forecast completion**: as planned.
+- **Forecast completion**: 2027-02-09 (2027-02-15 with buffer), as planned. The schedule is not re-forecast for one early task; holidays are not deducted.
 
 ## Blockers
 

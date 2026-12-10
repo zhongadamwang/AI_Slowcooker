@@ -3,7 +3,7 @@
 **Project**: PRJ-08  
 **Last Updated**: 2026-12-10
 
-Decisions made during domain analysis, each tied to the conflict or open question it settles. Every decision is reflected in [domain-concepts.md](domain-concepts.md) and [domain-alignment.md](domain-alignment.md).
+Decisions made during domain analysis (DD-001 to DD-005) and at kickoff in T01 (DD-006 to DD-009), each tied to the conflict or open question it settles. Every decision is reflected in [domain-concepts.md](domain-concepts.md) and [domain-alignment.md](domain-alignment.md).
 
 ## Decisions
 
@@ -14,6 +14,10 @@ Decisions made during domain analysis, each tied to the conflict or open questio
 | DD-003 | A business entity's **properties** are the attributes of the domain-model class with the same name, and its **relationship lines** are that class's class-diagram relationships (not collaboration messages). Entity names must match class names. | CONF-002 | R-006, R-012, R-013, R-014 | 2026-12-10 |
 | DD-004 | The **model tree** comes from `hierarchy-metadata.json`. Model information the map needs but the file lacks is added to the file, and the skills that write it (chiefly `hierarchy-management`) are updated as needed. | CONF-004, OQ-1 (tree part) | R-001, R-002, R-004, R-020 | 2026-12-10 |
 | DD-005 | **Model levels** are derived from each node's `level` value in `hierarchy-metadata.json`; no separate level record is kept. | CONF-003 | R-002, R-010 | 2026-12-10 |
+| DD-006 | **Related models** of a selected model are its parent, its direct children, and every model linked to it, meaning a relationship line (DD-003) joins one of its business entities to an entity in the selected model, even across branches of the tree. All other models shrink into one shared bubble per level. T06 defines the exact link test in the map data format. | OQ-3 | R-010 | 2026-12-10 |
+| DD-007 | **Selection is shared**: one selection drives both the hierarchy view and the relationship view. Selecting a model in either view focuses it in both. | OQ-4 | R-008 | 2026-12-10 |
+| DD-008 | **Delivery**: the map is a single self-contained HTML file with the map data embedded. It opens straight from disk (`file://`) with no server or CI. To pick up orgModel changes, first refresh `hierarchy-metadata.json` (gap G-03), then re-run the build command, which rewrites the HTML file. This also settles REC-005. | OQ-2, REC-005 | R-020, R-021 | 2026-12-10 |
+| DD-009 | **Quality checks**: R-017 (game-like), R-018 (easy to operate), R-019 (not technically heavy) and R-021 (easy to update) are judged by the project owner's sign-off. R-017–R-019 are reviewed at M3 on the mockup and again at M6 on the finished page. R-021 is reviewed at M6, after the owner has run the documented update steps once. Each requirement is recorded as pass or fail, with notes, in the T15 validation report. No numeric targets are set. Walkthrough tasks, click limits and a one-command update target were offered and not adopted. | OQ-5 | R-017, R-018, R-019, R-021 | 2026-12-10 |
 
 ## Data Sources (resulting from DD-001 to DD-005)
 

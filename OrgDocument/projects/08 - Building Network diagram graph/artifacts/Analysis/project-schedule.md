@@ -2,7 +2,8 @@
 
 ## Schedule Overview
 - **Project**: 08 - Building Network diagram graph (PRJ-08)
-- **Calendar**: **Uncommitted.** No start date or staffing was given, so times are working days from day 0. Set a start date to convert them to dates.
+- **Calendar**: starts **2026-12-10** (day 0). Working days are Mon–Fri; public holidays and leave are **not** deducted, so the late-December holidays will push dates out by however many days are taken.
+- **Planned finish**: 2027-02-09 without buffer, **2027-02-15** with buffer
 - **Staffing assumption**: one person at 100% (as in the estimates)
 - **Duration (one person)**: 43.38 working days + 4.09 days buffer = **47.47 working days** (about 10 weeks)
 - **Critical Path Length**: 28.34 working days (unlimited parallel work)
@@ -15,7 +16,7 @@ One person, in working order. Axis = working day (Mermaid counts from 1, so axis
 
 ```mermaid
 gantt
-    title PRJ-08 schedule - one person, working days (uncommitted)
+    title PRJ-08 schedule - one person, working days from 2026-12-10
     dateFormat X
     axisFormat %j
     section Phase 1
@@ -45,23 +46,23 @@ gantt
 ### Text view
 
 ```
-Task                                        | Start | End   | Days |
-T01 Resolve Remaining Open Questions        |   0.0 |  1.12 | 1.12 |█░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░
-T02 Extend hierarchy-metadata.json Schema ( |  1.12 |  2.12 |  1.0 |░█░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░
-T03 Add Build/Refresh Operation to hierarch |  2.12 |  7.29 | 5.17 |░░█████░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░
-T05 Generate Metadata for Existing orgModel |  7.29 |  9.77 | 2.48 |░░░░░░░░███░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░
-T04 Update Related Skills for Schema 1.3    |  9.77 |  13.1 | 3.33 |░░░░░░░░░░████░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░
-T06 Design the Map Data Format              |  13.1 | 14.77 | 1.67 |░░░░░░░░░░░░░░██░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░
-T08 Design the Map Interaction and Look     | 14.77 | 18.77 |  4.0 |░░░░░░░░░░░░░░░░████░░░░░░░░░░░░░░░░░░░░░░░░░░
-T07 Build the Map Data Builder              | 18.77 |  22.1 | 3.33 |░░░░░░░░░░░░░░░░░░░░████░░░░░░░░░░░░░░░░░░░░░░
-T10 Build the Relationship View             |  22.1 | 27.05 | 4.95 |░░░░░░░░░░░░░░░░░░░░░░░█████░░░░░░░░░░░░░░░░░░
-T09 Build Page Shell and Hierarchy View     | 27.05 |  29.3 | 2.25 |░░░░░░░░░░░░░░░░░░░░░░░░░░░░░██░░░░░░░░░░░░░░░
-T11 Build Focus and Exploration             |  29.3 | 33.41 | 4.11 |░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░████░░░░░░░░░░░
-T12 Build Entity Properties and Cross-Bound | 33.41 | 35.66 | 2.25 |░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░██░░░░░░░░░
-T13 Polish the Game-like Feel and Ease of U | 35.66 | 38.46 |  2.8 |░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░███░░░░░
-T14 Make Map Updates Routine                | 38.46 | 40.13 | 1.67 |░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░██░░░
-T15 End-to-End Validation                   | 40.13 | 42.38 | 2.25 |░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░██░
-T16 Write User and Maintainer Guide         | 42.38 | 43.38 |  1.0 |░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░█
+Task                                        | Start | End   | Days | Dates                   |
+T01 Resolve Remaining Open Questions        |   0.0 |  1.12 | 1.12 | 2026-12-10 → 2026-12-11 |█░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░
+T02 Extend hierarchy-metadata.json Schema ( |  1.12 |  2.12 |  1.0 | 2026-12-11 → 2026-12-14 |░█░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░
+T03 Add Build/Refresh Operation to hierarch |  2.12 |  7.29 | 5.17 | 2026-12-14 → 2026-12-21 |░░█████░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░
+T05 Generate Metadata for Existing orgModel |  7.29 |  9.77 | 2.48 | 2026-12-21 → 2026-12-23 |░░░░░░░░███░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░
+T04 Update Related Skills for Schema 1.3    |  9.77 |  13.1 | 3.33 | 2026-12-23 → 2026-12-29 |░░░░░░░░░░████░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░
+T06 Design the Map Data Format              |  13.1 | 14.77 | 1.67 | 2026-12-29 → 2026-12-30 |░░░░░░░░░░░░░░██░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░
+T08 Design the Map Interaction and Look     | 14.77 | 18.77 |  4.0 | 2026-12-30 → 2027-01-05 |░░░░░░░░░░░░░░░░████░░░░░░░░░░░░░░░░░░░░░░░░░░
+T07 Build the Map Data Builder              | 18.77 |  22.1 | 3.33 | 2027-01-05 → 2027-01-11 |░░░░░░░░░░░░░░░░░░░░████░░░░░░░░░░░░░░░░░░░░░░
+T10 Build the Relationship View             |  22.1 | 27.05 | 4.95 | 2027-01-11 → 2027-01-18 |░░░░░░░░░░░░░░░░░░░░░░░█████░░░░░░░░░░░░░░░░░░
+T09 Build Page Shell and Hierarchy View     | 27.05 |  29.3 | 2.25 | 2027-01-18 → 2027-01-20 |░░░░░░░░░░░░░░░░░░░░░░░░░░░░░██░░░░░░░░░░░░░░░
+T11 Build Focus and Exploration             |  29.3 | 33.41 | 4.11 | 2027-01-20 → 2027-01-26 |░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░████░░░░░░░░░░░
+T12 Build Entity Properties and Cross-Bound | 33.41 | 35.66 | 2.25 | 2027-01-26 → 2027-01-28 |░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░██░░░░░░░░░
+T13 Polish the Game-like Feel and Ease of U | 35.66 | 38.46 |  2.8 | 2027-01-28 → 2027-02-02 |░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░███░░░░░
+T14 Make Map Updates Routine                | 38.46 | 40.13 | 1.67 | 2027-02-02 → 2027-02-04 |░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░██░░░
+T15 End-to-End Validation                   | 40.13 | 42.38 | 2.25 | 2027-02-04 → 2027-02-08 |░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░██░
+T16 Write User and Maintainer Guide         | 42.38 | 43.38 |  1.0 | 2027-02-08 → 2027-02-09 |░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░█
 ```
 
 ## Critical Path Analysis
@@ -120,14 +121,14 @@ With unlimited parallel work the critical path is **T02 → T03 → T05 → T07 
 
 ### Major Deliverables
 
-| Milestone | Type | Working day (1 person) | 2 people | Criterion |
-|---|---|---|---|---|
-| M1 Open questions settled | review | 1.12 | 1.12 | OQ-2 to OQ-5 answered and recorded in design-decisions.md; quality checks agreed |
-| M2 Metadata foundation ready | phase_completion | 13.1 | 10.12 | Every orgModel process has a schema 1.3 hierarchy-metadata.json; related skills updated; integration-testing passes |
-| M3 Map design approved | approval | 18.77 | 6.79 | Map data format documented; mockup walked through and feedback decided |
-| M4 Map data available | delivery | 22.1 | 11.98 | Builder produces a valid map data file from the real orgModel |
-| M5 Map explorable end to end | delivery | 35.66 | 23.29 | Tree, relationship view, focus, entity properties and cross-boundary highlighting work on real data |
-| M6 Release | delivery | 43.38 | 28.34 | All success criteria SC-001 to SC-008 pass in the validation report; update step and guide delivered |
+| Milestone | Type | Working day (1 person) | Date | 2 people | Criterion |
+|---|---|---|---|---|---|
+| M1 Open questions settled | review | 1.12 | 2026-12-11 | 1.12 | OQ-2 to OQ-5 answered and recorded in design-decisions.md; quality checks agreed |
+| M2 Metadata foundation ready | phase_completion | 13.1 | 2026-12-29 | 10.12 | Every orgModel process has a schema 1.3 hierarchy-metadata.json; related skills updated; integration-testing passes |
+| M3 Map design approved | approval | 18.77 | 2027-01-05 | 6.79 | Map data format documented; mockup walked through and feedback decided |
+| M4 Map data available | delivery | 22.1 | 2027-01-11 | 11.98 | Builder produces a valid map data file from the real orgModel |
+| M5 Map explorable end to end | delivery | 35.66 | 2027-01-28 | 23.29 | Tree, relationship view, focus, entity properties and cross-boundary highlighting work on real data |
+| M6 Release | delivery | 43.38 | 2027-02-09 | 28.34 | All success criteria SC-001 to SC-008 pass in the validation report; update step and guide delivered |
 
 ### Stakeholder Reviews
 - **M1** (after T01): project owner confirms the answers to OQ-2 to OQ-5.

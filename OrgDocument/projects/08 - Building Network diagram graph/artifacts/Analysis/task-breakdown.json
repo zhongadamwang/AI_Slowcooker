@@ -87,7 +87,7 @@
           "definition_of_done": "design-decisions.md has new DD entries citing each OQ"
         },
         {
-          "criterion": "Each of R-017, R-018, R-019 and R-020 has at least one agreed check (for example a walkthrough task list or a step count for updating) recorded in design-decisions.md",
+          "criterion": "Each of R-017, R-018, R-019 and R-021 has at least one agreed check (for example a walkthrough task list or a step count for updating) recorded in design-decisions.md",
           "testable": true,
           "definition_of_done": "The checks are referenced by T15"
         },

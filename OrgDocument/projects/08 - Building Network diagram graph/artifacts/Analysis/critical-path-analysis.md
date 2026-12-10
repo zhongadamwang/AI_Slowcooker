@@ -1,7 +1,7 @@
 # Critical Path Analysis
 
 **Project**: PRJ-08  
-**Calendar**: uncommitted (working days from day 0)
+**Calendar**: from 2026-12-10, one person, Mon–Fri (holidays not deducted)
 
 ## Critical Path
 **T02 → T03 → T05 → T07 → T10 → T11 → T12 → T13 → T15** — 28.34 working days with unlimited parallel work.

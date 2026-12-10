@@ -4,9 +4,9 @@
 **Archetype**: standard  
 **Collaboration Mode**: Solo  
 **Project Created**: 2026-12-09  
-**Implementation Start**: Uncommitted (no start date agreed)  
-**Target Completion**: 47.47 working days after start for one person (43.38 + 4.09 buffer); no calendar date until a start date is set  
-**Status**: Planned
+**Implementation Start**: 2026-12-10  
+**Target Completion**: 2027-02-15 with buffer (2027-02-09 without); 47.47 working days for one person (43.38 + 4.09 buffer), holidays not deducted  
+**Status**: In Progress
 
 ## Executive Summary
 
@@ -33,7 +33,7 @@ Settle the remaining open questions and make hierarchy-metadata.json carry every
 
 **Tasks**: T01, T02, T03, T04, T05  
 **Expected effort**: 13.1 person-days  
-**Working days (one person)**: 0.0 – 13.1  
+**Working days (one person)**: 0.0 – 13.1 (2026-12-10 → 2026-12-29)  
 **Deliverables**: Updated design-decisions.md; Updated requirements.md / goals.md open-question status; hierarchy-metadata-schema.md v1.3; Updated hierarchy-management SKILL.md; Build/refresh script and tests; Updated SKILL.md files and tests for the affected skills; hierarchy-metadata.json per orgModel process; orgModel index; Entity/class mismatch report
 
 ### Phase 2: Map Data & Design
@@ -41,7 +41,7 @@ Turn the orgModel into one map data file and design how the map looks and behave
 
 **Tasks**: T06, T07, T08  
 **Expected effort**: 9.0 person-days  
-**Working days (one person)**: 13.1 – 22.1  
+**Working days (one person)**: 13.1 – 22.1 (2026-12-29 → 2027-01-11)  
 **Deliverables**: Map data format specification; Builder script and tests; Generated map data file; Interaction and visual design notes; Clickable mockup; Walkthrough feedback
 
 ### Phase 3: Map Web Page
@@ -49,7 +49,7 @@ Build the two views and the progressive exploration on the web page.
 
 **Tasks**: T09, T10, T11, T12, T13  
 **Expected effort**: 16.36 person-days  
-**Working days (one person)**: 22.1 – 38.46  
+**Working days (one person)**: 22.1 – 38.46 (2027-01-11 → 2027-02-02)  
 **Deliverables**: Web page with hierarchy view; Relationship view; Focus and exploration behaviour; Properties panel; Cross-boundary highlighting; Polished page
 
 ### Phase 4: Maintenance, Validation & Release
@@ -57,19 +57,19 @@ Make updates a routine step, validate against the real orgModel, and document th
 
 **Tasks**: T14, T15, T16  
 **Expected effort**: 4.92 person-days  
-**Working days (one person)**: 38.46 – 43.38  
+**Working days (one person)**: 38.46 – 43.38 (2027-02-02 → 2027-02-09)  
 **Deliverables**: Update script or command; Update instructions; Validation report; Guide in artifacts/Documentation
 
 ## Milestones
 
-| Milestone | Target (working day, one person) | Depends On | Status |
-|---|---|---|---|
-| M1 Open questions settled | 1.12 | T01 | Not reached |
-| M2 Metadata foundation ready | 13.1 | T02, T03, T04, T05 | Not reached |
-| M3 Map design approved | 18.77 | T06, T08 ; M1, M2 | Not reached |
-| M4 Map data available | 22.1 | T07 ; M2, M3 | Not reached |
-| M5 Map explorable end to end | 35.66 | T09, T10, T11, T12 ; M3, M4 | Not reached |
-| M6 Release | 43.38 | T13, T14, T15, T16 ; M2, M4, M5 | Not reached |
+| Milestone | Target date | Working day (one person) | Depends On | Status |
+|---|---|---|---|---|
+| M1 Open questions settled | 2026-12-11 | 1.12 | T01 | Reached 2026-12-10 |
+| M2 Metadata foundation ready | 2026-12-29 | 13.1 | T02, T03, T04, T05 | Not reached |
+| M3 Map design approved | 2027-01-05 | 18.77 | T06, T08 ; M1, M2 | Not reached |
+| M4 Map data available | 2027-01-11 | 22.1 | T07 ; M2, M3 | Not reached |
+| M5 Map explorable end to end | 2027-01-28 | 35.66 | T09, T10, T11, T12 ; M3, M4 | Not reached |
+| M6 Release | 2027-02-09 | 43.38 | T13, T14, T15, T16 ; M2, M4, M5 | Not reached |
 
 Review points for the project owner: **M1** (confirm answers to OQ-2 to OQ-5), **M3** (approve the mockup), **M6** (accept the validation report). Criteria are in [milestone-plan.md](artifacts/Analysis/milestone-plan.md).
 
@@ -78,7 +78,7 @@ Review points for the project owner: **M1** (confirm answers to OQ-2 to OQ-5), *
 - **Total expected effort**: 43.38 person-days (80% range 39.28–47.48; 95% range 37.11–49.65)
 - **Contingency**: 4.09 working-day project buffer, sized from estimate uncertainty
 - **Staffing**: one person at 100% — *assumption, not confirmed*
-- **Start date**: *uncommitted*; all times are working days from the start
+- **Start date**: 2026-12-10 (agreed at kickoff); Mon–Fri working days, public holidays and leave not deducted, so late-December days off push every later date out one for one
 - **Duration**: 47.47 working days for one person including buffer; 28.34 working days with two people (not planned)
 - **Critical path**: T02 → T03 → T05 → T07 → T10 → T11 → T12 → T13 → T15 (28.34 working days with unlimited parallel work); with one person every task is on the critical chain
 - **Estimate basis**: PERT with risk multipliers, no historical actuals; earlier AI-assisted projects finished far faster than their estimates, so record actual effort as tasks finish and recalibrate
@@ -98,3 +98,4 @@ Review points for the project owner: **M1** (confirm answers to OQ-2 to OQ-5), *
 ## Changelog
 - 2026-12-09: Project initialized (project-document-management).
 - 2026-12-10: Plan written from task-breakdown.json, effort-estimates.json and project-schedule.json after requirements, goals, domain analysis and design decisions DD-001 to DD-005. Start date and staffing left uncommitted.
+- 2026-12-10: Kickoff. Start date set to 2026-12-10; plan-buildschedule re-run to add calendar dates (finish 2027-02-15 with buffer). Status Planned → In Progress. T01 completed the same day: OQ-2 to OQ-5 and the delivery form settled as DD-006 to DD-009; M1 reached.

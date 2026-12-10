@@ -111,30 +111,30 @@
       ]
     },
     {
-      "question": "How should changes to the Org model document reach the web page? Partly answered 2026-12-10 (DD-004): hierarchy-metadata.json is refreshed by hierarchy-management; how the page picks up the refreshed file is still open.",
+      "question": "How should changes to the Org model document reach the web page? Answered 2026-12-10 (DD-004, DD-008): hierarchy-metadata.json is refreshed by hierarchy-management, and re-running the build regenerates the single self-contained HTML page.",
       "source_refs": [
-        "R-020"
+        "R-021"
       ]
     },
     {
-      "question": "Which models count as \"related\" to a selected model, and what does \"shrink into a shared level\" look like?",
+      "question": "Which models count as \"related\" to a selected model? Answered 2026-12-10 (DD-006): parent, direct children and models linked by a relationship line; the rest shrink into one shared bubble per level.",
       "source_refs": [
         "R-010"
       ]
     },
     {
-      "question": "Should selecting a model in one view also select it in the other view?",
+      "question": "Should selecting a model in one view also select it in the other view? Answered 2026-12-10 (DD-007): yes, one shared selection.",
       "source_refs": [
         "R-008"
       ]
     },
     {
-      "question": "No measurable targets are stated. How will \"game-like\", \"easy to operate\", \"not technically heavy\" and \"straightforward to update\" be judged?",
+      "question": "No measurable targets are stated. How will \"game-like\", \"easy to operate\", \"not technically heavy\" and \"straightforward to update\" be judged? Answered 2026-12-10 (DD-009): by project-owner sign-off at M3 and M6; no numeric targets were set.",
       "source_refs": [
         "R-017",
         "R-018",
         "R-019",
-        "R-020"
+        "R-021"
       ]
     },
     {

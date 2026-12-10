@@ -7,7 +7,7 @@ Build standalone software that creates and displays network diagram graphs (node
 
 **Archetype**: standard  
 **Collaboration Mode**: Solo  
-**Status**: Planned — Implementation Not Started  
+**Status**: In Progress — started 2026-12-10; T01 done  
 **Created**: 2026-12-09  
 
 ## Structure
@@ -29,9 +29,9 @@ Build standalone software that creates and displays network diagram graphs (node
 See [goals.md](artifacts/Analysis/goals.md) — 8 success criteria (SC-001 to SC-008); no measurable targets yet
 
 ## Timeline
-See [project-plan.md](project-plan.md): 47.5 working days for one person including buffer; start date not yet set
+See [project-plan.md](project-plan.md): started 2026-12-10; planned finish 2027-02-15 including buffer (one person, holidays not deducted)
 
 ---
-**Project Status**: Planned — Implementation Not Started  
+**Project Status**: In Progress — started 2026-12-10; T01 done  
 **Last Updated**: 2026-12-10  
-**Next Steps**: Set a start date and begin T01 (resolve remaining open questions)
+**Next Steps**: T02 — extend the hierarchy-metadata.json schema to v1.3 (T01 completed 2026-12-10)
