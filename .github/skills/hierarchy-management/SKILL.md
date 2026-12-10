@@ -1,6 +1,6 @@
 ---
 name: hierarchy-management
-description: Manage hierarchical process decomposition in EDPS collaboration diagrams. Decomposes control-type participants into Level N+1 sub-processes with their own collaboration diagrams, tracks parent-child relationships across unlimited hierarchy depth, manages the folder structure, and maintains hierarchy metadata. Use when a user wants to decompose a participant into a sub-process, navigate a process hierarchy, roll back a decomposition, view hierarchy statistics, or generate a hierarchy tree visualization.
+description: Manage hierarchical process decomposition in EDPS collaboration diagrams. Decomposes control-type participants into Level N+1 sub-processes with their own collaboration diagrams, tracks parent-child relationships across unlimited hierarchy depth, manages the folder structure, and maintains hierarchy metadata, including building or refreshing hierarchy-metadata.json from an existing process folder. Use when a user wants to decompose a participant into a sub-process, navigate a process hierarchy, roll back a decomposition, view hierarchy statistics, create or refresh hierarchy-metadata.json after orgModel edits, or generate a hierarchy tree visualization.
 license: MIT
 metadata:
   version: 1.1.0
@@ -218,6 +218,17 @@ Each folder maintains its **own** `hierarchy-metadata.json` scoped to that sub-t
 
 ---
 
+## Build/Refresh Operation (`--op refresh`)
+
+Use this operation to create `hierarchy-metadata.json` for an existing process that has none, including one that was never decomposed, or to bring the file back in line after `collaboration.md` files or boundary folders were edited by hand or by another skill. It rebuilds the file from what is actually in the process folder (sequence-diagram participants, stereotypes, `box ... end` blocks, `[NN]-[Name]Boundary` folders), keeps manual fields such as `domain_class` and `complexity_thresholds`, and leaves the file untouched when nothing changed.
+
+```bash
+python3 .github/skills/hierarchy-management/scripts/build_metadata.py "[process-folder]"
+python3 .github/skills/hierarchy-management/scripts/build_metadata.py --check OrgDocument/orgModel/*/
+```
+
+Report every warning it prints to the user. An unmatched boundary folder or a conflicting participant declaration needs a decision, not a silent fix. Run it after a decomposition or rollback as well, to confirm the hand-maintained entries match the folders. Rules and limits are in [references/build-refresh.md](references/build-refresh.md).
+
 ## Migrate Operation Mode (`--op migrate`)
 
 This operation mode absorbs the functionality of the `migration-tools` skill (retained for backward compatibility). Use `--op migrate` to non-destructively upgrade pre-Project 3 flat (Project 1 style) `collaboration-diagrams.md` / `collaboration-diagrams.json` files to the boundary-annotated (Project 3 style) format.
@@ -261,6 +272,8 @@ Once migration is complete, run `diagram-generatecollaboration` boundary validat
 ## References
 
 - **[Hierarchy Metadata Schema](references/hierarchy-metadata-schema.md)** — JSON schema (v1.3) for `hierarchy-metadata.json`, field definitions, example document, and compatibility rules
+- [references/build-refresh.md](references/build-refresh.md) — rules of the build/refresh operation
+- [scripts/build_metadata.py](scripts/build_metadata.py) — builds or refreshes `hierarchy-metadata.json` from a process folder (tests: `scripts/test_build_metadata.py`)
 - [scripts/metadata_schema.py](scripts/metadata_schema.py) — validates a root `hierarchy-metadata.json` against schema 1.2/1.3 (tests: `scripts/test_metadata_schema.py`)
 - **[Decomposition Patterns](references/decomposition-patterns.md)** — Participant inference heuristics, multi-boundary patterns, and worked examples at each hierarchy level
 - [references/stub-files.md](references/stub-files.md) — the four stub file templates

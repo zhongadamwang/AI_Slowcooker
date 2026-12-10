@@ -22,7 +22,7 @@ Format: Project Identifier, Project Description, Project folder path mapping, Re
 | 05 | Building Skills Iteration 4 | Continue advancing the EDPS skills framework building on Iterations 1–3 | Initialized | 2026-05-11 | Project Initiation |
 | 06 | Building UI Prototype skills | Build skills that generate UI prototypes from requirements and process models | Initialized | 2026-10-26 | Project Initiation |
 | 07 | Building Skills Iteration 5 | Integrate UI prototyping and use-case modeling into S5 with cross-model alignment | Completed (7/7 tasks, 100%) | 2026-11-07 | Released 2026-11-08 — see release-guide.md |
-| 08 | Building Network diagram graph | Build standalone software that creates and displays network diagram graphs | In Progress | 2026-12-09 | Started 2026-12-10; T01–T02 done (2/16); planned finish 2027-02-15 |
+| 08 | Building Network diagram graph | Build standalone software that creates and displays network diagram graphs | In Progress | 2026-12-09 | Started 2026-12-10; T01–T03 done (3/16); planned finish 2027-02-15 |
 
 ## Completed Projects
 
