@@ -24,7 +24,7 @@ The Skill Development Process represents our organizational approach to building
 
 **EDPS Compliance Validation**: Automated 11-rule compliance checking across three rule groups: Group A (boundary diagram rules VR-1–VR-4, delegated to `diagram-generatecollaboration`), Group B (hierarchy structural rules HR-2, HR-6 native; HR-1/3/4/5 delegated to `hierarchy-validation`), and Group C (evolutionary principle rules EP-1–EP-4), producing scored compliance reports with remediation guidance.
 
-**Hierarchy Structural Validation**: Independent 14-rule validation of process hierarchy integrity via `hierarchy-validation` skill, covering cross-level type consistency (Group HV), cross-reference integrity (Group HX), and naming/structure compliance (Group HN), with auto-fix support for safe path-reconstruction and metadata issues.
+**Hierarchy Structural Validation**: Independent 15-rule validation of process hierarchy integrity via `hierarchy-validation` skill, covering cross-level type consistency (Group HV), cross-reference integrity (Group HX), and naming/structure compliance (Group HN), with auto-fix support for safe path-reconstruction and metadata issues.
 
 **Change Impact Analysis**: Dependency-aware impact tracing for process hierarchy changes using the `change-impact-analysis` skill, with 5-level risk classification (NONE/LOW/MEDIUM/HIGH/CRITICAL), normalized `change-management` compatibility fields, and both what-if and apply modes.
 

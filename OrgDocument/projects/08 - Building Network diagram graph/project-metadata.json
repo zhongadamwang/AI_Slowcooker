@@ -7,7 +7,7 @@
   "created": "2026-12-09",
   "last_updated": "2026-12-10",
   "status": "In Progress",
-  "version": "1.0.5",
+  "version": "1.0.6",
   "evolution_history": [
     {
       "version": "1.0.0",
@@ -45,6 +45,12 @@
       "version": "1.0.5",
       "date": "2026-12-10",
       "change": "T05 completed: metadata for orgModel processes, orgModel index, entity/class mismatch report",
+      "changed_by": "project-planning-tracking"
+    },
+    {
+      "version": "1.0.6",
+      "date": "2026-12-10",
+      "change": "T04 completed; Phase 1 and milestone M2 complete",
       "changed_by": "project-planning-tracking"
     }
   ],

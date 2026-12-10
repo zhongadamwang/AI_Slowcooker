@@ -3,19 +3,19 @@
 **Project**: 08 - Building Network diagram graph
 **Last Updated**: 2026-12-10
 **Total Tasks**: 16
-**Completed**: 4
+**Completed**: 5
 **In Progress**: 0
-**Not Started**: 12
+**Not Started**: 11
 **Blocked**: 0
 
 ## Summary Dashboard
 
 ```
-Progress: [██████░░░░░░░░░░░░░░░░] 25% Complete (4/16 tasks)
+Progress: [███████░░░░░░░░░░░░░░░] 31% Complete (5/16 tasks)
 ```
 
 ### Phase Completion Status
-- **Phase 1 - Decisions & Data Foundation**: 4/5 (T01, T02, T03, T04, T05)
+- **Phase 1 - Decisions & Data Foundation**: 5/5 (T01, T02, T03, T04, T05)
 - **Phase 2 - Map Data & Design**: 0/3 (T06, T07, T08)
 - **Phase 3 - Map Web Page**: 0/5 (T09, T10, T11, T12, T13)
 - **Phase 4 - Maintenance, Validation & Release**: 0/3 (T14, T15, T16)
@@ -27,7 +27,7 @@ Progress: [██████░░░░░░░░░░░░░░░░] 2
 | [T01](T01-resolve-remaining-open-questions.md) | Resolve Remaining Open Questions | 1 | P0 | 1.12 | ✅ Completed | 2026-12-10 → 2026-12-11 | None |
 | [T02](T02-extend-hierarchy-metadata-json-schema-v1-3.md) | Extend hierarchy-metadata.json Schema (v1.3) | 1 | P0 | 1.0 | ✅ Completed | 2026-12-11 → 2026-12-14 | None |
 | [T03](T03-add-build-refresh-operation-to-hierarchy-management.md) | Add Build/Refresh Operation to hierarchy-management | 1 | P0 | 5.17 | ✅ Completed | 2026-12-14 → 2026-12-21 | T02 |
-| [T04](T04-update-related-skills-for-schema-1-3.md) | Update Related Skills for Schema 1.3 | 1 | P1 | 3.33 | ⬜ Not Started | 2026-12-23 → 2026-12-29 | T03 |
+| [T04](T04-update-related-skills-for-schema-1-3.md) | Update Related Skills for Schema 1.3 | 1 | P1 | 3.33 | ✅ Completed | 2026-12-23 → 2026-12-29 | T03 |
 | [T05](T05-generate-metadata-for-existing-orgmodel-processes.md) | Generate Metadata for Existing orgModel Processes | 1 | P0 | 2.48 | ✅ Completed | 2026-12-21 → 2026-12-23 | T03 |
 | [T06](T06-design-the-map-data-format.md) | Design the Map Data Format | 2 | P0 | 1.67 | ⬜ Not Started | 2026-12-29 → 2026-12-30 | T01, T02 |
 | [T07](T07-build-the-map-data-builder.md) | Build the Map Data Builder | 2 | P0 | 3.33 | ⬜ Not Started | 2027-01-05 → 2027-01-11 | T05, T06 |
@@ -43,7 +43,7 @@ Progress: [██████░░░░░░░░░░░░░░░░] 2
 
 ## Progress Against Schedule
 
-- **Status**: Started 2026-12-10. T01, T02, T03 and T05 completed 2026-12-10; T05 was planned 2026-12-21 → 2026-12-23, so the critical chain is about nine working days ahead of the one-person schedule. Next: T04 (update related skills), planned 2026-12-23 → 2026-12-29, which closes M2.
+- **Status**: Started 2026-12-10. Phase 1 (T01–T05) completed 2026-12-10, so M2 is reached; it was planned for 2026-12-29, about 13 working days ahead of the one-person schedule. Next: T06 (map data format) and T08 (map interaction and look), which lead to M3.
 - **Planned duration**: 43.38 working days + 4.09 buffer = 47.47 for one person ([project-schedule.md](../artifacts/Analysis/project-schedule.md)).
 - **Critical path**: T02 → T03 → T05 → T07 → T10 → T11 → T12 → T13 → T15 — 28.34 working days with unlimited parallel work; with one person every task is critical, so any slip moves the finish.
 - **Forecast completion**: 2027-02-09 (2027-02-15 with buffer), as planned. The schedule is not re-forecast for one early task; holidays are not deducted.

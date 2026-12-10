@@ -95,7 +95,7 @@ The `change-impact-analysis` skill uses a 5-level internal severity scale. When 
 
 ### Step 1 — Load Hierarchy Map
 
-1. Read `[root-folder]/hierarchy-metadata.json` if present (accelerates traversal); otherwise walk the filesystem.
+1. Read `[root-folder]/hierarchy-metadata.json` if present (accelerates traversal); otherwise walk the filesystem. Schema 1.2 and 1.3 files are both accepted; use only `nodes`, `folder`, `parent_id`, `children` and `level` for the map, and ignore fields this skill does not use (for example the 1.3 `box_boundary` and `box_boundaries`). If `build_metadata.py --check [root-folder]` reports the file `STALE`, walk the filesystem instead, or refresh it first.
 2. Build a **full parent-child map**: `{ folder → { level, parent, children: [...], files: [...] } }`.
 3. Locate the **change point** within the map:
    - For boundary changes: find the folder entry whose path matches the target.

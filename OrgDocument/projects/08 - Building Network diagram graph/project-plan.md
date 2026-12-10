@@ -65,7 +65,7 @@ Make updates a routine step, validate against the real orgModel, and document th
 | Milestone | Target date | Working day (one person) | Depends On | Status |
 |---|---|---|---|---|
 | M1 Open questions settled | 2026-12-11 | 1.12 | T01 | Reached 2026-12-10 |
-| M2 Metadata foundation ready | 2026-12-29 | 13.1 | T02, T03, T04, T05 | Not reached |
+| M2 Metadata foundation ready | 2026-12-29 | 13.1 | T02, T03, T04, T05 | Reached 2026-12-10 |
 | M3 Map design approved | 2027-01-05 | 18.77 | T06, T08 ; M1, M2 | Not reached |
 | M4 Map data available | 2027-01-11 | 22.1 | T07 ; M2, M3 | Not reached |
 | M5 Map explorable end to end | 2027-01-28 | 35.66 | T09, T10, T11, T12 ; M3, M4 | Not reached |
@@ -102,3 +102,4 @@ Review points for the project owner: **M1** (confirm answers to OQ-2 to OQ-5), *
 - 2026-12-10: T02 completed: hierarchy-metadata.json schema 1.3 (box_boundary, box_boundaries, domain_class, box_boundary_count, root convention) with a validator and unit tests in hierarchy-management/scripts.
 - 2026-12-10: T03 completed: build/refresh operation (build_metadata.py, --op refresh) in hierarchy-management, tested on fixtures and on every orgModel process. Estimates are running far above actuals; re-estimate after Phase 1 as the risk table says.
 - 2026-12-10: T05 completed: hierarchy-metadata.json for orgModel processes 01–03, orgModel hierarchy-index.json (build_metadata.py --index), entity/class mismatch report (2 linked, 10 recorded); Dev label unified in process 01.
+- 2026-12-10: T04 completed and M2 reached: hierarchy-validation rule HX-6 (box boundary consistency, script and tests); orgmodel-update guard now triggers on a recorded decomposition, not on the file alone, and both orgmodel-update and documentation-automation refresh the metadata after writing a collaboration.md; edps-compliance HR-6 uses build_metadata.py --check; change-impact-analysis accepts 1.3. Phase 1 done in one day against 13.1 planned working days, so the remaining estimates should be revisited (plan-estimateeffort).

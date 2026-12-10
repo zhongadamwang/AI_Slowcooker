@@ -53,7 +53,7 @@ Validate that process hierarchy artifacts conform to EDPS methodology principles
 | ID | Name | Severity | Description |
 |----|------|----------|-------------|
 | HR-2 | Decomposed Participant Exists | ERROR | Every sub-process folder must correspond to a `control`-type participant that exists in the parent `collaboration.md`. This is a semantic rule (participant type/name matching) not covered by `hierarchy-validation`. |
-| HR-6 | Metadata Currency | WARNING | `hierarchy-metadata.json` must exist at the root scope level and its `last_updated` timestamp must be more recent than any `collaboration.md` modification time within the hierarchy. |
+| HR-6 | Metadata Currency | WARNING | `hierarchy-metadata.json` must exist at the root scope level and match the hierarchy's `collaboration.md` files: `hierarchy-management`'s `build_metadata.py --check` reports it as `UNCHANGED`. |
 
 ### Group C — EDPS Evolutionary Principles
 
@@ -150,7 +150,10 @@ For each `collaboration.md` in scope:
 #### HR-6 Check
 - Locate `hierarchy-metadata.json`.
 - **WARNING** if absent.
-- If present, compare `last_updated` against the modification time heuristic (use the latest `<!-- Last Updated: -->` comment found across all `collaboration.md` files within scope, or the most recent file mtime reported by file listing).
+- If present, run `python3 .github/skills/hierarchy-management/scripts/build_metadata.py --check [process-folder]`.
+- **WARNING** if it reports `STALE` (the diagrams changed since the file was written) or `INVALID`.
+- This is a content comparison. Do not compare `last_updated` with file modification times: a fresh clone or checkout resets mtimes, and the build/refresh operation deliberately leaves `last_updated` alone when nothing changed.
+- Schema 1.2 and 1.3 files are both accepted; the 1.3 fields (`box_boundary`, `box_boundaries`, `domain_class`, `box_boundary_count`) are optional and are not required by any HR rule.
 
 ### Step 4 — Apply Group C Rules (per level)
 
@@ -321,7 +324,7 @@ overall_status (evaluated top-to-bottom; first match wins):
 | VR-4 | Split participants with unrelated domains into separate `box` boundaries |
 | HR-1, HR-3, HR-4, HR-5 | These rules are now owned by `hierarchy-validation` — run `hierarchy-validation --fix` on the target scope to remediate structural link and naming issues |
 | HR-2 | Rename or remove the orphaned sub-folder, or add the missing `control`-type participant to the parent diagram |
-| HR-6 | Run any `hierarchy-management` decomposition or statistics command to regenerate `hierarchy-metadata.json` |
+| HR-6 | Run `hierarchy-management` build/refresh: `python3 .github/skills/hierarchy-management/scripts/build_metadata.py [process-folder]` |
 | EP-1 | Add `**Source Requirements**: [R-NNN]` to the diagram header or inline `[R-NNN]` citations in the diagram description |
 | EP-2 | Remove child-level participant declarations from the parent diagram; reference the boundary as a single black-box participant |
 | EP-3 | Add `**Status**: Active` and `<!-- Last Updated: YYYY-MM-DD -->` to the `main.md` header |

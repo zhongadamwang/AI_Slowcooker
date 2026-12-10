@@ -51,6 +51,7 @@ Authoritatively validate structural integrity, cross-level type consistency, nav
 | HX-3 | Breadcrumb Path Integrity | WARNING | Every link in the breadcrumb trail must resolve to an existing `main.md`. |
 | HX-4 | Decomposition Comment Matches Folder | WARNING | Each `%% Decomposition:` or `%% decomposed:` comment in a `collaboration.md` must reference an existing sub-folder. |
 | HX-5 | Hierarchy Index Currency | WARNING | `hierarchy-index.md` at the root (if present) must list all sub-process folders at every level. Missing entries generate a warning. |
+| HX-6 | Box Boundary Consistency | ERROR | When `hierarchy-metadata.json` records box data (schema 1.3), each node's `box_boundary` must be the `box ... end` block that declares the participant in its `source_diagram` (null when outside every box), and each `box_boundaries` entry must match the diagram's boxes. Files without box data (schema 1.2) pass. |
 
 ### Group HN — Naming and Structure Rules
 
@@ -131,6 +132,11 @@ For each parent `collaboration.md` that has one or more child sub-folders:
 - Walk the actual filesystem and compare.
 - **WARN** for each sub-process folder not listed in the index.
 
+#### HX-6 Check
+- Run `python3 .github/skills/hierarchy-validation/scripts/check_box_boundaries.py [process-folder]`. It parses each `source_diagram` with the same Mermaid parser as `hierarchy-management`'s build/refresh operation.
+- **FAIL** for each reported ERROR (node `box_boundary` disagrees with the diagram, or a `box_boundaries` entry lists boxes or members the diagram does not have).
+- Auto-fix: run `hierarchy-management` build/refresh (`build_metadata.py [process-folder]`), which rebuilds the box data from the diagrams.
+
 ### Step 4 — Apply Group HN Rules (per folder)
 
 #### HN-1 Check
@@ -179,6 +185,7 @@ Apply the following auto-fixes in order before generating the report. Log each f
 | HX-3 | Rebuild the breadcrumb from the parent map computed in Step 1 and update `main.md` |
 | HX-4 | If the sub-folder exists under a different ordinal, update the comment path; otherwise remove the stale comment |
 | HX-5 | Re-generate the `## Full Hierarchy Tree` table in `hierarchy-index.md` using the filesystem walk |
+| HX-6 | Run `hierarchy-management` build/refresh (`build_metadata.py [process-folder]`) to rebuild box data from the diagrams |
 | HN-4 | Update the `**Level**: [N]` field in `main.md` to the computed depth value |
 
 Fixes for structural ERROR-severity rules (HV-*, HN-1/2/3) are **not** auto-applied — they require human review. Report them with explicit remediation instructions instead. HX-1 and HX-2 auto-fixes (relative path reconstruction only) are safe to apply automatically because they do not alter hierarchy structure.
@@ -294,6 +301,7 @@ Hierarchy Validation — [scope path]
 | HX-3 | Breadcrumb Path Integrity | ✅/⚠️ | [n] |
 | HX-4 | Decomposition Comment Matches Folder | ✅/⚠️ | [n] |
 | HX-5 | Hierarchy Index Currency | ✅/⚠️ | [n] |
+| HX-6 | Box Boundary Consistency | ✅/❌ | [n] |
 
 ### Group HN — Naming and Structure
 
@@ -355,6 +363,7 @@ This enables fast validation after making changes to a single sub-tree without r
 | HX-3 | Rebuild the breadcrumb using `hierarchy-management` cross-reference rebuild, or run `--fix` |
 | HX-4 | Update the `%% decomposed:` comment path to the current sub-folder name, or remove if the decomposition was rolled back |
 | HX-5 | Run `hierarchy-management` to regenerate `hierarchy-index.md`, or run `--fix` |
+| HX-6 | Run `hierarchy-management` build/refresh (`build_metadata.py [process-folder]`) so the box data matches the diagrams; if the diagram is wrong, fix the `box ... end` block first |
 | HN-1 | Rename the folder to conform to `^\d{2}-[A-Za-z][A-Za-z0-9]*Boundary$` and update all references |
 | HN-2 | Create the missing `collaboration.md` or `main.md` using `hierarchy-management` templates |
 | HN-3 | Renumber sub-folders to eliminate ordinal conflicts (assign unique two-digit prefixes in order) and update all references |

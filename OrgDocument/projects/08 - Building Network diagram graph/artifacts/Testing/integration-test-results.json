@@ -1,0 +1,483 @@
+{
+  "generated_at": "2026-12-10T18:25:00Z",
+  "suite_passed": true,
+  "passed": 95,
+  "total": 95,
+  "checks": [
+    {
+      "check": "structure: change-impact-analysis",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "check": "structure: change-management",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "check": "structure: diagram-generatecollaboration",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "check": "structure: documentation-automation",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "check": "structure: domain-alignentities",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "check": "structure: domain-extractconcepts",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "check": "structure: domain-proposenewconcepts",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "check": "structure: edps-compliance",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "check": "structure: edps-skill-navigator",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "check": "structure: edps-workflow-orchestrator",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "check": "structure: github-issue-create-update",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "check": "structure: github-issue-sync-status",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "check": "structure: goals-extract",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "check": "structure: hierarchy-management",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "check": "structure: hierarchy-validation",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "check": "structure: integration-testing",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "check": "structure: migration-tools",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "check": "structure: model-integration",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "check": "structure: model-validatealignment",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "check": "structure: orgmodel-update",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "check": "structure: plan-buildschedule",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "check": "structure: plan-derivetasks",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "check": "structure: plan-estimateeffort",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "check": "structure: process-findtopandupdate",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "check": "structure: process-merge",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "check": "structure: process-scopemin",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "check": "structure: process-w5h",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "check": "structure: project-document-management",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "check": "structure: project-planning-tracking",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "check": "structure: project-status-reporting",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "check": "structure: requirements-ingest",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "check": "structure: requirements-merge",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "check": "structure: requirements-sanitize",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "check": "structure: screen-assembledocument",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "check": "structure: screen-discussfeedback",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "check": "structure: screen-generateflow",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "check": "structure: screen-generateinventory",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "check": "structure: screen-generatelayout",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "check": "structure: screen-generatemockup",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "check": "structure: skill-creator",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "check": "structure: ui-generatemodel",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "check": "structure: usecase-generatemodel",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "check": "catalogue: change-impact-analysis",
+      "passed": true,
+      "detail": "S22"
+    },
+    {
+      "check": "catalogue: change-management",
+      "passed": true,
+      "detail": "S21"
+    },
+    {
+      "check": "catalogue: diagram-generatecollaboration",
+      "passed": true,
+      "detail": "S09"
+    },
+    {
+      "check": "catalogue: documentation-automation",
+      "passed": true,
+      "detail": "S11"
+    },
+    {
+      "check": "catalogue: domain-alignentities",
+      "passed": true,
+      "detail": "S07"
+    },
+    {
+      "check": "catalogue: domain-extractconcepts",
+      "passed": true,
+      "detail": "S06"
+    },
+    {
+      "check": "catalogue: domain-proposenewconcepts",
+      "passed": true,
+      "detail": "S08"
+    },
+    {
+      "check": "catalogue: edps-compliance",
+      "passed": true,
+      "detail": "S13"
+    },
+    {
+      "check": "catalogue: edps-skill-navigator",
+      "passed": true,
+      "detail": "S30"
+    },
+    {
+      "check": "catalogue: edps-workflow-orchestrator",
+      "passed": true,
+      "detail": "S31"
+    },
+    {
+      "check": "catalogue: github-issue-create-update",
+      "passed": true,
+      "detail": "S28"
+    },
+    {
+      "check": "catalogue: github-issue-sync-status",
+      "passed": true,
+      "detail": "S29"
+    },
+    {
+      "check": "catalogue: goals-extract",
+      "passed": true,
+      "detail": "S03"
+    },
+    {
+      "check": "catalogue: hierarchy-management",
+      "passed": true,
+      "detail": "S10"
+    },
+    {
+      "check": "catalogue: hierarchy-validation",
+      "passed": true,
+      "detail": "S12"
+    },
+    {
+      "check": "catalogue: integration-testing",
+      "passed": true,
+      "detail": "S27"
+    },
+    {
+      "check": "catalogue: migration-tools",
+      "passed": true,
+      "detail": "S14"
+    },
+    {
+      "check": "catalogue: model-integration",
+      "passed": true,
+      "detail": "S25"
+    },
+    {
+      "check": "catalogue: model-validatealignment",
+      "passed": true,
+      "detail": "S39"
+    },
+    {
+      "check": "catalogue: orgmodel-update",
+      "passed": true,
+      "detail": "S26"
+    },
+    {
+      "check": "catalogue: plan-buildschedule",
+      "passed": true,
+      "detail": "S17"
+    },
+    {
+      "check": "catalogue: plan-derivetasks",
+      "passed": true,
+      "detail": "S15"
+    },
+    {
+      "check": "catalogue: plan-estimateeffort",
+      "passed": true,
+      "detail": "S16"
+    },
+    {
+      "check": "catalogue: process-findtopandupdate",
+      "passed": true,
+      "detail": "S24"
+    },
+    {
+      "check": "catalogue: process-merge",
+      "passed": true,
+      "detail": "S23"
+    },
+    {
+      "check": "catalogue: process-scopemin",
+      "passed": true,
+      "detail": "S05"
+    },
+    {
+      "check": "catalogue: process-w5h",
+      "passed": true,
+      "detail": "S04"
+    },
+    {
+      "check": "catalogue: project-document-management",
+      "passed": true,
+      "detail": "S18"
+    },
+    {
+      "check": "catalogue: project-planning-tracking",
+      "passed": true,
+      "detail": "S19"
+    },
+    {
+      "check": "catalogue: project-status-reporting",
+      "passed": true,
+      "detail": "S20"
+    },
+    {
+      "check": "catalogue: requirements-ingest",
+      "passed": true,
+      "detail": "S01"
+    },
+    {
+      "check": "catalogue: requirements-merge",
+      "passed": true,
+      "detail": "S02"
+    },
+    {
+      "check": "catalogue: requirements-sanitize",
+      "passed": true,
+      "detail": "S00"
+    },
+    {
+      "check": "catalogue: screen-assembledocument",
+      "passed": true,
+      "detail": "S37"
+    },
+    {
+      "check": "catalogue: screen-discussfeedback",
+      "passed": true,
+      "detail": "S38"
+    },
+    {
+      "check": "catalogue: screen-generateflow",
+      "passed": true,
+      "detail": "S36"
+    },
+    {
+      "check": "catalogue: screen-generateinventory",
+      "passed": true,
+      "detail": "S33"
+    },
+    {
+      "check": "catalogue: screen-generatelayout",
+      "passed": true,
+      "detail": "S34"
+    },
+    {
+      "check": "catalogue: screen-generatemockup",
+      "passed": true,
+      "detail": "S35"
+    },
+    {
+      "check": "catalogue: skill-creator",
+      "passed": true,
+      "detail": "S41"
+    },
+    {
+      "check": "catalogue: ui-generatemodel",
+      "passed": true,
+      "detail": "S40"
+    },
+    {
+      "check": "catalogue: usecase-generatemodel",
+      "passed": true,
+      "detail": "S32"
+    },
+    {
+      "check": "gate definitions (run_gate.py --lint)",
+      "passed": true,
+      "detail": "42/42 gates clean"
+    },
+    {
+      "check": "tests: edps-workflow-orchestrator/scripts/test_run_gate.py",
+      "passed": true,
+      "detail": "Ran 30 tests in 0.020s | OK"
+    },
+    {
+      "check": "tests: github-issue-sync-status/test_task_formats.py",
+      "passed": true,
+      "detail": "Ran 6 tests in 0.002s | OK"
+    },
+    {
+      "check": "tests: hierarchy-management/scripts/test_build_metadata.py",
+      "passed": true,
+      "detail": "Ran 11 tests in 0.014s | OK"
+    },
+    {
+      "check": "tests: hierarchy-management/scripts/test_metadata_schema.py",
+      "passed": true,
+      "detail": "Ran 12 tests in 0.002s | OK"
+    },
+    {
+      "check": "tests: hierarchy-validation/scripts/test_check_box_boundaries.py",
+      "passed": true,
+      "detail": "Ran 6 tests in 0.009s | OK"
+    },
+    {
+      "check": "tests: model-validatealignment/scripts/test_alignment_contract.py",
+      "passed": true,
+      "detail": "Ran 8 tests in 0.000s | OK"
+    },
+    {
+      "check": "tests: model-validatealignment/scripts/test_alignment_loader.py",
+      "passed": true,
+      "detail": "Ran 25 tests in 0.119s | OK"
+    },
+    {
+      "check": "tests: model-validatealignment/scripts/test_alignment_report.py",
+      "passed": true,
+      "detail": "Ran 10 tests in 0.002s | OK"
+    },
+    {
+      "check": "tests: screen-generatemockup/scripts/test_prototype_contract.py",
+      "passed": true,
+      "detail": "Ran 7 tests in 0.004s | OK"
+    },
+    {
+      "check": "fixtures: model-validatealignment/run_fixtures.py",
+      "passed": true,
+      "detail": "All 5 fixtures: generated status and findings match expected-report.json."
+    }
+  ]
+}

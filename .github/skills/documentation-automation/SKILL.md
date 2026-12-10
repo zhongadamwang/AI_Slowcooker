@@ -32,7 +32,7 @@ Generate `main.md`, `process.md`, `collaboration.md`, and `domain-model.md` for 
 
 **Ordering rule**: Within a single process:
 - `documentation-automation` always runs **after** `hierarchy-management` decomposition.
-- `orgmodel-update` runs from project analysis outputs. If both skills target the same folder, **`documentation-automation` takes precedence** for the four shared files. `orgmodel-update` detects this via `hierarchy-metadata.json` and writes to `pending-orgmodel-updates.md` instead of overwriting.
+- `orgmodel-update` runs from project analysis outputs. If both skills target the same folder, **`documentation-automation` takes precedence** for the four shared files. `orgmodel-update` detects this (a boundary folder, or a decomposition recorded in `hierarchy-metadata.json`) and writes to `pending-orgmodel-updates.md` instead of overwriting.
 - `documentation-automation` does **not** generate `vocabulary.md` or `test-case-list.md`; those are owned by `orgmodel-update`.
 
 ## Inputs
@@ -59,7 +59,7 @@ Apply the shared [Mermaid generation rules](../diagram-generatecollaboration/SKI
 
 ### 1. Determine Hierarchy Level and Process Name
 
-1. If `hierarchy-metadata.json` exists, read `level` and `process_name` from the current node entry.
+1. If the process root has `hierarchy-metadata.json`: at the root, use `root_process.name` and Level 0; in a boundary folder, find the node whose `folder` is this folder's path and use its `label` as the process name and its `level` + 1 as the level.
 2. Otherwise, count the number of `[NN]-[Name]Boundary/` ancestor folders from the root:
    - 0 ancestors = Level 0
    - 1 ancestor = Level 1, etc.
@@ -271,6 +271,17 @@ classDiagram
 - Infer PascalCase properties and methods from message labels (e.g., "Submit Order" → `OrderId: String`, `SubmitOrder()`).
 - Infer relationships from directional message arrows: `->>` becomes `-->` association; `-->>` becomes `..>` dependency.
 
+### 7. Refresh `hierarchy-metadata.json`
+
+After writing or annotating any `collaboration.md`, run `hierarchy-management`'s build/refresh operation on the process root so the metadata records the participants, stereotypes and boxes just written (PRJ-08 gap G-03):
+
+```bash
+python3 .github/skills/hierarchy-management/scripts/build_metadata.py "[process-folder]"
+python3 .github/skills/hierarchy-management/scripts/build_metadata.py --index OrgDocument/orgModel
+```
+
+`[process-folder]` is the process root (the folder under `OrgDocument/orgModel/`), not the boundary folder. Report any warnings it prints, for example a boundary folder it cannot link to a participant.
+
 ---
 
 ## Level Content Guide
@@ -304,7 +315,7 @@ To override the default templates for an organization:
 |-------|-------------|
 | `hierarchy-management` | Creates folder structure and hierarchy-metadata.json; documentation-automation populates file content |
 | `diagram-generatecollaboration` | Validates EDPS boundary rules used in Step 5; apply its stereotype classification rules when adding annotations |
-| `orgmodel-update` | **Downstream / lower precedence for shared files**. Consumes completed per-node docs to update root-level OrgModel analysis. Must be run after `documentation-automation` completes for hierarchy-managed folders. When `hierarchy-metadata.json` is present, `orgmodel-update` defers to this skill for `main.md`, `process.md`, `collaboration.md`, `domain-model.md` and writes proposed changes to `pending-orgmodel-updates.md` instead. See `orgmodel-update/SKILL.md §Scope and Pipeline Position` for details. |
+| `orgmodel-update` | **Downstream / lower precedence for shared files**. Consumes completed per-node docs to update root-level OrgModel analysis. Must be run after `documentation-automation` completes for hierarchy-managed folders. When the folder is hierarchy-managed (a boundary folder, or a decomposition recorded in `hierarchy-metadata.json`), `orgmodel-update` defers to this skill for `main.md`, `process.md`, `collaboration.md`, `domain-model.md` and writes proposed changes to `pending-orgmodel-updates.md` instead. See `orgmodel-update/SKILL.md §Scope and Pipeline Position` for details. |
 
 ---
 
