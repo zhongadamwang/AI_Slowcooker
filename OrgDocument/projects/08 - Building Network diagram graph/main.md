@@ -7,7 +7,7 @@ Build standalone software that creates and displays network diagram graphs (node
 
 **Archetype**: standard  
 **Collaboration Mode**: Solo  
-**Status**: In Progress — started 2026-12-10; Phase 1 done  
+**Status**: In Progress — started 2026-12-10; Phase 1 and T06 done  
 **Created**: 2026-12-09  
 
 ## Structure
@@ -32,6 +32,6 @@ See [goals.md](artifacts/Analysis/goals.md) — 8 success criteria (SC-001 to SC
 See [project-plan.md](project-plan.md): started 2026-12-10; planned finish 2027-02-15 including buffer (one person, holidays not deducted)
 
 ---
-**Project Status**: In Progress — started 2026-12-10; Phase 1 done  
+**Project Status**: In Progress — started 2026-12-10; Phase 1 and T06 done  
 **Last Updated**: 2026-12-10  
-**Next Steps**: T06 and T08 — design the map data format and the map interaction and look (Phase 1 and M2 completed 2026-12-10)
+**Next Steps**: T08 — design the map interaction and look, then review the mockup at M3 (Phase 1, M2 and T06 completed 2026-12-10)
