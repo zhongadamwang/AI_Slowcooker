@@ -4,8 +4,8 @@
 **Last Updated**: 2026-12-10
 **Total Tasks**: 16
 **Completed**: 6
-**In Progress**: 0
-**Not Started**: 10
+**In Progress**: 1
+**Not Started**: 9
 **Blocked**: 0
 
 ## Summary Dashboard
@@ -31,7 +31,7 @@ Progress: [████████░░░░░░░░░░░░░░] 3
 | [T05](T05-generate-metadata-for-existing-orgmodel-processes.md) | Generate Metadata for Existing orgModel Processes | 1 | P0 | 2.48 | ✅ Completed | 2026-12-21 → 2026-12-23 | T03 |
 | [T06](T06-design-the-map-data-format.md) | Design the Map Data Format | 2 | P0 | 1.67 | ✅ Completed | 2026-12-29 → 2026-12-30 | T01, T02 |
 | [T07](T07-build-the-map-data-builder.md) | Build the Map Data Builder | 2 | P0 | 3.33 | ⬜ Not Started | 2027-01-05 → 2027-01-11 | T05, T06 |
-| [T08](T08-design-the-map-interaction-and-look.md) | Design the Map Interaction and Look | 2 | P0 | 4.0 | ⬜ Not Started | 2026-12-30 → 2027-01-05 | T01 |
+| [T08](T08-design-the-map-interaction-and-look.md) | Design the Map Interaction and Look | 2 | P0 | 4.0 | 🔄 In Progress | 2026-12-30 → 2027-01-05 | T01 |
 | [T09](T09-build-page-shell-and-hierarchy-view.md) | Build Page Shell and Hierarchy View | 3 | P0 | 2.25 | ⬜ Not Started | 2027-01-18 → 2027-01-20 | T07, T08 |
 | [T10](T10-build-the-relationship-view.md) | Build the Relationship View | 3 | P0 | 4.95 | ⬜ Not Started | 2027-01-11 → 2027-01-18 | T07, T08 |
 | [T11](T11-build-focus-and-exploration.md) | Build Focus and Exploration | 3 | P0 | 4.11 | ⬜ Not Started | 2027-01-20 → 2027-01-26 | T09, T10 |
@@ -43,7 +43,7 @@ Progress: [████████░░░░░░░░░░░░░░] 3
 
 ## Progress Against Schedule
 
-- **Status**: Started 2026-12-10. Phase 1 (T01–T05) and T06 completed 2026-12-10; M2 reached (planned 2026-12-29). Next: T08 (map interaction and look), which with T06 closes M3, the mockup review; then T07 (map data builder).
+- **Status**: Started 2026-12-10. Phase 1 (T01–T05) and T06 completed 2026-12-10; M2 reached (planned 2026-12-29). T08 in progress: design notes and clickable mockup ready; waiting for the project owner's M3 walkthrough (feedback log: artifacts/Documentation/map-design-feedback.md). Then T07 (map data builder).
 - **Planned duration**: 43.38 working days + 4.09 buffer = 47.47 for one person ([project-schedule.md](../artifacts/Analysis/project-schedule.md)).
 - **Critical path**: T02 → T03 → T05 → T07 → T10 → T11 → T12 → T13 → T15 — 28.34 working days with unlimited parallel work; with one person every task is critical, so any slip moves the finish.
 - **Forecast completion**: 2027-02-09 (2027-02-15 with buffer), as planned. The schedule is not re-forecast for one early task; holidays are not deducted.

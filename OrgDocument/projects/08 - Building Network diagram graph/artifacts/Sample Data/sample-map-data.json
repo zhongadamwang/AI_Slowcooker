@@ -1,0 +1,1162 @@
+{
+  "format": "org-model-map",
+  "format_version": "1.0",
+  "generated_at": "2026-12-10T12:00:00Z",
+  "sources": [
+    {
+      "path": "OrgDocument/orgModel/01 - Order Fulfilment/01-OrderHandlingBoundary/01-PricingBoundary/domain-model.md",
+      "kind": "domain-model",
+      "process": "order-fulfilment",
+      "last_updated": null
+    },
+    {
+      "path": "OrgDocument/orgModel/01 - Order Fulfilment/01-OrderHandlingBoundary/domain-model.md",
+      "kind": "domain-model",
+      "process": "order-fulfilment",
+      "last_updated": null
+    },
+    {
+      "path": "OrgDocument/orgModel/01 - Order Fulfilment/02-WarehouseBoundary/domain-model.md",
+      "kind": "domain-model",
+      "process": "order-fulfilment",
+      "last_updated": null
+    },
+    {
+      "path": "OrgDocument/orgModel/01 - Order Fulfilment/domain-model.md",
+      "kind": "domain-model",
+      "process": "order-fulfilment",
+      "last_updated": null
+    },
+    {
+      "path": "OrgDocument/orgModel/01 - Order Fulfilment/hierarchy-metadata.json",
+      "kind": "hierarchy-metadata",
+      "process": "order-fulfilment",
+      "last_updated": "2026-12-10T09:00:00Z"
+    },
+    {
+      "path": "OrgDocument/orgModel/02 - Customer Support/01-EscalationsBoundary/domain-model.md",
+      "kind": "domain-model",
+      "process": "customer-support",
+      "last_updated": null
+    },
+    {
+      "path": "OrgDocument/orgModel/02 - Customer Support/domain-model.md",
+      "kind": "domain-model",
+      "process": "customer-support",
+      "last_updated": null
+    },
+    {
+      "path": "OrgDocument/orgModel/02 - Customer Support/hierarchy-metadata.json",
+      "kind": "hierarchy-metadata",
+      "process": "customer-support",
+      "last_updated": "2026-12-10T09:00:00Z"
+    },
+    {
+      "path": "OrgDocument/orgModel/03 - Finance/domain-model.md",
+      "kind": "domain-model",
+      "process": "finance",
+      "last_updated": null
+    },
+    {
+      "path": "OrgDocument/orgModel/03 - Finance/hierarchy-metadata.json",
+      "kind": "hierarchy-metadata",
+      "process": "finance",
+      "last_updated": "2026-12-10T09:00:00Z"
+    },
+    {
+      "path": "OrgDocument/orgModel/hierarchy-index.json",
+      "kind": "index",
+      "process": null,
+      "last_updated": null
+    }
+  ],
+  "models": [
+    {
+      "id": "customer-support",
+      "name": "Customer Support",
+      "process": "customer-support",
+      "level": 0,
+      "parent": null,
+      "children": [
+        "customer-support/Escalations"
+      ],
+      "boundary": null,
+      "diagram": "OrgDocument/orgModel/02 - Customer Support/collaboration.md",
+      "domain_model": "OrgDocument/orgModel/02 - Customer Support/domain-model.md",
+      "boundaries": [
+        "customer-support#Help Centre",
+        "customer-support#Service Desk"
+      ],
+      "entities": [
+        "customer-support/Ticket",
+        "customer-support/Article",
+        "customer-support/AgentQueue"
+      ],
+      "linked_models": [
+        "customer-support/Escalations"
+      ]
+    },
+    {
+      "id": "customer-support/Escalations",
+      "name": "Escalations",
+      "process": "customer-support",
+      "level": 1,
+      "parent": "customer-support",
+      "children": [],
+      "boundary": "customer-support#Service Desk",
+      "diagram": "OrgDocument/orgModel/02 - Customer Support/01-EscalationsBoundary/collaboration.md",
+      "domain_model": "OrgDocument/orgModel/02 - Customer Support/01-EscalationsBoundary/domain-model.md",
+      "boundaries": [
+        "customer-support/Escalations#Escalation Board"
+      ],
+      "entities": [
+        "customer-support/Escalation",
+        "customer-support/SlaTimer"
+      ],
+      "linked_models": [
+        "customer-support"
+      ]
+    },
+    {
+      "id": "finance",
+      "name": "Finance",
+      "process": "finance",
+      "level": 0,
+      "parent": null,
+      "children": [],
+      "boundary": null,
+      "diagram": "OrgDocument/orgModel/03 - Finance/collaboration.md",
+      "domain_model": "OrgDocument/orgModel/03 - Finance/domain-model.md",
+      "boundaries": [
+        "finance#Ledger"
+      ],
+      "entities": [
+        "finance/JournalEntry",
+        "finance/Account"
+      ],
+      "linked_models": []
+    },
+    {
+      "id": "order-fulfilment",
+      "name": "Order Fulfilment",
+      "process": "order-fulfilment",
+      "level": 0,
+      "parent": null,
+      "children": [
+        "order-fulfilment/Orders",
+        "order-fulfilment/Warehouse"
+      ],
+      "boundary": null,
+      "diagram": "OrgDocument/orgModel/01 - Order Fulfilment/collaboration.md",
+      "domain_model": "OrgDocument/orgModel/01 - Order Fulfilment/domain-model.md",
+      "boundaries": [
+        "order-fulfilment#Storefront",
+        "order-fulfilment#Fulfilment Centre",
+        "order-fulfilment#Payments"
+      ],
+      "entities": [
+        "order-fulfilment/Basket",
+        "order-fulfilment/OrderStore",
+        "order-fulfilment/Shipment",
+        "order-fulfilment/PaymentRecord",
+        "order-fulfilment/AuditLog"
+      ],
+      "linked_models": [
+        "order-fulfilment/Orders",
+        "order-fulfilment/Pricing",
+        "order-fulfilment/Warehouse"
+      ]
+    },
+    {
+      "id": "order-fulfilment/Orders",
+      "name": "Order Handling",
+      "process": "order-fulfilment",
+      "level": 1,
+      "parent": "order-fulfilment",
+      "children": [
+        "order-fulfilment/Pricing"
+      ],
+      "boundary": "order-fulfilment#Storefront",
+      "diagram": "OrgDocument/orgModel/01 - Order Fulfilment/01-OrderHandlingBoundary/collaboration.md",
+      "domain_model": "OrgDocument/orgModel/01 - Order Fulfilment/01-OrderHandlingBoundary/domain-model.md",
+      "boundaries": [
+        "order-fulfilment/Orders#Order Intake",
+        "order-fulfilment/Orders#Validation"
+      ],
+      "entities": [
+        "order-fulfilment/OrderDraft",
+        "order-fulfilment/CheckResult"
+      ],
+      "linked_models": [
+        "order-fulfilment"
+      ]
+    },
+    {
+      "id": "order-fulfilment/Pricing",
+      "name": "Pricing",
+      "process": "order-fulfilment",
+      "level": 2,
+      "parent": "order-fulfilment/Orders",
+      "children": [],
+      "boundary": "order-fulfilment/Orders#Order Intake",
+      "diagram": "OrgDocument/orgModel/01 - Order Fulfilment/01-OrderHandlingBoundary/01-PricingBoundary/collaboration.md",
+      "domain_model": "OrgDocument/orgModel/01 - Order Fulfilment/01-OrderHandlingBoundary/01-PricingBoundary/domain-model.md",
+      "boundaries": [
+        "order-fulfilment/Pricing#Price Rules"
+      ],
+      "entities": [
+        "order-fulfilment/Rules",
+        "order-fulfilment/Discount"
+      ],
+      "linked_models": [
+        "order-fulfilment"
+      ]
+    },
+    {
+      "id": "order-fulfilment/Warehouse",
+      "name": "Warehouse",
+      "process": "order-fulfilment",
+      "level": 1,
+      "parent": "order-fulfilment",
+      "children": [],
+      "boundary": "order-fulfilment#Fulfilment Centre",
+      "diagram": "OrgDocument/orgModel/01 - Order Fulfilment/02-WarehouseBoundary/collaboration.md",
+      "domain_model": "OrgDocument/orgModel/01 - Order Fulfilment/02-WarehouseBoundary/domain-model.md",
+      "boundaries": [
+        "order-fulfilment/Warehouse#Stock",
+        "order-fulfilment/Warehouse#Dispatch"
+      ],
+      "entities": [
+        "order-fulfilment/StockItem",
+        "order-fulfilment/Bin",
+        "order-fulfilment/Parcel"
+      ],
+      "linked_models": [
+        "order-fulfilment"
+      ]
+    }
+  ],
+  "levels": [
+    {
+      "level": 0,
+      "models": [
+        "customer-support",
+        "finance",
+        "order-fulfilment"
+      ]
+    },
+    {
+      "level": 1,
+      "models": [
+        "customer-support/Escalations",
+        "order-fulfilment/Orders",
+        "order-fulfilment/Warehouse"
+      ]
+    },
+    {
+      "level": 2,
+      "models": [
+        "order-fulfilment/Pricing"
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "id": "customer-support#Help Centre",
+      "model": "customer-support",
+      "label": "Help Centre",
+      "color": null,
+      "entities": [
+        "customer-support/Article",
+        "customer-support/Ticket"
+      ],
+      "participant_count": 3
+    },
+    {
+      "id": "customer-support#Service Desk",
+      "model": "customer-support",
+      "label": "Service Desk",
+      "color": null,
+      "entities": [
+        "customer-support/AgentQueue"
+      ],
+      "participant_count": 3
+    },
+    {
+      "id": "customer-support/Escalations#Escalation Board",
+      "model": "customer-support/Escalations",
+      "label": "Escalation Board",
+      "color": null,
+      "entities": [
+        "customer-support/Escalation",
+        "customer-support/SlaTimer"
+      ],
+      "participant_count": 3
+    },
+    {
+      "id": "finance#Ledger",
+      "model": "finance",
+      "label": "Ledger",
+      "color": null,
+      "entities": [
+        "finance/Account",
+        "finance/JournalEntry"
+      ],
+      "participant_count": 3
+    },
+    {
+      "id": "order-fulfilment#Fulfilment Centre",
+      "model": "order-fulfilment",
+      "label": "Fulfilment Centre",
+      "color": null,
+      "entities": [
+        "order-fulfilment/Shipment"
+      ],
+      "participant_count": 3
+    },
+    {
+      "id": "order-fulfilment#Payments",
+      "model": "order-fulfilment",
+      "label": "Payments",
+      "color": null,
+      "entities": [
+        "order-fulfilment/PaymentRecord"
+      ],
+      "participant_count": 2
+    },
+    {
+      "id": "order-fulfilment#Storefront",
+      "model": "order-fulfilment",
+      "label": "Storefront",
+      "color": "rgb(235, 245, 255)",
+      "entities": [
+        "order-fulfilment/Basket",
+        "order-fulfilment/OrderStore"
+      ],
+      "participant_count": 4
+    },
+    {
+      "id": "order-fulfilment/Orders#Order Intake",
+      "model": "order-fulfilment/Orders",
+      "label": "Order Intake",
+      "color": null,
+      "entities": [
+        "order-fulfilment/OrderDraft"
+      ],
+      "participant_count": 3
+    },
+    {
+      "id": "order-fulfilment/Orders#Validation",
+      "model": "order-fulfilment/Orders",
+      "label": "Validation",
+      "color": null,
+      "entities": [
+        "order-fulfilment/CheckResult"
+      ],
+      "participant_count": 2
+    },
+    {
+      "id": "order-fulfilment/Pricing#Price Rules",
+      "model": "order-fulfilment/Pricing",
+      "label": "Price Rules",
+      "color": null,
+      "entities": [
+        "order-fulfilment/Discount",
+        "order-fulfilment/Rules"
+      ],
+      "participant_count": 3
+    },
+    {
+      "id": "order-fulfilment/Warehouse#Dispatch",
+      "model": "order-fulfilment/Warehouse",
+      "label": "Dispatch",
+      "color": null,
+      "entities": [
+        "order-fulfilment/Parcel"
+      ],
+      "participant_count": 2
+    },
+    {
+      "id": "order-fulfilment/Warehouse#Stock",
+      "model": "order-fulfilment/Warehouse",
+      "label": "Stock",
+      "color": null,
+      "entities": [
+        "order-fulfilment/Bin",
+        "order-fulfilment/StockItem"
+      ],
+      "participant_count": 3
+    }
+  ],
+  "entities": [
+    {
+      "id": "customer-support/AgentQueue",
+      "model": "customer-support",
+      "boundary": "customer-support#Service Desk",
+      "name": "Agent Queue",
+      "participant": "AgentQueue",
+      "class": "Queue",
+      "class_source": "OrgDocument/orgModel/02 - Customer Support/domain-model.md",
+      "properties": [
+        {
+          "name": "queue_name",
+          "type": "String",
+          "visibility": "public",
+          "description": null
+        },
+        {
+          "name": "waiting",
+          "type": "Integer",
+          "visibility": "public",
+          "description": null
+        }
+      ],
+      "operations": [
+        "assign()"
+      ]
+    },
+    {
+      "id": "customer-support/Article",
+      "model": "customer-support",
+      "boundary": "customer-support#Help Centre",
+      "name": "Knowledge Article",
+      "participant": "Article",
+      "class": "Article",
+      "class_source": "OrgDocument/orgModel/02 - Customer Support/domain-model.md",
+      "properties": [
+        {
+          "name": "article_id",
+          "type": "String",
+          "visibility": "public",
+          "description": null
+        },
+        {
+          "name": "title",
+          "type": "String",
+          "visibility": "public",
+          "description": null
+        },
+        {
+          "name": "views",
+          "type": "Integer",
+          "visibility": "public",
+          "description": null
+        }
+      ],
+      "operations": []
+    },
+    {
+      "id": "customer-support/Escalation",
+      "model": "customer-support/Escalations",
+      "boundary": "customer-support/Escalations#Escalation Board",
+      "name": "Escalation",
+      "participant": "Escalation",
+      "class": "Escalation",
+      "class_source": "OrgDocument/orgModel/02 - Customer Support/01-EscalationsBoundary/domain-model.md",
+      "properties": [
+        {
+          "name": "level",
+          "type": "Integer",
+          "visibility": "public",
+          "description": null
+        },
+        {
+          "name": "owner",
+          "type": "String",
+          "visibility": "public",
+          "description": null
+        },
+        {
+          "name": "due_by",
+          "type": "Date",
+          "visibility": "public",
+          "description": null
+        }
+      ],
+      "operations": [
+        "raise()"
+      ]
+    },
+    {
+      "id": "customer-support/SlaTimer",
+      "model": "customer-support/Escalations",
+      "boundary": "customer-support/Escalations#Escalation Board",
+      "name": "SLA Timer",
+      "participant": "SlaTimer",
+      "class": null,
+      "class_source": null,
+      "properties": [],
+      "operations": []
+    },
+    {
+      "id": "customer-support/Ticket",
+      "model": "customer-support",
+      "boundary": "customer-support#Help Centre",
+      "name": "Ticket",
+      "participant": "Ticket",
+      "class": "Ticket",
+      "class_source": "OrgDocument/orgModel/02 - Customer Support/domain-model.md",
+      "properties": [
+        {
+          "name": "ticket_id",
+          "type": "String",
+          "visibility": "public",
+          "description": null
+        },
+        {
+          "name": "subject",
+          "type": "String",
+          "visibility": "public",
+          "description": null
+        },
+        {
+          "name": "priority",
+          "type": "Priority",
+          "visibility": "public",
+          "description": null
+        },
+        {
+          "name": "opened_on",
+          "type": "Date",
+          "visibility": "public",
+          "description": null
+        }
+      ],
+      "operations": [
+        "resolve()"
+      ]
+    },
+    {
+      "id": "finance/Account",
+      "model": "finance",
+      "boundary": "finance#Ledger",
+      "name": "Account",
+      "participant": "Account",
+      "class": "Account",
+      "class_source": "OrgDocument/orgModel/03 - Finance/domain-model.md",
+      "properties": [
+        {
+          "name": "account_no",
+          "type": "String",
+          "visibility": "public",
+          "description": null
+        },
+        {
+          "name": "name",
+          "type": "String",
+          "visibility": "public",
+          "description": null
+        },
+        {
+          "name": "balance",
+          "type": "Money",
+          "visibility": "public",
+          "description": null
+        }
+      ],
+      "operations": []
+    },
+    {
+      "id": "finance/JournalEntry",
+      "model": "finance",
+      "boundary": "finance#Ledger",
+      "name": "Journal Entry",
+      "participant": "JournalEntry",
+      "class": "JournalEntry",
+      "class_source": "OrgDocument/orgModel/03 - Finance/domain-model.md",
+      "properties": [
+        {
+          "name": "entry_id",
+          "type": "String",
+          "visibility": "public",
+          "description": null
+        },
+        {
+          "name": "amount",
+          "type": "Money",
+          "visibility": "public",
+          "description": null
+        },
+        {
+          "name": "posted_on",
+          "type": "Date",
+          "visibility": "public",
+          "description": null
+        }
+      ],
+      "operations": [
+        "post()"
+      ]
+    },
+    {
+      "id": "order-fulfilment/AuditLog",
+      "model": "order-fulfilment",
+      "boundary": null,
+      "name": "Audit Log",
+      "participant": "AuditLog",
+      "class": null,
+      "class_source": null,
+      "properties": [],
+      "operations": []
+    },
+    {
+      "id": "order-fulfilment/Basket",
+      "model": "order-fulfilment",
+      "boundary": "order-fulfilment#Storefront",
+      "name": "Basket",
+      "participant": "Basket",
+      "class": "Basket",
+      "class_source": "OrgDocument/orgModel/01 - Order Fulfilment/domain-model.md",
+      "properties": [
+        {
+          "name": "basket_id",
+          "type": "String",
+          "visibility": "public",
+          "description": null
+        },
+        {
+          "name": "items",
+          "type": "Item[]",
+          "visibility": "public",
+          "description": null
+        },
+        {
+          "name": "total",
+          "type": "Money",
+          "visibility": "public",
+          "description": null
+        }
+      ],
+      "operations": [
+        "addItem()"
+      ]
+    },
+    {
+      "id": "order-fulfilment/Bin",
+      "model": "order-fulfilment/Warehouse",
+      "boundary": "order-fulfilment/Warehouse#Stock",
+      "name": "Storage Bin",
+      "participant": "Bin",
+      "class": "Bin",
+      "class_source": "OrgDocument/orgModel/01 - Order Fulfilment/02-WarehouseBoundary/domain-model.md",
+      "properties": [
+        {
+          "name": "bin_code",
+          "type": "String",
+          "visibility": "public",
+          "description": null
+        },
+        {
+          "name": "aisle",
+          "type": "String",
+          "visibility": "public",
+          "description": null
+        }
+      ],
+      "operations": []
+    },
+    {
+      "id": "order-fulfilment/CheckResult",
+      "model": "order-fulfilment/Orders",
+      "boundary": "order-fulfilment/Orders#Validation",
+      "name": "Check Result",
+      "participant": "CheckResult",
+      "class": "ValidationResult",
+      "class_source": "OrgDocument/orgModel/01 - Order Fulfilment/01-OrderHandlingBoundary/domain-model.md",
+      "properties": [
+        {
+          "name": "passed",
+          "type": "Boolean",
+          "visibility": "public",
+          "description": null
+        },
+        {
+          "name": "reasons",
+          "type": "String[]",
+          "visibility": "public",
+          "description": null
+        }
+      ],
+      "operations": []
+    },
+    {
+      "id": "order-fulfilment/Discount",
+      "model": "order-fulfilment/Pricing",
+      "boundary": "order-fulfilment/Pricing#Price Rules",
+      "name": "Discount",
+      "participant": "Discount",
+      "class": "Discount",
+      "class_source": "OrgDocument/orgModel/01 - Order Fulfilment/01-OrderHandlingBoundary/01-PricingBoundary/domain-model.md",
+      "properties": [
+        {
+          "name": "percent",
+          "type": "Decimal",
+          "visibility": "public",
+          "description": null
+        },
+        {
+          "name": "valid_until",
+          "type": "Date",
+          "visibility": "public",
+          "description": null
+        }
+      ],
+      "operations": []
+    },
+    {
+      "id": "order-fulfilment/OrderDraft",
+      "model": "order-fulfilment/Orders",
+      "boundary": "order-fulfilment/Orders#Order Intake",
+      "name": "Order Draft",
+      "participant": "OrderDraft",
+      "class": "OrderDraft",
+      "class_source": "OrgDocument/orgModel/01 - Order Fulfilment/01-OrderHandlingBoundary/domain-model.md",
+      "properties": [
+        {
+          "name": "draft_id",
+          "type": "String",
+          "visibility": "public",
+          "description": null
+        },
+        {
+          "name": "lines",
+          "type": "OrderLine[]",
+          "visibility": "public",
+          "description": null
+        }
+      ],
+      "operations": [
+        "submit()"
+      ]
+    },
+    {
+      "id": "order-fulfilment/OrderStore",
+      "model": "order-fulfilment",
+      "boundary": "order-fulfilment#Storefront",
+      "name": "Order Store",
+      "participant": "OrderStore",
+      "class": "Order",
+      "class_source": "OrgDocument/orgModel/01 - Order Fulfilment/domain-model.md",
+      "properties": [
+        {
+          "name": "order_id",
+          "type": "String",
+          "visibility": "public",
+          "description": null
+        },
+        {
+          "name": "status",
+          "type": "OrderStatus",
+          "visibility": "public",
+          "description": null
+        },
+        {
+          "name": "placed_on",
+          "type": "Date",
+          "visibility": "public",
+          "description": null
+        },
+        {
+          "name": "notes",
+          "type": "String",
+          "visibility": "private",
+          "description": null
+        }
+      ],
+      "operations": [
+        "place()",
+        "cancel()"
+      ]
+    },
+    {
+      "id": "order-fulfilment/Parcel",
+      "model": "order-fulfilment/Warehouse",
+      "boundary": "order-fulfilment/Warehouse#Dispatch",
+      "name": "Parcel",
+      "participant": "Parcel",
+      "class": "Parcel",
+      "class_source": "OrgDocument/orgModel/01 - Order Fulfilment/02-WarehouseBoundary/domain-model.md",
+      "properties": [
+        {
+          "name": "parcel_id",
+          "type": "String",
+          "visibility": "public",
+          "description": null
+        },
+        {
+          "name": "weight_kg",
+          "type": "Decimal",
+          "visibility": "public",
+          "description": null
+        }
+      ],
+      "operations": [
+        "label()"
+      ]
+    },
+    {
+      "id": "order-fulfilment/PaymentRecord",
+      "model": "order-fulfilment",
+      "boundary": "order-fulfilment#Payments",
+      "name": "Payment Record",
+      "participant": "PaymentRecord",
+      "class": "Payment",
+      "class_source": "OrgDocument/orgModel/01 - Order Fulfilment/domain-model.md",
+      "properties": [
+        {
+          "name": "payment_id",
+          "type": "String",
+          "visibility": "public",
+          "description": null
+        },
+        {
+          "name": "amount",
+          "type": "Money",
+          "visibility": "public",
+          "description": null
+        },
+        {
+          "name": "method",
+          "type": "PaymentMethod",
+          "visibility": "public",
+          "description": null
+        }
+      ],
+      "operations": [
+        "capture()"
+      ]
+    },
+    {
+      "id": "order-fulfilment/Rules",
+      "model": "order-fulfilment/Pricing",
+      "boundary": "order-fulfilment/Pricing#Price Rules",
+      "name": "Price Rules",
+      "participant": "Rules",
+      "class": "PriceRule",
+      "class_source": "OrgDocument/orgModel/01 - Order Fulfilment/01-OrderHandlingBoundary/01-PricingBoundary/domain-model.md",
+      "properties": [
+        {
+          "name": "rule_id",
+          "type": "String",
+          "visibility": "public",
+          "description": null
+        },
+        {
+          "name": "applies_to",
+          "type": "String",
+          "visibility": "public",
+          "description": null
+        },
+        {
+          "name": "priority",
+          "type": "Integer",
+          "visibility": "public",
+          "description": null
+        }
+      ],
+      "operations": []
+    },
+    {
+      "id": "order-fulfilment/Shipment",
+      "model": "order-fulfilment",
+      "boundary": "order-fulfilment#Fulfilment Centre",
+      "name": "Shipment",
+      "participant": "Shipment",
+      "class": "Shipment",
+      "class_source": "OrgDocument/orgModel/01 - Order Fulfilment/domain-model.md",
+      "properties": [
+        {
+          "name": "tracking_no",
+          "type": "String",
+          "visibility": "public",
+          "description": null
+        },
+        {
+          "name": "carrier",
+          "type": "String",
+          "visibility": "public",
+          "description": null
+        },
+        {
+          "name": "shipped_on",
+          "type": "Date",
+          "visibility": "public",
+          "description": null
+        }
+      ],
+      "operations": [
+        "dispatch()"
+      ]
+    },
+    {
+      "id": "order-fulfilment/StockItem",
+      "model": "order-fulfilment/Warehouse",
+      "boundary": "order-fulfilment/Warehouse#Stock",
+      "name": "Stock Item",
+      "participant": "StockItem",
+      "class": "StockItem",
+      "class_source": "OrgDocument/orgModel/01 - Order Fulfilment/02-WarehouseBoundary/domain-model.md",
+      "properties": [
+        {
+          "name": "sku",
+          "type": "String",
+          "visibility": "public",
+          "description": null
+        },
+        {
+          "name": "quantity",
+          "type": "Integer",
+          "visibility": "public",
+          "description": null
+        }
+      ],
+      "operations": [
+        "reserve()"
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "id": "customer-support/Escalations:Escalation->Ticket:1",
+      "model": "customer-support/Escalations",
+      "kind": "association",
+      "label": "raised from",
+      "source_class": "Escalation",
+      "target_class": "Ticket",
+      "source_cardinality": "*",
+      "target_cardinality": "1",
+      "source_entity": "customer-support/Escalation",
+      "target_entity": "customer-support/Ticket",
+      "cross_boundary": true,
+      "cross_model": true
+    },
+    {
+      "id": "customer-support:Ticket->Article:1",
+      "model": "customer-support",
+      "kind": "association",
+      "label": "resolved with",
+      "source_class": "Ticket",
+      "target_class": "Article",
+      "source_cardinality": "*",
+      "target_cardinality": "*",
+      "source_entity": "customer-support/Ticket",
+      "target_entity": "customer-support/Article",
+      "cross_boundary": false,
+      "cross_model": false
+    },
+    {
+      "id": "customer-support:Ticket->Customer:1",
+      "model": "customer-support",
+      "kind": "association",
+      "label": "raised by",
+      "source_class": "Ticket",
+      "target_class": "Customer",
+      "source_cardinality": "*",
+      "target_cardinality": "1",
+      "source_entity": "customer-support/Ticket",
+      "target_entity": null,
+      "cross_boundary": false,
+      "cross_model": false
+    },
+    {
+      "id": "customer-support:Ticket->Queue:1",
+      "model": "customer-support",
+      "kind": "association",
+      "label": "routed to",
+      "source_class": "Ticket",
+      "target_class": "Queue",
+      "source_cardinality": "*",
+      "target_cardinality": "1",
+      "source_entity": "customer-support/Ticket",
+      "target_entity": "customer-support/AgentQueue",
+      "cross_boundary": true,
+      "cross_model": false
+    },
+    {
+      "id": "finance:JournalEntry->Account:1",
+      "model": "finance",
+      "kind": "association",
+      "label": "posts to",
+      "source_class": "JournalEntry",
+      "target_class": "Account",
+      "source_cardinality": "*",
+      "target_cardinality": "1",
+      "source_entity": "finance/JournalEntry",
+      "target_entity": "finance/Account",
+      "cross_boundary": false,
+      "cross_model": false
+    },
+    {
+      "id": "order-fulfilment/Orders:OrderDraft->Order:1",
+      "model": "order-fulfilment/Orders",
+      "kind": "dependency",
+      "label": "becomes",
+      "source_class": "OrderDraft",
+      "target_class": "Order",
+      "source_cardinality": null,
+      "target_cardinality": null,
+      "source_entity": "order-fulfilment/OrderDraft",
+      "target_entity": "order-fulfilment/OrderStore",
+      "cross_boundary": true,
+      "cross_model": true
+    },
+    {
+      "id": "order-fulfilment/Orders:OrderDraft->ValidationResult:1",
+      "model": "order-fulfilment/Orders",
+      "kind": "association",
+      "label": "checked by",
+      "source_class": "OrderDraft",
+      "target_class": "ValidationResult",
+      "source_cardinality": "1",
+      "target_cardinality": "1",
+      "source_entity": "order-fulfilment/OrderDraft",
+      "target_entity": "order-fulfilment/CheckResult",
+      "cross_boundary": true,
+      "cross_model": false
+    },
+    {
+      "id": "order-fulfilment/Pricing:PriceRule->Discount:1",
+      "model": "order-fulfilment/Pricing",
+      "kind": "association",
+      "label": "applies",
+      "source_class": "PriceRule",
+      "target_class": "Discount",
+      "source_cardinality": "1",
+      "target_cardinality": "*",
+      "source_entity": "order-fulfilment/Rules",
+      "target_entity": "order-fulfilment/Discount",
+      "cross_boundary": false,
+      "cross_model": false
+    },
+    {
+      "id": "order-fulfilment/Warehouse:Parcel->Shipment:1",
+      "model": "order-fulfilment/Warehouse",
+      "kind": "association",
+      "label": "part of",
+      "source_class": "Parcel",
+      "target_class": "Shipment",
+      "source_cardinality": "*",
+      "target_cardinality": "1",
+      "source_entity": "order-fulfilment/Parcel",
+      "target_entity": "order-fulfilment/Shipment",
+      "cross_boundary": true,
+      "cross_model": true
+    },
+    {
+      "id": "order-fulfilment/Warehouse:Parcel->StockItem:1",
+      "model": "order-fulfilment/Warehouse",
+      "kind": "composition",
+      "label": "contains",
+      "source_class": "Parcel",
+      "target_class": "StockItem",
+      "source_cardinality": "1",
+      "target_cardinality": "*",
+      "source_entity": "order-fulfilment/Parcel",
+      "target_entity": "order-fulfilment/StockItem",
+      "cross_boundary": true,
+      "cross_model": false
+    },
+    {
+      "id": "order-fulfilment/Warehouse:StockItem->Bin:1",
+      "model": "order-fulfilment/Warehouse",
+      "kind": "association",
+      "label": "stored in",
+      "source_class": "StockItem",
+      "target_class": "Bin",
+      "source_cardinality": "*",
+      "target_cardinality": "1",
+      "source_entity": "order-fulfilment/StockItem",
+      "target_entity": "order-fulfilment/Bin",
+      "cross_boundary": false,
+      "cross_model": false
+    },
+    {
+      "id": "order-fulfilment:Order->Basket:1",
+      "model": "order-fulfilment",
+      "kind": "association",
+      "label": "created from",
+      "source_class": "Order",
+      "target_class": "Basket",
+      "source_cardinality": "1",
+      "target_cardinality": "1",
+      "source_entity": "order-fulfilment/OrderStore",
+      "target_entity": "order-fulfilment/Basket",
+      "cross_boundary": false,
+      "cross_model": false
+    },
+    {
+      "id": "order-fulfilment:Order->Customer:1",
+      "model": "order-fulfilment",
+      "kind": "association",
+      "label": "placed by",
+      "source_class": "Order",
+      "target_class": "Customer",
+      "source_cardinality": "*",
+      "target_cardinality": "1",
+      "source_entity": "order-fulfilment/OrderStore",
+      "target_entity": null,
+      "cross_boundary": false,
+      "cross_model": false
+    },
+    {
+      "id": "order-fulfilment:Order->Payment:1",
+      "model": "order-fulfilment",
+      "kind": "association",
+      "label": "paid by",
+      "source_class": "Order",
+      "target_class": "Payment",
+      "source_cardinality": "1",
+      "target_cardinality": "1..*",
+      "source_entity": "order-fulfilment/OrderStore",
+      "target_entity": "order-fulfilment/PaymentRecord",
+      "cross_boundary": true,
+      "cross_model": false
+    },
+    {
+      "id": "order-fulfilment:Order->PriceRule:1",
+      "model": "order-fulfilment",
+      "kind": "dependency",
+      "label": "priced by",
+      "source_class": "Order",
+      "target_class": "PriceRule",
+      "source_cardinality": null,
+      "target_cardinality": null,
+      "source_entity": "order-fulfilment/OrderStore",
+      "target_entity": "order-fulfilment/Rules",
+      "cross_boundary": true,
+      "cross_model": true
+    },
+    {
+      "id": "order-fulfilment:Order->Shipment:1",
+      "model": "order-fulfilment",
+      "kind": "association",
+      "label": "fulfilled by",
+      "source_class": "Order",
+      "target_class": "Shipment",
+      "source_cardinality": "1",
+      "target_cardinality": "0..*",
+      "source_entity": "order-fulfilment/OrderStore",
+      "target_entity": "order-fulfilment/Shipment",
+      "cross_boundary": true,
+      "cross_model": false
+    },
+    {
+      "id": "order-fulfilment:Shipment->Carrier:1",
+      "model": "order-fulfilment",
+      "kind": "association",
+      "label": "carried by",
+      "source_class": "Shipment",
+      "target_class": "Carrier",
+      "source_cardinality": null,
+      "target_cardinality": null,
+      "source_entity": "order-fulfilment/Shipment",
+      "target_entity": null,
+      "cross_boundary": false,
+      "cross_model": false
+    }
+  ],
+  "warnings": [
+    "customer-support/SlaTimer: no domain-model class named 'SlaTimer' in its model or any ancestor model",
+    "order-fulfilment/AuditLog: no domain-model class named 'AuditLog' in its model or any ancestor model"
+  ]
+}

@@ -7,7 +7,7 @@
   "created": "2026-12-09",
   "last_updated": "2026-12-10",
   "status": "In Progress",
-  "version": "1.0.7",
+  "version": "1.0.8",
   "evolution_history": [
     {
       "version": "1.0.0",
@@ -57,6 +57,12 @@
       "version": "1.0.7",
       "date": "2026-12-10",
       "change": "T06 completed: map data format 1.0",
+      "changed_by": "project-planning-tracking"
+    },
+    {
+      "version": "1.0.8",
+      "date": "2026-12-10",
+      "change": "T08 started: map-design.md, map-design-feedback.md, mockup/ and Sample Data/sample-map-data.json added; Model boundary field added to map data format 1.0",
       "changed_by": "project-planning-tracking"
     }
   ],

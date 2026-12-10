@@ -4,7 +4,8 @@
 **Phase**: Phase 2 - Map Data & Design  
 **Priority**: P0  
 **Estimated Effort**: 4.0 person-days (PERT 2/3/6, confidence 63%)  
-**Status**: Not Started  
+**Status**: In Progress  
+**Started**: 2026-12-10  
 **Assigned**: Unassigned  
 **Category**: design  
 **Created**: 2026-12-10  
@@ -21,9 +22,9 @@ Design the two-view layout and the exploration behaviour: the tree beside the re
 
 ## Acceptance Criteria
 
-- [ ] A clickable mockup shows every interaction in R-009 to R-016 on sample data — *Done when: Mockup saved in artifacts/UI Prototype or Documentation*
+- [x] A clickable mockup shows every interaction in R-009 to R-016 on sample data — *Done when: Mockup saved in artifacts/UI Prototype or Documentation*
 - [ ] The project owner has walked through the mockup and the feedback is recorded with a decision for each item — *Done when: Feedback log saved*
-- [ ] The design states what technical detail is deliberately hidden (R-019) — *Done when: Section present in the design notes*
+- [x] The design states what technical detail is deliberately hidden (R-019) — *Done when: Section present in the design notes*
 
 ## Deliverables
 
@@ -38,3 +39,9 @@ Design the two-view layout and the exploration behaviour: the tree beside the re
 ## Risks
 
 - Game-like visuals add complexity — *Mitigation: Check each effect against R-018 and R-019 during the walkthrough*
+
+## Progress
+
+- 2026-12-10: Owner chose ghost class chips for single-ended relationships, springy zoom transitions as the only game-like touch, a bright and rounded look, and rich sample data.
+- 2026-12-10: [Design notes](../artifacts/Documentation/map-design.md), [sample data](../artifacts/Sample%20Data/sample-map-data.json) and the [clickable mockup](../artifacts/Documentation/mockup/org-model-map-mockup.html) done. Each interaction I-1 to I-10 was checked in a browser. Map data format 1.0 gained a Model `boundary` field so a submodel can be drawn inside its box.
+- Remaining: the project owner's walkthrough, logged in [map-design-feedback.md](../artifacts/Documentation/map-design-feedback.md) (criterion 2).

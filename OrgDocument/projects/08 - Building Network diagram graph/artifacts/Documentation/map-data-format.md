@@ -3,7 +3,7 @@
 **Project**: PRJ-08
 **Task**: T06
 **Status**: Draft for M3 review
-**Last Updated**: 2026-12-10
+**Last Updated**: 2026-12-10 (Model `boundary` added during T08)
 
 The map page reads one JSON document, the **map data**. The builder (T07) writes it from the orgModel, and the page never reads orgModel files itself. Per DD-008 the document is embedded in the single HTML file as:
 
@@ -75,6 +75,7 @@ Entity and submodel IDs share one namespace per process. This is safe because th
 | `level` | integer | 0 for a process, and node `level` + 1 for a submodel | node `level` |
 | `parent` | string \| null | Parent model id; null for a process | the model whose diagram declares the decomposed node (its `parent_id`, or the root) |
 | `children` | array of model ids | Submodels, in diagram order | decomposed nodes among the model's participants |
+| `boundary` | boundary id \| null | For a submodel: the box in the parent's diagram that holds the decomposed participant, so the page can draw the submodel inside it. Null for a process, or when the participant is outside every box | decomposed node's `box_boundary` |
 | `diagram` | string | Path of the model's `collaboration.md`, relative to the repository root | `decomposition_link`, or `collaboration.md` for the root |
 | `domain_model` | string \| null | Path of the `domain-model.md` beside `diagram`, or null if absent | file system |
 | `boundaries` | array of boundary ids | The model's box boundaries, in diagram order | `box_boundaries[<diagram>]` |
@@ -173,6 +174,7 @@ A process with one submodel. It shows:
       "level": 0,
       "parent": null,
       "children": ["order-process/Orders"],
+      "boundary": null,
       "diagram": "OrgDocument/orgModel/01 - Order Process/collaboration.md",
       "domain_model": "OrgDocument/orgModel/01 - Order Process/domain-model.md",
       "boundaries": ["order-process#Online Store", "order-process#Back Office"],
@@ -186,6 +188,7 @@ A process with one submodel. It shows:
       "level": 1,
       "parent": "order-process",
       "children": [],
+      "boundary": "order-process#Online Store",
       "diagram": "OrgDocument/orgModel/01 - Order Process/01-OrderHandlingBoundary/collaboration.md",
       "domain_model": "OrgDocument/orgModel/01 - Order Process/01-OrderHandlingBoundary/domain-model.md",
       "boundaries": ["order-process/Orders#Pricing"],

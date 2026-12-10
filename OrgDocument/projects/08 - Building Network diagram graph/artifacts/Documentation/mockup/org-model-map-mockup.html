@@ -1,0 +1,1591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Org Model Map — mockup</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root {
+    --bg: #F5F7FF; --ink: #2B2F4A; --muted: #7A80A6; --line: #7A85B8; --accent: #FF6B8B;
+    --bubble: #FFFFFF; --bubble-edge: #8E9BFF; --panel: #FFFFFF;
+    font-family: ui-rounded, "SF Pro Rounded", "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink); }
+  body { display: grid; grid-template-rows: auto 1fr; }
+  header { display: flex; align-items: center; gap: 16px; padding: 12px 20px; }
+  header h1 { margin: 0; font-size: 20px; font-weight: 800; letter-spacing: .2px; }
+  header .tag { font-size: 12px; color: var(--muted); background: #E8EBFF; padding: 3px 9px; border-radius: 999px; }
+  header .levels { margin-left: auto; display: flex; gap: 6px; }
+  header .levels button { border: 0; background: #E8EBFF; color: var(--ink); font: inherit; font-weight: 700; font-size: 13px;
+    padding: 6px 14px; border-radius: 999px; cursor: pointer; }
+  header .levels button.on { background: var(--bubble-edge); color: #fff; }
+  main { display: grid; grid-template-columns: 280px 1fr; gap: 14px; padding: 0 14px 14px; min-height: 0; }
+  #tree { background: var(--panel); border-radius: 20px; padding: 14px 10px; overflow: auto; box-shadow: 0 4px 18px rgba(80, 90, 160, .08); }
+  #tree h2, .card h2 { margin: 0 8px 10px; font-size: 12px; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); }
+  #tree ul { list-style: none; margin: 0; padding-left: 14px; }
+  #tree > ul { padding-left: 0; }
+  #tree .row { display: flex; align-items: center; gap: 6px; padding: 6px 8px; border-radius: 12px; cursor: pointer; font-weight: 700; font-size: 14px; }
+  #tree .row:hover { background: #F0F2FF; }
+  #tree .row.on { background: #E3E7FF; box-shadow: inset 0 0 0 2px var(--bubble-edge); }
+  #tree .tw { width: 16px; color: var(--muted); font-size: 11px; text-align: center; }
+  #tree .lv { font-size: 10px; font-weight: 800; color: #fff; background: var(--bubble-edge); border-radius: 6px; padding: 1px 5px; }
+  #tree .n { margin-left: auto; font-size: 11px; color: var(--muted); font-weight: 600; }
+  #view { position: relative; background: var(--panel); border-radius: 20px; overflow: hidden; box-shadow: 0 4px 18px rgba(80, 90, 160, .08); min-height: 0; }
+  svg { width: 100%; height: 100%; display: block; user-select: none; }
+  .clickable { cursor: pointer; }
+  .hint { position: absolute; left: 18px; bottom: 14px; font-size: 12px; color: var(--muted); }
+  .card { position: absolute; right: 16px; bottom: 16px; width: 290px; max-height: 60%; overflow: auto; background: #fff; border-radius: 18px;
+    padding: 14px 16px; box-shadow: 0 10px 30px rgba(60, 70, 140, .18); display: none; user-select: text; }
+  .card.show { display: block; }
+  .card .title { font-size: 17px; font-weight: 800; margin: 0 0 2px; }
+  .card .sub { font-size: 12px; color: var(--muted); margin-bottom: 10px; }
+  .card table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .card td { padding: 4px 0; border-bottom: 1px solid #F0F1F8; }
+  .card td.t { color: var(--muted); text-align: right; font-size: 12px; }
+  .card .rel { font-size: 13px; margin: 3px 0; }
+  .card .empty { font-size: 13px; color: var(--muted); font-style: italic; }
+  .card .x { position: absolute; right: 10px; top: 8px; border: 0; background: none; font-size: 18px; color: var(--muted); cursor: pointer; }
+  .legend { position: absolute; left: 18px; top: 14px; font-size: 12px; color: var(--muted); display: flex; gap: 14px; align-items: center; }
+  .legend i { display: inline-block; vertical-align: middle; margin-right: 5px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Org Model Map</h1><span class="tag">Mockup · sample data</span>
+  <div class="levels" id="levels"></div>
+</header>
+<main>
+  <nav id="tree"><h2>Models</h2><ul id="treeRoot"></ul></nav>
+  <section id="view">
+    <div class="legend">
+      <span><i style="width:22px;height:0;border-top:2px solid #7A85B8"></i>relationship</span>
+      <span><i style="width:22px;height:0;border-top:2px dashed #A9AEC8"></i>class not on the map yet</span>
+    </div>
+    <svg id="svg"></svg>
+    <div class="hint" id="hint"></div>
+    <div class="card" id="card"><button class="x" id="cardClose" title="Close (Esc)">×</button><div id="cardBody"></div></div>
+  </section>
+</main>
+<script type="application/json" id="org-model-map-data">{
+  "format": "org-model-map",
+  "format_version": "1.0",
+  "generated_at": "2026-12-10T12:00:00Z",
+  "sources": [
+    {
+      "path": "OrgDocument/orgModel/01 - Order Fulfilment/01-OrderHandlingBoundary/01-PricingBoundary/domain-model.md",
+      "kind": "domain-model",
+      "process": "order-fulfilment",
+      "last_updated": null
+    },
+    {
+      "path": "OrgDocument/orgModel/01 - Order Fulfilment/01-OrderHandlingBoundary/domain-model.md",
+      "kind": "domain-model",
+      "process": "order-fulfilment",
+      "last_updated": null
+    },
+    {
+      "path": "OrgDocument/orgModel/01 - Order Fulfilment/02-WarehouseBoundary/domain-model.md",
+      "kind": "domain-model",
+      "process": "order-fulfilment",
+      "last_updated": null
+    },
+    {
+      "path": "OrgDocument/orgModel/01 - Order Fulfilment/domain-model.md",
+      "kind": "domain-model",
+      "process": "order-fulfilment",
+      "last_updated": null
+    },
+    {
+      "path": "OrgDocument/orgModel/01 - Order Fulfilment/hierarchy-metadata.json",
+      "kind": "hierarchy-metadata",
+      "process": "order-fulfilment",
+      "last_updated": "2026-12-10T09:00:00Z"
+    },
+    {
+      "path": "OrgDocument/orgModel/02 - Customer Support/01-EscalationsBoundary/domain-model.md",
+      "kind": "domain-model",
+      "process": "customer-support",
+      "last_updated": null
+    },
+    {
+      "path": "OrgDocument/orgModel/02 - Customer Support/domain-model.md",
+      "kind": "domain-model",
+      "process": "customer-support",
+      "last_updated": null
+    },
+    {
+      "path": "OrgDocument/orgModel/02 - Customer Support/hierarchy-metadata.json",
+      "kind": "hierarchy-metadata",
+      "process": "customer-support",
+      "last_updated": "2026-12-10T09:00:00Z"
+    },
+    {
+      "path": "OrgDocument/orgModel/03 - Finance/domain-model.md",
+      "kind": "domain-model",
+      "process": "finance",
+      "last_updated": null
+    },
+    {
+      "path": "OrgDocument/orgModel/03 - Finance/hierarchy-metadata.json",
+      "kind": "hierarchy-metadata",
+      "process": "finance",
+      "last_updated": "2026-12-10T09:00:00Z"
+    },
+    {
+      "path": "OrgDocument/orgModel/hierarchy-index.json",
+      "kind": "index",
+      "process": null,
+      "last_updated": null
+    }
+  ],
+  "models": [
+    {
+      "id": "customer-support",
+      "name": "Customer Support",
+      "process": "customer-support",
+      "level": 0,
+      "parent": null,
+      "children": [
+        "customer-support/Escalations"
+      ],
+      "boundary": null,
+      "diagram": "OrgDocument/orgModel/02 - Customer Support/collaboration.md",
+      "domain_model": "OrgDocument/orgModel/02 - Customer Support/domain-model.md",
+      "boundaries": [
+        "customer-support#Help Centre",
+        "customer-support#Service Desk"
+      ],
+      "entities": [
+        "customer-support/Ticket",
+        "customer-support/Article",
+        "customer-support/AgentQueue"
+      ],
+      "linked_models": [
+        "customer-support/Escalations"
+      ]
+    },
+    {
+      "id": "customer-support/Escalations",
+      "name": "Escalations",
+      "process": "customer-support",
+      "level": 1,
+      "parent": "customer-support",
+      "children": [],
+      "boundary": "customer-support#Service Desk",
+      "diagram": "OrgDocument/orgModel/02 - Customer Support/01-EscalationsBoundary/collaboration.md",
+      "domain_model": "OrgDocument/orgModel/02 - Customer Support/01-EscalationsBoundary/domain-model.md",
+      "boundaries": [
+        "customer-support/Escalations#Escalation Board"
+      ],
+      "entities": [
+        "customer-support/Escalation",
+        "customer-support/SlaTimer"
+      ],
+      "linked_models": [
+        "customer-support"
+      ]
+    },
+    {
+      "id": "finance",
+      "name": "Finance",
+      "process": "finance",
+      "level": 0,
+      "parent": null,
+      "children": [],
+      "boundary": null,
+      "diagram": "OrgDocument/orgModel/03 - Finance/collaboration.md",
+      "domain_model": "OrgDocument/orgModel/03 - Finance/domain-model.md",
+      "boundaries": [
+        "finance#Ledger"
+      ],
+      "entities": [
+        "finance/JournalEntry",
+        "finance/Account"
+      ],
+      "linked_models": []
+    },
+    {
+      "id": "order-fulfilment",
+      "name": "Order Fulfilment",
+      "process": "order-fulfilment",
+      "level": 0,
+      "parent": null,
+      "children": [
+        "order-fulfilment/Orders",
+        "order-fulfilment/Warehouse"
+      ],
+      "boundary": null,
+      "diagram": "OrgDocument/orgModel/01 - Order Fulfilment/collaboration.md",
+      "domain_model": "OrgDocument/orgModel/01 - Order Fulfilment/domain-model.md",
+      "boundaries": [
+        "order-fulfilment#Storefront",
+        "order-fulfilment#Fulfilment Centre",
+        "order-fulfilment#Payments"
+      ],
+      "entities": [
+        "order-fulfilment/Basket",
+        "order-fulfilment/OrderStore",
+        "order-fulfilment/Shipment",
+        "order-fulfilment/PaymentRecord",
+        "order-fulfilment/AuditLog"
+      ],
+      "linked_models": [
+        "order-fulfilment/Orders",
+        "order-fulfilment/Pricing",
+        "order-fulfilment/Warehouse"
+      ]
+    },
+    {
+      "id": "order-fulfilment/Orders",
+      "name": "Order Handling",
+      "process": "order-fulfilment",
+      "level": 1,
+      "parent": "order-fulfilment",
+      "children": [
+        "order-fulfilment/Pricing"
+      ],
+      "boundary": "order-fulfilment#Storefront",
+      "diagram": "OrgDocument/orgModel/01 - Order Fulfilment/01-OrderHandlingBoundary/collaboration.md",
+      "domain_model": "OrgDocument/orgModel/01 - Order Fulfilment/01-OrderHandlingBoundary/domain-model.md",
+      "boundaries": [
+        "order-fulfilment/Orders#Order Intake",
+        "order-fulfilment/Orders#Validation"
+      ],
+      "entities": [
+        "order-fulfilment/OrderDraft",
+        "order-fulfilment/CheckResult"
+      ],
+      "linked_models": [
+        "order-fulfilment"
+      ]
+    },
+    {
+      "id": "order-fulfilment/Pricing",
+      "name": "Pricing",
+      "process": "order-fulfilment",
+      "level": 2,
+      "parent": "order-fulfilment/Orders",
+      "children": [],
+      "boundary": "order-fulfilment/Orders#Order Intake",
+      "diagram": "OrgDocument/orgModel/01 - Order Fulfilment/01-OrderHandlingBoundary/01-PricingBoundary/collaboration.md",
+      "domain_model": "OrgDocument/orgModel/01 - Order Fulfilment/01-OrderHandlingBoundary/01-PricingBoundary/domain-model.md",
+      "boundaries": [
+        "order-fulfilment/Pricing#Price Rules"
+      ],
+      "entities": [
+        "order-fulfilment/Rules",
+        "order-fulfilment/Discount"
+      ],
+      "linked_models": [
+        "order-fulfilment"
+      ]
+    },
+    {
+      "id": "order-fulfilment/Warehouse",
+      "name": "Warehouse",
+      "process": "order-fulfilment",
+      "level": 1,
+      "parent": "order-fulfilment",
+      "children": [],
+      "boundary": "order-fulfilment#Fulfilment Centre",
+      "diagram": "OrgDocument/orgModel/01 - Order Fulfilment/02-WarehouseBoundary/collaboration.md",
+      "domain_model": "OrgDocument/orgModel/01 - Order Fulfilment/02-WarehouseBoundary/domain-model.md",
+      "boundaries": [
+        "order-fulfilment/Warehouse#Stock",
+        "order-fulfilment/Warehouse#Dispatch"
+      ],
+      "entities": [
+        "order-fulfilment/StockItem",
+        "order-fulfilment/Bin",
+        "order-fulfilment/Parcel"
+      ],
+      "linked_models": [
+        "order-fulfilment"
+      ]
+    }
+  ],
+  "levels": [
+    {
+      "level": 0,
+      "models": [
+        "customer-support",
+        "finance",
+        "order-fulfilment"
+      ]
+    },
+    {
+      "level": 1,
+      "models": [
+        "customer-support/Escalations",
+        "order-fulfilment/Orders",
+        "order-fulfilment/Warehouse"
+      ]
+    },
+    {
+      "level": 2,
+      "models": [
+        "order-fulfilment/Pricing"
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "id": "customer-support#Help Centre",
+      "model": "customer-support",
+      "label": "Help Centre",
+      "color": null,
+      "entities": [
+        "customer-support/Article",
+        "customer-support/Ticket"
+      ],
+      "participant_count": 3
+    },
+    {
+      "id": "customer-support#Service Desk",
+      "model": "customer-support",
+      "label": "Service Desk",
+      "color": null,
+      "entities": [
+        "customer-support/AgentQueue"
+      ],
+      "participant_count": 3
+    },
+    {
+      "id": "customer-support/Escalations#Escalation Board",
+      "model": "customer-support/Escalations",
+      "label": "Escalation Board",
+      "color": null,
+      "entities": [
+        "customer-support/Escalation",
+        "customer-support/SlaTimer"
+      ],
+      "participant_count": 3
+    },
+    {
+      "id": "finance#Ledger",
+      "model": "finance",
+      "label": "Ledger",
+      "color": null,
+      "entities": [
+        "finance/Account",
+        "finance/JournalEntry"
+      ],
+      "participant_count": 3
+    },
+    {
+      "id": "order-fulfilment#Fulfilment Centre",
+      "model": "order-fulfilment",
+      "label": "Fulfilment Centre",
+      "color": null,
+      "entities": [
+        "order-fulfilment/Shipment"
+      ],
+      "participant_count": 3
+    },
+    {
+      "id": "order-fulfilment#Payments",
+      "model": "order-fulfilment",
+      "label": "Payments",
+      "color": null,
+      "entities": [
+        "order-fulfilment/PaymentRecord"
+      ],
+      "participant_count": 2
+    },
+    {
+      "id": "order-fulfilment#Storefront",
+      "model": "order-fulfilment",
+      "label": "Storefront",
+      "color": "rgb(235, 245, 255)",
+      "entities": [
+        "order-fulfilment/Basket",
+        "order-fulfilment/OrderStore"
+      ],
+      "participant_count": 4
+    },
+    {
+      "id": "order-fulfilment/Orders#Order Intake",
+      "model": "order-fulfilment/Orders",
+      "label": "Order Intake",
+      "color": null,
+      "entities": [
+        "order-fulfilment/OrderDraft"
+      ],
+      "participant_count": 3
+    },
+    {
+      "id": "order-fulfilment/Orders#Validation",
+      "model": "order-fulfilment/Orders",
+      "label": "Validation",
+      "color": null,
+      "entities": [
+        "order-fulfilment/CheckResult"
+      ],
+      "participant_count": 2
+    },
+    {
+      "id": "order-fulfilment/Pricing#Price Rules",
+      "model": "order-fulfilment/Pricing",
+      "label": "Price Rules",
+      "color": null,
+      "entities": [
+        "order-fulfilment/Discount",
+        "order-fulfilment/Rules"
+      ],
+      "participant_count": 3
+    },
+    {
+      "id": "order-fulfilment/Warehouse#Dispatch",
+      "model": "order-fulfilment/Warehouse",
+      "label": "Dispatch",
+      "color": null,
+      "entities": [
+        "order-fulfilment/Parcel"
+      ],
+      "participant_count": 2
+    },
+    {
+      "id": "order-fulfilment/Warehouse#Stock",
+      "model": "order-fulfilment/Warehouse",
+      "label": "Stock",
+      "color": null,
+      "entities": [
+        "order-fulfilment/Bin",
+        "order-fulfilment/StockItem"
+      ],
+      "participant_count": 3
+    }
+  ],
+  "entities": [
+    {
+      "id": "customer-support/AgentQueue",
+      "model": "customer-support",
+      "boundary": "customer-support#Service Desk",
+      "name": "Agent Queue",
+      "participant": "AgentQueue",
+      "class": "Queue",
+      "class_source": "OrgDocument/orgModel/02 - Customer Support/domain-model.md",
+      "properties": [
+        {
+          "name": "queue_name",
+          "type": "String",
+          "visibility": "public",
+          "description": null
+        },
+        {
+          "name": "waiting",
+          "type": "Integer",
+          "visibility": "public",
+          "description": null
+        }
+      ],
+      "operations": [
+        "assign()"
+      ]
+    },
+    {
+      "id": "customer-support/Article",
+      "model": "customer-support",
+      "boundary": "customer-support#Help Centre",
+      "name": "Knowledge Article",
+      "participant": "Article",
+      "class": "Article",
+      "class_source": "OrgDocument/orgModel/02 - Customer Support/domain-model.md",
+      "properties": [
+        {
+          "name": "article_id",
+          "type": "String",
+          "visibility": "public",
+          "description": null
+        },
+        {
+          "name": "title",
+          "type": "String",
+          "visibility": "public",
+          "description": null
+        },
+        {
+          "name": "views",
+          "type": "Integer",
+          "visibility": "public",
+          "description": null
+        }
+      ],
+      "operations": []
+    },
+    {
+      "id": "customer-support/Escalation",
+      "model": "customer-support/Escalations",
+      "boundary": "customer-support/Escalations#Escalation Board",
+      "name": "Escalation",
+      "participant": "Escalation",
+      "class": "Escalation",
+      "class_source": "OrgDocument/orgModel/02 - Customer Support/01-EscalationsBoundary/domain-model.md",
+      "properties": [
+        {
+          "name": "level",
+          "type": "Integer",
+          "visibility": "public",
+          "description": null
+        },
+        {
+          "name": "owner",
+          "type": "String",
+          "visibility": "public",
+          "description": null
+        },
+        {
+          "name": "due_by",
+          "type": "Date",
+          "visibility": "public",
+          "description": null
+        }
+      ],
+      "operations": [
+        "raise()"
+      ]
+    },
+    {
+      "id": "customer-support/SlaTimer",
+      "model": "customer-support/Escalations",
+      "boundary": "customer-support/Escalations#Escalation Board",
+      "name": "SLA Timer",
+      "participant": "SlaTimer",
+      "class": null,
+      "class_source": null,
+      "properties": [],
+      "operations": []
+    },
+    {
+      "id": "customer-support/Ticket",
+      "model": "customer-support",
+      "boundary": "customer-support#Help Centre",
+      "name": "Ticket",
+      "participant": "Ticket",
+      "class": "Ticket",
+      "class_source": "OrgDocument/orgModel/02 - Customer Support/domain-model.md",
+      "properties": [
+        {
+          "name": "ticket_id",
+          "type": "String",
+          "visibility": "public",
+          "description": null
+        },
+        {
+          "name": "subject",
+          "type": "String",
+          "visibility": "public",
+          "description": null
+        },
+        {
+          "name": "priority",
+          "type": "Priority",
+          "visibility": "public",
+          "description": null
+        },
+        {
+          "name": "opened_on",
+          "type": "Date",
+          "visibility": "public",
+          "description": null
+        }
+      ],
+      "operations": [
+        "resolve()"
+      ]
+    },
+    {
+      "id": "finance/Account",
+      "model": "finance",
+      "boundary": "finance#Ledger",
+      "name": "Account",
+      "participant": "Account",
+      "class": "Account",
+      "class_source": "OrgDocument/orgModel/03 - Finance/domain-model.md",
+      "properties": [
+        {
+          "name": "account_no",
+          "type": "String",
+          "visibility": "public",
+          "description": null
+        },
+        {
+          "name": "name",
+          "type": "String",
+          "visibility": "public",
+          "description": null
+        },
+        {
+          "name": "balance",
+          "type": "Money",
+          "visibility": "public",
+          "description": null
+        }
+      ],
+      "operations": []
+    },
+    {
+      "id": "finance/JournalEntry",
+      "model": "finance",
+      "boundary": "finance#Ledger",
+      "name": "Journal Entry",
+      "participant": "JournalEntry",
+      "class": "JournalEntry",
+      "class_source": "OrgDocument/orgModel/03 - Finance/domain-model.md",
+      "properties": [
+        {
+          "name": "entry_id",
+          "type": "String",
+          "visibility": "public",
+          "description": null
+        },
+        {
+          "name": "amount",
+          "type": "Money",
+          "visibility": "public",
+          "description": null
+        },
+        {
+          "name": "posted_on",
+          "type": "Date",
+          "visibility": "public",
+          "description": null
+        }
+      ],
+      "operations": [
+        "post()"
+      ]
+    },
+    {
+      "id": "order-fulfilment/AuditLog",
+      "model": "order-fulfilment",
+      "boundary": null,
+      "name": "Audit Log",
+      "participant": "AuditLog",
+      "class": null,
+      "class_source": null,
+      "properties": [],
+      "operations": []
+    },
+    {
+      "id": "order-fulfilment/Basket",
+      "model": "order-fulfilment",
+      "boundary": "order-fulfilment#Storefront",
+      "name": "Basket",
+      "participant": "Basket",
+      "class": "Basket",
+      "class_source": "OrgDocument/orgModel/01 - Order Fulfilment/domain-model.md",
+      "properties": [
+        {
+          "name": "basket_id",
+          "type": "String",
+          "visibility": "public",
+          "description": null
+        },
+        {
+          "name": "items",
+          "type": "Item[]",
+          "visibility": "public",
+          "description": null
+        },
+        {
+          "name": "total",
+          "type": "Money",
+          "visibility": "public",
+          "description": null
+        }
+      ],
+      "operations": [
+        "addItem()"
+      ]
+    },
+    {
+      "id": "order-fulfilment/Bin",
+      "model": "order-fulfilment/Warehouse",
+      "boundary": "order-fulfilment/Warehouse#Stock",
+      "name": "Storage Bin",
+      "participant": "Bin",
+      "class": "Bin",
+      "class_source": "OrgDocument/orgModel/01 - Order Fulfilment/02-WarehouseBoundary/domain-model.md",
+      "properties": [
+        {
+          "name": "bin_code",
+          "type": "String",
+          "visibility": "public",
+          "description": null
+        },
+        {
+          "name": "aisle",
+          "type": "String",
+          "visibility": "public",
+          "description": null
+        }
+      ],
+      "operations": []
+    },
+    {
+      "id": "order-fulfilment/CheckResult",
+      "model": "order-fulfilment/Orders",
+      "boundary": "order-fulfilment/Orders#Validation",
+      "name": "Check Result",
+      "participant": "CheckResult",
+      "class": "ValidationResult",
+      "class_source": "OrgDocument/orgModel/01 - Order Fulfilment/01-OrderHandlingBoundary/domain-model.md",
+      "properties": [
+        {
+          "name": "passed",
+          "type": "Boolean",
+          "visibility": "public",
+          "description": null
+        },
+        {
+          "name": "reasons",
+          "type": "String[]",
+          "visibility": "public",
+          "description": null
+        }
+      ],
+      "operations": []
+    },
+    {
+      "id": "order-fulfilment/Discount",
+      "model": "order-fulfilment/Pricing",
+      "boundary": "order-fulfilment/Pricing#Price Rules",
+      "name": "Discount",
+      "participant": "Discount",
+      "class": "Discount",
+      "class_source": "OrgDocument/orgModel/01 - Order Fulfilment/01-OrderHandlingBoundary/01-PricingBoundary/domain-model.md",
+      "properties": [
+        {
+          "name": "percent",
+          "type": "Decimal",
+          "visibility": "public",
+          "description": null
+        },
+        {
+          "name": "valid_until",
+          "type": "Date",
+          "visibility": "public",
+          "description": null
+        }
+      ],
+      "operations": []
+    },
+    {
+      "id": "order-fulfilment/OrderDraft",
+      "model": "order-fulfilment/Orders",
+      "boundary": "order-fulfilment/Orders#Order Intake",
+      "name": "Order Draft",
+      "participant": "OrderDraft",
+      "class": "OrderDraft",
+      "class_source": "OrgDocument/orgModel/01 - Order Fulfilment/01-OrderHandlingBoundary/domain-model.md",
+      "properties": [
+        {
+          "name": "draft_id",
+          "type": "String",
+          "visibility": "public",
+          "description": null
+        },
+        {
+          "name": "lines",
+          "type": "OrderLine[]",
+          "visibility": "public",
+          "description": null
+        }
+      ],
+      "operations": [
+        "submit()"
+      ]
+    },
+    {
+      "id": "order-fulfilment/OrderStore",
+      "model": "order-fulfilment",
+      "boundary": "order-fulfilment#Storefront",
+      "name": "Order Store",
+      "participant": "OrderStore",
+      "class": "Order",
+      "class_source": "OrgDocument/orgModel/01 - Order Fulfilment/domain-model.md",
+      "properties": [
+        {
+          "name": "order_id",
+          "type": "String",
+          "visibility": "public",
+          "description": null
+        },
+        {
+          "name": "status",
+          "type": "OrderStatus",
+          "visibility": "public",
+          "description": null
+        },
+        {
+          "name": "placed_on",
+          "type": "Date",
+          "visibility": "public",
+          "description": null
+        },
+        {
+          "name": "notes",
+          "type": "String",
+          "visibility": "private",
+          "description": null
+        }
+      ],
+      "operations": [
+        "place()",
+        "cancel()"
+      ]
+    },
+    {
+      "id": "order-fulfilment/Parcel",
+      "model": "order-fulfilment/Warehouse",
+      "boundary": "order-fulfilment/Warehouse#Dispatch",
+      "name": "Parcel",
+      "participant": "Parcel",
+      "class": "Parcel",
+      "class_source": "OrgDocument/orgModel/01 - Order Fulfilment/02-WarehouseBoundary/domain-model.md",
+      "properties": [
+        {
+          "name": "parcel_id",
+          "type": "String",
+          "visibility": "public",
+          "description": null
+        },
+        {
+          "name": "weight_kg",
+          "type": "Decimal",
+          "visibility": "public",
+          "description": null
+        }
+      ],
+      "operations": [
+        "label()"
+      ]
+    },
+    {
+      "id": "order-fulfilment/PaymentRecord",
+      "model": "order-fulfilment",
+      "boundary": "order-fulfilment#Payments",
+      "name": "Payment Record",
+      "participant": "PaymentRecord",
+      "class": "Payment",
+      "class_source": "OrgDocument/orgModel/01 - Order Fulfilment/domain-model.md",
+      "properties": [
+        {
+          "name": "payment_id",
+          "type": "String",
+          "visibility": "public",
+          "description": null
+        },
+        {
+          "name": "amount",
+          "type": "Money",
+          "visibility": "public",
+          "description": null
+        },
+        {
+          "name": "method",
+          "type": "PaymentMethod",
+          "visibility": "public",
+          "description": null
+        }
+      ],
+      "operations": [
+        "capture()"
+      ]
+    },
+    {
+      "id": "order-fulfilment/Rules",
+      "model": "order-fulfilment/Pricing",
+      "boundary": "order-fulfilment/Pricing#Price Rules",
+      "name": "Price Rules",
+      "participant": "Rules",
+      "class": "PriceRule",
+      "class_source": "OrgDocument/orgModel/01 - Order Fulfilment/01-OrderHandlingBoundary/01-PricingBoundary/domain-model.md",
+      "properties": [
+        {
+          "name": "rule_id",
+          "type": "String",
+          "visibility": "public",
+          "description": null
+        },
+        {
+          "name": "applies_to",
+          "type": "String",
+          "visibility": "public",
+          "description": null
+        },
+        {
+          "name": "priority",
+          "type": "Integer",
+          "visibility": "public",
+          "description": null
+        }
+      ],
+      "operations": []
+    },
+    {
+      "id": "order-fulfilment/Shipment",
+      "model": "order-fulfilment",
+      "boundary": "order-fulfilment#Fulfilment Centre",
+      "name": "Shipment",
+      "participant": "Shipment",
+      "class": "Shipment",
+      "class_source": "OrgDocument/orgModel/01 - Order Fulfilment/domain-model.md",
+      "properties": [
+        {
+          "name": "tracking_no",
+          "type": "String",
+          "visibility": "public",
+          "description": null
+        },
+        {
+          "name": "carrier",
+          "type": "String",
+          "visibility": "public",
+          "description": null
+        },
+        {
+          "name": "shipped_on",
+          "type": "Date",
+          "visibility": "public",
+          "description": null
+        }
+      ],
+      "operations": [
+        "dispatch()"
+      ]
+    },
+    {
+      "id": "order-fulfilment/StockItem",
+      "model": "order-fulfilment/Warehouse",
+      "boundary": "order-fulfilment/Warehouse#Stock",
+      "name": "Stock Item",
+      "participant": "StockItem",
+      "class": "StockItem",
+      "class_source": "OrgDocument/orgModel/01 - Order Fulfilment/02-WarehouseBoundary/domain-model.md",
+      "properties": [
+        {
+          "name": "sku",
+          "type": "String",
+          "visibility": "public",
+          "description": null
+        },
+        {
+          "name": "quantity",
+          "type": "Integer",
+          "visibility": "public",
+          "description": null
+        }
+      ],
+      "operations": [
+        "reserve()"
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "id": "customer-support/Escalations:Escalation->Ticket:1",
+      "model": "customer-support/Escalations",
+      "kind": "association",
+      "label": "raised from",
+      "source_class": "Escalation",
+      "target_class": "Ticket",
+      "source_cardinality": "*",
+      "target_cardinality": "1",
+      "source_entity": "customer-support/Escalation",
+      "target_entity": "customer-support/Ticket",
+      "cross_boundary": true,
+      "cross_model": true
+    },
+    {
+      "id": "customer-support:Ticket->Article:1",
+      "model": "customer-support",
+      "kind": "association",
+      "label": "resolved with",
+      "source_class": "Ticket",
+      "target_class": "Article",
+      "source_cardinality": "*",
+      "target_cardinality": "*",
+      "source_entity": "customer-support/Ticket",
+      "target_entity": "customer-support/Article",
+      "cross_boundary": false,
+      "cross_model": false
+    },
+    {
+      "id": "customer-support:Ticket->Customer:1",
+      "model": "customer-support",
+      "kind": "association",
+      "label": "raised by",
+      "source_class": "Ticket",
+      "target_class": "Customer",
+      "source_cardinality": "*",
+      "target_cardinality": "1",
+      "source_entity": "customer-support/Ticket",
+      "target_entity": null,
+      "cross_boundary": false,
+      "cross_model": false
+    },
+    {
+      "id": "customer-support:Ticket->Queue:1",
+      "model": "customer-support",
+      "kind": "association",
+      "label": "routed to",
+      "source_class": "Ticket",
+      "target_class": "Queue",
+      "source_cardinality": "*",
+      "target_cardinality": "1",
+      "source_entity": "customer-support/Ticket",
+      "target_entity": "customer-support/AgentQueue",
+      "cross_boundary": true,
+      "cross_model": false
+    },
+    {
+      "id": "finance:JournalEntry->Account:1",
+      "model": "finance",
+      "kind": "association",
+      "label": "posts to",
+      "source_class": "JournalEntry",
+      "target_class": "Account",
+      "source_cardinality": "*",
+      "target_cardinality": "1",
+      "source_entity": "finance/JournalEntry",
+      "target_entity": "finance/Account",
+      "cross_boundary": false,
+      "cross_model": false
+    },
+    {
+      "id": "order-fulfilment/Orders:OrderDraft->Order:1",
+      "model": "order-fulfilment/Orders",
+      "kind": "dependency",
+      "label": "becomes",
+      "source_class": "OrderDraft",
+      "target_class": "Order",
+      "source_cardinality": null,
+      "target_cardinality": null,
+      "source_entity": "order-fulfilment/OrderDraft",
+      "target_entity": "order-fulfilment/OrderStore",
+      "cross_boundary": true,
+      "cross_model": true
+    },
+    {
+      "id": "order-fulfilment/Orders:OrderDraft->ValidationResult:1",
+      "model": "order-fulfilment/Orders",
+      "kind": "association",
+      "label": "checked by",
+      "source_class": "OrderDraft",
+      "target_class": "ValidationResult",
+      "source_cardinality": "1",
+      "target_cardinality": "1",
+      "source_entity": "order-fulfilment/OrderDraft",
+      "target_entity": "order-fulfilment/CheckResult",
+      "cross_boundary": true,
+      "cross_model": false
+    },
+    {
+      "id": "order-fulfilment/Pricing:PriceRule->Discount:1",
+      "model": "order-fulfilment/Pricing",
+      "kind": "association",
+      "label": "applies",
+      "source_class": "PriceRule",
+      "target_class": "Discount",
+      "source_cardinality": "1",
+      "target_cardinality": "*",
+      "source_entity": "order-fulfilment/Rules",
+      "target_entity": "order-fulfilment/Discount",
+      "cross_boundary": false,
+      "cross_model": false
+    },
+    {
+      "id": "order-fulfilment/Warehouse:Parcel->Shipment:1",
+      "model": "order-fulfilment/Warehouse",
+      "kind": "association",
+      "label": "part of",
+      "source_class": "Parcel",
+      "target_class": "Shipment",
+      "source_cardinality": "*",
+      "target_cardinality": "1",
+      "source_entity": "order-fulfilment/Parcel",
+      "target_entity": "order-fulfilment/Shipment",
+      "cross_boundary": true,
+      "cross_model": true
+    },
+    {
+      "id": "order-fulfilment/Warehouse:Parcel->StockItem:1",
+      "model": "order-fulfilment/Warehouse",
+      "kind": "composition",
+      "label": "contains",
+      "source_class": "Parcel",
+      "target_class": "StockItem",
+      "source_cardinality": "1",
+      "target_cardinality": "*",
+      "source_entity": "order-fulfilment/Parcel",
+      "target_entity": "order-fulfilment/StockItem",
+      "cross_boundary": true,
+      "cross_model": false
+    },
+    {
+      "id": "order-fulfilment/Warehouse:StockItem->Bin:1",
+      "model": "order-fulfilment/Warehouse",
+      "kind": "association",
+      "label": "stored in",
+      "source_class": "StockItem",
+      "target_class": "Bin",
+      "source_cardinality": "*",
+      "target_cardinality": "1",
+      "source_entity": "order-fulfilment/StockItem",
+      "target_entity": "order-fulfilment/Bin",
+      "cross_boundary": false,
+      "cross_model": false
+    },
+    {
+      "id": "order-fulfilment:Order->Basket:1",
+      "model": "order-fulfilment",
+      "kind": "association",
+      "label": "created from",
+      "source_class": "Order",
+      "target_class": "Basket",
+      "source_cardinality": "1",
+      "target_cardinality": "1",
+      "source_entity": "order-fulfilment/OrderStore",
+      "target_entity": "order-fulfilment/Basket",
+      "cross_boundary": false,
+      "cross_model": false
+    },
+    {
+      "id": "order-fulfilment:Order->Customer:1",
+      "model": "order-fulfilment",
+      "kind": "association",
+      "label": "placed by",
+      "source_class": "Order",
+      "target_class": "Customer",
+      "source_cardinality": "*",
+      "target_cardinality": "1",
+      "source_entity": "order-fulfilment/OrderStore",
+      "target_entity": null,
+      "cross_boundary": false,
+      "cross_model": false
+    },
+    {
+      "id": "order-fulfilment:Order->Payment:1",
+      "model": "order-fulfilment",
+      "kind": "association",
+      "label": "paid by",
+      "source_class": "Order",
+      "target_class": "Payment",
+      "source_cardinality": "1",
+      "target_cardinality": "1..*",
+      "source_entity": "order-fulfilment/OrderStore",
+      "target_entity": "order-fulfilment/PaymentRecord",
+      "cross_boundary": true,
+      "cross_model": false
+    },
+    {
+      "id": "order-fulfilment:Order->PriceRule:1",
+      "model": "order-fulfilment",
+      "kind": "dependency",
+      "label": "priced by",
+      "source_class": "Order",
+      "target_class": "PriceRule",
+      "source_cardinality": null,
+      "target_cardinality": null,
+      "source_entity": "order-fulfilment/OrderStore",
+      "target_entity": "order-fulfilment/Rules",
+      "cross_boundary": true,
+      "cross_model": true
+    },
+    {
+      "id": "order-fulfilment:Order->Shipment:1",
+      "model": "order-fulfilment",
+      "kind": "association",
+      "label": "fulfilled by",
+      "source_class": "Order",
+      "target_class": "Shipment",
+      "source_cardinality": "1",
+      "target_cardinality": "0..*",
+      "source_entity": "order-fulfilment/OrderStore",
+      "target_entity": "order-fulfilment/Shipment",
+      "cross_boundary": true,
+      "cross_model": false
+    },
+    {
+      "id": "order-fulfilment:Shipment->Carrier:1",
+      "model": "order-fulfilment",
+      "kind": "association",
+      "label": "carried by",
+      "source_class": "Shipment",
+      "target_class": "Carrier",
+      "source_cardinality": null,
+      "target_cardinality": null,
+      "source_entity": "order-fulfilment/Shipment",
+      "target_entity": null,
+      "cross_boundary": false,
+      "cross_model": false
+    }
+  ],
+  "warnings": [
+    "customer-support/SlaTimer: no domain-model class named 'SlaTimer' in its model or any ancestor model",
+    "order-fulfilment/AuditLog: no domain-model class named 'AuditLog' in its model or any ancestor model"
+  ]
+}</script>
+<script>
+"use strict";
+const DATA = JSON.parse(document.getElementById("org-model-map-data").textContent);
+const M = new Map(DATA.models.map(m => [m.id, m]));
+const B = new Map(DATA.boundaries.map(b => [b.id, b]));
+const E = new Map(DATA.entities.map(e => [e.id, e]));
+const PALETTE = [["#FFD9E4", "#F08AA8"], ["#CCF3E4", "#53C29A"], ["#D9E6FF", "#6E95E8"], ["#FFF1C4", "#E0B53D"], ["#E9DDFF", "#9A7BE0"], ["#FFE3C7", "#E8995A"]];
+let W = 1000, H = 680, CX = 500, CY = 365;
+const svg = document.getElementById("svg");
+const NS = "http://www.w3.org/2000/svg";
+
+const state = { focus: null, level: 0, entity: null, rel: null, ghost: null };
+let bubbles = new Map();   // key -> {x,y,r, fx,fy,fr, tx,ty,tr, kind, model?, level?, count?, dying}
+let anim = null;           // {t0}
+let iconPos = new Map();   // model id -> {x,y,r} of its submodel icon from the last frame
+
+// ---------- interior layout (unit circle coordinates) ----------
+const interiorCache = new Map();
+function interior(mid) {
+  if (interiorCache.has(mid)) return interiorCache.get(mid);
+  const m = M.get(mid);
+  const regions = m.boundaries.map((bid, i) => ({ id: bid, label: B.get(bid).label, color: PALETTE[i % PALETTE.length], items: [] }));
+  const outside = { id: null, label: null, items: [] };
+  const byId = new Map(regions.map(r => [r.id, r]));
+  for (const eid of m.entities) (byId.get(E.get(eid).boundary) || outside).items.push({ kind: "entity", id: eid });
+  for (const cid of m.children) (byId.get(M.get(cid).boundary) || outside).items.push({ kind: "model", id: cid });
+  if (outside.items.length) regions.push(outside);
+  const n = Math.max(regions.length, 1), cols = Math.ceil(Math.sqrt(n)), rows = Math.ceil(n / cols);
+  const side = 1.44, cw = side / cols, ch = (side * (rows === 1 ? 0.62 : 0.94)) / rows, top = -(ch * rows) / 2 + 0.11;
+  regions.forEach((r, i) => {
+    const c = i % cols, row = Math.floor(i / cols);
+    const inRow = row === rows - 1 ? n - cols * (rows - 1) : cols;  // centre a short last row
+    const x0 = -(cw * inRow) / 2 + c * cw;
+    r.x = x0 + 0.03; r.y = top + row * ch + 0.03; r.w = cw - 0.06; r.h = ch - 0.06;
+    const k = Math.max(r.items.length, 1), ic = Math.min(k, Math.max(1, Math.round(Math.sqrt(k * r.w / r.h / 3)))), ir = Math.ceil(k / ic);  // pills are about 3:1
+    r.ic = ic; r.ir = ir;
+    r.items.forEach((it, j) => {
+      const a = j % ic, b = Math.floor(j / ic);
+      it.u = r.x + (a + 0.5) * r.w / ic; it.v = r.y + 0.07 + (b + 0.5) * (r.h - 0.07) / ir;
+      it.cw = r.w / ic; it.ch = (r.h - 0.07) / ir;
+    });
+  });
+  const out = { regions };
+  interiorCache.set(mid, out);
+  return out;
+}
+
+// ---------- target layout ----------
+function related(mid) {
+  const m = M.get(mid), set = new Set();
+  if (m.parent) set.add(m.parent);
+  for (const l of m.linked_models) set.add(l);
+  for (const c of m.children) set.delete(c);
+  set.delete(mid);
+  return [...set];
+}
+function targets() {
+  const t = new Map();
+  if (!state.focus) {
+    const ids = DATA.levels.find(l => l.level === state.level).models;
+    const n = ids.length, cols = Math.min(n, 3), rows = Math.ceil(n / cols);
+    const r = Math.min(165, W / (cols * 2.35), (H - 60) / (rows * 2.3));
+    ids.forEach((id, i) => {
+      const c = i % cols, row = Math.floor(i / cols), inRow = row === rows - 1 ? n - cols * (rows - 1) : cols;
+      t.set(id, { kind: "model", model: id, x: W / 2 + (c - (inRow - 1) / 2) * r * 2.35, y: 40 + (H - 40) / 2 + (row - (rows - 1) / 2) * r * 2.3, r });
+    });
+    return t;
+  }
+  const f = state.focus, R = Math.min(W * 0.31, H * 0.39);
+  const rx = Math.min(R + 120, W / 2 - 52), ry = Math.min(R + 80, H / 2 - 58);
+  t.set(f, { kind: "model", model: f, x: CX, y: CY, r: R });
+  const ring = related(f);
+  const shown = new Set([f, ...ring, ...descendants(f)]);
+  const others = new Map();
+  for (const m of DATA.models) if (!shown.has(m.id)) others.set(m.level, (others.get(m.level) || 0) + 1);
+  const slots = [-90, -28, 208, 28, 152, 0, 180, 62, 118];
+  const parent = M.get(f).parent;
+  const order = parent ? [parent, ...ring.filter(x => x !== parent)] : ring;
+  let s = parent ? 0 : 1;
+  for (const id of order) { const a = slots[s++ % slots.length] * Math.PI / 180;
+    t.set(id, { kind: "model", model: id, x: CX + Math.cos(a) * rx, y: CY + Math.sin(a) * ry, r: 42 }); }
+  for (const [lv, count] of [...others].sort((a, b) => a[0] - b[0])) { const a = slots[s++ % slots.length] * Math.PI / 180;
+    t.set("others:" + lv, { kind: "others", level: lv, count, x: CX + Math.cos(a) * rx, y: CY + Math.sin(a) * ry, r: 32 }); }
+  return t;
+}
+function descendants(mid) { const out = []; for (const c of M.get(mid).children) out.push(c, ...descendants(c)); return out; }
+
+function retarget() {
+  const t = targets();
+  const now = performance.now();
+  for (const [k, b] of bubbles) { b.fx = b.x; b.fy = b.y; b.fr = b.r; }
+  for (const [k, tg] of t) {
+    let b = bubbles.get(k);
+    if (!b) {
+      const from = (tg.kind === "model" && iconPos.get(tg.model)) || { x: tg.x, y: tg.y, r: 0 };
+      b = { ...tg, x: from.x, y: from.y, r: from.r, fx: from.x, fy: from.y, fr: from.r };
+      bubbles.set(k, b);
+    }
+    Object.assign(b, { kind: tg.kind, model: tg.model, level: tg.level, count: tg.count, tx: tg.x, ty: tg.y, tr: tg.r, dying: false });
+  }
+  for (const [k, b] of bubbles) if (!t.has(k)) { b.dying = true; b.tx = b.x; b.ty = b.y; b.tr = 0; }
+  anim = { t0: now };
+  requestAnimationFrame(frame);
+}
+const spring = t => t >= 1 ? 1 : 1 - Math.exp(-6.2 * t) * Math.cos(9.4 * t);
+function frame(now) {
+  if (!anim) return;
+  const p = Math.min(1, (now - anim.t0) / 720), e = spring(p);
+  for (const b of bubbles.values()) {
+    b.x = b.fx + (b.tx - b.fx) * e; b.y = b.fy + (b.ty - b.fy) * e; b.r = Math.max(0, b.fr + (b.tr - b.fr) * e);
+  }
+  if (p >= 1) { for (const [k, b] of bubbles) if (b.dying) bubbles.delete(k); anim = null; }
+  draw();
+  if (anim) requestAnimationFrame(frame);
+}
+
+// ---------- drawing ----------
+function el(tag, attrs, parent, text) {
+  const n = document.createElementNS(NS, tag);
+  for (const k in attrs) if (attrs[k] !== undefined && attrs[k] !== null) n.setAttribute(k, attrs[k]);
+  if (text !== undefined) n.textContent = text;
+  if (parent) parent.appendChild(n);
+  return n;
+}
+const fit = (s, px, size = 12) => { const max = Math.max(1, Math.floor(px / (size * 0.58))); return s.length <= max ? s : s.slice(0, Math.max(1, max - 1)) + "…"; };
+
+function highlightSets() {
+  const boxes = new Set(), models = new Set();
+  if (state.rel) {
+    const r = DATA.relationships.find(x => x.id === state.rel);
+    if (r && r.cross_boundary) for (const eid of [r.source_entity, r.target_entity]) { const e = E.get(eid); if (e.boundary) boxes.add(e.boundary); models.add(e.model); }
+  }
+  return { boxes, models };
+}
+
+function draw() {
+  svg.replaceChildren();
+  const defs = el("defs", {}, svg);
+  const f = el("filter", { id: "sh", x: "-20%", y: "-20%", width: "140%", height: "140%" }, defs);
+  el("feDropShadow", { dx: 0, dy: 4, stdDeviation: 7, "flood-color": "#5A64B4", "flood-opacity": .16 }, f);
+  const gB = el("g", {}, svg), gL = el("g", {}, svg), gE = el("g", {}, svg), gT = el("g", {}, svg);  // bubbles, lines, entity pills, ghost chips
+  const entityPos = new Map(), modelPos = new Map(), boxRect = new Map();
+  iconPos = new Map();
+  const hl = highlightSets();
+  const drawn = new Set([...bubbles.values()].filter(b => b.kind === "model" && b.r > 1).map(b => b.model));
+
+  const sorted = [...bubbles.values()].sort((a, b) => a.r - b.r).reverse();
+  for (const b of sorted) {
+    if (b.r < 1) continue;
+    if (b.kind === "others") {
+      const g = el("g", { class: "clickable", "data-others": b.level }, gB);
+      el("circle", { cx: b.x, cy: b.y, r: b.r, fill: "#EEF0FB", stroke: "#B4BAE0", "stroke-width": 2, "stroke-dasharray": "5 5" }, g);
+      el("text", { x: b.x, y: b.y + 5, "text-anchor": "middle", "font-size": 15, "font-weight": 800, fill: "#7A80A6" }, g, "+" + b.count);
+      el("text", { x: b.x, y: b.y + b.r + 15, "text-anchor": "middle", "font-size": 11, fill: "#7A80A6", "font-weight": 700 }, g, `Level ${b.level}`);
+      el("title", {}, g, `${b.count} other model${b.count > 1 ? "s" : ""} at level ${b.level} — click to see that level`);
+      continue;
+    }
+    const m = M.get(b.model), focused = state.focus === b.model, big = b.r >= 150, mid = b.r >= 60;
+    modelPos.set(b.model, b);
+    const g = el("g", { "data-model": b.model, class: focused ? "" : "clickable" }, gB);
+    el("circle", { cx: b.x, cy: b.y, r: b.r, fill: "#fff", stroke: hl.models.has(b.model) && !focused ? "#FF6B8B" : "#8E9BFF",
+      "stroke-width": focused ? 4 : (hl.models.has(b.model) ? 4 : 2.5), filter: "url(#sh)" }, g);
+    if (!focused) el("title", {}, g, `${m.name} — click to explore`);
+    const lay = interior(b.model);
+    for (const reg of lay.regions) {
+      const x = b.x + reg.x * b.r, y = b.y + reg.y * b.r, w = reg.w * b.r, h = reg.h * b.r;
+      if (reg.id) {
+        const on = hl.boxes.has(reg.id);
+        boxRect.set(reg.id, { x, y, w, h });
+        el("rect", { x, y, width: w, height: h, rx: Math.min(18, w / 6), fill: reg.color[0], stroke: on ? "#FF6B8B" : reg.color[1],
+          "stroke-width": on ? 4.5 : 1.6, "data-box": reg.id }, g);
+        if (b.r >= 110) el("text", { x: x + 10, y: y + 17, "font-size": 12, "font-weight": 800, fill: reg.color[1] }, g, fit(reg.label, w - 16));
+      }
+      for (const it of reg.items) {
+        const px = b.x + it.u * b.r, py = b.y + it.v * b.r, cw = it.cw * b.r, ch = it.ch * b.r;
+        if (it.kind === "entity") {
+          const e = E.get(it.id), sel = state.entity === it.id;
+          entityPos.set(it.id, { x: px, y: py, box: reg.id ? { x, y, w, h } : null, center: b });
+          if (big) {
+            const pw = Math.min(cw * 0.9, 150), ph = Math.min(28, ch * 0.66);
+            const ge = el("g", { class: "clickable", "data-entity": it.id }, gE);
+            el("rect", { x: px - pw / 2, y: py - ph / 2, width: pw, height: ph, rx: ph / 2, fill: "#fff",
+              stroke: sel ? "#FF6B8B" : (reg.id ? reg.color[1] : "#B4BAE0"), "stroke-width": sel ? 3.5 : 1.8 }, ge);
+            el("text", { x: px, y: py + 4, "text-anchor": "middle", "font-size": 12, "font-weight": 700, fill: "#2B2F4A" }, ge, fit(e.name, pw - 10));
+            el("title", {}, ge, `${e.name} — click to see its properties`);
+          } else if (mid || b.r > 25) {
+            el("circle", { cx: px, cy: py, r: Math.max(2.5, b.r / 30), fill: reg.id ? reg.color[1] : "#B4BAE0" }, g);
+          }
+        } else if (!drawn.has(it.id)) {
+          const sr = Math.max(3, Math.min(cw, ch) * (big ? 0.36 : 0.3));
+          iconPos.set(it.id, { x: px, y: py, r: sr });
+          modelPos.set(it.id, { x: px, y: py, r: sr });
+          const gm = el("g", { class: "clickable", "data-model": it.id }, gE);
+          el("circle", { cx: px, cy: py, r: sr, fill: "#F3F4FF", stroke: "#8E9BFF", "stroke-width": 2, "stroke-dasharray": big ? null : "3 3" }, gm);
+          if (big) {
+            el("text", { x: px, y: py + 4, "text-anchor": "middle", "font-size": 10, "font-weight": 800, fill: "#8E9BFF" }, gm, "L" + M.get(it.id).level);
+            el("text", { x: px, y: py + sr + 13, "text-anchor": "middle", "font-size": 11, "font-weight": 700, fill: "#5A5F86" }, gm, fit(M.get(it.id).name, cw));
+          }
+          el("title", {}, gm, `${M.get(it.id).name} (submodel) — click to dive in`);
+        }
+      }
+    }
+    if (big) el("text", { x: b.x, y: b.y - b.r * 0.78, "text-anchor": "middle", "font-size": 18, "font-weight": 800, fill: "#2B2F4A" }, g, m.name);
+    else el("text", { x: b.x, y: b.y + b.r + 16, "text-anchor": "middle", "font-size": 12, "font-weight": 800, fill: "#4A4F78" }, g, fit(m.name, 150));
+    if (big) el("text", { x: b.x, y: b.y - b.r * 0.78 + 18, "text-anchor": "middle", "font-size": 11, "font-weight": 700, fill: "#8E9BFF" }, g, `Level ${m.level}`);
+  }
+
+  // where an entity is drawn, or the nearest drawn model that contains it
+  const at = eid => {
+    if (entityPos.has(eid)) return entityPos.get(eid);
+    let mid = E.get(eid).model;
+    while (mid && !modelPos.has(mid)) mid = M.get(mid).parent;
+    return mid ? modelPos.get(mid) : null;
+  };
+  const focusEntities = state.focus ? new Set(M.get(state.focus).entities) : null;
+  for (const r of DATA.relationships) {
+    const both = r.source_entity && r.target_entity;
+    if (state.focus && !focusEntities.has(r.source_entity) && !focusEntities.has(r.target_entity)) continue;
+    if (both) {
+      const a = at(r.source_entity), c = at(r.target_entity);
+      if (!a || !c || (Math.abs(a.x - c.x) < 1 && Math.abs(a.y - c.y) < 1)) continue;
+      if (!state.focus && !(entityPos.has(r.source_entity) && entityPos.has(r.target_entity))) continue;
+      curve(gL, r, a, c, false);
+    } else if (state.focus && !anim) {
+      const eid = r.source_entity || r.target_entity, cls = r.source_entity ? r.target_class : r.source_class;
+      const a = entityPos.get(eid); if (!a) continue;
+      const pos = ghostPos(a, eid, cls);
+      curve(gL, r, a, pos, true);
+      const gg = el("g", { class: "clickable", "data-ghost": r.id }, gT);
+      const w = cls.length * 7.2 + 18, sel = state.ghost === r.id;
+      el("rect", { x: pos.x - w / 2, y: pos.y - 12, width: w, height: 24, rx: 12, fill: "#FAFAFD", stroke: sel ? "#FF6B8B" : "#A9AEC8", "stroke-width": sel ? 2.5 : 1.5, "stroke-dasharray": "4 3" }, gg);
+      el("text", { x: pos.x, y: pos.y + 4, "text-anchor": "middle", "font-size": 11.5, "font-style": "italic", "font-weight": 600, fill: "#8C91AE" }, gg, cls);
+      el("title", {}, gg, `${cls} — related class with no entity on the map yet`);
+    }
+  }
+  updateHint();
+}
+const ghostCount = new Map();
+function ghostPos(a, eid, cls) {
+  const key = eid; const list = ghostCount.get(key) || []; if (!list.includes(cls)) list.push(cls); ghostCount.set(key, list);
+  const i = list.indexOf(cls);
+  let dx = a.x - a.center.x, dy = a.y - a.center.y; const d = Math.hypot(dx, dy) || 1; dx /= d; dy /= d;
+  const ang = Math.atan2(dy, dx) + (i - (list.length - 1) / 2) * 0.5;
+  dx = Math.cos(ang); dy = Math.sin(ang);
+  let dist = 70;
+  if (a.box) { const bx = dx > 0 ? (a.box.x + a.box.w - a.x) / dx : (a.box.x - a.x) / dx, by = dy > 0 ? (a.box.y + a.box.h - a.y) / dy : (a.box.y - a.y) / dy;
+    dist = Math.min(Math.abs(bx) || 1e9, Math.abs(by) || 1e9) + 34; }
+  return { x: a.x + dx * dist, y: a.y + dy * dist };
+}
+function curve(g, r, a, c, ghost) {
+  const mx = (a.x + c.x) / 2, my = (a.y + c.y) / 2, dx = c.x - a.x, dy = c.y - a.y, len = Math.hypot(dx, dy) || 1;
+  const bend = ghost ? 0 : Math.min(40, len * 0.15);
+  const qx = mx - dy / len * bend, qy = my + dx / len * bend;
+  const d = `M${a.x},${a.y} Q${qx},${qy} ${c.x},${c.y}`;
+  const sel = state.rel === r.id || state.ghost === r.id;
+  const gg = el("g", { class: "clickable", [ghost ? "data-ghost" : "data-rel"]: r.id }, g);
+  el("path", { d, fill: "none", stroke: sel ? "#FF6B8B" : (ghost ? "#C2C6DC" : "#7A85B8"), "stroke-width": sel ? 4 : (ghost ? 1.6 : 2.2),
+    "stroke-dasharray": ghost ? "5 4" : null, "stroke-linecap": "round", opacity: state.focus || sel ? 1 : 0.6 }, gg);
+  el("path", { d, fill: "none", stroke: "transparent", "stroke-width": 14 }, gg);
+  el("title", {}, gg, `${E.get(r.source_entity)?.name || r.source_class} — ${r.label || "related to"} → ${E.get(r.target_entity)?.name || r.target_class}`);
+}
+
+// ---------- side panels ----------
+function renderLevels() {
+  const box = document.getElementById("levels"); box.replaceChildren();
+  for (const l of DATA.levels) {
+    const b = document.createElement("button"); b.textContent = `Level ${l.level}`;
+    b.className = !state.focus && state.level === l.level ? "on" : "";
+    b.onclick = () => goLevel(l.level); box.appendChild(b);
+  }
+}
+const open = new Set();
+function renderTree() {
+  const root = document.getElementById("treeRoot"); root.replaceChildren();
+  if (state.focus) { open.add(state.focus); let p = M.get(state.focus).parent; while (p) { open.add(p); p = M.get(p).parent; } }
+  const add = (mid, ul) => {
+    const m = M.get(mid), li = document.createElement("li"), row = document.createElement("div");
+    row.className = "row" + (state.focus === mid ? " on" : "");
+    const tw = document.createElement("span"); tw.className = "tw"; tw.textContent = m.children.length ? (open.has(mid) ? "▾" : "▸") : "";
+    tw.onclick = ev => { ev.stopPropagation(); open.has(mid) ? open.delete(mid) : open.add(mid); renderTree(); };
+    const lv = document.createElement("span"); lv.className = "lv"; lv.textContent = "L" + m.level;
+    const nm = document.createElement("span"); nm.textContent = m.name;
+    const n = document.createElement("span"); n.className = "n"; n.textContent = m.entities.length + " ent.";
+    row.append(tw, lv, nm, n); row.onclick = () => focusModel(mid);
+    li.appendChild(row); ul.appendChild(li);
+    if (m.children.length && open.has(mid)) { const sub = document.createElement("ul"); li.appendChild(sub); m.children.forEach(c => add(c, sub)); }
+  };
+  DATA.models.filter(m => !m.parent).forEach(m => add(m.id, root));
+}
+function showCard(html) { document.getElementById("cardBody").innerHTML = html; document.getElementById("card").classList.add("show"); }
+function hideCard() { document.getElementById("card").classList.remove("show"); }
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const nameOf = (eid, cls) => eid ? E.get(eid).name : cls;
+function entityCard(eid) {
+  const e = E.get(eid), box = e.boundary ? B.get(e.boundary).label : "outside any boundary";
+  let h = `<div class="title">${esc(e.name)}</div><div class="sub">${esc(box)} · ${esc(M.get(e.model).name)}</div><h2>Properties</h2>`;
+  h += e.properties.length ? "<table>" + e.properties.map(p => `<tr><td>${esc(p.name)}</td><td class="t">${esc(p.type || "")}</td></tr>`).join("") + "</table>"
+                           : `<div class="empty">No properties recorded yet.</div>`;
+  const rels = DATA.relationships.filter(r => r.source_entity === eid || r.target_entity === eid);
+  if (rels.length) h += `<h2 style="margin-top:12px">Relationships</h2>` + rels.map(r =>
+    `<div class="rel">${esc(nameOf(r.source_entity, r.source_class))} — ${esc(r.label || "related to")} → ${esc(nameOf(r.target_entity, r.target_class))}</div>`).join("");
+  return h;
+}
+function relCard(rid) {
+  const r = DATA.relationships.find(x => x.id === rid), a = E.get(r.source_entity), b = E.get(r.target_entity);
+  let h = `<div class="title">${esc(a.name)} → ${esc(b.name)}</div><div class="sub">${esc(r.label || "related to")}</div>`;
+  if (r.cross_boundary) {
+    const la = a.boundary ? B.get(a.boundary).label : "outside any boundary", lb = b.boundary ? B.get(b.boundary).label : "outside any boundary";
+    h += `<div class="rel">Crosses boundaries: <b>${esc(la)}</b> and <b>${esc(lb)}</b> are highlighted.</div>`;
+    if (r.cross_model) h += `<div class="rel">${esc(b.model === a.model ? "" : "Links two models: " + M.get(a.model).name + " and " + M.get(b.model).name + ".")}</div>`;
+  } else h += `<div class="rel">Both entities are in <b>${esc(a.boundary ? B.get(a.boundary).label : "no boundary")}</b>, so no boundary is highlighted.</div>`;
+  return h;
+}
+function ghostCard(rid) {
+  const r = DATA.relationships.find(x => x.id === rid), eid = r.source_entity || r.target_entity, cls = r.source_entity ? r.target_class : r.source_class;
+  return `<div class="title">${esc(cls)}</div><div class="sub">Related class, not on the map yet</div>
+    <div class="rel">${esc(nameOf(r.source_entity, r.source_class))} — ${esc(r.label || "related to")} → ${esc(nameOf(r.target_entity, r.target_class))}</div>
+    <div class="empty" style="margin-top:8px">No business entity uses the ${esc(cls)} class yet, so it has no place on the map.</div>`;
+}
+function updateHint() {
+  const h = document.getElementById("hint");
+  h.textContent = !state.focus ? `Level ${state.level} · click a model to explore it`
+    : state.rel || state.entity || state.ghost ? "Esc or click empty space to clear the selection"
+    : "Click an entity for its properties, a line to highlight its boundaries, or a small bubble to move on · Esc to go back";
+}
+
+// ---------- actions ----------
+function clearSel() { state.entity = state.rel = state.ghost = null; hideCard(); }
+function focusModel(mid) { if (state.focus === mid) return; clearSel(); state.focus = mid; state.level = M.get(mid).level; ghostCount.clear(); refresh(true); }
+function goLevel(lv) { clearSel(); state.focus = null; state.level = lv; refresh(true); }
+function refresh(move) { renderLevels(); renderTree(); if (move) retarget(); else draw(); }
+svg.addEventListener("click", ev => {
+  const t = ev.target.closest("[data-entity],[data-rel],[data-ghost],[data-model],[data-others]");
+  if (!t) { clearSel(); draw(); return; }
+  const d = t.dataset;
+  const owner = ev.target.closest("[data-model]");
+  if (d.others !== undefined) return goLevel(Number(d.others));
+  if (owner && owner.dataset.model !== state.focus && !d.rel && !d.ghost) return focusModel(owner.dataset.model);
+  if (d.entity) { clearSel(); state.entity = d.entity; showCard(entityCard(d.entity)); draw(); return; }
+  if (d.rel) { clearSel(); state.rel = d.rel; showCard(relCard(d.rel)); draw(); return; }
+  if (d.ghost) { clearSel(); state.ghost = d.ghost; showCard(ghostCard(d.ghost)); draw(); return; }
+  if (d.model) return focusModel(d.model);
+});
+document.getElementById("cardClose").onclick = () => { clearSel(); draw(); };
+document.addEventListener("keydown", ev => {
+  if (ev.key !== "Escape") return;
+  if (state.entity || state.rel || state.ghost) { clearSel(); draw(); } else if (state.focus) goLevel(M.get(state.focus).level);
+});
+function resize() {
+  W = Math.max(320, svg.clientWidth); H = Math.max(320, svg.clientHeight);
+  CX = W / 2; CY = H / 2 + 16;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+}
+window.addEventListener("resize", () => { resize(); retarget(); });
+window.__map = { state, focusModel, goLevel };  // for walkthrough scripting
+resize();
+refresh(true);
+</script>
+</body>
+</html>
