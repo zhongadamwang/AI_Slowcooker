@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-10T18:25:00Z",
+  "generated_at": "2026-12-10T21:40:29Z",
   "suite_passed": true,
-  "passed": 95,
-  "total": 95,
+  "passed": 98,
+  "total": 98,
   "checks": [
     {
       "check": "structure: change-impact-analysis",
@@ -96,6 +96,11 @@
     },
     {
       "check": "structure: model-validatealignment",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "check": "structure: org-model-map",
       "passed": true,
       "detail": "ok"
     },
@@ -310,6 +315,11 @@
       "detail": "S39"
     },
     {
+      "check": "catalogue: org-model-map",
+      "passed": true,
+      "detail": "S42"
+    },
+    {
       "check": "catalogue: orgmodel-update",
       "passed": true,
       "detail": "S26"
@@ -427,12 +437,12 @@
     {
       "check": "gate definitions (run_gate.py --lint)",
       "passed": true,
-      "detail": "42/42 gates clean"
+      "detail": "43/43 gates clean"
     },
     {
       "check": "tests: edps-workflow-orchestrator/scripts/test_run_gate.py",
       "passed": true,
-      "detail": "Ran 30 tests in 0.020s | OK"
+      "detail": "Ran 30 tests in 0.021s | OK"
     },
     {
       "check": "tests: github-issue-sync-status/test_task_formats.py",
@@ -452,7 +462,7 @@
     {
       "check": "tests: hierarchy-validation/scripts/test_check_box_boundaries.py",
       "passed": true,
-      "detail": "Ran 6 tests in 0.009s | OK"
+      "detail": "Ran 6 tests in 0.010s | OK"
     },
     {
       "check": "tests: model-validatealignment/scripts/test_alignment_contract.py",
@@ -462,12 +472,17 @@
     {
       "check": "tests: model-validatealignment/scripts/test_alignment_loader.py",
       "passed": true,
-      "detail": "Ran 25 tests in 0.119s | OK"
+      "detail": "Ran 25 tests in 0.128s | OK"
     },
     {
       "check": "tests: model-validatealignment/scripts/test_alignment_report.py",
       "passed": true,
-      "detail": "Ran 10 tests in 0.002s | OK"
+      "detail": "Ran 10 tests in 0.003s | OK"
+    },
+    {
+      "check": "tests: org-model-map/scripts/test_build_map_data.py",
+      "passed": true,
+      "detail": "Ran 14 tests in 0.016s | OK"
     },
     {
       "check": "tests: screen-generatemockup/scripts/test_prototype_contract.py",

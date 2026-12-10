@@ -15,7 +15,7 @@ Project ID: [YOUR-PROJECT-ID]
 
 ## Skills Overview
 
-Skills are grouped by category below. `S`-numbers (S00–S41) are **skill IDs**, defined in the [`edps-workflow-orchestrator`](edps-workflow-orchestrator/SKILL.md) Skill Catalogue; categories are referred to by name only (the former S1–S10 category labels are retired because they collided with skill IDs).
+Skills are grouped by category below. `S`-numbers (S00–S42) are **skill IDs**, defined in the [`edps-workflow-orchestrator`](edps-workflow-orchestrator/SKILL.md) Skill Catalogue; categories are referred to by name only (the former S1–S10 category labels are retired because they collided with skill IDs).
 
 ### Project Initialization
 | Skill | Purpose | Input | Output | Next Step |
@@ -54,6 +54,7 @@ Skills are grouped by category below. `S`-numbers (S00–S41) are **skill IDs**,
 | `diagram-generatecollaboration` | Generate EDPS collaboration diagrams with stereotype classification and boundary validation (VR-1–VR-4 authoritative source) | domain artifacts | collaboration-diagrams.json/md, boundary_validation_report.json | → `hierarchy-management` |
 | `hierarchy-management` | Decompose control-type participants into sub-processes; manage sub-folders, cross-references, hierarchy index, scale metrics, and `## System Boundary` declaration (boundary_type, PRJ-07) | collaboration.md | Level N+1 sub-folder, hierarchy-metadata.json, hierarchy-index.md | → `documentation-automation` |
 | `documentation-automation` | Auto-generate level-calibrated main.md, process.md, collaboration.md, domain-model.md stubs for each hierarchy level | hierarchy-metadata.json, parent collaboration.md | Four doc files per level | → `orgmodel-update` |
+| `org-model-map` | Build the Org Model Map data (format 1.0): models, levels, box boundaries, entities with domain-model properties, relationships; warns on entities with no class | hierarchy-metadata.json + index, domain-model.md | org-model-map-data.json | → Org Model Map page |
 | `migration-tools` | Non-destructively migrate flat Project 1 diagrams to hierarchical boundary format | Existing collaboration.md files | Enhanced diagrams, migration-log.md | → `hierarchy-management` |
 | `usecase-generatemodel` | Generate a boundary-scoped use-case model and linked detailed scripts, for any explicitly-typed boundary (PRJ-07) | domain-model.md, process.md, collaboration.md, boundary_type | use-case-model.md/json, use-case-scripts/ | → `ui-generatemodel` (software boundaries) |
 | `ui-generatemodel` | Generate a software-boundary UI Model (UIModel/UIModelEntry/Aggregation) from its use-case model, closing the prior manual-authoring gap (PRJ-07) | use-case-model.json, domain-model.md | ui-model.md/json | → `model-validatealignment` |

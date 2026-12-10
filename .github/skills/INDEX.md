@@ -2,7 +2,7 @@
 
 Complete navigation guide for EDPS (Evolutionary Development Process System) skills documentation.
 
-**Version**: 2.8.0 | **Last Updated**: 2026-11-15 | **Skills**: every folder in this directory with a `SKILL.md` (skill IDs S00–S41, see the [orchestrator's Skill Catalogue](edps-workflow-orchestrator/SKILL.md#skill-catalogue); `migration-tools` is deprecated)
+**Version**: 2.8.0 | **Last Updated**: 2026-11-15 | **Skills**: every folder in this directory with a `SKILL.md` (skill IDs S00–S42, see the [orchestrator's Skill Catalogue](edps-workflow-orchestrator/SKILL.md#skill-catalogue); `migration-tools` is deprecated)
 
 > **Update (November 2026)**: Added `usecase-generatemodel` (S32), `model-validatealignment` (S39), and `ui-generatemodel` (S40) (Project 07), and listed the six `screen-*` skills and `edps-workflow-orchestrator` in the category tables below. Fixed the per-skill documentation links, which pointed at a non-existent nested `.github/skills/` path.
 
@@ -118,6 +118,7 @@ Complete navigation guide for EDPS (Evolutionary Development Process System) ski
 | **model-integration** | Integrate new domain models into existing organizational structures | [Individual skill docs](model-integration/SKILL.md) |
 | **hierarchy-management** | Decompose control-type participants into sub-processes; manage folder structure, metadata, and cross-reference navigation; `--op migrate` absorbs `migration-tools` for non-destructive P1→P3 upgrades | [Individual skill docs](hierarchy-management/SKILL.md) |
 | **documentation-automation** | Auto-generate `main.md`, `process.md`, `collaboration.md`, and `domain-model.md` for each process hierarchy level with level-appropriate content; takes precedence over `orgmodel-update` for the four shared files in hierarchy-managed folders | [Individual skill docs](documentation-automation/SKILL.md) |
+| **org-model-map** | Build and check the Org Model Map data from the orgModel's hierarchy metadata and class diagrams | [Individual skill docs](org-model-map/SKILL.md) |
 | **migration-tools** | ~~DEPRECATED~~ — superseded by `hierarchy-management --op migrate`; retained for backward compatibility during transition | [Individual skill docs](migration-tools/SKILL.md) |
 
 ### 🖥️ Use-Case, UI Modeling & Prototyping

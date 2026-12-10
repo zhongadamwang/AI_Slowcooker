@@ -34,4 +34,4 @@ See [project-plan.md](project-plan.md): started 2026-12-10; planned finish 2027-
 ---
 **Project Status**: In Progress — started 2026-12-10; Phase 1 and T06 done  
 **Last Updated**: 2026-12-10  
-**Next Steps**: Project owner walks through the T08 mockup (M3); then T07, the map data builder
+**Next Steps**: Project owner walks through the T08 mockup (M3); T09 and T10 (the page) follow once T08 is approved

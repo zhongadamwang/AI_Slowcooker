@@ -1,0 +1,54 @@
+{
+  "$schema": "https://edps.dev/schemas/gate/v1.0.0",
+  "skill_id": "S42",
+  "skill_name": "org-model-map",
+  "version": "1.0.0",
+  "gate_type": "completion",
+  "severity": "soft",
+  "description": "Validates that Org Model Map data was built for the project in map data format 1.0",
+  "checks": [
+    {
+      "id": "hierarchy_index_exists",
+      "type": "artifact_existence",
+      "severity": "hard",
+      "description": "The orgModel index the builder reads must exist",
+      "artifacts": ["{repo}/OrgDocument/orgModel/hierarchy-index.json"],
+      "remediation": "Run hierarchy-management: build_metadata.py --index OrgDocument/orgModel"
+    },
+    {
+      "id": "map_data_exists",
+      "type": "artifact_existence",
+      "severity": "hard",
+      "description": "A map data file must have been written into the project's artifacts",
+      "artifacts": ["{project}/artifacts/**/org-model-map-data.json"],
+      "remediation": "Run build_map_data.py --out \"<project>/artifacts/<folder>/org-model-map-data.json\""
+    },
+    {
+      "id": "map_data_format",
+      "type": "json_query",
+      "severity": "hard",
+      "description": "The map data must declare format 1.0",
+      "file": "{project}/artifacts/**/org-model-map-data.json",
+      "json_path": "$.format_version",
+      "expected_value": "1.0",
+      "remediation": "Rebuild with the current build_map_data.py; check it with map_format.py"
+    },
+    {
+      "id": "map_data_top_level",
+      "type": "json_schema",
+      "severity": "hard",
+      "description": "The map data must carry every top-level section (see references/map-data-format.md)",
+      "file": "{project}/artifacts/**/org-model-map-data.json",
+      "required_fields": ["format", "generated_at", "sources", "models", "levels", "boundaries", "entities", "relationships", "warnings"],
+      "non_empty_fields": ["models", "sources"],
+      "remediation": "Rebuild with build_map_data.py; an empty models list means the index lists no processes"
+    }
+  ],
+  "quality_score_weight": 0.1,
+  "bypass_allowed": true,
+  "workflow_archetypes": {
+    "standard": "soft",
+    "rapid": "soft",
+    "compliance": "soft"
+  }
+}

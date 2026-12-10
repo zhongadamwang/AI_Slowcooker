@@ -81,6 +81,7 @@ Each skill name links to its detailed guide. Skills can be used individually; th
 | [process-findtopandupdate](.github/skills/process-findtopandupdate/SKILL.md) | Carry detailed analysis or process changes back to top-level requirements and documents. |
 | [hierarchy-management](.github/skills/hierarchy-management/SKILL.md) | Decompose a control participant into a child process, navigate the process tree, or manage hierarchy metadata. |
 | [documentation-automation](.github/skills/documentation-automation/SKILL.md) | Generate or regenerate process, collaboration, domain-model, and navigation documents from a process model. |
+| [org-model-map](.github/skills/org-model-map/SKILL.md) | Build the data for the Org Model Map: every model, boundary, business entity with its properties, and relationship, with warnings for entities that have no class. |
 | [orgmodel-update](.github/skills/orgmodel-update/SKILL.md) | Update organizational model documents and folders based on requirements and domain analysis. |
 
 ### Planning, tracking, and change

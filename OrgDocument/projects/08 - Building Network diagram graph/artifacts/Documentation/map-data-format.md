@@ -5,6 +5,8 @@
 **Status**: Draft for M3 review
 **Last Updated**: 2026-12-10 (Model `boundary` added during T08)
 
+> Since T07 the maintained copy of this specification is [`.github/skills/org-model-map/references/map-data-format.md`](../../../../../.github/skills/org-model-map/references/map-data-format.md). This file stays as the T06 design record.
+
 The map page reads one JSON document, the **map data**. The builder (T07) writes it from the orgModel, and the page never reads orgModel files itself. Per DD-008 the document is embedded in the single HTML file as:
 
 ```html
@@ -79,7 +81,7 @@ Entity and submodel IDs share one namespace per process. This is safe because th
 | `diagram` | string | Path of the model's `collaboration.md`, relative to the repository root | `decomposition_link`, or `collaboration.md` for the root |
 | `domain_model` | string \| null | Path of the `domain-model.md` beside `diagram`, or null if absent | file system |
 | `boundaries` | array of boundary ids | The model's box boundaries, in diagram order | `box_boundaries[<diagram>]` |
-| `entities` | array of entity ids | Business entities declared in this model's diagram, including those outside every box | entity nodes whose `source_diagram` is this model's diagram |
+| `entities` | array of entity ids | Business entities declared in this model's diagram, in diagram order, including those outside every box | entity nodes whose `source_diagram` is this model's diagram |
 | `linked_models` | array of model ids | Models, other than this one, holding an entity at the other end of a relationship that starts or ends at one of this model's entities | derived from `relationships` |
 
 **Related models (DD-006).** When a model M is selected, the related models are `parent` ∪ `children` ∪ `linked_models` of M. All other models shrink into one shared bubble per level. `linked_models` is precomputed, so the page needs no relationship walk.

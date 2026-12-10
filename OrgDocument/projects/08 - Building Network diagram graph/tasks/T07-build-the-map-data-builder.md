@@ -4,7 +4,10 @@
 **Phase**: Phase 2 - Map Data & Design  
 **Priority**: P0  
 **Estimated Effort**: 3.33 person-days (PERT 2/3/6, confidence 76%)  
-**Status**: Not Started  
+**Status**: Completed  
+**Started**: 2026-12-10  
+**Completed**: 2026-12-10  
+**Actual Effort**: under 1 day  
 **Assigned**: Unassigned  
 **Category**: development  
 **Created**: 2026-12-10  
@@ -21,10 +24,10 @@ Write the builder that reads the orgModel index, each hierarchy-metadata.json an
 
 ## Acceptance Criteria
 
-- [ ] Run on the repository's orgModel, the builder writes a data file that validates against T06's format — *Done when: Validation passes*
-- [ ] Every model, box boundary and business entity in the metadata appears in the data file — *Done when: Count check against the metadata files*
-- [ ] An entity's properties equal its matching class's attributes, and its relationships equal that class's class-diagram relationships — *Done when: Spot-checked on at least three entities across two processes*
-- [ ] Unmatched entities are listed in the builder's output instead of failing silently — *Done when: Shown with a fixture containing an unmatched entity*
+- [x] Run on the repository's orgModel, the builder writes a data file that validates against T06's format — *Done when: Validation passes*
+- [x] Every model, box boundary and business entity in the metadata appears in the data file — *Done when: Count check against the metadata files*
+- [x] An entity's properties equal its matching class's attributes, and its relationships equal that class's class-diagram relationships — *Done when: Spot-checked on at least three entities across two processes*
+- [x] Unmatched entities are listed in the builder's output instead of failing silently — *Done when: Shown with a fixture containing an unmatched entity*
 
 ## Deliverables
 
@@ -39,3 +42,14 @@ Write the builder that reads the orgModel index, each hierarchy-metadata.json an
 ## Risks
 
 - Class-diagram parsing misses some relationship syntaxes — *Mitigation: Test against all existing domain-model.md files*
+
+## Outcome
+
+- **Skill**: the builder became a new skill, [`org-model-map`](../../../../.github/skills/org-model-map/SKILL.md) (S42 in the orchestrator's catalogue; owner's choice of location). It holds [`build_map_data.py`](../../../../.github/skills/org-model-map/scripts/build_map_data.py), the format checker [`map_format.py`](../../../../.github/skills/org-model-map/scripts/map_format.py), the tests, a gate, and the normative copy of the [format spec](../../../../.github/skills/org-model-map/references/map-data-format.md).
+- **Criterion 1**: run on the repository's orgModel, the builder writes [org-model-map-data.json](../artifacts/Testing/org-model-map-data.json), which `map_format.py` reports valid. The builder refuses to write an invalid result.
+- **Criterion 2**: 3 models, 8 boundaries and 12 entities, equal to the counts in the three `hierarchy-metadata.json` files (checked by `RealOrgModelTest` and, with a decomposed hierarchy, by the fixture test).
+- **Criterion 3**: properties, operations and relationships checked against their classes for Catalog, Invoice and OrderRecord (fixture process 1) and Account (fixture process 2), plus Report → Assessment and MetadataStore → HierarchyMetadata on the real orgModel. Real data has only one populated process, so the two-process check uses the fixture.
+- **Criterion 4**: the fixture's AuditLog entity has no class; it appears in `warnings` and on stderr as `WARNING`. The real orgModel gives the 10 unmatched entities recorded in T05.
+- **Risk check**: every class-diagram line in the repository's `domain-model.md` files is read without a warning; a test covers all 15 Mermaid arrow forms.
+- **Found on the way**: the spec did not say what order `Model.entities` is in. It is now diagram order, like `boundaries` and `children`. The T08 sample data and the spec example both pass the checker.
+- **Tests**: 14 in `test_build_map_data.py`; integration suite 98/98.
