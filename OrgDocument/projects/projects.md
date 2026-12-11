@@ -12,6 +12,7 @@ Format: Project Identifier, Project Description, Project folder path mapping, Re
 - PRJ-06, Building UI Prototype skills - Build skills that generate UI prototypes from requirements and process models, projects/06 - Building UI Prototype skills, orgModel/02 - UI Prototype Skill Development Process
 - PRJ-07, Building Skills Iteration 5 - Integrate UI prototyping and use-case modeling into S5 with cross-model alignment, projects/07 - Building Skills Iteration 5, orgModel/01 - Skill Development Process
 - PRJ-08, Building Network diagram graph - Build standalone software that creates and displays network diagram graphs, projects/08 - Building Network diagram graph, orgModel/03 - Network Diagram Graph Process
+- PRJ-09, Building Skills Iteration 6 - Fix a critical model hierarchy naming issue in the EDPS skill system, projects/09 - Building Skills Iteration 6, None (flat project)
 
 ## Active Projects
 
@@ -23,6 +24,7 @@ Format: Project Identifier, Project Description, Project folder path mapping, Re
 | 06 | Building UI Prototype skills | Build skills that generate UI prototypes from requirements and process models | Initialized | 2026-10-26 | Project Initiation |
 | 07 | Building Skills Iteration 5 | Integrate UI prototyping and use-case modeling into S5 with cross-model alignment | Completed (7/7 tasks, 100%) | 2026-11-07 | Released 2026-11-08 — see release-guide.md |
 | 08 | Building Network diagram graph | Build standalone software that creates and displays network diagram graphs | On Hold | 2026-12-09 | Paused 2026-12-11 after T12 (12/16 done, M1–M5 reached) for an EDPS skill system fix; resume at T13; planned finish 2027-02-15 |
+| 09 | Building Skills Iteration 6 | Fix a critical model hierarchy naming issue in the EDPS skill system | Initialized | 2026-12-11 | Project Initiation; branch fix-model-hierarchy-naming |
 
 ## Completed Projects
 
