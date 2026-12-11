@@ -1,4 +1,4 @@
-"""Checker for Org Model Map data, format 1.0 (references/map-data-format.md).
+"""Checker for Org Model Map data, format 2.0 (references/map-data-format.md).
 
 validate(doc) returns a list of problems; an empty list means the document is valid.
 It checks shape and types, that every reference resolves, that the derived fields
@@ -11,7 +11,7 @@ import json
 import sys
 
 FORMAT = "org-model-map"
-VERSION = "1.0"
+VERSION = "2.0"
 TOP = ["format", "format_version", "generated_at", "sources", "models", "levels",
        "boundaries", "entities", "relationships", "warnings"]
 SOURCE_KINDS = {"index", "hierarchy-metadata", "domain-model"}
@@ -21,8 +21,8 @@ KINDS = {"association", "dependency", "inheritance", "realization", "composition
 STR, OSTR, INT, BOOL, LIST = "string", "string|null", "integer", "boolean", "array"
 FIELDS = {
     "sources": {"path": STR, "kind": STR, "process": OSTR, "last_updated": OSTR},
-    "models": {"id": STR, "name": STR, "process": STR, "level": INT, "parent": OSTR, "children": LIST,
-               "boundary": OSTR, "diagram": STR, "domain_model": OSTR, "boundaries": LIST,
+    "models": {"id": STR, "name": STR, "process": OSTR, "level": INT, "parent": OSTR, "children": LIST,
+               "boundary": OSTR, "diagram": OSTR, "domain_model": OSTR, "boundaries": LIST,
                "entities": LIST, "linked_models": LIST},
     "levels": {"level": INT, "models": LIST},
     "boundaries": {"id": STR, "model": STR, "label": STR, "color": OSTR, "entities": LIST,
@@ -123,6 +123,10 @@ def validate(doc):
             if x not in table:
                 errors.append(f"{where}: unknown {what} '{x}'")
 
+    roots = [m for m in doc["models"] if m["parent"] is None]
+    if len(roots) != 1:
+        errors.append(f"exactly one model (Organisation) must have no parent; found {len(roots)}")
+    root_id = roots[0]["id"] if len(roots) == 1 else None
     for m in doc["models"]:
         w = f"model {m['id']}"
         refs(w, m["children"] + m["linked_models"], M, "model")
@@ -133,8 +137,15 @@ def validate(doc):
         if m["linked_models"] != sorted(m["linked_models"]):
             errors.append(f"{w}: linked_models not sorted")
         if m["parent"] is None:
-            if m["level"] != 0 or m["id"] != m["process"] or m["boundary"] is not None:
-                errors.append(f"{w}: a process model has level 0, id equal to its process and no boundary")
+            if (m["level"], m["process"], m["diagram"], m["boundary"]) != (0, None, None, None) \
+                    or m["boundaries"] or m["entities"] or m["linked_models"]:
+                errors.append(f"{w}: the Organisation model has level 0, no process, diagram, boundary, "
+                              "boundaries, entities or linked models")
+        elif m["process"] is None or m["diagram"] is None:
+            errors.append(f"{w}: only the Organisation model may have a null process or diagram")
+        elif m["parent"] == root_id:
+            if m["level"] != 1 or m["id"] != m["process"] or m["boundary"] is not None:
+                errors.append(f"{w}: a process model has level 1, id equal to its process and no boundary")
         elif m["parent"] not in M:
             errors.append(f"{w}: unknown parent '{m['parent']}'")
         else:
@@ -143,7 +154,7 @@ def validate(doc):
                 errors.append(f"{w}: parent {p['id']} does not list it as a child")
             if m["level"] != p["level"] + 1:
                 errors.append(f"{w}: level must be its parent's level + 1")
-            if m["process"] != p["process"]:
+            if m["process"] != p["process"] and p["parent"] is not None:
                 errors.append(f"{w}: process differs from its parent's")
             if m["boundary"] is not None and (m["boundary"] not in B or B[m["boundary"]]["model"] != p["id"]):
                 errors.append(f"{w}: boundary must be a box of its parent model")
@@ -183,7 +194,7 @@ def validate(doc):
         w = f"entity {e['id']}"
         if e["model"] not in M:
             errors.append(f"{w}: unknown model '{e['model']}'")
-        elif not e["id"].startswith(M[e["model"]]["process"] + "/"):
+        elif M[e["model"]]["process"] is None or not e["id"].startswith(M[e["model"]]["process"] + "/"):
             errors.append(f"{w}: id must start with its process key")
         if e["boundary"] is not None:
             if e["boundary"] not in B:

@@ -43,7 +43,7 @@ Progress: [██████████░░░░░░░░░░░░] 4
 
 ## Progress Against Schedule
 
-- **Status**: Started 2026-12-10. Phase 1 (T01–T05), T06 and T07 completed 2026-12-10; M2 reached (planned 2026-12-29). T08 in progress: design notes and clickable mockup ready; waiting for the project owner's M3 walkthrough (feedback log: artifacts/Documentation/map-design-feedback.md). Next: T10 (relationship view), which needs T07 and T08.
+- **Status**: Started 2026-12-10. Phase 1 (T01–T05), T06 and T07 completed 2026-12-10; M2 reached (planned 2026-12-29). T08 in progress: walkthrough round 1 done 2026-12-11 and its changes applied (SCOPE-CHG-001); waiting for round 2 (I-1, I-2, R-019) to reach M3. Next: T10 (relationship view), which needs T07 and T08.
 - **Planned duration**: 43.38 working days + 4.09 buffer = 47.47 for one person ([project-schedule.md](../artifacts/Analysis/project-schedule.md)).
 - **Critical path**: T02 → T03 → T05 → T07 → T10 → T11 → T12 → T13 → T15 — 28.34 working days with unlimited parallel work; with one person every task is critical, so any slip moves the finish.
 - **Forecast completion**: 2027-02-09 (2027-02-15 with buffer), as planned. The schedule is not re-forecast for one early task; holidays are not deducted.

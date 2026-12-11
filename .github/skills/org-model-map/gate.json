@@ -2,10 +2,10 @@
   "$schema": "https://edps.dev/schemas/gate/v1.0.0",
   "skill_id": "S42",
   "skill_name": "org-model-map",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "gate_type": "completion",
   "severity": "soft",
-  "description": "Validates that Org Model Map data was built for the project in map data format 1.0",
+  "description": "Validates that Org Model Map data was built for the project in map data format 2.0",
   "checks": [
     {
       "id": "hierarchy_index_exists",
@@ -27,10 +27,10 @@
       "id": "map_data_format",
       "type": "json_query",
       "severity": "hard",
-      "description": "The map data must declare format 1.0",
+      "description": "The map data must declare format 2.0",
       "file": "{project}/artifacts/**/org-model-map-data.json",
       "json_path": "$.format_version",
-      "expected_value": "1.0",
+      "expected_value": "2.0",
       "remediation": "Rebuild with the current build_map_data.py; check it with map_format.py"
     },
     {

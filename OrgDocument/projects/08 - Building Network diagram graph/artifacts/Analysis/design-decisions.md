@@ -1,9 +1,9 @@
 # Design Decisions — Org Model Map
 
 **Project**: PRJ-08  
-**Last Updated**: 2026-12-10
+**Last Updated**: 2026-12-11
 
-Decisions made during domain analysis (DD-001 to DD-005) and at kickoff in T01 (DD-006 to DD-009), each tied to the conflict or open question it settles. Every decision is reflected in [domain-concepts.md](domain-concepts.md) and [domain-alignment.md](domain-alignment.md).
+Decisions made during domain analysis (DD-001 to DD-005) at kickoff in T01 (DD-006 to DD-009), and at the M3 mockup walkthrough (DD-010, DD-011, see [SCOPE-CHG-001](../Changes/2026-12-11-SCOPE-CHG-001-map-levels-and-focus-view.md)), each tied to the conflict or open question it settles. Every decision is reflected in [domain-concepts.md](domain-concepts.md) and [domain-alignment.md](domain-alignment.md).
 
 ## Decisions
 
@@ -18,6 +18,8 @@ Decisions made during domain analysis (DD-001 to DD-005) and at kickoff in T01 (
 | DD-007 | **Selection is shared**: one selection drives both the hierarchy view and the relationship view. Selecting a model in either view focuses it in both. | OQ-4 | R-008 | 2026-12-10 |
 | DD-008 | **Delivery**: the map is a single self-contained HTML file with the map data embedded. It opens straight from disk (`file://`) with no server or CI. To pick up orgModel changes, first refresh `hierarchy-metadata.json` (gap G-03), then re-run the build command, which rewrites the HTML file. This also settles REC-005. | OQ-2, REC-005 | R-020, R-021 | 2026-12-10 |
 | DD-009 | **Quality checks**: R-017 (game-like), R-018 (easy to operate), R-019 (not technically heavy) and R-021 (easy to update) are judged by the project owner's sign-off. R-017–R-019 are reviewed at M3 on the mockup and again at M6 on the finished page. R-021 is reviewed at M6, after the owner has run the documented update steps once. Each requirement is recorded as pass or fail, with notes, in the T15 validation report. No numeric targets are set. Walkthrough tasks, click limits and a one-command update target were offered and not adopted. | OQ-5 | R-017, R-018, R-019, R-021 | 2026-12-10 |
+| DD-010 | **One Organisation model at Level 0.** The map has a single root model, *Organisation*, that holds every orgModel process as a submodel. Processes are at Level 1, and a decomposed participant is at its node `level` + 2. The Organisation model has no diagram, boundaries or entities of its own. Supersedes the level numbering of DD-005 (levels are still derived from `level`, with no separate record). | M3 feedback I-1 | R-002, R-010 | 2026-12-11 |
+| DD-011 | **What a focused model shows.** Around the focused model: its parent (always), its siblings (always), and, for each relationship from one of its entities to an entity in another branch, the branch just below the two models' closest common ancestor (an entity in an ancestor model itself shows that ancestor). An entity in a descendant points to the child submodel drawn inside the focused model. Every shown model is a named ring; no other model appears, so there is no shared "+N" bubble. Between one entity and one target there is one line, whose card lists every relationship it stands for. Supersedes DD-006's shared bubble and its related-model set. | M3 feedback I-2, R-019 | R-009, R-010, R-012, R-019 | 2026-12-11 |
 
 ## Data Sources (resulting from DD-001 to DD-005)
 

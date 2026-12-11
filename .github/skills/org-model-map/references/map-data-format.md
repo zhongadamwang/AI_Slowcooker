@@ -1,8 +1,8 @@
-# Org Model Map — Map Data Format 1.0
+# Org Model Map — Map Data Format 2.0
 
 **Status**: Normative for `build_map_data.py` and `map_format.py`
-**Origin**: PRJ-08 T06, with the Model `boundary` field added in T08
-**Last Updated**: 2026-12-10
+**Origin**: PRJ-08 T06; 2.0 from SCOPE-CHG-001 (M3 walkthrough). See [Version History](#version-history)
+**Last Updated**: 2026-12-11
 
 The map page reads one JSON document, the **map data**. The builder ([`scripts/build_map_data.py`](../scripts/build_map_data.py)) writes it from the orgModel, [`scripts/map_format.py`](../scripts/map_format.py) checks it, and the page never reads orgModel files itself. Per DD-008 the document is embedded in the single HTML file as:
 
@@ -16,8 +16,8 @@ The page uses the words *model*, *level*, *boundary*, *entity*, *property* and *
 
 | Page term | orgModel source | Decision |
 |---|---|---|
-| Model | A process (`root_process` in `hierarchy-metadata.json`) or a decomposed participant (node with `status: "decomposed"`) | DD-004, schema 1.3 root convention |
-| Level | The model's depth: 0 for a process, and node `level` + 1 for a submodel | DD-005 |
+| Model | The single *Organisation* model; a process (`root_process` in `hierarchy-metadata.json`); or a decomposed participant (node with `status: "decomposed"`) | DD-004, DD-010, schema 1.3 root convention |
+| Level | The model's depth: 0 for Organisation, 1 for a process, and node `level` + 2 for a submodel | DD-005, DD-010 |
 | Boundary | A `box ... end` block in a model's collaboration diagram (`box_boundaries`) | DD-001 |
 | Entity | A participant node with `type: "entity"` | DD-002 |
 | Property | An attribute of the entity's domain-model class | DD-003 |
@@ -28,10 +28,10 @@ The page uses the words *model*, *level*, *boundary*, *entity*, *property* and *
 | Field | Type | Meaning | Source |
 |---|---|---|---|
 | `format` | `"org-model-map"` | Identifies the document | constant |
-| `format_version` | `"1.0"` | This specification's version | constant |
+| `format_version` | `"2.0"` | This specification's version | constant |
 | `generated_at` | ISO-8601 string | When the builder ran. The only field that changes between runs on an unchanged orgModel | builder clock |
 | `sources` | array of Source | Every file read, so the page can show where content came from (ENT-001 OrgModelDocument) | `orgModel/hierarchy-index.json` and the files it lists |
-| `models` | array of Model | Every model of every process | `hierarchy-metadata.json` |
+| `models` | array of Model | The Organisation model and every model of every process | `hierarchy-metadata.json` |
 | `levels` | array of Level | Models grouped by level | derived from `models` |
 | `boundaries` | array of Boundary | Every box boundary | `hierarchy-metadata.json` `box_boundaries` |
 | `entities` | array of Entity | Every business entity | `hierarchy-metadata.json` nodes with `type: "entity"`, plus `domain-model.md` |
@@ -46,7 +46,8 @@ IDs are stable and come from the metadata (REC-003). They are built from a **pro
 
 | Object | ID pattern | Example |
 |---|---|---|
-| Process (root) model | `<process>` | `skill-development-process` |
+| Organisation model | `organisation` (the builder warns if a process key is also `organisation`) | `organisation` |
+| Process model | `<process>` | `skill-development-process` |
 | Submodel | `<process>/<node key of the decomposed participant>` | `skill-development-process/Skills` |
 | Entity | `<process>/<node key>` | `skill-development-process/Registry` |
 | Boundary | `<model id>#<box label>` | `skill-development-process#EDPS Skill Navigator System` |
@@ -69,19 +70,19 @@ Entity and submodel IDs share one namespace per process. This is safe because th
 | Field | Type | Meaning | Source |
 |---|---|---|---|
 | `id` | string | See IDs | `root_process.id` + node key |
-| `name` | string | Display name | `root_process.name`, or the decomposed node's `label` |
-| `process` | string | Process key | `root_process.id` |
-| `level` | integer | 0 for a process, and node `level` + 1 for a submodel | node `level` |
-| `parent` | string \| null | Parent model id; null for a process | the model whose diagram declares the decomposed node (its `parent_id`, or the root) |
-| `children` | array of model ids | Submodels, in diagram order | decomposed nodes among the model's participants |
-| `boundary` | boundary id \| null | For a submodel: the box in the parent's diagram that holds the decomposed participant, so the page can draw the submodel inside it. Null for a process, or when the participant is outside every box | decomposed node's `box_boundary` |
-| `diagram` | string | Path of the model's `collaboration.md`, relative to the repository root | `decomposition_link`, or `collaboration.md` for the root |
+| `name` | string | Display name | `Organisation` (builder option `--root-name`), `root_process.name`, or the decomposed node's `label` |
+| `process` | string \| null | Process key; null for Organisation | `root_process.id` |
+| `level` | integer | 0 for Organisation, 1 for a process, and node `level` + 2 for a submodel | node `level` |
+| `parent` | string \| null | Parent model id: null for Organisation, `organisation` for a process | the model whose diagram declares the decomposed node (its `parent_id`, or the process) |
+| `children` | array of model ids | Submodels, in diagram order; for Organisation, the processes in index order | decomposed nodes among the model's participants |
+| `boundary` | boundary id \| null | For a submodel: the box in the parent's diagram that holds the decomposed participant, so the page can draw the submodel inside it. Null for Organisation and processes, or when the participant is outside every box | decomposed node's `box_boundary` |
+| `diagram` | string \| null | Path of the model's `collaboration.md`, relative to the repository root; null for Organisation | `decomposition_link`, or `collaboration.md` for a process |
 | `domain_model` | string \| null | Path of the `domain-model.md` beside `diagram`, or null if absent | file system |
 | `boundaries` | array of boundary ids | The model's box boundaries, in diagram order | `box_boundaries[<diagram>]` |
 | `entities` | array of entity ids | Business entities declared in this model's diagram, in diagram order, including those outside every box | entity nodes whose `source_diagram` is this model's diagram |
 | `linked_models` | array of model ids | Models, other than this one, holding an entity at the other end of a relationship that starts or ends at one of this model's entities | derived from `relationships` |
 
-**Related models (DD-006).** When a model M is selected, the related models are `parent` ∪ `children` ∪ `linked_models` of M. All other models shrink into one shared bubble per level. `linked_models` is precomputed, so the page needs no relationship walk.
+**What a focused model shows (DD-011).** The page shows the focused model's parent and siblings, and for each relationship from one of its entities to another model's entity, the branch just below the two models' closest common ancestor (or the ancestor itself when the entity is in an ancestor). The data gives everything this needs: `parent`, `children` and each entity's `model`. `linked_models` lets the page find related models without walking all relationships.
 
 ## Level
 
@@ -124,7 +125,7 @@ Entity and submodel IDs share one namespace per process. This is safe because th
 | `name` | string | Attribute name | `+name: Type` in the class body |
 | `type` | string \| null | Attribute type as written; null when not given | same |
 | `visibility` | `"public"` \| `"private"` \| `"protected"` \| `"package"` | From the `+`, `-`, `#` or `~` marker (public when absent) | same |
-| `description` | string \| null | Always null in 1.0, because class diagrams carry no descriptions. Kept for ENT-006 | — |
+| `description` | string \| null | Always null so far, because class diagrams carry no descriptions. Kept for ENT-006 | — |
 
 ## Relationship
 
@@ -148,7 +149,7 @@ Several entities with the same class in one process can occur, for example in tw
 
 ## Example
 
-A process with one submodel. It shows:
+The Organisation model with one process, which has one submodel. It shows:
 - a cross-boundary relationship (`Order` → `Invoice`);
 - a cross-model relationship (`Order` → `PriceRule`, which also links the root and the submodel);
 - a relationship with a single entity end (`Order` → `Customer`);
@@ -157,7 +158,7 @@ A process with one submodel. It shows:
 ```json
 {
   "format": "org-model-map",
-  "format_version": "1.0",
+  "format_version": "2.0",
   "generated_at": "2026-12-10T12:00:00Z",
   "sources": [
     {"path": "OrgDocument/orgModel/01 - Order Process/01-OrderHandlingBoundary/domain-model.md", "kind": "domain-model", "process": "order-process", "last_updated": null},
@@ -170,8 +171,8 @@ A process with one submodel. It shows:
       "id": "order-process",
       "name": "Order Process",
       "process": "order-process",
-      "level": 0,
-      "parent": null,
+      "level": 1,
+      "parent": "organisation",
       "children": ["order-process/Orders"],
       "boundary": null,
       "diagram": "OrgDocument/orgModel/01 - Order Process/collaboration.md",
@@ -184,7 +185,7 @@ A process with one submodel. It shows:
       "id": "order-process/Orders",
       "name": "Order Handling",
       "process": "order-process",
-      "level": 1,
+      "level": 2,
       "parent": "order-process",
       "children": [],
       "boundary": "order-process#Online Store",
@@ -193,11 +194,26 @@ A process with one submodel. It shows:
       "boundaries": ["order-process/Orders#Pricing"],
       "entities": ["order-process/Rules"],
       "linked_models": ["order-process"]
+    },
+    {
+      "id": "organisation",
+      "name": "Organisation",
+      "process": null,
+      "level": 0,
+      "parent": null,
+      "children": ["order-process"],
+      "boundary": null,
+      "diagram": null,
+      "domain_model": null,
+      "boundaries": [],
+      "entities": [],
+      "linked_models": []
     }
   ],
   "levels": [
-    {"level": 0, "models": ["order-process"]},
-    {"level": 1, "models": ["order-process/Orders"]}
+    {"level": 0, "models": ["organisation"]},
+    {"level": 1, "models": ["order-process"]},
+    {"level": 2, "models": ["order-process/Orders"]}
   ],
   "boundaries": [
     {"id": "order-process#Back Office", "model": "order-process", "label": "Back Office", "color": null,
@@ -247,7 +263,7 @@ A process with one submodel. It shows:
 }
 ```
 
-In this example, selecting the `Order -> Invoice` line highlights **Online Store** and **Back Office** (R-015). Selecting the `Order Process` model keeps `Order Handling` full size twice over: it is both a child and a linked model.
+In this example, selecting the `Order -> Invoice` line highlights **Online Store** and **Back Office** (R-015). Focusing `Order Process` shows the Organisation ring as its parent, and the `Order -> PriceRule` line points to the `Order Handling` submodel drawn inside it.
 
 ## Coverage of the Org Model Content Domain
 
@@ -255,7 +271,7 @@ In this example, selecting the `Order -> Invoice` line highlights **Online Store
 |---|---|
 | ENT-001 OrgModelDocument | `sources` (path, kind, last_updated) |
 | ENT-002 Model | `models` (id, name, level, parent, children) |
-| ENT-003 ModelLevel | `levels` |
+| ENT-003 ModelLevel | `levels` (Level 0 is the Organisation model) |
 | ENT-004 Boundary | `boundaries` (id, label, model, entities) |
 | ENT-005 Entity | `entities` (id, name, boundary, properties). The stereotype is always `entity` (DD-002), so it is not repeated |
 | ENT-006 Property | `entities[].properties` (name, type, description) |
@@ -269,4 +285,11 @@ In this example, selecting the `Order -> Invoice` line highlights **Online Store
 
 ## What Real Data Gives Today
 
-Built from the orgModel as of 2026-12-10: 3 process models and no submodels, 8 boundaries, 12 entities (2 with a class: `Report` → `Assessment`, `MetadataStore` → `HierarchyMetadata`), and 8 relationships, all single-ended, so the map shows ghost chips but no entity-to-entity lines yet. Lines appear as classes are added for the ten unmatched entities, or entity participants for the related classes.
+Built from the orgModel as of 2026-12-11: the Organisation model and 3 process models (Level 1) with no submodels, 8 boundaries, 12 entities (2 with a class: `Report` → `Assessment`, `MetadataStore` → `HierarchyMetadata`), and 8 relationships, all single-ended, so the map shows ghost chips but no entity-to-entity lines yet. Lines appear as classes are added for the ten unmatched entities, or entity participants for the related classes.
+
+## Version History
+
+| Version | Date | Change | Reading an older file |
+|---|---|---|---|
+| 2.0 | 2026-12-11 | Organisation model added at Level 0; processes move to Level 1 and submodels to node `level` + 2. `Model.process` and `Model.diagram` may be null (Organisation only). `Model.entities` is in diagram order. (SCOPE-CHG-001, DD-010) | Not compatible: rebuild. No page read 1.0 |
+| 1.0 | 2026-12-10 | First version (PRJ-08 T06), with `Model.boundary` added in T08 | — |

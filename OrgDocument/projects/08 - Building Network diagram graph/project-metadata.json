@@ -5,9 +5,9 @@
   "archetype": "standard",
   "collaboration_mode": "solo",
   "created": "2026-12-09",
-  "last_updated": "2026-12-10",
+  "last_updated": "2026-12-11",
   "status": "In Progress",
-  "version": "1.0.9",
+  "version": "1.0.10",
   "evolution_history": [
     {
       "version": "1.0.0",
@@ -70,6 +70,12 @@
       "date": "2026-12-10",
       "change": "T07 completed: org-model-map skill (builder, format checker, tests, gate S42); artifacts/Testing/org-model-map-data.json added",
       "changed_by": "project-planning-tracking"
+    },
+    {
+      "version": "1.0.10",
+      "date": "2026-12-11",
+      "change": "M3 walkthrough round 1 recorded; SCOPE-CHG-001 (DD-010, DD-011): Organisation model at Level 0, focused-model view; map data format 2.0; mockup revised",
+      "changed_by": "change-management"
     }
   ],
   "linked_orgmodel": "OrgDocument/orgModel/03 - Network Diagram Graph Process",

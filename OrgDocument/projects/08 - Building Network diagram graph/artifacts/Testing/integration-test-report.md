@@ -1,6 +1,6 @@
 # Integration Test Report
 
-**Generated**: 2026-12-10T21:40:29Z
+**Generated**: 2026-12-11T06:29:28Z
 **Suite Status**: PASS (98/98 checks passed)
 
 ## Suite Checks
@@ -97,11 +97,11 @@
 | ✅ | tests: edps-workflow-orchestrator/scripts/test_run_gate.py | Ran 30 tests in 0.021s \| OK |
 | ✅ | tests: github-issue-sync-status/test_task_formats.py | Ran 6 tests in 0.002s \| OK |
 | ✅ | tests: hierarchy-management/scripts/test_build_metadata.py | Ran 11 tests in 0.014s \| OK |
-| ✅ | tests: hierarchy-management/scripts/test_metadata_schema.py | Ran 12 tests in 0.002s \| OK |
-| ✅ | tests: hierarchy-validation/scripts/test_check_box_boundaries.py | Ran 6 tests in 0.010s \| OK |
+| ✅ | tests: hierarchy-management/scripts/test_metadata_schema.py | Ran 12 tests in 0.001s \| OK |
+| ✅ | tests: hierarchy-validation/scripts/test_check_box_boundaries.py | Ran 6 tests in 0.009s \| OK |
 | ✅ | tests: model-validatealignment/scripts/test_alignment_contract.py | Ran 8 tests in 0.000s \| OK |
-| ✅ | tests: model-validatealignment/scripts/test_alignment_loader.py | Ran 25 tests in 0.128s \| OK |
+| ✅ | tests: model-validatealignment/scripts/test_alignment_loader.py | Ran 25 tests in 0.132s \| OK |
 | ✅ | tests: model-validatealignment/scripts/test_alignment_report.py | Ran 10 tests in 0.003s \| OK |
-| ✅ | tests: org-model-map/scripts/test_build_map_data.py | Ran 14 tests in 0.016s \| OK |
+| ✅ | tests: org-model-map/scripts/test_build_map_data.py | Ran 14 tests in 0.015s \| OK |
 | ✅ | tests: screen-generatemockup/scripts/test_prototype_contract.py | Ran 7 tests in 0.004s \| OK |
 | ✅ | fixtures: model-validatealignment/run_fixtures.py | All 5 fixtures: generated status and findings match expected-report.json. |

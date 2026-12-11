@@ -1,14 +1,15 @@
-"""Build Org Model Map data (format 1.0) from the orgModel.
+"""Build Org Model Map data (format 2.0) from the orgModel.
 
 Reads OrgDocument/orgModel/hierarchy-index.json, each process's hierarchy-metadata.json
 (schema 1.3) and the domain-model.md class diagrams beside each model's collaboration.md,
 and writes one JSON document in the format of references/map-data-format.md.
 
 Usage:
-  python3 build_map_data.py [--orgmodel DIR] [--repo-root DIR] [--out FILE] [--check]
+  python3 build_map_data.py [--orgmodel DIR] [--repo-root DIR] [--root-name NAME] [--out FILE] [--check]
 
   --orgmodel   orgModel folder (default: OrgDocument/orgModel)
   --repo-root  paths in the output are relative to it (default: two levels above --orgmodel)
+  --root-name  display name of the Level 0 model that holds every process (default: Organisation)
   --out        file to write; without it the document is printed
   --check      do not write; exit 1 if --out is missing or differs apart from generated_at
 
@@ -143,7 +144,10 @@ def _rel(path, root):
     return Path(os.path.relpath(path, root)).as_posix()
 
 
-def build(orgmodel_dir, repo_root=None, now=None):
+ROOT_ID = "organisation"
+
+
+def build(orgmodel_dir, repo_root=None, now=None, root_name="Organisation"):
     """Return (document, warnings). The document is not validated here."""
     org = Path(orgmodel_dir).resolve()
     root = Path(repo_root).resolve() if repo_root else org.parent.parent
@@ -153,6 +157,9 @@ def build(orgmodel_dir, repo_root=None, now=None):
     index = json.loads(index_path.read_text(encoding="utf-8"))
     sources.append({"path": _rel(index_path, root), "kind": "index", "process": None, "last_updated": None})
     parsed_docs = {}
+    organisation = {"id": ROOT_ID, "name": root_name, "process": None, "level": 0, "parent": None,
+                    "children": [], "boundary": None, "diagram": None, "domain_model": None,
+                    "boundaries": [], "entities": [], "_classdoc": None}
 
     def domain_model(model, process_key):
         """Classes of a model's domain-model.md, parsed once; None when the file is absent."""
@@ -183,14 +190,17 @@ def build(orgmodel_dir, repo_root=None, now=None):
 
         # models: the process, then every decomposed node, keyed by their diagram path
         proc_models = {}
-        root_model = {"id": pkey, "name": rp["name"], "process": pkey, "level": 0, "parent": None,
+        if pkey == ROOT_ID:
+            warnings.append(f"{_rel(meta_path, root)}: process key '{pkey}' clashes with the Organisation model id")
+        root_model = {"id": pkey, "name": rp["name"], "process": pkey, "level": 1, "parent": ROOT_ID,
                       "children": [], "boundary": None, "_diagram": "collaboration.md", "_dir": proc_dir}
+        organisation["children"].append(pkey)
         proc_models[None] = root_model
         for key, n in nodes.items():
             if n.get("status") == "decomposed" and n.get("decomposition_link"):
                 link = n["decomposition_link"]
                 proc_models[key] = {"id": f"{pkey}/{key}", "name": n["label"], "process": pkey,
-                                    "level": n["level"] + 1, "_parent_key": n.get("parent_id"),
+                                    "level": n["level"] + 2, "_parent_key": n.get("parent_id"),
                                     "children": [], "_box": n.get("box_boundary"), "_diagram": link,
                                     "_dir": (proc_dir / link).parent}
         for key, m in proc_models.items():
@@ -269,6 +279,8 @@ def build(orgmodel_dir, repo_root=None, now=None):
                 rel_specs.append((m, pkey, m["_classdoc"][1]))
         models.extend(proc_models.values())
 
+    models.append(organisation)
+
     # relationships
     by_class = {}
     for e in entities:
@@ -340,10 +352,11 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--orgmodel", default="OrgDocument/orgModel")
     ap.add_argument("--repo-root")
+    ap.add_argument("--root-name", default="Organisation")
     ap.add_argument("--out")
     ap.add_argument("--check", action="store_true")
     args = ap.parse_args(argv)
-    doc, warnings = build(args.orgmodel, args.repo_root)
+    doc, warnings = build(args.orgmodel, args.repo_root, root_name=args.root_name)
     problems = validate(doc)
     for w in warnings:
         print(f"WARNING {w}", file=sys.stderr)

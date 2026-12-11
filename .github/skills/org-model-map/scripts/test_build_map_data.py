@@ -187,21 +187,28 @@ class FixtureTest(unittest.TestCase):
     def test_everything_in_the_metadata_appears(self):
         metas = [json.loads(p.read_text()) for p in sorted(self.org.glob("*/hierarchy-metadata.json"))]
         decomposed = sum(n["status"] == "decomposed" for m in metas for n in m["nodes"].values())
-        self.assertEqual(len(self.doc["models"]), len(metas) + decomposed)
+        self.assertEqual(len(self.doc["models"]), 1 + len(metas) + decomposed)
         boxes = sum(len(v) for m in metas for v in m["box_boundaries"].values())
         self.assertEqual(len(self.doc["boundaries"]), boxes)
         ents = sum(n["type"] == "entity" for m in metas for n in m["nodes"].values())
         self.assertEqual(len(self.doc["entities"]), ents)
 
     def test_models_and_levels(self):
+        org = self.M["organisation"]
+        self.assertEqual((org["name"], org["level"], org["parent"], org["process"], org["diagram"]),
+                         ("Organisation", 0, None, None, None))
+        self.assertEqual(org["children"], ["order-process", "billing-process"])
+        proc = self.M["order-process"]
+        self.assertEqual((proc["level"], proc["parent"]), (1, "organisation"))
         sub = self.M["order-process/Orders"]
         self.assertEqual((sub["level"], sub["parent"], sub["boundary"]),
-                         (1, "order-process", "order-process#Online Store"))
+                         (2, "order-process", "order-process#Online Store"))
         self.assertEqual(sub["children"], ["order-process/Pricing"])
-        self.assertEqual(self.M["order-process/Pricing"]["level"], 2)
+        self.assertEqual(self.M["order-process/Pricing"]["level"], 3)
         self.assertEqual(self.M["order-process/Pricing"]["boundary"], "order-process/Orders#Order Intake")
         self.assertIsNone(self.M["order-process/Pricing"]["domain_model"])
-        self.assertEqual([lv["level"] for lv in self.doc["levels"]], [0, 1, 2])
+        self.assertEqual([lv["level"] for lv in self.doc["levels"]], [0, 1, 2, 3])
+        self.assertEqual(self.doc["levels"][0]["models"], ["organisation"])
         self.assertEqual(self.M["order-process"]["entities"],
                          ["order-process/Catalog", "order-process/Invoice", "order-process/AuditLog"])
 
@@ -326,7 +333,9 @@ class FormatCheckerTest(unittest.TestCase):
             "not sorted by id": lambda d: d["entities"].reverse(),
             "levels must group": lambda d: d["levels"].pop(),
             "missing 'kind'": lambda d: d["relationships"][0].pop("kind"),
-            "format_version": lambda d: d.update(format_version="2.0"),
+            "format_version": lambda d: d.update(format_version="1.0"),
+            "exactly one model (Organisation)": lambda d: next(m for m in d["models"] if m["id"] == "billing-process").update(parent=None),
+            "a process model has level 1": lambda d: next(m for m in d["models"] if m["id"] == "billing-process").update(level=2),
             "needs at least one entity end": lambda d: d["relationships"][0].update(source_entity=None, target_entity=None),
             "does not list it as a child": lambda d: next(m for m in d["models"] if m["id"] == "order-process").update(children=[]),
         }
@@ -335,11 +344,10 @@ class FormatCheckerTest(unittest.TestCase):
                 self.assertTrue(any(needle in p for p in self.broken(change)), self.broken(change))
 
     def test_spec_example_and_sample_data_valid(self):
-        project = REPO_ROOT / "OrgDocument/projects/08 - Building Network diagram graph/artifacts"
-        spec = project / "Documentation/map-data-format.md"
-        sample = project / "Sample Data/sample-map-data.json"
-        if not spec.is_file():
-            self.skipTest("PRJ-08 artifacts not present")
+        spec = HERE.parent / "references/map-data-format.md"
+        sample = REPO_ROOT / "OrgDocument/projects/08 - Building Network diagram graph/artifacts/Sample Data/sample-map-data.json"
+        if not sample.is_file():
+            self.skipTest("PRJ-08 sample data not present")
         import re
         example = re.search(r"```json\n(.*?)```", spec.read_text(encoding="utf-8"), re.S).group(1)
         self.assertEqual(validate(json.loads(example)), [])
@@ -356,7 +364,7 @@ class RealOrgModelTest(unittest.TestCase):
         index = json.loads((org / "hierarchy-index.json").read_text())
         metas = [json.loads((org / p["metadata"]).read_text()) for p in index["processes"]]
         nodes = [n for m in metas for n in m["nodes"].values()]
-        self.assertEqual(len(doc["models"]), len(metas) + sum(n["status"] == "decomposed" for n in nodes))
+        self.assertEqual(len(doc["models"]), 1 + len(metas) + sum(n["status"] == "decomposed" for n in nodes))
         self.assertEqual(len(doc["boundaries"]), sum(len(v) for m in metas for v in m.get("box_boundaries", {}).values()))
         self.assertEqual(len(doc["entities"]), sum(n["type"] == "entity" for n in nodes))
         self.assertEqual(sum(e["class"] is None for e in doc["entities"]),

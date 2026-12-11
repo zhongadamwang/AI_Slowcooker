@@ -106,3 +106,4 @@ Review points for the project owner: **M1** (confirm answers to OQ-2 to OQ-5), *
 - 2026-12-10: T06 completed: map data format 1.0 (artifacts/Documentation/map-data-format.md). Finding for T08: today's orgModel yields no entity-to-entity relationship lines, only single-ended ones.
 - 2026-12-10: T08 started: design notes, rich sample data and a clickable single-file mockup (artifacts/Documentation/map-design.md, mockup/). Model `boundary` added to map data format 1.0. T08 stays In Progress until the owner's M3 walkthrough is logged.
 - 2026-12-10: T07 completed: the map data builder became the org-model-map skill (S42), with a format checker, tests and a gate; real orgModel data built and valid.
+- 2026-12-11: M3 walkthrough round 1: 8 Keep, 2 Change, R-019 failed. SCOPE-CHG-001 (DD-010 Organisation model at Level 0; DD-011 focused-model view) applied: map data format 2.0, builder, sample data and mockup revised. M3 waits for round 2.

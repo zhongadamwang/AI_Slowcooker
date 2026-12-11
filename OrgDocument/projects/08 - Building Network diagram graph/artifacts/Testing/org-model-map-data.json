@@ -1,7 +1,7 @@
 {
   "format": "org-model-map",
-  "format_version": "1.0",
-  "generated_at": "2026-12-10T21:40:05Z",
+  "format_version": "2.0",
+  "generated_at": "2026-12-11T06:29:27Z",
   "sources": [
     {
       "path": "OrgDocument/orgModel/01 - Skill Development Process/domain-model.md",
@@ -51,8 +51,8 @@
       "id": "network-diagram-graph-process",
       "name": "Network Diagram Graph Process",
       "process": "network-diagram-graph-process",
-      "level": 0,
-      "parent": null,
+      "level": 1,
+      "parent": "organisation",
       "children": [],
       "boundary": null,
       "diagram": "OrgDocument/orgModel/03 - Network Diagram Graph Process/collaboration.md",
@@ -62,11 +62,29 @@
       "linked_models": []
     },
     {
+      "id": "organisation",
+      "name": "Organisation",
+      "process": null,
+      "level": 0,
+      "parent": null,
+      "children": [
+        "skill-development-process",
+        "ui-prototype-skill-development-process",
+        "network-diagram-graph-process"
+      ],
+      "boundary": null,
+      "diagram": null,
+      "domain_model": null,
+      "boundaries": [],
+      "entities": [],
+      "linked_models": []
+    },
+    {
       "id": "skill-development-process",
       "name": "Skill Development Process",
       "process": "skill-development-process",
-      "level": 0,
-      "parent": null,
+      "level": 1,
+      "parent": "organisation",
       "children": [],
       "boundary": null,
       "diagram": "OrgDocument/orgModel/01 - Skill Development Process/collaboration.md",
@@ -101,8 +119,8 @@
       "id": "ui-prototype-skill-development-process",
       "name": "UI Prototype Skill Development Process",
       "process": "ui-prototype-skill-development-process",
-      "level": 0,
-      "parent": null,
+      "level": 1,
+      "parent": "organisation",
       "children": [],
       "boundary": null,
       "diagram": "OrgDocument/orgModel/02 - UI Prototype Skill Development Process/collaboration.md",
@@ -115,6 +133,12 @@
   "levels": [
     {
       "level": 0,
+      "models": [
+        "organisation"
+      ]
+    },
+    {
+      "level": 1,
       "models": [
         "network-diagram-graph-process",
         "skill-development-process",

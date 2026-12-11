@@ -53,3 +53,4 @@ Write the builder that reads the orgModel index, each hierarchy-metadata.json an
 - **Risk check**: every class-diagram line in the repository's `domain-model.md` files is read without a warning; a test covers all 15 Mermaid arrow forms.
 - **Found on the way**: the spec did not say what order `Model.entities` is in. It is now diagram order, like `boundaries` and `children`. The T08 sample data and the spec example both pass the checker.
 - **Tests**: 14 in `test_build_map_data.py`; integration suite 98/98.
+- **Later change (2026-12-11)**: [SCOPE-CHG-001](../artifacts/Changes/2026-12-11-SCOPE-CHG-001-map-levels-and-focus-view.md) moved the builder to map data format 2.0 (Organisation model at Level 0). Tests and gate updated; the real map data was rebuilt.

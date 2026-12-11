@@ -9,7 +9,7 @@
 **Assigned**: Unassigned  
 **Category**: design  
 **Created**: 2026-12-10  
-**Last Updated**: 2026-12-10
+**Last Updated**: 2026-12-11
 
 ## Description
 
@@ -44,4 +44,5 @@ Design the two-view layout and the exploration behaviour: the tree beside the re
 
 - 2026-12-10: Owner chose ghost class chips for single-ended relationships, springy zoom transitions as the only game-like touch, a bright and rounded look, and rich sample data.
 - 2026-12-10: [Design notes](../artifacts/Documentation/map-design.md), [sample data](../artifacts/Sample%20Data/sample-map-data.json) and the [clickable mockup](../artifacts/Documentation/mockup/org-model-map-mockup.html) done. Each interaction I-1 to I-10 was checked in a browser. Map data format 1.0 gained a Model `boundary` field so a submodel can be drawn inside its box.
-- Remaining: the project owner's walkthrough, logged in [map-design-feedback.md](../artifacts/Documentation/map-design-feedback.md) (criterion 2).
+- 2026-12-11: Walkthrough round 1 logged: 8 Keep, 2 Change (I-1, I-2); R-019 failed (unrelated model bubbles). Recorded as DD-010, DD-011 and SCOPE-CHG-001; data format 2.0; sample data, mockup and design notes revised and checked in a browser.
+- Remaining: round 2, in which the owner re-checks I-1, I-2 and R-019 (criterion 2; M3).

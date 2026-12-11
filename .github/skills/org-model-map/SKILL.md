@@ -1,10 +1,10 @@
 ---
 name: org-model-map
-description: Build the Org Model Map data - one JSON document (map data format 1.0) listing every model, level, box boundary, business entity with its domain-model properties, and class-diagram relationship in OrgDocument/orgModel - by running the bundled build_map_data.py over hierarchy-index.json, each hierarchy-metadata.json and the domain-model.md class diagrams, and check it with map_format.py. Lists entities with no matching class and unreadable class-diagram lines as warnings. Use when the user wants the org model map built or refreshed after orgModel edits, wants to know which entities lack a domain-model class, or needs map data checked against the format.
+description: Build the Org Model Map data - one JSON document (map data format 2.0) listing the Organisation model and every process model, level, box boundary, business entity with its domain-model properties, and class-diagram relationship in OrgDocument/orgModel - by running the bundled build_map_data.py over hierarchy-index.json, each hierarchy-metadata.json and the domain-model.md class diagrams, and check it with map_format.py. Lists entities with no matching class and unreadable class-diagram lines as warnings. Use when the user wants the org model map built or refreshed after orgModel edits, wants to know which entities lack a domain-model class, or needs map data checked against the format.
 license: MIT
 metadata:
-  version: 1.0.0
-  last-updated: "2026-12-10"
+  version: 2.0.0
+  last-updated: "2026-12-11"
 ---
 
 # Org Model Map
@@ -23,7 +23,7 @@ Turn the orgModel into the data the Org Model Map page reads: models and their l
 
 ## Outputs
 
-One JSON document in [map data format 1.0](references/map-data-format.md): `models`, `levels`, `boundaries`, `entities`, `relationships`, `sources` and `warnings`. Arrays are sorted, so rebuilding an unchanged orgModel gives the same content apart from `generated_at`.
+One JSON document in [map data format 2.0](references/map-data-format.md): `models`, `levels`, `boundaries`, `entities`, `relationships`, `sources` and `warnings`. Arrays are sorted, so rebuilding an unchanged orgModel gives the same content apart from `generated_at`.
 
 ## Workflow
 
@@ -37,6 +37,7 @@ python3 .github/skills/org-model-map/scripts/build_map_data.py --out "<folder>/o
 |---|---|---|
 | `--orgmodel DIR` | `OrgDocument/orgModel` | orgModel folder |
 | `--repo-root DIR` | two levels above `--orgmodel` | Paths in the output are relative to it |
+| `--root-name NAME` | `Organisation` | Display name of the Level 0 model that holds every process |
 | `--out FILE` | print to stdout | File to write. It is not rewritten when only `generated_at` would change |
 | `--check` | off | Write nothing. Exit 1 when `--out` is missing or out of date |
 
@@ -74,7 +75,7 @@ The gate looks for an `org-model-map-data.json` under the project's `artifacts/`
 
 | Map | orgModel |
 |---|---|
-| Model | A process (`root_process`), or a participant node with `status: "decomposed"` |
+| Model | The single *Organisation* model (Level 0); a process (`root_process`, Level 1); or a participant node with `status: "decomposed"` (node `level` + 2) |
 | Boundary | A `box ... end` block (`box_boundaries`) |
 | Entity | A participant node with `type: "entity"`; actors, boundaries and controls are not drawn |
 | Property, operation | Attributes and methods of the entity's class: `domain_class`, else the participant alias. Looked up in the entity's model's `domain-model.md`, then each ancestor's |

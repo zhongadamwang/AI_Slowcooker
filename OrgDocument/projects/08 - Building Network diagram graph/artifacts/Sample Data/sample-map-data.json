@@ -1,7 +1,7 @@
 {
   "format": "org-model-map",
-  "format_version": "1.0",
-  "generated_at": "2026-12-10T12:00:00Z",
+  "format_version": "2.0",
+  "generated_at": "2026-12-11T12:00:00Z",
   "sources": [
     {
       "path": "OrgDocument/orgModel/01 - Order Fulfilment/01-OrderHandlingBoundary/01-PricingBoundary/domain-model.md",
@@ -75,8 +75,8 @@
       "id": "customer-support",
       "name": "Customer Support",
       "process": "customer-support",
-      "level": 0,
-      "parent": null,
+      "level": 1,
+      "parent": "organisation",
       "children": [
         "customer-support/Escalations"
       ],
@@ -100,7 +100,7 @@
       "id": "customer-support/Escalations",
       "name": "Escalations",
       "process": "customer-support",
-      "level": 1,
+      "level": 2,
       "parent": "customer-support",
       "children": [],
       "boundary": "customer-support#Service Desk",
@@ -121,8 +121,8 @@
       "id": "finance",
       "name": "Finance",
       "process": "finance",
-      "level": 0,
-      "parent": null,
+      "level": 1,
+      "parent": "organisation",
       "children": [],
       "boundary": null,
       "diagram": "OrgDocument/orgModel/03 - Finance/collaboration.md",
@@ -140,8 +140,8 @@
       "id": "order-fulfilment",
       "name": "Order Fulfilment",
       "process": "order-fulfilment",
-      "level": 0,
-      "parent": null,
+      "level": 1,
+      "parent": "organisation",
       "children": [
         "order-fulfilment/Orders",
         "order-fulfilment/Warehouse"
@@ -171,7 +171,7 @@
       "id": "order-fulfilment/Orders",
       "name": "Order Handling",
       "process": "order-fulfilment",
-      "level": 1,
+      "level": 2,
       "parent": "order-fulfilment",
       "children": [
         "order-fulfilment/Pricing"
@@ -188,14 +188,15 @@
         "order-fulfilment/CheckResult"
       ],
       "linked_models": [
-        "order-fulfilment"
+        "order-fulfilment",
+        "order-fulfilment/Warehouse"
       ]
     },
     {
       "id": "order-fulfilment/Pricing",
       "name": "Pricing",
       "process": "order-fulfilment",
-      "level": 2,
+      "level": 3,
       "parent": "order-fulfilment/Orders",
       "children": [],
       "boundary": "order-fulfilment/Orders#Order Intake",
@@ -209,14 +210,15 @@
         "order-fulfilment/Discount"
       ],
       "linked_models": [
-        "order-fulfilment"
+        "order-fulfilment",
+        "order-fulfilment/Warehouse"
       ]
     },
     {
       "id": "order-fulfilment/Warehouse",
       "name": "Warehouse",
       "process": "order-fulfilment",
-      "level": 1,
+      "level": 2,
       "parent": "order-fulfilment",
       "children": [],
       "boundary": "order-fulfilment#Fulfilment Centre",
@@ -232,13 +234,39 @@
         "order-fulfilment/Parcel"
       ],
       "linked_models": [
-        "order-fulfilment"
+        "order-fulfilment",
+        "order-fulfilment/Orders",
+        "order-fulfilment/Pricing"
       ]
+    },
+    {
+      "id": "organisation",
+      "name": "Organisation",
+      "process": null,
+      "level": 0,
+      "parent": null,
+      "children": [
+        "order-fulfilment",
+        "customer-support",
+        "finance"
+      ],
+      "boundary": null,
+      "diagram": null,
+      "domain_model": null,
+      "boundaries": [],
+      "entities": [],
+      "linked_models": []
     }
   ],
   "levels": [
     {
       "level": 0,
+      "models": [
+        "organisation"
+      ]
+    },
+    {
+      "level": 1,
       "models": [
         "customer-support",
         "finance",
@@ -246,7 +274,7 @@
       ]
     },
     {
-      "level": 1,
+      "level": 2,
       "models": [
         "customer-support/Escalations",
         "order-fulfilment/Orders",
@@ -254,7 +282,7 @@
       ]
     },
     {
-      "level": 2,
+      "level": 3,
       "models": [
         "order-fulfilment/Pricing"
       ]
@@ -987,6 +1015,20 @@
       "cross_model": false
     },
     {
+      "id": "order-fulfilment/Orders:OrderDraft->Basket:1",
+      "model": "order-fulfilment/Orders",
+      "kind": "dependency",
+      "label": "copied from",
+      "source_class": "OrderDraft",
+      "target_class": "Basket",
+      "source_cardinality": null,
+      "target_cardinality": null,
+      "source_entity": "order-fulfilment/OrderDraft",
+      "target_entity": "order-fulfilment/Basket",
+      "cross_boundary": true,
+      "cross_model": true
+    },
+    {
       "id": "order-fulfilment/Orders:OrderDraft->Order:1",
       "model": "order-fulfilment/Orders",
       "kind": "dependency",
@@ -1013,6 +1055,34 @@
       "target_entity": "order-fulfilment/CheckResult",
       "cross_boundary": true,
       "cross_model": false
+    },
+    {
+      "id": "order-fulfilment/Orders:ValidationResult->StockItem:1",
+      "model": "order-fulfilment/Orders",
+      "kind": "association",
+      "label": "checks stock of",
+      "source_class": "ValidationResult",
+      "target_class": "StockItem",
+      "source_cardinality": "1",
+      "target_cardinality": "*",
+      "source_entity": "order-fulfilment/CheckResult",
+      "target_entity": "order-fulfilment/StockItem",
+      "cross_boundary": true,
+      "cross_model": true
+    },
+    {
+      "id": "order-fulfilment/Pricing:Discount->Parcel:1",
+      "model": "order-fulfilment/Pricing",
+      "kind": "association",
+      "label": "gives free shipping on",
+      "source_class": "Discount",
+      "target_class": "Parcel",
+      "source_cardinality": "*",
+      "target_cardinality": "*",
+      "source_entity": "order-fulfilment/Discount",
+      "target_entity": "order-fulfilment/Parcel",
+      "cross_boundary": true,
+      "cross_model": true
     },
     {
       "id": "order-fulfilment/Pricing:PriceRule->Discount:1",
