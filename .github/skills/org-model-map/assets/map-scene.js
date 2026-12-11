@@ -18,6 +18,7 @@
       M: new Map(data.models.map(m => [m.id, m])),
       B: new Map(data.boundaries.map(b => [b.id, b])),
       E: new Map(data.entities.map(e => [e.id, e])),
+      R: new Map(data.relationships.map(r => [r.id, r])),
       interiors: new Map(),
     };
   }
@@ -205,8 +206,62 @@
     return out;
   }
 
+  const relsOf = (ix, line) => line.relationships.map(id => ix.R.get(id));
+  const boxName = (ix, e) => (e.boundary ? ix.B.get(e.boundary).label : null);
+
+  /* What selecting a line highlights (R-014, R-015): the boxes holding the two entities of each
+   * relationship on it that crosses a boundary, and a ring or submodel standing for a far end.
+   * A line whose relationships all stay inside one box highlights nothing. */
+  function highlightFor(ix, line) {
+    const boxes = new Set(), models = new Set();
+    for (const r of relsOf(ix, line)) {
+      if (!r.cross_boundary) continue;
+      for (const eid of [r.source_entity, r.target_entity]) {
+        const b = ix.E.get(eid).boundary;
+        if (b) boxes.add(b);
+      }
+      for (const end of [line.a, line.b]) if (end.kind === "model") models.add(end.key);
+    }
+    return { boxes: [...boxes], models: [...models] };
+  }
+
+  const relText = (ix, r) => ({
+    source: r.source_entity ? ix.E.get(r.source_entity).name : r.source_class,
+    label: r.label || "related to",
+    target: r.target_entity ? ix.E.get(r.target_entity).name : r.target_class,
+  });
+
+  /* Contents of an entity's card (R-013): its domain-model class attributes and its relationships. */
+  function entityCard(ix, eid) {
+    const e = ix.E.get(eid);
+    return {
+      title: e.name,
+      boundary: boxName(ix, e),
+      model: ix.M.get(e.model).name,
+      properties: e.properties.map(p => ({ name: p.name, type: p.type || "" })),
+      relationships: ix.data.relationships.filter(r => r.source_entity === eid || r.target_entity === eid).map(r => relText(ix, r)),
+    };
+  }
+
+  /* Contents of a line's card: every relationship on it, and which boxes it highlights. */
+  function lineCard(ix, line, focus) {
+    const name = end => (end.kind === "entity" ? ix.E.get(end.key).name : ix.M.get(end.key).name);
+    const rels = relsOf(ix, line), crossing = new Set();
+    for (const r of rels) if (r.cross_boundary) for (const eid of [r.source_entity, r.target_entity]) {
+      const e = ix.E.get(eid), b = boxName(ix, e) || "no boundary";
+      crossing.add(!focus || e.model === focus ? b : `${b} (in ${ix.M.get(e.model).name})`);
+    }
+    const first = ix.E.get(rels[0].source_entity);
+    return {
+      title: `${name(line.a)} ↔ ${name(line.b)}`,
+      relationships: rels.map(r => relText(ix, r)),
+      crossing: [...crossing],
+      sameBoundary: crossing.size ? null : boxName(ix, first) || "no boundary",
+    };
+  }
+
   const api = { PALETTE, index, interior, levelBubbles, sceneFor, levelScene, treeRows, ancestors,
-                targetFor, ringsFor, focusBubbles, focusScene };
+                targetFor, ringsFor, focusBubbles, focusScene, highlightFor, entityCard, lineCard };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.MapScene = api;
 })(typeof window !== "undefined" ? window : globalThis);

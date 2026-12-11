@@ -7,7 +7,7 @@
   const svg = document.getElementById("svg");
   // One selection shared by the tree and the relationship view (DD-007). The selected model is the
   // focused one: it is drawn large in the centre with rings for its related models (DD-011).
-  const state = { level: 0, selected: null };
+  const state = { level: 0, selected: null, entity: null, line: null };
   const REDUCED = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   let current = [];   // bubbles last drawn: {model, x, y, r, role}
   let anim = null;
@@ -32,6 +32,9 @@
   const endName = end => (end.kind === "entity" ? IX.E.get(end.key).name : IX.M.get(end.key).name);
 
   function render(scene) {
+    const lineSel = state.line && scene.lines.find(l => l.key === state.line);
+    const hl = lineSel ? MapScene.highlightFor(IX, lineSel) : { boxes: [], models: [] };
+    const hlBoxes = new Set(hl.boxes), hlModels = new Set(hl.models);
     svg.replaceChildren();
     const defs = el("defs", {}, svg);
     const sh = el("filter", { id: "sh", x: "-20%", y: "-20%", width: "140%", height: "140%" }, defs);
@@ -49,7 +52,9 @@
         g.addEventListener("click", () => select(b.model));
         el("title", {}, g, `${b.name}: click to explore`);
       }
-      el("circle", { cx: b.x, cy: b.y, r: b.r, fill: "#fff", stroke: "#8E9BFF", "stroke-width": sel ? 4 : 2.5, filter: "url(#sh)" }, g);
+      const on = hlModels.has(b.model);
+      el("circle", { cx: b.x, cy: b.y, r: b.r, fill: "#fff", stroke: on ? "#FF6B8B" : "#8E9BFF", "stroke-width": sel || on ? 4 : 2.5,
+                     filter: "url(#sh)", "data-highlight": on ? "true" : null }, g);
       if (b.big) {
         el("text", { x: b.x, y: b.y - b.r * 0.78, "text-anchor": "middle", "font-size": 18, "font-weight": 800, fill: "#2B2F4A" }, g, b.name);
         el("text", { x: b.x, y: b.y - b.r * 0.78 + 18, "text-anchor": "middle", "font-size": 11, "font-weight": 700, fill: "#8E9BFF" }, g, `Level ${b.level}`);
@@ -60,26 +65,35 @@
     }
     for (const x of scene.boxes) {
       const g = gBubbles.querySelector(`[data-model="${CSS.escape(x.model)}"]`);
-      el("rect", { x: x.x, y: x.y, width: x.w, height: x.h, rx: Math.min(18, x.w / 6), fill: x.color[0], stroke: x.color[1],
-                   "stroke-width": 1.6, "data-box": x.id }, g);
+      const on = hlBoxes.has(x.id);
+      el("rect", { x: x.x, y: x.y, width: x.w, height: x.h, rx: Math.min(18, x.w / 6), fill: x.color[0], stroke: on ? "#FF6B8B" : x.color[1],
+                   "stroke-width": on ? 4.5 : 1.6, "data-box": x.id, "data-highlight": on ? "true" : null }, g);
       if (x.labelled) el("text", { x: x.x + 10, y: x.y + 17, "font-size": 12, "font-weight": 800, fill: x.color[1] }, g, fit(x.label, x.w - 16));
     }
     for (const ln of scene.lines) {
-      const n = ln.relationships.length, d = pathD(ln.from, ln.to, 40);
-      const g = el("g", { "data-line": ln.key }, gLines);
-      el("path", { d, fill: "none", stroke: "#7A85B8", "stroke-width": 2.2 + Math.min(2, (n - 1) * 0.8), "stroke-linecap": "round" }, g);
-      el("title", {}, g, `${endName(ln.a)} ↔ ${endName(ln.b)}: ${n} relationship${n > 1 ? "s" : ""}`);
+      if (Math.hypot(ln.from.x - ln.to.x, ln.from.y - ln.to.y) < 1) continue;
+      const n = ln.relationships.length, d = pathD(ln.from, ln.to, 40), sel = state.line === ln.key;
+      const g = el("g", { "data-line": ln.key, "data-selected": sel ? "true" : null, style: "cursor:pointer" }, gLines);
+      el("path", { d, fill: "none", stroke: sel ? "#FF6B8B" : "#7A85B8", "stroke-width": sel ? 4 : 2.2 + Math.min(2, (n - 1) * 0.8),
+                   "stroke-linecap": "round", opacity: scene.focus || sel ? 1 : 0.6 }, g);
+      el("path", { d, fill: "none", stroke: "transparent", "stroke-width": 14 }, g);  // easier to hit
+      el("title", {}, g, `${endName(ln.a)} ↔ ${endName(ln.b)}: ${n} relationship${n > 1 ? "s" : ""}, click for details`);
+      g.addEventListener("click", ev => { ev.stopPropagation(); pickLine(ln); });
     }
     for (const e of scene.entities) {
-      const stroke = e.color ? e.color[1] : "#B4BAE0";
-      const g = el("g", { "data-entity": e.id }, gItems);
+      const stroke = e.color ? e.color[1] : "#B4BAE0", sel = state.entity === e.id;
+      const pickable = !e.dot && e.model === scene.focus;
+      const g = el("g", { "data-entity": e.id, "data-selected": sel ? "true" : null, style: pickable ? "cursor:pointer" : null,
+                          "pointer-events": e.dot ? "none" : null }, gItems);
       if (e.dot) {
         el("circle", { cx: e.x, cy: e.y, r: e.dotR, fill: stroke }, g);
       } else {
-        el("rect", { x: e.x - e.w / 2, y: e.y - e.h / 2, width: e.w, height: e.h, rx: e.h / 2, fill: "#fff", stroke, "stroke-width": 1.8 }, g);
+        el("rect", { x: e.x - e.w / 2, y: e.y - e.h / 2, width: e.w, height: e.h, rx: e.h / 2, fill: "#fff",
+                     stroke: sel ? "#FF6B8B" : stroke, "stroke-width": sel ? 3.5 : 1.8 }, g);
         el("text", { x: e.x, y: e.y + 4, "text-anchor": "middle", "font-size": 12, "font-weight": 700, fill: "#2B2F4A" }, g, fit(e.name, e.w - 10));
       }
-      el("title", {}, g, e.name);
+      el("title", {}, g, pickable ? `${e.name}: click to see its properties` : e.name);
+      if (pickable) g.addEventListener("click", ev => { ev.stopPropagation(); pickEntity(e.id); });
     }
     for (const s of scene.submodels) {
       const g = el("g", { "data-submodel": s.model, style: "cursor:pointer" }, gItems);
@@ -131,6 +145,44 @@
     }
   }
 
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const relRow = r => `<div class="rel">${esc(r.source)} — ${esc(r.label)} → ${esc(r.target)}</div>`;
+  function showCard(html) { document.getElementById("cardBody").innerHTML = html; document.getElementById("card").classList.add("show"); }
+  function hideCard() { document.getElementById("card").classList.remove("show"); }
+
+  function pickEntity(eid) {
+    const c = MapScene.entityCard(IX, eid);
+    state.entity = eid; state.line = null;
+    let h = `<div class="title">${esc(c.title)}</div><div class="sub">${esc(c.boundary || "Outside any boundary")} · ${esc(c.model)}</div><h2>Properties</h2>`;
+    h += c.properties.length
+      ? "<table>" + c.properties.map(p => `<tr><td>${esc(p.name)}</td><td class="t">${esc(p.type)}</td></tr>`).join("") + "</table>"
+      : `<div class="empty">No properties recorded yet.</div>`;
+    if (c.relationships.length) h += "<h2>Relationships</h2>" + c.relationships.map(relRow).join("");
+    showCard(h);
+    redraw();
+  }
+
+  function pickLine(line) {
+    const c = MapScene.lineCard(IX, line, state.selected);
+    state.line = line.key; state.entity = null;
+    const n = c.relationships.length;
+    let h = `<div class="title">${esc(c.title)}</div><div class="sub">${n} relationship${n > 1 ? "s" : ""}</div>` + c.relationships.map(relRow).join("");
+    h += c.crossing.length
+      ? `<div class="rel" style="margin-top:8px">Crosses boundaries: ${c.crossing.map(b => `<b>${esc(b)}</b>`).join(" and ")} ${c.crossing.length > 1 ? "are" : "is"} highlighted.</div>`
+      : `<div class="rel" style="margin-top:8px">Both ends are in <b>${esc(c.sameBoundary)}</b>, so no boundary is highlighted.</div>`;
+    showCard(h);
+    redraw();
+  }
+
+  function clearPick() { state.entity = state.line = null; hideCard(); }
+  function redraw() { if (!anim) draw(window.__orgModelMap.scene); updateHint(); }
+  function updateHint() {
+    const f = state.selected;
+    document.getElementById("hint").textContent = !f ? `Level ${state.level} · click a model to explore, or a line for its details`
+      : state.entity || state.line ? "Esc or click empty space to clear the selection"
+      : `${IX.M.get(f).name} · click an entity, a line or a ring · Esc for the level overview`;
+  }
+
   const size = () => ({ w: Math.max(320, svg.clientWidth || 800), h: Math.max(320, svg.clientHeight || 600) });
 
   /* Move the bubbles to their places for the current state with a short spring (T08: springy zoom).
@@ -143,9 +195,7 @@
     const final = MapScene.sceneFor(IX, target, focus);
     window.__orgModelMap.scene = final;
     renderLevels();
-    document.getElementById("hint").textContent = focus
-      ? `${IX.M.get(focus).name} · Level ${IX.M.get(focus).level} · click a ring or submodel to move on · Esc for the level overview`
-      : `Level ${state.level} · click a model to explore`;
+    updateHint();
     const was = new Map(current.map(b => [b.model, b]));
     const icons = new Map(((window.__orgModelMap.drawn || {}).submodels || []).map(s => [s.model, s]));
     const from = target.map(t => was.get(t.model) || icons.get(t.model) || { x: t.x, y: t.y, r: 0 });
@@ -172,6 +222,7 @@
    * the relationship view moves it to the centre. */
   function select(mid) {
     if (state.selected === mid) return;
+    clearPick();
     state.selected = mid;
     state.level = IX.M.get(mid).level;
     for (const a of MapScene.ancestors(IX, mid).slice(1)) open.add(a);
@@ -185,16 +236,22 @@
   function goLevel(level) {
     const lv = DATA.levels.find(l => l.level === level);
     if (lv && lv.models.length === 1) return select(lv.models[0]);
+    clearPick();
     state.selected = null;
     state.level = level;
     renderTree();
     show();
   }
 
-  window.__orgModelMap = { data: DATA, state, select, goLevel, showLevel: goLevel, scene: null, drawn: null };
+  window.__orgModelMap = { data: DATA, state, select, goLevel, showLevel: goLevel, pickEntity, scene: null, drawn: null };
+  // entity, line and submodel clicks stop here; any other click clears the card
+  svg.addEventListener("click", () => { if (state.entity || state.line) { clearPick(); redraw(); } });
+  document.getElementById("cardClose").onclick = () => { clearPick(); redraw(); };
   window.addEventListener("resize", show);
   document.addEventListener("keydown", ev => {
-    if (ev.key === "Escape" && state.selected) goLevel(IX.M.get(state.selected).level);
+    if (ev.key !== "Escape") return;
+    if (state.entity || state.line) { clearPick(); redraw(); }
+    else if (state.selected) goLevel(IX.M.get(state.selected).level);
   });
   document.getElementById("treeRoot").setAttribute("role", "tree");
   renderTree();

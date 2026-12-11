@@ -33,6 +33,18 @@
   #tree .n { margin-left: auto; flex: none; font-size: 11px; color: var(--muted); font-weight: 600; }
   #view { position: relative; overflow: hidden; }
   #svg { width: 100%; height: 100%; display: block; user-select: none; }
+  .card { position: absolute; right: 16px; bottom: 16px; width: 290px; max-height: 60%; overflow: auto; background: #fff;
+    border-radius: 18px; box-shadow: 0 8px 30px rgba(70, 80, 150, .18); padding: 14px 16px; display: none; }
+  .card.show { display: block; }
+  .card .close { position: absolute; right: 10px; top: 8px; border: 0; background: none; font-size: 18px; color: var(--muted); cursor: pointer; }
+  .card .title { font-size: 17px; font-weight: 800; margin: 0 22px 2px 0; }
+  .card .sub { font-size: 12px; color: var(--muted); margin-bottom: 10px; }
+  .card h2 { margin: 10px 0 6px; font-size: 12px; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); }
+  .card table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .card td { padding: 4px 0; border-bottom: 1px solid #F0F1F8; }
+  .card td.t { color: var(--muted); text-align: right; font-size: 12px; }
+  .card .rel { font-size: 13px; margin: 3px 0; }
+  .card .empty { font-size: 13px; color: var(--muted); font-style: italic; }
   .hint { position: absolute; left: 18px; bottom: 14px; font-size: 12px; color: var(--muted); }
   .legend { position: absolute; left: 18px; top: 14px; font-size: 12px; color: var(--muted); }
   .legend i { display: inline-block; vertical-align: middle; width: 22px; border-top: 2px solid #7A85B8; margin-right: 5px; }
@@ -49,9 +61,10 @@
     <div class="legend"><i></i>relationship</div>
     <svg id="svg" role="img" aria-label="Models, boundaries, entities and relationships"></svg>
     <div class="hint" id="hint"></div>
+    <aside class="card" id="card" aria-live="polite"><button class="close" id="cardClose" aria-label="Close">×</button><div id="cardBody"></div></aside>
   </section>
 </main>
-<script type="application/json" id="org-model-map-data">{"format":"org-model-map","format_version":"2.0","generated_at":"2026-12-11T18:38:00Z","sources":[{"path":"OrgDocument/orgModel/01 - Skill Development Process/domain-model.md","kind":"domain-model","process":"skill-development-process","last_updated":null},{"path":"OrgDocument/orgModel/01 - Skill Development Process/hierarchy-metadata.json","kind":"hierarchy-metadata","process":"skill-development-process","last_updated":"2026-12-10T18:14:40Z"},{"path":"OrgDocument/orgModel/02 - UI Prototype Skill Development Process/domain-model.md","kind":"domain-model","process":"ui-prototype-skill-development-process","last_updated":null},{"path":"OrgDocument/orgModel/02 - UI Prototype Skill Development Process/hierarchy-metadata.json","kind":"hierarchy-metadata","process":"ui-prototype-skill-development-process","last_updated":"2026-12-10T18:14:40Z"},{"path":"OrgDocument/orgModel/03 - Network Diagram Graph Process/domain-model.md","kind":"domain-model","process":"network-diagram-graph-process","last_updated":null},{"path":"OrgDocument/orgModel/03 - Network Diagram Graph Process/hierarchy-metadata.json","kind":"hierarchy-metadata","process":"network-diagram-graph-process","last_updated":"2026-12-10T18:14:40Z"},{"path":"OrgDocument/orgModel/hierarchy-index.json","kind":"index","process":null,"last_updated":null}],"models":[{"id":"network-diagram-graph-process","name":"Network Diagram Graph Process","process":"network-diagram-graph-process","level":1,"parent":"organisation","children":[],"boundary":null,"diagram":"OrgDocument/orgModel/03 - Network Diagram Graph Process/collaboration.md","domain_model":"OrgDocument/orgModel/03 - Network Diagram Graph Process/domain-model.md","boundaries":[],"entities":[],"linked_models":[]},{"id":"organisation","name":"Organisation","process":null,"level":0,"parent":null,"children":["skill-development-process","ui-prototype-skill-development-process","network-diagram-graph-process"],"boundary":null,"diagram":null,"domain_model":null,"boundaries":[],"entities":[],"linked_models":[]},{"id":"skill-development-process","name":"Skill Development Process","process":"skill-development-process","level":1,"parent":"organisation","children":[],"boundary":null,"diagram":"OrgDocument/orgModel/01 - Skill Development Process/collaboration.md","domain_model":"OrgDocument/orgModel/01 - Skill Development Process/domain-model.md","boundaries":["skill-development-process#EDPS Skill Navigator System","skill-development-process#Change Management Pipeline","skill-development-process#Local Task Management","skill-development-process#GitHub","skill-development-process#diagram-generatecollaboration Skill","skill-development-process#Hierarchy Management System","skill-development-process#EDPS Compliance System","skill-development-process#Delegation Layer"],"entities":["skill-development-process/HR","skill-development-process/Report","skill-development-process/Registry","skill-development-process/Context","skill-development-process/Analysis","skill-development-process/OrgModel","skill-development-process/TaskFiles","skill-development-process/Issues","skill-development-process/DiagramOut","skill-development-process/MetadataStore","skill-development-process/FolderOut","skill-development-process/CompReport"],"linked_models":[]},{"id":"ui-prototype-skill-development-process","name":"UI Prototype Skill Development Process","process":"ui-prototype-skill-development-process","level":1,"parent":"organisation","children":[],"boundary":null,"diagram":"OrgDocument/orgModel/02 - UI Prototype Skill Development Process/collaboration.md","domain_model":"OrgDocument/orgModel/02 - UI Prototype Skill Development Process/domain-model.md","boundaries":[],"entities":[],"linked_models":[]}],"levels":[{"level":0,"models":["organisation"]},{"level":1,"models":["network-diagram-graph-process","skill-development-process","ui-prototype-skill-development-process"]}],"boundaries":[{"id":"skill-development-process#Change Management Pipeline","model":"skill-development-process","label":"Change Management Pipeline","color":"rgb(235, 245, 255)","entities":["skill-development-process/Analysis","skill-development-process/OrgModel"],"participant_count":4},{"id":"skill-development-process#Delegation Layer","model":"skill-development-process","label":"Delegation Layer","color":"rgb(235, 255, 240)","entities":[],"participant_count":3},{"id":"skill-development-process#EDPS Compliance System","model":"skill-development-process","label":"EDPS Compliance System","color":"rgb(235, 245, 255)","entities":["skill-development-process/CompReport"],"participant_count":3},{"id":"skill-development-process#EDPS Skill Navigator System","model":"skill-development-process","label":"EDPS Skill Navigator System","color":"rgb(235, 245, 255)","entities":["skill-development-process/Context","skill-development-process/Registry"],"participant_count":4},{"id":"skill-development-process#GitHub","model":"skill-development-process","label":"GitHub","color":"rgb(235, 255, 240)","entities":["skill-development-process/Issues"],"participant_count":2},{"id":"skill-development-process#Hierarchy Management System","model":"skill-development-process","label":"Hierarchy Management System","color":"rgb(235, 245, 255)","entities":["skill-development-process/FolderOut","skill-development-process/MetadataStore"],"participant_count":4},{"id":"skill-development-process#Local Task Management","model":"skill-development-process","label":"Local Task Management","color":"rgb(235, 245, 255)","entities":["skill-development-process/TaskFiles"],"participant_count":3},{"id":"skill-development-process#diagram-generatecollaboration Skill","model":"skill-development-process","label":"diagram-generatecollaboration Skill","color":"rgb(235, 245, 255)","entities":["skill-development-process/DiagramOut"],"participant_count":4}],"entities":[{"id":"skill-development-process/Analysis","model":"skill-development-process","boundary":"skill-development-process#Change Management Pipeline","name":"Analysis Artifacts","participant":"Analysis","class":null,"class_source":null,"properties":[],"operations":[]},{"id":"skill-development-process/CompReport","model":"skill-development-process","boundary":"skill-development-process#EDPS Compliance System","name":"Compliance Report","participant":"CompReport","class":null,"class_source":null,"properties":[],"operations":[]},{"id":"skill-development-process/Context","model":"skill-development-process","boundary":"skill-development-process#EDPS Skill Navigator System","name":"Project Context","participant":"Context","class":null,"class_source":null,"properties":[],"operations":[]},{"id":"skill-development-process/DiagramOut","model":"skill-development-process","boundary":"skill-development-process#diagram-generatecollaboration Skill","name":"Diagram Output","participant":"DiagramOut","class":null,"class_source":null,"properties":[],"operations":[]},{"id":"skill-development-process/FolderOut","model":"skill-development-process","boundary":"skill-development-process#Hierarchy Management System","name":"Sub-Folder Output","participant":"FolderOut","class":null,"class_source":null,"properties":[],"operations":[]},{"id":"skill-development-process/HR","model":"skill-development-process","boundary":null,"name":"HR / Learning Dept","participant":"HR","class":null,"class_source":null,"properties":[],"operations":[]},{"id":"skill-development-process/Issues","model":"skill-development-process","boundary":"skill-development-process#GitHub","name":"GitHub Issues","participant":"Issues","class":null,"class_source":null,"properties":[],"operations":[]},{"id":"skill-development-process/MetadataStore","model":"skill-development-process","boundary":"skill-development-process#Hierarchy Management System","name":"Hierarchy Metadata","participant":"MetadataStore","class":"HierarchyMetadata","class_source":"OrgDocument/orgModel/01 - Skill Development Process/domain-model.md","properties":[{"name":"root_process","type":"String","visibility":"public","description":null},{"name":"schema_version","type":"String","visibility":"public","description":null},{"name":"nodes","type":"ProcessNode[]","visibility":"public","description":null},{"name":"complexity_thresholds","type":"Thresholds","visibility":"public","description":null},{"name":"hierarchy_statistics","type":"Statistics","visibility":"public","description":null},{"name":"last_updated","type":"Date","visibility":"public","description":null}],"operations":["update()","rollback()"]},{"id":"skill-development-process/OrgModel","model":"skill-development-process","boundary":"skill-development-process#Change Management Pipeline","name":"Org Model","participant":"OrgModel","class":null,"class_source":null,"properties":[],"operations":[]},{"id":"skill-development-process/Registry","model":"skill-development-process","boundary":"skill-development-process#EDPS Skill Navigator System","name":"Skill Registry","participant":"Registry","class":null,"class_source":null,"properties":[],"operations":[]},{"id":"skill-development-process/Report","model":"skill-development-process","boundary":null,"name":"Assessment Report","participant":"Report","class":"Assessment","class_source":"OrgDocument/orgModel/01 - Skill Development Process/domain-model.md","properties":[{"name":"assessment_id","type":"String","visibility":"public","description":null},{"name":"type","type":"AssessmentType","visibility":"public","description":null},{"name":"result","type":"ProficiencyLevel","visibility":"public","description":null},{"name":"notes","type":"String","visibility":"public","description":null},{"name":"date","type":"Date","visibility":"public","description":null}],"operations":["conduct()","validate()"]},{"id":"skill-development-process/TaskFiles","model":"skill-development-process","boundary":"skill-development-process#Local Task Management","name":"Local Task Files","participant":"TaskFiles","class":null,"class_source":null,"properties":[],"operations":[]}],"relationships":[{"id":"skill-development-process:Assessment->Mentor:1","model":"skill-development-process","kind":"association","label":"conducted_by","source_class":"Assessment","target_class":"Mentor","source_cardinality":null,"target_cardinality":null,"source_entity":"skill-development-process/Report","target_entity":null,"cross_boundary":false,"cross_model":false},{"id":"skill-development-process:Assessment->Skill:1","model":"skill-development-process","kind":"association","label":"validates","source_class":"Assessment","target_class":"Skill","source_cardinality":null,"target_cardinality":null,"source_entity":"skill-development-process/Report","target_entity":null,"cross_boundary":false,"cross_model":false},{"id":"skill-development-process:ChangeImpactAnalyzer->HierarchyMetadata:1","model":"skill-development-process","kind":"association","label":"analyzes","source_class":"ChangeImpactAnalyzer","target_class":"HierarchyMetadata","source_cardinality":null,"target_cardinality":null,"source_entity":null,"target_entity":"skill-development-process/MetadataStore","cross_boundary":false,"cross_model":false},{"id":"skill-development-process:ChangeManagementProcess->Assessment:1","model":"skill-development-process","kind":"association","label":"tracks","source_class":"ChangeManagementProcess","target_class":"Assessment","source_cardinality":null,"target_cardinality":null,"source_entity":null,"target_entity":"skill-development-process/Report","cross_boundary":false,"cross_model":false},{"id":"skill-development-process:DocumentationAutomation->HierarchyMetadata:1","model":"skill-development-process","kind":"association","label":"reads","source_class":"DocumentationAutomation","target_class":"HierarchyMetadata","source_cardinality":null,"target_cardinality":null,"source_entity":null,"target_entity":"skill-development-process/MetadataStore","cross_boundary":false,"cross_model":false},{"id":"skill-development-process:HierarchyManagementSkill->HierarchyMetadata:1","model":"skill-development-process","kind":"association","label":"manages","source_class":"HierarchyManagementSkill","target_class":"HierarchyMetadata","source_cardinality":null,"target_cardinality":null,"source_entity":null,"target_entity":"skill-development-process/MetadataStore","cross_boundary":false,"cross_model":false},{"id":"skill-development-process:HierarchyMetadata->ProcessNode:1","model":"skill-development-process","kind":"association","label":"contains","source_class":"HierarchyMetadata","target_class":"ProcessNode","source_cardinality":null,"target_cardinality":null,"source_entity":"skill-development-process/MetadataStore","target_entity":null,"cross_boundary":false,"cross_model":false},{"id":"skill-development-process:HierarchyValidator->HierarchyMetadata:1","model":"skill-development-process","kind":"association","label":"reads","source_class":"HierarchyValidator","target_class":"HierarchyMetadata","source_cardinality":null,"target_cardinality":null,"source_entity":null,"target_entity":"skill-development-process/MetadataStore","cross_boundary":false,"cross_model":false}],"warnings":["skill-development-process/HR: no domain-model class named 'HR' in its model or any ancestor model","skill-development-process/Registry: no domain-model class named 'Registry' in its model or any ancestor model","skill-development-process/Context: no domain-model class named 'Context' in its model or any ancestor model","skill-development-process/Analysis: no domain-model class named 'Analysis' in its model or any ancestor model","skill-development-process/OrgModel: no domain-model class named 'OrgModel' in its model or any ancestor model","skill-development-process/TaskFiles: no domain-model class named 'TaskFiles' in its model or any ancestor model","skill-development-process/Issues: no domain-model class named 'Issues' in its model or any ancestor model","skill-development-process/DiagramOut: no domain-model class named 'DiagramOut' in its model or any ancestor model","skill-development-process/FolderOut: no domain-model class named 'FolderOut' in its model or any ancestor model","skill-development-process/CompReport: no domain-model class named 'CompReport' in its model or any ancestor model"]}</script>
+<script type="application/json" id="org-model-map-data">{"format":"org-model-map","format_version":"2.0","generated_at":"2026-12-11T19:00:29Z","sources":[{"path":"OrgDocument/orgModel/01 - Skill Development Process/domain-model.md","kind":"domain-model","process":"skill-development-process","last_updated":null},{"path":"OrgDocument/orgModel/01 - Skill Development Process/hierarchy-metadata.json","kind":"hierarchy-metadata","process":"skill-development-process","last_updated":"2026-12-10T18:14:40Z"},{"path":"OrgDocument/orgModel/02 - UI Prototype Skill Development Process/domain-model.md","kind":"domain-model","process":"ui-prototype-skill-development-process","last_updated":null},{"path":"OrgDocument/orgModel/02 - UI Prototype Skill Development Process/hierarchy-metadata.json","kind":"hierarchy-metadata","process":"ui-prototype-skill-development-process","last_updated":"2026-12-10T18:14:40Z"},{"path":"OrgDocument/orgModel/03 - Network Diagram Graph Process/domain-model.md","kind":"domain-model","process":"network-diagram-graph-process","last_updated":null},{"path":"OrgDocument/orgModel/03 - Network Diagram Graph Process/hierarchy-metadata.json","kind":"hierarchy-metadata","process":"network-diagram-graph-process","last_updated":"2026-12-10T18:14:40Z"},{"path":"OrgDocument/orgModel/hierarchy-index.json","kind":"index","process":null,"last_updated":null}],"models":[{"id":"network-diagram-graph-process","name":"Network Diagram Graph Process","process":"network-diagram-graph-process","level":1,"parent":"organisation","children":[],"boundary":null,"diagram":"OrgDocument/orgModel/03 - Network Diagram Graph Process/collaboration.md","domain_model":"OrgDocument/orgModel/03 - Network Diagram Graph Process/domain-model.md","boundaries":[],"entities":[],"linked_models":[]},{"id":"organisation","name":"Organisation","process":null,"level":0,"parent":null,"children":["skill-development-process","ui-prototype-skill-development-process","network-diagram-graph-process"],"boundary":null,"diagram":null,"domain_model":null,"boundaries":[],"entities":[],"linked_models":[]},{"id":"skill-development-process","name":"Skill Development Process","process":"skill-development-process","level":1,"parent":"organisation","children":[],"boundary":null,"diagram":"OrgDocument/orgModel/01 - Skill Development Process/collaboration.md","domain_model":"OrgDocument/orgModel/01 - Skill Development Process/domain-model.md","boundaries":["skill-development-process#EDPS Skill Navigator System","skill-development-process#Change Management Pipeline","skill-development-process#Local Task Management","skill-development-process#GitHub","skill-development-process#diagram-generatecollaboration Skill","skill-development-process#Hierarchy Management System","skill-development-process#EDPS Compliance System","skill-development-process#Delegation Layer"],"entities":["skill-development-process/HR","skill-development-process/Report","skill-development-process/Registry","skill-development-process/Context","skill-development-process/Analysis","skill-development-process/OrgModel","skill-development-process/TaskFiles","skill-development-process/Issues","skill-development-process/DiagramOut","skill-development-process/MetadataStore","skill-development-process/FolderOut","skill-development-process/CompReport"],"linked_models":[]},{"id":"ui-prototype-skill-development-process","name":"UI Prototype Skill Development Process","process":"ui-prototype-skill-development-process","level":1,"parent":"organisation","children":[],"boundary":null,"diagram":"OrgDocument/orgModel/02 - UI Prototype Skill Development Process/collaboration.md","domain_model":"OrgDocument/orgModel/02 - UI Prototype Skill Development Process/domain-model.md","boundaries":[],"entities":[],"linked_models":[]}],"levels":[{"level":0,"models":["organisation"]},{"level":1,"models":["network-diagram-graph-process","skill-development-process","ui-prototype-skill-development-process"]}],"boundaries":[{"id":"skill-development-process#Change Management Pipeline","model":"skill-development-process","label":"Change Management Pipeline","color":"rgb(235, 245, 255)","entities":["skill-development-process/Analysis","skill-development-process/OrgModel"],"participant_count":4},{"id":"skill-development-process#Delegation Layer","model":"skill-development-process","label":"Delegation Layer","color":"rgb(235, 255, 240)","entities":[],"participant_count":3},{"id":"skill-development-process#EDPS Compliance System","model":"skill-development-process","label":"EDPS Compliance System","color":"rgb(235, 245, 255)","entities":["skill-development-process/CompReport"],"participant_count":3},{"id":"skill-development-process#EDPS Skill Navigator System","model":"skill-development-process","label":"EDPS Skill Navigator System","color":"rgb(235, 245, 255)","entities":["skill-development-process/Context","skill-development-process/Registry"],"participant_count":4},{"id":"skill-development-process#GitHub","model":"skill-development-process","label":"GitHub","color":"rgb(235, 255, 240)","entities":["skill-development-process/Issues"],"participant_count":2},{"id":"skill-development-process#Hierarchy Management System","model":"skill-development-process","label":"Hierarchy Management System","color":"rgb(235, 245, 255)","entities":["skill-development-process/FolderOut","skill-development-process/MetadataStore"],"participant_count":4},{"id":"skill-development-process#Local Task Management","model":"skill-development-process","label":"Local Task Management","color":"rgb(235, 245, 255)","entities":["skill-development-process/TaskFiles"],"participant_count":3},{"id":"skill-development-process#diagram-generatecollaboration Skill","model":"skill-development-process","label":"diagram-generatecollaboration Skill","color":"rgb(235, 245, 255)","entities":["skill-development-process/DiagramOut"],"participant_count":4}],"entities":[{"id":"skill-development-process/Analysis","model":"skill-development-process","boundary":"skill-development-process#Change Management Pipeline","name":"Analysis Artifacts","participant":"Analysis","class":null,"class_source":null,"properties":[],"operations":[]},{"id":"skill-development-process/CompReport","model":"skill-development-process","boundary":"skill-development-process#EDPS Compliance System","name":"Compliance Report","participant":"CompReport","class":null,"class_source":null,"properties":[],"operations":[]},{"id":"skill-development-process/Context","model":"skill-development-process","boundary":"skill-development-process#EDPS Skill Navigator System","name":"Project Context","participant":"Context","class":null,"class_source":null,"properties":[],"operations":[]},{"id":"skill-development-process/DiagramOut","model":"skill-development-process","boundary":"skill-development-process#diagram-generatecollaboration Skill","name":"Diagram Output","participant":"DiagramOut","class":null,"class_source":null,"properties":[],"operations":[]},{"id":"skill-development-process/FolderOut","model":"skill-development-process","boundary":"skill-development-process#Hierarchy Management System","name":"Sub-Folder Output","participant":"FolderOut","class":null,"class_source":null,"properties":[],"operations":[]},{"id":"skill-development-process/HR","model":"skill-development-process","boundary":null,"name":"HR / Learning Dept","participant":"HR","class":null,"class_source":null,"properties":[],"operations":[]},{"id":"skill-development-process/Issues","model":"skill-development-process","boundary":"skill-development-process#GitHub","name":"GitHub Issues","participant":"Issues","class":null,"class_source":null,"properties":[],"operations":[]},{"id":"skill-development-process/MetadataStore","model":"skill-development-process","boundary":"skill-development-process#Hierarchy Management System","name":"Hierarchy Metadata","participant":"MetadataStore","class":"HierarchyMetadata","class_source":"OrgDocument/orgModel/01 - Skill Development Process/domain-model.md","properties":[{"name":"root_process","type":"String","visibility":"public","description":null},{"name":"schema_version","type":"String","visibility":"public","description":null},{"name":"nodes","type":"ProcessNode[]","visibility":"public","description":null},{"name":"complexity_thresholds","type":"Thresholds","visibility":"public","description":null},{"name":"hierarchy_statistics","type":"Statistics","visibility":"public","description":null},{"name":"last_updated","type":"Date","visibility":"public","description":null}],"operations":["update()","rollback()"]},{"id":"skill-development-process/OrgModel","model":"skill-development-process","boundary":"skill-development-process#Change Management Pipeline","name":"Org Model","participant":"OrgModel","class":"OrgModel","class_source":"OrgDocument/orgModel/01 - Skill Development Process/domain-model.md","properties":[{"name":"root_folder","type":"String","visibility":"public","description":null}],"operations":[]},{"id":"skill-development-process/Registry","model":"skill-development-process","boundary":"skill-development-process#EDPS Skill Navigator System","name":"Skill Registry","participant":"Registry","class":null,"class_source":null,"properties":[],"operations":[]},{"id":"skill-development-process/Report","model":"skill-development-process","boundary":null,"name":"Assessment Report","participant":"Report","class":"Assessment","class_source":"OrgDocument/orgModel/01 - Skill Development Process/domain-model.md","properties":[{"name":"assessment_id","type":"String","visibility":"public","description":null},{"name":"type","type":"AssessmentType","visibility":"public","description":null},{"name":"result","type":"ProficiencyLevel","visibility":"public","description":null},{"name":"notes","type":"String","visibility":"public","description":null},{"name":"date","type":"Date","visibility":"public","description":null}],"operations":["conduct()","validate()"]},{"id":"skill-development-process/TaskFiles","model":"skill-development-process","boundary":"skill-development-process#Local Task Management","name":"Local Task Files","participant":"TaskFiles","class":null,"class_source":null,"properties":[],"operations":[]}],"relationships":[{"id":"skill-development-process:Assessment->Mentor:1","model":"skill-development-process","kind":"association","label":"conducted_by","source_class":"Assessment","target_class":"Mentor","source_cardinality":null,"target_cardinality":null,"source_entity":"skill-development-process/Report","target_entity":null,"cross_boundary":false,"cross_model":false},{"id":"skill-development-process:Assessment->Skill:1","model":"skill-development-process","kind":"association","label":"validates","source_class":"Assessment","target_class":"Skill","source_cardinality":null,"target_cardinality":null,"source_entity":"skill-development-process/Report","target_entity":null,"cross_boundary":false,"cross_model":false},{"id":"skill-development-process:ChangeImpactAnalyzer->HierarchyMetadata:1","model":"skill-development-process","kind":"association","label":"analyzes","source_class":"ChangeImpactAnalyzer","target_class":"HierarchyMetadata","source_cardinality":null,"target_cardinality":null,"source_entity":null,"target_entity":"skill-development-process/MetadataStore","cross_boundary":false,"cross_model":false},{"id":"skill-development-process:ChangeManagementProcess->Assessment:1","model":"skill-development-process","kind":"association","label":"tracks","source_class":"ChangeManagementProcess","target_class":"Assessment","source_cardinality":null,"target_cardinality":null,"source_entity":null,"target_entity":"skill-development-process/Report","cross_boundary":false,"cross_model":false},{"id":"skill-development-process:DocumentationAutomation->HierarchyMetadata:1","model":"skill-development-process","kind":"association","label":"reads","source_class":"DocumentationAutomation","target_class":"HierarchyMetadata","source_cardinality":null,"target_cardinality":null,"source_entity":null,"target_entity":"skill-development-process/MetadataStore","cross_boundary":false,"cross_model":false},{"id":"skill-development-process:HierarchyManagementSkill->HierarchyMetadata:1","model":"skill-development-process","kind":"association","label":"manages","source_class":"HierarchyManagementSkill","target_class":"HierarchyMetadata","source_cardinality":null,"target_cardinality":null,"source_entity":null,"target_entity":"skill-development-process/MetadataStore","cross_boundary":false,"cross_model":false},{"id":"skill-development-process:HierarchyMetadata->OrgModel:1","model":"skill-development-process","kind":"association","label":"describes","source_class":"HierarchyMetadata","target_class":"OrgModel","source_cardinality":null,"target_cardinality":null,"source_entity":"skill-development-process/MetadataStore","target_entity":"skill-development-process/OrgModel","cross_boundary":true,"cross_model":false},{"id":"skill-development-process:HierarchyMetadata->ProcessNode:1","model":"skill-development-process","kind":"association","label":"contains","source_class":"HierarchyMetadata","target_class":"ProcessNode","source_cardinality":null,"target_cardinality":null,"source_entity":"skill-development-process/MetadataStore","target_entity":null,"cross_boundary":false,"cross_model":false},{"id":"skill-development-process:HierarchyValidator->HierarchyMetadata:1","model":"skill-development-process","kind":"association","label":"reads","source_class":"HierarchyValidator","target_class":"HierarchyMetadata","source_cardinality":null,"target_cardinality":null,"source_entity":null,"target_entity":"skill-development-process/MetadataStore","cross_boundary":false,"cross_model":false}],"warnings":["skill-development-process/HR: no domain-model class named 'HR' in its model or any ancestor model","skill-development-process/Registry: no domain-model class named 'Registry' in its model or any ancestor model","skill-development-process/Context: no domain-model class named 'Context' in its model or any ancestor model","skill-development-process/Analysis: no domain-model class named 'Analysis' in its model or any ancestor model","skill-development-process/TaskFiles: no domain-model class named 'TaskFiles' in its model or any ancestor model","skill-development-process/Issues: no domain-model class named 'Issues' in its model or any ancestor model","skill-development-process/DiagramOut: no domain-model class named 'DiagramOut' in its model or any ancestor model","skill-development-process/FolderOut: no domain-model class named 'FolderOut' in its model or any ancestor model","skill-development-process/CompReport: no domain-model class named 'CompReport' in its model or any ancestor model"]}</script>
 <script>
 /* Org Model Map — scene layout (pure functions, no DOM).
  *
@@ -73,6 +86,7 @@
       M: new Map(data.models.map(m => [m.id, m])),
       B: new Map(data.boundaries.map(b => [b.id, b])),
       E: new Map(data.entities.map(e => [e.id, e])),
+      R: new Map(data.relationships.map(r => [r.id, r])),
       interiors: new Map(),
     };
   }
@@ -260,8 +274,62 @@
     return out;
   }
 
+  const relsOf = (ix, line) => line.relationships.map(id => ix.R.get(id));
+  const boxName = (ix, e) => (e.boundary ? ix.B.get(e.boundary).label : null);
+
+  /* What selecting a line highlights (R-014, R-015): the boxes holding the two entities of each
+   * relationship on it that crosses a boundary, and a ring or submodel standing for a far end.
+   * A line whose relationships all stay inside one box highlights nothing. */
+  function highlightFor(ix, line) {
+    const boxes = new Set(), models = new Set();
+    for (const r of relsOf(ix, line)) {
+      if (!r.cross_boundary) continue;
+      for (const eid of [r.source_entity, r.target_entity]) {
+        const b = ix.E.get(eid).boundary;
+        if (b) boxes.add(b);
+      }
+      for (const end of [line.a, line.b]) if (end.kind === "model") models.add(end.key);
+    }
+    return { boxes: [...boxes], models: [...models] };
+  }
+
+  const relText = (ix, r) => ({
+    source: r.source_entity ? ix.E.get(r.source_entity).name : r.source_class,
+    label: r.label || "related to",
+    target: r.target_entity ? ix.E.get(r.target_entity).name : r.target_class,
+  });
+
+  /* Contents of an entity's card (R-013): its domain-model class attributes and its relationships. */
+  function entityCard(ix, eid) {
+    const e = ix.E.get(eid);
+    return {
+      title: e.name,
+      boundary: boxName(ix, e),
+      model: ix.M.get(e.model).name,
+      properties: e.properties.map(p => ({ name: p.name, type: p.type || "" })),
+      relationships: ix.data.relationships.filter(r => r.source_entity === eid || r.target_entity === eid).map(r => relText(ix, r)),
+    };
+  }
+
+  /* Contents of a line's card: every relationship on it, and which boxes it highlights. */
+  function lineCard(ix, line, focus) {
+    const name = end => (end.kind === "entity" ? ix.E.get(end.key).name : ix.M.get(end.key).name);
+    const rels = relsOf(ix, line), crossing = new Set();
+    for (const r of rels) if (r.cross_boundary) for (const eid of [r.source_entity, r.target_entity]) {
+      const e = ix.E.get(eid), b = boxName(ix, e) || "no boundary";
+      crossing.add(!focus || e.model === focus ? b : `${b} (in ${ix.M.get(e.model).name})`);
+    }
+    const first = ix.E.get(rels[0].source_entity);
+    return {
+      title: `${name(line.a)} ↔ ${name(line.b)}`,
+      relationships: rels.map(r => relText(ix, r)),
+      crossing: [...crossing],
+      sameBoundary: crossing.size ? null : boxName(ix, first) || "no boundary",
+    };
+  }
+
   const api = { PALETTE, index, interior, levelBubbles, sceneFor, levelScene, treeRows, ancestors,
-                targetFor, ringsFor, focusBubbles, focusScene };
+                targetFor, ringsFor, focusBubbles, focusScene, highlightFor, entityCard, lineCard };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.MapScene = api;
 })(typeof window !== "undefined" ? window : globalThis);
@@ -277,7 +345,7 @@
   const svg = document.getElementById("svg");
   // One selection shared by the tree and the relationship view (DD-007). The selected model is the
   // focused one: it is drawn large in the centre with rings for its related models (DD-011).
-  const state = { level: 0, selected: null };
+  const state = { level: 0, selected: null, entity: null, line: null };
   const REDUCED = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   let current = [];   // bubbles last drawn: {model, x, y, r, role}
   let anim = null;
@@ -302,6 +370,9 @@
   const endName = end => (end.kind === "entity" ? IX.E.get(end.key).name : IX.M.get(end.key).name);
 
   function render(scene) {
+    const lineSel = state.line && scene.lines.find(l => l.key === state.line);
+    const hl = lineSel ? MapScene.highlightFor(IX, lineSel) : { boxes: [], models: [] };
+    const hlBoxes = new Set(hl.boxes), hlModels = new Set(hl.models);
     svg.replaceChildren();
     const defs = el("defs", {}, svg);
     const sh = el("filter", { id: "sh", x: "-20%", y: "-20%", width: "140%", height: "140%" }, defs);
@@ -319,7 +390,9 @@
         g.addEventListener("click", () => select(b.model));
         el("title", {}, g, `${b.name}: click to explore`);
       }
-      el("circle", { cx: b.x, cy: b.y, r: b.r, fill: "#fff", stroke: "#8E9BFF", "stroke-width": sel ? 4 : 2.5, filter: "url(#sh)" }, g);
+      const on = hlModels.has(b.model);
+      el("circle", { cx: b.x, cy: b.y, r: b.r, fill: "#fff", stroke: on ? "#FF6B8B" : "#8E9BFF", "stroke-width": sel || on ? 4 : 2.5,
+                     filter: "url(#sh)", "data-highlight": on ? "true" : null }, g);
       if (b.big) {
         el("text", { x: b.x, y: b.y - b.r * 0.78, "text-anchor": "middle", "font-size": 18, "font-weight": 800, fill: "#2B2F4A" }, g, b.name);
         el("text", { x: b.x, y: b.y - b.r * 0.78 + 18, "text-anchor": "middle", "font-size": 11, "font-weight": 700, fill: "#8E9BFF" }, g, `Level ${b.level}`);
@@ -330,26 +403,35 @@
     }
     for (const x of scene.boxes) {
       const g = gBubbles.querySelector(`[data-model="${CSS.escape(x.model)}"]`);
-      el("rect", { x: x.x, y: x.y, width: x.w, height: x.h, rx: Math.min(18, x.w / 6), fill: x.color[0], stroke: x.color[1],
-                   "stroke-width": 1.6, "data-box": x.id }, g);
+      const on = hlBoxes.has(x.id);
+      el("rect", { x: x.x, y: x.y, width: x.w, height: x.h, rx: Math.min(18, x.w / 6), fill: x.color[0], stroke: on ? "#FF6B8B" : x.color[1],
+                   "stroke-width": on ? 4.5 : 1.6, "data-box": x.id, "data-highlight": on ? "true" : null }, g);
       if (x.labelled) el("text", { x: x.x + 10, y: x.y + 17, "font-size": 12, "font-weight": 800, fill: x.color[1] }, g, fit(x.label, x.w - 16));
     }
     for (const ln of scene.lines) {
-      const n = ln.relationships.length, d = pathD(ln.from, ln.to, 40);
-      const g = el("g", { "data-line": ln.key }, gLines);
-      el("path", { d, fill: "none", stroke: "#7A85B8", "stroke-width": 2.2 + Math.min(2, (n - 1) * 0.8), "stroke-linecap": "round" }, g);
-      el("title", {}, g, `${endName(ln.a)} ↔ ${endName(ln.b)}: ${n} relationship${n > 1 ? "s" : ""}`);
+      if (Math.hypot(ln.from.x - ln.to.x, ln.from.y - ln.to.y) < 1) continue;
+      const n = ln.relationships.length, d = pathD(ln.from, ln.to, 40), sel = state.line === ln.key;
+      const g = el("g", { "data-line": ln.key, "data-selected": sel ? "true" : null, style: "cursor:pointer" }, gLines);
+      el("path", { d, fill: "none", stroke: sel ? "#FF6B8B" : "#7A85B8", "stroke-width": sel ? 4 : 2.2 + Math.min(2, (n - 1) * 0.8),
+                   "stroke-linecap": "round", opacity: scene.focus || sel ? 1 : 0.6 }, g);
+      el("path", { d, fill: "none", stroke: "transparent", "stroke-width": 14 }, g);  // easier to hit
+      el("title", {}, g, `${endName(ln.a)} ↔ ${endName(ln.b)}: ${n} relationship${n > 1 ? "s" : ""}, click for details`);
+      g.addEventListener("click", ev => { ev.stopPropagation(); pickLine(ln); });
     }
     for (const e of scene.entities) {
-      const stroke = e.color ? e.color[1] : "#B4BAE0";
-      const g = el("g", { "data-entity": e.id }, gItems);
+      const stroke = e.color ? e.color[1] : "#B4BAE0", sel = state.entity === e.id;
+      const pickable = !e.dot && e.model === scene.focus;
+      const g = el("g", { "data-entity": e.id, "data-selected": sel ? "true" : null, style: pickable ? "cursor:pointer" : null,
+                          "pointer-events": e.dot ? "none" : null }, gItems);
       if (e.dot) {
         el("circle", { cx: e.x, cy: e.y, r: e.dotR, fill: stroke }, g);
       } else {
-        el("rect", { x: e.x - e.w / 2, y: e.y - e.h / 2, width: e.w, height: e.h, rx: e.h / 2, fill: "#fff", stroke, "stroke-width": 1.8 }, g);
+        el("rect", { x: e.x - e.w / 2, y: e.y - e.h / 2, width: e.w, height: e.h, rx: e.h / 2, fill: "#fff",
+                     stroke: sel ? "#FF6B8B" : stroke, "stroke-width": sel ? 3.5 : 1.8 }, g);
         el("text", { x: e.x, y: e.y + 4, "text-anchor": "middle", "font-size": 12, "font-weight": 700, fill: "#2B2F4A" }, g, fit(e.name, e.w - 10));
       }
-      el("title", {}, g, e.name);
+      el("title", {}, g, pickable ? `${e.name}: click to see its properties` : e.name);
+      if (pickable) g.addEventListener("click", ev => { ev.stopPropagation(); pickEntity(e.id); });
     }
     for (const s of scene.submodels) {
       const g = el("g", { "data-submodel": s.model, style: "cursor:pointer" }, gItems);
@@ -401,6 +483,44 @@
     }
   }
 
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const relRow = r => `<div class="rel">${esc(r.source)} — ${esc(r.label)} → ${esc(r.target)}</div>`;
+  function showCard(html) { document.getElementById("cardBody").innerHTML = html; document.getElementById("card").classList.add("show"); }
+  function hideCard() { document.getElementById("card").classList.remove("show"); }
+
+  function pickEntity(eid) {
+    const c = MapScene.entityCard(IX, eid);
+    state.entity = eid; state.line = null;
+    let h = `<div class="title">${esc(c.title)}</div><div class="sub">${esc(c.boundary || "Outside any boundary")} · ${esc(c.model)}</div><h2>Properties</h2>`;
+    h += c.properties.length
+      ? "<table>" + c.properties.map(p => `<tr><td>${esc(p.name)}</td><td class="t">${esc(p.type)}</td></tr>`).join("") + "</table>"
+      : `<div class="empty">No properties recorded yet.</div>`;
+    if (c.relationships.length) h += "<h2>Relationships</h2>" + c.relationships.map(relRow).join("");
+    showCard(h);
+    redraw();
+  }
+
+  function pickLine(line) {
+    const c = MapScene.lineCard(IX, line, state.selected);
+    state.line = line.key; state.entity = null;
+    const n = c.relationships.length;
+    let h = `<div class="title">${esc(c.title)}</div><div class="sub">${n} relationship${n > 1 ? "s" : ""}</div>` + c.relationships.map(relRow).join("");
+    h += c.crossing.length
+      ? `<div class="rel" style="margin-top:8px">Crosses boundaries: ${c.crossing.map(b => `<b>${esc(b)}</b>`).join(" and ")} ${c.crossing.length > 1 ? "are" : "is"} highlighted.</div>`
+      : `<div class="rel" style="margin-top:8px">Both ends are in <b>${esc(c.sameBoundary)}</b>, so no boundary is highlighted.</div>`;
+    showCard(h);
+    redraw();
+  }
+
+  function clearPick() { state.entity = state.line = null; hideCard(); }
+  function redraw() { if (!anim) draw(window.__orgModelMap.scene); updateHint(); }
+  function updateHint() {
+    const f = state.selected;
+    document.getElementById("hint").textContent = !f ? `Level ${state.level} · click a model to explore, or a line for its details`
+      : state.entity || state.line ? "Esc or click empty space to clear the selection"
+      : `${IX.M.get(f).name} · click an entity, a line or a ring · Esc for the level overview`;
+  }
+
   const size = () => ({ w: Math.max(320, svg.clientWidth || 800), h: Math.max(320, svg.clientHeight || 600) });
 
   /* Move the bubbles to their places for the current state with a short spring (T08: springy zoom).
@@ -413,9 +533,7 @@
     const final = MapScene.sceneFor(IX, target, focus);
     window.__orgModelMap.scene = final;
     renderLevels();
-    document.getElementById("hint").textContent = focus
-      ? `${IX.M.get(focus).name} · Level ${IX.M.get(focus).level} · click a ring or submodel to move on · Esc for the level overview`
-      : `Level ${state.level} · click a model to explore`;
+    updateHint();
     const was = new Map(current.map(b => [b.model, b]));
     const icons = new Map(((window.__orgModelMap.drawn || {}).submodels || []).map(s => [s.model, s]));
     const from = target.map(t => was.get(t.model) || icons.get(t.model) || { x: t.x, y: t.y, r: 0 });
@@ -442,6 +560,7 @@
    * the relationship view moves it to the centre. */
   function select(mid) {
     if (state.selected === mid) return;
+    clearPick();
     state.selected = mid;
     state.level = IX.M.get(mid).level;
     for (const a of MapScene.ancestors(IX, mid).slice(1)) open.add(a);
@@ -455,16 +574,22 @@
   function goLevel(level) {
     const lv = DATA.levels.find(l => l.level === level);
     if (lv && lv.models.length === 1) return select(lv.models[0]);
+    clearPick();
     state.selected = null;
     state.level = level;
     renderTree();
     show();
   }
 
-  window.__orgModelMap = { data: DATA, state, select, goLevel, showLevel: goLevel, scene: null, drawn: null };
+  window.__orgModelMap = { data: DATA, state, select, goLevel, showLevel: goLevel, pickEntity, scene: null, drawn: null };
+  // entity, line and submodel clicks stop here; any other click clears the card
+  svg.addEventListener("click", () => { if (state.entity || state.line) { clearPick(); redraw(); } });
+  document.getElementById("cardClose").onclick = () => { clearPick(); redraw(); };
   window.addEventListener("resize", show);
   document.addEventListener("keydown", ev => {
-    if (ev.key === "Escape" && state.selected) goLevel(IX.M.get(state.selected).level);
+    if (ev.key !== "Escape") return;
+    if (state.entity || state.line) { clearPick(); redraw(); }
+    else if (state.selected) goLevel(IX.M.get(state.selected).level);
   });
   document.getElementById("treeRoot").setAttribute("role", "tree");
   renderTree();

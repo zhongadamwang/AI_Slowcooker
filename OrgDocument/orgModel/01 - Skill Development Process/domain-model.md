@@ -254,6 +254,10 @@ classDiagram
         +rollback()
     }
 
+    class OrgModel:::entity {
+        +root_folder: String
+    }
+
     class ProcessNode:::entity {
         +node_id: String
         +name: String
@@ -365,6 +369,7 @@ classDiagram
     HierarchyManagementSkill --> HierarchyMetadata : manages
     HierarchyManagementSkill --> ProcessNode : creates
     HierarchyMetadata --> ProcessNode : contains
+    HierarchyMetadata --> OrgModel : describes
     ProcessNode --> ProcessNode : parent_of
     EDPSComplianceChecker --|> AIAgentSkill : extends
     EDPSComplianceChecker --> BoundaryValidator : delegates_group_a_to
@@ -570,6 +575,10 @@ classDiagram
 - **Hierarchy Statistics**: Aggregated counts — `decomposed_count`, `boundary_count`, `nodes_by_level`, `scale_management` with advisory/critical warnings
 - **File**: `hierarchy-metadata.json` co-located at hierarchy root; updated after every decomposition and rollback
 
+### OrgModel
+- **Root Folder**: Folder that holds the organisation's process models (`OrgDocument/orgModel`)
+- **Described by**: HierarchyMetadata, which records the structure of each process hierarchy in it
+
 ### ProcessNode
 - **Node ID**: Unique identifier within hierarchy
 - **Name**: Process name (PascalCase; acronym-expanded)
@@ -605,6 +614,7 @@ classDiagram
 - BoundaryValidator **enforces** decomposition rules: only control-type participants may generate sub-process diagrams
 - HierarchyManagementSkill **manages** HierarchyMetadata and **creates** ProcessNodes during decomposition
 - HierarchyMetadata **contains** ProcessNode objects forming the complete process hierarchy tree
+- HierarchyMetadata **describes** the OrgModel whose process hierarchies it records
 - ProcessNode **is parent of** child ProcessNodes through hierarchical decomposition
 - EDPSComplianceChecker **delegates Group A** to BoundaryValidator (diagram-generatecollaboration) and **delegates Group B structural rules** to HierarchyValidator
 - HierarchyValidator **validates structural integrity** of process hierarchies across 14 rules in three groups

@@ -1,7 +1,7 @@
 {
   "format": "org-model-map",
   "format_version": "2.0",
-  "generated_at": "2026-12-11T06:29:27Z",
+  "generated_at": "2026-12-11T19:00:29Z",
   "sources": [
     {
       "path": "OrgDocument/orgModel/01 - Skill Development Process/domain-model.md",
@@ -364,9 +364,16 @@
       "boundary": "skill-development-process#Change Management Pipeline",
       "name": "Org Model",
       "participant": "OrgModel",
-      "class": null,
-      "class_source": null,
-      "properties": [],
+      "class": "OrgModel",
+      "class_source": "OrgDocument/orgModel/01 - Skill Development Process/domain-model.md",
+      "properties": [
+        {
+          "name": "root_folder",
+          "type": "String",
+          "visibility": "public",
+          "description": null
+        }
+      ],
       "operations": []
     },
     {
@@ -523,6 +530,20 @@
       "cross_model": false
     },
     {
+      "id": "skill-development-process:HierarchyMetadata->OrgModel:1",
+      "model": "skill-development-process",
+      "kind": "association",
+      "label": "describes",
+      "source_class": "HierarchyMetadata",
+      "target_class": "OrgModel",
+      "source_cardinality": null,
+      "target_cardinality": null,
+      "source_entity": "skill-development-process/MetadataStore",
+      "target_entity": "skill-development-process/OrgModel",
+      "cross_boundary": true,
+      "cross_model": false
+    },
+    {
       "id": "skill-development-process:HierarchyMetadata->ProcessNode:1",
       "model": "skill-development-process",
       "kind": "association",
@@ -556,7 +577,6 @@
     "skill-development-process/Registry: no domain-model class named 'Registry' in its model or any ancestor model",
     "skill-development-process/Context: no domain-model class named 'Context' in its model or any ancestor model",
     "skill-development-process/Analysis: no domain-model class named 'Analysis' in its model or any ancestor model",
-    "skill-development-process/OrgModel: no domain-model class named 'OrgModel' in its model or any ancestor model",
     "skill-development-process/TaskFiles: no domain-model class named 'TaskFiles' in its model or any ancestor model",
     "skill-development-process/Issues: no domain-model class named 'Issues' in its model or any ancestor model",
     "skill-development-process/DiagramOut: no domain-model class named 'DiagramOut' in its model or any ancestor model",

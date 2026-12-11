@@ -68,7 +68,7 @@ Make updates a routine step, validate against the real orgModel, and document th
 | M2 Metadata foundation ready | 2026-12-29 | 13.1 | T02, T03, T04, T05 | Reached 2026-12-10 |
 | M3 Map design approved | 2027-01-05 | 18.77 | T06, T08 ; M1, M2 | Reached 2026-12-11 |
 | M4 Map data available | 2027-01-11 | 22.1 | T07 ; M2, M3 | Reached 2026-12-11 |
-| M5 Map explorable end to end | 2027-01-28 | 35.66 | T09, T10, T11, T12 ; M3, M4 | Not reached |
+| M5 Map explorable end to end | 2027-01-28 | 35.66 | T09, T10, T11, T12 ; M3, M4 | Reached 2026-12-11 |
 | M6 Release | 2027-02-09 | 43.38 | T13, T14, T15, T16 ; M2, M4, M5 | Not reached |
 
 Review points for the project owner: **M1** (confirm answers to OQ-2 to OQ-5), **M3** (approve the mockup), **M6** (accept the validation report). Criteria are in [milestone-plan.md](artifacts/Analysis/milestone-plan.md).
@@ -111,3 +111,5 @@ Review points for the project owner: **M1** (confirm answers to OQ-2 to OQ-5), *
 - 2026-12-11: T10 completed: the map page (single HTML file built by org-model-map's build_map_page.py) draws every level's bubbles, boxes, entities, submodels and lines.
 - 2026-12-11: T09 completed: the model tree beside the relationship view, sharing one selection with it (DD-007).
 - 2026-12-11: T11 completed: selecting a model focuses it with named rings for its parent, siblings and related branches (DD-011); navigation by ring, submodel, tree, level tab and Esc.
+- 2026-12-11: T12 completed: entity cards with their class attributes; selecting a line lists its relationships and highlights exactly the boxes it crosses.
+- 2026-12-11: M5 reached (planned 2027-01-28). At the owner's request the real orgModel got an example relationship between two business entities in different boxes (HierarchyMetadata --> OrgModel in process 01's domain model), so highlighting was checked on real data.

@@ -304,6 +304,94 @@ class FocusTest(FocusChecks, unittest.TestCase):
         self.check_focus(real, focus_scenes(real))
 
 
+PICK_JS = """
+const S = require(process.argv[1]);
+const data = JSON.parse(require("fs").readFileSync(0, "utf8"));
+const ix = S.index(data);
+const cards = {};
+for (const e of data.entities) cards[e.id] = S.entityCard(ix, e.id);
+const lines = [];
+const scenes = data.models.map(m => S.focusScene(ix, m.id, 1000, 700))
+  .concat(data.levels.map(l => S.levelScene(ix, l.level, 1000, 700)));
+for (const sc of scenes) for (const ln of sc.lines)
+  lines.push({ focus: sc.focus, line: ln, hl: S.highlightFor(ix, ln), card: S.lineCard(ix, ln, sc.focus),
+               boxes: sc.boxes.map(b => b.id) });
+process.stdout.write(JSON.stringify({ cards, lines }));
+"""
+
+
+def picks(doc):
+    res = subprocess.run([NODE, "-e", PICK_JS, str(ASSETS / "map-scene.js")], input=json.dumps(doc),
+                         capture_output=True, text=True, check=True)
+    return json.loads(res.stdout)
+
+
+class PickChecks:
+    """T12: entity properties (criterion 1) and cross-boundary highlighting (criteria 3 and 4)."""
+
+    def check_picks(self, doc):
+        from build_map_data import parse_class_diagrams
+        out = picks(doc)
+        E = {e["id"]: e for e in doc["entities"]}
+        R = {r["id"]: r for r in doc["relationships"]}
+        from_file = 0
+        for eid, card in out["cards"].items():
+            e = E[eid]
+            self.assertEqual(card["properties"], [{"name": p["name"], "type": p["type"] or ""} for p in e["properties"]])
+            src = REPO_ROOT / e["class_source"] if e["class_source"] else None
+            if src and src.is_file():  # independent of the builder: read the class from the domain model
+                classes, _, _ = parse_class_diagrams(src.read_text(encoding="utf-8"))
+                self.assertEqual([p["name"] for p in card["properties"]], [p["name"] for p in classes[e["class"]]["properties"]])
+                from_file += 1
+            elif not e["class"]:
+                self.assertEqual(card["properties"], [])
+        for item in out["lines"]:
+            ln, hl = item["line"], item["hl"]
+            rels = [R[x] for x in ln["relationships"]]
+            crossing = [r for r in rels if r["cross_boundary"]]
+            want = {E[x]["boundary"] for r in crossing for x in (r["source_entity"], r["target_entity"]) if E[x]["boundary"]}
+            self.assertEqual(set(hl["boxes"]), want, ln["key"])
+            if not crossing:
+                self.assertEqual(hl, {"boxes": [], "models": []})
+                self.assertIsNotNone(item["card"]["sameBoundary"])
+            else:
+                self.assertTrue(item["card"]["crossing"])
+                ends = {e["key"] for e in (ln["a"], ln["b"]) if e["kind"] == "model"}
+                self.assertEqual(set(hl["models"]), ends)
+                for b in hl["boxes"]:  # a highlighted box is drawn, or the ring holding it is highlighted
+                    self.assertTrue(b in item["boxes"] or hl["models"], b)
+            self.assertEqual(len(item["card"]["relationships"]), len(rels))
+        return out, from_file
+
+
+@unittest.skipUnless(NODE, "Node.js is not installed")
+class PickTest(PickChecks, unittest.TestCase):
+    def test_sample(self):
+        if not SAMPLE.is_file():
+            self.skipTest("PRJ-08 sample data not present")
+        out, _ = self.check_picks(json.loads(SAMPLE.read_text(encoding="utf-8")))
+        card = out["cards"]["order-fulfilment/Discount"]
+        self.assertEqual(card["properties"], [{"name": "percent", "type": "Decimal"}, {"name": "valid_until", "type": "Date"}])
+        pricing = {i["line"]["key"]: i["hl"] for i in out["lines"] if i["focus"] == "order-fulfilment/Pricing"}
+        self.assertEqual(sorted(pricing["entity:order-fulfilment/Discount|model:order-fulfilment/Warehouse"]["boxes"]),
+                         ["order-fulfilment/Pricing#Price Rules", "order-fulfilment/Warehouse#Dispatch"])
+        self.assertEqual(pricing["entity:order-fulfilment/Discount|entity:order-fulfilment/Rules"]["boxes"], [])
+
+    def test_fixture_and_real(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = make_orgmodel(tmp)
+            doc, _ = build(root, repo_root=tmp, now="x")
+            global REPO_ROOT
+            saved, REPO_ROOT = REPO_ROOT, Path(tmp)
+            try:
+                _, n_fixture = self.check_picks(doc)
+            finally:
+                REPO_ROOT = saved
+        real, _ = build(REPO_ROOT / "OrgDocument/orgModel", repo_root=REPO_ROOT)
+        _, n_real = self.check_picks(real)
+        self.assertGreaterEqual(n_real, 2)  # Hierarchy Metadata and Assessment Report
+
+
 class PageTest(unittest.TestCase):
     def test_page_embeds_data_and_scripts(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -318,6 +406,7 @@ class PageTest(unittest.TestCase):
         self.assertIn("showLevel", html)
         self.assertIn("treeRows", html)
         self.assertIn("focusScene", html)
+        self.assertIn("highlightFor", html)
         self.assertNotRegex(html, r'<(script|link)[^>]+(src|href)=')  # self-contained
 
     def test_cli_rejects_invalid_data(self):

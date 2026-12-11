@@ -7,7 +7,7 @@
   "created": "2026-12-09",
   "last_updated": "2026-12-11",
   "status": "In Progress",
-  "version": "1.0.14",
+  "version": "1.0.16",
   "evolution_history": [
     {
       "version": "1.0.0",
@@ -99,6 +99,18 @@
       "version": "1.0.14",
       "date": "2026-12-11",
       "change": "T11 completed: focused-model view with named rings (DD-011), springy move, ring/submodel/bubble/tree navigation, Esc and level tabs; focus tests",
+      "changed_by": "project-planning-tracking"
+    },
+    {
+      "version": "1.0.15",
+      "date": "2026-12-11",
+      "change": "T12 completed: entity property cards, selectable lines with cards, cross-boundary highlighting of exactly the two boxes; tests",
+      "changed_by": "project-planning-tracking"
+    },
+    {
+      "version": "1.0.16",
+      "date": "2026-12-11",
+      "change": "M5 reached: example relationship HierarchyMetadata --> OrgModel added to orgModel 01 domain model at the owner's request; cross-boundary highlighting checked on real data",
       "changed_by": "project-planning-tracking"
     }
   ],
