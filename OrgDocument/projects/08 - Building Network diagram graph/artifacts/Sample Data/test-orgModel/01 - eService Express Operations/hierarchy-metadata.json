@@ -1,0 +1,354 @@
+{
+  "schema_version": "1.2",
+  "root_process": {
+    "id": "eservice-express-operations",
+    "name": "eService Express Operations",
+    "folder": ".",
+    "level": 0
+  },
+  "generated_at": "2026-11-19T16:23:25Z",
+  "last_updated": "2026-11-19T18:03:09Z",
+  "complexity_thresholds": {
+    "level_0_max_interactions": 7,
+    "level_n_max_interactions": 12,
+    "decomposition_candidate_min_interactions": 5
+  },
+  "nodes": {
+    "Supervisor": {
+      "id": "Supervisor",
+      "label": "Job Supervisor",
+      "type": "actor",
+      "level": 0,
+      "status": "leaf",
+      "folder": null,
+      "parent_id": null,
+      "children": [],
+      "source_diagram": "collaboration.md",
+      "decomposition_link": null,
+      "complexity_metrics": null
+    },
+    "FieldOperator": {
+      "id": "FieldOperator",
+      "label": "Field Operator (or authorized Job Supervisor)",
+      "type": "actor",
+      "level": 0,
+      "status": "leaf",
+      "folder": null,
+      "parent_id": null,
+      "children": [],
+      "source_diagram": "collaboration.md",
+      "decomposition_link": null,
+      "complexity_metrics": null
+    },
+    "PasonNOV": {
+      "id": "PasonNOV",
+      "label": "Pason / NOV",
+      "type": "actor",
+      "level": 0,
+      "status": "leaf",
+      "folder": null,
+      "parent_id": null,
+      "children": [],
+      "source_diagram": "collaboration.md",
+      "decomposition_link": null,
+      "complexity_metrics": null
+    },
+    "eServiceUI": {
+      "id": "eServiceUI",
+      "label": "eService Express UI",
+      "type": "boundary",
+      "level": 0,
+      "status": "leaf",
+      "folder": null,
+      "parent_id": null,
+      "children": [],
+      "source_diagram": "collaboration.md",
+      "decomposition_link": null,
+      "complexity_metrics": null
+    },
+    "RecipeWorkflow": {
+      "id": "RecipeWorkflow",
+      "label": "Recipe Package Workflow",
+      "type": "control",
+      "level": 0,
+      "status": "decomposed",
+      "folder": "01-RecipeWorkflowBoundary",
+      "parent_id": null,
+      "children": [
+        "RecipeWF",
+        "SCMDC",
+        "WorkflowAPI",
+        "PackageCoord",
+        "PackageReview",
+        "RevisionLock",
+        "SCMDCAdapter",
+        "PackageData"
+      ],
+      "source_diagram": "collaboration.md",
+      "decomposition_link": "01-RecipeWorkflowBoundary/collaboration.md",
+      "complexity_metrics": {
+        "interaction_count": 17,
+        "participant_count": 11,
+        "nesting_depth": 1,
+        "complexity_warning": "critical",
+        "decomposition_candidates": [
+          "RecipeWorkflow"
+        ]
+      }
+    },
+    "RecipeWF": {
+      "id": "RecipeWF",
+      "label": "Recipe Package Workflow",
+      "type": "actor",
+      "level": 1,
+      "status": "leaf",
+      "folder": null,
+      "parent_id": "RecipeWorkflow",
+      "children": [],
+      "source_diagram": "01-RecipeWorkflowBoundary/collaboration.md",
+      "decomposition_link": null,
+      "complexity_metrics": null
+    },
+    "SCMDC": {
+      "id": "SCMDC",
+      "label": "SCMDC Interface",
+      "type": "actor",
+      "level": 1,
+      "status": "leaf",
+      "folder": null,
+      "parent_id": "RecipeWorkflow",
+      "children": [],
+      "source_diagram": "01-RecipeWorkflowBoundary/collaboration.md",
+      "decomposition_link": null,
+      "complexity_metrics": null
+    },
+    "WorkflowAPI": {
+      "id": "WorkflowAPI",
+      "label": "Recipe Workflow API",
+      "type": "boundary",
+      "level": 1,
+      "status": "leaf",
+      "folder": null,
+      "parent_id": "RecipeWorkflow",
+      "children": [],
+      "source_diagram": "01-RecipeWorkflowBoundary/collaboration.md",
+      "decomposition_link": null,
+      "complexity_metrics": null
+    },
+    "PackageCoord": {
+      "id": "PackageCoord",
+      "label": "Package Coordinator",
+      "type": "control",
+      "level": 1,
+      "status": "available",
+      "folder": null,
+      "parent_id": "RecipeWorkflow",
+      "children": [],
+      "source_diagram": "01-RecipeWorkflowBoundary/collaboration.md",
+      "decomposition_link": null,
+      "complexity_metrics": {
+        "interaction_count": 13,
+        "participant_count": 8,
+        "nesting_depth": 1,
+        "complexity_warning": "critical",
+        "decomposition_candidates": [
+          "PackageCoord"
+        ]
+      }
+    },
+    "PackageReview": {
+      "id": "PackageReview",
+      "label": "Package Review",
+      "type": "control",
+      "level": 1,
+      "status": "available",
+      "folder": null,
+      "parent_id": "RecipeWorkflow",
+      "children": [],
+      "source_diagram": "01-RecipeWorkflowBoundary/collaboration.md",
+      "decomposition_link": null,
+      "complexity_metrics": {
+        "interaction_count": 13,
+        "participant_count": 8,
+        "nesting_depth": 1,
+        "complexity_warning": "critical",
+        "decomposition_candidates": [
+          "PackageCoord"
+        ]
+      }
+    },
+    "RevisionLock": {
+      "id": "RevisionLock",
+      "label": "Revision Lock",
+      "type": "control",
+      "level": 1,
+      "status": "available",
+      "folder": null,
+      "parent_id": "RecipeWorkflow",
+      "children": [],
+      "source_diagram": "01-RecipeWorkflowBoundary/collaboration.md",
+      "decomposition_link": null,
+      "complexity_metrics": {
+        "interaction_count": 13,
+        "participant_count": 8,
+        "nesting_depth": 1,
+        "complexity_warning": "critical",
+        "decomposition_candidates": [
+          "PackageCoord"
+        ]
+      }
+    },
+    "SCMDCAdapter": {
+      "id": "SCMDCAdapter",
+      "label": "SCMDC Adapter",
+      "type": "control",
+      "level": 1,
+      "status": "available",
+      "folder": null,
+      "parent_id": "RecipeWorkflow",
+      "children": [],
+      "source_diagram": "01-RecipeWorkflowBoundary/collaboration.md",
+      "decomposition_link": null,
+      "complexity_metrics": {
+        "interaction_count": 13,
+        "participant_count": 8,
+        "nesting_depth": 1,
+        "complexity_warning": "critical",
+        "decomposition_candidates": [
+          "PackageCoord"
+        ]
+      }
+    },
+    "PackageData": {
+      "id": "PackageData",
+      "label": "Job and Package Data",
+      "type": "entity",
+      "level": 1,
+      "status": "leaf",
+      "folder": null,
+      "parent_id": "RecipeWorkflow",
+      "children": [],
+      "source_diagram": "01-RecipeWorkflowBoundary/collaboration.md",
+      "decomposition_link": null,
+      "complexity_metrics": null
+    },
+    "JobRecord": {
+      "id": "JobRecord",
+      "label": "Job Record",
+      "type": "entity",
+      "level": 0,
+      "status": "leaf",
+      "folder": null,
+      "parent_id": null,
+      "children": [],
+      "source_diagram": "collaboration.md",
+      "decomposition_link": null,
+      "complexity_metrics": null
+    },
+    "HMI": {
+      "id": "HMI",
+      "label": "HMI",
+      "type": "boundary",
+      "level": 0,
+      "status": "leaf",
+      "folder": null,
+      "parent_id": null,
+      "children": [],
+      "source_diagram": "collaboration.md",
+      "decomposition_link": null,
+      "complexity_metrics": null
+    },
+    "SCMDCInterface": {
+      "id": "SCMDCInterface",
+      "label": "SCMDC Interface",
+      "type": "boundary",
+      "level": 0,
+      "status": "leaf",
+      "folder": null,
+      "parent_id": null,
+      "children": [],
+      "source_diagram": "collaboration.md",
+      "decomposition_link": null,
+      "complexity_metrics": null
+    },
+    "WITSBox": {
+      "id": "WITSBox",
+      "label": "WITS Box",
+      "type": "boundary",
+      "level": 0,
+      "status": "leaf",
+      "folder": null,
+      "parent_id": null,
+      "children": [],
+      "source_diagram": "collaboration.md",
+      "decomposition_link": null,
+      "complexity_metrics": null
+    },
+    "DataCollector": {
+      "id": "DataCollector",
+      "label": "Data Collector",
+      "type": "control",
+      "level": 0,
+      "status": "available",
+      "folder": null,
+      "parent_id": null,
+      "children": [],
+      "source_diagram": "collaboration.md",
+      "decomposition_link": null,
+      "complexity_metrics": {
+        "interaction_count": 17,
+        "participant_count": 11,
+        "nesting_depth": 1,
+        "complexity_warning": "critical",
+        "decomposition_candidates": [
+          "RecipeWorkflow"
+        ]
+      }
+    },
+    "PLC": {
+      "id": "PLC",
+      "label": "PLC",
+      "type": "entity",
+      "level": 0,
+      "status": "leaf",
+      "folder": null,
+      "parent_id": null,
+      "children": [],
+      "source_diagram": "collaboration.md",
+      "decomposition_link": null,
+      "complexity_metrics": null
+    }
+  },
+  "hierarchy_statistics": {
+    "total_nodes": 19,
+    "max_depth": 1,
+    "leaf_count": 18,
+    "decomposed_count": 1,
+    "available_count": 5,
+    "boundary_count": 5,
+    "nodes_by_level": {
+      "0": 11,
+      "1": 8
+    },
+    "breadth_at_deepest_level": 8,
+    "scale_management": {
+      "critical_warnings": [
+        "RecipeWorkflow",
+        "DataCollector",
+        "PackageCoord",
+        "PackageReview",
+        "RevisionLock",
+        "SCMDCAdapter"
+      ],
+      "advisory_warnings": [],
+      "decomposition_candidates": [
+        "RecipeWorkflow",
+        "PackageCoord"
+      ],
+      "total_interactions_by_level": {
+        "0": 17,
+        "1": 13
+      }
+    }
+  }
+}
