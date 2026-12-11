@@ -188,6 +188,122 @@ class TreeTest(unittest.TestCase):
         self.check(doc)
 
 
+FOCUS_JS = """
+const S = require(process.argv[1]);
+const data = JSON.parse(require("fs").readFileSync(0, "utf8"));
+const ix = S.index(data);
+const out = {};
+for (const m of data.models) out[m.id] = S.focusScene(ix, m.id, 1000, 700);
+process.stdout.write(JSON.stringify(out));
+"""
+
+
+def focus_scenes(doc):
+    res = subprocess.run([NODE, "-e", FOCUS_JS, str(ASSETS / "map-scene.js")], input=json.dumps(doc),
+                         capture_output=True, text=True, check=True)
+    return json.loads(res.stdout)
+
+
+def chain(M, mid):
+    out = []
+    while mid:
+        out.append(mid)
+        mid = M[mid]["parent"]
+    return out
+
+
+def expected_rings(doc, f):
+    """DD-011, computed independently of map-scene.js: {model: role}."""
+    M = {m["id"]: m for m in doc["models"]}
+    E = {e["id"]: e for e in doc["entities"]}
+    rings = {}
+    if M[f]["parent"]:
+        rings[M[f]["parent"]] = "parent"
+        for s in M[M[f]["parent"]]["children"]:
+            if s != f:
+                rings.setdefault(s, "sibling")
+    cf = chain(M, f)
+    for r in doc["relationships"]:
+        ends = [r["source_entity"], r["target_entity"]]
+        if None in ends:
+            continue
+        mine = [E[x]["model"] == f for x in ends]
+        if mine[0] == mine[1]:
+            continue
+        other = E[ends[1] if mine[0] else ends[0]]["model"]
+        cx = chain(M, other)
+        lca = next(m for m in cx if m in cf)
+        if lca == f:
+            continue  # drawn inside, as a submodel
+        if lca == other:
+            rings.setdefault(other, "ancestor")
+        else:
+            rings.setdefault(cx[cx.index(lca) - 1], "branch")
+    return rings
+
+
+class FocusChecks:
+    """T11 criteria 1 and 2 for every model of a data set."""
+
+    def check_focus(self, doc, scenes):
+        M = {m["id"]: m for m in doc["models"]}
+        E = {e["id"]: e for e in doc["entities"]}
+        for f, scene in scenes.items():
+            with self.subTest(focus=f):
+                big = [b for b in scene["bubbles"] if b["role"] == "focus"]
+                self.assertEqual([b["model"] for b in big], [f])
+                rings = {b["model"]: b["role"] for b in scene["bubbles"] if b["role"] != "focus"}
+                self.assertEqual(rings, expected_rings(doc, f))  # and no other model (R-019)
+                for b in scene["bubbles"]:
+                    if b["role"] != "focus":
+                        self.assertLess(b["r"], big[0]["r"] / 3)  # focused enlarged, related shrunk
+                if M[f]["parent"]:
+                    parent = next(b for b in scene["bubbles"] if b["role"] == "parent")
+                    self.assertLess(parent["y"], big[0]["y"])  # parent ring at the top
+                drawn_boxes = {x["id"] for x in scene["boxes"]}
+                for shown in [f, *rings]:
+                    self.assertLessEqual(set(M[shown]["boundaries"]), drawn_boxes)
+                self.assertEqual({s["model"] for s in scene["submodels"] if s["parent"] == f}, set(M[f]["children"]))
+                # every relationship of the focused model's entities is on exactly one line
+                mine = set(M[f]["entities"])
+                want = {r["id"] for r in doc["relationships"]
+                        if r["source_entity"] and r["target_entity"] and r["source_entity"] != r["target_entity"]
+                        and (r["source_entity"] in mine or r["target_entity"] in mine)}
+                got = [rid for ln in scene["lines"] for rid in ln["relationships"]]
+                self.assertEqual(sorted(got), sorted(want))
+                inside = {s["model"] for s in scene["submodels"] if s["parent"] == f}
+                for ln in scene["lines"]:
+                    for end in (ln["a"], ln["b"]):
+                        if end["kind"] == "entity":
+                            self.assertEqual(E[end["key"]]["model"], f)
+                        else:
+                            self.assertIn(end["key"], set(rings) | inside)
+
+
+@unittest.skipUnless(NODE, "Node.js is not installed")
+class FocusTest(FocusChecks, unittest.TestCase):
+    def test_sample_focus(self):
+        if not SAMPLE.is_file():
+            self.skipTest("PRJ-08 sample data not present")
+        doc = json.loads(SAMPLE.read_text(encoding="utf-8"))
+        scenes = focus_scenes(doc)
+        self.check_focus(doc, scenes)
+        roles = {b["model"]: b["role"] for b in scenes["order-fulfilment/Pricing"]["bubbles"]}
+        self.assertEqual(roles, {"order-fulfilment/Pricing": "focus", "order-fulfilment/Orders": "parent",
+                                 "order-fulfilment/Warehouse": "branch", "order-fulfilment": "ancestor"})
+        draft = next(ln for ln in scenes["order-fulfilment/Orders"]["lines"]
+                     if ln["key"] == "entity:order-fulfilment/OrderDraft|model:order-fulfilment")
+        self.assertEqual(len(draft["relationships"]), 2)  # one line listing both relationships
+        self.assertEqual([b["role"] for b in scenes["organisation"]["bubbles"]], ["focus"])
+
+    def test_fixture_and_real_focus(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            doc, _ = build(make_orgmodel(tmp), now="x")
+        self.check_focus(doc, focus_scenes(doc))
+        real, _ = build(REPO_ROOT / "OrgDocument/orgModel")
+        self.check_focus(real, focus_scenes(real))
+
+
 class PageTest(unittest.TestCase):
     def test_page_embeds_data_and_scripts(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -201,6 +317,7 @@ class PageTest(unittest.TestCase):
         self.assertIn("levelScene", html)
         self.assertIn("showLevel", html)
         self.assertIn("treeRows", html)
+        self.assertIn("focusScene", html)
         self.assertNotRegex(html, r'<(script|link)[^>]+(src|href)=')  # self-contained
 
     def test_cli_rejects_invalid_data(self):

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T18:33:59Z",
+  "generated_at": "2026-12-11T18:38:29Z",
   "suite_passed": true,
   "passed": 99,
   "total": 99,
@@ -442,7 +442,7 @@
     {
       "check": "tests: edps-workflow-orchestrator/scripts/test_run_gate.py",
       "passed": true,
-      "detail": "Ran 30 tests in 0.025s | OK"
+      "detail": "Ran 30 tests in 0.029s | OK"
     },
     {
       "check": "tests: github-issue-sync-status/test_task_formats.py",
@@ -452,7 +452,7 @@
     {
       "check": "tests: hierarchy-management/scripts/test_build_metadata.py",
       "passed": true,
-      "detail": "Ran 11 tests in 0.016s | OK"
+      "detail": "Ran 11 tests in 0.017s | OK"
     },
     {
       "check": "tests: hierarchy-management/scripts/test_metadata_schema.py",
@@ -472,7 +472,7 @@
     {
       "check": "tests: model-validatealignment/scripts/test_alignment_loader.py",
       "passed": true,
-      "detail": "Ran 25 tests in 0.121s | OK"
+      "detail": "Ran 25 tests in 0.128s | OK"
     },
     {
       "check": "tests: model-validatealignment/scripts/test_alignment_report.py",
@@ -482,12 +482,12 @@
     {
       "check": "tests: org-model-map/scripts/test_build_map_data.py",
       "passed": true,
-      "detail": "Ran 14 tests in 0.018s | OK"
+      "detail": "Ran 14 tests in 0.015s | OK"
     },
     {
       "check": "tests: org-model-map/scripts/test_map_page.py",
       "passed": true,
-      "detail": "Ran 9 tests in 0.133s | OK"
+      "detail": "Ran 11 tests in 0.195s | OK"
     },
     {
       "check": "tests: screen-generatemockup/scripts/test_prototype_contract.py",

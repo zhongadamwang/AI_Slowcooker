@@ -5,8 +5,12 @@
   const IX = MapScene.index(DATA);
   const NS = "http://www.w3.org/2000/svg";
   const svg = document.getElementById("svg");
-  // One selection shared by the tree and the relationship view (DD-007).
+  // One selection shared by the tree and the relationship view (DD-007). The selected model is the
+  // focused one: it is drawn large in the centre with rings for its related models (DD-011).
   const state = { level: 0, selected: null };
+  const REDUCED = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let current = [];   // bubbles last drawn: {model, x, y, r, role}
+  let anim = null;
   const open = new Set(DATA.models.map(m => m.id));  // tree rows whose submodels are shown
 
   function el(tag, attrs, parent, text) {
@@ -35,16 +39,23 @@
     const gBubbles = el("g", { "data-layer": "bubbles" }, svg), gLines = el("g", { "data-layer": "lines" }, svg),
           gItems = el("g", { "data-layer": "items" }, svg);
 
-    for (const b of scene.bubbles) {
+    // large bubbles first, so rings sit on top of the focused bubble's rim
+    for (const b of [...scene.bubbles].sort((p, q) => q.r - p.r)) {
+      if (b.r < 1) continue;
       const sel = b.model === state.selected;
-      const g = el("g", { "data-model": b.model, "data-selected": sel ? "true" : null, style: "cursor:pointer" }, gBubbles);
-      g.addEventListener("click", () => select(b.model));
-      el("circle", { cx: b.x, cy: b.y, r: b.r, fill: "#fff", stroke: sel ? "#FF6B8B" : "#8E9BFF", "stroke-width": sel ? 4 : 2.5, filter: "url(#sh)" }, g);
+      const g = el("g", { "data-model": b.model, "data-role": b.role, "data-selected": sel ? "true" : null,
+                          style: sel ? null : "cursor:pointer" }, gBubbles);
+      if (!sel) {
+        g.addEventListener("click", () => select(b.model));
+        el("title", {}, g, `${b.name}: click to explore`);
+      }
+      el("circle", { cx: b.x, cy: b.y, r: b.r, fill: "#fff", stroke: "#8E9BFF", "stroke-width": sel ? 4 : 2.5, filter: "url(#sh)" }, g);
       if (b.big) {
         el("text", { x: b.x, y: b.y - b.r * 0.78, "text-anchor": "middle", "font-size": 18, "font-weight": 800, fill: "#2B2F4A" }, g, b.name);
         el("text", { x: b.x, y: b.y - b.r * 0.78 + 18, "text-anchor": "middle", "font-size": 11, "font-weight": 700, fill: "#8E9BFF" }, g, `Level ${b.level}`);
       } else {
-        el("text", { x: b.x, y: b.y + b.r + 16, "text-anchor": "middle", "font-size": 12, "font-weight": 800, fill: "#4A4F78" }, g, fit(b.name, 150));
+        const room = Math.min(150, 2 * Math.min(b.x, size().w - b.x) - 12);  // keep edge labels inside the view
+        el("text", { x: b.x, y: b.y + b.r + 16, "text-anchor": "middle", "font-size": 12, "font-weight": 800, fill: "#4A4F78" }, g, fit(b.name, room));
       }
     }
     for (const x of scene.boxes) {
@@ -78,7 +89,7 @@
         el("text", { x: s.x, y: s.y + 4, "text-anchor": "middle", "font-size": 10, "font-weight": 800, fill: "#8E9BFF" }, g, "L" + s.level);
         el("text", { x: s.x, y: s.y + s.r + 13, "text-anchor": "middle", "font-size": 11, "font-weight": 700, fill: "#5A5F86" }, g, fit(s.name, s.cw));
       }
-      el("title", {}, g, `${s.name} (submodel)`);
+      el("title", {}, g, `${s.name} (submodel): click to dive in`);
     }
   }
 
@@ -89,7 +100,7 @@
       const b = document.createElement("button");
       b.textContent = `Level ${l.level}`;
       b.className = state.level === l.level ? "on" : "";
-      b.onclick = () => showLevel(l.level);
+      b.onclick = () => goLevel(l.level);
       box.appendChild(b);
     }
   }
@@ -120,31 +131,72 @@
     }
   }
 
-  /* Select a model from either view: the tree highlights it (expanding its ancestors) and the
-   * relationship view shows its level with its bubble marked. Focusing it is T11. */
+  const size = () => ({ w: Math.max(320, svg.clientWidth || 800), h: Math.max(320, svg.clientHeight || 600) });
+
+  /* Move the bubbles to their places for the current state with a short spring (T08: springy zoom).
+   * A model that appears grows out of its submodel icon; one that goes away shrinks to nothing. */
+  function show() {
+    const { w, h } = size();
+    svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
+    const focus = state.selected;
+    const target = focus ? MapScene.focusBubbles(IX, focus, w, h) : MapScene.levelBubbles(IX, state.level, w, h);
+    const final = MapScene.sceneFor(IX, target, focus);
+    window.__orgModelMap.scene = final;
+    renderLevels();
+    document.getElementById("hint").textContent = focus
+      ? `${IX.M.get(focus).name} · Level ${IX.M.get(focus).level} · click a ring or submodel to move on · Esc for the level overview`
+      : `Level ${state.level} · click a model to explore`;
+    const was = new Map(current.map(b => [b.model, b]));
+    const icons = new Map(((window.__orgModelMap.drawn || {}).submodels || []).map(s => [s.model, s]));
+    const from = target.map(t => was.get(t.model) || icons.get(t.model) || { x: t.x, y: t.y, r: 0 });
+    const leaving = current.filter(b => !target.some(t => t.model === b.model));
+    current = target;
+    if (REDUCED || !from.length) { draw(final); return; }
+    const t0 = performance.now(), spring = p => (p >= 1 ? 1 : 1 - Math.exp(-6.2 * p) * Math.cos(9.4 * p));
+    const step = now => {
+      if (anim !== step) return;
+      const p = Math.min(1, (now - t0) / 720), e = spring(p);
+      if (p >= 1) { anim = null; draw(final); return; }
+      const mix = (a, b) => a + (b - a) * e;
+      const frame = target.map((t, i) => ({ ...t, x: mix(from[i].x, t.x), y: mix(from[i].y, t.y), r: Math.max(0, mix(from[i].r, t.r)) }))
+        .concat(leaving.map(b => ({ ...b, r: b.r * (1 - Math.min(1, p * 2)) })));
+      draw(MapScene.sceneFor(IX, frame, focus));
+      requestAnimationFrame(step);
+    };
+    anim = step;
+    requestAnimationFrame(step);
+  }
+  function draw(scene) { render(scene); window.__orgModelMap.drawn = scene; }
+
+  /* Select (focus) a model from either view: the tree highlights it, expanding its ancestors, and
+   * the relationship view moves it to the centre. */
   function select(mid) {
+    if (state.selected === mid) return;
     state.selected = mid;
+    state.level = IX.M.get(mid).level;
     for (const a of MapScene.ancestors(IX, mid).slice(1)) open.add(a);
     renderTree();
-    showLevel(IX.M.get(mid).level);
     const row = document.querySelector(`#tree .row[data-model="${CSS.escape(mid)}"]`);
     if (row) row.scrollIntoView({ block: "nearest" });
+    show();
   }
 
-  function showLevel(level) {
+  /* Overview of one level. A level with a single model (Level 0: Organisation) focuses it. */
+  function goLevel(level) {
+    const lv = DATA.levels.find(l => l.level === level);
+    if (lv && lv.models.length === 1) return select(lv.models[0]);
+    state.selected = null;
     state.level = level;
-    if (state.selected && IX.M.get(state.selected).level !== level) { state.selected = null; renderTree(); }
-    renderLevels();
-    const scene = MapScene.levelScene(IX, level, svg.clientWidth || 800, svg.clientHeight || 600);
-    svg.setAttribute("viewBox", `0 0 ${svg.clientWidth || 800} ${svg.clientHeight || 600}`);
-    render(scene);
-    document.getElementById("hint").textContent = state.selected ? `Level ${level} · ${IX.M.get(state.selected).name} selected` : `Level ${level}`;
-    window.__orgModelMap.scene = scene;
+    renderTree();
+    show();
   }
 
-  window.__orgModelMap = { data: DATA, state, showLevel, select, scene: null };
-  window.addEventListener("resize", () => showLevel(state.level));
+  window.__orgModelMap = { data: DATA, state, select, goLevel, showLevel: goLevel, scene: null, drawn: null };
+  window.addEventListener("resize", show);
+  document.addEventListener("keydown", ev => {
+    if (ev.key === "Escape" && state.selected) goLevel(IX.M.get(state.selected).level);
+  });
   document.getElementById("treeRoot").setAttribute("role", "tree");
   renderTree();
-  showLevel(0);
+  goLevel(0);
 })();

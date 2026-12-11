@@ -3,7 +3,7 @@ name: org-model-map
 description: Build the Org Model Map data - one JSON document (map data format 2.0) listing the Organisation model and every process model, level, box boundary, business entity with its domain-model properties, and class-diagram relationship in OrgDocument/orgModel - by running the bundled build_map_data.py over hierarchy-index.json, each hierarchy-metadata.json and the domain-model.md class diagrams, check it with map_format.py, and write the self-contained map page with build_map_page.py. Lists entities with no matching class and unreadable class-diagram lines as warnings. Use when the user wants the org model map built or refreshed after orgModel edits, wants to know which entities lack a domain-model class, or needs map data checked against the format.
 license: MIT
 metadata:
-  version: 2.2.0
+  version: 2.3.0
   last-updated: "2026-12-11"
 ---
 
@@ -62,7 +62,7 @@ python3 .github/skills/org-model-map/scripts/build_map_page.py --out "<folder>/o
 
 Writes one self-contained HTML file (DD-008) with the map data embedded; it opens from disk with no server. It builds the data from `--orgmodel` (default `OrgDocument/orgModel`), or embeds an existing file with `--data FILE`. Invalid data is refused.
 
-The page is assembled from [assets/org-model-map.html](assets/org-model-map.html), [assets/map-scene.js](assets/map-scene.js) (level layout and model tree rows, no DOM; tested with Node) and [assets/map-page.js](assets/map-page.js) (SVG rendering).
+The page is assembled from [assets/org-model-map.html](assets/org-model-map.html), [assets/map-scene.js](assets/map-scene.js) (level overview, focused-model view with rings per DD-011, and model tree rows; no DOM; tested with Node) and [assets/map-page.js](assets/map-page.js) (SVG rendering).
 
 ### 4. Check a file
 

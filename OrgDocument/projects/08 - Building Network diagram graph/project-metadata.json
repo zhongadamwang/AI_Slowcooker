@@ -7,7 +7,7 @@
   "created": "2026-12-09",
   "last_updated": "2026-12-11",
   "status": "In Progress",
-  "version": "1.0.13",
+  "version": "1.0.14",
   "evolution_history": [
     {
       "version": "1.0.0",
@@ -93,6 +93,12 @@
       "version": "1.0.13",
       "date": "2026-12-11",
       "change": "T09 completed: model tree beside the relationship view, shared selection (DD-007); tree tests",
+      "changed_by": "project-planning-tracking"
+    },
+    {
+      "version": "1.0.14",
+      "date": "2026-12-11",
+      "change": "T11 completed: focused-model view with named rings (DD-011), springy move, ring/submodel/bubble/tree navigation, Esc and level tabs; focus tests",
       "changed_by": "project-planning-tracking"
     }
   ],

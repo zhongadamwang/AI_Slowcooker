@@ -110,3 +110,4 @@ Review points for the project owner: **M1** (confirm answers to OQ-2 to OQ-5), *
 - 2026-12-11: Walkthrough round 2: I-1 and I-2 Keep, R-019 Pass. T08 completed and M3 reached (planned 2027-01-05). M4 reached the same day: its last dependency was M3, and the format 2.0 map data from T07 is valid (planned 2027-01-11). SCOPE-CHG-001 implemented.
 - 2026-12-11: T10 completed: the map page (single HTML file built by org-model-map's build_map_page.py) draws every level's bubbles, boxes, entities, submodels and lines.
 - 2026-12-11: T09 completed: the model tree beside the relationship view, sharing one selection with it (DD-007).
+- 2026-12-11: T11 completed: selecting a model focuses it with named rings for its parent, siblings and related branches (DD-011); navigation by ring, submodel, tree, level tab and Esc.

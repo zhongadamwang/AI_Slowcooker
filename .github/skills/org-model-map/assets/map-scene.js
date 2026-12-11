@@ -66,14 +66,16 @@
 
   /* Draw the given bubbles: boxes, entities and submodel icons inside each, then the lines.
    * Lines follow DD-011: one line per pair of drawn ends, listing every relationship it stands for.
-   * An entity that is not drawn is represented by the nearest drawn model that contains it. */
-  function sceneFor(ix, bubbles) {
-    const scene = { bubbles: [], boxes: [], entities: [], submodels: [], lines: [] };
+   * An entity that is not drawn is represented by the nearest drawn model that contains it.
+   * With `focus`, only the focused model's entities, its submodel icons and the rings end lines. */
+  function sceneFor(ix, bubbles, focus) {
+    const scene = { focus: focus || null, bubbles: [], boxes: [], entities: [], submodels: [], lines: [] };
     const shown = new Set(bubbles.map(b => b.model));
     const entityAt = new Map(), modelAt = new Map();
     for (const b of bubbles) {
       const m = ix.M.get(b.model), big = b.r >= 150;
-      scene.bubbles.push({ model: b.model, name: m.name, level: m.level, x: b.x, y: b.y, r: b.r, big });
+      scene.bubbles.push({ model: b.model, name: m.name, level: m.level, x: b.x, y: b.y, r: b.r, big,
+                           role: b.role || (focus ? null : "level") });
       modelAt.set(b.model, { x: b.x, y: b.y });
       for (const reg of interior(ix, b.model).regions) {
         const box = reg.id ? { id: reg.id, model: b.model, label: reg.label, color: reg.color,
@@ -86,12 +88,12 @@
             const w = big ? Math.min(cw * 0.9, 150) : 0, h = big ? Math.min(28, ch * 0.66) : 0;
             scene.entities.push({ id: it.id, name: e.name, model: b.model, boundary: reg.id, color: reg.color,
                                   x, y, w, h, dot: !big, dotR: Math.max(2.5, b.r / 30) });
-            entityAt.set(it.id, { x, y });
+            if (!focus || b.model === focus) entityAt.set(it.id, { x, y });
           } else if (!shown.has(it.id)) {
             const r = Math.max(3, Math.min(cw, ch) * (big ? 0.36 : 0.3));
             const sm = ix.M.get(it.id);
             scene.submodels.push({ model: it.id, name: sm.name, level: sm.level, parent: b.model, x, y, r, labelled: big, cw });
-            modelAt.set(it.id, { x, y });
+            if (!focus || b.model === focus) modelAt.set(it.id, { x, y });
           }
         }
       }
@@ -118,6 +120,61 @@
     }
     scene.lines = [...groups.values()];
     return scene;
+  }
+
+  /* Where an entity outside the focused model f is shown (DD-011): the submodel drawn inside f
+   * (when it is in a descendant), the ancestor itself, or the branch just below the closest common
+   * ancestor. Returns {kind: "entity"|"model", key, inside}. */
+  function targetFor(ix, f, eid) {
+    const mx = ix.E.get(eid).model;
+    if (mx === f) return { kind: "entity", key: eid, inside: true };
+    const cf = new Set(ancestors(ix, f)), cx = ancestors(ix, mx), lca = cx.find(m => cf.has(m));
+    if (lca === f) return { kind: "model", key: cx[cx.indexOf(f) - 1], inside: true };
+    if (lca === mx) return { kind: "model", key: mx, inside: false };
+    return { kind: "model", key: cx[cx.indexOf(lca) - 1], inside: false };
+  }
+
+  /* The models shown as rings around a focused model, in order: its parent, its siblings, then the
+   * branches and ancestors its relationships reach (DD-011). Each is {model, role}. */
+  function ringsFor(ix, f) {
+    const m = ix.M.get(f), out = [];
+    const add = (model, role) => { if (!out.some(r => r.model === model)) out.push({ model, role }); };
+    if (m.parent) {
+      add(m.parent, "parent");
+      for (const s of ix.M.get(m.parent).children) if (s !== f) add(s, "sibling");
+    }
+    const mine = new Set(m.entities);
+    for (const r of ix.data.relationships) {
+      if (!r.source_entity || !r.target_entity) continue;
+      const a = mine.has(r.source_entity), b = mine.has(r.target_entity);
+      if (a === b) continue;
+      const t = targetFor(ix, f, a ? r.target_entity : r.source_entity);
+      if (!t.inside) add(t.key, ancestors(ix, f).includes(t.key) ? "ancestor" : "branch");
+    }
+    return out;
+  }
+
+  /* Bubble positions with model f focused: f large in the centre, its parent ring at the top, the
+   * other rings around it (sides first, straight down last). */
+  function focusBubbles(ix, f, width, height) {
+    const cx = width / 2, cy = height / 2 + 10;
+    const rx = Math.min(width * 0.31 + 120, width / 2 - 60), ry = Math.max(60, height / 2 - 74);
+    const R = Math.max(40, Math.min(width * 0.31, height * 0.39, ry - 20));
+    const out = [{ model: f, x: cx, y: cy, r: R, role: "focus" }];
+    const rings = ringsFor(ix, f), rest = rings.filter(r => r.role !== "parent");
+    const parent = rings.find(r => r.role === "parent");
+    if (parent) out.push({ model: parent.model, x: cx, y: cy - ry, r: 42, role: "parent" });
+    const slots = [0, 180, 38, 142, -38, 218, 68, 112];
+    rest.forEach((ring, i) => {
+      const a = (i < slots.length ? slots[i] : -90 + (i + 1) * 360 / (rest.length + 1)) * Math.PI / 180;
+      out.push({ model: ring.model, x: cx + Math.cos(a) * rx, y: cy + Math.sin(a) * ry, r: 42, role: ring.role });
+    });
+    return out;
+  }
+
+  function focusScene(data, f, width, height) {
+    const ix = data.models ? index(data) : data;
+    return sceneFor(ix, focusBubbles(ix, f, width, height), f);
   }
 
   function levelScene(data, level, width, height) {
@@ -148,7 +205,8 @@
     return out;
   }
 
-  const api = { PALETTE, index, interior, levelBubbles, sceneFor, levelScene, treeRows, ancestors };
+  const api = { PALETTE, index, interior, levelBubbles, sceneFor, levelScene, treeRows, ancestors,
+                targetFor, ringsFor, focusBubbles, focusScene };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.MapScene = api;
 })(typeof window !== "undefined" ? window : globalThis);
