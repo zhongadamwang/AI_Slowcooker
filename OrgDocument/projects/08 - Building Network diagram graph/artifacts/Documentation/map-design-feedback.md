@@ -65,6 +65,6 @@ The two changes are recorded as DD-010 and DD-011 in [design-decisions.md](../An
 
 | # | What changed | Round 2 decision |
 |---|---|---|
-| I-1 | Opens on one Organisation bubble holding the processes | |
-| I-2 | Named rings for parent, siblings and related branches only; one line per entity and target, listing all its relationships | |
-| R-019 | No bubbles for unrelated models | |
+| I-1 | Opens on one Organisation bubble holding the processes | Keep |
+| I-2 | Named rings for parent, siblings and related branches only; one line per entity and target, listing all its relationships | Keep |
+| R-019 | No bubbles for unrelated models | Pass |
