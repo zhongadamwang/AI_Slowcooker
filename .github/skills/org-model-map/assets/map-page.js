@@ -5,7 +5,9 @@
   const IX = MapScene.index(DATA);
   const NS = "http://www.w3.org/2000/svg";
   const svg = document.getElementById("svg");
-  const state = { level: 0 };
+  // One selection shared by the tree and the relationship view (DD-007).
+  const state = { level: 0, selected: null };
+  const open = new Set(DATA.models.map(m => m.id));  // tree rows whose submodels are shown
 
   function el(tag, attrs, parent, text) {
     const n = document.createElementNS(NS, tag);
@@ -34,8 +36,10 @@
           gItems = el("g", { "data-layer": "items" }, svg);
 
     for (const b of scene.bubbles) {
-      const g = el("g", { "data-model": b.model }, gBubbles);
-      el("circle", { cx: b.x, cy: b.y, r: b.r, fill: "#fff", stroke: "#8E9BFF", "stroke-width": 2.5, filter: "url(#sh)" }, g);
+      const sel = b.model === state.selected;
+      const g = el("g", { "data-model": b.model, "data-selected": sel ? "true" : null, style: "cursor:pointer" }, gBubbles);
+      g.addEventListener("click", () => select(b.model));
+      el("circle", { cx: b.x, cy: b.y, r: b.r, fill: "#fff", stroke: sel ? "#FF6B8B" : "#8E9BFF", "stroke-width": sel ? 4 : 2.5, filter: "url(#sh)" }, g);
       if (b.big) {
         el("text", { x: b.x, y: b.y - b.r * 0.78, "text-anchor": "middle", "font-size": 18, "font-weight": 800, fill: "#2B2F4A" }, g, b.name);
         el("text", { x: b.x, y: b.y - b.r * 0.78 + 18, "text-anchor": "middle", "font-size": 11, "font-weight": 700, fill: "#8E9BFF" }, g, `Level ${b.level}`);
@@ -67,7 +71,8 @@
       el("title", {}, g, e.name);
     }
     for (const s of scene.submodels) {
-      const g = el("g", { "data-submodel": s.model }, gItems);
+      const g = el("g", { "data-submodel": s.model, style: "cursor:pointer" }, gItems);
+      g.addEventListener("click", ev => { ev.stopPropagation(); select(s.model); });
       el("circle", { cx: s.x, cy: s.y, r: s.r, fill: "#F3F4FF", stroke: "#8E9BFF", "stroke-width": 2, "stroke-dasharray": s.labelled ? null : "3 3" }, g);
       if (s.labelled) {
         el("text", { x: s.x, y: s.y + 4, "text-anchor": "middle", "font-size": 10, "font-weight": 800, fill: "#8E9BFF" }, g, "L" + s.level);
@@ -89,17 +94,57 @@
     }
   }
 
+  function renderTree() {
+    const root = document.getElementById("treeRoot");
+    root.replaceChildren();
+    for (const r of MapScene.treeRows(IX, open)) {
+      const li = document.createElement("li"), row = document.createElement("div");
+      row.className = "row" + (r.model === state.selected ? " on" : "");
+      row.dataset.model = r.model;
+      row.style.paddingLeft = 8 + r.depth * 14 + "px";
+      row.setAttribute("role", "treeitem");
+      row.setAttribute("aria-level", r.depth + 1);
+      if (r.children) row.setAttribute("aria-expanded", r.open);
+      const tw = document.createElement("span");
+      tw.className = "tw";
+      tw.textContent = r.children ? (r.open ? "▾" : "▸") : "";
+      tw.onclick = ev => { ev.stopPropagation(); open.has(r.model) ? open.delete(r.model) : open.add(r.model); renderTree(); };
+      const lv = document.createElement("span"); lv.className = "lv"; lv.textContent = "L" + r.level;
+      const nm = document.createElement("span"); nm.className = "nm"; nm.textContent = r.name; nm.title = r.name;
+      const n = document.createElement("span"); n.className = "n";
+      n.textContent = r.entities ? `${r.entities} entit${r.entities === 1 ? "y" : "ies"}` : "";
+      row.append(tw, lv, nm, n);
+      row.onclick = () => select(r.model);
+      li.appendChild(row);
+      root.appendChild(li);
+    }
+  }
+
+  /* Select a model from either view: the tree highlights it (expanding its ancestors) and the
+   * relationship view shows its level with its bubble marked. Focusing it is T11. */
+  function select(mid) {
+    state.selected = mid;
+    for (const a of MapScene.ancestors(IX, mid).slice(1)) open.add(a);
+    renderTree();
+    showLevel(IX.M.get(mid).level);
+    const row = document.querySelector(`#tree .row[data-model="${CSS.escape(mid)}"]`);
+    if (row) row.scrollIntoView({ block: "nearest" });
+  }
+
   function showLevel(level) {
     state.level = level;
+    if (state.selected && IX.M.get(state.selected).level !== level) { state.selected = null; renderTree(); }
     renderLevels();
     const scene = MapScene.levelScene(IX, level, svg.clientWidth || 800, svg.clientHeight || 600);
     svg.setAttribute("viewBox", `0 0 ${svg.clientWidth || 800} ${svg.clientHeight || 600}`);
     render(scene);
-    document.getElementById("hint").textContent = `Level ${level}`;
+    document.getElementById("hint").textContent = state.selected ? `Level ${level} · ${IX.M.get(state.selected).name} selected` : `Level ${level}`;
     window.__orgModelMap.scene = scene;
   }
 
-  window.__orgModelMap = { data: DATA, state, showLevel, scene: null };
+  window.__orgModelMap = { data: DATA, state, showLevel, select, scene: null };
   window.addEventListener("resize", () => showLevel(state.level));
+  document.getElementById("treeRoot").setAttribute("role", "tree");
+  renderTree();
   showLevel(0);
 })();

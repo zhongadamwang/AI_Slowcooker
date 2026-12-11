@@ -125,7 +125,30 @@
     return sceneFor(ix, levelBubbles(ix, level, width, height));
   }
 
-  const api = { PALETTE, index, interior, levelBubbles, sceneFor, levelScene };
+  /* Rows of the model tree, in display order: the root first, each model's submodels indented
+   * beneath it. `open` is a Set of model ids whose submodels are shown, or null to show all. */
+  function treeRows(data, open) {
+    const ix = data.models ? index(data) : data;
+    const rows = [];
+    const add = (mid, depth) => {
+      const m = ix.M.get(mid), isOpen = !open || open.has(mid);
+      rows.push({ model: mid, name: m.name, level: m.level, depth, entities: m.entities.length,
+                  children: m.children.length, open: m.children.length > 0 && isOpen });
+      if (isOpen) m.children.forEach(c => add(c, depth + 1));
+    };
+    ix.data.models.filter(m => !m.parent).forEach(m => add(m.id, 0));
+    return rows;
+  }
+
+  /* Ids of a model and all its ancestors, the model first. */
+  function ancestors(data, mid) {
+    const ix = data.models ? index(data) : data;
+    const out = [];
+    for (let id = mid; id; id = ix.M.get(id).parent) out.push(id);
+    return out;
+  }
+
+  const api = { PALETTE, index, interior, levelBubbles, sceneFor, levelScene, treeRows, ancestors };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.MapScene = api;
 })(typeof window !== "undefined" ? window : globalThis);

@@ -134,6 +134,60 @@ class FixtureSceneTest(SceneChecks, unittest.TestCase):
                 self.check_level(doc, level, scene)
 
 
+TREE_JS = """
+const S = require(process.argv[1]);
+const data = JSON.parse(require("fs").readFileSync(0, "utf8"));
+const collapsed = data.models.find(m => m.parent && m.children.length);
+const open = new Set(data.models.map(m => m.id).filter(id => id !== collapsed.id));
+process.stdout.write(JSON.stringify({ all: S.treeRows(data, null), closed: S.treeRows(data, open), collapsed: collapsed.id,
+  ancestors: S.ancestors(data, data.models.filter(m => m.level === Math.max(...data.models.map(x => x.level)))[0].id) }));
+"""
+
+
+@unittest.skipUnless(NODE, "Node.js is not installed")
+class TreeTest(unittest.TestCase):
+    """T09 criterion 1: the tree shows every model from the data file under its level."""
+
+    def run_tree(self, doc):
+        res = subprocess.run([NODE, "-e", TREE_JS, str(ASSETS / "map-scene.js")], input=json.dumps(doc),
+                             capture_output=True, text=True, check=True)
+        return json.loads(res.stdout)
+
+    def check(self, doc):
+        out = self.run_tree(doc)
+        M = {m["id"]: m for m in doc["models"]}
+        rows = out["all"]
+        self.assertEqual(sorted(r["model"] for r in rows), sorted(M))  # every model, once
+        self.assertEqual(rows[0]["model"], "organisation")
+        pos = {r["model"]: i for i, r in enumerate(rows)}
+        for r in rows:
+            m = M[r["model"]]
+            self.assertEqual(r["level"], m["level"])
+            self.assertEqual(r["depth"], m["level"], f"{r['model']} is not indented to its level")
+            self.assertEqual(r["entities"], len(m["entities"]))
+            if m["parent"]:
+                self.assertLess(pos[m["parent"]], pos[r["model"]])
+        # collapsing a row hides exactly its descendants
+        def desc(mid):
+            return [c for k in M[mid]["children"] for c in [k, *desc(k)]]
+        hidden = set(desc(out["collapsed"]))
+        self.assertTrue(hidden)
+        self.assertEqual({r["model"] for r in out["closed"]}, set(M) - hidden)
+        anc = out["ancestors"]
+        self.assertEqual(anc[-1], "organisation")
+        self.assertEqual(len(anc), M[anc[0]]["level"] + 1)
+
+    def test_sample_tree(self):
+        if not SAMPLE.is_file():
+            self.skipTest("PRJ-08 sample data not present")
+        self.check(json.loads(SAMPLE.read_text(encoding="utf-8")))
+
+    def test_fixture_tree(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            doc, _ = build(make_orgmodel(tmp), now="x")
+        self.check(doc)
+
+
 class PageTest(unittest.TestCase):
     def test_page_embeds_data_and_scripts(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -146,6 +200,7 @@ class PageTest(unittest.TestCase):
         self.assertNotIn("__MAP_", html)
         self.assertIn("levelScene", html)
         self.assertIn("showLevel", html)
+        self.assertIn("treeRows", html)
         self.assertNotRegex(html, r'<(script|link)[^>]+(src|href)=')  # self-contained
 
     def test_cli_rejects_invalid_data(self):
