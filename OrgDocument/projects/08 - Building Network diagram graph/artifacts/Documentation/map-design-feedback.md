@@ -4,7 +4,7 @@
 **Task**: T08
 **Mockup**: [mockup/org-model-map-mockup.html](mockup/org-model-map-mockup.html)
 **Design notes**: [map-design.md](map-design.md)
-**Walkthrough date**: 2026-12-11 (round 1); round 2 pending
+**Walkthrough date**: 2026-12-11 (rounds 1 and 2)
 **Answers as received**: [map-design-feedback-answered.md](../Source%20Materials/map-design-feedback-answered.md)
 **Reviewer**: Project owner
 
@@ -61,7 +61,9 @@ None.
 
 The two changes are recorded as DD-010 and DD-011 in [design-decisions.md](../Analysis/design-decisions.md) and as [SCOPE-CHG-001](../Changes/2026-12-11-SCOPE-CHG-001-map-levels-and-focus-view.md). The map data format moved to 2.0, and the mockup and [design notes](map-design.md) were revised.
 
-**Round 2 (pending).** Re-check I-1, I-2 and R-019 on the revised mockup. M3 "Map design approved" is reached when they are Keep, Keep and Pass.
+**Round 2 (2026-12-11).** I-1 Keep, I-2 Keep, R-019 Pass on the revised mockup. Every item now has a decision and every overall check passes, so **M3 "Map design approved" is reached**.
+
+Not raised in round 2, so kept as built: a line to an entity in a deeper submodel points to the submodel drawn inside the focused model (DD-011), not to a separate ring.
 
 | # | What changed | Round 2 decision |
 |---|---|---|

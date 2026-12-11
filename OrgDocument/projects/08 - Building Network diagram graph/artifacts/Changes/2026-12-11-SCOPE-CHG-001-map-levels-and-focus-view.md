@@ -2,7 +2,7 @@
 
 **Change ID**: SCOPE-CHG-001  
 **Date Created**: 2026-12-11  
-**Status**: Approved  
+**Status**: Implemented (2026-12-11)  
 **Priority**: High  
 **Requested By**: Project owner (M3 mockup walkthrough)
 
@@ -46,4 +46,4 @@ Walkthrough feedback (Source Materials: [map-design-feedback-answered.md](../Sou
 ## Acceptance Criteria
 - The builder output and the sample data validate as format 2.0, with exactly one Level 0 model.
 - In the mockup, a focused model shows only its parent, siblings and related branches, each as a named ring, with one line per entity–target pair.
-- The owner records Keep for I-1 and I-2 and Pass for R-019 on the revised mockup.
+- The owner records Keep for I-1 and I-2 and Pass for R-019 on the revised mockup. *Met in round 2, 2026-12-11.*

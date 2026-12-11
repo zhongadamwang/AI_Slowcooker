@@ -34,4 +34,4 @@ See [project-plan.md](project-plan.md): started 2026-12-10; planned finish 2027-
 ---
 **Project Status**: In Progress — started 2026-12-10; Phase 1 and T06 done  
 **Last Updated**: 2026-12-10  
-**Next Steps**: Project owner re-checks I-1, I-2 and R-019 on the revised mockup (M3 round 2); T09 and T10 follow
+**Next Steps**: T10 (relationship view) and T09 (page shell and hierarchy view), built to DD-010 and DD-011

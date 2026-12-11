@@ -2,7 +2,7 @@
 
 **Project**: PRJ-08
 **Task**: T08
-**Status**: Revised after M3 walkthrough round 1; ready for round 2
+**Status**: Approved at M3 (2026-12-11, after two walkthrough rounds)
 **Last Updated**: 2026-12-11
 **Mockup**: [mockup/org-model-map-mockup.html](mockup/org-model-map-mockup.html). Open it in a browser; it needs no server. The sample data is also at [../Sample Data/sample-map-data.json](../Sample%20Data/sample-map-data.json).
 
@@ -103,6 +103,6 @@ Types of properties are shown, small and grey, because they help tell properties
 
 ## Walkthrough Plan (M3)
 
-**Round 2**: the owner re-checks I-1, I-2 and R-019 on the revised mockup (see the round 2 table in the feedback log).
+**Round 2** (held 2026-12-11): I-1 and I-2 Keep, R-019 Pass; M3 reached.
 
 **Round 1** (held 2026-12-11): the project owner tried each interaction on the mockup (I-1 to I-9 above, plus I-10: the tree and the view share one selection). Each was recorded in [map-design-feedback.md](map-design-feedback.md) with a decision: keep, change, or drop. Then R-017, R-018 and R-019 were each judged pass or fail on the mockup (DD-009).

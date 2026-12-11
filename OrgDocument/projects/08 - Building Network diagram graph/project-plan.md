@@ -66,8 +66,8 @@ Make updates a routine step, validate against the real orgModel, and document th
 |---|---|---|---|---|
 | M1 Open questions settled | 2026-12-11 | 1.12 | T01 | Reached 2026-12-10 |
 | M2 Metadata foundation ready | 2026-12-29 | 13.1 | T02, T03, T04, T05 | Reached 2026-12-10 |
-| M3 Map design approved | 2027-01-05 | 18.77 | T06, T08 ; M1, M2 | Not reached |
-| M4 Map data available | 2027-01-11 | 22.1 | T07 ; M2, M3 | Not reached |
+| M3 Map design approved | 2027-01-05 | 18.77 | T06, T08 ; M1, M2 | Reached 2026-12-11 |
+| M4 Map data available | 2027-01-11 | 22.1 | T07 ; M2, M3 | Reached 2026-12-11 |
 | M5 Map explorable end to end | 2027-01-28 | 35.66 | T09, T10, T11, T12 ; M3, M4 | Not reached |
 | M6 Release | 2027-02-09 | 43.38 | T13, T14, T15, T16 ; M2, M4, M5 | Not reached |
 
@@ -107,3 +107,4 @@ Review points for the project owner: **M1** (confirm answers to OQ-2 to OQ-5), *
 - 2026-12-10: T08 started: design notes, rich sample data and a clickable single-file mockup (artifacts/Documentation/map-design.md, mockup/). Model `boundary` added to map data format 1.0. T08 stays In Progress until the owner's M3 walkthrough is logged.
 - 2026-12-10: T07 completed: the map data builder became the org-model-map skill (S42), with a format checker, tests and a gate; real orgModel data built and valid.
 - 2026-12-11: M3 walkthrough round 1: 8 Keep, 2 Change, R-019 failed. SCOPE-CHG-001 (DD-010 Organisation model at Level 0; DD-011 focused-model view) applied: map data format 2.0, builder, sample data and mockup revised. M3 waits for round 2.
+- 2026-12-11: Walkthrough round 2: I-1 and I-2 Keep, R-019 Pass. T08 completed and M3 reached (planned 2027-01-05). M4 reached the same day: its last dependency was M3, and the format 2.0 map data from T07 is valid (planned 2027-01-11). SCOPE-CHG-001 implemented.
