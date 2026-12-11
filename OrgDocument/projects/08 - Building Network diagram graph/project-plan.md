@@ -6,7 +6,7 @@
 **Project Created**: 2026-12-09  
 **Implementation Start**: 2026-12-10  
 **Target Completion**: 2027-02-15 with buffer (2027-02-09 without); 47.47 working days for one person (43.38 + 4.09 buffer), holidays not deducted  
-**Status**: In Progress
+**Status**: On Hold (paused 2026-12-11 after T12 to fix an issue in the EDPS skill system; resume at T13)
 
 ## Executive Summary
 
@@ -113,3 +113,5 @@ Review points for the project owner: **M1** (confirm answers to OQ-2 to OQ-5), *
 - 2026-12-11: T11 completed: selecting a model focuses it with named rings for its parent, siblings and related branches (DD-011); navigation by ring, submodel, tree, level tab and Esc.
 - 2026-12-11: T12 completed: entity cards with their class attributes; selecting a line lists its relationships and highlights exactly the boxes it crosses.
 - 2026-12-11: M5 reached (planned 2027-01-28). At the owner's request the real orgModel got an example relationship between two business entities in different boxes (HierarchyMetadata --> OrgModel in process 01's domain model), so highlighting was checked on real data.
+- 2026-12-11: Tested with the eService Express sample models from another repo (artifacts/Sample Data/test-orgModel); DD-012: lines join business entities only.
+- 2026-12-11: Paused (On Hold) after T12 to fix a critical issue in the EDPS skill system first. 12 of 16 tasks done, M1–M5 reached. Resume at T13.

@@ -6,8 +6,8 @@
   "collaboration_mode": "solo",
   "created": "2026-12-09",
   "last_updated": "2026-12-11",
-  "status": "In Progress",
-  "version": "1.0.16",
+  "status": "On Hold",
+  "version": "1.0.17",
   "evolution_history": [
     {
       "version": "1.0.0",
@@ -111,6 +111,12 @@
       "version": "1.0.16",
       "date": "2026-12-11",
       "change": "M5 reached: example relationship HierarchyMetadata --> OrgModel added to orgModel 01 domain model at the owner's request; cross-boundary highlighting checked on real data",
+      "changed_by": "project-planning-tracking"
+    },
+    {
+      "version": "1.0.17",
+      "date": "2026-12-11",
+      "change": "Paused (On Hold) after T12 to fix a critical issue in the EDPS skill system first; resume note added to main.md; next task T13",
       "changed_by": "project-planning-tracking"
     }
   ],
