@@ -9,3 +9,4 @@ Test plans, test results, and verification evidence for the network diagram grap
 - [`org-model-map-data.json`](org-model-map-data.json) — Map data built from the repository's orgModel by `org-model-map` (T07); valid against map data format 2.0
 - [`org-model-map.html`](org-model-map.html) — The map page built from the real orgModel by `build_map_page.py` (T09 model tree, T10 relationship view, T11 focus and exploration, T12 entity properties and cross-boundary highlighting)
 - [`org-model-map-sample.html`](org-model-map-sample.html) — The same page with the T08 sample data embedded, for trying every kind of line
+- [`org-model-map-test.html`](org-model-map-test.html) — The page built from the uploaded eService Express sample models in [`Sample Data/test-orgModel/`](../Sample%20Data/test-orgModel/) (test only; 3 entities, no two-ended relationships, see DD-012)
