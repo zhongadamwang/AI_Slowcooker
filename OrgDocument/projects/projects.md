@@ -24,7 +24,7 @@ Format: Project Identifier, Project Description, Project folder path mapping, Re
 | 06 | Building UI Prototype skills | Build skills that generate UI prototypes from requirements and process models | Initialized | 2026-10-26 | Project Initiation |
 | 07 | Building Skills Iteration 5 | Integrate UI prototyping and use-case modeling into S5 with cross-model alignment | Completed (7/7 tasks, 100%) | 2026-11-07 | Released 2026-11-08 — see release-guide.md |
 | 08 | Building Network diagram graph | Build standalone software that creates and displays network diagram graphs | On Hold | 2026-12-09 | Paused 2026-12-11 after T12 (12/16 done, M1–M5 reached) for an EDPS skill system fix; resume at T13; planned finish 2027-02-15 |
-| 09 | Building Skills Iteration 6 | Fix a critical model hierarchy naming issue in the EDPS skill system | In Progress | 2026-12-11 | 1/9 tasks done; branch fix-model-hierarchy-naming |
+| 09 | Building Skills Iteration 6 | Fix a critical model hierarchy naming issue in the EDPS skill system | In Progress | 2026-12-11 | 2/9 tasks done, M1 review pending; branch fix-model-hierarchy-naming |
 
 ## Completed Projects
 

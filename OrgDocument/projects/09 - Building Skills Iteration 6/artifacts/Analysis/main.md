@@ -4,6 +4,7 @@
 Generated analysis outputs for this project, such as requirements, goals and the task breakdown.
 
 ## Contents
+- [`naming-convention.md`](naming-convention.md) — T02 index-only naming convention: folder names, recognition, name sources, indexes, boundary ids, path-length rule, conversion rules
 - [`inventory.md`](inventory.md) — T01 inventory of everything that depends on model folder names, the R-004 check and gaps G-1 to G-5
 - [`effort-estimates.md`](effort-estimates.md) / [`effort-estimates.json`](effort-estimates.json) and [`estimation-confidence.md`](estimation-confidence.md) — PERT estimates (19.08 person-days) and their assumptions
 - [`project-schedule.md`](project-schedule.md) / [`project-schedule.json`](project-schedule.json), [`critical-path-analysis.md`](critical-path-analysis.md), [`milestone-plan.md`](milestone-plan.md) — schedule, critical path and milestones M1–M5

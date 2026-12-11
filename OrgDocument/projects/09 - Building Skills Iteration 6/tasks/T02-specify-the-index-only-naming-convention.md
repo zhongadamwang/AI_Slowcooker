@@ -4,11 +4,13 @@
 **Phase**: Phase 1 - Inventory & Convention
 **Priority**: P0
 **Estimated Effort**: 1.0 person-days (PERT 0.5/1/1.5, confidence 84%)
-**Status**: Not Started
+**Status**: Completed
 **Assigned**: Unassigned
 **Category**: design
 **Created**: 2026-12-11
-**Last Updated**: 2026-12-11
+**Last Updated**: 2026-12-11  
+**Started**: 2026-12-11  
+**Completed**: 2026-12-11
 
 ## Description
 
@@ -21,9 +23,9 @@ Write the convention the skills and the converter follow: process and sub-model 
 
 ## Acceptance Criteria
 
-- [ ] A naming convention document covers folder names, recognition rule, main.md heading, number-to-name index and path-length rule, each with an example — *Done when: naming-convention.md in artifacts/Analysis, reviewed against DD-001 to DD-006*
-- [ ] The hierarchy-metadata.json schema notes say which field holds the model name and the folder, and whether the schema version changes — *Done when: Schema change recorded in the convention, or 'no change' stated with the reason*
-- [ ] Every gap from T01 has a stated resolution — *Done when: Each T01 gap links to a section of the convention*
+- [x] A naming convention document covers folder names, recognition rule, main.md heading, number-to-name index and path-length rule, each with an example — *Done when: naming-convention.md in artifacts/Analysis, reviewed against DD-001 to DD-006*
+- [x] The hierarchy-metadata.json schema notes say which field holds the model name and the folder, and whether the schema version changes — *Done when: Schema change recorded in the convention, or 'no change' stated with the reason*
+- [x] Every gap from T01 has a stated resolution — *Done when: Each T01 gap links to a section of the convention*
 
 ## Deliverables
 
@@ -36,3 +38,17 @@ Write the convention the skills and the converter follow: process and sub-model 
 ## Risks
 
 - A schema change ripples into PRJ-08's org-model-map — *Mitigation: Check org-model-map ids against the convention in T01 and T02; keep ids from metadata, not folder names*
+
+## Outcome
+
+[naming-convention.md](../artifacts/Analysis/naming-convention.md) defines the rules for T03 to T07:
+- **Folder names:** `NN` for process folders and sub-model folders. A folder is recognised as a model folder when its name matches `^\d{2}$` (and, for a sub-model, it holds a `collaboration.md`). Old-style folders are reported with a pointer to the converter.
+- **Model names:** each model's name lives in its `main.md` heading (`# NN - Name`) and in the metadata. Tools never take a name from a folder name.
+- **Indexes:** a per-process `hierarchy-index.md`, plus a new whole-tree `orgModel/hierarchy-index.md`.
+- **Parent link:** every sub-model needs a `%% Decomposition:` comment in its parent's `collaboration.md`.
+- **Boundary ids:** new ids take the form `BND-[path]-[ParticipantId]`. When `main.md` has no Boundary ID, the loader falls back to the boundary's path.
+- **Path length:** a file's path inside its model folder must be 80 characters or less. With that limit, 10 levels fit when the repository is cloned to a folder path of up to 100 characters.
+- **Conversion rules:** set out for T06.
+- **Schema:** `hierarchy-metadata.json` stays at version 1.3.
+
+Each gap G-1 to G-5 is mapped to a section of the convention. The project owner reviews the convention at M1 before skill changes start.
