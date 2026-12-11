@@ -7,7 +7,7 @@ Fix a critical model hierarchy naming issue in the EDPS skill system.
 | Project ID | PRJ-09 |
 | Archetype | flat |
 | Collaboration mode | Solo |
-| Status | Planned — 9 tasks in 4 phases, about 19 person-days; start uncommitted |
+| Status | In Progress — 1/9 tasks done (T01) |
 | Created | 2026-12-11 |
 | Branch | `fix-model-hierarchy-naming` |
 | Process model | None (flat project) |

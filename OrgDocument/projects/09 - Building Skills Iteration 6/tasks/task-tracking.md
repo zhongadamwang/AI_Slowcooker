@@ -3,19 +3,19 @@
 **Project**: 09 - Building Skills Iteration 6
 **Last Updated**: 2026-12-11
 **Total Tasks**: 9
-**Completed**: 0
+**Completed**: 1
 **In Progress**: 0
-**Not Started**: 9
+**Not Started**: 8
 **Blocked**: 0
 
 ## Summary Dashboard
 
 ```
-Progress: [░░░░░░░░░░░░░░░░░░░░░░] 0% Complete (0/9 tasks)
+Progress: [██░░░░░░░░░░░░░░░░░░░░] 11% Complete (1/9 tasks)
 ```
 
 ### Phase Completion Status
-- **Phase 1 - Inventory & Convention**: 0/2 (T01, T02)
+- **Phase 1 - Inventory & Convention**: 1/2 (T01, T02)
 - **Phase 2 - Skills**: 0/3 (T03, T04, T05)
 - **Phase 3 - Conversion**: 0/2 (T06, T07)
 - **Phase 4 - Validation & Release**: 0/2 (T08, T09)
@@ -24,7 +24,7 @@ Progress: [░░░░░░░░░░░░░░░░░░░░░░] 0
 
 | Task | Title | Phase | Priority | Estimate (person-days) | Status | Working days | Depends On |
 |---|---|---|---|---|---|---|---|
-| [T01](T01-inventory-naming-dependencies.md) | Inventory Naming Dependencies | 1 | P0 | 1.83 | ⬜ Not Started | 0.0 – 1.83 | None |
+| [T01](T01-inventory-naming-dependencies.md) | Inventory Naming Dependencies | 1 | P0 | 1.83 | ✅ Completed | 0.0 – 1.83 | None |
 | [T02](T02-specify-the-index-only-naming-convention.md) | Specify the Index-Only Naming Convention | 1 | P0 | 1.0 | ⬜ Not Started | 1.83 – 2.83 | T01 |
 | [T03](T03-update-hierarchy-management-for-index-only-folders.md) | Update hierarchy-management for Index-Only Folders | 2 | P0 | 3.5 | ⬜ Not Started | 2.83 – 6.33 | T02 |
 | [T04](T04-update-other-skills-for-the-new-naming.md) | Update Other Skills for the New Naming | 2 | P0 | 3.5 | ⬜ Not Started | 6.33 – 9.83 | T03 |
@@ -36,7 +36,7 @@ Progress: [░░░░░░░░░░░░░░░░░░░░░░] 0
 
 ## Progress Against Schedule
 
-- **Status**: Planned; not started. Start date uncommitted.
+- **Status**: Started 2026-12-11. T01 completed 2026-12-11 (planned working days 0–1.83). Next: T02, then the M1 review.
 - **Planned duration**: 19.08 working days + 2.53 buffer = 21.61 for one person ([project-schedule.md](../artifacts/Analysis/project-schedule.md)).
 - **Critical path**: T01 → T02 → T03 → T06 → T07 → T08 → T09 — 14.58 working days with unlimited parallel work; with one person every task is critical.
 

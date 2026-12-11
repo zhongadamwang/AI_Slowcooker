@@ -2,7 +2,7 @@
 
 **Last Updated**: 2026-12-11
 
-Decisions on the model folder naming fix, taken with the project owner: DD-001 to DD-003 after the first survey below, DD-004 to DD-006 while extracting goals. Source: [model-folder-naming-issue.md](../Source%20Materials/model-folder-naming-issue.md).
+Decisions on the model folder naming fix, taken with the project owner: DD-001 to DD-003 after the first survey below, DD-004 to DD-006 while extracting goals, DD-007 to DD-009 after the T01 inventory. Source: [model-folder-naming-issue.md](../Source%20Materials/model-folder-naming-issue.md).
 
 | ID | Decision | Why | Date |
 |---|---|---|---|
@@ -12,6 +12,9 @@ Decisions on the model folder naming fix, taken with the project owner: DD-001 t
 | DD-004 | **Reading aid: both.** Every model folder's `main.md` starts with the model's number and name, and a generated index lists number → name for the whole tree. | The folder name no longer tells a reader which model it holds (R-009). | 2026-12-11 |
 | DD-005 | **Depth target: 10 sub-model levels** below a process folder must fit within the 260-character Windows path limit when the repository is cloned to a folder path of up to 100 characters. | Gives R-001 a checkable target. | 2026-12-11 |
 | DD-006 | **Project folders are out of scope.** `OrgDocument/projects/NN - Name` keep their names; only model folders change. | They are not model folders, and the issue is about model depth. | 2026-12-11 |
+| DD-007 | **Records of finished work: fix links only.** Links into renamed model folders are rewritten so they resolve; the wording of past records (requirements, task outcomes, reports) is left as written. | Keeps the historical record while avoiding broken links (inventory §4, decision 1). | 2026-12-11 |
+| DD-008 | **Example trees use index-only names.** The kebab-case example and fixture trees in `model-validatealignment`, `usecase-generatemodel` and `ui-generatemodel` are converted to `01`, `02`, …, with boundary ids taken from the `main.md` field. | Examples should match what the skills produce (inventory §3, decision 2). | 2026-12-11 |
+| DD-009 | **The empty untracked folder `orgModel/01 - Skill Development Process 2` was deleted** on 2026-12-11. | It held nothing, was not in git, and would clash with `01` (inventory §7). | 2026-12-11 |
 
 ## First Survey (2026-12-11)
 
@@ -19,6 +22,6 @@ Decisions on the model folder naming fix, taken with the project owner: DD-001 t
 - **Longest path today**: 183 characters relative to the repository root (in the PRJ-08 test models), plus the length of the clone's own folder on each machine.
 - **Skills that build or read these folder names**: `hierarchy-management` (10 files, including `build_metadata.py`, which recognises sub-model folders by the pattern `NN-NameBoundary`), `hierarchy-validation`, `documentation-automation`, `change-impact-analysis`, `edps-compliance`, `orgmodel-update`, `project-document-management`, `domain-alignentities`, `org-model-map`, `edps-workflow-orchestrator` (a test), and the skills README. `model-validatealignment` uses boundary folder paths as entity scopes, so its examples and fixtures use folder names too.
 - **To check during analysis**:
-  - `OrgDocument/orgModel` also holds an empty folder `01 - Skill Development Process 2`. It is not tracked by git, but under DD-002 it would clash with `01`.
+  - `OrgDocument/orgModel` also held an empty folder `01 - Skill Development Process 2`; deleted (DD-009).
   - Whether any ID or link is derived from a folder name (for example the `org-model-map` model ids, `hierarchy-index.json`, relative links in `main.md` files and in project documents that point into `orgModel`).
   - Project folders (`OrgDocument/projects/NN - Name`) are out of scope (DD-006).

@@ -6,7 +6,7 @@
 **Project Created**: 2026-12-11  
 **Implementation Start**: Uncommitted  
 **Target Completion**: 21.61 working days for one person (19.08 + 2.53 buffer); 2027-01-11 if started 2026-12-11, holidays not deducted  
-**Status**: Planned
+**Status**: In Progress
 
 ## Executive Summary
 
@@ -96,3 +96,5 @@ Review points for the project owner: **M1** (inventory and naming convention, be
 - 2026-12-11: Project initialized (project-document-management).
 - 2026-12-11: Issue described by the owner; decisions DD-001 to DD-006 taken.
 - 2026-12-11: Plan written from task-breakdown.json, effort-estimates.json and project-schedule.json after requirements (17) and goals. Start date and staffing left uncommitted. Status Initialized → Planned.
+- 2026-12-11: DD-007 to DD-009 decided after the inventory (links-only fix for finished records, index-only example trees, empty folder deleted).
+- 2026-12-11: T01 completed: inventory.md (4 scripts, 1 gate, 30 skill documents, 35 OrgDocument files linking into model folders; R-004 holds with gaps G-1 to G-5). Status Planned → In Progress.
