@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Org Model Map</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root {
+    --bg: #F5F7FF; --ink: #2B2F4A; --muted: #7A80A6; --accent: #FF6B8B; --edge: #8E9BFF; --panel: #FFFFFF;
+    font-family: ui-rounded, "SF Pro Rounded", "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink); }
+  body { display: grid; grid-template-rows: auto 1fr; }
+  header { display: flex; align-items: center; gap: 16px; padding: 12px 20px; }
+  header h1 { margin: 0; font-size: 20px; font-weight: 800; }
+  header .levels { margin-left: auto; display: flex; gap: 6px; }
+  header .levels button { border: 0; background: #E8EBFF; color: var(--ink); font: inherit; font-weight: 700; font-size: 13px;
+    padding: 6px 14px; border-radius: 999px; cursor: pointer; }
+  header .levels button.on { background: var(--edge); color: #fff; }
+  main { display: grid; grid-template-columns: 280px 1fr; gap: 14px; padding: 0 14px 14px; min-height: 0; }
+  .panel { background: var(--panel); border-radius: 20px; box-shadow: 0 4px 18px rgba(80, 90, 160, .08); min-height: 0; }
+  #tree { padding: 14px 10px; overflow: auto; }
+  #tree h2 { margin: 0 8px 10px; font-size: 12px; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); }
+  #view { position: relative; overflow: hidden; }
+  #svg { width: 100%; height: 100%; display: block; user-select: none; }
+  .hint { position: absolute; left: 18px; bottom: 14px; font-size: 12px; color: var(--muted); }
+  .legend { position: absolute; left: 18px; top: 14px; font-size: 12px; color: var(--muted); }
+  .legend i { display: inline-block; vertical-align: middle; width: 22px; border-top: 2px solid #7A85B8; margin-right: 5px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Org Model Map</h1>
+  <nav class="levels" id="levels" aria-label="Levels"></nav>
+</header>
+<main>
+  <nav id="tree" class="panel" aria-label="Models"><h2>Models</h2><ul id="treeRoot"></ul></nav>
+  <section id="view" class="panel" aria-label="Relationship view">
+    <div class="legend"><i></i>relationship</div>
+    <svg id="svg" role="img" aria-label="Models, boundaries, entities and relationships"></svg>
+    <div class="hint" id="hint"></div>
+  </section>
+</main>
+<script type="application/json" id="org-model-map-data">__MAP_DATA__</script>
+<script>
+/*__MAP_SCENE__*/
+</script>
+<script>
+/*__MAP_PAGE__*/
+</script>
+</body>
+</html>

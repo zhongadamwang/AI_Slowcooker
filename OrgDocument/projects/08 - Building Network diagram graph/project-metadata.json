@@ -7,7 +7,7 @@
   "created": "2026-12-09",
   "last_updated": "2026-12-11",
   "status": "In Progress",
-  "version": "1.0.11",
+  "version": "1.0.12",
   "evolution_history": [
     {
       "version": "1.0.0",
@@ -81,6 +81,12 @@
       "version": "1.0.11",
       "date": "2026-12-11",
       "change": "M3 round 2 approved (I-1, I-2 Keep; R-019 Pass); T08 completed; M3 and M4 reached; SCOPE-CHG-001 implemented",
+      "changed_by": "project-planning-tracking"
+    },
+    {
+      "version": "1.0.12",
+      "date": "2026-12-11",
+      "change": "T10 completed: map page (template, scene layout, SVG renderer, build_map_page.py, tests); real and sample pages in artifacts/Testing",
       "changed_by": "project-planning-tracking"
     }
   ],

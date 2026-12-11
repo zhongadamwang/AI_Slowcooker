@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-11T06:29:28Z",
+  "generated_at": "2026-12-11T06:59:43Z",
   "suite_passed": true,
-  "passed": 98,
-  "total": 98,
+  "passed": 99,
+  "total": 99,
   "checks": [
     {
       "check": "structure: change-impact-analysis",
@@ -452,17 +452,17 @@
     {
       "check": "tests: hierarchy-management/scripts/test_build_metadata.py",
       "passed": true,
-      "detail": "Ran 11 tests in 0.014s | OK"
+      "detail": "Ran 11 tests in 0.015s | OK"
     },
     {
       "check": "tests: hierarchy-management/scripts/test_metadata_schema.py",
       "passed": true,
-      "detail": "Ran 12 tests in 0.001s | OK"
+      "detail": "Ran 12 tests in 0.002s | OK"
     },
     {
       "check": "tests: hierarchy-validation/scripts/test_check_box_boundaries.py",
       "passed": true,
-      "detail": "Ran 6 tests in 0.009s | OK"
+      "detail": "Ran 6 tests in 0.010s | OK"
     },
     {
       "check": "tests: model-validatealignment/scripts/test_alignment_contract.py",
@@ -472,7 +472,7 @@
     {
       "check": "tests: model-validatealignment/scripts/test_alignment_loader.py",
       "passed": true,
-      "detail": "Ran 25 tests in 0.132s | OK"
+      "detail": "Ran 25 tests in 0.117s | OK"
     },
     {
       "check": "tests: model-validatealignment/scripts/test_alignment_report.py",
@@ -483,6 +483,11 @@
       "check": "tests: org-model-map/scripts/test_build_map_data.py",
       "passed": true,
       "detail": "Ran 14 tests in 0.015s | OK"
+    },
+    {
+      "check": "tests: org-model-map/scripts/test_map_page.py",
+      "passed": true,
+      "detail": "Ran 7 tests in 0.075s | OK"
     },
     {
       "check": "tests: screen-generatemockup/scripts/test_prototype_contract.py",

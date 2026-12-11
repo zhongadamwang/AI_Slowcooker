@@ -4,6 +4,8 @@
 Test plans, test results, and verification evidence for the network diagram graph software.
 
 ## Contents
-- [`integration-test-report.md`](integration-test-report.md) — EDPS skill-suite integration run last run after T07 added the org-model-map skill (98/98 checks passed)
+- [`integration-test-report.md`](integration-test-report.md) — EDPS skill-suite integration run last run after T10 added the map page (99/99 checks passed)
 - [`integration-test-results.json`](integration-test-results.json) — The same results in machine-readable form
 - [`org-model-map-data.json`](org-model-map-data.json) — Map data built from the repository's orgModel by `org-model-map` (T07); valid against map data format 2.0
+- [`org-model-map.html`](org-model-map.html) — The map page built from the real orgModel by `build_map_page.py` (T10: relationship view per level)
+- [`org-model-map-sample.html`](org-model-map-sample.html) — The same page with the T08 sample data embedded, for trying every kind of line

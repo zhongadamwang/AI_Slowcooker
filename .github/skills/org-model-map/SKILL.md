@@ -1,9 +1,9 @@
 ---
 name: org-model-map
-description: Build the Org Model Map data - one JSON document (map data format 2.0) listing the Organisation model and every process model, level, box boundary, business entity with its domain-model properties, and class-diagram relationship in OrgDocument/orgModel - by running the bundled build_map_data.py over hierarchy-index.json, each hierarchy-metadata.json and the domain-model.md class diagrams, and check it with map_format.py. Lists entities with no matching class and unreadable class-diagram lines as warnings. Use when the user wants the org model map built or refreshed after orgModel edits, wants to know which entities lack a domain-model class, or needs map data checked against the format.
+description: Build the Org Model Map data - one JSON document (map data format 2.0) listing the Organisation model and every process model, level, box boundary, business entity with its domain-model properties, and class-diagram relationship in OrgDocument/orgModel - by running the bundled build_map_data.py over hierarchy-index.json, each hierarchy-metadata.json and the domain-model.md class diagrams, check it with map_format.py, and write the self-contained map page with build_map_page.py. Lists entities with no matching class and unreadable class-diagram lines as warnings. Use when the user wants the org model map built or refreshed after orgModel edits, wants to know which entities lack a domain-model class, or needs map data checked against the format.
 license: MIT
 metadata:
-  version: 2.0.0
+  version: 2.1.0
   last-updated: "2026-12-11"
 ---
 
@@ -54,7 +54,17 @@ Each warning is printed to stderr as `WARNING ...` and kept in the document's `w
 | `<relationship>: several entities share a class ...` | Two entities in one process have the same class, so the relationship is repeated with `@n` ids | Usually intended; otherwise give one entity a different `domain_class` |
 | `<file>: listed in the index but missing` | The index is stale | Refresh the index (see Inputs) |
 
-### 3. Check a file
+### 3. Build the page
+
+```bash
+python3 .github/skills/org-model-map/scripts/build_map_page.py --out "<folder>/org-model-map.html"
+```
+
+Writes one self-contained HTML file (DD-008) with the map data embedded; it opens from disk with no server. It builds the data from `--orgmodel` (default `OrgDocument/orgModel`), or embeds an existing file with `--data FILE`. Invalid data is refused.
+
+The page is assembled from [assets/org-model-map.html](assets/org-model-map.html), [assets/map-scene.js](assets/map-scene.js) (layout, no DOM; tested with Node) and [assets/map-page.js](assets/map-page.js) (SVG rendering).
+
+### 4. Check a file
 
 ```bash
 python3 .github/skills/org-model-map/scripts/map_format.py "<folder>/org-model-map-data.json"
@@ -62,7 +72,7 @@ python3 .github/skills/org-model-map/scripts/map_format.py "<folder>/org-model-m
 
 It checks shape, references, sorting and every derived field (levels, back-references, `cross_boundary`, `cross_model`, `linked_models`).
 
-### 4. Gate
+### 5. Gate
 
 ```bash
 python3 .github/skills/edps-workflow-orchestrator/scripts/run_gate.py org-model-map \
