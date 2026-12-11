@@ -1,0 +1,208 @@
+{
+  "project_id": "PRJ-09",
+  "generated_at": "2026-12-11T00:00:00Z",
+  "total_requirements": 17,
+  "requirements": [
+    {
+      "id": "R-001",
+      "source_file": "model-folder-naming-issue.md",
+      "location_hint": "para 1, sentence 2",
+      "text": "Paths in the organisation's document tree shall stay within the Windows path length limit as model hierarchies get deeper.",
+      "tags": [
+        "nonfunctional",
+        "constraint"
+      ],
+      "confidence": 0.85,
+      "section": "Path length"
+    },
+    {
+      "id": "R-002",
+      "source_file": "model-folder-naming-issue.md",
+      "location_hint": "para 1, sentence 3",
+      "text": "A model folder shall be named by its hierarchy index number only, without the model name.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.9,
+      "section": "Folder naming"
+    },
+    {
+      "id": "R-003",
+      "source_file": "model-folder-naming-issue.md",
+      "location_hint": "para 1, sentence 4",
+      "text": "The folder naming change shall cause no loss of information.",
+      "tags": [
+        "nonfunctional"
+      ],
+      "confidence": 0.8,
+      "section": "Folder naming"
+    },
+    {
+      "id": "R-004",
+      "source_file": "model-folder-naming-issue.md",
+      "location_hint": "para 1, sentence 4",
+      "text": "All information carried by a model folder's name (such as the model name) is already held in the model's metadata files.",
+      "tags": [
+        "assumption"
+      ],
+      "confidence": 0.7,
+      "section": "Folder naming"
+    },
+    {
+      "id": "R-005",
+      "source_file": "model-folder-naming-issue.md",
+      "location_hint": "para 1, sentence 5",
+      "text": "The whole OrgDocument folder shall be reviewed for the effects of the naming change.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.9,
+      "section": "OrgDocument update"
+    },
+    {
+      "id": "R-006",
+      "source_file": "model-folder-naming-issue.md",
+      "location_hint": "para 1, sentence 5",
+      "text": "The OrgDocument folder shall be updated to adopt the new model folder naming.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.9,
+      "section": "OrgDocument update"
+    },
+    {
+      "id": "R-007",
+      "source_file": "model-folder-naming-issue.md",
+      "location_hint": "para 1, sentence 6",
+      "text": "All skills that create, read or refer to model folders shall be updated for the new naming.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.85,
+      "section": "Skills update"
+    },
+    {
+      "id": "R-008",
+      "source_file": "model-folder-naming-issue.md",
+      "location_hint": "para 1, sentence 7",
+      "text": "A skill shall convert other document trees created with earlier skill versions to the new naming.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.85,
+      "section": "Converting older trees"
+    },
+    {
+      "id": "R-009",
+      "source_file": "model-folder-naming-issue.md",
+      "location_hint": "para 1, sentence 1",
+      "text": "People reading the document tree shall still be able to tell which model a folder holds after the model name is removed from the folder name.",
+      "tags": [
+        "nonfunctional"
+      ],
+      "confidence": 0.45,
+      "section": "Readability"
+    },
+    {
+      "id": "R-010",
+      "source_file": "design-decisions.md",
+      "location_hint": "DD-001",
+      "text": "Sub-model folders shall be named with the 2-digit index only (01, 02, …), replacing the [NN]-[Name]Boundary pattern.",
+      "tags": [
+        "functional",
+        "constraint"
+      ],
+      "confidence": 0.95,
+      "section": "Folder naming"
+    },
+    {
+      "id": "R-011",
+      "source_file": "design-decisions.md",
+      "location_hint": "DD-001",
+      "text": "Tools shall recognise a sub-model folder as a folder whose name is exactly two digits.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.95,
+      "section": "Folder naming"
+    },
+    {
+      "id": "R-012",
+      "source_file": "design-decisions.md",
+      "location_hint": "DD-001",
+      "text": "A model's name shall be kept in its main.md and in hierarchy-metadata.json.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.9,
+      "section": "Folder naming"
+    },
+    {
+      "id": "R-013",
+      "source_file": "design-decisions.md",
+      "location_hint": "DD-002",
+      "text": "Top-level process folders in OrgDocument/orgModel shall be named with the 2-digit index only, replacing the [NN] - [Process Name] pattern.",
+      "tags": [
+        "functional",
+        "constraint"
+      ],
+      "confidence": 0.95,
+      "section": "Folder naming"
+    },
+    {
+      "id": "R-014",
+      "source_file": "design-decisions.md",
+      "location_hint": "DD-003",
+      "text": "Converting document trees made with earlier skill versions shall be done by extending the existing migration-tools skill, not by a new skill.",
+      "tags": [
+        "constraint"
+      ],
+      "confidence": 0.95,
+      "section": "Converting older trees"
+    },
+    {
+      "id": "R-015",
+      "source_file": "design-decisions.md",
+      "location_hint": "DD-004",
+      "text": "Every model folder's main.md shall start with the model's number and name, and a generated index shall list number → name for the whole tree.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.95,
+      "section": "Readability"
+    },
+    {
+      "id": "R-016",
+      "source_file": "design-decisions.md",
+      "location_hint": "DD-005",
+      "text": "At least 10 sub-model levels below a process folder shall fit within the 260-character Windows path limit when the repository is cloned to a folder path of up to 100 characters.",
+      "tags": [
+        "nonfunctional",
+        "constraint"
+      ],
+      "confidence": 0.95,
+      "section": "Path length"
+    },
+    {
+      "id": "R-017",
+      "source_file": "design-decisions.md",
+      "location_hint": "DD-006",
+      "text": "Project folders (OrgDocument/projects/NN - Name) shall keep their names; only model folders are renamed.",
+      "tags": [
+        "out-of-scope"
+      ],
+      "confidence": 0.95,
+      "section": "Scope"
+    }
+  ],
+  "glossary_suspects": [
+    "OrgDocument",
+    "orgModel",
+    "hierarchy-metadata.json",
+    "hierarchy index",
+    "Windows path length limit (MAX_PATH, 260 characters)",
+    "migration-tools",
+    "main.md",
+    "boundary / sub-model folder"
+  ]
+}

@@ -1,0 +1,24 @@
+# Design Decisions — 09 - Building Skills Iteration 6
+
+**Last Updated**: 2026-12-11
+
+Decisions on the model folder naming fix, taken with the project owner: DD-001 to DD-003 after the first survey below, DD-004 to DD-006 while extracting goals. Source: [model-folder-naming-issue.md](../Source%20Materials/model-folder-naming-issue.md).
+
+| ID | Decision | Why | Date |
+|---|---|---|---|
+| DD-001 | **Sub-model folders are named by their 2-digit index only** (`01`, `02`, …), replacing `[NN]-[Name]Boundary`. Tools recognise a sub-model folder as a name of exactly two digits. The model's name lives in its `main.md` and in `hierarchy-metadata.json`. | A `[NN]-[Name]Boundary` level adds about 25 characters; the 260-character Windows path limit is reached after about 5 levels. Two-digit names add 3 characters per level. | 2026-12-11 |
+| DD-002 | **Top-level process folders are also index only** (`OrgDocument/orgModel/01`, …), replacing `[NN] - [Process Name]`. | Uniform naming and the most path budget. People find a process through its `main.md` and the hierarchy index. | 2026-12-11 |
+| DD-003 | **Converting trees made with earlier skill versions extends the existing `migration-tools` skill** rather than adding a new skill. | One place for upgrading old document trees; it already has a preview mode that never edits the originals. | 2026-12-11 |
+| DD-004 | **Reading aid: both.** Every model folder's `main.md` starts with the model's number and name, and a generated index lists number → name for the whole tree. | The folder name no longer tells a reader which model it holds (R-009). | 2026-12-11 |
+| DD-005 | **Depth target: 10 sub-model levels** below a process folder must fit within the 260-character Windows path limit when the repository is cloned to a folder path of up to 100 characters. | Gives R-001 a checkable target. | 2026-12-11 |
+| DD-006 | **Project folders are out of scope.** `OrgDocument/projects/NN - Name` keep their names; only model folders change. | They are not model folders, and the issue is about model depth. | 2026-12-11 |
+
+## First Survey (2026-12-11)
+
+- **Folders affected now**: the three process folders in `OrgDocument/orgModel` (they have no sub-model folders yet) and the uploaded test models in PRJ-08 `artifacts/Sample Data/test-orgModel` (one process with one sub-model, `01-RecipeWorkflowBoundary`). Test fixtures in older projects (for example PRJ-03 `T22-fixtures`) hold their own `orgmodel-folder` trees.
+- **Longest path today**: 183 characters relative to the repository root (in the PRJ-08 test models), plus the length of the clone's own folder on each machine.
+- **Skills that build or read these folder names**: `hierarchy-management` (10 files, including `build_metadata.py`, which recognises sub-model folders by the pattern `NN-NameBoundary`), `hierarchy-validation`, `documentation-automation`, `change-impact-analysis`, `edps-compliance`, `orgmodel-update`, `project-document-management`, `domain-alignentities`, `org-model-map`, `edps-workflow-orchestrator` (a test), and the skills README. `model-validatealignment` uses boundary folder paths as entity scopes, so its examples and fixtures use folder names too.
+- **To check during analysis**:
+  - `OrgDocument/orgModel` also holds an empty folder `01 - Skill Development Process 2`. It is not tracked by git, but under DD-002 it would clash with `01`.
+  - Whether any ID or link is derived from a folder name (for example the `org-model-map` model ids, `hierarchy-index.json`, relative links in `main.md` files and in project documents that point into `orgModel`).
+  - Project folders (`OrgDocument/projects/NN - Name`) are out of scope (DD-006).

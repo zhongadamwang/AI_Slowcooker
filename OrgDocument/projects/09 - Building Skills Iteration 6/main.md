@@ -7,7 +7,7 @@ Fix a critical model hierarchy naming issue in the EDPS skill system. The detail
 
 **Archetype**: flat  
 **Collaboration Mode**: Solo  
-**Status**: Initialized — Awaiting Requirements  
+**Status**: Planned — 9 tasks, start uncommitted  
 **Created**: 2026-12-11  
 **Branch**: `fix-model-hierarchy-naming` (started from `Build-a-network-diagram-graph`)  
 
@@ -31,6 +31,6 @@ To be defined from the issue description.
 To be defined in [project-plan.md](project-plan.md).
 
 ---
-**Project Status**: Initialized — Awaiting Requirements  
+**Project Status**: Planned  
 **Last Updated**: 2026-12-11  
-**Next Steps**: Describe the model hierarchy naming issue (add it to Source Materials), then analyse it and plan the fix
+**Next Steps**: Start T01 (inventory of naming dependencies); see [project-plan.md](project-plan.md)
