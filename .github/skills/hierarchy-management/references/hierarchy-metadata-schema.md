@@ -38,7 +38,7 @@ The model that a participant node appears in is the decomposed node whose `child
   "root_process": {
     "id": "string — unique process identifier (slug, e.g. 'customer-order-journey')",
     "name": "string — human-readable process name",
-    "folder": "string — relative path to root folder",
+    "folder": "string — the process folder's name: its two-digit number, e.g. \"01\"",
     "level": 0
   },
   "generated_at": "ISO8601 timestamp",
@@ -84,7 +84,7 @@ Each key in `nodes` is the participant's identifier (PascalCase slug). Each valu
   "type": "actor | boundary | control | entity",
   "level": "number — 0-based depth in hierarchy",
   "status": "available | decomposed | leaf",
-  "folder": "string — relative path to this node's folder (null for non-decomposed nodes)",
+  "folder": "string — number path of this node's sub-model folder from the process root, e.g. \"01/02\" (null for non-decomposed nodes)",
   "parent_id": "string | null — id of parent node (null for root)",
   "children": ["array of child node ids"],
   "source_diagram": "string — relative path to the collaboration.md where this participant is defined",
@@ -132,7 +132,7 @@ Each key in `nodes` is the participant's identifier (PascalCase slug). Each valu
 ```json
 {
   "box_boundaries": {
-    "01-EcommercePlatformBoundary/collaboration.md": [
+    "01/collaboration.md": [
       {
         "label": "string — box label, as in box_boundary",
         "color": "string | null — Mermaid colour as written (e.g. 'rgb(240,248,255)'), null when none",
@@ -148,7 +148,7 @@ Rules:
 - A node's `box_boundary` and the box's `participants` must agree.
 - Mermaid sequence diagrams do not nest boxes, so a participant is in at most one box.
 
-**Box boundaries are not boundary participants.** A *box boundary* is a `box ... end` grouping in a collaboration diagram. A *boundary participant* is a node with `type: "boundary"`, an interface stereotype. `[NN]-[Name]Boundary/` folders hold decomposed control participants. These are three different things.
+**Box boundaries are not boundary participants.** A *box boundary* is a `box ... end` grouping in a collaboration diagram. A *boundary participant* is a node with `type: "boundary"`, an interface stereotype. Numbered sub-model folders (`01/`, `01/02/`) hold decomposed control participants. These are three different things.
 
 ---
 
@@ -195,7 +195,7 @@ A complete 1.3 document. The root diagram has one box, "Online Store", and `Cust
   "root_process": {
     "id": "customer-order-journey",
     "name": "Customer Order Journey",
-    "folder": "01-CustomerOrderJourney",
+    "folder": "01",
     "level": 0
   },
   "generated_at": "2026-03-14T10:00:00Z",
@@ -226,7 +226,7 @@ A complete 1.3 document. The root diagram has one box, "Online Store", and `Cust
       "type": "control",
       "level": 0,
       "status": "decomposed",
-      "folder": "01-EcommercePlatformBoundary",
+      "folder": "01",
       "parent_id": null,
       "children": [
         "WebFrontend",
@@ -234,7 +234,7 @@ A complete 1.3 document. The root diagram has one box, "Online Store", and `Cust
         "OrderService"
       ],
       "source_diagram": "collaboration.md",
-      "decomposition_link": "01-EcommercePlatformBoundary/collaboration.md",
+      "decomposition_link": "01/collaboration.md",
       "box_boundary": "Online Store",
       "complexity_metrics": {
         "interaction_count": 6,
@@ -253,7 +253,7 @@ A complete 1.3 document. The root diagram has one box, "Online Store", and `Cust
       "folder": null,
       "parent_id": "ECommercePlatform",
       "children": [],
-      "source_diagram": "01-EcommercePlatformBoundary/collaboration.md",
+      "source_diagram": "01/collaboration.md",
       "decomposition_link": null,
       "box_boundary": "Storefront",
       "complexity_metrics": null
@@ -267,7 +267,7 @@ A complete 1.3 document. The root diagram has one box, "Online Store", and `Cust
       "folder": null,
       "parent_id": "ECommercePlatform",
       "children": [],
-      "source_diagram": "01-EcommercePlatformBoundary/collaboration.md",
+      "source_diagram": "01/collaboration.md",
       "decomposition_link": null,
       "box_boundary": "Order Handling",
       "complexity_metrics": {
@@ -284,15 +284,15 @@ A complete 1.3 document. The root diagram has one box, "Online Store", and `Cust
       "type": "control",
       "level": 1,
       "status": "decomposed",
-      "folder": "01-EcommercePlatformBoundary/01-OrderManagementBoundary",
+      "folder": "01/01",
       "parent_id": "ECommercePlatform",
       "children": [
         "OrderAPI",
         "OrderEngine",
         "OrderRepository"
       ],
-      "source_diagram": "01-EcommercePlatformBoundary/collaboration.md",
-      "decomposition_link": "01-EcommercePlatformBoundary/01-OrderManagementBoundary/collaboration.md",
+      "source_diagram": "01/collaboration.md",
+      "decomposition_link": "01/01/collaboration.md",
       "box_boundary": "Order Handling",
       "complexity_metrics": {
         "interaction_count": 14,
@@ -313,7 +313,7 @@ A complete 1.3 document. The root diagram has one box, "Online Store", and `Cust
       "folder": null,
       "parent_id": "OrderService",
       "children": [],
-      "source_diagram": "01-EcommercePlatformBoundary/01-OrderManagementBoundary/collaboration.md",
+      "source_diagram": "01/01/collaboration.md",
       "decomposition_link": null,
       "box_boundary": "Order Management",
       "complexity_metrics": null
@@ -327,7 +327,7 @@ A complete 1.3 document. The root diagram has one box, "Online Store", and `Cust
       "folder": null,
       "parent_id": "OrderService",
       "children": [],
-      "source_diagram": "01-EcommercePlatformBoundary/01-OrderManagementBoundary/collaboration.md",
+      "source_diagram": "01/01/collaboration.md",
       "decomposition_link": null,
       "box_boundary": "Order Management",
       "complexity_metrics": {
@@ -347,7 +347,7 @@ A complete 1.3 document. The root diagram has one box, "Online Store", and `Cust
       "folder": null,
       "parent_id": "OrderService",
       "children": [],
-      "source_diagram": "01-EcommercePlatformBoundary/01-OrderManagementBoundary/collaboration.md",
+      "source_diagram": "01/01/collaboration.md",
       "decomposition_link": null,
       "box_boundary": "Data Store",
       "domain_class": "Order",
@@ -364,7 +364,7 @@ A complete 1.3 document. The root diagram has one box, "Online Store", and `Cust
         ]
       }
     ],
-    "01-EcommercePlatformBoundary/collaboration.md": [
+    "01/collaboration.md": [
       {
         "label": "Storefront",
         "color": null,
@@ -381,7 +381,7 @@ A complete 1.3 document. The root diagram has one box, "Online Store", and `Cust
         ]
       }
     ],
-    "01-EcommercePlatformBoundary/01-OrderManagementBoundary/collaboration.md": [
+    "01/01/collaboration.md": [
       {
         "label": "Order Management",
         "color": null,

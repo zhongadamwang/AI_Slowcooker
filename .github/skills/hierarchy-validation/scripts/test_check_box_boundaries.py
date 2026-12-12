@@ -44,11 +44,11 @@ class BoxBoundaryRuleTest(unittest.TestCase):
         self.assertIn("box 'Order Intake'", check(self.proc)[0]["message"])
 
     def test_diagram_edited_without_refresh_is_an_error(self):
-        child = self.proc / "01-OrderHandlingBoundary" / "collaboration.md"
+        child = self.proc / "01" / "collaboration.md"
         child.write_text(CHILD_DIAGRAM.replace('box Aqua Payment Services', 'box Aqua Billing'), encoding="utf-8")
         locations = {f["location"] for f in check(self.proc)}
         self.assertIn("nodes.Payments", locations)
-        self.assertIn("box_boundaries[01-OrderHandlingBoundary/collaboration.md]", locations)
+        self.assertIn("box_boundaries[01/collaboration.md]", locations)
         refresh(self.proc, now="2026-12-11T00:00:00Z")
         self.assertEqual(check(self.proc), [])
 

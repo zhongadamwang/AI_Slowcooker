@@ -34,6 +34,10 @@ Update every other skill found in T01 (expected: hierarchy-validation, documenta
 
 - T03 - Update hierarchy-management for Index-Only Folders
 
+## Notes
+
+- Done early in T03: the builder fixtures in `hierarchy-validation/scripts/test_check_box_boundaries.py` and `org-model-map/scripts/test_build_map_data.py` already use index-only names.
+
 ## Risks
 
 - org-model-map ids change and break PRJ-08's pages — *Mitigation: Rebuild PRJ-08's pages and run its tests as part of this task*

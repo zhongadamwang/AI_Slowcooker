@@ -3,20 +3,20 @@
 **Project**: 09 - Building Skills Iteration 6
 **Last Updated**: 2026-12-11
 **Total Tasks**: 9
-**Completed**: 2
+**Completed**: 3
 **In Progress**: 0
-**Not Started**: 7
+**Not Started**: 6
 **Blocked**: 0
 
 ## Summary Dashboard
 
 ```
-Progress: [█████░░░░░░░░░░░░░░░░░] 22% Complete (2/9 tasks)
+Progress: [███████░░░░░░░░░░░░░░░] 33% Complete (3/9 tasks)
 ```
 
 ### Phase Completion Status
 - **Phase 1 - Inventory & Convention**: 2/2 (T01, T02)
-- **Phase 2 - Skills**: 0/3 (T03, T04, T05)
+- **Phase 2 - Skills**: 1/3 (T03, T04, T05)
 - **Phase 3 - Conversion**: 0/2 (T06, T07)
 - **Phase 4 - Validation & Release**: 0/2 (T08, T09)
 
@@ -26,7 +26,7 @@ Progress: [█████░░░░░░░░░░░░░░░░░] 2
 |---|---|---|---|---|---|---|---|
 | [T01](T01-inventory-naming-dependencies.md) | Inventory Naming Dependencies | 1 | P0 | 1.83 | ✅ Completed | 0.0 – 1.83 | None |
 | [T02](T02-specify-the-index-only-naming-convention.md) | Specify the Index-Only Naming Convention | 1 | P0 | 1.0 | ✅ Completed | 1.83 – 2.83 | T01 |
-| [T03](T03-update-hierarchy-management-for-index-only-folders.md) | Update hierarchy-management for Index-Only Folders | 2 | P0 | 3.5 | ⬜ Not Started | 2.83 – 6.33 | T02 |
+| [T03](T03-update-hierarchy-management-for-index-only-folders.md) | Update hierarchy-management for Index-Only Folders | 2 | P0 | 3.5 | ✅ Completed | 2.83 – 6.33 | T02 |
 | [T04](T04-update-other-skills-for-the-new-naming.md) | Update Other Skills for the New Naming | 2 | P0 | 3.5 | ⬜ Not Started | 6.33 – 9.83 | T03 |
 | [T05](T05-add-the-path-length-check.md) | Add the Path-Length Check | 2 | P1 | 1.0 | ⬜ Not Started | 9.83 – 10.83 | T02 |
 | [T06](T06-extend-migration-tools-to-convert-older-trees.md) | Extend migration-tools to Convert Older Trees | 3 | P0 | 3.83 | ⬜ Not Started | 10.83 – 14.66 | T03 |
@@ -36,7 +36,7 @@ Progress: [█████░░░░░░░░░░░░░░░░░] 2
 
 ## Progress Against Schedule
 
-- **Status**: Started 2026-12-11. T01 and T02 completed 2026-12-11 (planned working days 0–2.83). M1 (convention agreed) reached 2026-12-11 (planned 2026-12-15) with one change from the owner's review: depth is not limited (DD-010). Next: T03.
+- **Status**: Started 2026-12-11. T01 and T02 completed 2026-12-11 (planned working days 0–2.83). M1 (convention agreed) reached 2026-12-11 (planned 2026-12-15) with one change from the owner's review: depth is not limited (DD-010). T03 completed 2026-12-11 (planned working days 2.83–6.33). Next: T04.
 - **Planned duration**: 19.08 working days + 2.53 buffer = 21.61 for one person ([project-schedule.md](../artifacts/Analysis/project-schedule.md)).
 - **Critical path**: T01 → T02 → T03 → T06 → T07 → T08 → T09 — 14.58 working days with unlimited parallel work; with one person every task is critical.
 

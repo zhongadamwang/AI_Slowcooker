@@ -26,7 +26,7 @@ ROOT_DIAGRAM = """```mermaid
 sequenceDiagram
     %% Stereotypes: Customer=actor | Web=boundary, Orders=control, Catalog=entity | Invoice=entity, AuditLog=entity
     participant Customer as "Customer"
-    %% Decomposition: Orders → 01-OrderHandlingBoundary/collaboration.md
+    %% Decomposition: Orders → 01/collaboration.md
     box rgb(235, 245, 255) "Online Store"
         participant Web as "Web Shop"
         participant Orders as "Order Handling"
@@ -144,13 +144,15 @@ classDiagram
 
 def make_orgmodel(tmp):
     org = Path(tmp) / "OrgDocument" / "orgModel"
-    proc = org / "01 - Order Process"
-    child = proc / "01-OrderHandlingBoundary"
-    grandchild = child / "01-PricingBoundary"
-    billing = org / "02 - Billing Process"
+    proc = org / "01"
+    child = proc / "01"
+    grandchild = child / "01"
+    billing = org / "02"
     grandchild.mkdir(parents=True)
     billing.mkdir()
-    for path, text in [(proc / "collaboration.md", ROOT_DIAGRAM), (proc / "domain-model.md", ROOT_CLASSES),
+    for path, text in [(proc / "main.md", "# 01 - Order Process\n"), (billing / "main.md", "# 02 - Billing Process\n"),
+                       (child / "folder-creation.log", "[2026-12-10T00:00:00Z] CREATED  01/\n  Decomposed: Pricing\n"),
+                       (proc / "collaboration.md", ROOT_DIAGRAM), (proc / "domain-model.md", ROOT_CLASSES),
                        (child / "collaboration.md", CHILD_DIAGRAM), (child / "domain-model.md", CHILD_CLASSES),
                        (grandchild / "collaboration.md", GRANDCHILD_DIAGRAM),
                        (billing / "collaboration.md", BILLING_DIAGRAM), (billing / "domain-model.md", BILLING_CLASSES)]:
@@ -233,7 +235,7 @@ class FixtureTest(unittest.TestCase):
         rules = self.E["order-process/RuleSet"]
         self.assertEqual(rules["model"], "order-process/Pricing")
         self.assertEqual(rules["class"], "RuleSet")
-        self.assertTrue(rules["class_source"].endswith("01-OrderHandlingBoundary/domain-model.md"))
+        self.assertTrue(rules["class_source"].endswith("01/01/domain-model.md"))
         self.assertEqual(self.E["billing-process/Archive"]["class"], "Ledger")
 
     def test_relationships_equal_class_diagram(self):

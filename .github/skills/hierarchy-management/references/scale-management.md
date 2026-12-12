@@ -11,7 +11,7 @@ Analyse a collaboration diagram at any hierarchy level to calculate complexity m
 | `decomposition_candidate_min_interactions` | 5 | Minimum interactions for a control-type participant to be listed as a candidate |
 | Advisory trigger | 80 % of max | Interaction count ≥ 80 % of threshold triggers an advisory warning |
 
-Thresholds can be overridden per hierarchy by setting `complexity_thresholds` in `hierarchy-metadata.json` (see [references/hierarchy-metadata-schema.md](references/hierarchy-metadata-schema.md)).
+Thresholds can be overridden per hierarchy by setting `complexity_thresholds` in `hierarchy-metadata.json` (see [references/hierarchy-metadata-schema.md](hierarchy-metadata-schema.md)).
 
 ### Complexity Metrics Calculation
 
@@ -40,11 +40,11 @@ For a given `collaboration.md`, count:
 **Examples:**
 
 ```
-⚠ ADVISORY  Scale warning — 01-EcommercePlatformBoundary/collaboration.md (Level 0)
+⚠ ADVISORY  Scale warning — 01/collaboration.md (Level 0)
   Interaction count: 6 / 7 (threshold: level_0_max_interactions = 7)
   Action: Consider decomposing one or more control-type participants.
 
-⚠ CRITICAL  Scale warning — 01-EcommercePlatformBoundary/01-OrderManagementBoundary/collaboration.md (Level 1)
+⚠ CRITICAL  Scale warning — 01/01/collaboration.md (Level 1)
   Interaction count: 14 / 12 (threshold: level_n_max_interactions = 12)
   Action: Recommend decomposing one or more control-type participants.
 ```

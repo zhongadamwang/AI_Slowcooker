@@ -100,3 +100,4 @@ Review points for the project owner: **M1** (inventory and naming convention, be
 - 2026-12-11: T01 completed: inventory.md (4 scripts, 1 gate, 30 skill documents, 35 OrgDocument files linking into model folders; R-004 holds with gaps G-1 to G-5). Status Planned → In Progress.
 - 2026-12-11: T02 completed: naming-convention.md (closes G-1 to G-5; path rule: 80 characters inside a model folder; schema stays 1.3). M1 awaits the owner's review.
 - 2026-12-11: M1 reached. The owner approved the inventory and the naming convention with one change: the 10-level figure is a capacity target, not a limit (DD-010, R-018; T03 and T05 each gained an acceptance criterion).
+- 2026-12-11: T03 completed: hierarchy-management 2.0.0 builds index-only trees, reports old-named folders instead of building them, writes both hierarchy indexes, takes names from main.md headings, has no depth limit; gate 1.1.0. Real orgModel stays unconverted until T07.

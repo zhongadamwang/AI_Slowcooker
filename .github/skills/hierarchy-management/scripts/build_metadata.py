@@ -1,14 +1,17 @@
 """Build or refresh hierarchy-metadata.json (schema 1.3) for an orgModel process folder.
 
-Reads the sequence diagrams in the process's collaboration.md and in every
-[NN]-[Name]Boundary sub-folder, and writes [process-folder]/hierarchy-metadata.json.
-Safe to rerun: when nothing in the orgModel changed, the file is left byte-for-byte
-unchanged. See ../references/build-refresh.md for the rules.
+Reads the sequence diagrams in the process's collaboration.md and in every sub-model
+folder (named by its two-digit number only, e.g. 01/02), and writes
+[process-folder]/hierarchy-metadata.json and [process-folder]/hierarchy-index.md.
+Safe to rerun: when nothing in the orgModel changed, the files are left byte-for-byte
+unchanged. Folders that still use the old names ([NN] - [Name], [NN]-[Name]Boundary)
+are reported and not built; convert them with migration-tools first.
+See ../references/build-refresh.md for the rules.
 
 Usage:
   python3 build_metadata.py PROCESS_FOLDER [PROCESS_FOLDER ...]   build or refresh
   python3 build_metadata.py --check PROCESS_FOLDER ...            exit 1 if any file is missing or stale
-  python3 build_metadata.py --index ORGMODEL_FOLDER               refresh every process and ORGMODEL_FOLDER/hierarchy-index.json
+  python3 build_metadata.py --index ORGMODEL_FOLDER               refresh every process and ORGMODEL_FOLDER/hierarchy-index.json/.md
 """
 import argparse
 import datetime
@@ -21,7 +24,13 @@ from metadata_schema import validate
 
 SCHEMA_VERSION = "1.3"
 METADATA_FILE = "hierarchy-metadata.json"
-BOUNDARY_FOLDER = re.compile(r"^\d{2}-([A-Za-z][A-Za-z0-9]*)Boundary$")
+INDEX_MD = "hierarchy-index.md"
+MODEL_FOLDER = re.compile(r"^\d{2}$")  # process and sub-model folders: the two-digit number only
+OLD_PROCESS_FOLDER = re.compile(r"^\d{2}\s*-\s*\S.*$")
+OLD_BOUNDARY_FOLDER = re.compile(r"^\d{2}-[A-Za-z][A-Za-z0-9]*Boundary$")
+HEADING = re.compile(r"^#\s+(.+?)\s*$", re.M)
+CONVERT_HINT = ("old folder naming; convert the tree with migration-tools "
+                "(see hierarchy-management/references/build-refresh.md)")
 TYPES = ("actor", "boundary", "control", "entity")
 DEFAULT_THRESHOLDS = {"level_0_max_interactions": 7, "level_n_max_interactions": 12,
                       "decomposition_candidate_min_interactions": 5}
@@ -174,19 +183,37 @@ def parse_collaboration(path):
     return [merged[k] for k in order], list(boxes.values()), messages, decompositions, warnings
 
 
-def pascal(text):
-    return "".join(w[:1].upper() + w[1:] for w in re.split(r"[^A-Za-z0-9]+", text) if w)
+class OldNamingError(Exception):
+    """The tree still has folders named with the old convention; nothing is built."""
+
+    def __init__(self, folders):
+        self.folders = [str(f) for f in folders]
+        super().__init__("; ".join(f"{f}: {CONVERT_HINT}" for f in self.folders))
+
+
+def is_old_name(name):
+    return bool(OLD_PROCESS_FOLDER.match(name) or OLD_BOUNDARY_FOLDER.match(name))
+
+
+def heading_name(main_md):
+    """Model name from a main.md first heading '# NN - Name' (the number is optional); None if absent."""
+    if not main_md.is_file():
+        return None
+    m = HEADING.search(main_md.read_text(encoding="utf-8"))
+    if not m:
+        return None
+    return re.sub(r"^\d{2}\s+-\s+", "", m.group(1)).strip() or None
 
 
 def log_decompositions(folder):
-    """Map boundary folder name -> participant from folder-creation.log, if present."""
+    """Map sub-model folder name -> participant from the folder-creation.log kept in the parent model folder."""
     log = folder / "folder-creation.log"
     found, current = {}, None
     if log.exists():
         for line in log.read_text(encoding="utf-8").splitlines():
             m = re.search(r"CREATED\s+(\S+?)/?\s*$", line)
             if m:
-                current = m.group(1)
+                current = m.group(1).rstrip("/").split("/")[-1]  # the sub-model folder, e.g. "01"
             m = re.search(r"Decomposed:\s*(\S+)", line)
             if m and current:
                 found[current] = m.group(1)
@@ -202,6 +229,10 @@ def build(process_dir, existing=None):
     root_collab = process_dir / "collaboration.md"
     if not root_collab.exists():
         raise FileNotFoundError(f"{root_collab} does not exist")
+    old_named = [process_dir] if is_old_name(process_dir.name) else []
+    old_named += [p for p in sorted(process_dir.rglob("*")) if p.is_dir() and OLD_BOUNDARY_FOLDER.match(p.name)]
+    if old_named:
+        raise OldNamingError(old_named)
 
     def add_model(folder, rel, parent_key, level, inherited):
         """Add the participants of the model in `folder`; return their node keys."""
@@ -239,22 +270,18 @@ def build(process_dir, existing=None):
         from_log = log_decompositions(folder)
         by_folder = {Path(n["folder"]).name: k for k, n in old_nodes.items() if n.get("folder")}
         for sub in sorted(p for p in folder.iterdir() if p.is_dir()):
-            m = BOUNDARY_FOLDER.match(sub.name)
-            if not m:
-                continue
+            if not MODEL_FOLDER.match(sub.name):
+                continue  # test-cases, use-case-scripts and other non-model folders
             if not (sub / "collaboration.md").exists():
-                warnings.append(f"{sub}: boundary folder has no collaboration.md; skipped")
+                warnings.append(f"{sub}: sub-model folder has no collaboration.md; skipped")
                 continue
+            # The participant a sub-model decomposes comes from the parent's '%% Decomposition:' comment,
+            # folder-creation.log, or the folder recorded in the existing metadata, never from the folder name.
             target = decomps.get(sub.name) or from_log.get(sub.name)
             target = renamed.get(target, target)
             if target not in keys:
                 old_key = by_folder.get(sub.name)
                 target = old_key if old_key in keys else None
-            if target is None:
-                wanted = m.group(1).lower()
-                matches = [k for k in keys if nodes[k]["id"].split(".")[-1].lower() == wanted
-                           or pascal(nodes[k]["label"]).lower() == wanted]
-                target = matches[0] if len(matches) == 1 else None
             if target is None:
                 warnings.append(f"{sub}: no participant of {source} matches this folder; add "
                                 f"'%% Decomposition: <participant> → {sub.name}/collaboration.md' to the parent diagram")
@@ -314,10 +341,14 @@ def assemble(process_dir, existing, nodes, box_map, level_messages, thresholds):
             "total_interactions_by_level": {str(k): v for k, v in sorted(level_messages.items())},
         },
     }
-    name = re.sub(r"^\d+\s*-\s*", "", process_dir.name)
     root = dict(existing.get("root_process") or {})
-    root.setdefault("id", re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-"))
-    root.setdefault("name", name)
+    if not root.get("name"):
+        # A process's name comes from its main.md heading ('# NN - Name'), never from its folder name.
+        root["name"] = heading_name(process_dir / "main.md")
+        if not root["name"]:
+            raise ValueError(f"{process_dir / 'main.md'}: no '# NN - Name' heading to take the process name from, "
+                             f"and {METADATA_FILE} has no root_process.name")
+    root.setdefault("id", re.sub(r"[^a-z0-9]+", "-", root["name"].lower()).strip("-"))
     root["folder"] = process_dir.name
     root["level"] = 0
     doc = {"schema_version": SCHEMA_VERSION, "root_process": root,
@@ -336,23 +367,109 @@ def comparable(doc):
     return {k: v for k, v in doc.items() if k not in ("generated_at", "last_updated")}
 
 
+def _cell(text):
+    return str(text).replace("|", "\\|")
+
+
+def _mermaid_label(text):
+    return str(text).replace('"', "#quot;").replace(";", "#59;")
+
+
+def sub_models(process_dir, doc):
+    """(folder, level, name) for every decomposed node, in folder order. Level counts the process as 0."""
+    rows = []
+    for node in doc["nodes"].values():
+        if node.get("status") == "decomposed" and node.get("folder"):
+            name = heading_name(Path(process_dir) / node["folder"] / "main.md") or node["label"]
+            rows.append((node["folder"], node["level"] + 1, name))
+    return sorted(rows)
+
+
+def process_index(process_dir, doc):
+    """Text of [process]/hierarchy-index.md: every model in the process with its number path and name."""
+    process_dir = Path(process_dir)
+    number, name = process_dir.name, doc["root_process"]["name"]
+    models = [("", 0, name)] + sub_models(process_dir, doc)
+
+    def link(rel, file):
+        target = f"{rel}/{file}" if rel else file
+        return target if (process_dir / target).is_file() else None
+
+    lines = ["# Process Hierarchy Index", "",
+             f"**Root Process**: {number} - {name}  ",
+             f"**Metadata Last Updated**: {doc.get('last_updated') or 'not yet written'}  ",
+             f"**Generated by**: hierarchy-management `build_metadata.py` from [{METADATA_FILE}]({METADATA_FILE}); "
+             "do not edit by hand", "",
+             "Model folders are named by number only. This index gives the name of each one.", "",
+             "## Full Hierarchy Tree", "",
+             "| Level | Model | Collaboration | Process Flow | Domain Model |",
+             "|-------|-------|---------------|--------------|--------------|"]
+    for rel, level, model_name in models:
+        label = f"{number} - {model_name}" if not rel else f"{rel} - {model_name}"
+        main_md = link(rel, "main.md")
+        cells = [f"[{_cell(label)}]({main_md})" if main_md else _cell(label)]
+        for file, text in (("collaboration.md", "diagram"), ("process.md", "flow"), ("domain-model.md", "model")):
+            target = link(rel, file)
+            cells.append(f"[{text}]({target})" if target else "—")
+        lines.append(f"| {level} | " + " | ".join(cells) + " |")
+    lines += ["", "## Hierarchy Tree Diagram", "", "```mermaid", "flowchart TD"]
+    ids = {rel: f"M{i}" for i, (rel, _, _) in enumerate(models)}
+    for rel, level, model_name in models:
+        lines.append(f'    {ids[rel]}["{_mermaid_label((rel or number) + " - " + model_name)}"]')
+    for rel, _, _ in models[1:]:
+        parent = rel.rsplit("/", 1)[0] if "/" in rel else ""
+        lines.append(f"    {ids.get(parent, 'M0')} --> {ids[rel]}")
+    for rel, _, _ in models:
+        target = link(rel, "main.md")
+        if target:
+            lines.append(f'    click {ids[rel]} "{target}"')
+    colours = ["#e1f5fe", "#e8f5e8", "#fff3e0", "#f3e5f5"]
+    for rel, level, _ in models:
+        lines.append(f"    style {ids[rel]} fill:{colours[min(level, len(colours) - 1)]}")
+    stats = doc["hierarchy_statistics"]
+    lines += ["```", "", "## Statistics", "", "| Metric | Value |", "|--------|-------|",
+              f"| Model Levels | {max(level for _, level, _ in models) + 1} |",
+              f"| Models | {len(models)} |",
+              f"| Participants | {stats['total_nodes']} |",
+              f"| Decomposed Participants | {stats['decomposed_count']} |"]
+    return "\n".join(lines) + "\n"
+
+
 def refresh(process_dir, check=False, now=None):
-    """Build and, unless `check`, write the file. Returns (status, warnings, errors)."""
+    """Build and, unless `check`, write hierarchy-metadata.json and hierarchy-index.md.
+
+    Returns (status, warnings, errors). Status is created, updated, unchanged, missing, stale,
+    invalid, or old-naming (the tree still uses old folder names; nothing is written)."""
     process_dir = Path(process_dir)
     path = process_dir / METADATA_FILE
     existing = json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
-    doc, warnings = build(process_dir, existing)
+    try:
+        doc, warnings = build(process_dir, existing)
+    except OldNamingError as exc:
+        return "old-naming", [], [f"{f}: {CONVERT_HINT}" for f in exc.folders]
+    except ValueError as exc:
+        return "invalid", [], [str(exc)]
     errors = validate(doc)
     if errors:
         return "invalid", warnings, errors
-    if existing is not None and comparable(existing) == comparable(doc):
+    meta_same = existing is not None and comparable(existing) == comparable(doc)
+    if meta_same:
+        doc = existing
+    elif not check:
+        stamp = now or datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        doc["generated_at"] = doc["generated_at"] or stamp
+        doc["last_updated"] = stamp
+    index_path = process_dir / INDEX_MD
+    index_text = process_index(process_dir, doc)
+    index_same = index_path.exists() and index_path.read_text(encoding="utf-8") == index_text
+    if meta_same and index_same:
         return "unchanged", warnings, []
     if check:
         return ("missing" if existing is None else "stale"), warnings, []
-    stamp = now or datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-    doc["generated_at"] = doc["generated_at"] or stamp
-    doc["last_updated"] = stamp
-    path.write_text(json.dumps(doc, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    if not meta_same:
+        path.write_text(json.dumps(doc, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    if not index_same:
+        index_path.write_text(index_text, encoding="utf-8")
     return ("created" if existing is None else "updated"), warnings, []
 
 
@@ -360,13 +477,21 @@ INDEX_FILE = "hierarchy-index.json"
 
 
 def build_index(orgmodel_dir):
-    """Return the orgModel-level index of process metadata files (G-05)."""
+    """Return the orgModel-level index of process metadata files (G-05).
+
+    Raises OldNamingError when a process folder still uses the old name."""
     orgmodel_dir = Path(orgmodel_dir)
-    processes, skipped = [], []
+    processes, skipped, old = [], [], []
     for proc in sorted(p for p in orgmodel_dir.iterdir() if p.is_dir()):
         meta = proc / METADATA_FILE
         if not any(proc.iterdir()):
             continue  # empty folders are not tracked by git, so listing them would make the index machine-specific
+        if is_old_name(proc.name):
+            old.append(proc)
+            continue
+        if not MODEL_FOLDER.match(proc.name):
+            skipped.append({"folder": proc.name, "reason": "not a model folder (name is not two digits)"})
+            continue
         if not (proc / "collaboration.md").exists():
             skipped.append({"folder": proc.name, "reason": "no collaboration.md"})
             continue
@@ -376,18 +501,50 @@ def build_index(orgmodel_dir):
                           "schema_version": doc.get("schema_version"),
                           "total_nodes": (doc.get("hierarchy_statistics") or {}).get("total_nodes"),
                           "last_updated": doc.get("last_updated")})
+    if old:
+        raise OldNamingError(old)
     return {"index_version": "1.0", "description": "Every orgModel process and its hierarchy-metadata.json, "
             "written by hierarchy-management build_metadata.py --index.", "processes": processes, "skipped": skipped}
 
 
+def orgmodel_index(orgmodel_dir, index):
+    """Text of ORGMODEL/hierarchy-index.md: every model of every process, by number path."""
+    orgmodel_dir = Path(orgmodel_dir)
+    lines = ["# orgModel Hierarchy Index", "",
+             "**Generated by**: hierarchy-management `build_metadata.py --index`; do not edit by hand", "",
+             "Model folders are named by number only. This index gives the name of every model in the orgModel. "
+             "Level 0 is the organisation; processes are Level 1. Each process's own "
+             "`hierarchy-index.md` links its models' diagrams.", "",
+             "| Path | Level | Model |", "|------|-------|-------|"]
+    for proc in index["processes"]:
+        number = proc["folder"]
+        doc = json.loads((orgmodel_dir / proc["metadata"]).read_text(encoding="utf-8")) if proc["metadata"] else None
+        lines.append(f"| [{number}]({number}/main.md) | 1 | {_cell(proc['name'] or '(no metadata yet)')} |")
+        if doc:
+            for rel, level, name in sub_models(orgmodel_dir / number, doc):
+                lines.append(f"| [{number}/{rel}]({number}/{rel}/main.md) | {level + 1} | {_cell(name)} |")
+    if index["skipped"]:
+        lines += ["", "## Not Indexed", ""] + [f"- `{s['folder']}`: {s['reason']}" for s in index["skipped"]]
+    return "\n".join(lines) + "\n"
+
+
+def index_texts(orgmodel_dir):
+    """{path: text} of the two orgModel-level index files."""
+    index = build_index(orgmodel_dir)
+    return {Path(orgmodel_dir) / INDEX_FILE: json.dumps(index, indent=2, ensure_ascii=False) + "\n",
+            Path(orgmodel_dir) / INDEX_MD: orgmodel_index(orgmodel_dir, index)}
+
+
 def write_index(orgmodel_dir):
-    path = Path(orgmodel_dir) / INDEX_FILE
-    text = json.dumps(build_index(orgmodel_dir), indent=2, ensure_ascii=False) + "\n"
-    if path.exists() and path.read_text(encoding="utf-8") == text:
-        return "unchanged"
-    status = "updated" if path.exists() else "created"
-    path.write_text(text, encoding="utf-8")
-    return status
+    """Write hierarchy-index.json and hierarchy-index.md in the orgModel folder. Returns created/updated/unchanged."""
+    statuses = []
+    for path, text in index_texts(orgmodel_dir).items():
+        if path.exists() and path.read_text(encoding="utf-8") == text:
+            statuses.append("unchanged")
+            continue
+        statuses.append("updated" if path.exists() else "created")
+        path.write_text(text, encoding="utf-8")
+    return "unchanged" if set(statuses) == {"unchanged"} else "created" if "created" in statuses else "updated"
 
 
 def main(argv=None):
@@ -406,24 +563,36 @@ def main(argv=None):
         try:
             status, warnings, errors = refresh(folder, check=args.check)
         except FileNotFoundError as exc:
-            print(f"SKIP {folder}: {exc}")
-            continue
-        print(f"{status.upper():9} {Path(folder) / METADATA_FILE}")
+            if is_old_name(Path(folder).name):
+                status, warnings, errors = "old-naming", [], [f"{folder}: {CONVERT_HINT}"]
+            else:
+                print(f"SKIP {folder}: {exc}")
+                continue
+        print(f"{status.upper():10} {Path(folder) / METADATA_FILE}")
         for w in warnings:
             print(f"  WARN  {w}")
         for e in errors:
             print(f"  ERROR {e}")
-        failed |= status == "invalid" or (args.check and status in ("missing", "stale"))
+        failed |= status in ("invalid", "old-naming") or (args.check and status in ("missing", "stale"))
     if args.index:
-        index = Path(args.index) / INDEX_FILE
-        if args.check:
-            current = index.read_text(encoding="utf-8") if index.exists() else None
-            fresh = json.dumps(build_index(args.index), indent=2, ensure_ascii=False) + "\n"
-            status = "unchanged" if current == fresh else ("missing" if current is None else "stale")
-            failed |= status != "unchanged"
-        else:
-            status = write_index(args.index)
-        print(f"{status.upper():9} {index}")
+        try:
+            texts = index_texts(args.index)
+        except OldNamingError as exc:
+            print(f"{'OLD-NAMING':10} {Path(args.index) / INDEX_FILE} not written")
+            for f in exc.folders:
+                print(f"  ERROR {f}: {CONVERT_HINT}")
+            return 1
+        for path, text in texts.items():
+            current = path.read_text(encoding="utf-8") if path.exists() else None
+            if args.check:
+                status = "unchanged" if current == text else ("missing" if current is None else "stale")
+                failed |= status != "unchanged"
+            elif current == text:
+                status = "unchanged"
+            else:
+                status = "updated" if current is not None else "created"
+                path.write_text(text, encoding="utf-8")
+            print(f"{status.upper():10} {path}")
     return 1 if failed else 0
 
 

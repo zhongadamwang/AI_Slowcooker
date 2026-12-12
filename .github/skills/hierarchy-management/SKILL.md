@@ -3,7 +3,7 @@ name: hierarchy-management
 description: Manage hierarchical process decomposition in EDPS collaboration diagrams. Decomposes control-type participants into Level N+1 sub-processes with their own collaboration diagrams, tracks parent-child relationships across unlimited hierarchy depth, manages the folder structure, and maintains hierarchy metadata, including building or refreshing hierarchy-metadata.json from an existing process folder. Use when a user wants to decompose a participant into a sub-process, navigate a process hierarchy, roll back a decomposition, view hierarchy statistics, create or refresh hierarchy-metadata.json after orgModel edits, or generate a hierarchy tree visualization.
 license: MIT
 metadata:
-  version: 1.1.0
+  version: 2.0.0
   last-updated: "2026-11-16"
 ---
 
@@ -23,12 +23,14 @@ Decompose `control`-type participants into Level N+1 sub-process diagrams, manag
 
 ## Outputs
 
-- `[process-folder]/[NN]-[ParticipantName]Boundary/collaboration.md` — new Level N+1 diagram
-- `[process-folder]/[NN]-[ParticipantName]Boundary/main.md` — sub-process overview with parent/child navigation links, now including a `## System Boundary` section (see below)
-- `[process-folder]/[NN]-[ParticipantName]Boundary/process.md` — activity/workflow diagram for the sub-process
-- `[process-folder]/[NN]-[ParticipantName]Boundary/domain-model.md` — class diagram with entities and relationships
-- `[process-folder]/hierarchy-metadata.json` — updated hierarchy metadata (created if absent)
-- `[process-folder]/folder-creation.log` — audit log appended with each sub-folder created
+- `[parent-folder]/[NN]/collaboration.md` — new Level N+1 diagram, in a sub-model folder named by its two-digit number only
+- `[parent-folder]/[NN]/main.md` — sub-process overview headed `# [NN] - [Name]`, with parent/child navigation links and a `## System Boundary` section (see below)
+- `[parent-folder]/[NN]/process.md` — activity/workflow diagram for the sub-process
+- `[parent-folder]/[NN]/domain-model.md` — class diagram with entities and relationships
+- `[process-folder]/hierarchy-metadata.json` and `[process-folder]/hierarchy-index.md` — updated hierarchy metadata and the number-to-name index (created if absent)
+- `[parent-folder]/folder-creation.log` — audit log appended with each sub-folder created
+
+**Folder naming.** Process folders (`orgModel/[NN]`) and sub-model folders (`[NN]`) are named by their two-digit number only, so that deep hierarchies stay within the Windows path limit. A model's name lives in the first heading of its `main.md` (`# [NN] - [Name]`) and in `hierarchy-metadata.json`, and `hierarchy-index.md` lists every model by number and name. A folder still named `[NN] - [Name]` or `[NN]-[Name]Boundary` uses the old convention: the scripts report it and do not build it; convert the tree with `migration-tools`. The full rules are in [references/folder-naming.md](references/folder-naming.md).
 - Updated navigation links in parent `main.md` and `collaboration.md`
 
 ### System Boundary Declaration
@@ -66,33 +68,17 @@ Before creating anything:
 ### 2. Determine Level and Folder Name
 
 - Detect the current level by inspecting `hierarchy-metadata.json` at the parent level (or counting parent folder depth)
-- Assign a two-digit ordinal prefix: count existing sub-folders in the parent directory and increment (e.g., `01`, `02`, `03`)
-- Folder name pattern: `[NN]-[ParticipantNamePascalCase]Boundary`
+- Assign the next unused two-digit number among the parent's sub-model folders (`01`, `02`, …; numbers of removed sub-models are not reused). A parent holds at most 99 sub-models.
+- Folder name: the number only, matching `^\d{2}$`.
+- Model name: `[Participant Label] Boundary`, written as the `main.md` heading `# [NN] - [Participant Label] Boundary`.
 
-Example: decomposing `OrderService` at Level 1 → `01-OrderServiceBoundary/`
+Example: decomposing `OrderService` (label "Order Service") as the first sub-model of its parent → folder `01/`, heading `# 01 - Order Service Boundary`.
 
-#### 2a. Special Character Sanitization
+Do not create a folder with a two-digit name inside a model folder for any other purpose; such folders are read as sub-models.
 
-Before building the folder name, sanitize the participant name:
+#### 2a. Already Decomposed
 
-| Rule | Input Example | Sanitized Output |
-|------|--------------|-----------------|
-| Remove spaces (PascalCase join) | `Order Service` | `OrderService` |
-| Remove or replace `/` `\` `:` `*` `?` `"` `<` `>` `\|` | `Order/Service` | `OrderService` |
-| Remove leading/trailing hyphens and dots | `.OrderService.` | `OrderService` |
-| Collapse consecutive non-alphanumeric sequences to single hyphen | `Order--Service` | `OrderService` |
-| Preserve existing PascalCase casing | `OrderServiceBoundary` | `OrderServiceBoundary` |
-
-The final folder name must match the regex `^\d{2}-[A-Za-z][A-Za-z0-9]*Boundary$`.
-
-#### 2b. Naming Collision Resolution
-
-Before creating the folder, check whether `[NN]-[ParticipantName]Boundary/` already exists **in the same parent directory**:
-
-1. **Exact match exists** (same ordinal + same name): the decomposition was already performed.
-   - Stop and ask the user: "Sub-folder `[NN]-[ParticipantName]Boundary/` already exists. Do you want to (a) skip creation and reuse the existing folder, (b) overwrite its generated files, or (c) cancel?"
-2. **Name match but different ordinal** (e.g., user renamed the folder): treat as a new decomposition — assign the next available ordinal.
-3. **Ordinal conflict only** (different name, same number): increment the proposed ordinal until a free slot is found.
+Before creating the folder, check whether the participant already has a sub-model: a `%% Decomposition: [ParticipantId] → …` comment in the parent `collaboration.md`, or a node with `status: "decomposed"` in `hierarchy-metadata.json`. If so, the decomposition was already performed: stop and ask the user whether to (a) reuse the existing folder, (b) overwrite its generated files, or (c) cancel.
 
 ### 3. Write the Four Stub Files
 
@@ -105,20 +91,15 @@ Create `main.md`, `process.md`, `collaboration.md`, and `domain-model.md` in the
 
 ### 4. Append the Folder Creation Audit Log
 
-After all files are written, **append** a log entry to `[process-folder]/folder-creation.log` (create if absent):
+After all files are written, **append** a log entry to `folder-creation.log` in the parent model folder (create if absent). The `CREATED` path is the new folder's number, relative to the folder that holds the log:
 
 ```
-[ISO-8601 timestamp] CREATED  [NN]-[ParticipantName]Boundary/
+[ISO-8601 timestamp] CREATED  [NN]/
   Level:      [N+1]
-  Parent:     [ParentProcessName] ([process-folder]/)
+  Parent:     [ParentProcessName] ([parent-folder]/)
   Files:      collaboration.md, main.md, process.md, domain-model.md
-  Decomposed: [ParticipantName] (type: control)
-  Ordinal:    [NN] (sibling count before: [count])
-```
-
-If a collision was resolved (see §2b), also append:
-```
-  Collision:  resolved — [description of resolution]
+  Decomposed: [ParticipantId] (type: control)
+  Name:       [Participant Label] Boundary
 ```
 
 > **Post-Creation Reminder**: After folder creation completes, invoke `documentation-automation` with this folder as the target to generate content-complete documents. The stub files created in Step 3 will be replaced with fully populated `collaboration.md`, `main.md`, `process.md`, and `domain-model.md`.
@@ -134,13 +115,13 @@ Add a **Sub-Processes** section (or entry) to:
 
 | Sub-Process | Collaboration | Process Flow | Domain Model |
 |-------------|--------------|--------------|-------------|
-| [[NN]-[ParticipantName]Boundary]([NN]-[ParticipantName]Boundary/main.md) | [diagram]([NN]-[ParticipantName]Boundary/collaboration.md) | [flow]([NN]-[ParticipantName]Boundary/process.md) | [model]([NN]-[ParticipantName]Boundary/domain-model.md) |
+| [[NN] - [Participant Label] Boundary]([NN]/main.md) | [diagram]([NN]/collaboration.md) | [flow]([NN]/process.md) | [model]([NN]/domain-model.md) |
 ```
 
-2. Parent `collaboration.md` — add a `decomposition` comment after the participant declaration:
+2. Parent `collaboration.md` — add a `decomposition` comment after the participant declaration. It is **required**: it is how the scripts know which participant a numbered folder decomposes (the folder name no longer says).
 
 ```
-%% Decomposition: [ParticipantName] → [NN]-[ParticipantName]Boundary/collaboration.md
+%% Decomposition: [ParticipantId] → [NN]/collaboration.md
 ```
 
 ### 6. Update `hierarchy-metadata.json`
@@ -158,7 +139,7 @@ Key fields to set/update:
 
 After writing the files and updating the parent, make a pass over the navigation links:
 
-- **7a. Parent to child**: the parent `main.md` has one `## Sub-Processes` table row per sub-folder, sorted by ordinal, with relative paths.
+- **7a. Parent to child**: the parent `main.md` has one `## Sub-Processes` table row per sub-folder, sorted by number, with relative paths and the link text `[NN] - [Name]`.
 - **7b. Child to parent**: each child `main.md` has a resolving **Parent Process** link, a breadcrumb matching its real folder depth, and the correct level number.
 - **7c. Link integrity**: every link in `## Navigation` and `## Sub-Processes` across the tree resolves; report broken links and offer to repair those caused by a rename or move, logging each repair in `folder-creation.log`.
 - **7d. After a rollback**: the parent's table row for the removed sub-process is gone.
@@ -176,7 +157,7 @@ When the user requests a rollback of a decomposition:
 5. Remove the node from `hierarchy-metadata.json`
 6. Append a `REMOVED` entry to `folder-creation.log`:
    ```
-   [ISO-8601 timestamp] REMOVED  [NN]-[ParticipantName]Boundary/
+   [ISO-8601 timestamp] REMOVED  [NN]/
      Reason:   user-requested rollback
      Restored: [ParticipantName] status → available
    ```
@@ -190,23 +171,24 @@ Thresholds, the metric calculations, warning levels, the candidate-identificatio
 
 ## Multi-Level Deep Decomposition
 
-When decomposing a participant that is already at Level 2 or deeper, apply the same workflow — there is no maximum depth. Each level's folder nests inside the parent folder:
+When decomposing a participant that is already at Level 2 or deeper, apply the same workflow. **There is no maximum depth**: no step rejects, blocks or warns about a hierarchy because of its depth. The only limit is each file's actual path length, which `hierarchy-validation` checks against the Windows limit. Each level's folder nests inside the parent folder:
 
 ```
-[ProcessRoot]/
+orgModel/01/                       # 01 - Order Process
 ├── main.md
-├── collaboration.md
+├── collaboration.md               %% Decomposition: ServiceA → 01/collaboration.md
 ├── process.md
 ├── domain-model.md
 ├── hierarchy-metadata.json
+├── hierarchy-index.md
 ├── folder-creation.log
-└── 01-ServiceABoundary/
+└── 01/                            # 01 - Service A Boundary
     ├── main.md
-    ├── collaboration.md
+    ├── collaboration.md           %% Decomposition: LogicEngine → 01/collaboration.md
     ├── process.md
     ├── domain-model.md
     ├── hierarchy-metadata.json
-    └── 01-LogicEngineBoundary/
+    └── 01/                        # 01 - Logic Engine Boundary
         ├── main.md
         ├── collaboration.md
         ├── process.md
@@ -220,14 +202,15 @@ Each folder maintains its **own** `hierarchy-metadata.json` scoped to that sub-t
 
 ## Build/Refresh Operation (`--op refresh`)
 
-Use this operation to create `hierarchy-metadata.json` for an existing process that has none, including one that was never decomposed, or to bring the file back in line after `collaboration.md` files or boundary folders were edited by hand or by another skill. It rebuilds the file from what is actually in the process folder (sequence-diagram participants, stereotypes, `box ... end` blocks, `[NN]-[Name]Boundary` folders), keeps manual fields such as `domain_class` and `complexity_thresholds`, and leaves the file untouched when nothing changed.
+Use this operation to create `hierarchy-metadata.json` for an existing process that has none, including one that was never decomposed, or to bring the file back in line after `collaboration.md` files or boundary folders were edited by hand or by another skill. It rebuilds the file from what is actually in the process folder (sequence-diagram participants, stereotypes, `box ... end` blocks, numbered sub-model folders), keeps manual fields such as `domain_class` and `complexity_thresholds`, and leaves the file untouched when nothing changed. It also writes the process's `hierarchy-index.md`; with `--index`, it writes the orgModel-level `hierarchy-index.json` and `hierarchy-index.md` (every model in every process, by number path and name).
 
 ```bash
 python3 .github/skills/hierarchy-management/scripts/build_metadata.py "[process-folder]"
-python3 .github/skills/hierarchy-management/scripts/build_metadata.py --check OrgDocument/orgModel/*/
+python3 .github/skills/hierarchy-management/scripts/build_metadata.py --index OrgDocument/orgModel
+python3 .github/skills/hierarchy-management/scripts/build_metadata.py --check --index OrgDocument/orgModel
 ```
 
-Report every warning it prints to the user. An unmatched boundary folder or a conflicting participant declaration needs a decision, not a silent fix. Run it after a decomposition or rollback as well, to confirm the hand-maintained entries match the folders. Rules and limits are in [references/build-refresh.md](references/build-refresh.md).
+Report every warning it prints to the user. An unmatched sub-model folder or a conflicting participant declaration needs a decision, not a silent fix. An `OLD-NAMING` result means the tree still uses the old folder names; nothing was written, and the tree must be converted with `migration-tools` first. Run it after a decomposition or rollback as well, to confirm the hand-maintained entries match the folders. Rules and limits are in [references/build-refresh.md](references/build-refresh.md).
 
 ## Migrate Operation Mode (`--op migrate`)
 
@@ -272,6 +255,7 @@ Once migration is complete, run `diagram-generatecollaboration` boundary validat
 ## References
 
 - **[Hierarchy Metadata Schema](references/hierarchy-metadata-schema.md)** — JSON schema (v1.3) for `hierarchy-metadata.json`, field definitions, example document, and compatibility rules
+- [references/folder-naming.md](references/folder-naming.md) — index-only folder names, where model names live, sub-model links, boundary ids, old names
 - [references/build-refresh.md](references/build-refresh.md) — rules of the build/refresh operation
 - [scripts/build_metadata.py](scripts/build_metadata.py) — builds or refreshes `hierarchy-metadata.json` from a process folder (tests: `scripts/test_build_metadata.py`)
 - [scripts/metadata_schema.py](scripts/metadata_schema.py) — validates a root `hierarchy-metadata.json` against schema 1.2/1.3 (tests: `scripts/test_metadata_schema.py`)
@@ -285,5 +269,5 @@ Once migration is complete, run `diagram-generatecollaboration` boundary validat
 ```bash
 python3 .github/skills/edps-workflow-orchestrator/scripts/run_gate.py hierarchy-management \
     --project "OrgDocument/projects/[NN] - [Project Name]" \
-    --process "OrgDocument/orgModel/[NN] - [Process Name]"
+    --process "OrgDocument/orgModel/[NN]"
 ```

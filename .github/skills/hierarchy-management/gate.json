@@ -2,7 +2,7 @@
   "$schema": "https://edps.dev/schemas/gate/v1.0.0",
   "skill_id": "S10",
   "skill_name": "hierarchy-management",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "gate_type": "completion",
   "severity": "hard",
   "description": "Validates hierarchical decomposition has been completed correctly",
@@ -11,9 +11,9 @@
       "id": "boundary_folders_created",
       "type": "folder_structure",
       "severity": "hard",
-      "description": "Boundary folders must exist for control participants",
+      "description": "Sub-model folders (named by two-digit number only) must exist for decomposed control participants",
       "base_path": "{process}",
-      "folder_pattern": "*-*Boundary/",
+      "folder_pattern": "[0-9][0-9]/",
       "min_folders": 1,
       "remediation": "Ensure control-type participants exist in collaboration.md for decomposition"
     },
@@ -21,22 +21,23 @@
       "id": "hierarchy_metadata_exists",
       "type": "artifact_existence",
       "severity": "hard",
-      "description": "Hierarchy metadata must be created",
+      "description": "Hierarchy metadata and the number-to-name index must be created",
       "artifacts": [
-        "{process}/hierarchy-metadata.json"
+        "{process}/hierarchy-metadata.json",
+        "{process}/hierarchy-index.md"
       ],
-      "remediation": "Hierarchy-management should generate metadata file during decomposition"
+      "remediation": "Run scripts/build_metadata.py on the process folder; it writes both files"
     },
     {
       "id": "boundary_files_complete",
       "type": "artifact_existence",
       "severity": "hard",
-      "description": "Each boundary folder must have required files",
+      "description": "Each sub-model folder must have required files",
       "artifacts": [
-        "{process}/*Boundary/collaboration.md",
-        "{process}/*Boundary/main.md",
-        "{process}/*Boundary/process.md",
-        "{process}/*Boundary/domain-model.md"
+        "{process}/[0-9][0-9]/collaboration.md",
+        "{process}/[0-9][0-9]/main.md",
+        "{process}/[0-9][0-9]/process.md",
+        "{process}/[0-9][0-9]/domain-model.md"
       ],
       "remediation": "Run documentation-automation after hierarchy decomposition"
     },
@@ -57,11 +58,11 @@
       "id": "parent_links_updated",
       "type": "content_pattern",
       "severity": "soft",
-      "description": "Parent main.md should link to boundary folders",
+      "description": "Parent main.md should link to sub-model folders with the link text '[NN] - [Name]'",
       "file": "{process}/main.md",
-      "must_contain_pattern": "\\[\\d+-.*Boundary\\]\\(\\d+-.*Boundary/main\\.md\\)",
+      "must_contain_pattern": "\\[\\d{2} - [^\\]]+\\]\\(\\d{2}/main\\.md\\)",
       "min_matches": 1,
-      "remediation": "Update navigation links in parent main.md to reference boundary folders"
+      "remediation": "Update the Sub-Processes table in the parent main.md (references/navigation.md §7a)"
     }
   ],
   "quality_score_weight": 0.2,

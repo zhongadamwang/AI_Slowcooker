@@ -133,7 +133,7 @@ Note: With multiple boundaries, each is a candidate for further decomposition in
 Customer (actor) ->> ECommercePlatform (control): Place Order
 ```
 
-**New Level 1 sub-process (01-EcommercePlatformBoundary/collaboration.md):**
+**New Level 1 sub-process (`01/collaboration.md`, heading `# 01 - E-commerce Platform Boundary`):**
 ```mermaid
 sequenceDiagram
     %% Stereotypes: Customer=actor | Web=boundary, Cart=control, Order=control, CustomerDB=entity
@@ -161,7 +161,7 @@ sequenceDiagram
 
 **Parent (Level 1):** `Order Management Service` inside E-commerce Platform
 
-**New Level 2 sub-process (01-OrderManagementBoundary/collaboration.md):**
+**New Level 2 sub-process (`01/01/collaboration.md`, heading `# 01 - Order Management Service Boundary`):**
 ```mermaid
 sequenceDiagram
     %% Stereotypes: Platform=actor | API=boundary, Validator=control, Engine=control, Repository=entity
@@ -189,7 +189,7 @@ sequenceDiagram
 
 **Parent (Level 2):** `Order Processing Engine` inside Order Management Service
 
-**New Level 3 sub-process (01-OrderProcessingEngineBoundary/collaboration.md):**
+**New Level 3 sub-process (`01/01/01/collaboration.md`, heading `# 01 - Order Processing Engine Boundary`):**
 ```mermaid
 sequenceDiagram
     %% Stereotypes: OrderService=actor | Workflow=boundary, Rules=control, Calculator=control, StateStore=entity
@@ -215,13 +215,12 @@ sequenceDiagram
 ## Naming Conventions
 
 ### Sub-Folder Names
-- Pattern: `[NN]-[ParticipantPascalCase]Boundary`
-- NN = two-digit ordinal (01, 02, … 10, 11, …)
-- PascalCase: remove spaces and special characters from participant label
-- Examples:
-  - `OrderService` → `01-OrderServiceBoundary`
-  - `E-commerce Platform` → `01-EcommercePlatformBoundary`
-  - `CPU` → `02-CPUBoundary`
+- The folder is named by its two-digit number only: `01`, `02`, … (see [folder-naming.md](folder-naming.md))
+- The model's name is the first heading of its `main.md`: `# [NN] - [Participant Label] Boundary`
+- Examples (first, first and second sub-model of a parent):
+  - `OrderService` (label "Order Service") → folder `01/`, heading `# 01 - Order Service Boundary`
+  - `E-commerce Platform` → folder `01/`, heading `# 01 - E-commerce Platform Boundary`
+  - `CPU` → folder `02/`, heading `# 02 - CPU Boundary`
 
 ### Participant Short Names (in Mermaid `participant` declarations)
 - Use abbreviated PascalCase without spaces: `OrderAPI`, `TxProcessor`, `CustomerDB`
