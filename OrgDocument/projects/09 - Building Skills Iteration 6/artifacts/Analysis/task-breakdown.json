@@ -195,6 +195,11 @@
           "criterion": "SKILL.md, references and gate describe only the new naming",
           "testable": true,
           "definition_of_done": "No remaining NN-NameBoundary pattern except where older trees are described"
+        },
+        {
+          "criterion": "Decomposition has no depth limit: a sub-model can be created at any level",
+          "testable": true,
+          "definition_of_done": "No depth check in hierarchy-management scripts or SKILL.md"
         }
       ],
       "dependencies": [
@@ -208,7 +213,8 @@
         "R-011",
         "R-012",
         "R-015",
-        "R-010"
+        "R-010",
+        "R-018"
       ],
       "source_goals": [
         "SC-003",
@@ -291,6 +297,11 @@
           "criterion": "A path that would exceed 260 characters is reported with its length and the folder to shorten",
           "testable": true,
           "definition_of_done": "Unit test with an over-long fixture"
+        },
+        {
+          "criterion": "The check never fails or warns about a tree because of its depth alone; a tree deeper than 10 levels whose paths fit passes",
+          "testable": true,
+          "definition_of_done": "Unit test with a 12-level fixture"
         }
       ],
       "dependencies": [
@@ -301,7 +312,8 @@
       ],
       "source_requirements": [
         "R-001",
-        "R-016"
+        "R-016",
+        "R-018"
       ],
       "source_goals": [
         "SC-005"
@@ -595,7 +607,8 @@
       "R-014",
       "R-015",
       "R-016",
-      "R-017"
+      "R-017",
+      "R-018"
     ],
     "uncovered": []
   },

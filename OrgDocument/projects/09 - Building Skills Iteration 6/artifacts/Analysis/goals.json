@@ -95,6 +95,12 @@
       "source_refs": [
         "R-017"
       ]
+    },
+    {
+      "constraint": "Hierarchy depth is not limited; only actual path length is checked",
+      "source_refs": [
+        "R-018"
+      ]
     }
   ],
   "assumptions": [
@@ -132,7 +138,8 @@
       "R-014",
       "R-015",
       "R-016",
-      "R-017"
+      "R-017",
+      "R-018"
     ],
     "extraction_timestamp": "2026-12-11T00:00:00Z",
     "confidence_scores": {

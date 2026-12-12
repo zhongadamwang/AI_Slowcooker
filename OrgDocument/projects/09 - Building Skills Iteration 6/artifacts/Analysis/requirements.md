@@ -3,7 +3,7 @@
 **Project**: PRJ-09
 **Source**: Source Materials/model-folder-naming-issue.md; Analysis/design-decisions.md (DD-001 to DD-003)
 **Generated**: 2026-12-11T00:00:00Z
-**Total Requirements**: 17
+**Total Requirements**: 18
 
 ## Requirements
 
@@ -26,11 +26,12 @@
 | R-015 | Readability | Every model folder's main.md shall start with the model's number and name, and a generated index shall list number → name for the whole tree. | functional | high |
 | R-016 | Path length | At least 10 sub-model levels below a process folder shall fit within the 260-character Windows path limit when the repository is cloned to a folder path of up to 100 characters. | nonfunctional, constraint | high |
 | R-017 | Scope | Project folders (OrgDocument/projects/NN - Name) shall keep their names; only model folders are renamed. | out-of-scope | high |
+| R-018 | Path length | The skills shall not limit the depth of a model hierarchy; only each file's actual path length is checked against the Windows limit. | constraint, nonfunctional | high |
 
 ## Sources
 
 - R-001 to R-009: [model-folder-naming-issue.md](../Source%20Materials/model-folder-naming-issue.md) (the owner's description; sentence numbers in its one paragraph)
-- R-010 to R-017: [design-decisions.md](design-decisions.md) (decisions taken with the owner on 2026-12-11; R-015 to R-017 added from DD-004 to DD-006)
+- R-010 to R-018: [design-decisions.md](design-decisions.md) (decisions taken with the owner on 2026-12-11; R-015 to R-017 added from DD-004 to DD-006, R-018 from DD-010)
 
 ## Open Questions
 

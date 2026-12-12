@@ -16,12 +16,13 @@ Add a check (in hierarchy-validation) that reports any model path that would exc
 
 ## Detailed Requirements
 
-- **Requirements**: R-001, R-016 (see [requirements.md](../artifacts/Analysis/requirements.md))
+- **Requirements**: R-001, R-016, R-018 (see [requirements.md](../artifacts/Analysis/requirements.md))
 - **Success criteria**: SC-005 (see [goals.md](../artifacts/Analysis/goals.md))
 
 ## Acceptance Criteria
 
 - [ ] A 10-level index-only fixture passes the check with a 100-character clone path assumed — *Done when: Unit test*
+- [ ] The check never fails or warns about a tree because of its depth alone; a tree deeper than 10 levels whose paths fit passes — *Done when: Unit test with a 12-level fixture*
 - [ ] A path that would exceed 260 characters is reported with its length and the folder to shorten — *Done when: Unit test with an over-long fixture*
 
 ## Deliverables

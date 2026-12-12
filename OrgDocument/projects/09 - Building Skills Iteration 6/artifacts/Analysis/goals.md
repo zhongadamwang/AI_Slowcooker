@@ -20,6 +20,7 @@ Keep the organisation's model documents usable on Windows as model hierarchies g
 - Sub-model and process folders use the 2-digit index only *(Ref: R-010, R-013)*
 - Conversion of older trees extends migration-tools rather than adding a new skill *(Ref: R-014)*
 - Project folders keep their names; only model folders are renamed *(Ref: R-017)*
+- Hierarchy depth is not limited; only actual path length is checked *(Ref: R-018)*
 
 ## Assumptions
 - Everything a folder name carries today (such as the model name) is already held in the metadata files *(Ref: R-004)*
@@ -28,5 +29,5 @@ Keep the organisation's model documents usable on Windows as model hierarchies g
 - Is any ID, link or tool output derived from a folder name (hierarchy-index.json, org-model-map ids, links from project documents into orgModel)? R-004 must be verified *(Ref: R-004, R-003)*
 
 ---
-**Traceability:** Extracted from requirements: R-001 to R-017
+**Traceability:** Extracted from requirements: R-001 to R-018
 **Generated:** 2026-12-11T00:00:00Z

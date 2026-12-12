@@ -36,7 +36,7 @@ Progress: [█████░░░░░░░░░░░░░░░░░] 2
 
 ## Progress Against Schedule
 
-- **Status**: Started 2026-12-11. T01 and T02 completed 2026-12-11 (planned working days 0–2.83). M1 (convention agreed) waits for the project owner's review of inventory.md and naming-convention.md; T03 starts after it.
+- **Status**: Started 2026-12-11. T01 and T02 completed 2026-12-11 (planned working days 0–2.83). M1 (convention agreed) reached 2026-12-11 (planned 2026-12-15) with one change from the owner's review: depth is not limited (DD-010). Next: T03.
 - **Planned duration**: 19.08 working days + 2.53 buffer = 21.61 for one person ([project-schedule.md](../artifacts/Analysis/project-schedule.md)).
 - **Critical path**: T01 → T02 → T03 → T06 → T07 → T08 → T09 — 14.58 working days with unlimited parallel work; with one person every task is critical.
 

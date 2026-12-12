@@ -21,9 +21,9 @@ Update the skills that create, read or refer to model folders, and add the path-
 
 | Task | Title | Category | Priority | Requirements | Depends On |
 |---|---|---|---|---|---|
-| T03 | Update hierarchy-management for Index-Only Folders | development | P0 | R-007, R-011, R-012, R-015, R-010 | T02 |
+| T03 | Update hierarchy-management for Index-Only Folders | development | P0 | R-007, R-011, R-012, R-015, R-010, R-018 | T02 |
 | T04 | Update Other Skills for the New Naming | development | P0 | R-007, R-011 | T03 |
-| T05 | Add the Path-Length Check | development | P1 | R-001, R-016 | T02 |
+| T05 | Add the Path-Length Check | development | P1 | R-001, R-016, R-018 | T02 |
 
 ### Phase 3 - Conversion
 Extend migration-tools to convert older trees, then convert OrgDocument with it.
@@ -49,7 +49,7 @@ Check the whole result end to end and document it for people converting their ow
 
 ## Coverage
 
-All 16 in-scope requirements are covered. R-017 (out of scope: project folders) is checked by T07.
+All 17 in-scope requirements are covered. R-017 (out of scope: project folders) is checked by T07.
 
 ## Risk Assessment
 

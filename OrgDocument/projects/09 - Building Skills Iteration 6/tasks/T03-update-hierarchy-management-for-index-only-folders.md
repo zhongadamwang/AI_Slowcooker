@@ -16,7 +16,7 @@ Make hierarchy-management create and recognise index-only folders: decomposition
 
 ## Detailed Requirements
 
-- **Requirements**: R-007, R-011, R-012, R-015, R-010 (see [requirements.md](../artifacts/Analysis/requirements.md))
+- **Requirements**: R-007, R-011, R-012, R-015, R-010, R-018 (see [requirements.md](../artifacts/Analysis/requirements.md))
 - **Success criteria**: SC-003, SC-007 (see [goals.md](../artifacts/Analysis/goals.md))
 
 ## Acceptance Criteria
@@ -25,6 +25,7 @@ Make hierarchy-management create and recognise index-only folders: decomposition
 - [ ] build_metadata.py builds the same nodes from an index-only tree as from the equivalent old-named tree — *Done when: Unit test comparing both fixtures*
 - [ ] Build/refresh writes the number-to-name index in the place and format T02 defines — *Done when: Unit test*
 - [ ] SKILL.md, references and gate describe only the new naming — *Done when: No remaining NN-NameBoundary pattern except where older trees are described*
+- [ ] Decomposition has no depth limit: a sub-model can be created at any level — *Done when: No depth check in hierarchy-management scripts or SKILL.md*
 
 ## Deliverables
 

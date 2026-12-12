@@ -1,7 +1,7 @@
 {
   "project_id": "PRJ-09",
   "generated_at": "2026-12-11T00:00:00Z",
-  "total_requirements": 17,
+  "total_requirements": 18,
   "requirements": [
     {
       "id": "R-001",
@@ -193,6 +193,18 @@
       ],
       "confidence": 0.95,
       "section": "Scope"
+    },
+    {
+      "id": "R-018",
+      "source_file": "design-decisions.md",
+      "location_hint": "DD-010",
+      "text": "The skills shall not limit the depth of a model hierarchy; only each file's actual path length is checked against the Windows limit.",
+      "tags": [
+        "constraint",
+        "nonfunctional"
+      ],
+      "confidence": 0.95,
+      "section": "Path length"
     }
   ],
   "glossary_suspects": [

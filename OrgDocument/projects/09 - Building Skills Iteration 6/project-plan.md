@@ -62,7 +62,7 @@ Check the whole result end to end and document it for people converting their ow
 
 | Milestone | Working day (one person) | Date if started 2026-12-11 | Tasks | Status |
 |---|---|---|---|---|
-| M1 Convention agreed | 2.83 | 2026-12-15 | T01, T02 | Awaiting owner review |
+| M1 Convention agreed | 2.83 | 2026-12-15 | T01, T02 | Reached 2026-12-11 |
 | M2 Skills updated | 10.83 | 2026-12-25 | T03, T04, T05 | Not reached |
 | M3 Converter ready | 14.66 | 2026-12-31 | T06 | Not reached |
 | M4 OrgDocument converted | 16.41 | 2027-01-04 | T07 | Not reached |
@@ -99,3 +99,4 @@ Review points for the project owner: **M1** (inventory and naming convention, be
 - 2026-12-11: DD-007 to DD-009 decided after the inventory (links-only fix for finished records, index-only example trees, empty folder deleted).
 - 2026-12-11: T01 completed: inventory.md (4 scripts, 1 gate, 30 skill documents, 35 OrgDocument files linking into model folders; R-004 holds with gaps G-1 to G-5). Status Planned → In Progress.
 - 2026-12-11: T02 completed: naming-convention.md (closes G-1 to G-5; path rule: 80 characters inside a model folder; schema stays 1.3). M1 awaits the owner's review.
+- 2026-12-11: M1 reached. The owner approved the inventory and the naming convention with one change: the 10-level figure is a capacity target, not a limit (DD-010, R-018; T03 and T05 each gained an acceptance criterion).
