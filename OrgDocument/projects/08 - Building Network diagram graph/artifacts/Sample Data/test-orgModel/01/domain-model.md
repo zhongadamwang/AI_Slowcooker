@@ -125,7 +125,7 @@ Cardinalities come from the project domain analysis and still need validation wi
 | Field Operator | actor | Views the recipe on the HMI and may edit permitted values before pumping. |
 | Pason/NOV | actor | External recipient of WITS data. |
 | eService Express UI | boundary | Entry point for the Job Supervisor into eService Express. |
-| Recipe Package Workflow | control | Loads, locks, and publishes the confirmed package. Decomposed into the [RecipeWorkflow Boundary](01-RecipeWorkflowBoundary/main.md). |
+| Recipe Package Workflow | control | Loads, locks, and publishes the confirmed package. Decomposed into the [RecipeWorkflow Boundary](01/main.md). |
 | Job Record | entity | Holds job data and the ordered recipe steps. |
 | HMI | boundary | Entry point for the Field Operator into the SCM Control System. |
 | SCMDC Interface | boundary | Interface of the SCMDC application used to exchange data with eService Express. |

@@ -65,7 +65,7 @@
 
 ## Relationship to Existing Organizational Vocabulary
 
-This vocabulary introduces an entirely new terminology set relative to `orgModel/01 - Skill Development Process/vocabulary.md`, which is scoped to skill/competency development and the general EDPS pipeline. No conflicting definitions were found during alignment (see `artifacts/Analysis/domain-alignment.md`), with one note: this process area's **Flow/Mockup Consistency Check** should stay consistent with the existing **Hierarchy Validation**/**Boundary Validator** convention of pass/fail/warn reporting, rather than introducing a bespoke validation semantics.
+This vocabulary introduces an entirely new terminology set relative to `orgModel/01/vocabulary.md` (01 - Skill Development Process), which is scoped to skill/competency development and the general EDPS pipeline. No conflicting definitions were found during alignment (see `artifacts/Analysis/domain-alignment.md`), with one note: this process area's **Flow/Mockup Consistency Check** should stay consistent with the existing **Hierarchy Validation**/**Boundary Validator** convention of pass/fail/warn reporting, rather than introducing a bespoke validation semantics.
 
 ## Abbreviations
 

@@ -4,11 +4,13 @@
 **Phase**: Phase 3 - Conversion
 **Priority**: P0
 **Estimated Effort**: 1.75 person-days (PERT 1/1.5/3, confidence 79%)
-**Status**: Not Started
+**Status**: Completed
 **Assigned**: Unassigned
 **Category**: integration
 **Created**: 2026-12-11
-**Last Updated**: 2026-12-11
+**Last Updated**: 2026-12-11  
+**Started**: 2026-12-11  
+**Completed**: 2026-12-11
 
 ## Description
 
@@ -21,10 +23,10 @@ Use the extended migration-tools to convert every model tree in OrgDocument: the
 
 ## Acceptance Criteria
 
-- [ ] Every model folder in OrgDocument is named by index only — *Done when: Search finds no NN - Name process folder or NN-NameBoundary folder in model trees*
-- [ ] Every relative link in OrgDocument resolves after the conversion — *Done when: Link check output recorded*
-- [ ] Every model name from before the conversion is in the converted tree's main.md headings and metadata — *Done when: Comparison recorded*
-- [ ] Project folders keep their names — *Done when: OrgDocument/projects listing unchanged*
+- [x] Every model folder in OrgDocument is named by index only — *Done when: Search finds no NN - Name process folder or NN-NameBoundary folder in model trees*
+- [x] Every relative link in OrgDocument resolves after the conversion — *Done when: Link check output recorded*
+- [x] Every model name from before the conversion is in the converted tree's main.md headings and metadata — *Done when: Comparison recorded*
+- [x] Project folders keep their names — *Done when: OrgDocument/projects listing unchanged*
 
 ## Deliverables
 
@@ -45,3 +47,18 @@ Use the extended migration-tools to convert every model tree in OrgDocument: the
 ## Risks
 
 - Other branches (PRJ-08) still use the old folder names and conflict on merge — *Mitigation: Convert on this branch, which already holds PRJ-08's work, and resume PRJ-08 from it*
+
+## Outcome
+
+OrgDocument is converted. The full record is in [T07-conversion-report.md](../artifacts/Testing/T07-conversion-report.md).
+
+- **orgModel** (`OrgDocument/orgModel`): now `01`, `02`, `03`, with new `hierarchy-index.md`/`.json` files.
+- **PRJ-08 sample** (`test-orgModel`): now `01/01`.
+- **Converter run:** previewed first, then applied. Every check passed.
+- **Links:** 1085 relative links before, 1100 after. No link broke, and 6 example links are no longer broken.
+- **Model names:** all 6 are kept.
+- **Project folders:** unchanged.
+- **HN-5 path check:** passes on both trees. The longest paths are now 148 and 231 characters.
+- **By hand:** updated the text in skills and `instructions.md` that the converter correctly leaves alone.
+- **PRJ-08 map pages:** rebuilt. They differ from the old pages only in paths and timestamps.
+- **Tests:** all skill tests pass, the suite passes 101/101, and 43/43 gates lint clean.

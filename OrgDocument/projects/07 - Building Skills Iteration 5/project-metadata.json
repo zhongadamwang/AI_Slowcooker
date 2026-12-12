@@ -36,6 +36,6 @@
       "changed_by": "plan-derivetasks"
     }
   ],
-  "linked_orgmodel": "OrgDocument/orgModel/01 - Skill Development Process",
+  "linked_orgmodel": "OrgDocument/orgModel/01",
   "skills_used": ["project-document-management", "requirements-ingest", "goals-extract", "process-w5h", "plan-derivetasks", "plan-estimateeffort", "plan-buildschedule"]
 }

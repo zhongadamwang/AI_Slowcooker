@@ -1,4 +1,4 @@
-# RecipeWorkflow Boundary
+# 01 - RecipeWorkflow Boundary
 
 **Level**: 1  
 **Parent Process**: [01 - eService Express Operations](../main.md)  
@@ -10,7 +10,7 @@
 
 - **Boundary ID**: `BND-01-RecipeWorkflow`
 - **Boundary Type**: `unknown` — **[ACTION REQUIRED]** confirm whether this boundary is `software` or `non-software`, then replace this line. See the [cross-model alignment contract](../../../../.github/skills/edps/model-validatealignment/references/cross-model-alignment-contract.md) Section 2.1.
-- **Hierarchy Path**: `01-RecipeWorkflowBoundary`
+- **Hierarchy Path**: `01`
 - **Parent Boundary ID**: `none`
 - **Corresponds To Participant**: `RecipeWorkflow` (control-type, decomposed per HV-1 in parent's collaboration.md)
 

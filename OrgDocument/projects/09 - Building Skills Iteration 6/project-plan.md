@@ -65,7 +65,7 @@ Check the whole result end to end and document it for people converting their ow
 | M1 Convention agreed | 2.83 | 2026-12-15 | T01, T02 | Reached 2026-12-11 |
 | M2 Skills updated | 10.83 | 2026-12-25 | T03, T04, T05 | Reached 2026-12-11 |
 | M3 Converter ready | 14.66 | 2026-12-31 | T06 | Reached 2026-12-11 |
-| M4 OrgDocument converted | 16.41 | 2027-01-04 | T07 | Not reached |
+| M4 OrgDocument converted | 16.41 | 2027-01-04 | T07 | Reached 2026-12-11 — owner review |
 | M5 Release | 19.08 | 2027-01-07 | T08, T09 | Not reached |
 
 Review points for the project owner: **M1** (inventory and naming convention, before any skill changes), **M4** (converted OrgDocument), **M5** (validation report). Criteria are in [milestone-plan.md](artifacts/Analysis/milestone-plan.md).
@@ -104,3 +104,4 @@ Review points for the project owner: **M1** (inventory and naming convention, be
 - 2026-12-11: T04 completed: all other skills, examples and fixtures use index-only folders; model-validatealignment's id fallback uses the boundary path. 4 links to real orgModel folders are left for T07.
 - 2026-12-11: T05 completed: hierarchy-validation HN-5 Path Length (check_path_length.py) with no depth limit. M2 Skills updated reached. PRJ-08's sample tree fails HN-5 until T07 converts it.
 - 2026-12-11: T06 completed: migration-tools convert_naming.py (preview, apply with checks); dry run on a copy of OrgDocument passes all checks and keeps map ids. M3 Converter ready reached.
+- 2026-12-11: T07 completed: OrgDocument converted (orgModel and PRJ-08 sample); no link broke, all names kept, HN-5 passes. M4 OrgDocument converted reached (owner review point).

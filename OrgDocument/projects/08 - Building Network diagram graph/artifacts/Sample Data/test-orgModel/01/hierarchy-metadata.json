@@ -3,11 +3,11 @@
   "root_process": {
     "id": "eservice-express-operations",
     "name": "eService Express Operations",
-    "folder": "01 - eService Express Operations",
+    "folder": "01",
     "level": 0
   },
   "generated_at": "2026-11-19T16:23:25Z",
-  "last_updated": "2026-12-11T19:59:15Z",
+  "last_updated": "2026-12-12T02:10:11Z",
   "complexity_thresholds": {
     "level_0_max_interactions": 7,
     "level_n_max_interactions": 12,
@@ -76,7 +76,7 @@
       "type": "control",
       "level": 0,
       "status": "decomposed",
-      "folder": "01-RecipeWorkflowBoundary",
+      "folder": "01",
       "parent_id": null,
       "children": [
         "RecipeWF",
@@ -89,7 +89,7 @@
         "PackageData"
       ],
       "source_diagram": "collaboration.md",
-      "decomposition_link": "01-RecipeWorkflowBoundary/collaboration.md",
+      "decomposition_link": "01/collaboration.md",
       "complexity_metrics": {
         "interaction_count": 7,
         "participant_count": 11,
@@ -200,7 +200,7 @@
       "folder": null,
       "parent_id": "RecipeWorkflow",
       "children": [],
-      "source_diagram": "01-RecipeWorkflowBoundary/collaboration.md",
+      "source_diagram": "01/collaboration.md",
       "decomposition_link": null,
       "complexity_metrics": null,
       "box_boundary": null
@@ -214,7 +214,7 @@
       "folder": null,
       "parent_id": "RecipeWorkflow",
       "children": [],
-      "source_diagram": "01-RecipeWorkflowBoundary/collaboration.md",
+      "source_diagram": "01/collaboration.md",
       "decomposition_link": null,
       "complexity_metrics": null,
       "box_boundary": null
@@ -228,7 +228,7 @@
       "folder": null,
       "parent_id": "RecipeWorkflow",
       "children": [],
-      "source_diagram": "01-RecipeWorkflowBoundary/collaboration.md",
+      "source_diagram": "01/collaboration.md",
       "decomposition_link": null,
       "complexity_metrics": null,
       "box_boundary": "RecipeWorkflow Boundary"
@@ -242,7 +242,7 @@
       "folder": null,
       "parent_id": "RecipeWorkflow",
       "children": [],
-      "source_diagram": "01-RecipeWorkflowBoundary/collaboration.md",
+      "source_diagram": "01/collaboration.md",
       "decomposition_link": null,
       "complexity_metrics": {
         "interaction_count": 5,
@@ -262,7 +262,7 @@
       "folder": null,
       "parent_id": "RecipeWorkflow",
       "children": [],
-      "source_diagram": "01-RecipeWorkflowBoundary/collaboration.md",
+      "source_diagram": "01/collaboration.md",
       "decomposition_link": null,
       "complexity_metrics": {
         "interaction_count": 4,
@@ -282,7 +282,7 @@
       "folder": null,
       "parent_id": "RecipeWorkflow",
       "children": [],
-      "source_diagram": "01-RecipeWorkflowBoundary/collaboration.md",
+      "source_diagram": "01/collaboration.md",
       "decomposition_link": null,
       "complexity_metrics": {
         "interaction_count": 3,
@@ -302,7 +302,7 @@
       "folder": null,
       "parent_id": "RecipeWorkflow",
       "children": [],
-      "source_diagram": "01-RecipeWorkflowBoundary/collaboration.md",
+      "source_diagram": "01/collaboration.md",
       "decomposition_link": null,
       "complexity_metrics": {
         "interaction_count": 2,
@@ -322,7 +322,7 @@
       "folder": null,
       "parent_id": "RecipeWorkflow",
       "children": [],
-      "source_diagram": "01-RecipeWorkflowBoundary/collaboration.md",
+      "source_diagram": "01/collaboration.md",
       "decomposition_link": null,
       "complexity_metrics": null,
       "box_boundary": "RecipeWorkflow Boundary"
@@ -351,7 +351,7 @@
         ]
       }
     ],
-    "01-RecipeWorkflowBoundary/collaboration.md": [
+    "01/collaboration.md": [
       {
         "label": "RecipeWorkflow Boundary",
         "color": "rgb(235, 245, 255)",

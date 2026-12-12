@@ -11,7 +11,7 @@ metadata:
 
 Produce a boundary's UI Model from evidence: its use cases say which actors need to see or enter something, and its domain model says which entities that involves. The UI Model is a modeling artifact that must stay aligned with the domain and use-case models, not a sketch of screens.
 
-The structure (`UIModel`, `UIModelEntry`, `Aggregation`) is defined in [`OrgDocument/orgModel/02 - UI Prototype Skill Development Process/domain-model.md`](../../../OrgDocument/orgModel/02%20-%20UI%20Prototype%20Skill%20Development%20Process/domain-model.md). This skill fills that structure; it adds three optional fields and changes nothing else.
+The structure (`UIModel`, `UIModelEntry`, `Aggregation`) is defined in [`OrgDocument/orgModel/02/domain-model.md`](../../../OrgDocument/orgModel/02/domain-model.md). This skill fills that structure; it adds three optional fields and changes nothing else.
 
 The shared rules for boundaries and references are in [`../model-validatealignment/references/cross-model-alignment-contract.md`](../model-validatealignment/references/cross-model-alignment-contract.md) (Section 2 for boundary typing and where UI may exist, Section 6 for this skill). `model-validatealignment` checks the result at the end of the modeling round, but produce only compliant entries; do not rely on the validator to catch them.
 

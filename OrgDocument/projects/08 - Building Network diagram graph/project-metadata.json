@@ -120,7 +120,7 @@
       "changed_by": "project-planning-tracking"
     }
   ],
-  "linked_orgmodel": "OrgDocument/orgModel/03 - Network Diagram Graph Process",
+  "linked_orgmodel": "OrgDocument/orgModel/03",
   "skills_used": [
     "requirements-ingest",
     "goals-extract",

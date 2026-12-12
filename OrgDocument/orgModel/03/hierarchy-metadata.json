@@ -3,11 +3,11 @@
   "root_process": {
     "id": "network-diagram-graph-process",
     "name": "Network Diagram Graph Process",
-    "folder": "03 - Network Diagram Graph Process",
+    "folder": "03",
     "level": 0
   },
   "generated_at": "2026-12-10T18:14:40Z",
-  "last_updated": "2026-12-10T18:14:40Z",
+  "last_updated": "2026-12-12T02:10:10Z",
   "complexity_thresholds": {
     "level_0_max_interactions": 7,
     "level_n_max_interactions": 12,

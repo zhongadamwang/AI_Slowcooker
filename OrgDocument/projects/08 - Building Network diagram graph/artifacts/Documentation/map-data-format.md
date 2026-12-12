@@ -54,7 +54,7 @@ IDs are stable and come from the metadata (REC-003). They are built from a **pro
 | Entity | `<process>/<node key>` | `skill-development-process/Registry` |
 | Boundary | `<model id>#<box label>` | `skill-development-process#EDPS Skill Navigator System` |
 | Relationship | `<model id>:<source class>-><target class>:<n>`, where `n` counts from 1 among relationships with the same ends in that diagram | `skill-development-process:HierarchyMetadata->ProcessNode:1` |
-| Source | path relative to the repository root | `OrgDocument/orgModel/01 - Skill Development Process/hierarchy-metadata.json` |
+| Source | path relative to the repository root | `OrgDocument/orgModel/01/hierarchy-metadata.json` |
 
 Entity and submodel IDs share one namespace per process. This is safe because they are node keys.
 

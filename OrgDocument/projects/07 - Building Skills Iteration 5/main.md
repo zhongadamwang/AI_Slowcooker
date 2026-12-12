@@ -23,7 +23,7 @@ Integrate UI Prototype skills into S5 - Design & Visualization, add a use-case m
 - [`README.md`](README.md) — Project summary and quick reference
 - [`tasks/README.md`](tasks/README.md) — Task overview and tracking
 - [`artifacts/Source Materials/main.md`](artifacts/Source%20Materials/main.md) — Original project documents, transcripts, references, and drafts
-- [`../../orgModel/01 - Skill Development Process/main.md`](../../orgModel/01%20-%20Skill%20Development%20Process/main.md) — Linked organizational process model (shared with earlier iterations)
+- [`../../orgModel/01 - Skill Development Process/main.md`](../../orgModel/01/main.md) — Linked organizational process model (shared with earlier iterations)
 
 ## Dependencies
 - Skills and outputs delivered in Iterations 1–4 (see [Building Skills Iteration 4](../05%20-%20Building%20Skills%20Iteration%204/main.md))

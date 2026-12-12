@@ -44,11 +44,11 @@ Update the organizational model (OrgModel) to reflect the enhanced hierarchical 
 ## Acceptance Criteria
 
 ### Must Have
-- [x] Updated [Skill Development Process](../../../orgModel/01%20-%20Skill%20Development%20Process/main.md) with hierarchical boundary concepts
-- [x] Enhanced [organizational collaboration diagrams](../../../orgModel/01%20-%20Skill%20Development%20Process/collaboration.md) with box syntax and multi-level decomposition
-- [x] Updated [domain model](../../../orgModel/01%20-%20Skill%20Development%20Process/domain-model.md) with boundary terminology and concepts
-- [x] Enhanced [process flow](../../../orgModel/01%20-%20Skill%20Development%20Process/process.md) with hierarchical decomposition patterns
-- [x] Updated [test cases](../../../orgModel/01%20-%20Skill%20Development%20Process/test-case-list.md) to validate hierarchical modeling
+- [x] Updated [Skill Development Process](../../../orgModel/01/main.md) with hierarchical boundary concepts
+- [x] Enhanced [organizational collaboration diagrams](../../../orgModel/01/collaboration.md) with box syntax and multi-level decomposition
+- [x] Updated [domain model](../../../orgModel/01/domain-model.md) with boundary terminology and concepts
+- [x] Enhanced [process flow](../../../orgModel/01/process.md) with hierarchical decomposition patterns
+- [x] Updated [test cases](../../../orgModel/01/test-case-list.md) to validate hierarchical modeling
 
 ### Should Have
 - [x] Create organizational templates for common boundary patterns (system, service, process boundaries)
@@ -108,10 +108,10 @@ Update the organizational model (OrgModel) to reflect the enhanced hierarchical 
 ## Deliverables
 
 ### Primary Deliverables
-- [x] Updated [Skill Development Process main document](../../../orgModel/01%20-%20Skill%20Development%20Process/main.md)
-- [x] Enhanced [organizational collaboration diagrams](../../../orgModel/01%20-%20Skill%20Development%20Process/collaboration.md)
-- [x] Updated [domain model with boundary concepts](../../../orgModel/01%20-%20Skill%20Development%20Process/domain-model.md)
-- [x] Enhanced [process flow with hierarchical patterns](../../../orgModel/01%20-%20Skill%20Development%20Process/process.md)
+- [x] Updated [Skill Development Process main document](../../../orgModel/01/main.md)
+- [x] Enhanced [organizational collaboration diagrams](../../../orgModel/01/collaboration.md)
+- [x] Updated [domain model with boundary concepts](../../../orgModel/01/domain-model.md)
+- [x] Enhanced [process flow with hierarchical patterns](../../../orgModel/01/process.md)
 
 ### Supporting Deliverables
 - [x] Organizational templates for hierarchical process modeling (hierarchy decomposition and EDPS compliance workflow diagrams)
@@ -185,7 +185,7 @@ Task created to ensure organizational model evolves alongside technical skill en
 ---
 
 **Related Documents**:
-- [OrgModel Skill Development Process](../../../orgModel/01%20-%20Skill%20Development%20Process/main.md)
+- [OrgModel Skill Development Process](../../../orgModel/01/main.md)
 - [Boundary Concepts Analysis](../artifacts/Analysis/boundary-concepts.md)
 - [Hierarchy Examples](../artifacts/Sample%20Data/hierarchy-examples.md)
 - [Project 1 OrgModel Update Skill](../../01%20-%20Building%20Skills/tasks/T17-orgmodel-update-skill.md)

@@ -30,7 +30,7 @@ Transport, retry controls, atomicity, screen layout, PLC mapping, measured capac
 
 ## Interaction Diagram
 
-The following Level 0 collaboration is based on PRJ-01 diagram D-002. The `RecipeWorkflow` control is decomposed into [RecipeWorkflow Boundary](01-RecipeWorkflowBoundary/collaboration.md).
+The following Level 0 collaboration is based on PRJ-01 diagram D-002. The `RecipeWorkflow` control is decomposed into [RecipeWorkflow Boundary](01/collaboration.md).
 
 ```mermaid
 sequenceDiagram
@@ -43,7 +43,7 @@ sequenceDiagram
     box "eService Express"
         participant eServiceUI as "eService Express UI"
         participant RecipeWorkflow as "Recipe Package Workflow"
-        %% decomposed: RecipeWorkflow → 01-RecipeWorkflowBoundary/collaboration.md
+        %% Decomposition: RecipeWorkflow → 01/collaboration.md
         participant JobRecord as "Job Record"
     end
 

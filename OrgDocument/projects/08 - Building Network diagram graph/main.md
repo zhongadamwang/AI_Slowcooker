@@ -19,7 +19,7 @@ Build standalone software that creates and displays network diagram graphs (node
 - [`README.md`](README.md) — Project summary and quick reference
 - [`tasks/README.md`](tasks/README.md) — Task overview and tracking
 - [`artifacts/Source Materials/main.md`](artifacts/Source%20Materials/main.md) — Original project documents, references, and drafts
-- [`../../orgModel/03 - Network Diagram Graph Process/main.md`](../../orgModel/03%20-%20Network%20Diagram%20Graph%20Process/main.md) — Linked organizational process model
+- [`../../orgModel/03/main.md`](../../orgModel/03/main.md) — Linked organizational process model (03 - Network Diagram Graph Process)
 
 ## Resume Here (paused 2026-12-11)
 

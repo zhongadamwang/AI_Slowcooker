@@ -4,37 +4,37 @@
   "generated_at": "2026-12-11T19:00:29Z",
   "sources": [
     {
-      "path": "OrgDocument/orgModel/01 - Skill Development Process/domain-model.md",
+      "path": "OrgDocument/orgModel/01/domain-model.md",
       "kind": "domain-model",
       "process": "skill-development-process",
       "last_updated": null
     },
     {
-      "path": "OrgDocument/orgModel/01 - Skill Development Process/hierarchy-metadata.json",
+      "path": "OrgDocument/orgModel/01/hierarchy-metadata.json",
       "kind": "hierarchy-metadata",
       "process": "skill-development-process",
       "last_updated": "2026-12-10T18:14:40Z"
     },
     {
-      "path": "OrgDocument/orgModel/02 - UI Prototype Skill Development Process/domain-model.md",
+      "path": "OrgDocument/orgModel/02/domain-model.md",
       "kind": "domain-model",
       "process": "ui-prototype-skill-development-process",
       "last_updated": null
     },
     {
-      "path": "OrgDocument/orgModel/02 - UI Prototype Skill Development Process/hierarchy-metadata.json",
+      "path": "OrgDocument/orgModel/02/hierarchy-metadata.json",
       "kind": "hierarchy-metadata",
       "process": "ui-prototype-skill-development-process",
       "last_updated": "2026-12-10T18:14:40Z"
     },
     {
-      "path": "OrgDocument/orgModel/03 - Network Diagram Graph Process/domain-model.md",
+      "path": "OrgDocument/orgModel/03/domain-model.md",
       "kind": "domain-model",
       "process": "network-diagram-graph-process",
       "last_updated": null
     },
     {
-      "path": "OrgDocument/orgModel/03 - Network Diagram Graph Process/hierarchy-metadata.json",
+      "path": "OrgDocument/orgModel/03/hierarchy-metadata.json",
       "kind": "hierarchy-metadata",
       "process": "network-diagram-graph-process",
       "last_updated": "2026-12-10T18:14:40Z"
@@ -55,8 +55,8 @@
       "parent": "organisation",
       "children": [],
       "boundary": null,
-      "diagram": "OrgDocument/orgModel/03 - Network Diagram Graph Process/collaboration.md",
-      "domain_model": "OrgDocument/orgModel/03 - Network Diagram Graph Process/domain-model.md",
+      "diagram": "OrgDocument/orgModel/03/collaboration.md",
+      "domain_model": "OrgDocument/orgModel/03/domain-model.md",
       "boundaries": [],
       "entities": [],
       "linked_models": []
@@ -87,8 +87,8 @@
       "parent": "organisation",
       "children": [],
       "boundary": null,
-      "diagram": "OrgDocument/orgModel/01 - Skill Development Process/collaboration.md",
-      "domain_model": "OrgDocument/orgModel/01 - Skill Development Process/domain-model.md",
+      "diagram": "OrgDocument/orgModel/01/collaboration.md",
+      "domain_model": "OrgDocument/orgModel/01/domain-model.md",
       "boundaries": [
         "skill-development-process#EDPS Skill Navigator System",
         "skill-development-process#Change Management Pipeline",
@@ -123,8 +123,8 @@
       "parent": "organisation",
       "children": [],
       "boundary": null,
-      "diagram": "OrgDocument/orgModel/02 - UI Prototype Skill Development Process/collaboration.md",
-      "domain_model": "OrgDocument/orgModel/02 - UI Prototype Skill Development Process/domain-model.md",
+      "diagram": "OrgDocument/orgModel/02/collaboration.md",
+      "domain_model": "OrgDocument/orgModel/02/domain-model.md",
       "boundaries": [],
       "entities": [],
       "linked_models": []
@@ -314,7 +314,7 @@
       "name": "Hierarchy Metadata",
       "participant": "MetadataStore",
       "class": "HierarchyMetadata",
-      "class_source": "OrgDocument/orgModel/01 - Skill Development Process/domain-model.md",
+      "class_source": "OrgDocument/orgModel/01/domain-model.md",
       "properties": [
         {
           "name": "root_process",
@@ -365,7 +365,7 @@
       "name": "Org Model",
       "participant": "OrgModel",
       "class": "OrgModel",
-      "class_source": "OrgDocument/orgModel/01 - Skill Development Process/domain-model.md",
+      "class_source": "OrgDocument/orgModel/01/domain-model.md",
       "properties": [
         {
           "name": "root_folder",
@@ -394,7 +394,7 @@
       "name": "Assessment Report",
       "participant": "Report",
       "class": "Assessment",
-      "class_source": "OrgDocument/orgModel/01 - Skill Development Process/domain-model.md",
+      "class_source": "OrgDocument/orgModel/01/domain-model.md",
       "properties": [
         {
           "name": "assessment_id",

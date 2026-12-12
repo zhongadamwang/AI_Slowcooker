@@ -34,7 +34,7 @@ See [domain-model.md](domain-model.md) for domain concepts and [vocabulary.md](v
 
 | Sub-Process | Collaboration | Process Flow | Domain Model |
 |-------------|--------------|--------------|-------------|
-| [01-RecipeWorkflowBoundary](01-RecipeWorkflowBoundary/main.md) | [diagram](01-RecipeWorkflowBoundary/collaboration.md) | [flow](01-RecipeWorkflowBoundary/process.md) | [model](01-RecipeWorkflowBoundary/domain-model.md) |
+| [01 - RecipeWorkflow Boundary](01/main.md) | [diagram](01/collaboration.md) | [flow](01/process.md) | [model](01/domain-model.md) |
 
 See the [Process Hierarchy Index](hierarchy-index.md) for the full tree and statistics.
 

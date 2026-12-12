@@ -3,12 +3,12 @@
   "description": "Every orgModel process and its hierarchy-metadata.json, written by hierarchy-management build_metadata.py --index.",
   "processes": [
     {
-      "folder": "01 - eService Express Operations",
+      "folder": "01",
       "name": "eService Express Operations",
-      "metadata": "01 - eService Express Operations/hierarchy-metadata.json",
+      "metadata": "01/hierarchy-metadata.json",
       "schema_version": "1.3",
       "total_nodes": 19,
-      "last_updated": "2026-12-11T19:59:15Z"
+      "last_updated": "2026-12-12T02:10:11Z"
     }
   ],
   "skipped": []

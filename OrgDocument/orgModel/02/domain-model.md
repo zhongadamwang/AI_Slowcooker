@@ -6,7 +6,7 @@
 
 This document defines the domain model for **PRJ-06's own process area** (UI Prototype Skill Development). It is distinct from, and should not be confused with, the generic `DomainModel` entity referenced elsewhere in the EDPS framework (the general concept of "a domain model artifact"). This document's central new concept, **UIModel**, is likewise **not** a subtype or replacement of a project's existing `domain-model.md` — it is a separate, derived model that *consumes* an existing domain model as input and aggregates its entities into UI-facing concepts. See `artifacts/Analysis/domain-alignment.md` (REC-001) for the full rationale.
 
-No direct entity matches were found against the existing `orgModel/01 - Skill Development Process/domain-model.md` during alignment — this process area's domain (UI prototyping) is genuinely new to this organization, not an extension of skill/competency-development concepts. See `domain-alignment.md` for the full comparison.
+No direct entity matches were found against the existing `orgModel/01/domain-model.md` (01 - Skill Development Process) during alignment — this process area's domain (UI prototyping) is genuinely new to this organization, not an extension of skill/competency-development concepts. See `domain-alignment.md` for the full comparison.
 
 ## Domain Class Diagram
 
