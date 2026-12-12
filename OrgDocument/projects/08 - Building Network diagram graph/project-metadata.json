@@ -6,8 +6,8 @@
   "collaboration_mode": "solo",
   "created": "2026-12-09",
   "last_updated": "2026-12-12",
-  "status": "On Hold",
-  "version": "1.0.18",
+  "status": "In Progress",
+  "version": "1.0.19",
   "evolution_history": [
     {
       "version": "1.0.0",
@@ -123,6 +123,12 @@
       "version": "1.0.18",
       "date": "2026-12-12",
       "change": "DD-013: Org Model Map takes model names from hierarchy-index.json (index 1.1); org-model-map and hierarchy-management updated; test map page rebuilt. Status stays On Hold",
+      "changed_by": "project-planning-tracking"
+    },
+    {
+      "version": "1.0.19",
+      "date": "2026-12-12",
+      "change": "Resumed after a one-day pause (PRJ-09 renamed model folders to number-only; DD-013 model names from the index); T13 started",
       "changed_by": "project-planning-tracking"
     }
   ],

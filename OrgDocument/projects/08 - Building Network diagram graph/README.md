@@ -7,7 +7,7 @@ Standalone software for building and displaying network diagram graphs.
 | Project ID | PRJ-08 |
 | Archetype | standard |
 | Collaboration mode | Solo |
-| Status | On Hold since 2026-12-11 (12 of 16 tasks done; resume at T13, see [main.md](main.md#resume-here-paused-2026-12-11)) |
+| Status | In Progress (12 of 16 tasks done; T13 in progress; resumed 2026-12-12 after a one-day pause, see [main.md](main.md#current-work-resumed-2026-12-12)) |
 | Created | 2026-12-09 |
 | Process model | [orgModel/03 - Network Diagram Graph Process](../../orgModel/03/main.md) |
 

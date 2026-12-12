@@ -12,6 +12,22 @@
   const PALETTE = [["#FFD9E4", "#F08AA8"], ["#CCF3E4", "#53C29A"], ["#D9E6FF", "#6E95E8"],
                    ["#FFF1C4", "#E0B53D"], ["#E9DDFF", "#9A7BE0"], ["#FFE3C7", "#E8995A"]];
 
+  /* A class name in words, for people (R-019): "PackageReview" -> "Package Review",
+   * "SCMControlSystem" -> "SCM Control System", "EServiceExpress" -> "EService Express". */
+  function words(cls) {
+    if (!cls) return cls;
+    return String(cls).replace(/_/g, " ").replace(/([a-z0-9])([A-Z])/g, "$1 $2")
+      .replace(/([A-Z]{2,})([A-Z][a-z])/g, "$1 $2").replace(/\s+/g, " ").trim();
+  }
+
+  /* A property type in words: "ProcessNode[]" -> "list of Process Node", "List~Step~" -> "list of Step". */
+  function typeWords(type) {
+    if (!type) return "";
+    const t = String(type).trim();
+    const list = t.match(/^(.*)\[\]$/) || t.match(/^(?:List|Set|Array|Collection)\s*[~<](.*)[~>]$/);
+    return list ? `list of ${words(list[1])}` : words(t.replace(/~/g, " "));
+  }
+
   function index(data) {
     return {
       data,
@@ -68,11 +84,12 @@
   /* Draw the given bubbles: boxes, entities and submodel icons inside each, then the lines.
    * Lines follow DD-011: one line per pair of drawn ends, listing every relationship it stands for.
    * An entity that is not drawn is represented by the nearest drawn model that contains it.
-   * With `focus`, only the focused model's entities, its submodel icons and the rings end lines. */
-  function sceneFor(ix, bubbles, focus) {
-    const scene = { focus: focus || null, bubbles: [], boxes: [], entities: [], submodels: [], lines: [] };
+   * With `focus`, only the focused model's entities, its submodel icons and the rings end lines.
+   * `view` ({w, h}, optional) keeps ghost chips inside the view. */
+  function sceneFor(ix, bubbles, focus, view) {
+    const scene = { focus: focus || null, bubbles: [], boxes: [], entities: [], submodels: [], lines: [], ghosts: [] };
     const shown = new Set(bubbles.map(b => b.model));
-    const entityAt = new Map(), modelAt = new Map();
+    const entityAt = new Map(), modelAt = new Map(), pillAt = new Map();
     for (const b of bubbles) {
       const m = ix.M.get(b.model), big = b.r >= 150;
       scene.bubbles.push({ model: b.model, name: m.name, level: m.level, x: b.x, y: b.y, r: b.r, big,
@@ -90,11 +107,15 @@
             scene.entities.push({ id: it.id, name: e.name, model: b.model, boundary: reg.id, color: reg.color,
                                   x, y, w, h, dot: !big, dotR: Math.max(2.5, b.r / 30) });
             if (!focus || b.model === focus) entityAt.set(it.id, { x, y });
+            if (focus && b.model === focus && big) pillAt.set(it.id, { x, y, box, center: { x: b.x, y: b.y } });
           } else if (!shown.has(it.id)) {
-            const r = Math.max(3, Math.min(cw, ch) * (big ? 0.36 : 0.3));
+            // a labelled icon sits a little above the middle of its cell so that its name, drawn
+            // underneath, stays inside the cell and off the boundary's bottom edge
+            const r = big ? Math.max(5, Math.min(cw * 0.36, ch * 0.36, ch / 2 - 19)) : Math.max(3, Math.min(cw, ch) * 0.3);
+            const sy = big ? y - Math.min(7, Math.max(0, ch / 2 - r - 19)) : y;
             const sm = ix.M.get(it.id);
-            scene.submodels.push({ model: it.id, name: sm.name, level: sm.level, parent: b.model, x, y, r, labelled: big, cw });
-            if (!focus || b.model === focus) modelAt.set(it.id, { x, y });
+            scene.submodels.push({ model: it.id, name: sm.name, level: sm.level, parent: b.model, x, y: sy, r, labelled: big, cw });
+            if (!focus || b.model === focus) modelAt.set(it.id, { x, y: sy });
           }
         }
       }
@@ -120,7 +141,74 @@
       groups.get(key).relationships.push(r.id);
     }
     scene.lines = [...groups.values()];
+    const obstacles = scene.boxes.map(x => ({ x: x.x, y: x.y, w: x.w, h: x.h }))
+      .concat(scene.entities.filter(e => !e.dot).map(e => ({ x: e.x - e.w / 2, y: e.y - e.h / 2, w: e.w, h: e.h })))
+      .concat(scene.bubbles.filter(b => b.model !== focus).map(b => ({ x: b.x - b.r, y: b.y - b.r, w: 2 * b.r, h: 2 * b.r + 22 })))
+      .concat(scene.bubbles.filter(b => b.big).map(b => {  // a large bubble's title and level
+        const tw = b.name.length * 11 + 10;
+        return { x: b.x - tw / 2, y: b.y - b.r * 0.78 - 20, w: tw, h: 44 };
+      }));
+    scene.ghosts = ghostsFor(ix, pillAt, obstacles, view);
     return scene;
+  }
+
+  /* Ghost chips (I-7, T08): for a relationship with one entity end in the focused model, a dashed
+   * chip named after the other class, just outside the entity's boundary. One chip per entity and
+   * class, listing every relationship it stands for. A ghost never highlights a boundary. */
+  function ghostsFor(ix, pillAt, obstacles, view) {
+    const chips = new Map(), perEntity = new Map();
+    for (const r of ix.data.relationships) {
+      if (!r.source_entity === !r.target_entity) continue;
+      const eid = r.source_entity || r.target_entity, cls = r.source_entity ? r.target_class : r.source_class;
+      if (!pillAt.has(eid) || !cls) continue;
+      const key = `${eid}|${cls}`;
+      if (!chips.has(key)) {
+        chips.set(key, { key, entity: eid, cls, name: words(cls), relationships: [] });
+        perEntity.set(eid, (perEntity.get(eid) || []).concat(key));
+      }
+      chips.get(key).relationships.push(r.id);
+    }
+    const taken = obstacles.slice();
+    const outside = (x, y, w, h) => view && (x - w / 2 < 4 || x + w / 2 > view.w - 4 || y - h / 2 < 4 || y + h / 2 > view.h - 30);
+    const hits = (x, y, w, h) => outside(x, y, w, h) || taken.some(o => x - w / 2 - 4 < o.x + o.w && x + w / 2 + 4 > o.x &&
+                                                 y - h / 2 - 3 < o.y + o.h && y + h / 2 + 3 > o.y);
+    for (const [eid, keys] of perEntity) {
+      const a = pillAt.get(eid);
+      const base = Math.atan2(a.y - a.center.y, a.x - a.center.x);
+      keys.forEach((key, i) => {
+        const c = chips.get(key), w = c.name.length * 7 + 18, h = 24;
+        const want = base + (i - (keys.length - 1) / 2) * 0.5;
+        // the nearest free spot outside the entity's boundary: try directions close to the
+        // preferred one first, each at growing distances, so chips never cover a box, a pill,
+        // a ring or each other
+        let spot = null;
+        for (let k = 0; k < 25 && !spot; k++) {
+          const ang = want + (k % 2 ? 1 : -1) * Math.ceil(k / 2) * 0.26;
+          const dx = Math.cos(ang), dy = Math.sin(ang);
+          let dist = 70;
+          if (a.box) {
+            const bx = dx > 0 ? (a.box.x + a.box.w - a.x) / dx : dx < 0 ? (a.box.x - a.x) / dx : Infinity;
+            const by = dy > 0 ? (a.box.y + a.box.h - a.y) / dy : dy < 0 ? (a.box.y - a.y) / dy : Infinity;
+            dist = Math.min(Math.abs(bx), Math.abs(by)) + Math.min(Math.abs(dx) * w / 2 + Math.abs(dy) * h / 2, w / 2) + 14;
+          }
+          for (let step = 0; step < 14 && !spot; step++, dist += 16) {
+            const x = a.x + dx * dist, y = a.y + dy * dist;
+            if (!hits(x, y, w, h)) spot = { x, y };
+          }
+        }
+        if (!spot) {  // crowded: fall back to the preferred direction, kept inside the view
+          const dx = Math.cos(want), dy = Math.sin(want);
+          spot = { x: a.x + dx * 90, y: a.y + dy * 90 };
+          if (view) {
+            spot.x = Math.min(Math.max(spot.x, w / 2 + 4), view.w - w / 2 - 4);
+            spot.y = Math.min(Math.max(spot.y, h / 2 + 4), view.h - h / 2 - 30);
+          }
+        }
+        taken.push({ x: spot.x - w / 2, y: spot.y - h / 2, w, h });
+        Object.assign(c, { from: { x: a.x, y: a.y }, x: spot.x, y: spot.y, w, h });
+      });
+    }
+    return [...chips.values()];
   }
 
   /* Where an entity outside the focused model f is shown (DD-011): the submodel drawn inside f
@@ -175,7 +263,7 @@
 
   function focusScene(data, f, width, height) {
     const ix = data.models ? index(data) : data;
-    return sceneFor(ix, focusBubbles(ix, f, width, height), f);
+    return sceneFor(ix, focusBubbles(ix, f, width, height), f, { w: width, h: height });
   }
 
   function levelScene(data, level, width, height) {
@@ -226,9 +314,9 @@
   }
 
   const relText = (ix, r) => ({
-    source: r.source_entity ? ix.E.get(r.source_entity).name : r.source_class,
-    label: r.label || "related to",
-    target: r.target_entity ? ix.E.get(r.target_entity).name : r.target_class,
+    source: r.source_entity ? ix.E.get(r.source_entity).name : words(r.source_class),
+    label: r.label ? String(r.label).replace(/_/g, " ") : "related to",
+    target: r.target_entity ? ix.E.get(r.target_entity).name : words(r.target_class),
   });
 
   /* Contents of an entity's card (R-013): its domain-model class attributes and its relationships. */
@@ -238,7 +326,7 @@
       title: e.name,
       boundary: boxName(ix, e),
       model: ix.M.get(e.model).name,
-      properties: e.properties.map(p => ({ name: p.name, type: p.type || "" })),
+      properties: e.properties.map(p => ({ name: p.name, type: p.type || "", typeLabel: typeWords(p.type) })),
       relationships: ix.data.relationships.filter(r => r.source_entity === eid || r.target_entity === eid).map(r => relText(ix, r)),
     };
   }
@@ -260,7 +348,16 @@
     };
   }
 
-  const api = { PALETTE, index, interior, levelBubbles, sceneFor, levelScene, treeRows, ancestors,
+  /* Contents of a ghost chip's card: the related class, the relationships, and why it has no place. */
+  function ghostCard(ix, ghost) {
+    return {
+      title: ghost.name,
+      entity: ix.E.get(ghost.entity).name,
+      relationships: ghost.relationships.map(id => relText(ix, ix.R.get(id))),
+    };
+  }
+
+  const api = { PALETTE, words, typeWords, ghostCard, index, interior, levelBubbles, sceneFor, levelScene, treeRows, ancestors,
                 targetFor, ringsFor, focusBubbles, focusScene, highlightFor, entityCard, lineCard };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.MapScene = api;

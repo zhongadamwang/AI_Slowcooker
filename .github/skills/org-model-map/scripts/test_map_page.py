@@ -307,6 +307,103 @@ class FocusTest(FocusChecks, unittest.TestCase):
         self.check_focus(real, focus_scenes(real))
 
 
+def overlap(p, q, pad=0):
+    return (p["x"] < q["x"] + q["w"] + pad and p["x"] + p["w"] + pad > q["x"]
+            and p["y"] < q["y"] + q["h"] + pad and p["y"] + p["h"] + pad > q["y"])
+
+
+class GhostChecks:
+    """T13: ghost chips (I-7), names in words, and submodel names kept inside their cell."""
+
+    def check_ghosts(self, doc, scenes, width=1000, height=700):
+        E = {e["id"]: e for e in doc["entities"]}
+        for f, scene in scenes.items():
+            with self.subTest(focus=f):
+                pills = {e["id"]: e for e in scene["entities"] if e["model"] == f and not e["dot"]}
+                want = {}
+                for r in doc["relationships"]:
+                    if bool(r["source_entity"]) == bool(r["target_entity"]):
+                        continue
+                    eid = r["source_entity"] or r["target_entity"]
+                    cls = r["target_class"] if r["source_entity"] else r["source_class"]
+                    if eid in pills and cls:
+                        want.setdefault(f"{eid}|{cls}", []).append(r["id"])
+                ghosts = scene["ghosts"]
+                self.assertEqual({g["key"]: sorted(g["relationships"]) for g in ghosts},
+                                 {k: sorted(v) for k, v in want.items()})
+                rects = [{"x": g["x"] - g["w"] / 2, "y": g["y"] - g["h"] / 2, "w": g["w"], "h": g["h"]} for g in ghosts]
+                boxes = scene["boxes"]
+                pill_rects = [{"x": e["x"] - e["w"] / 2, "y": e["y"] - e["h"] / 2, "w": e["w"], "h": e["h"]} for e in pills.values()]
+                for g, rect in zip(ghosts, rects):
+                    self.assertNotRegex(g["name"], r"[a-z][A-Z]")  # in words, not a raw class name (R-019)
+                    self.assertGreaterEqual(rect["x"], 0)
+                    self.assertLessEqual(rect["x"] + rect["w"], width)
+                    self.assertGreaterEqual(rect["y"], 0)
+                    self.assertLessEqual(rect["y"] + rect["h"], height)
+                    own = E[g["entity"]]["boundary"]
+                    for b in boxes:
+                        if b["id"] == own:
+                            self.assertFalse(overlap(rect, b), f"{g['key']} covers its own boundary")
+                for i, p in enumerate(rects):
+                    for q in rects[i + 1:]:
+                        self.assertFalse(overlap(p, q), "two ghost chips overlap")
+                    for q in pill_rects:
+                        self.assertFalse(overlap(p, q), "a ghost chip covers an entity")
+                for sm in scene["submodels"]:
+                    if sm["labelled"] and sm["parent"] == f:
+                        box = next((b for b in boxes if b["id"] == M_boundary(doc, sm["model"])), None)
+                        if box:  # the name under the icon stays above the box's bottom edge
+                            self.assertLessEqual(sm["y"] + sm["r"] + 13, box["y"] + box["h"] - 2, sm["model"])
+
+
+def M_boundary(doc, mid):
+    return next(m["boundary"] for m in doc["models"] if m["id"] == mid)
+
+
+WORDS_JS = """
+const S = require(process.argv[1]);
+const names = JSON.parse(require("fs").readFileSync(0, "utf8"));
+process.stdout.write(JSON.stringify([names.map(S.words), ["ProcessNode[]", "List~Step~", "String", "AssessmentType", null].map(S.typeWords)]));
+"""
+
+
+@unittest.skipUnless(NODE, "Node.js is not installed")
+class GhostTest(GhostChecks, unittest.TestCase):
+    def test_words(self):
+        names = ["PackageReview", "SCMControlSystem", "EServiceExpress", "HTTPRequest", "order_line", "Ledger"]
+        res = subprocess.run([NODE, "-e", WORDS_JS, str(ASSETS / "map-scene.js")], input=json.dumps(names),
+                             capture_output=True, text=True, check=True)
+        got_words, got_types = json.loads(res.stdout)
+        self.assertEqual(got_words, ["Package Review", "SCM Control System", "EService Express",
+                                     "HTTP Request", "order line", "Ledger"])
+        self.assertEqual(got_types, ["list of Process Node", "list of Step", "String", "Assessment Type", ""])
+
+    def test_sample_fixture_and_real(self):
+        docs = []
+        if SAMPLE.is_file():
+            docs.append(json.loads(SAMPLE.read_text(encoding="utf-8")))
+        with tempfile.TemporaryDirectory() as tmp:
+            docs.append(build(make_orgmodel(tmp), now="x")[0])
+        docs.append(build(REPO_ROOT / "OrgDocument/orgModel")[0])
+        test_tree = REPO_ROOT / "OrgDocument/projects/08 - Building Network diagram graph/artifacts/Sample Data/test-orgModel"
+        if (test_tree / "hierarchy-index.json").is_file():
+            docs.append(build(test_tree, repo_root=REPO_ROOT)[0])
+        total = 0
+        for doc in docs:
+            scenes = focus_scenes(doc)
+            self.check_ghosts(doc, scenes)
+            total += sum(len(s["ghosts"]) for s in scenes.values())
+        self.assertGreater(total, 0)  # the real and test models have one-ended relationships
+
+    def test_cards_use_words(self):
+        doc = build(REPO_ROOT / "OrgDocument/orgModel")[0]
+        out = picks(doc)
+        for card in out["cards"].values():
+            for rel in card["relationships"]:
+                for side in ("source", "target"):
+                    self.assertNotRegex(rel[side], r"^[A-Z][a-z]+[A-Z]", rel)
+
+
 PICK_JS = """
 const S = require(process.argv[1]);
 const data = JSON.parse(require("fs").readFileSync(0, "utf8"));
@@ -340,7 +437,8 @@ class PickChecks:
         from_file = 0
         for eid, card in out["cards"].items():
             e = E[eid]
-            self.assertEqual(card["properties"], [{"name": p["name"], "type": p["type"] or ""} for p in e["properties"]])
+            self.assertEqual([{k: p[k] for k in ("name", "type")} for p in card["properties"]],
+                             [{"name": p["name"], "type": p["type"] or ""} for p in e["properties"]])
             src = REPO_ROOT / e["class_source"] if e["class_source"] else None
             if src and src.is_file():  # independent of the builder: read the class from the domain model
                 classes, _, _ = parse_class_diagrams(src.read_text(encoding="utf-8"))
@@ -374,7 +472,7 @@ class PickTest(PickChecks, unittest.TestCase):
             self.skipTest("PRJ-08 sample data not present")
         out, _ = self.check_picks(json.loads(SAMPLE.read_text(encoding="utf-8")))
         card = out["cards"]["order-fulfilment/Discount"]
-        self.assertEqual(card["properties"], [{"name": "percent", "type": "Decimal"}, {"name": "valid_until", "type": "Date"}])
+        self.assertEqual([(p["name"], p["typeLabel"]) for p in card["properties"]], [("percent", "Decimal"), ("valid_until", "Date")])
         pricing = {i["line"]["key"]: i["hl"] for i in out["lines"] if i["focus"] == "order-fulfilment/Pricing"}
         self.assertEqual(sorted(pricing["entity:order-fulfilment/Discount|model:order-fulfilment/Warehouse"]["boxes"]),
                          ["order-fulfilment/Pricing#Price Rules", "order-fulfilment/Warehouse#Dispatch"])

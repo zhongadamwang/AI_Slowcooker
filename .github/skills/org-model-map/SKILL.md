@@ -62,7 +62,7 @@ python3 .github/skills/org-model-map/scripts/build_map_page.py --out "<folder>/o
 
 Writes one self-contained HTML file (DD-008) with the map data embedded; it opens from disk with no server. It builds the data from `--orgmodel` (default `OrgDocument/orgModel`), or embeds an existing file with `--data FILE`. Invalid data is refused.
 
-The page is assembled from [assets/org-model-map.html](assets/org-model-map.html), [assets/map-scene.js](assets/map-scene.js) (level overview, focused-model view with rings per DD-011, model tree rows, entity and line cards and cross-boundary highlighting; no DOM; tested with Node) and [assets/map-page.js](assets/map-page.js) (SVG rendering).
+The page is assembled from [assets/org-model-map.html](assets/org-model-map.html), [assets/map-scene.js](assets/map-scene.js) (level overview, focused-model view with rings per DD-011, model tree rows, entity, line and ghost-chip cards, cross-boundary highlighting, and class names and types in words; no DOM; tested with Node) and [assets/map-page.js](assets/map-page.js) (SVG rendering).
 
 ### 4. Check a file
 

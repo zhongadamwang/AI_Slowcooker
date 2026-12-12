@@ -7,7 +7,7 @@
   const svg = document.getElementById("svg");
   // One selection shared by the tree and the relationship view (DD-007). The selected model is the
   // focused one: it is drawn large in the centre with rings for its related models (DD-011).
-  const state = { level: 0, selected: null, entity: null, line: null };
+  const state = { level: 0, selected: null, entity: null, line: null, ghost: null };
   const REDUCED = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   let current = [];   // bubbles last drawn: {model, x, y, r, role}
   let anim = null;
@@ -80,6 +80,15 @@
       el("title", {}, g, `${endName(ln.a)} ↔ ${endName(ln.b)}: ${n} relationship${n > 1 ? "s" : ""}, click for details`);
       g.addEventListener("click", ev => { ev.stopPropagation(); pickLine(ln); });
     }
+    for (const gh of scene.ghosts || []) {  // dashed line from the entity to its ghost chip (I-7)
+      const sel = state.ghost === gh.key, d = pathD(gh.from, gh, 0);
+      const g = el("g", { "data-ghost-line": gh.key, style: "cursor:pointer" }, gLines);
+      el("path", { d, fill: "none", stroke: sel ? "#FF6B8B" : "#C2C6DC", "stroke-width": sel ? 3.5 : 1.6,
+                   "stroke-dasharray": "5 4", "stroke-linecap": "round" }, g);
+      el("path", { d, fill: "none", stroke: "transparent", "stroke-width": 14 }, g);
+      el("title", {}, g, `${gh.name}: related class with no entity on the map yet`);
+      g.addEventListener("click", ev => { ev.stopPropagation(); pickGhost(gh); });
+    }
     for (const e of scene.entities) {
       const stroke = e.color ? e.color[1] : "#B4BAE0", sel = state.entity === e.id;
       const pickable = !e.dot && e.model === scene.focus;
@@ -94,6 +103,16 @@
       }
       el("title", {}, g, pickable ? `${e.name}: click to see its properties` : e.name);
       if (pickable) g.addEventListener("click", ev => { ev.stopPropagation(); pickEntity(e.id); });
+    }
+    for (const gh of scene.ghosts || []) {
+      const sel = state.ghost === gh.key;
+      const g = el("g", { "data-ghost": gh.key, "data-selected": sel ? "true" : null, style: "cursor:pointer" }, gItems);
+      el("rect", { x: gh.x - gh.w / 2, y: gh.y - gh.h / 2, width: gh.w, height: gh.h, rx: gh.h / 2, fill: "#FAFAFD",
+                   stroke: sel ? "#FF6B8B" : "#A9AEC8", "stroke-width": sel ? 2.5 : 1.5, "stroke-dasharray": "4 3" }, g);
+      el("text", { x: gh.x, y: gh.y + 4, "text-anchor": "middle", "font-size": 11.5, "font-style": "italic", "font-weight": 600,
+                   fill: "#8C91AE" }, g, gh.name);
+      el("title", {}, g, `${gh.name}: related class with no entity on the map yet, click for details`);
+      g.addEventListener("click", ev => { ev.stopPropagation(); pickGhost(gh); });
     }
     for (const s of scene.submodels) {
       const g = el("g", { "data-submodel": s.model, style: "cursor:pointer" }, gItems);
@@ -152,10 +171,10 @@
 
   function pickEntity(eid) {
     const c = MapScene.entityCard(IX, eid);
-    state.entity = eid; state.line = null;
+    state.entity = eid; state.line = state.ghost = null;
     let h = `<div class="title">${esc(c.title)}</div><div class="sub">${esc(c.boundary || "Outside any boundary")} · ${esc(c.model)}</div><h2>Properties</h2>`;
     h += c.properties.length
-      ? "<table>" + c.properties.map(p => `<tr><td>${esc(p.name)}</td><td class="t">${esc(p.type)}</td></tr>`).join("") + "</table>"
+      ? "<table>" + c.properties.map(p => `<tr><td>${esc(p.name)}</td><td class="t">${esc(p.typeLabel)}</td></tr>`).join("") + "</table>"
       : `<div class="empty">No properties recorded yet.</div>`;
     if (c.relationships.length) h += "<h2>Relationships</h2>" + c.relationships.map(relRow).join("");
     showCard(h);
@@ -164,7 +183,7 @@
 
   function pickLine(line) {
     const c = MapScene.lineCard(IX, line, state.selected);
-    state.line = line.key; state.entity = null;
+    state.line = line.key; state.entity = state.ghost = null;
     const n = c.relationships.length;
     let h = `<div class="title">${esc(c.title)}</div><div class="sub">${n} relationship${n > 1 ? "s" : ""}</div>` + c.relationships.map(relRow).join("");
     h += c.crossing.length
@@ -174,12 +193,24 @@
     redraw();
   }
 
-  function clearPick() { state.entity = state.line = null; hideCard(); }
+  /* A ghost chip's card (I-7): the related class, its relationships in words, and why it is not
+   * on the map. Nothing is highlighted. */
+  function pickGhost(gh) {
+    const c = MapScene.ghostCard(IX, gh);
+    state.ghost = gh.key; state.entity = state.line = null;
+    showCard(`<div class="title">${esc(c.title)}</div><div class="sub">Related class, not on the map yet</div>` +
+      c.relationships.map(relRow).join("") +
+      `<div class="empty" style="margin-top:8px">No business entity uses ${esc(c.title)} yet, so it has no place on the map. ` +
+      `It is shown here because ${esc(c.entity)} relates to it.</div>`);
+    redraw();
+  }
+
+  function clearPick() { state.entity = state.line = state.ghost = null; hideCard(); }
   function redraw() { if (!anim) draw(window.__orgModelMap.scene); updateHint(); }
   function updateHint() {
     const f = state.selected;
     document.getElementById("hint").textContent = !f ? `Level ${state.level} · click a model to explore, or a line for its details`
-      : state.entity || state.line ? "Esc or click empty space to clear the selection"
+      : state.entity || state.line || state.ghost ? "Esc or click empty space to clear the selection"
       : `${IX.M.get(f).name} · click an entity, a line or a ring · Esc for the level overview`;
   }
 
@@ -192,7 +223,7 @@
     svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
     const focus = state.selected;
     const target = focus ? MapScene.focusBubbles(IX, focus, w, h) : MapScene.levelBubbles(IX, state.level, w, h);
-    const final = MapScene.sceneFor(IX, target, focus);
+    const final = MapScene.sceneFor(IX, target, focus, { w, h });
     window.__orgModelMap.scene = final;
     renderLevels();
     updateHint();
@@ -210,7 +241,7 @@
       const mix = (a, b) => a + (b - a) * e;
       const frame = target.map((t, i) => ({ ...t, x: mix(from[i].x, t.x), y: mix(from[i].y, t.y), r: Math.max(0, mix(from[i].r, t.r)) }))
         .concat(leaving.map(b => ({ ...b, r: b.r * (1 - Math.min(1, p * 2)) })));
-      draw(MapScene.sceneFor(IX, frame, focus));
+      draw(MapScene.sceneFor(IX, frame, focus, { w, h }));
       requestAnimationFrame(step);
     };
     anim = step;
@@ -245,12 +276,12 @@
 
   window.__orgModelMap = { data: DATA, state, select, goLevel, showLevel: goLevel, pickEntity, scene: null, drawn: null };
   // entity, line and submodel clicks stop here; any other click clears the card
-  svg.addEventListener("click", () => { if (state.entity || state.line) { clearPick(); redraw(); } });
+  svg.addEventListener("click", () => { if (state.entity || state.line || state.ghost) { clearPick(); redraw(); } });
   document.getElementById("cardClose").onclick = () => { clearPick(); redraw(); };
   window.addEventListener("resize", show);
   document.addEventListener("keydown", ev => {
     if (ev.key !== "Escape") return;
-    if (state.entity || state.line) { clearPick(); redraw(); }
+    if (state.entity || state.line || state.ghost) { clearPick(); redraw(); }
     else if (state.selected) goLevel(IX.M.get(state.selected).level);
   });
   document.getElementById("treeRoot").setAttribute("role", "tree");
