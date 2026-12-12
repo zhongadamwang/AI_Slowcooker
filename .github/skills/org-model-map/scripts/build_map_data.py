@@ -1,7 +1,7 @@
 """Build Org Model Map data (format 2.0) from the orgModel.
 
-Reads OrgDocument/orgModel/hierarchy-index.json, each process's hierarchy-metadata.json
-(schema 1.3) and the domain-model.md class diagrams beside each model's collaboration.md,
+Reads OrgDocument/orgModel/hierarchy-index.json (index 1.1: the name of every process and
+sub-model, from its main.md heading), each process's hierarchy-metadata.json (schema 1.3) and the domain-model.md class diagrams beside each model's collaboration.md,
 and writes one JSON document in the format of references/map-data-format.md.
 
 Usage:
@@ -183,6 +183,8 @@ def build(orgmodel_dir, repo_root=None, now=None, root_name="Organisation"):
         proc_dir = meta_path.parent
         rp = meta["root_process"]
         pkey = rp["id"]
+        # model names come from the index (each model's main.md heading); folders are numbers only
+        index_names = {m["path"]: m["name"] for m in entry.get("models", [])}
         sources.append({"path": _rel(meta_path, root), "kind": "hierarchy-metadata", "process": pkey,
                         "last_updated": meta.get("last_updated")})
         nodes = meta.get("nodes", {})
@@ -192,14 +194,20 @@ def build(orgmodel_dir, repo_root=None, now=None, root_name="Organisation"):
         proc_models = {}
         if pkey == ROOT_ID:
             warnings.append(f"{_rel(meta_path, root)}: process key '{pkey}' clashes with the Organisation model id")
-        root_model = {"id": pkey, "name": rp["name"], "process": pkey, "level": 1, "parent": ROOT_ID,
+        root_model = {"id": pkey, "name": entry.get("name") or rp["name"], "process": pkey, "level": 1, "parent": ROOT_ID,
                       "children": [], "boundary": None, "_diagram": "collaboration.md", "_dir": proc_dir}
         organisation["children"].append(pkey)
         proc_models[None] = root_model
         for key, n in nodes.items():
             if n.get("status") == "decomposed" and n.get("decomposition_link"):
                 link = n["decomposition_link"]
-                proc_models[key] = {"id": f"{pkey}/{key}", "name": n["label"], "process": pkey,
+                name = index_names.get(f"{entry['folder']}/{n.get('folder')}")
+                if name is None:
+                    warnings.append(f"{pkey}/{key}: model {entry['folder']}/{n.get('folder')} is not named in "
+                                    f"{_rel(index_path, root)}; using the participant label '{n['label']}'. "
+                                    "Refresh the index with hierarchy-management (build_metadata.py --index)")
+                    name = n["label"]
+                proc_models[key] = {"id": f"{pkey}/{key}", "name": name, "process": pkey,
                                     "level": n["level"] + 2, "_parent_key": n.get("parent_id"),
                                     "children": [], "_box": n.get("box_boundary"), "_diagram": link,
                                     "_dir": (proc_dir / link).parent}

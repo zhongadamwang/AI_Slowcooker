@@ -10,7 +10,7 @@ python3 .github/skills/hierarchy-management/scripts/build_metadata.py --index Or
 ```
 
 `--index ORGMODEL_FOLDER` refreshes every process folder in it, then writes `ORGMODEL_FOLDER/hierarchy-index.json` and `ORGMODEL_FOLDER/hierarchy-index.md`.
-- `hierarchy-index.json` lists each process (`folder`, `name`, `metadata` path, `schema_version`, `total_nodes`, `last_updated`) and, under `skipped`, any non-empty folder without a `collaboration.md` or whose name is not two digits. Completely empty folders are left out, because git does not track them and listing them would make the index differ between machines. Readers such as the Org Model Map start from this index.
+- `hierarchy-index.json` (index version 1.1) lists each process (`folder`, `name`, `metadata` path, `schema_version`, `total_nodes`, `last_updated`, and `models`: each sub-model's number `path` from the orgModel folder, `level` and `name`, the name taken from its `main.md` heading or, without one, the participant label) and, under `skipped`, any non-empty folder without a `collaboration.md` or whose name is not two digits. Completely empty folders are left out, because git does not track them and listing them would make the index differ between machines. Readers such as the Org Model Map start from this index and take every model's name from it.
 - `hierarchy-index.md` is for people: one row per model in every process, with its number path (`01/02`), level (organisation 0, process 1) and name.
 
 With `--check`, both index files are compared too.

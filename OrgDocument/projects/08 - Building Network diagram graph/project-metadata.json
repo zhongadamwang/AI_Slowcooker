@@ -5,9 +5,9 @@
   "archetype": "standard",
   "collaboration_mode": "solo",
   "created": "2026-12-09",
-  "last_updated": "2026-12-11",
+  "last_updated": "2026-12-12",
   "status": "On Hold",
-  "version": "1.0.17",
+  "version": "1.0.18",
   "evolution_history": [
     {
       "version": "1.0.0",
@@ -117,6 +117,12 @@
       "version": "1.0.17",
       "date": "2026-12-11",
       "change": "Paused (On Hold) after T12 to fix a critical issue in the EDPS skill system first; resume note added to main.md; next task T13",
+      "changed_by": "project-planning-tracking"
+    },
+    {
+      "version": "1.0.18",
+      "date": "2026-12-12",
+      "change": "DD-013: Org Model Map takes model names from hierarchy-index.json (index 1.1); org-model-map and hierarchy-management updated; test map page rebuilt. Status stays On Hold",
       "changed_by": "project-planning-tracking"
     }
   ],

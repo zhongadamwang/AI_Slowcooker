@@ -496,15 +496,19 @@ def build_index(orgmodel_dir):
             skipped.append({"folder": proc.name, "reason": "no collaboration.md"})
             continue
         doc = json.loads(meta.read_text(encoding="utf-8")) if meta.exists() else {}
+        models = [{"path": f"{proc.name}/{rel}", "level": level + 1, "name": name}
+                  for rel, level, name in sub_models(proc, doc)] if doc.get("nodes") else []
         processes.append({"folder": proc.name, "name": (doc.get("root_process") or {}).get("name"),
                           "metadata": f"{proc.name}/{METADATA_FILE}" if meta.exists() else None,
                           "schema_version": doc.get("schema_version"),
                           "total_nodes": (doc.get("hierarchy_statistics") or {}).get("total_nodes"),
-                          "last_updated": doc.get("last_updated")})
+                          "last_updated": doc.get("last_updated"),
+                          "models": models})
     if old:
         raise OldNamingError(old)
-    return {"index_version": "1.0", "description": "Every orgModel process and its hierarchy-metadata.json, "
-            "written by hierarchy-management build_metadata.py --index.", "processes": processes, "skipped": skipped}
+    return {"index_version": "1.1", "description": "Every orgModel process, its hierarchy-metadata.json and the "
+            "number path, level and name of each of its sub-models, written by hierarchy-management "
+            "build_metadata.py --index.", "processes": processes, "skipped": skipped}
 
 
 def orgmodel_index(orgmodel_dir, index):
@@ -518,11 +522,9 @@ def orgmodel_index(orgmodel_dir, index):
              "| Path | Level | Model |", "|------|-------|-------|"]
     for proc in index["processes"]:
         number = proc["folder"]
-        doc = json.loads((orgmodel_dir / proc["metadata"]).read_text(encoding="utf-8")) if proc["metadata"] else None
         lines.append(f"| [{number}]({number}/main.md) | 1 | {_cell(proc['name'] or '(no metadata yet)')} |")
-        if doc:
-            for rel, level, name in sub_models(orgmodel_dir / number, doc):
-                lines.append(f"| [{number}/{rel}]({number}/{rel}/main.md) | {level + 1} | {_cell(name)} |")
+        for m in proc.get("models", []):
+            lines.append(f"| [{m['path']}]({m['path']}/main.md) | {m['level']} | {_cell(m['name'])} |")
     if index["skipped"]:
         lines += ["", "## Not Indexed", ""] + [f"- `{s['folder']}`: {s['reason']}" for s in index["skipped"]]
     return "\n".join(lines) + "\n"

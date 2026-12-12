@@ -115,3 +115,4 @@ Review points for the project owner: **M1** (confirm answers to OQ-2 to OQ-5), *
 - 2026-12-11: M5 reached (planned 2027-01-28). At the owner's request the real orgModel got an example relationship between two business entities in different boxes (HierarchyMetadata --> OrgModel in process 01's domain model), so highlighting was checked on real data.
 - 2026-12-11: Tested with the eService Express sample models from another repo (artifacts/Sample Data/test-orgModel); DD-012: lines join business entities only.
 - 2026-12-11: Paused (On Hold) after T12 to fix a critical issue in the EDPS skill system first. 12 of 16 tasks done, M1–M5 reached. Resume at T13.
+- 2026-12-12 (on hold): DD-013: the map takes model names from hierarchy-index.json (index 1.1 lists every sub-model's name), after PRJ-09 named model folders by number only. org-model-map and hierarchy-management updated; test map page rebuilt. Status unchanged.

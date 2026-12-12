@@ -70,7 +70,7 @@ Entity and submodel IDs share one namespace per process. This is safe because th
 | Field | Type | Meaning | Source |
 |---|---|---|---|
 | `id` | string | See IDs | `root_process.id` + node key |
-| `name` | string | Display name | `Organisation` (builder option `--root-name`), `root_process.name`, or the decomposed node's `label` |
+| `name` | string | Display name | `Organisation` (builder option `--root-name`); for a process and a sub-model, its name in `hierarchy-index.json` (from the model's `main.md` heading, since folders are named by number only). A sub-model missing from the index falls back to the decomposed node's `label`, with a warning |
 | `process` | string \| null | Process key; null for Organisation | `root_process.id` |
 | `level` | integer | 0 for Organisation, 1 for a process, and node `level` + 2 for a submodel | node `level` |
 | `parent` | string \| null | Parent model id: null for Organisation, `organisation` for a process | the model whose diagram declares the decomposed node (its `parent_id`, or the process) |
@@ -183,7 +183,7 @@ The Organisation model with one process, which has one submodel. It shows:
     },
     {
       "id": "order-process/Orders",
-      "name": "Order Handling",
+      "name": "Order Handling Boundary",
       "process": "order-process",
       "level": 2,
       "parent": "order-process",

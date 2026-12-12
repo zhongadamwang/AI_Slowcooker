@@ -286,6 +286,11 @@ class IndexTest(unittest.TestCase):
             self.assertIn("| [01](01/main.md) | 1 | Order Process |", text)
             self.assertIn("| [01/01](01/01/main.md) | 2 | Order Handling Boundary |", text)  # name from main.md heading
             self.assertIn("| [01/01/01](01/01/01/main.md) | 3 | Pricing Engine |", text)  # no main.md: participant label
+            index = json.loads((Path(tmp) / "hierarchy-index.json").read_text(encoding="utf-8"))
+            self.assertEqual(index["index_version"], "1.1")
+            self.assertEqual(index["processes"][0]["models"],
+                             [{"path": "01/01", "level": 2, "name": "Order Handling Boundary"},
+                              {"path": "01/01/01", "level": 3, "name": "Pricing Engine"}])
 
     def test_process_index_names_each_model(self):
         with tempfile.TemporaryDirectory() as tmp:

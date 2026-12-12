@@ -151,6 +151,7 @@ def make_orgmodel(tmp):
     grandchild.mkdir(parents=True)
     billing.mkdir()
     for path, text in [(proc / "main.md", "# 01 - Order Process\n"), (billing / "main.md", "# 02 - Billing Process\n"),
+                       (child / "main.md", "# 01 - Order Handling Boundary\n"),
                        (child / "folder-creation.log", "[2026-12-10T00:00:00Z] CREATED  01/\n  Decomposed: Pricing\n"),
                        (proc / "collaboration.md", ROOT_DIAGRAM), (proc / "domain-model.md", ROOT_CLASSES),
                        (child / "collaboration.md", CHILD_DIAGRAM), (child / "domain-model.md", CHILD_CLASSES),
@@ -213,6 +214,25 @@ class FixtureTest(unittest.TestCase):
         self.assertEqual(self.doc["levels"][0]["models"], ["organisation"])
         self.assertEqual(self.M["order-process"]["entities"],
                          ["order-process/Catalog", "order-process/Invoice", "order-process/AuditLog"])
+
+    def test_model_names_come_from_the_index(self):
+        # main.md heading, through hierarchy-index.json; Pricing has no main.md, so the index has its label
+        self.assertEqual(self.M["order-process"]["name"], "Order Process")
+        self.assertEqual(self.M["order-process/Orders"]["name"], "Order Handling Boundary")
+        self.assertEqual(self.M["order-process/Pricing"]["name"], "Pricing Engine")
+        self.assertFalse([w for w in self.warnings if "is not named in" in w])
+
+    def test_model_missing_from_the_index_falls_back_with_a_warning(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            org = make_orgmodel(tmp)
+            index_path = org / "hierarchy-index.json"
+            index = json.loads(index_path.read_text(encoding="utf-8"))
+            index["processes"][0]["models"] = []
+            index_path.write_text(json.dumps(index), encoding="utf-8")
+            doc, warnings = build(org, now="2026-12-10T00:00:00Z")
+            names = {m["id"]: m["name"] for m in doc["models"]}
+            self.assertEqual(names["order-process/Orders"], "Order Handling")
+            self.assertTrue(any("order-process/Orders: model 01/01 is not named in" in w for w in warnings))
 
     def test_properties_equal_class_attributes(self):
         # criterion 3: spot check across both processes

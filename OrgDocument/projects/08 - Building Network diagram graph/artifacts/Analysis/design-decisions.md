@@ -1,9 +1,9 @@
 # Design Decisions — Org Model Map
 
 **Project**: PRJ-08  
-**Last Updated**: 2026-12-11
+**Last Updated**: 2026-12-12
 
-Decisions made during domain analysis (DD-001 to DD-005) at kickoff in T01 (DD-006 to DD-009), and at the M3 mockup walkthrough (DD-010, DD-011, see [SCOPE-CHG-001](../Changes/2026-12-11-SCOPE-CHG-001-map-levels-and-focus-view.md)), and when testing with the eService Express sample models (DD-012), each tied to the conflict or open question it settles. Every decision is reflected in [domain-concepts.md](domain-concepts.md) and [domain-alignment.md](domain-alignment.md).
+Decisions made during domain analysis (DD-001 to DD-005) at kickoff in T01 (DD-006 to DD-009), and at the M3 mockup walkthrough (DD-010, DD-011, see [SCOPE-CHG-001](../Changes/2026-12-11-SCOPE-CHG-001-map-levels-and-focus-view.md)), when testing with the eService Express sample models (DD-012), and after PRJ-09's folder renaming (DD-013), each tied to the conflict or open question it settles. Every decision is reflected in [domain-concepts.md](domain-concepts.md) and [domain-alignment.md](domain-alignment.md).
 
 ## Decisions
 
@@ -21,6 +21,7 @@ Decisions made during domain analysis (DD-001 to DD-005) at kickoff in T01 (DD-0
 | DD-010 | **One Organisation model at Level 0.** The map has a single root model, *Organisation*, that holds every orgModel process as a submodel. Processes are at Level 1, and a decomposed participant is at its node `level` + 2. The Organisation model has no diagram, boundaries or entities of its own. Supersedes the level numbering of DD-005 (levels are still derived from `level`, with no separate record). | M3 feedback I-1 | R-002, R-010 | 2026-12-11 |
 | DD-011 | **What a focused model shows.** Around the focused model: its parent (always), its siblings (always), and, for each relationship from one of its entities to an entity in another branch, the branch just below the two models' closest common ancestor (an entity in an ancestor model itself shows that ancestor). An entity in a descendant points to the child submodel drawn inside the focused model. Every shown model is a named ring; no other model appears, so there is no shared "+N" bubble. Between one entity and one target there is one line, whose card lists every relationship it stands for. Supersedes DD-006's shared bubble and its related-model set. | M3 feedback I-2, R-019 | R-009, R-010, R-012, R-019 | 2026-12-11 |
 | DD-012 | **Lines join business entities only.** A relationship line is drawn only when both of its classes belong to business entities on the map. A relationship to an actor, boundary or control class, including a control that is decomposed and shown as a submodel, is not drawn as a line. A decomposed control is a box boundary (its submodel), not an entity. Confirms DD-002 for lines. | Test with the eService Express sample models | R-005, R-006 | 2026-12-11 |
+| DD-013 | **Model names come from the hierarchy index.** Since PRJ-09, model folders are named by number only, and each model's name is its `main.md` heading. The map takes every process and sub-model name from `OrgDocument/orgModel/hierarchy-index.json`, which now lists each sub-model's number path, level and name (index version 1.1, written by `hierarchy-management`). A sub-model missing from the index falls back to its participant label, with a warning. | Owner's request on 2026-12-12: sub-models showed their participant label (for example *Recipe Package Workflow*) instead of the model's own name (*RecipeWorkflow Boundary*) | `org-model-map` `build_map_data.py` and map data format; `hierarchy-management` `build_metadata.py` (index 1.1) | 2026-12-12 |
 
 ## Data Sources (resulting from DD-001 to DD-005)
 

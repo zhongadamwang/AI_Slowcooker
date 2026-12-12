@@ -13,7 +13,7 @@ Turn the orgModel into the data the Org Model Map page reads: models and their l
 
 ## Inputs
 
-- `OrgDocument/orgModel/hierarchy-index.json` and each process's `hierarchy-metadata.json` (schema 1.3), written by `hierarchy-management`. Refresh them first when the orgModel has changed:
+- `OrgDocument/orgModel/hierarchy-index.json` (index 1.1) and each process's `hierarchy-metadata.json` (schema 1.3), written by `hierarchy-management`. Model folders are named by number only, so every model's display name comes from the index, which takes it from the model's `main.md` heading (`# 02 - Order Handling Boundary` gives "Order Handling Boundary"). Refresh them first when the orgModel has changed:
 
   ```bash
   python3 .github/skills/hierarchy-management/scripts/build_metadata.py --index OrgDocument/orgModel
