@@ -151,7 +151,7 @@ Before considering this skill's output complete, verify against `ui-prototyping-
 
 ## Integration
 
-**Upstream**: UI Model generation (T03's schema; a future `ui-model-generate` skill is not yet built — in the interim, the UI Model may be authored manually following the schema in `orgModel/02 - UI Prototype Skill Development Process/domain-model.md`), `requirements-ingest`
+**Upstream**: UI Model generation (T03's schema; a future `ui-model-generate` skill is not yet built — in the interim, the UI Model may be authored manually following the schema in `orgModel/02/domain-model.md` (02 - UI Prototype Skill Development Process)), `requirements-ingest`
 
 **Downstream**: `screen-generatelayout` (consumes each screen entry to produce its `LayoutSpec`), `screen-generatemockup` (consumes the layout spec), `screen-generateflow` (consumes the full screen set to model navigation), `screen-assembledocument` (summarizes the inventory into the consolidated design document — references it, does not replace it)
 

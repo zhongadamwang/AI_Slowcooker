@@ -6,8 +6,8 @@
   "collaboration_mode": "solo",
   "created": "2026-12-11",
   "last_updated": "2026-12-11",
-  "status": "In Progress",
-  "version": "1.1.0",
+  "status": "Complete",
+  "version": "1.2.0",
   "evolution_history": [
     {
       "version": "1.0.0",
@@ -21,6 +21,12 @@
       "version": "1.1.0",
       "date": "2026-12-11",
       "change": "Issue described; decisions DD-001 to DD-006; requirements, goals, task breakdown (9 tasks), estimates, schedule and project plan written",
+      "changed_by": "project-planning-tracking"
+    },
+    {
+      "version": "1.2.0",
+      "date": "2026-12-11",
+      "change": "T01–T09 completed: skills updated for index-only model folders, migration-tools converter, OrgDocument converted, validation, conversion guide and release notes. Status In Progress → Complete",
       "changed_by": "project-planning-tracking"
     }
   ],
