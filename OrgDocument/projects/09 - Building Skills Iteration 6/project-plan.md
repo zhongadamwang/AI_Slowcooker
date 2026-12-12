@@ -105,3 +105,4 @@ Review points for the project owner: **M1** (inventory and naming convention, be
 - 2026-12-11: T05 completed: hierarchy-validation HN-5 Path Length (check_path_length.py) with no depth limit. M2 Skills updated reached. PRJ-08's sample tree fails HN-5 until T07 converts it.
 - 2026-12-11: T06 completed: migration-tools convert_naming.py (preview, apply with checks); dry run on a copy of OrgDocument passes all checks and keeps map ids. M3 Converter ready reached.
 - 2026-12-11: T07 completed: OrgDocument converted (orgModel and PRJ-08 sample); no link broke, all names kept, HN-5 passes. M4 OrgDocument converted reached (owner review point).
+- 2026-12-11: T08 completed: all seven success criteria pass (validation-report.md); gates identical before and after on projects 01–08; 10 levels fit in 226 characters.

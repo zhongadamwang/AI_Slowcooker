@@ -4,11 +4,13 @@
 **Phase**: Phase 4 - Validation & Release
 **Priority**: P0
 **Estimated Effort**: 1.67 person-days (PERT 1/1.5/3, confidence 84%)
-**Status**: Not Started
+**Status**: Completed
 **Assigned**: Unassigned
 **Category**: testing
 **Created**: 2026-12-11
-**Last Updated**: 2026-12-11
+**Last Updated**: 2026-12-11  
+**Started**: 2026-12-11  
+**Completed**: 2026-12-11
 
 ## Description
 
@@ -21,9 +23,9 @@ Check every success criterion on the converted repository: naming, no informatio
 
 ## Acceptance Criteria
 
-- [ ] SC-001 to SC-007 each have a recorded pass or fail with evidence — *Done when: validation-report.md in artifacts/Testing*
-- [ ] The integration suite passes and the gates of existing projects give the same results as before the change — *Done when: Before and after results recorded*
-- [ ] PRJ-08's map pages rebuilt from the converted orgModel show the same models, entities and lines as before — *Done when: Counts compared*
+- [x] SC-001 to SC-007 each have a recorded pass or fail with evidence — *Done when: validation-report.md in artifacts/Testing*
+- [x] The integration suite passes and the gates of existing projects give the same results as before the change — *Done when: Before and after results recorded*
+- [x] PRJ-08's map pages rebuilt from the converted orgModel show the same models, entities and lines as before — *Done when: Counts compared*
 
 ## Deliverables
 
@@ -37,3 +39,13 @@ Check every success criterion on the converted repository: naming, no informatio
 ## Risks
 
 - A failure late in the project forces rework in several skills — *Mitigation: Run the suite at the end of T03, T04 and T06, not only here*
+
+## Outcome
+
+All seven success criteria pass. The evidence is in [validation-report.md](../artifacts/Testing/validation-report.md).
+
+- **Gates:** every gate was run on projects 01–08 from clean checkouts, before PRJ-09 (`c1e0cf1`) and after the conversion (`cc8cf6a`). All 344 results are identical.
+- **Integration suite:** 99/99 before, 101/101 after.
+- **Map data:** for both trees the before and after data differ only in paths and timestamps. orgModel has 4 models, 8 boundaries, 12 entities and 9 relationships; the PRJ-08 sample has 3, 3, 3 and 6.
+- **Deep tree:** a tree with 10 sub-model levels under a 100-character clone folder has a longest path of 226 characters. HN-5 passes, and 8 more levels fit. The same tree with the old folder names would need 593 characters.
+- **Not covered:** a real checkout on Windows.
