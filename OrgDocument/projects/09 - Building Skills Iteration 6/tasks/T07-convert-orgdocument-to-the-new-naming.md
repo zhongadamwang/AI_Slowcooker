@@ -40,6 +40,8 @@ Use the extended migration-tools to convert every model tree in OrgDocument: the
 
 - From T05: PRJ-08's `test-orgModel` fails HN-5 today (5 files at 260–284 characters with a 100-character clone folder). After conversion the longest path should be 231 characters; run `check_path_length.py` on it and on `OrgDocument/orgModel` after converting.
 
+- From T06: the dry run on a copy found no blocking problems. Run `convert_naming.py OrgDocument/orgModel --fix-links-in OrgDocument` and the same for PRJ-08's `test-orgModel` (preview first). `OrgDocument/instructions.md` describes the old naming with illustrative paths (`orgModel/04 - Cementing Service Request/...`) that are not real links; update that text by hand.
+
 ## Risks
 
 - Other branches (PRJ-08) still use the old folder names and conflict on merge — *Mitigation: Convert on this branch, which already holds PRJ-08's work, and resume PRJ-08 from it*
