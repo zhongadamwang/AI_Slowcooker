@@ -14,11 +14,11 @@
       "reference_a": {
         "entity_id": "E-011",
         "entity_name": "DiscountCode",
-        "scope": "billing-boundary",
-        "defined_in": "billing-boundary/domain-model.md"
+        "scope": "01",
+        "defined_in": "01/domain-model.md"
       },
       "reference_b": null,
-      "description": "Use case UC-001 references entity E-011 (DiscountCode) claiming it is defined in billing-boundary/domain-model.md, but that document was opened and parsed and does not contain an entity with ID E-011. Only E-010 (Invoice) is actually defined there. The reference does not resolve against the real document.",
+      "description": "Use case UC-001 references entity E-011 (DiscountCode) claiming it is defined in 01/domain-model.md, but that document was opened and parsed and does not contain an entity with ID E-011. Only E-010 (Invoice) is actually defined there. The reference does not resolve against the real document.",
       "affected_models": [
         "domain",
         "use-case"

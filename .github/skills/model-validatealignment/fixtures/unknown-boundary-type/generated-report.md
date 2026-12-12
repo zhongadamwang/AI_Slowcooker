@@ -9,7 +9,7 @@
 
 ## Source Model Versions
 
-- **BND-UNCLASSIFIED**: boundary=7ed2300a1329afda, domain_model=94bbeaecd2b8b30a, process_model=absent, use_case_model=e31ea792b34a107b, ui_model=absent
+- **BND-UNCLASSIFIED**: boundary=af1527521ecc0102, domain_model=94bbeaecd2b8b30a, process_model=absent, use_case_model=982f56dabe164886, ui_model=absent
 
 ## Findings
 

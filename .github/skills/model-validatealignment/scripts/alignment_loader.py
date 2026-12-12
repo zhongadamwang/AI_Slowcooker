@@ -80,7 +80,9 @@ def parse_boundary(main_md: Path, folder_label: str) -> BoundaryRef:
     """
     text = main_md.read_text(encoding="utf-8")
     title = re.search(r"^#\s+(.+)$", text, re.M)
-    name = re.sub(r"\s+[—-]\s+Main$", "", title.group(1).strip()) if title else main_md.parent.name
+    # "# 01 - Order Boundary" (index-only folders) and the older "# Order Boundary — Main".
+    name = re.sub(r"\s+[—-]\s+Main$", "", title.group(1).strip()) if title else folder_label
+    name = re.sub(r"^\d{2} - ", "", name)
     fields = {}
     for line in (_section(text, "System Boundary") or "").splitlines():
         m = _FIELD.match(line)
@@ -101,7 +103,9 @@ def parse_boundary(main_md: Path, folder_label: str) -> BoundaryRef:
         parent = None
     level = re.search(r"^\*\*Level\*\*:\s*(\d+)", text, re.M)
     return BoundaryRef(
-        boundary_id=_value(fields["boundary id"]) if "boundary id" in fields else main_md.parent.name,
+        # Without a declared id, fall back to the boundary's path, not its folder
+        # name: index-only folder names ("01") repeat at every level.
+        boundary_id=_value(fields["boundary id"]) if "boundary id" in fields else folder_label,
         boundary_type=boundary_type,
         hierarchy_level=int(level.group(1)) if level else 0,
         hierarchy_path=folder_label,

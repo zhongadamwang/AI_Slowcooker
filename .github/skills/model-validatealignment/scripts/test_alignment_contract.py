@@ -29,12 +29,12 @@ class ThreeLevelValidFixture(unittest.TestCase):
     def test_collision_resolves_as_two_different_entities(self):
         root_service_request = ScopedEntityRef(
             entity_id="E-002", entity_name="ServiceRequest",
-            scope="root-boundary", defined_in="root-boundary/domain-model.md",
+            scope="01", defined_in="01/domain-model.md",
         )
         child_service_request = ScopedEntityRef(
             entity_id="E-002", entity_name="ServiceRequest",
-            scope="root-boundary/child-software-boundary",
-            defined_in="root-boundary/child-software-boundary/domain-model.md",
+            scope="01/01",
+            defined_in="01/01/domain-model.md",
         )
         # Same entity_id, same entity_name, DIFFERENT scope -> different entities.
         self.assertFalse(entity_identity_demo(root_service_request, child_service_request))
@@ -42,9 +42,9 @@ class ThreeLevelValidFixture(unittest.TestCase):
 
     def test_three_level_hierarchy_passes_with_no_findings(self):
         boundaries = [
-            BoundaryRef("BND-ROOT", "non-software", 0, "root-boundary/", None),
-            BoundaryRef("BND-CHILD-SW", "software", 1, "root-boundary/child-software-boundary/", "BND-ROOT"),
-            BoundaryRef("BND-GRANDCHILD", "software", 2, "root-boundary/child-software-boundary/grandchild-boundary/", "BND-CHILD-SW"),
+            BoundaryRef("BND-ROOT", "non-software", 0, "01/", None),
+            BoundaryRef("BND-CHILD-SW", "software", 1, "01/01/", "BND-ROOT"),
+            BoundaryRef("BND-GRANDCHILD", "software", 2, "01/01/01/", "BND-CHILD-SW"),
         ]
         domain_models = {
             "BND-ROOT": DomainModelDoc("BND-ROOT", {"E-001": "Customer", "E-002": "ServiceRequest"}),
@@ -76,7 +76,7 @@ class UnknownBoundaryTypeFixture(unittest.TestCase):
     NEEDS_CLARIFICATION, never a silent default either direction."""
 
     def test_unknown_type_yields_needs_clarification(self):
-        boundaries = [BoundaryRef("BND-UNCLASSIFIED", "unknown", 0, "unclassified-boundary/", None)]
+        boundaries = [BoundaryRef("BND-UNCLASSIFIED", "unknown", 0, "01/", None)]
         report = validate_round(
             round_id="ROUND-FIXTURE-002",
             boundaries=boundaries,
@@ -88,7 +88,7 @@ class UnknownBoundaryTypeFixture(unittest.TestCase):
         self.assertTrue(len(report.clarification_questions) >= 1)
 
     def test_unknown_type_with_attempted_ui_entry_still_blocks(self):
-        boundaries = [BoundaryRef("BND-UNCLASSIFIED", "unknown", 0, "unclassified-boundary/", None)]
+        boundaries = [BoundaryRef("BND-UNCLASSIFIED", "unknown", 0, "01/", None)]
         # Defense-in-depth: even if a UIModelEntry somehow got attempted
         # against an unknown-typed boundary, the report must not silently PASS.
         ui_models = {"BND-UNCLASSIFIED": UIModelDoc(entries=[{"referenced_boundary_id": "BND-UNCLASSIFIED"}])}
@@ -108,7 +108,7 @@ class MissingApplicableModelFixture(unittest.TestCase):
     use-case model at all must be INVALID_INPUT, not a silent skip."""
 
     def test_missing_use_case_model_is_invalid_input(self):
-        boundaries = [BoundaryRef("BND-ORDER-INTAKE", "software", 0, "order-intake-boundary/", None)]
+        boundaries = [BoundaryRef("BND-ORDER-INTAKE", "software", 0, "01/", None)]
         report = validate_round(
             round_id="ROUND-FIXTURE-003",
             boundaries=boundaries,
@@ -126,13 +126,13 @@ class ManifestSourceDisagreementFixture(unittest.TestCase):
     document does not actually contain, must be caught by real resolution."""
 
     def test_false_entity_claim_is_caught(self):
-        boundaries = [BoundaryRef("BND-BILLING", "software", 0, "billing-boundary/", None)]
+        boundaries = [BoundaryRef("BND-BILLING", "software", 0, "01/", None)]
         domain_models = {
             "BND-BILLING": DomainModelDoc("BND-BILLING", {"E-010": "Invoice"}),  # only E-010 actually exists
         }
         false_claim = ScopedEntityRef(
             entity_id="E-011", entity_name="DiscountCode",
-            scope="billing-boundary", defined_in="billing-boundary/domain-model.md",
+            scope="01", defined_in="01/domain-model.md",
         )
         use_case_models = {
             "BND-BILLING": UseCaseModelDoc(
@@ -160,7 +160,7 @@ class ManifestSourceDisagreementFixture(unittest.TestCase):
         """
         false_claim = ScopedEntityRef(
             entity_id="E-011", entity_name="DiscountCode",
-            scope="billing-boundary", defined_in="billing-boundary/domain-model.md",
+            scope="01", defined_in="01/domain-model.md",
         )
         # The reference is perfectly well-formed as a shape...
         self.assertTrue(all([false_claim.entity_id, false_claim.entity_name,
@@ -175,7 +175,7 @@ class SoftwareBoundaryNoUIRequiredFixture(unittest.TestCase):
     real use cases but zero UIModelEntries must PASS, not be flagged."""
 
     def test_empty_ui_entries_in_software_boundary_passes(self):
-        boundaries = [BoundaryRef("BND-BATCH-RECON", "software", 0, "batch-recon-boundary/", None)]
+        boundaries = [BoundaryRef("BND-BATCH-RECON", "software", 0, "01/", None)]
         use_case_models = {
             "BND-BATCH-RECON": UseCaseModelDoc(
                 boundary_ref=boundaries[0],

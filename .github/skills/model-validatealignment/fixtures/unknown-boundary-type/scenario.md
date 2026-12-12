@@ -1,6 +1,6 @@
 # Fixture: Unknown Boundary Type
 
-> The files described below exist for real under [`unclassified-boundary/`](unclassified-boundary/); `scripts/run_fixtures.py` validates that folder from disk. The excerpts here explain the scenario and may be abbreviated.
+> The files described below exist for real under [`01/`](01/); `scripts/run_fixtures.py` validates that folder from disk. The excerpts here explain the scenario and may be abbreviated.
 
 **Scenario**: A boundary whose `boundary_type` has not been explicitly declared, with a use case and a UIModelEntry attempted against it.
 
@@ -13,7 +13,7 @@
 
 - **Boundary ID**: `BND-UNCLASSIFIED`
 - **Boundary Type**: *(not yet declared — no Boundary Type line present)*
-- **Hierarchy Path**: `unclassified-boundary/`
+- **Hierarchy Path**: `01/`
 - **Parent Boundary ID**: none
 ```
 
@@ -24,7 +24,7 @@ Note the **absence** of a `Boundary Type` line — this is the fixture's point: 
 ```json
 {
   "model_id": "UCM-UNCLASSIFIED",
-  "boundary_ref": { "boundary_id": "BND-UNCLASSIFIED", "boundary_type": "unknown", "hierarchy_level": 0, "hierarchy_path": "unclassified-boundary/", "parent_boundary_id": null },
+  "boundary_ref": { "boundary_id": "BND-UNCLASSIFIED", "boundary_type": "unknown", "hierarchy_level": 0, "hierarchy_path": "01/", "parent_boundary_id": null },
   "actors": [{ "actor_id": "A-001", "actor_name": "Operator", "boundary_id": "BND-UNCLASSIFIED", "actor_kind": "human" }],
   "use_cases": [
     { "use_case_id": "UC-001", "name": "Review Pending Item", "goal": "Operator reviews a pending item", "primary_actor_ref": "A-001", "boundary_ref": { "boundary_id": "BND-UNCLASSIFIED" }, "requirement_refs": ["R-900"], "script_ref": "use-case-scripts/UC-001-review-pending-item.md" }

@@ -325,7 +325,7 @@ When called with `domain_model_integration: true`, this skill:
 ```json
 {
   "domain_model_integration": true,
-  "target_domain_model": "OrgDocument/orgModel/[NN] - [Process Name]/domain-model.md",
+  "target_domain_model": "OrgDocument/orgModel/[NN]/domain-model.md",
   "diagram_placement": "after_title|before_actors|replace_existing",
   "sync_with_text": true
 }

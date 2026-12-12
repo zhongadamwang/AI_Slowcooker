@@ -211,7 +211,7 @@ OrgDocument/projects/[NN] - [Project Name]/
 └── main.md
 ```
 
-Organizational models (process hierarchies with `main.md`, `process.md`, `collaboration.md`, `domain-model.md`, and the use-case and UI models) live separately under `OrgDocument/orgModel/[NN] - [Process Name]/`.
+Organizational models (process hierarchies with `main.md`, `process.md`, `collaboration.md`, `domain-model.md`, and the use-case and UI models) live separately under `OrgDocument/orgModel/[NN]/`. Process and sub-model folders are named by their two-digit number only (`OrgDocument/orgModel/01/02/`), so that deep hierarchies stay within the Windows path limit; each model's name is its `main.md` heading (`# 02 - Order Service Boundary`), and `OrgDocument/orgModel/hierarchy-index.md` lists every model by number and name. See [`hierarchy-management/references/folder-naming.md`](hierarchy-management/references/folder-naming.md). Trees made with earlier skill versions are converted with `migration-tools`.
 
 Path conventions used across the skills:
 - In a `SKILL.md`, project paths are written in full from the repository root: `OrgDocument/projects/[NN] - [Project Name]/artifacts/Analysis/requirements.json`.
@@ -230,7 +230,7 @@ Cross-model alignment has its own validator, which the `model-validatealignment`
 
 ```bash
 python3 .github/skills/model-validatealignment/scripts/validate_alignment.py --round-id ROUND-001 \
-    --root "OrgDocument/orgModel/[NN] - [Process Name]" \
+    --root "OrgDocument/orgModel/[NN]" \
     --output-dir "OrgDocument/projects/[NN] - [Project Name]/artifacts/Analysis"
 ```
 

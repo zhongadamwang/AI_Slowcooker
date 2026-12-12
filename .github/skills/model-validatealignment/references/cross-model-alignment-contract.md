@@ -99,7 +99,7 @@ No reference is ever *redefined* by a consuming skill — a skill that needs to 
 ### 2.1 Explicit Declaration, Never Inferred
 
 Every System Boundary Reference (Section 1.2) must have its `boundary_type` **explicitly declared** at the time the boundary is first identified (typically during `hierarchy-management` decomposition or `usecase-generatemodel`'s own boundary discovery for non-decomposed real-world boundaries). The declaration is recorded in that boundary's `main.md` (Section 5) as a plain, human-readable statement with its rationale — not inferred by any downstream skill from:
-- the folder name (a folder named `...Boundary` is a structural/decomposition artifact per HN-1, not evidence of software type)
+- the folder name (folders are named by number only per HN-1, and a folder name was never evidence of software type)
 - the `boundary`/`control`/`actor`/`entity` participant stereotype (an orthogonal diagram-annotation axis, per Section 1.2)
 - `control`-type decomposition eligibility (HV-1 eligibility is about diagram structure, not real-world software status)
 - the presence or absence of a Screen/UIModelEntry (that would be circular: UI applicability is *downstream* of boundary type, per Section 2.2, not evidence for it)
@@ -244,7 +244,7 @@ Alongside the round reports, the validator maintains `artifacts/Analysis/alignme
 ## 5. File and Folder Layout (Additive to Existing Conventions)
 
 ```
-[boundary folder, e.g. OrgDocument/orgModel/[NN] - [Process Name]/ or a decomposed sub-boundary folder]/
+[boundary folder, e.g. OrgDocument/orgModel/[NN]/ or a decomposed sub-boundary folder such as OrgDocument/orgModel/[NN]/[NN]/]/
 ├── main.md                         ← existing; gains a new "## System Boundary" section (Section 1.2 fields, human-readable)
 ├── domain-model.md                 ← existing, unowned by this contract
 ├── process.md                      ← existing, unowned by this contract

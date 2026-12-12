@@ -41,9 +41,9 @@ class FixtureFilesTests(unittest.TestCase):
     def test_three_level_fixture_models_match_the_generator_examples(self):
         # The fixture reuses the use-case and UI models shipped as the two generator
         # skills' worked examples; a copy that drifts would silently test something else.
-        root = FIXTURES_DIR / "three-level-valid" / "root-boundary"
+        root = FIXTURES_DIR / "three-level-valid" / "01"
         for skill in ("usecase-generatemodel", "ui-generatemodel"):
-            example = SKILLS_DIR / skill / "examples" / "three-level-worked-example" / "root-boundary"
+            example = SKILLS_DIR / skill / "examples" / "three-level-worked-example" / "01"
             for source in (p for p in example.rglob("*") if p.is_file()):
                 with self.subTest(file=str(source.relative_to(example))):
                     self.assertTrue(filecmp.cmp(source, root / source.relative_to(example), shallow=False))
@@ -87,6 +87,22 @@ class BoundaryParsingTests(unittest.TestCase):
         ref = self.parse("# X\n\n## System Boundary\n\n- **Boundary ID**: `BND-X`\n- **Boundary Type**: `hybrid`\n")
         self.assertEqual(ref.boundary_type, "hybrid")
 
+    def test_number_is_not_part_of_the_boundary_name(self):
+        self.assertEqual(self.parse("# 01 - Order Boundary\n").boundary_name, "Order Boundary")
+        self.assertEqual(self.parse("# Order Boundary — Main\n").boundary_name, "Order Boundary")
+
+    def test_missing_id_falls_back_to_the_path_not_the_folder_name(self):
+        # Index-only folders ("01") repeat at every level, so two boundaries
+        # without a declared id must still get different ids.
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for rel in ("01", "01/01"):
+                (root / rel).mkdir(parents=True)
+                (root / rel / "main.md").write_text(
+                    "# 01 - X Boundary\n\n## System Boundary\n\n- **Boundary Type**: `software`\n", encoding="utf-8")
+            loaded = load_round(discover_boundaries(root), root)
+            self.assertEqual([b.boundary_id for b in loaded.boundaries], ["01", "01/01"])
+
 
 class RealFileChecksTests(unittest.TestCase):
     """Each test copies a passing fixture, breaks one thing, and expects it to be reported."""
@@ -94,9 +110,9 @@ class RealFileChecksTests(unittest.TestCase):
     def setUp(self):
         self.tmp = Path(tempfile.mkdtemp())
         self.addCleanup(shutil.rmtree, self.tmp)
-        shutil.copytree(FIXTURES_DIR / "three-level-valid" / "root-boundary", self.tmp / "root-boundary")
-        self.root = self.tmp / "root-boundary"
-        self.child = self.root / "child-software-boundary"
+        shutil.copytree(FIXTURES_DIR / "three-level-valid" / "01", self.tmp / "01")
+        self.root = self.tmp / "01"
+        self.child = self.root / "01"
 
     def validate(self):
         return run_round("ROUND-TEST", discover_boundaries(self.tmp), self.tmp)
@@ -172,9 +188,9 @@ class RoundPersistenceTests(unittest.TestCase):
     def setUp(self):
         self.tmp = Path(tempfile.mkdtemp())
         self.addCleanup(shutil.rmtree, self.tmp)
-        shutil.copytree(FIXTURES_DIR / "three-level-valid" / "root-boundary", self.tmp / "root-boundary")
+        shutil.copytree(FIXTURES_DIR / "three-level-valid" / "01", self.tmp / "01")
         self.out = self.tmp / "artifacts" / "Analysis"
-        self.args = ["--round-id", "ROUND-001", "--root", str(self.tmp / "root-boundary"),
+        self.args = ["--round-id", "ROUND-001", "--root", str(self.tmp / "01"),
                      "--output-dir", str(self.out), "--base-dir", str(self.tmp)]
 
     def test_cli_writes_report_and_status_pointer(self):
@@ -189,25 +205,25 @@ class RoundPersistenceTests(unittest.TestCase):
         main(self.args)
         report = self.out / "alignment-report-ROUND-001.json"
         self.assertEqual(check_stale(report, self.tmp), "valid")
-        model = self.tmp / "root-boundary" / "child-software-boundary" / "domain-model.md"
+        model = self.tmp / "01" / "01" / "domain-model.md"
         model.write_text(model.read_text(encoding="utf-8") + "\n### Vehicle *(E-005)*\nA van.\n", encoding="utf-8")
         self.assertEqual(check_stale(report, self.tmp), "stale")
         self.assertEqual(main(["--check-stale", str(report), "--base-dir", str(self.tmp)]), 3)
 
     def test_editing_a_script_also_makes_the_round_stale(self):
         main(self.args)
-        script = self.tmp / "root-boundary" / "use-case-scripts" / "UC-001-request-field-service.md"
+        script = self.tmp / "01" / "use-case-scripts" / "UC-001-request-field-service.md"
         script.write_text(script.read_text(encoding="utf-8") + "\nExtra step.\n", encoding="utf-8")
         self.assertEqual(check_stale(self.out / "alignment-report-ROUND-001.json", self.tmp), "stale")
 
     def test_non_pass_round_exits_non_zero_and_is_never_valid_on_resume(self):
-        (self.tmp / "root-boundary" / "use-case-model.json").unlink()
+        (self.tmp / "01" / "use-case-model.json").unlink()
         self.assertEqual(main(self.args), 2)
         self.assertEqual(check_stale(self.out / "alignment-report-ROUND-001.json", self.tmp), "stale")
 
     def test_same_round_id_cannot_be_reused_for_a_different_result(self):
         main(self.args)
-        (self.tmp / "root-boundary" / "use-case-model.json").unlink()
+        (self.tmp / "01" / "use-case-model.json").unlink()
         self.assertEqual(main(self.args), 64)
 
 

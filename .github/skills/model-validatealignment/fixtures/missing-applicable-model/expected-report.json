@@ -16,7 +16,7 @@
         "boundary_type": "software"
       },
       "reference_b": null,
-      "description": "use-case-model.json is required for boundary BND-ORDER-INTAKE (a software boundary in round scope) but does not exist at order-intake-boundary/use-case-model.json. This is reported as a missing applicable model, not silently treated as not-applicable -- a software boundary is expected to have a use-case model under this contract.",
+      "description": "use-case-model.json is required for boundary BND-ORDER-INTAKE (a software boundary in round scope) but does not exist at 01/use-case-model.json. This is reported as a missing applicable model, not silently treated as not-applicable -- a software boundary is expected to have a use-case model under this contract.",
       "affected_models": [
         "use-case"
       ]

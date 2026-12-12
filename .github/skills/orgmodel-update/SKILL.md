@@ -28,7 +28,7 @@ This is the only skill that writes organizational model documents from project a
 
 **Primary inputs**: `domain-alignment.json` / `domain-concepts.json` from the project analysis phase.
 
-**Operates at**: The orgModel process folder level (e.g., `OrgDocument/orgModel/01 - Skill Development Process/`). Does **not** recurse into per-hierarchy-node sub-folders created by `hierarchy-management`.
+**Operates at**: The orgModel process folder level (e.g., `OrgDocument/orgModel/01/`). Does **not** recurse into per-hierarchy-node sub-folders created by `hierarchy-management`.
 
 ### Relative to `documentation-automation`
 
@@ -58,18 +58,18 @@ domain-alignentities   ├─→ orgmodel-update ─→ vocabulary.md, test-case
 - **Secondary**: `OrgDocument/projects/[NN] - [Project Name]/artifacts/Analysis/domain-alignment.json` (from domain-alignentities skill)
 - **Tertiary**: `OrgDocument/projects/[NN] - [Project Name]/artifacts/Analysis/collaboration-diagrams.json` (from diagram-generatecollaboration skill)
 - **Context**: `OrgDocument/projects/[NN] - [Project Name]/artifacts/Analysis/requirements.json` (for traceability)
-- **Existing**: `OrgDocument/orgModel/[NN] - [Process Name]/` (existing organizational model content)
+- **Existing**: `OrgDocument/orgModel/[NN]/` (existing organizational model content)
 - **Diagram Updates**: Class diagram updates triggered by domain alignment results
 - **Accepted plans** (when the integration skills ran): `process-integration-plan.md` (from `process-merge`), `model-integration.json` (from `model-integration`), `orgmodel-update-plan.md` (from `process-findtopandupdate`)
 
 ## Outputs
 **Files Updated/Generated:**
-- `OrgDocument/orgModel/[NN] - [Process Name]/main.md` - Updated process overview with new elements
-- `OrgDocument/orgModel/[NN] - [Process Name]/domain-model.md` - Updated domain model with aligned entities
-- `OrgDocument/orgModel/[NN] - [Process Name]/process.md` - Updated process flow documentation  
-- `OrgDocument/orgModel/[NN] - [Process Name]/collaboration.md` - Updated collaboration diagrams
-- `OrgDocument/orgModel/[NN] - [Process Name]/vocabulary.md` - Updated terminology consistency mapping
-- `OrgDocument/orgModel/[NN] - [Process Name]/test-case-list.md` - Updated test case master list
+- `OrgDocument/orgModel/[NN]/main.md` - Updated process overview with new elements
+- `OrgDocument/orgModel/[NN]/domain-model.md` - Updated domain model with aligned entities
+- `OrgDocument/orgModel/[NN]/process.md` - Updated process flow documentation  
+- `OrgDocument/orgModel/[NN]/collaboration.md` - Updated collaboration diagrams
+- `OrgDocument/orgModel/[NN]/vocabulary.md` - Updated terminology consistency mapping
+- `OrgDocument/orgModel/[NN]/test-case-list.md` - Updated test case master list
 - `OrgDocument/projects/[NN] - [Project Name]/artifacts/Analysis/orgmodel-update-summary.md` - Change summary and validation report
 
 ### Update Summary Structure (`orgmodel-update-summary.md`)
@@ -78,13 +78,13 @@ domain-alignentities   ├─→ orgmodel-update ─→ vocabulary.md, test-case
 
 **Project**: [Project Name]  
 **Generated**: [ISO8601 timestamp]  
-**Process Model**: [NN] - [Process Name]  
+**Process Model**: [NN] - [Process Name] (`OrgDocument/orgModel/[NN]/`)  
 **Source Analysis**: [source file references]
 
 ## Changes Applied
 
 ### Structure Updates
-- [ ] Created new orgModel folder: `OrgDocument/orgModel/[NN] - [Process Name]/`
+- [ ] Created new orgModel folder: `OrgDocument/orgModel/[NN]/`
 - [ ] Updated existing structure with [N] new elements
 - [ ] Preserved [N] existing elements
 
@@ -115,8 +115,8 @@ domain-alignentities   ├─→ orgmodel-update ─→ vocabulary.md, test-case
 
 **Create/Update Process Folder**
 ```
-orgModel/[NN] - [Process Name]/
-├── main.md               # Process overview with navigation
+orgModel/[NN]/             # Named by number only; a new process takes the next unused number
+├── main.md               # Process overview with navigation; first heading # [NN] - [Process Name]
 ├── domain-model.md       # Actors, systems, entities from domain analysis
 ├── process.md            # Process flows, activities, decision points
 ├── collaboration.md      # Entity interactions and sequence diagrams  
@@ -125,6 +125,8 @@ orgModel/[NN] - [Process Name]/
 └── test-cases/           # Individual test case files (if testing required)
     └── tc-[proc-id]-[sequence].md
 ```
+
+Process and boundary folders are named by their two-digit number only; the name lives in the `main.md` heading and in `hierarchy-index.md` (see `hierarchy-management`'s [folder naming](../hierarchy-management/references/folder-naming.md)). Never name a new folder `[NN] - [Process Name]`; to find an existing process by name, read `OrgDocument/orgModel/hierarchy-index.md`.
 
 **Numbering Convention**: Use next available NN sequence number in orgModel folder structure
 
@@ -235,7 +237,7 @@ classDiagram
 
 #### Guard Algorithm (run before writing `main.md`, `process.md`, `collaboration.md`, or `domain-model.md`)
 
-1. For each target orgModel folder, decide whether it is hierarchy-managed. A folder is **hierarchy-managed** when it is itself a `[NN]-[Name]Boundary` sub-process folder, or when the process's `hierarchy-metadata.json` records at least one decomposition (`hierarchy_statistics.decomposed_count` > 0, or any node with `status: "decomposed"`). The file existing is not enough: `hierarchy-management`'s build/refresh operation writes it for every process, decomposed or not (schema 1.3). Look for `hierarchy-metadata.json` in the folder itself and up to 3 ancestor levels within `OrgDocument/orgModel/` (e.g., `../`, `../../`, `../../../`).
+1. For each target orgModel folder, decide whether it is hierarchy-managed. A folder is **hierarchy-managed** when it is itself a boundary sub-process folder (a numbered folder `[NN]` inside a process or boundary folder), or when the process's `hierarchy-metadata.json` records at least one decomposition (`hierarchy_statistics.decomposed_count` > 0, or any node with `status: "decomposed"`). The file existing is not enough: `hierarchy-management`'s build/refresh operation writes it for every process, decomposed or not (schema 1.3). Look for `hierarchy-metadata.json` in the folder itself and up to 3 ancestor levels within `OrgDocument/orgModel/` (e.g., `../`, `../../`, `../../../`).
 2. **If the folder IS hierarchy-managed** → do not write the shared files:
    - **Do NOT generate** `main.md`, `process.md`, `collaboration.md`, or `domain-model.md` directly.
    - Instead, write all proposed additions (new domain entities, aligned concepts, process notes) to `[folder]/pending-orgmodel-updates.md` using the format below.
@@ -255,7 +257,7 @@ classDiagram
 ```markdown
 # Pending OrgModel Updates
 
-**Folder**: `OrgDocument/orgModel/[NN] - [Process Name]/`
+**Folder**: `OrgDocument/orgModel/[NN]/`
 **Generated**: [ISO8601 timestamp]
 **Source Analysis**: [path to domain-concepts.json and/or domain-alignment.json used as input]
 **Guard Triggered By**: `[path]` is a boundary folder, or `hierarchy-metadata.json` at `[path]` records a decomposition

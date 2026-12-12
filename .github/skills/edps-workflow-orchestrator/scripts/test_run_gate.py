@@ -130,9 +130,12 @@ class CheckTypeTests(GateTestCase):
         self.assertEqual(self.status(check), "passed")
         self.assertEqual(self.status({**check, "required_folders": ["artifacts/Source Materials"]}), "failed")
         process = self.tmp / "process"
-        (process / "01-OrderBoundary").mkdir(parents=True)
-        self.assertEqual(self.status({"type": "folder_structure", "base_path": "{process}",
-                                      "folder_pattern": "*-*Boundary/", "min_folders": 1}, process=process), "passed")
+        (process / "test-cases").mkdir(parents=True)
+        numbered = {"type": "folder_structure", "base_path": "{process}",
+                    "folder_pattern": "[0-9][0-9]/", "min_folders": 1}
+        self.assertEqual(self.status(numbered, process=process), "failed")
+        (process / "01").mkdir()
+        self.assertEqual(self.status(numbered, process=process), "passed")
 
     def test_unknown_check_type_fails(self):
         self.assertEqual(self.status({"type": "telepathy"}), "failed")

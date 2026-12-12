@@ -17,7 +17,7 @@ Identify the distinct screens/views a project's UI needs, based on its requireme
 
 ## Inputs
 
-- **Primary**: `OrgDocument/orgModel/[NN] - [Process Name]/ui-model.json` (from the project's UI Model — see `domain-model.md` under `orgModel/02 - UI Prototype Skill Development Process/` for the schema, and T03's worked example for a validated instance)
+- **Primary**: `OrgDocument/orgModel/[NN]/ui-model.json` (from the project's UI Model — see `domain-model.md` under `orgModel/02 - UI Prototype Skill Development Process/` for the schema, and T03's worked example for a validated instance)
 - **Secondary**: `OrgDocument/projects/[NN] - [Project Name]/artifacts/Analysis/requirements.json` (from `requirements-ingest`)
 - **Format**: Structured UI Model entries (`entry_id`, `ui_concept_name`, `domain_entity_refs`) and structured requirements (`req_id`, `text`, `tags`)
 

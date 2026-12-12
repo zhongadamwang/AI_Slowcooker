@@ -21,7 +21,7 @@ Each `LayoutSpec` carries forward the traceability already established by `scree
 
 - **Primary**: `artifacts/UI Prototype/screen-inventory.json` (from `screen-generateinventory`)
 - **Secondary**: `screen-inventory.md` Navigation Plan and Local Interactions notes, when present
-- **Secondary**: `orgModel/[NN] - [Process Name]/ui-model.json` — specifically, the `UIModelEntry` each screen references, for its `domain_entity_refs` and `aggregation_description`, which inform what content/fields the layout should actually present
+- **Secondary**: `orgModel/[NN]/ui-model.json` — specifically, the `UIModelEntry` each screen references, for its `domain_entity_refs` and `aggregation_description`, which inform what content/fields the layout should actually present
 - **Format**: One or more `screens[]` entries from the inventory; this skill may run once per screen or in a batch across the whole inventory
 - **Optional**: Brand guidelines, existing layouts, and stakeholder visual preferences; reuse existing tokens and components rather than inventing a new theme per screen
 

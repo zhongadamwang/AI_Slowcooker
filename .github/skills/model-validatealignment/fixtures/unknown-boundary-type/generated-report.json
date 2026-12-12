@@ -6,16 +6,16 @@
       "boundary_name": "Unclassified Boundary",
       "boundary_type": "unknown",
       "hierarchy_level": 0,
-      "hierarchy_path": "unclassified-boundary",
+      "hierarchy_path": "01",
       "parent_boundary_id": null
     }
   ],
   "source_model_versions": {
     "BND-UNCLASSIFIED": {
-      "boundary": "7ed2300a1329afda",
+      "boundary": "af1527521ecc0102",
       "domain_model": "94bbeaecd2b8b30a",
       "process_model": null,
-      "use_case_model": "e31ea792b34a107b",
+      "use_case_model": "982f56dabe164886",
       "ui_model": null
     }
   },

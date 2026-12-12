@@ -28,11 +28,11 @@ Run every command from the repository root.
 ```bash
 python3 .github/skills/model-validatealignment/scripts/validate_alignment.py \
     --round-id ROUND-003 \
-    --root "OrgDocument/orgModel/[NN] - [Process Name]" \
+    --root "OrgDocument/orgModel/[NN]" \
     --output-dir "OrgDocument/projects/[NN] - [Project Name]/artifacts/Analysis"
 ```
 
-`--root` validates every boundary at or below that folder. To validate specific boundaries only, pass `--scope <boundary folder>` once per boundary instead.
+`--root` validates every boundary at or below that folder. A boundary whose `main.md` declares no `Boundary ID` gets its path below the root (for example `01/02`) as its id, never its folder name, because numbered folder names repeat at every level. To validate specific boundaries only, pass `--scope <boundary folder>` once per boundary instead.
 
 The script writes, in the output folder:
 - `alignment-report-[round-id].md` and `.json` — the round report. Reports are never overwritten; the script refuses to reuse a round ID for a different result.

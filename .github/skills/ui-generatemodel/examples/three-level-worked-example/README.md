@@ -4,20 +4,20 @@ This example demonstrates `ui-generatemodel` producing boundary-scoped UI Models
 
 ## What This Demonstrates
 
-1. **Non-software boundaries get zero entries, explicitly explained** — `root-boundary/ui-model.json` has `"entries": []` plus a `generation_note` citing BND-ROOT's non-software status. This is Step 0.2's refusal in action: the file exists (never silently omitted) but is deliberately empty, distinguishable from an incomplete run.
-2. **Software boundaries get use-case-evidenced aggregation, not ad hoc screens** — `child-software-boundary/ui-model.json`'s two entries (`Dispatch Queue`, `Job Status Update`) are each traced via `source_use_case_refs` back to the exact use case (`UC-001`/`UC-002`) from T02's own `use-case-model.json` for this same boundary — not invented independently.
-3. **A software boundary can still legitimately warrant very little UI** — `grandchild-boundary/ui-model.json` has exactly one small entry, with its `generation_note` explicitly reasoning through *why* this boundary gets an entry (a direct human actor) while the `software-boundary-no-ui-required` fixture's boundary (an internal-role/scheduled-trigger actor) correctly gets none. The distinguishing factor is called out, not left for a reader to infer.
+1. **Non-software boundaries get zero entries, explicitly explained** — `01/ui-model.json` (root boundary) has `"entries": []` plus a `generation_note` citing BND-ROOT's non-software status. This is Step 0.2's refusal in action: the file exists (never silently omitted) but is deliberately empty, distinguishable from an incomplete run.
+2. **Software boundaries get use-case-evidenced aggregation, not ad hoc screens** — `01/01/ui-model.json`'s (child boundary) two entries (`Dispatch Queue`, `Job Status Update`) are each traced via `source_use_case_refs` back to the exact use case (`UC-001`/`UC-002`) from T02's own `use-case-model.json` for this same boundary — not invented independently.
+3. **A software boundary can still legitimately warrant very little UI** — `01/01/01/ui-model.json` (grandchild boundary) has exactly one small entry, with its `generation_note` explicitly reasoning through *why* this boundary gets an entry (a direct human actor) while the `software-boundary-no-ui-required` fixture's boundary (an internal-role/scheduled-trigger actor) correctly gets none. The distinguishing factor is called out, not left for a reader to infer.
 4. **Existing D-02 schema fields are completely unchanged** — every entry still has exactly `entry_id`, `ui_concept_name`, `domain_entity_refs`, `aggregation_description`. The new `boundary_ref`/`source_use_case_refs`/`generation_note` fields are strictly additive; a consumer reading only the original four fields sees exactly what it would have seen from a manually-authored `ui-model.json`.
-5. **`domain_entity_refs` are drawn from real domain-model.md content** — e.g., `E-002`/`E-003` in the child-software-boundary model are the actual entity IDs defined in that boundary's `domain-model.md` (T01's fixture), not invented IDs.
+5. **`domain_entity_refs` are drawn from real domain-model.md content** — e.g., `E-002`/`E-003` in the child boundary (`01/01`) model are the actual entity IDs defined in that boundary's `domain-model.md` (T01's fixture), not invented IDs.
 
 ## Folder Layout
 
 ```
-root-boundary/
+01/                     # 01 - Root Boundary (BND-ROOT)
 ├── ui-model.md / .json                 ← BND-ROOT, non-software, 0 entries + generation_note
-└── child-software-boundary/
+└── 01/                 # 01 - Child Software Boundary (BND-CHILD-SW)
     ├── ui-model.md / .json              ← BND-CHILD-SW, software, 2 entries
-    └── grandchild-boundary/
+    └── 01/             # 01 - Grandchild Boundary (BND-GRANDCHILD)
         └── ui-model.md / .json          ← BND-GRANDCHILD, software, 1 entry + generation_note explaining why
 ```
 

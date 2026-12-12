@@ -62,7 +62,7 @@ Validate that process hierarchy artifacts conform to EDPS methodology principles
 | EP-1 | Traceability Presence | ERROR | Each hierarchy level (each `collaboration.md`) must contain at least one requirements traceability reference — either a `[R-NNN]` inline citation or a `**Source Requirements**` frontmatter block. |
 | EP-2 | Abstraction Level Separation | ERROR | A `collaboration.md` must not mix concerns from different hierarchy levels. Participants from child boundary folders must not appear directly in a parent diagram. |
 | EP-3 | Evolution Metadata | WARNING | Each `main.md` should include a `**Status**` field (`Active`, `Draft`, `Deprecated`) and a `**Last Updated**` or equivalent timestamp comment (`<!-- Last Updated: ... -->`). |
-| EP-4 | Incremental Refinement Traceability | WARNING | When a sub-process folder exists, the parent `collaboration.md` should contain a `%% decomposed: [ParticipantName] → [NN]-[ParticipantName]Boundary/collaboration.md` comment annotating the decomposition. |
+| EP-4 | Incremental Refinement Traceability | WARNING | When a sub-process folder exists, the parent `collaboration.md` should contain a `%% Decomposition: [ParticipantId] → [NN]/collaboration.md` comment annotating the decomposition. Sub-process folders are named by number only, so this comment is what links a folder to its participant (`hierarchy-validation` HV-1 fails without it). |
 
 ---
 
@@ -328,7 +328,7 @@ overall_status (evaluated top-to-bottom; first match wins):
 | EP-1 | Add `**Source Requirements**: [R-NNN]` to the diagram header or inline `[R-NNN]` citations in the diagram description |
 | EP-2 | Remove child-level participant declarations from the parent diagram; reference the boundary as a single black-box participant |
 | EP-3 | Add `**Status**: Active` and `<!-- Last Updated: YYYY-MM-DD -->` to the `main.md` header |
-| EP-4 | Add `%% decomposed: [ParticipantName] → [NN]-[ParticipantName]Boundary/collaboration.md` after the participant declaration in the parent `collaboration.md` |
+| EP-4 | Add `%% Decomposition: [ParticipantId] → [NN]/collaboration.md` after the participant declaration in the parent `collaboration.md` |
 
 ---
 

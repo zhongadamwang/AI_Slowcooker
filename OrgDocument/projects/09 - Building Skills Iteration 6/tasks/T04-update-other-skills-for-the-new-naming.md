@@ -4,11 +4,13 @@
 **Phase**: Phase 2 - Skills
 **Priority**: P0
 **Estimated Effort**: 3.5 person-days (PERT 2/3/6, confidence 71%)
-**Status**: Not Started
+**Status**: Completed
 **Assigned**: Unassigned
 **Category**: development
 **Created**: 2026-12-11
-**Last Updated**: 2026-12-11
+**Last Updated**: 2026-12-11  
+**Started**: 2026-12-11  
+**Completed**: 2026-12-11
 
 ## Description
 
@@ -21,9 +23,9 @@ Update every other skill found in T01 (expected: hierarchy-validation, documenta
 
 ## Acceptance Criteria
 
-- [ ] Every skill item listed in the T01 inventory is updated or marked as not needing a change, with the reason — *Done when: Inventory checklist complete*
-- [ ] All skill unit tests and the integration suite pass — *Done when: Suite report in artifacts/Testing*
-- [ ] Searching .github/skills for the old patterns finds only descriptions of older trees — *Done when: Search output recorded*
+- [x] Every skill item listed in the T01 inventory is updated or marked as not needing a change, with the reason — *Done when: Inventory checklist complete*
+- [x] All skill unit tests and the integration suite pass — *Done when: Suite report in artifacts/Testing*
+- [x] Searching .github/skills for the old patterns finds only descriptions of older trees — *Done when: Search output recorded*
 
 ## Deliverables
 
@@ -41,3 +43,13 @@ Update every other skill found in T01 (expected: hierarchy-validation, documenta
 ## Risks
 
 - org-model-map ids change and break PRJ-08's pages — *Mitigation: Rebuild PRJ-08's pages and run its tests as part of this task*
+
+## Outcome
+
+All skills except `migration-tools` (T06) now use index-only folders. The checklist, the old-name search and the test results are in [T04-skills-update-report.md](../artifacts/Testing/T04-skills-update-report.md).
+
+- **Script**: `model-validatealignment`'s loader gives a boundary without a `Boundary ID` its path (`01/02`) as id instead of its folder name (G-3).
+- **Example trees**: the kebab-case fixture and example trees in `model-validatealignment`, `usecase-generatemodel` and `ui-generatemodel` are now `01`, `01/01`, `01/01/01` (DD-008); all 5 fixtures still match their expected reports.
+- **Documentation**: 15 skills and the skills README updated. Renaming a participant no longer renames a folder (`change-impact-analysis`); names come from `main.md` headings (`documentation-automation`); HN-1 is `^\d{2}$` and HV-1 uses the `%% Decomposition:` comment (`hierarchy-validation`).
+- **Tests**: all skill unit tests pass, the suite passes 99/99 and 43/43 gates lint clean.
+- **Left for T07**: 4 links in `ui-generatemodel`, `screen-generateinventory` and the alignment contract point at the real `02 - UI Prototype Skill Development Process` folder; T07's conversion rewrites them.

@@ -6,16 +6,16 @@
       "boundary_name": "Billing Boundary",
       "boundary_type": "software",
       "hierarchy_level": 0,
-      "hierarchy_path": "billing-boundary",
+      "hierarchy_path": "01",
       "parent_boundary_id": null
     }
   ],
   "source_model_versions": {
     "BND-BILLING": {
-      "boundary": "ae5295f4744dcffe",
+      "boundary": "90c5bfa712f89b5e",
       "domain_model": "3326de7e58a85248",
       "process_model": null,
-      "use_case_model": "60c95a45cb1d9469",
+      "use_case_model": "23c9410c43610010",
       "ui_model": null
     }
   },
@@ -27,11 +27,11 @@
       "reference_a": {
         "entity_id": "E-011",
         "entity_name": "DiscountCode",
-        "scope": "billing-boundary",
-        "defined_in": "billing-boundary/domain-model.md"
+        "scope": "01",
+        "defined_in": "01/domain-model.md"
       },
       "reference_b": null,
-      "description": "Use case references entity E-011 (DiscountCode) claiming it is defined in billing-boundary/domain-model.md, but that document does not actually contain an entity with that ID.",
+      "description": "Use case references entity E-011 (DiscountCode) claiming it is defined in 01/domain-model.md, but that document does not actually contain an entity with that ID.",
       "affected_models": [
         "domain",
         "use-case"

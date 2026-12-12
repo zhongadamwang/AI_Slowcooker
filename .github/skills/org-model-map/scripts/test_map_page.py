@@ -115,7 +115,10 @@ class RealSceneTest(SceneChecks, unittest.TestCase):
         for level, scene in all_scenes.items():
             with self.subTest(level=level):
                 self.check_level(doc, level, scene)
-        meta = json.loads((org / "01 - Skill Development Process/hierarchy-metadata.json").read_text(encoding="utf-8"))
+        # Find the process through the index, not by folder name (folders are renamed to numbers).
+        index = json.loads((org / "hierarchy-index.json").read_text(encoding="utf-8"))
+        meta_path = next(p["metadata"] for p in index["processes"] if p["name"] == "Skill Development Process")
+        meta = json.loads((org / meta_path).read_text(encoding="utf-8"))
         types = {n["type"] for n in meta["nodes"].values()}
         self.assertTrue({"actor", "boundary", "control", "entity"} <= types)
         drawn = {e["id"] for s in all_scenes.values() for e in s["entities"]}

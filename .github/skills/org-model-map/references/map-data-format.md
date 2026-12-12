@@ -52,7 +52,7 @@ IDs are stable and come from the metadata (REC-003). They are built from a **pro
 | Entity | `<process>/<node key>` | `skill-development-process/Registry` |
 | Boundary | `<model id>#<box label>` | `skill-development-process#EDPS Skill Navigator System` |
 | Relationship | `<model id>:<source class>-><target class>:<n>`, where `n` counts from 1 among relationships with the same ends in that diagram | `skill-development-process:HierarchyMetadata->ProcessNode:1` |
-| Source | path relative to the repository root | `OrgDocument/orgModel/01 - Skill Development Process/hierarchy-metadata.json` |
+| Source | path relative to the repository root | `OrgDocument/orgModel/01/hierarchy-metadata.json` |
 
 Entity and submodel IDs share one namespace per process. This is safe because they are node keys.
 
@@ -161,9 +161,9 @@ The Organisation model with one process, which has one submodel. It shows:
   "format_version": "2.0",
   "generated_at": "2026-12-10T12:00:00Z",
   "sources": [
-    {"path": "OrgDocument/orgModel/01 - Order Process/01-OrderHandlingBoundary/domain-model.md", "kind": "domain-model", "process": "order-process", "last_updated": null},
-    {"path": "OrgDocument/orgModel/01 - Order Process/domain-model.md", "kind": "domain-model", "process": "order-process", "last_updated": null},
-    {"path": "OrgDocument/orgModel/01 - Order Process/hierarchy-metadata.json", "kind": "hierarchy-metadata", "process": "order-process", "last_updated": "2026-12-10T09:00:00Z"},
+    {"path": "OrgDocument/orgModel/01/01/domain-model.md", "kind": "domain-model", "process": "order-process", "last_updated": null},
+    {"path": "OrgDocument/orgModel/01/domain-model.md", "kind": "domain-model", "process": "order-process", "last_updated": null},
+    {"path": "OrgDocument/orgModel/01/hierarchy-metadata.json", "kind": "hierarchy-metadata", "process": "order-process", "last_updated": "2026-12-10T09:00:00Z"},
     {"path": "OrgDocument/orgModel/hierarchy-index.json", "kind": "index", "process": null, "last_updated": null}
   ],
   "models": [
@@ -175,8 +175,8 @@ The Organisation model with one process, which has one submodel. It shows:
       "parent": "organisation",
       "children": ["order-process/Orders"],
       "boundary": null,
-      "diagram": "OrgDocument/orgModel/01 - Order Process/collaboration.md",
-      "domain_model": "OrgDocument/orgModel/01 - Order Process/domain-model.md",
+      "diagram": "OrgDocument/orgModel/01/collaboration.md",
+      "domain_model": "OrgDocument/orgModel/01/domain-model.md",
       "boundaries": ["order-process#Online Store", "order-process#Back Office"],
       "entities": ["order-process/AuditLog", "order-process/Invoice", "order-process/OrderStore"],
       "linked_models": ["order-process/Orders"]
@@ -189,8 +189,8 @@ The Organisation model with one process, which has one submodel. It shows:
       "parent": "order-process",
       "children": [],
       "boundary": "order-process#Online Store",
-      "diagram": "OrgDocument/orgModel/01 - Order Process/01-OrderHandlingBoundary/collaboration.md",
-      "domain_model": "OrgDocument/orgModel/01 - Order Process/01-OrderHandlingBoundary/domain-model.md",
+      "diagram": "OrgDocument/orgModel/01/01/collaboration.md",
+      "domain_model": "OrgDocument/orgModel/01/01/domain-model.md",
       "boundaries": ["order-process/Orders#Pricing"],
       "entities": ["order-process/Rules"],
       "linked_models": ["order-process"]
@@ -227,20 +227,20 @@ The Organisation model with one process, which has one submodel. It shows:
     {"id": "order-process/AuditLog", "model": "order-process", "boundary": "order-process#Back Office", "name": "Audit Log",
      "participant": "AuditLog", "class": null, "class_source": null, "properties": [], "operations": []},
     {"id": "order-process/Invoice", "model": "order-process", "boundary": "order-process#Back Office", "name": "Invoice",
-     "participant": "Invoice", "class": "Invoice", "class_source": "OrgDocument/orgModel/01 - Order Process/domain-model.md",
+     "participant": "Invoice", "class": "Invoice", "class_source": "OrgDocument/orgModel/01/domain-model.md",
      "properties": [
        {"name": "invoice_id", "type": "String", "visibility": "public", "description": null},
        {"name": "amount", "type": "Decimal", "visibility": "public", "description": null}
      ], "operations": ["issue()"]},
     {"id": "order-process/OrderStore", "model": "order-process", "boundary": "order-process#Online Store", "name": "Order Store",
-     "participant": "OrderStore", "class": "Order", "class_source": "OrgDocument/orgModel/01 - Order Process/domain-model.md",
+     "participant": "OrderStore", "class": "Order", "class_source": "OrgDocument/orgModel/01/domain-model.md",
      "properties": [
        {"name": "order_id", "type": "String", "visibility": "public", "description": null},
        {"name": "status", "type": "OrderStatus", "visibility": "public", "description": null},
        {"name": "internal_notes", "type": "String", "visibility": "private", "description": null}
      ], "operations": ["place()", "cancel()"]},
     {"id": "order-process/Rules", "model": "order-process/Orders", "boundary": "order-process/Orders#Pricing", "name": "Price Rules",
-     "participant": "Rules", "class": "PriceRule", "class_source": "OrgDocument/orgModel/01 - Order Process/01-OrderHandlingBoundary/domain-model.md",
+     "participant": "Rules", "class": "PriceRule", "class_source": "OrgDocument/orgModel/01/01/domain-model.md",
      "properties": [
        {"name": "rule_id", "type": "String", "visibility": "public", "description": null},
        {"name": "discount", "type": "Decimal", "visibility": "public", "description": null}

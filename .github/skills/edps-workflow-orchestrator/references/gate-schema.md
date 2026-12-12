@@ -8,7 +8,7 @@ Every skill has a `gate.json` describing what must be true of its output before 
 # from the repository root
 python3 .github/skills/edps-workflow-orchestrator/scripts/run_gate.py <skill-name> \
     --project "OrgDocument/projects/[NN] - [Project Name]" \
-    [--process "OrgDocument/orgModel/[NN] - [Process Name]"] \
+    [--process "OrgDocument/orgModel/[NN]"] \
     [--boundary <boundary folder>] [--target <folder>] \
     [--archetype standard|rapid|compliance] [--mode solo|traditional] [--json]
 

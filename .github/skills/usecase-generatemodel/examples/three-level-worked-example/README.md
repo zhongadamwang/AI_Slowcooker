@@ -4,7 +4,7 @@ This example demonstrates `usecase-generatemodel` producing independent, boundar
 
 ## What This Demonstrates
 
-1. **Non-software boundaries get full use-case treatment** — `root-boundary/`'s two use cases (Request Field Service, Accept Service Request) are fully developed with scripts, exactly as rigorous as the software boundaries' use cases. Neither script has a UI References section, correctly omitted (not a placeholder) since no software exists at this boundary.
+1. **Non-software boundaries get full use-case treatment** — the root boundary's (`01/`) two use cases (Request Field Service, Accept Service Request) are fully developed with scripts, exactly as rigorous as the software boundaries' use cases. Neither script has a UI References section, correctly omitted (not a placeholder) since no software exists at this boundary.
 2. **Actors are relative to a boundary, never shared across levels** — "Field Operations Coordinator" exists as `A-002` at the root boundary and as a *separate* `A-001` at the child software boundary; "Technician" exists as `A-002` at the child boundary and as a *separate* `A-001` at the grandchild boundary. Each is independently defined, per contract Section 1.3 — this is called out explicitly in each boundary's `use-case-model.md`, not left implicit.
 3. **Use-case IDs are scoped per boundary, not globally unique** — all three boundaries independently use `UC-001`, `UC-002`... starting from 1, exactly mirroring `UME-[###]`'s existing per-model scoping convention. This is intentional, not a collision.
 4. **No UI References on a first pass** — none of these scripts has a UI References section, including the software boundaries' scripts. That section is only added once a concrete Screen/UIModelEntry mapping exists (after `ui-generatemodel`/`screen-generateinventory` have run); it is never written as a placeholder or illustration.
@@ -13,19 +13,19 @@ This example demonstrates `usecase-generatemodel` producing independent, boundar
 ## Folder Layout
 
 ```
-root-boundary/
+01/                     # 01 - Root Boundary (BND-ROOT)
 ├── use-case-model.md / .json          ← BND-ROOT, non-software, 2 use cases
 ├── use-case-scripts/
 │   ├── main.md
 │   ├── UC-001-request-field-service.md
 │   └── UC-002-accept-service-request.md
-└── child-software-boundary/
+└── 01/                 # 01 - Child Software Boundary (BND-CHILD-SW)
     ├── use-case-model.md / .json       ← BND-CHILD-SW, software, 2 use cases
     ├── use-case-scripts/
     │   ├── main.md
     │   ├── UC-001-schedule-technician.md
     │   └── UC-002-update-job-status.md
-    └── grandchild-boundary/
+    └── 01/             # 01 - Grandchild Boundary (BND-GRANDCHILD)
         ├── use-case-model.md / .json   ← BND-GRANDCHILD, software, 1 use case
         └── use-case-scripts/
             ├── main.md

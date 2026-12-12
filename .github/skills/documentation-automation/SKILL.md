@@ -21,7 +21,7 @@ Generate `main.md`, `process.md`, `collaboration.md`, and `domain-model.md` for 
 
 **Primary input**: `[process-folder]/collaboration.md` (participant list, stereotypes, and message flows).
 
-**Operates at**: Each individual EDPS hierarchy node folder (e.g., `orgModel/.../01-OrderServiceBoundary/`). Generates per-node process documentation.
+**Operates at**: Each individual EDPS hierarchy node folder (e.g., `orgModel/01/02/`; model folders are named by number only). Generates per-node process documentation.
 
 ### Relative to `orgmodel-update`
 
@@ -60,14 +60,12 @@ Apply the shared [Mermaid generation rules](../diagram-generatecollaboration/SKI
 ### 1. Determine Hierarchy Level and Process Name
 
 1. If the process root has `hierarchy-metadata.json`: at the root, use `root_process.name` and Level 0; in a boundary folder, find the node whose `folder` is this folder's path and use its `label` as the process name and its `level` + 1 as the level.
-2. Otherwise, count the number of `[NN]-[Name]Boundary/` ancestor folders from the root:
-   - 0 ancestors = Level 0
-   - 1 ancestor = Level 1, etc.
-3. Derive the process name from the folder name: strip the ordinal prefix and `Boundary` suffix, then insert spaces at PascalCase boundaries.
-   - `01-OrderServiceBoundary` → `Order Service`
-   - `02-ValidationEngineBoundary` → `Validation Engine`
-   - Acronym rule: treat a run of consecutive uppercase letters as a single word unit (insert space only before the run, not between letters). Example: `03-EDPSSkillNavigatorBoundary` → `EDPS Skill Navigator`.
-4. Identify parent process name: the folder name one level up (applying the same stripping rule), or `[Root Process]` for Level 0.
+2. Otherwise, count the numbered (`[NN]`) folders between the process root and this folder:
+   - 0 = Level 0 (the process folder itself)
+   - 1 = Level 1, etc.
+3. Take the process name from the folder's `main.md` first heading, `# [NN] - [Name]`, without the number (a stub's heading has this form; see `hierarchy-management`'s [stub files](../hierarchy-management/references/stub-files.md)). With no heading, use the decomposed participant's label from the parent's `%% Decomposition:` comment and diagram, plus ` Boundary`. **Never derive a name from a folder name**: folders are named by number only ([folder naming](../hierarchy-management/references/folder-naming.md)).
+4. Identify the parent process name the same way from the parent folder's `main.md`, or `[Root Process]` for Level 0.
+5. Keep the `# [NN] - [Name]` heading when you replace the `main.md` stub, so the folder stays findable by name. After writing, run `hierarchy-management`'s build (`build_metadata.py [process-folder]`) to refresh `hierarchy-index.md`.
 
 ### 2. Extract Participant Inventory from `collaboration.md`
 

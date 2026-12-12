@@ -1,6 +1,6 @@
 # Fixture: Missing Applicable Model
 
-> The files described below exist for real under [`order-intake-boundary/`](order-intake-boundary/); `scripts/run_fixtures.py` validates that folder from disk. The excerpts here explain the scenario and may be abbreviated.
+> The files described below exist for real under [`01/`](01/); `scripts/run_fixtures.py` validates that folder from disk. The excerpts here explain the scenario and may be abbreviated.
 
 **Scenario**: A software-typed boundary where the use-case model is absent entirely (never generated), while domain and process models exist.
 
@@ -14,16 +14,16 @@
 - **Boundary ID**: `BND-ORDER-INTAKE`
 - **Boundary Type**: `software`
 - **Rationale**: A standalone order-intake web application.
-- **Hierarchy Path**: `order-intake-boundary/`
+- **Hierarchy Path**: `01/`
 - **Parent Boundary ID**: none
 ```
 
 ## What Exists
 
-- `order-intake-boundary/domain-model.md` — present, defines `Order`, `Customer` entities
-- `order-intake-boundary/process.md` — present, documents the intake process flow
-- `order-intake-boundary/use-case-model.json` — **absent** (never generated; `usecase-generatemodel` was never run for this boundary)
-- `order-intake-boundary/ui-model.json` — absent (would depend on the use-case model per the recommended pipeline order, so its absence here is expected, not a separate problem)
+- `01/domain-model.md` — present, defines `Order`, `Customer` entities
+- `01/process.md` — present, documents the intake process flow
+- `01/use-case-model.json` — **absent** (never generated; `usecase-generatemodel` was never run for this boundary)
+- `01/ui-model.json` — absent (would depend on the use-case model per the recommended pipeline order, so its absence here is expected, not a separate problem)
 
 ## Why This Is `INVALID_INPUT`, Not `NEEDS_CLARIFICATION` or Silent Skip
 

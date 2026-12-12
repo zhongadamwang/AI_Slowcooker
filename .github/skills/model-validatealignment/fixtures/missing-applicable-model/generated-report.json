@@ -6,13 +6,13 @@
       "boundary_name": "Order Intake Boundary",
       "boundary_type": "software",
       "hierarchy_level": 0,
-      "hierarchy_path": "order-intake-boundary",
+      "hierarchy_path": "01",
       "parent_boundary_id": null
     }
   ],
   "source_model_versions": {
     "BND-ORDER-INTAKE": {
-      "boundary": "f8956efc18da5400",
+      "boundary": "d25a0e28ff58555b",
       "domain_model": "42db6df714dae31e",
       "process_model": "482262d48bf3198a",
       "use_case_model": null,

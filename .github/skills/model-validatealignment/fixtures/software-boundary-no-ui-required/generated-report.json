@@ -6,16 +6,16 @@
       "boundary_name": "Batch Reconciliation Boundary",
       "boundary_type": "software",
       "hierarchy_level": 0,
-      "hierarchy_path": "batch-recon-boundary",
+      "hierarchy_path": "01",
       "parent_boundary_id": null
     }
   ],
   "source_model_versions": {
     "BND-BATCH-RECON": {
-      "boundary": "5b377bf97baccff0",
+      "boundary": "25aaf4ed19ab3bcf",
       "domain_model": "efa29abecf11e04b",
       "process_model": null,
-      "use_case_model": "385287d0d50d7a49",
+      "use_case_model": "e1b98b46e04ece85",
       "ui_model": "2089c3be9f5caa30"
     }
   },

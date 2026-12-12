@@ -38,8 +38,8 @@ class DeterministicOutputTests(unittest.TestCase):
 
     def _run_three_level_valid_twice(self):
         boundaries = [
-            BoundaryRef("BND-ROOT", "non-software", 0, "root-boundary/", None),
-            BoundaryRef("BND-CHILD-SW", "software", 1, "root-boundary/child-software-boundary/", "BND-ROOT"),
+            BoundaryRef("BND-ROOT", "non-software", 0, "01/", None),
+            BoundaryRef("BND-CHILD-SW", "software", 1, "01/01/", "BND-ROOT"),
         ]
         use_case_models = {
             "BND-CHILD-SW": UseCaseModelDoc(boundary_ref=boundaries[1]),
@@ -70,11 +70,11 @@ class DeterministicOutputTests(unittest.TestCase):
         )
 
     def test_invalid_input_fixture_is_also_deterministic(self):
-        boundaries = [BoundaryRef("BND-BILLING", "software", 0, "billing-boundary/", None)]
+        boundaries = [BoundaryRef("BND-BILLING", "software", 0, "01/", None)]
         domain_models = {"BND-BILLING": DomainModelDoc("BND-BILLING", {"E-010": "Invoice"})}
         false_claim = ScopedEntityRef(
             entity_id="E-011", entity_name="DiscountCode",
-            scope="billing-boundary", defined_in="billing-boundary/domain-model.md",
+            scope="01", defined_in="01/domain-model.md",
         )
         use_case_models = {
             "BND-BILLING": UseCaseModelDoc(boundary_ref=boundaries[0], referenced_entities=[false_claim]),
