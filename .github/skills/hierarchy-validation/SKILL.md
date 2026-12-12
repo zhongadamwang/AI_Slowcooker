@@ -61,6 +61,7 @@ Authoritatively validate structural integrity, cross-level type consistency, nav
 | HN-2 | Required Files Present | ERROR | Each sub-process folder must contain `collaboration.md` and `main.md`. `process.md` and `domain-model.md` are recommended but not required. |
 | HN-3 | Ordinal Uniqueness | ERROR | No two sibling sub-process folders under the same parent may share the same ordinal prefix. |
 | HN-4 | Level Number Consistency | WARNING | The `**Level**: [N]` field in each `main.md` must match the actual folder depth from the root (root = Level 0). |
+| HN-5 | Path Length | ERROR | No file in the model tree may have a full path over 259 characters (the Windows limit), assuming a clone folder of up to 100 characters. A path inside its own model folder over 80 characters is a WARNING (the naming convention's file rule). Depth alone is never reported. |
 
 ---
 
@@ -158,6 +159,13 @@ For each parent `collaboration.md` that has one or more child sub-folders:
 - Compare against the computed depth value from Step 1.
 - **WARN** if they differ.
 
+#### HN-5 Check
+- Run `python3 .github/skills/hierarchy-validation/scripts/check_path_length.py [tree ...]` on the process folder, the orgModel folder, or any folder holding model trees (for example a sample tree inside a project).
+- For every file it computes `clone length + 1 + length of the path from the repository root`. The clone length defaults to 100 (`--clone-length`); the limit is 259 (`--limit`).
+- **FAIL** for each path over the limit. The message gives the length and what to shorten: for a tree that still uses old folder names, it says to convert it with `migration-tools` and gives the length after conversion; for a file whose path inside its model folder is over 80 characters, that file; otherwise the folders above the tree.
+- **WARN** for each path inside its model folder over 80 characters (`--file-length`), even when the full path fits.
+- **INFO**: per tree, the longest path and how many more sub-model levels (3 characters each) fit below the deepest model folder with an 80-character file. This is information only. **There is no depth limit**: a tree is never failed or warned about because of its number of levels.
+
 ### Step 5 — Score and Aggregate
 
 ```
@@ -189,7 +197,7 @@ Apply the following auto-fixes in order before generating the report. Log each f
 | HX-6 | Run `hierarchy-management` build/refresh (`build_metadata.py [process-folder]`) to rebuild box data from the diagrams |
 | HN-4 | Update the `**Level**: [N]` field in `main.md` to the computed depth value |
 
-Fixes for structural ERROR-severity rules (HV-*, HN-1/2/3) are **not** auto-applied — they require human review. Report them with explicit remediation instructions instead. HX-1 and HX-2 auto-fixes (relative path reconstruction only) are safe to apply automatically because they do not alter hierarchy structure.
+Fixes for structural ERROR-severity rules (HV-*, HN-1/2/3/5) are **not** auto-applied — they require human review. Report them with explicit remediation instructions instead. HX-1 and HX-2 auto-fixes (relative path reconstruction only) are safe to apply automatically because they do not alter hierarchy structure.
 
 ### Step 7 — Generate Reports
 
@@ -312,6 +320,7 @@ Hierarchy Validation — [scope path]
 | HN-2 | Required Files Present | ✅/❌ | [n] |
 | HN-3 | Ordinal Uniqueness | ✅/❌ | [n] |
 | HN-4 | Level Number Consistency | ✅/⚠️ | [n] |
+| HN-5 | Path Length | ✅/⚠️/❌ | [n] |
 
 ## Violations Detail
 
@@ -369,6 +378,7 @@ This enables fast validation after making changes to a single sub-tree without r
 | HN-2 | Create the missing `collaboration.md` or `main.md` using `hierarchy-management` templates |
 | HN-3 | Renumber sub-folders to eliminate ordinal conflicts (assign unique two-digit prefixes in order) and update all references |
 | HN-4 | Update `**Level**: [N]` in `main.md` to the correct depth value, or run `--fix` |
+| HN-5 | Old folder names: convert the tree with `migration-tools`. A long file: shorten its name (slugs in `UC-[###]-[slug].md` and `tc-[identifier]-[NNN].md` may be cut). Otherwise: move the tree to a shorter folder |
 
 ---
 

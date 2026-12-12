@@ -7,7 +7,7 @@ Fix a critical model hierarchy naming issue in the EDPS skill system. The detail
 
 **Archetype**: flat  
 **Collaboration Mode**: Solo  
-**Status**: In Progress — 4/9 tasks done; M1 reached  
+**Status**: In Progress — 5/9 tasks done; M1 and M2 reached  
 **Created**: 2026-12-11  
 **Branch**: `fix-model-hierarchy-naming` (started from `Build-a-network-diagram-graph`)  
 
@@ -33,4 +33,4 @@ To be defined in [project-plan.md](project-plan.md).
 ---
 **Project Status**: In Progress  
 **Last Updated**: 2026-12-11  
-**Next Steps**: T05 (path-length check) and T06 (migration-tools converter); see [project-plan.md](project-plan.md)
+**Next Steps**: T06 (migration-tools converter); see [project-plan.md](project-plan.md)

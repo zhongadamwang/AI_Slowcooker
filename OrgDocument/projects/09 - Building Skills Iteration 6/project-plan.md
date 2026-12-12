@@ -63,7 +63,7 @@ Check the whole result end to end and document it for people converting their ow
 | Milestone | Working day (one person) | Date if started 2026-12-11 | Tasks | Status |
 |---|---|---|---|---|
 | M1 Convention agreed | 2.83 | 2026-12-15 | T01, T02 | Reached 2026-12-11 |
-| M2 Skills updated | 10.83 | 2026-12-25 | T03, T04, T05 | Not reached |
+| M2 Skills updated | 10.83 | 2026-12-25 | T03, T04, T05 | Reached 2026-12-11 |
 | M3 Converter ready | 14.66 | 2026-12-31 | T06 | Not reached |
 | M4 OrgDocument converted | 16.41 | 2027-01-04 | T07 | Not reached |
 | M5 Release | 19.08 | 2027-01-07 | T08, T09 | Not reached |
@@ -102,3 +102,4 @@ Review points for the project owner: **M1** (inventory and naming convention, be
 - 2026-12-11: M1 reached. The owner approved the inventory and the naming convention with one change: the 10-level figure is a capacity target, not a limit (DD-010, R-018; T03 and T05 each gained an acceptance criterion).
 - 2026-12-11: T03 completed: hierarchy-management 2.0.0 builds index-only trees, reports old-named folders instead of building them, writes both hierarchy indexes, takes names from main.md headings, has no depth limit; gate 1.1.0. Real orgModel stays unconverted until T07.
 - 2026-12-11: T04 completed: all other skills, examples and fixtures use index-only folders; model-validatealignment's id fallback uses the boundary path. 4 links to real orgModel folders are left for T07.
+- 2026-12-11: T05 completed: hierarchy-validation HN-5 Path Length (check_path_length.py) with no depth limit. M2 Skills updated reached. PRJ-08's sample tree fails HN-5 until T07 converts it.
