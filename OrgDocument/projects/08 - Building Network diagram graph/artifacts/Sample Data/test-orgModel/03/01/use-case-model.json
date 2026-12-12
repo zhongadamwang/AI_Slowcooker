@@ -1,0 +1,129 @@
+{
+  "model_id": "UCM-BND-00-eServiceExpressOperations",
+  "boundary_ref": {
+    "boundary_id": "BND-00-eServiceExpressOperations",
+    "boundary_name": "eService Express Operations",
+    "boundary_type": "software",
+    "hierarchy_level": 1,
+    "hierarchy_path": "01-EServiceExpressOperationsBoundary",
+    "parent_boundary_id": "BND-00-CementingServiceOperations"
+  },
+  "actors": [
+    { "actor_id": "A-001", "actor_name": "Job Supervisor", "boundary_id": "BND-00-eServiceExpressOperations", "actor_kind": "human", "interaction": "direct" },
+    { "actor_id": "A-002", "actor_name": "Field Operator (or authorized Job Supervisor)", "boundary_id": "BND-00-eServiceExpressOperations", "actor_kind": "human", "interaction": "direct" },
+    { "actor_id": "A-003", "actor_name": "Pason / NOV", "boundary_id": "BND-00-eServiceExpressOperations", "actor_kind": "external-system", "interaction": "automated" }
+  ],
+  "use_cases": [
+    {
+      "use_case_id": "UC-001",
+      "name": "Review Job Procedure and Recipe",
+      "goal": "The Job Supervisor reviews the imported procedure and recipe against the job program before confirming the package",
+      "primary_actor_ref": "A-001",
+      "boundary_ref": "BND-00-eServiceExpressOperations",
+      "requirement_refs": ["R-001", "R-005", "R-008", "R-012", "R-013", "R-014", "R-015", "R-016", "R-017", "R-018", "R-019", "R-020", "R-022", "R-054", "R-062", "R-089", "R-093", "R-094"],
+      "script_ref": "use-case-scripts/UC-001-review-job-procedure-and-recipe.md"
+    },
+    {
+      "use_case_id": "UC-002",
+      "name": "Validate Pressure Data",
+      "goal": "The Job Supervisor verifies the low-test, high-test and job-maximum pressures so that invalid or missing values are corrected before confirmation",
+      "primary_actor_ref": "A-001",
+      "boundary_ref": "BND-00-eServiceExpressOperations",
+      "requirement_refs": ["R-010", "R-011", "R-049", "R-059", "R-060", "R-061", "R-093"],
+      "script_ref": "use-case-scripts/UC-002-validate-pressure-data.md"
+    },
+    {
+      "use_case_id": "UC-003",
+      "name": "Review Unit Targets and Step Counts",
+      "goal": "The Job Supervisor sets each unit's target share and checks each unit's step count against the 30-step limit before confirming, and sees a warning when units or steps are dropped",
+      "primary_actor_ref": "A-001",
+      "boundary_ref": "BND-00-eServiceExpressOperations",
+      "requirement_refs": ["R-006", "R-007", "R-009", "R-020", "R-043", "R-045", "R-046"],
+      "script_ref": "use-case-scripts/UC-003-review-unit-targets-and-step-counts.md"
+    },
+    {
+      "use_case_id": "UC-004",
+      "name": "Confirm and Lock Recipe Package",
+      "goal": "The Job Supervisor confirms the reviewed package so that a new revision is locked, the job status becomes Confirmed and SCMDC can read the package",
+      "primary_actor_ref": "A-001",
+      "boundary_ref": "BND-00-eServiceExpressOperations",
+      "requirement_refs": ["R-002", "R-003", "R-027", "R-029", "R-039", "R-054", "R-064", "R-065", "R-067", "R-082", "R-092"],
+      "script_ref": "use-case-scripts/UC-004-confirm-and-lock-recipe-package.md"
+    },
+    {
+      "use_case_id": "UC-005",
+      "name": "Select WITS Configuration",
+      "goal": "The Job Supervisor supplies the per-job WITS unit, index and selection values that SCMDC keeps reading from the shared data",
+      "primary_actor_ref": "A-001",
+      "boundary_ref": "BND-00-eServiceExpressOperations",
+      "requirement_refs": ["R-031", "R-058"],
+      "script_ref": "use-case-scripts/UC-005-select-wits-configuration.md"
+    },
+    {
+      "use_case_id": "UC-006",
+      "name": "Check Saved Package",
+      "goal": "The Job Supervisor sees when the package was saved to the JobProcedure table, with its revision, expected counts and completion marker. The SCMDC notice is a later phase",
+      "primary_actor_ref": "A-001",
+      "boundary_ref": "BND-00-eServiceExpressOperations",
+      "requirement_refs": ["R-052", "R-053", "R-057", "R-068"],
+      "script_ref": "use-case-scripts/UC-006-check-saved-package.md"
+    },
+    {
+      "use_case_id": "UC-007",
+      "name": "View Recipe on HMI",
+      "goal": "The Field Operator views the confirmed recipe on the HMI and confirms the job procedure before pumping",
+      "primary_actor_ref": "A-002",
+      "boundary_ref": "BND-00-eServiceExpressOperations",
+      "requirement_refs": ["R-004", "R-005", "R-039", "R-040", "R-053", "R-082", "R-094"],
+      "script_ref": "use-case-scripts/UC-007-view-recipe-on-hmi.md"
+    },
+    {
+      "use_case_id": "UC-008",
+      "name": "Edit Permitted Values Before Pumping",
+      "goal": "The Field Operator adjusts the permitted recipe values on the HMI before pumping starts, or programs the whole job when the Field Supervisor authorizes manual operation",
+      "primary_actor_ref": "A-002",
+      "boundary_ref": "BND-00-eServiceExpressOperations",
+      "requirement_refs": ["R-019", "R-024", "R-025", "R-027", "R-046", "R-053", "R-090", "R-091"],
+      "script_ref": "use-case-scripts/UC-008-edit-permitted-values-before-pumping.md"
+    },
+    {
+      "use_case_id": "UC-009",
+      "name": "Review Targets After Unit Reconnect",
+      "goal": "The Job Supervisor reviews the targets of an assigned unit that reconnected",
+      "primary_actor_ref": "A-001",
+      "boundary_ref": "BND-00-eServiceExpressOperations",
+      "requirement_refs": ["R-085", "R-040", "R-063"],
+      "script_ref": "use-case-scripts/UC-009-review-targets-after-unit-reconnect.md",
+      "status": "deferred",
+      "status_note": "Deferred to a later release by SCOPE-CHG-001 (R-085); not part of release one"
+    },
+    {
+      "use_case_id": "UC-010",
+      "name": "Receive Job WITS Data",
+      "goal": "Pason / NOV receives WITS data from the WITS box that was configured from the job's eService selections",
+      "primary_actor_ref": "A-003",
+      "boundary_ref": "BND-00-eServiceExpressOperations",
+      "requirement_refs": ["R-031", "R-056", "R-058"],
+      "script_ref": "use-case-scripts/UC-010-receive-job-wits-data.md"
+    },
+    {
+      "use_case_id": "UC-011",
+      "name": "Unlock Confirmed Package Before Start",
+      "goal": "The Job Supervisor reopens a Confirmed package to change it before the job starts, then confirms it again",
+      "primary_actor_ref": "A-001",
+      "boundary_ref": "BND-00-eServiceExpressOperations",
+      "requirement_refs": ["R-027", "R-054", "R-064", "R-065", "R-092"],
+      "script_ref": "use-case-scripts/UC-011-unlock-confirmed-package-before-start.md"
+    }
+  ],
+  "generated_at": "2026-11-28T12:00:00Z",
+  "changelog": [
+    { "version": "1.0", "date": "2026-11-24", "change": "Initial generation from PRJ-01 analysis (requirements R-001 to R-063, integration decisions Q1-Q9, REQ-CHG-001 and REQ-CHG-002). Release 1 is outbound-only: return of HMI edits, actual volumes, stage times and history (R-021, R-025, R-026, R-028, R-030, R-041, R-042, R-051, R-055) is deferred, so it has no use case here." },
+    { "version": "1.1", "date": "2026-11-25", "change": "Applied REQ-CHG-003, REQ-CHG-004 and REQ-ADD-001 (R-064 to R-068). UC-003 and UC-006 were retitled and rewritten (no partial transfer, SCMDC notice instead of manual retry). UC-004 and UC-005 were updated. UC-011 Unlock Confirmed Package Before Start was added." },
+    { "version": "1.2", "date": "2026-11-26", "change": "Applied REQ-CHG-005 (S14). The pre-confirm status is Pending. UC-006 was retitled Check Saved Package and its script renamed, because the SCMDC notice is a later phase. UC-003 states the 30-step limit still applies and blocks confirmation (assumption). UC-005 notes that the new Rate Source writes index 23 and index 22 stays." },
+    { "version": "1.3", "date": "2026-11-26", "change": "Applied REQ-CHG-006 (S15). UC-003 now drops steps after the 30th with a supervisor warning instead of blocking confirmation, and UC-004 and UC-011 say Started is set on the HMI by the Field Operator." },
+    { "version": "1.4", "date": "2026-11-26", "change": "Applied REQ-CHG-008. The package table is named JobProcedure, notices go to the JobProgress table in a later phase, and InProgress is deprecated from this scope." },
+    { "version": "1.5", "date": "2026-11-26", "change": "Hierarchy move: boundary is now Level 1 under 03 - Cementing Service Operations; level, path and parent updated, no content change" },
+    { "version": "2.0", "date": "2026-11-28", "change": "Applied REQ-CHG-009, REQ-CHG-010, SCOPE-CHG-001 and REQ-CHG-011 (exchange contract v1, requirements v2.0). UC-001: stage types 2-6 and 99, required fields per R-094 warn without blocking, origin removed (R-023 deferred). UC-002: pressures entered upstream with no calculation, approved block and warning rules and messages. UC-003: whole-number target shares totalling 100% with a round-down split, more than three units warns and sends the first three; merged R-044 replaced by R-043. UC-004: new revision on each confirm, no events received so Started is not shown and post-start unlock is a known issue (R-092), operator confirmation on the HMI (R-082); R-068 removed. UC-005: index 22 never written, Rate Source index 23. UC-006: revision shown, agreed manual fallback. UC-007: operator confirms the procedure on the HMI. UC-008: manual fallback authorized by the Field Supervisor (R-053, R-090, R-091); merged R-026 and later-phase R-066 removed. UC-009: deferred by SCOPE-CHG-001, R-009 replaced by R-085, status set to deferred and UI references removed; its ID is kept. UC-011: unlock after start cannot be prevented (R-092); R-066 removed. Use-case and actor IDs are unchanged." }
+  ]
+}

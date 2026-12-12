@@ -1,0 +1,596 @@
+{
+  "schema_version": "1.2",
+  "root_process": {
+    "id": "eservice-express-operations",
+    "name": "eService Express Operations",
+    "folder": ".",
+    "level": 1
+  },
+  "hierarchy_scope": {
+    "type": "subtree",
+    "parent_metadata": "../hierarchy-metadata.json",
+    "parent_participant": "EServiceExpressOperations",
+    "level_offset": 1,
+    "note": "Node levels in this file are relative to this folder (0 = this boundary). Add level_offset for the level in the full tree, which the root hierarchy-metadata.json records."
+  },
+  "generated_at": "2026-11-19T16:23:25Z",
+  "last_updated": "2026-11-27T06:30:00Z",
+  "complexity_thresholds": {
+    "level_0_max_interactions": 7,
+    "level_n_max_interactions": 12,
+    "decomposition_candidate_min_interactions": 5
+  },
+  "nodes": {
+    "EServiceExpressOps": {
+      "id": "EServiceExpressOps",
+      "label": "eService Express Operations",
+      "type": "actor",
+      "level": 0,
+      "status": "leaf",
+      "folder": null,
+      "parent_id": null,
+      "children": [],
+      "source_diagram": "collaboration.md",
+      "decomposition_link": null,
+      "complexity_metrics": null
+    },
+    "Supervisor": {
+      "id": "Supervisor",
+      "label": "Job Supervisor",
+      "type": "actor",
+      "level": 0,
+      "status": "leaf",
+      "folder": null,
+      "parent_id": null,
+      "children": [],
+      "source_diagram": "collaboration.md",
+      "decomposition_link": null,
+      "complexity_metrics": null
+    },
+    "FieldOperator": {
+      "id": "FieldOperator",
+      "label": "Field Operator (or authorized Job Supervisor)",
+      "type": "actor",
+      "level": 0,
+      "status": "leaf",
+      "folder": null,
+      "parent_id": null,
+      "children": [],
+      "source_diagram": "collaboration.md",
+      "decomposition_link": null,
+      "complexity_metrics": null
+    },
+    "PasonNOV": {
+      "id": "PasonNOV",
+      "label": "Pason / NOV",
+      "type": "actor",
+      "level": 0,
+      "status": "leaf",
+      "folder": null,
+      "parent_id": null,
+      "children": [],
+      "source_diagram": "collaboration.md",
+      "decomposition_link": null,
+      "complexity_metrics": null
+    },
+    "eServiceUI": {
+      "id": "eServiceUI",
+      "label": "eService Express UI",
+      "type": "boundary",
+      "level": 0,
+      "status": "leaf",
+      "folder": null,
+      "parent_id": null,
+      "children": [],
+      "source_diagram": "collaboration.md",
+      "decomposition_link": null,
+      "complexity_metrics": null
+    },
+    "EServiceExpress": {
+      "id": "EServiceExpress",
+      "label": "eService Express Application",
+      "type": "control",
+      "level": 0,
+      "status": "decomposed",
+      "folder": "01",
+      "parent_id": null,
+      "children": [
+        "ExpressParent",
+        "SharedJobProcedure",
+        "ExpressService",
+        "RecipeWorkflow",
+        "JobRecord"
+      ],
+      "source_diagram": "collaboration.md",
+      "decomposition_link": "01/collaboration.md",
+      "complexity_metrics": {
+        "interaction_count": 10,
+        "participant_count": 9,
+        "nesting_depth": 1,
+        "complexity_warning": "advisory",
+        "decomposition_candidates": []
+      }
+    },
+    "JobProcedure": {
+      "id": "JobProcedure",
+      "label": "JobProcedure Package",
+      "type": "entity",
+      "level": 0,
+      "status": "leaf",
+      "folder": null,
+      "parent_id": null,
+      "children": [],
+      "source_diagram": "collaboration.md",
+      "decomposition_link": null,
+      "complexity_metrics": null
+    },
+    "HMI": {
+      "id": "HMI",
+      "label": "HMI",
+      "type": "boundary",
+      "level": 0,
+      "status": "leaf",
+      "folder": null,
+      "parent_id": null,
+      "children": [],
+      "source_diagram": "collaboration.md",
+      "decomposition_link": null,
+      "complexity_metrics": null
+    },
+    "SCMControlSystem": {
+      "id": "SCMControlSystem",
+      "label": "SCM Control Processing",
+      "type": "control",
+      "level": 0,
+      "status": "decomposed",
+      "folder": "02",
+      "parent_id": null,
+      "children": [
+        "SCMParent",
+        "SCMJobProcedure",
+        "SCMHMI",
+        "WITSReceiver",
+        "SCMDCInterface",
+        "DataCollector",
+        "PLC",
+        "WITSBox"
+      ],
+      "source_diagram": "collaboration.md",
+      "decomposition_link": "02/collaboration.md",
+      "complexity_metrics": {
+        "interaction_count": 10,
+        "participant_count": 9,
+        "nesting_depth": 1,
+        "complexity_warning": "advisory",
+        "decomposition_candidates": []
+      }
+    },
+    "ExpressParent": {
+      "id": "ExpressParent",
+      "label": "eService Express Application",
+      "type": "actor",
+      "level": 1,
+      "status": "leaf",
+      "folder": null,
+      "parent_id": "EServiceExpress",
+      "children": [],
+      "source_diagram": "01/collaboration.md",
+      "decomposition_link": null,
+      "complexity_metrics": null
+    },
+    "SharedJobProcedure": {
+      "id": "SharedJobProcedure",
+      "label": "JobProcedure Package",
+      "type": "actor",
+      "level": 1,
+      "status": "leaf",
+      "folder": null,
+      "parent_id": "EServiceExpress",
+      "children": [],
+      "source_diagram": "01/collaboration.md",
+      "decomposition_link": null,
+      "complexity_metrics": null
+    },
+    "ExpressService": {
+      "id": "ExpressService",
+      "label": "eService Express Service Interface",
+      "type": "boundary",
+      "level": 1,
+      "status": "leaf",
+      "folder": null,
+      "parent_id": "EServiceExpress",
+      "children": [],
+      "source_diagram": "01/collaboration.md",
+      "decomposition_link": null,
+      "complexity_metrics": null
+    },
+    "RecipeWorkflow": {
+      "id": "RecipeWorkflow",
+      "label": "Recipe Package Workflow",
+      "type": "control",
+      "level": 1,
+      "status": "decomposed",
+      "folder": "01/01",
+      "parent_id": "EServiceExpress",
+      "children": [
+        "RecipeWF",
+        "SCMDC",
+        "WorkflowAPI",
+        "PackageCoord"
+      ],
+      "source_diagram": "01/collaboration.md",
+      "decomposition_link": "01/01/collaboration.md",
+      "complexity_metrics": {
+        "interaction_count": 6,
+        "participant_count": 5,
+        "nesting_depth": 1,
+        "complexity_warning": "none",
+        "decomposition_candidates": []
+      }
+    },
+    "JobRecord": {
+      "id": "JobRecord",
+      "label": "Job Record",
+      "type": "entity",
+      "level": 1,
+      "status": "leaf",
+      "folder": null,
+      "parent_id": "EServiceExpress",
+      "children": [],
+      "source_diagram": "01/collaboration.md",
+      "decomposition_link": null,
+      "complexity_metrics": null
+    },
+    "RecipeWF": {
+      "id": "RecipeWF",
+      "label": "Recipe Package Workflow",
+      "type": "actor",
+      "level": 2,
+      "status": "leaf",
+      "folder": null,
+      "parent_id": "RecipeWorkflow",
+      "children": [],
+      "source_diagram": "01/01/collaboration.md",
+      "decomposition_link": null,
+      "complexity_metrics": null
+    },
+    "SCMDC": {
+      "id": "SCMDC",
+      "label": "SCMDC Interface",
+      "type": "actor",
+      "level": 2,
+      "status": "leaf",
+      "folder": null,
+      "parent_id": "RecipeWorkflow",
+      "children": [],
+      "source_diagram": "01/01/collaboration.md",
+      "decomposition_link": null,
+      "complexity_metrics": null
+    },
+    "WorkflowAPI": {
+      "id": "WorkflowAPI",
+      "label": "Recipe Workflow API",
+      "type": "boundary",
+      "level": 2,
+      "status": "leaf",
+      "folder": null,
+      "parent_id": "RecipeWorkflow",
+      "children": [],
+      "source_diagram": "01/01/collaboration.md",
+      "decomposition_link": null,
+      "complexity_metrics": null
+    },
+    "PackageCoord": {
+      "id": "PackageCoord",
+      "label": "Package Coordinator",
+      "type": "control",
+      "level": 2,
+      "status": "decomposed",
+      "folder": "01/01/01",
+      "parent_id": "RecipeWorkflow",
+      "children": [
+        "CoordParent",
+        "CoordSCMDC",
+        "CoordAPI",
+        "CoordLogic",
+        "PackageReview",
+        "RevisionLock",
+        "SCMDCAdapter",
+        "PackageData"
+      ],
+      "source_diagram": "01/01/collaboration.md",
+      "decomposition_link": "01/01/01/collaboration.md",
+      "complexity_metrics": {
+        "interaction_count": 7,
+        "participant_count": 4,
+        "nesting_depth": 1,
+        "complexity_warning": "none",
+        "decomposition_candidates": [
+          "PackageCoord"
+        ]
+      }
+    },
+    "CoordParent": {
+      "id": "CoordParent",
+      "label": "Package Coordinator",
+      "type": "actor",
+      "level": 3,
+      "status": "leaf",
+      "folder": null,
+      "parent_id": "PackageCoord",
+      "children": [],
+      "source_diagram": "01/01/01/collaboration.md",
+      "decomposition_link": null,
+      "complexity_metrics": null
+    },
+    "CoordSCMDC": {
+      "id": "CoordSCMDC",
+      "label": "SCMDC Interface",
+      "type": "actor",
+      "level": 3,
+      "status": "leaf",
+      "folder": null,
+      "parent_id": "PackageCoord",
+      "children": [],
+      "source_diagram": "01/01/01/collaboration.md",
+      "decomposition_link": null,
+      "complexity_metrics": null
+    },
+    "CoordAPI": {
+      "id": "CoordAPI",
+      "label": "Package Coordinator Interface",
+      "type": "boundary",
+      "level": 3,
+      "status": "leaf",
+      "folder": null,
+      "parent_id": "PackageCoord",
+      "children": [],
+      "source_diagram": "01/01/01/collaboration.md",
+      "decomposition_link": null,
+      "complexity_metrics": null
+    },
+    "CoordLogic": {
+      "id": "CoordLogic",
+      "label": "Coordination Logic",
+      "type": "control",
+      "level": 3,
+      "status": "available",
+      "folder": null,
+      "parent_id": "PackageCoord",
+      "children": [],
+      "source_diagram": "01/01/01/collaboration.md",
+      "decomposition_link": null,
+      "complexity_metrics": {
+        "interaction_count": 12,
+        "participant_count": 8,
+        "nesting_depth": 1,
+        "complexity_warning": "advisory",
+        "decomposition_candidates": [
+          "CoordLogic"
+        ]
+      }
+    },
+    "PackageReview": {
+      "id": "PackageReview",
+      "label": "Package Review",
+      "type": "control",
+      "level": 3,
+      "status": "available",
+      "folder": null,
+      "parent_id": "PackageCoord",
+      "children": [],
+      "source_diagram": "01/01/01/collaboration.md",
+      "decomposition_link": null,
+      "complexity_metrics": {
+        "interaction_count": 12,
+        "participant_count": 8,
+        "nesting_depth": 1,
+        "complexity_warning": "advisory",
+        "decomposition_candidates": [
+          "CoordLogic"
+        ]
+      }
+    },
+    "RevisionLock": {
+      "id": "RevisionLock",
+      "label": "Revision Lock",
+      "type": "control",
+      "level": 3,
+      "status": "available",
+      "folder": null,
+      "parent_id": "PackageCoord",
+      "children": [],
+      "source_diagram": "01/01/01/collaboration.md",
+      "decomposition_link": null,
+      "complexity_metrics": {
+        "interaction_count": 12,
+        "participant_count": 8,
+        "nesting_depth": 1,
+        "complexity_warning": "advisory",
+        "decomposition_candidates": [
+          "CoordLogic"
+        ]
+      }
+    },
+    "SCMDCAdapter": {
+      "id": "SCMDCAdapter",
+      "label": "SCMDC Adapter",
+      "type": "control",
+      "level": 3,
+      "status": "available",
+      "folder": null,
+      "parent_id": "PackageCoord",
+      "children": [],
+      "source_diagram": "01/01/01/collaboration.md",
+      "decomposition_link": null,
+      "complexity_metrics": {
+        "interaction_count": 12,
+        "participant_count": 8,
+        "nesting_depth": 1,
+        "complexity_warning": "advisory",
+        "decomposition_candidates": [
+          "CoordLogic"
+        ]
+      }
+    },
+    "PackageData": {
+      "id": "PackageData",
+      "label": "Job and Package Data",
+      "type": "entity",
+      "level": 3,
+      "status": "leaf",
+      "folder": null,
+      "parent_id": "PackageCoord",
+      "children": [],
+      "source_diagram": "01/01/01/collaboration.md",
+      "decomposition_link": null,
+      "complexity_metrics": null
+    },
+    "SCMParent": {
+      "id": "SCMParent",
+      "label": "SCM Control Processing",
+      "type": "actor",
+      "level": 1,
+      "status": "leaf",
+      "folder": null,
+      "parent_id": "SCMControlSystem",
+      "children": [],
+      "source_diagram": "02/collaboration.md",
+      "decomposition_link": null,
+      "complexity_metrics": null
+    },
+    "SCMJobProcedure": {
+      "id": "SCMJobProcedure",
+      "label": "JobProcedure Package",
+      "type": "actor",
+      "level": 1,
+      "status": "leaf",
+      "folder": null,
+      "parent_id": "SCMControlSystem",
+      "children": [],
+      "source_diagram": "02/collaboration.md",
+      "decomposition_link": null,
+      "complexity_metrics": null
+    },
+    "SCMHMI": {
+      "id": "SCMHMI",
+      "label": "HMI",
+      "type": "actor",
+      "level": 1,
+      "status": "leaf",
+      "folder": null,
+      "parent_id": "SCMControlSystem",
+      "children": [],
+      "source_diagram": "02/collaboration.md",
+      "decomposition_link": null,
+      "complexity_metrics": null
+    },
+    "WITSReceiver": {
+      "id": "WITSReceiver",
+      "label": "Pason / NOV",
+      "type": "actor",
+      "level": 1,
+      "status": "leaf",
+      "folder": null,
+      "parent_id": "SCMControlSystem",
+      "children": [],
+      "source_diagram": "02/collaboration.md",
+      "decomposition_link": null,
+      "complexity_metrics": null
+    },
+    "SCMDCInterface": {
+      "id": "SCMDCInterface",
+      "label": "SCMDC Interface",
+      "type": "boundary",
+      "level": 1,
+      "status": "leaf",
+      "folder": null,
+      "parent_id": "SCMControlSystem",
+      "children": [],
+      "source_diagram": "02/collaboration.md",
+      "decomposition_link": null,
+      "complexity_metrics": null
+    },
+    "DataCollector": {
+      "id": "DataCollector",
+      "label": "Data Collector",
+      "type": "control",
+      "level": 1,
+      "status": "available",
+      "folder": null,
+      "parent_id": "SCMControlSystem",
+      "children": [],
+      "source_diagram": "02/collaboration.md",
+      "decomposition_link": null,
+      "complexity_metrics": {
+        "interaction_count": 8,
+        "participant_count": 8,
+        "nesting_depth": 1,
+        "complexity_warning": "none",
+        "decomposition_candidates": []
+      }
+    },
+    "PLC": {
+      "id": "PLC",
+      "label": "PLC",
+      "type": "entity",
+      "level": 1,
+      "status": "leaf",
+      "folder": null,
+      "parent_id": "SCMControlSystem",
+      "children": [],
+      "source_diagram": "02/collaboration.md",
+      "decomposition_link": null,
+      "complexity_metrics": null
+    },
+    "WITSBox": {
+      "id": "WITSBox",
+      "label": "WITS Box",
+      "type": "boundary",
+      "level": 1,
+      "status": "leaf",
+      "folder": null,
+      "parent_id": "SCMControlSystem",
+      "children": [],
+      "source_diagram": "02/collaboration.md",
+      "decomposition_link": null,
+      "complexity_metrics": null
+    }
+  },
+  "hierarchy_statistics": {
+    "total_nodes": 34,
+    "max_depth": 3,
+    "leaf_count": 30,
+    "decomposed_count": 4,
+    "available_count": 5,
+    "boundary_count": 7,
+    "nodes_by_level": {
+      "0": 9,
+      "1": 13,
+      "2": 4,
+      "3": 8
+    },
+    "breadth_at_deepest_level": 8,
+    "scale_management": {
+      "critical_warnings": [],
+      "advisory_warnings": [
+        "EServiceExpress",
+        "SCMControlSystem",
+        "CoordLogic",
+        "PackageReview",
+        "RevisionLock",
+        "SCMDCAdapter"
+      ],
+      "decomposition_candidates": [
+        "PackageCoord",
+        "CoordLogic"
+      ],
+      "total_interactions_by_level": {
+        "0": 10,
+        "1": 14,
+        "2": 7,
+        "3": 12
+      }
+    }
+  }
+}

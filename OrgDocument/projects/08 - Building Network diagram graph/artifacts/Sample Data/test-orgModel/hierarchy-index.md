@@ -6,5 +6,10 @@ Model folders are named by number only. This index gives the name of every model
 
 | Path | Level | Model |
 |------|-------|-------|
-| [01](01/main.md) | 1 | eService Express Operations |
-| [01/01](01/01/main.md) | 2 | RecipeWorkflow Boundary |
+| [02](02/main.md) | 1 | Operations Variable Pay |
+| [03](03/main.md) | 1 | Cementing Service Operations |
+| [03/01](03/01/main.md) | 2 | eService Express Operations Boundary |
+| [03/01/01](03/01/01/main.md) | 3 | eService Express Boundary |
+| [03/01/01/01](03/01/01/01/main.md) | 4 | RecipeWorkflow Boundary |
+| [03/01/01/01/01](03/01/01/01/01/main.md) | 5 | Package Coordinator Boundary |
+| [03/01/02](03/01/02/main.md) | 3 | SCM Control System Boundary |

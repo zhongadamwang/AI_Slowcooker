@@ -1,0 +1,188 @@
+{
+  "schema_version": "1.2",
+  "root_process": {
+    "id": "package-coordinator",
+    "name": "Package Coordinator Boundary",
+    "folder": ".",
+    "level": 4
+  },
+  "hierarchy_scope": {
+    "type": "subtree",
+    "parent_metadata": "../hierarchy-metadata.json",
+    "parent_participant": "PackageCoord",
+    "level_offset": 4,
+    "note": "Node levels in this file are relative to this folder (0 = this boundary). Add level_offset for the level in the full tree, which the root hierarchy-metadata.json records."
+  },
+  "generated_at": "2026-11-27T05:49:40Z",
+  "last_updated": "2026-11-27T06:30:00Z",
+  "complexity_thresholds": {
+    "level_0_max_interactions": 7,
+    "level_n_max_interactions": 12,
+    "decomposition_candidate_min_interactions": 5
+  },
+  "nodes": {
+    "CoordParent": {
+      "id": "CoordParent",
+      "label": "Package Coordinator",
+      "type": "actor",
+      "level": 0,
+      "status": "leaf",
+      "folder": null,
+      "parent_id": null,
+      "children": [],
+      "source_diagram": "collaboration.md",
+      "decomposition_link": null,
+      "complexity_metrics": null
+    },
+    "CoordSCMDC": {
+      "id": "CoordSCMDC",
+      "label": "SCMDC Interface",
+      "type": "actor",
+      "level": 0,
+      "status": "leaf",
+      "folder": null,
+      "parent_id": null,
+      "children": [],
+      "source_diagram": "collaboration.md",
+      "decomposition_link": null,
+      "complexity_metrics": null
+    },
+    "CoordAPI": {
+      "id": "CoordAPI",
+      "label": "Package Coordinator Interface",
+      "type": "boundary",
+      "level": 0,
+      "status": "leaf",
+      "folder": null,
+      "parent_id": null,
+      "children": [],
+      "source_diagram": "collaboration.md",
+      "decomposition_link": null,
+      "complexity_metrics": null
+    },
+    "CoordLogic": {
+      "id": "CoordLogic",
+      "label": "Coordination Logic",
+      "type": "control",
+      "level": 0,
+      "status": "available",
+      "folder": null,
+      "parent_id": null,
+      "children": [],
+      "source_diagram": "collaboration.md",
+      "decomposition_link": null,
+      "complexity_metrics": {
+        "interaction_count": 12,
+        "participant_count": 8,
+        "nesting_depth": 1,
+        "complexity_warning": "advisory",
+        "decomposition_candidates": [
+          "CoordLogic"
+        ]
+      }
+    },
+    "PackageReview": {
+      "id": "PackageReview",
+      "label": "Package Review",
+      "type": "control",
+      "level": 0,
+      "status": "available",
+      "folder": null,
+      "parent_id": null,
+      "children": [],
+      "source_diagram": "collaboration.md",
+      "decomposition_link": null,
+      "complexity_metrics": {
+        "interaction_count": 12,
+        "participant_count": 8,
+        "nesting_depth": 1,
+        "complexity_warning": "advisory",
+        "decomposition_candidates": [
+          "CoordLogic"
+        ]
+      }
+    },
+    "RevisionLock": {
+      "id": "RevisionLock",
+      "label": "Revision Lock",
+      "type": "control",
+      "level": 0,
+      "status": "available",
+      "folder": null,
+      "parent_id": null,
+      "children": [],
+      "source_diagram": "collaboration.md",
+      "decomposition_link": null,
+      "complexity_metrics": {
+        "interaction_count": 12,
+        "participant_count": 8,
+        "nesting_depth": 1,
+        "complexity_warning": "advisory",
+        "decomposition_candidates": [
+          "CoordLogic"
+        ]
+      }
+    },
+    "SCMDCAdapter": {
+      "id": "SCMDCAdapter",
+      "label": "SCMDC Adapter",
+      "type": "control",
+      "level": 0,
+      "status": "available",
+      "folder": null,
+      "parent_id": null,
+      "children": [],
+      "source_diagram": "collaboration.md",
+      "decomposition_link": null,
+      "complexity_metrics": {
+        "interaction_count": 12,
+        "participant_count": 8,
+        "nesting_depth": 1,
+        "complexity_warning": "advisory",
+        "decomposition_candidates": [
+          "CoordLogic"
+        ]
+      }
+    },
+    "PackageData": {
+      "id": "PackageData",
+      "label": "Job and Package Data",
+      "type": "entity",
+      "level": 0,
+      "status": "leaf",
+      "folder": null,
+      "parent_id": null,
+      "children": [],
+      "source_diagram": "collaboration.md",
+      "decomposition_link": null,
+      "complexity_metrics": null
+    }
+  },
+  "hierarchy_statistics": {
+    "total_nodes": 8,
+    "max_depth": 0,
+    "leaf_count": 8,
+    "decomposed_count": 0,
+    "available_count": 4,
+    "boundary_count": 1,
+    "nodes_by_level": {
+      "0": 8
+    },
+    "breadth_at_deepest_level": 8,
+    "scale_management": {
+      "critical_warnings": [],
+      "advisory_warnings": [
+        "CoordLogic",
+        "PackageReview",
+        "RevisionLock",
+        "SCMDCAdapter"
+      ],
+      "decomposition_candidates": [
+        "CoordLogic"
+      ],
+      "total_interactions_by_level": {
+        "0": 12
+      }
+    }
+  }
+}
