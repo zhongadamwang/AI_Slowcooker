@@ -1,0 +1,106 @@
+---
+name: org-model-map
+description: Build the Org Model Map data - one JSON document (map data format 2.0) listing the Organisation model and every process model, level, box boundary, business entity with its domain-model properties, and class-diagram relationship in OrgDocument/orgModel - by running the bundled build_map_data.py over hierarchy-index.json, each hierarchy-metadata.json and the domain-model.md class diagrams, check it with map_format.py, and write the self-contained map page with build_map_page.py. Lists entities with no matching class and unreadable class-diagram lines as warnings. Use when the user wants the org model map built or refreshed after orgModel edits, wants to know which entities lack a domain-model class, or needs map data checked against the format.
+license: MIT
+metadata:
+  version: 2.4.0
+  last-updated: "2026-12-11"
+---
+
+# Org Model Map
+
+Turn the orgModel into the data the Org Model Map page reads: models and their levels, the box boundaries in each collaboration diagram, the business entities in them with properties from the domain model, and the relationships between those entities.
+
+## Inputs
+
+- `OrgDocument/orgModel/hierarchy-index.json` (index 1.1) and each process's `hierarchy-metadata.json` (schema 1.3), written by `hierarchy-management`. Model folders are named by number only, so every model's display name comes from the index, which takes it from the model's `main.md` heading (`# 02 - Order Handling Boundary` gives "Order Handling Boundary"). Refresh them first when the orgModel has changed:
+
+  ```bash
+  python3 .github/skills/hierarchy-management/scripts/build_metadata.py --index OrgDocument/orgModel
+  ```
+
+- The `domain-model.md` beside each model's `collaboration.md`. Its Mermaid `classDiagram` blocks supply properties, operations and relationships.
+
+## Outputs
+
+One JSON document in [map data format 2.0](references/map-data-format.md): `models`, `levels`, `boundaries`, `entities`, `relationships`, `sources` and `warnings`. Arrays are sorted, so rebuilding an unchanged orgModel gives the same content apart from `generated_at`.
+
+## Workflow
+
+### 1. Build
+
+```bash
+python3 .github/skills/org-model-map/scripts/build_map_data.py --out "<folder>/org-model-map-data.json"
+```
+
+| Option | Default | Meaning |
+|---|---|---|
+| `--orgmodel DIR` | `OrgDocument/orgModel` | orgModel folder |
+| `--repo-root DIR` | two levels above `--orgmodel` | Paths in the output are relative to it |
+| `--root-name NAME` | `Organisation` | Display name of the Level 0 model that holds every process |
+| `--out FILE` | print to stdout | File to write. It is not rewritten when only `generated_at` would change |
+| `--check` | off | Write nothing. Exit 1 when `--out` is missing or out of date |
+
+The builder validates its result and exits 1 if the result breaks the format, so an invalid file is never written.
+
+### 2. Read the warnings
+
+Each warning is printed to stderr as `WARNING ...` and kept in the document's `warnings`:
+
+| Warning | Meaning | What to do |
+|---|---|---|
+| `<entity>: no domain-model class named 'X' ...` | No class with the participant's alias in its model or any ancestor model. The entity is shown without properties | Add class `X` to the domain model, or set the node's `domain_class` in `hierarchy-metadata.json` to an existing class |
+| `<file>: could not read class-diagram line '...'` | A line in a `classDiagram` block is neither a class, member, relationship nor known Mermaid statement | Fix the line, or report it if it is valid Mermaid the parser does not know |
+| `<relationship>: several entities share a class ...` | Two entities in one process have the same class, so the relationship is repeated with `@n` ids | Usually intended; otherwise give one entity a different `domain_class` |
+| `<file>: listed in the index but missing` | The index is stale | Refresh the index (see Inputs) |
+
+### 3. Build the page
+
+```bash
+python3 .github/skills/org-model-map/scripts/build_map_page.py --out "<folder>/org-model-map.html"
+```
+
+Writes one self-contained HTML file (DD-008) with the map data embedded; it opens from disk with no server. It builds the data from `--orgmodel` (default `OrgDocument/orgModel`), or embeds an existing file with `--data FILE`. Invalid data is refused.
+
+The page is assembled from [assets/org-model-map.html](assets/org-model-map.html), [assets/map-scene.js](assets/map-scene.js) (level overview, focused-model view with rings per DD-011, model tree rows, entity, line and ghost-chip cards, cross-boundary highlighting, and class names and types in words; no DOM; tested with Node) and [assets/map-page.js](assets/map-page.js) (SVG rendering).
+
+### 4. Check a file
+
+```bash
+python3 .github/skills/org-model-map/scripts/map_format.py "<folder>/org-model-map-data.json"
+```
+
+It checks shape, references, sorting and every derived field (levels, back-references, `cross_boundary`, `cross_model`, `linked_models`).
+
+### 5. Gate
+
+```bash
+python3 .github/skills/edps-workflow-orchestrator/scripts/run_gate.py org-model-map \
+    --project "OrgDocument/projects/[NN] - [Project Name]"
+```
+
+The gate looks for an `org-model-map-data.json` under the project's `artifacts/`.
+
+## How orgModel Content Becomes Map Content
+
+| Map | orgModel |
+|---|---|
+| Model | The single *Organisation* model (Level 0); a process (`root_process`, Level 1); or a participant node with `status: "decomposed"` (node `level` + 2) |
+| Boundary | A `box ... end` block (`box_boundaries`) |
+| Entity | A participant node with `type: "entity"`; actors, boundaries and controls are not drawn |
+| Property, operation | Attributes and methods of the entity's class: `domain_class`, else the participant alias. Looked up in the entity's model's `domain-model.md`, then each ancestor's |
+| Relationship | A class-diagram relationship with an entity's class at one or both ends, in the same process. Arrows are normalised so the source is the pointing, specialised or whole end |
+
+Full field definitions, IDs and an example: [references/map-data-format.md](references/map-data-format.md).
+
+## Quality checks
+
+- `map_format.py` reports the file valid.
+- Every model, box boundary and entity in the metadata appears in the map data.
+- Every unmatched entity and unreadable line is in `warnings`, never dropped silently.
+
+## Integration
+
+**Upstream**: `hierarchy-management` (metadata and index), `orgmodel-update` and `documentation-automation` (they edit the diagrams and domain models it reads)
+
+**Downstream**: the Org Model Map page (PRJ-08), which embeds the document as `<script type="application/json" id="org-model-map-data">`

@@ -1,0 +1,363 @@
+{
+  "project_id": "PRJ-09",
+  "generated_at": "2026-12-11T00:00:00Z",
+  "estimation_methods": [
+    "PERT",
+    "complexity-points",
+    "risk-adjustment"
+  ],
+  "historical_data_used": false,
+  "total_project_estimate": {
+    "optimistic_days": 10.5,
+    "most_likely_days": 16.5,
+    "pessimistic_days": 31.5,
+    "expected_days": 19.08,
+    "standard_deviation": 1.32,
+    "interval_widening_factor": 1.5,
+    "confidence_interval_80": {
+      "min": 16.54,
+      "max": 21.62
+    },
+    "confidence_interval_95": {
+      "min": 15.19,
+      "max": 22.97
+    }
+  },
+  "estimation_factors": {
+    "team_experience": "intermediate",
+    "technology_familiarity": "familiar",
+    "project_complexity": "moderate",
+    "requirements_clarity": "moderate",
+    "integration_complexity": "moderate"
+  },
+  "task_estimates": [
+    {
+      "task_id": "T01",
+      "title": "Inventory Naming Dependencies",
+      "category": "research",
+      "pert_estimate": {
+        "optimistic_days": 1,
+        "most_likely_days": 1.5,
+        "pessimistic_days": 3,
+        "expected_days": 1.67,
+        "variance": 0.111
+      },
+      "risk_adjusted_days": 1.83,
+      "risk_multiplier": 1.1,
+      "complexity_factors": {
+        "technical_complexity": 2,
+        "business_logic_complexity": 2,
+        "integration_complexity": 2,
+        "uncertainty_factor": 4,
+        "total_story_points": 2.5
+      },
+      "risk_factors": [
+        {
+          "risk": "Folder names are used in more places than the first survey found",
+          "impact": "medium",
+          "probability": "medium",
+          "effort_multiplier": 1.1
+        }
+      ],
+      "historical_analogies": [],
+      "confidence_level": 63,
+      "rationale": "Systematic search of OrgDocument and 40-plus skills by several patterns, plus checking which metadata holds each piece of folder-name information.",
+      "estimation_notes": [
+        "No recorded actual effort from earlier projects; estimate made without historical data"
+      ]
+    },
+    {
+      "task_id": "T02",
+      "title": "Specify the Index-Only Naming Convention",
+      "category": "design",
+      "pert_estimate": {
+        "optimistic_days": 0.5,
+        "most_likely_days": 1,
+        "pessimistic_days": 1.5,
+        "expected_days": 1.0,
+        "variance": 0.028
+      },
+      "risk_adjusted_days": 1.0,
+      "risk_multiplier": 1.0,
+      "complexity_factors": {
+        "technical_complexity": 2,
+        "business_logic_complexity": 2,
+        "integration_complexity": 2,
+        "uncertainty_factor": 2,
+        "total_story_points": 2.0
+      },
+      "risk_factors": [],
+      "historical_analogies": [],
+      "confidence_level": 84,
+      "rationale": "One convention document; most choices are already made in DD-001 to DD-006, so this fixes details and closes the T01 gaps.",
+      "estimation_notes": [
+        "No recorded actual effort from earlier projects; estimate made without historical data"
+      ]
+    },
+    {
+      "task_id": "T03",
+      "title": "Update hierarchy-management for Index-Only Folders",
+      "category": "development",
+      "pert_estimate": {
+        "optimistic_days": 2,
+        "most_likely_days": 3,
+        "pessimistic_days": 6,
+        "expected_days": 3.33,
+        "variance": 0.444
+      },
+      "risk_adjusted_days": 3.5,
+      "risk_multiplier": 1.05,
+      "complexity_factors": {
+        "technical_complexity": 3,
+        "business_logic_complexity": 2,
+        "integration_complexity": 3,
+        "uncertainty_factor": 3,
+        "total_story_points": 2.75
+      },
+      "risk_factors": [
+        {
+          "risk": "Recognising folders by two digits clashes with other two-digit folders",
+          "impact": "low",
+          "probability": "medium",
+          "effort_multiplier": 1.05
+        }
+      ],
+      "historical_analogies": [],
+      "confidence_level": 71,
+      "rationale": "Core skill change: folder creation, build_metadata.py recognition, main.md heading and the generated index, with fixtures and tests.",
+      "estimation_notes": [
+        "No recorded actual effort from earlier projects; estimate made without historical data"
+      ]
+    },
+    {
+      "task_id": "T04",
+      "title": "Update Other Skills for the New Naming",
+      "category": "development",
+      "pert_estimate": {
+        "optimistic_days": 2,
+        "most_likely_days": 3,
+        "pessimistic_days": 6,
+        "expected_days": 3.33,
+        "variance": 0.444
+      },
+      "risk_adjusted_days": 3.5,
+      "risk_multiplier": 1.05,
+      "complexity_factors": {
+        "technical_complexity": 2,
+        "business_logic_complexity": 2,
+        "integration_complexity": 4,
+        "uncertainty_factor": 3,
+        "total_story_points": 2.75
+      },
+      "risk_factors": [
+        {
+          "risk": "org-model-map ids change and PRJ-08 pages need rework",
+          "impact": "medium",
+          "probability": "low",
+          "effort_multiplier": 1.05
+        }
+      ],
+      "historical_analogies": [],
+      "confidence_level": 71,
+      "rationale": "About ten skills, mostly documentation and examples, a few scripts and fixtures; each needs its tests and the suite run.",
+      "estimation_notes": [
+        "No recorded actual effort from earlier projects; estimate made without historical data"
+      ]
+    },
+    {
+      "task_id": "T05",
+      "title": "Add the Path-Length Check",
+      "category": "development",
+      "pert_estimate": {
+        "optimistic_days": 0.5,
+        "most_likely_days": 1,
+        "pessimistic_days": 1.5,
+        "expected_days": 1.0,
+        "variance": 0.028
+      },
+      "risk_adjusted_days": 1.0,
+      "risk_multiplier": 1.0,
+      "complexity_factors": {
+        "technical_complexity": 2,
+        "business_logic_complexity": 1,
+        "integration_complexity": 2,
+        "uncertainty_factor": 1,
+        "total_story_points": 1.5
+      },
+      "risk_factors": [],
+      "historical_analogies": [],
+      "confidence_level": 92,
+      "rationale": "One rule in hierarchy-validation plus two fixtures; the target is already fixed by DD-005.",
+      "estimation_notes": [
+        "No recorded actual effort from earlier projects; estimate made without historical data"
+      ]
+    },
+    {
+      "task_id": "T06",
+      "title": "Extend migration-tools to Convert Older Trees",
+      "category": "development",
+      "pert_estimate": {
+        "optimistic_days": 2,
+        "most_likely_days": 3,
+        "pessimistic_days": 6,
+        "expected_days": 3.33,
+        "variance": 0.444
+      },
+      "risk_adjusted_days": 3.83,
+      "risk_multiplier": 1.15,
+      "complexity_factors": {
+        "technical_complexity": 4,
+        "business_logic_complexity": 2,
+        "integration_complexity": 3,
+        "uncertainty_factor": 3,
+        "total_story_points": 3.0
+      },
+      "risk_factors": [
+        {
+          "risk": "Links in unusual forms are not rewritten correctly",
+          "impact": "medium",
+          "probability": "medium",
+          "effort_multiplier": 1.15
+        }
+      ],
+      "historical_analogies": [],
+      "confidence_level": 71,
+      "rationale": "The converter: rename plan, metadata folder fields, link rewriting, main.md headings and the index, with preview, apply, idempotency and no-loss tests.",
+      "estimation_notes": [
+        "No recorded actual effort from earlier projects; estimate made without historical data"
+      ]
+    },
+    {
+      "task_id": "T07",
+      "title": "Convert OrgDocument to the New Naming",
+      "category": "integration",
+      "pert_estimate": {
+        "optimistic_days": 1,
+        "most_likely_days": 1.5,
+        "pessimistic_days": 3,
+        "expected_days": 1.67,
+        "variance": 0.111
+      },
+      "risk_adjusted_days": 1.75,
+      "risk_multiplier": 1.05,
+      "complexity_factors": {
+        "technical_complexity": 2,
+        "business_logic_complexity": 2,
+        "integration_complexity": 3,
+        "uncertainty_factor": 2,
+        "total_story_points": 2.25
+      },
+      "risk_factors": [
+        {
+          "risk": "Name clashes and fixtures need case-by-case decisions",
+          "impact": "low",
+          "probability": "medium",
+          "effort_multiplier": 1.05
+        }
+      ],
+      "historical_analogies": [],
+      "confidence_level": 79,
+      "rationale": "Running the converter on the repository and reviewing its report; little model content exists yet (three processes, one sample sub-model).",
+      "estimation_notes": [
+        "No recorded actual effort from earlier projects; estimate made without historical data"
+      ]
+    },
+    {
+      "task_id": "T08",
+      "title": "End-to-End Validation",
+      "category": "testing",
+      "pert_estimate": {
+        "optimistic_days": 1,
+        "most_likely_days": 1.5,
+        "pessimistic_days": 3,
+        "expected_days": 1.67,
+        "variance": 0.111
+      },
+      "risk_adjusted_days": 1.67,
+      "risk_multiplier": 1.0,
+      "complexity_factors": {
+        "technical_complexity": 2,
+        "business_logic_complexity": 2,
+        "integration_complexity": 3,
+        "uncertainty_factor": 2,
+        "total_story_points": 2.25
+      },
+      "risk_factors": [],
+      "historical_analogies": [],
+      "confidence_level": 84,
+      "rationale": "Before-and-after comparison of tests, gates and PRJ-08 map pages against SC-001 to SC-007.",
+      "estimation_notes": [
+        "No recorded actual effort from earlier projects; estimate made without historical data"
+      ]
+    },
+    {
+      "task_id": "T09",
+      "title": "Write the Conversion Guide and Release Notes",
+      "category": "documentation",
+      "pert_estimate": {
+        "optimistic_days": 0.5,
+        "most_likely_days": 1,
+        "pessimistic_days": 1.5,
+        "expected_days": 1.0,
+        "variance": 0.028
+      },
+      "risk_adjusted_days": 1.0,
+      "risk_multiplier": 1.0,
+      "complexity_factors": {
+        "technical_complexity": 1,
+        "business_logic_complexity": 1,
+        "integration_complexity": 1,
+        "uncertainty_factor": 1,
+        "total_story_points": 1.0
+      },
+      "risk_factors": [],
+      "historical_analogies": [],
+      "confidence_level": 92,
+      "rationale": "Short guide and release notes; content comes from T02, T06 and the T04 checklist.",
+      "estimation_notes": [
+        "No recorded actual effort from earlier projects; estimate made without historical data"
+      ]
+    }
+  ],
+  "summary_statistics": {
+    "total_tasks": 9,
+    "tasks_by_category": {
+      "research": {
+        "count": 1,
+        "total_effort": 1.83
+      },
+      "design": {
+        "count": 1,
+        "total_effort": 1.0
+      },
+      "development": {
+        "count": 4,
+        "total_effort": 11.83
+      },
+      "integration": {
+        "count": 1,
+        "total_effort": 1.75
+      },
+      "testing": {
+        "count": 1,
+        "total_effort": 1.67
+      },
+      "documentation": {
+        "count": 1,
+        "total_effort": 1.0
+      }
+    },
+    "critical_path": [
+      "T01",
+      "T02",
+      "T03",
+      "T06",
+      "T07",
+      "T08",
+      "T09"
+    ],
+    "critical_path_effort": 14.58,
+    "critical_path_sd": 1.13,
+    "parallel_work_potential": 4.5
+  }
+}

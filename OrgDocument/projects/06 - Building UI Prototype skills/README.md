@@ -14,7 +14,7 @@ Build EDPS skills that generate UI prototypes from requirements, domain models, 
 - Plan: [project-plan.md](project-plan.md)
 - Tasks: [tasks/README.md](tasks/README.md)
 - Artifacts: [artifacts/main.md](artifacts/main.md)
-- Process model: [orgModel/02 - UI Prototype Skill Development Process](../../orgModel/02%20-%20UI%20Prototype%20Skill%20Development%20Process/main.md)
+- Process model: [orgModel/02 - UI Prototype Skill Development Process](../../orgModel/02/main.md)
 
 ## To Be Defined
 Stakeholders, target dates, success measures, and detailed requirements.

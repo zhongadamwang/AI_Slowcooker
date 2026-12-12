@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Org Model Map</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root {
+    --bg: #F5F7FF; --ink: #2B2F4A; --muted: #7A80A6; --accent: #FF6B8B; --edge: #8E9BFF; --panel: #FFFFFF;
+    font-family: ui-rounded, "SF Pro Rounded", "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink); }
+  body { display: grid; grid-template-rows: auto 1fr; }
+  header { display: flex; align-items: center; gap: 16px; padding: 12px 20px; }
+  header h1 { margin: 0; font-size: 20px; font-weight: 800; }
+  header .levels { margin-left: auto; display: flex; gap: 6px; }
+  header .levels button { border: 0; background: #E8EBFF; color: var(--ink); font: inherit; font-weight: 700; font-size: 13px;
+    padding: 6px 14px; border-radius: 999px; cursor: pointer; }
+  header .levels button.on { background: var(--edge); color: #fff; }
+  main { display: grid; grid-template-columns: 280px 1fr; gap: 14px; padding: 0 14px 14px; min-height: 0; }
+  .panel { background: var(--panel); border-radius: 20px; box-shadow: 0 4px 18px rgba(80, 90, 160, .08); min-height: 0; }
+  #tree { padding: 14px 10px; overflow: auto; }
+  #tree h2 { margin: 0 8px 10px; font-size: 12px; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); }
+  #tree ul { list-style: none; margin: 0; padding: 0; }
+  #tree .row { display: flex; align-items: center; gap: 6px; padding: 6px 8px; border-radius: 12px; cursor: pointer;
+    font-weight: 700; font-size: 14px; }
+  #tree .row:hover { background: #F0F2FF; }
+  #tree .row.on { background: #E3E7FF; box-shadow: inset 0 0 0 2px var(--edge); }
+  #tree .tw { width: 16px; flex: none; color: var(--muted); font-size: 15px; line-height: 1; cursor: pointer; text-align: center; }
+  #tree .lv { flex: none; font-size: 10px; font-weight: 800; color: #fff; background: var(--edge); border-radius: 6px; padding: 1px 5px; }
+  #tree .nm { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #tree .n { margin-left: auto; flex: none; font-size: 11px; color: var(--muted); font-weight: 600; }
+  #view { position: relative; overflow: hidden; }
+  #svg { width: 100%; height: 100%; display: block; user-select: none; }
+  .card { position: absolute; right: 16px; bottom: 16px; width: 290px; max-height: 60%; overflow: auto; background: #fff;
+    border-radius: 18px; box-shadow: 0 8px 30px rgba(70, 80, 150, .18); padding: 14px 16px; display: none; }
+  .card.show { display: block; }
+  .card .close { position: absolute; right: 10px; top: 8px; border: 0; background: none; font-size: 18px; color: var(--muted); cursor: pointer; }
+  .card .title { font-size: 17px; font-weight: 800; margin: 0 22px 2px 0; }
+  .card .sub { font-size: 12px; color: var(--muted); margin-bottom: 10px; }
+  .card h2 { margin: 10px 0 6px; font-size: 12px; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); }
+  .card table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .card td { padding: 4px 0; border-bottom: 1px solid #F0F1F8; }
+  .card td.t { color: var(--muted); text-align: right; font-size: 12px; }
+  .card .rel { font-size: 13px; margin: 3px 0; }
+  .card .empty { font-size: 13px; color: var(--muted); font-style: italic; }
+  .hint { position: absolute; left: 18px; bottom: 14px; font-size: 12px; color: var(--muted); }
+  .legend { position: absolute; left: 18px; top: 14px; font-size: 12px; color: var(--muted); }
+  .legend i { display: inline-block; vertical-align: middle; width: 22px; border-top: 2px solid #7A85B8; margin-right: 5px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Org Model Map</h1>
+  <nav class="levels" id="levels" aria-label="Levels"></nav>
+</header>
+<main>
+  <nav id="tree" class="panel" aria-label="Models"><h2>Models</h2><ul id="treeRoot"></ul></nav>
+  <section id="view" class="panel" aria-label="Relationship view">
+    <div class="legend"><i></i>relationship</div>
+    <svg id="svg" role="img" aria-label="Models, boundaries, entities and relationships"></svg>
+    <div class="hint" id="hint"></div>
+    <aside class="card" id="card" aria-live="polite"><button class="close" id="cardClose" aria-label="Close">×</button><div id="cardBody"></div></aside>
+  </section>
+</main>
+<script type="application/json" id="org-model-map-data">__MAP_DATA__</script>
+<script>
+/*__MAP_SCENE__*/
+</script>
+<script>
+/*__MAP_PAGE__*/
+</script>
+</body>
+</html>

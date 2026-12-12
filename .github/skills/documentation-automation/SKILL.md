@@ -1,6 +1,10 @@
 ---
 name: documentation-automation
 description: Automate generation of process documentation at each hierarchy level following organizational standards. Auto-generates main.md (with hierarchy navigation and breadcrumb), process.md (level-appropriate activity diagram and description), collaboration.md (EDPS-compliant sequencing with box boundaries and participant stereotypes), and domain-model.md (entities scoped to the boundary). Use when a new process folder has been created (e.g., after hierarchy-management decomposition), when existing docs need to be regenerated from collaboration.md, or when a user asks to "document a process", "generate docs", "regenerate documentation", or "fill in the templates" for a hierarchy level.
+license: MIT
+metadata:
+  version: 1.1.0
+  last-updated: "2026-11-16"
 ---
 
 # Documentation Automation
@@ -17,7 +21,7 @@ Generate `main.md`, `process.md`, `collaboration.md`, and `domain-model.md` for 
 
 **Primary input**: `[process-folder]/collaboration.md` (participant list, stereotypes, and message flows).
 
-**Operates at**: Each individual EDPS hierarchy node folder (e.g., `orgModel/.../01-OrderServiceBoundary/`). Generates per-node process documentation.
+**Operates at**: Each individual EDPS hierarchy node folder (e.g., `orgModel/01/02/`; model folders are named by number only). Generates per-node process documentation.
 
 ### Relative to `orgmodel-update`
 
@@ -28,7 +32,7 @@ Generate `main.md`, `process.md`, `collaboration.md`, and `domain-model.md` for 
 
 **Ordering rule**: Within a single process:
 - `documentation-automation` always runs **after** `hierarchy-management` decomposition.
-- `orgmodel-update` runs from project analysis outputs. If both skills target the same folder, **`documentation-automation` takes precedence** for the four shared files. `orgmodel-update` detects this via `hierarchy-metadata.json` and writes to `pending-orgmodel-updates.md` instead of overwriting.
+- `orgmodel-update` runs from project analysis outputs. If both skills target the same folder, **`documentation-automation` takes precedence** for the four shared files. `orgmodel-update` detects this (a boundary folder, or a decomposition recorded in `hierarchy-metadata.json`) and writes to `pending-orgmodel-updates.md` instead of overwriting.
 - `documentation-automation` does **not** generate `vocabulary.md` or `test-case-list.md`; those are owned by `orgmodel-update`.
 
 ## Inputs
@@ -51,17 +55,17 @@ Four files written or overwritten in `[process-folder]/`:
 
 ## Workflow
 
+Apply the shared [Mermaid generation rules](../diagram-generatecollaboration/SKILL.md#3-mermaid-generation-rules) to every Mermaid block written in Steps 4–6, including diagrams annotated in place.
+
 ### 1. Determine Hierarchy Level and Process Name
 
-1. If `hierarchy-metadata.json` exists, read `level` and `process_name` from the current node entry.
-2. Otherwise, count the number of `[NN]-[Name]Boundary/` ancestor folders from the root:
-   - 0 ancestors = Level 0
-   - 1 ancestor = Level 1, etc.
-3. Derive the process name from the folder name: strip the ordinal prefix and `Boundary` suffix, then insert spaces at PascalCase boundaries.
-   - `01-OrderServiceBoundary` → `Order Service`
-   - `02-ValidationEngineBoundary` → `Validation Engine`
-   - Acronym rule: treat a run of consecutive uppercase letters as a single word unit (insert space only before the run, not between letters). Example: `03-EDPSSkillNavigatorBoundary` → `EDPS Skill Navigator`.
-4. Identify parent process name: the folder name one level up (applying the same stripping rule), or `[Root Process]` for Level 0.
+1. If the process root has `hierarchy-metadata.json`: at the root, use `root_process.name` and Level 0; in a boundary folder, find the node whose `folder` is this folder's path and use its `label` as the process name and its `level` + 1 as the level.
+2. Otherwise, count the numbered (`[NN]`) folders between the process root and this folder:
+   - 0 = Level 0 (the process folder itself)
+   - 1 = Level 1, etc.
+3. Take the process name from the folder's `main.md` first heading, `# [NN] - [Name]`, without the number (a stub's heading has this form; see `hierarchy-management`'s [stub files](../hierarchy-management/references/stub-files.md)). With no heading, use the decomposed participant's label from the parent's `%% Decomposition:` comment and diagram, plus ` Boundary`. **Never derive a name from a folder name**: folders are named by number only ([folder naming](../hierarchy-management/references/folder-naming.md)).
+4. Identify the parent process name the same way from the parent folder's `main.md`, or `[Root Process]` for Level 0.
+5. Keep the `# [NN] - [Name]` heading when you replace the `main.md` stub, so the folder stays findable by name. After writing, run `hierarchy-management`'s build (`build_metadata.py [process-folder]`) to refresh `hierarchy-index.md`.
 
 ### 2. Extract Participant Inventory from `collaboration.md`
 
@@ -114,7 +118,7 @@ Because `main.md` is also the directory index for this process folder, its Overv
 
 ## Navigation
 
-**Breadcrumb**: [build from root per breadcrumb rules in hierarchy-management §4 Breadcrumb Construction Rules]
+**Breadcrumb**: [build from root per the Breadcrumb Construction Rules in hierarchy-management's references/navigation.md]
 
 **Parent Process**: [[ParentProcessName]](../main.md)  <!-- omit for Level 0 -->
 
@@ -210,12 +214,12 @@ flowchart TD
 If `collaboration.md` does not yet exist (new sub-folder without a diagram), synthesize one from parent context:
 
 1. Identify the parent participant that was decomposed (the one whose `status` → `decomposed` in parent's `hierarchy-metadata.json`).
-2. Apply the **Level N+1 collaboration diagram template** from `hierarchy-management` §3 as the starting point.
+2. Apply the Level N+1 collaboration diagram template in [references/collaboration-template.md](references/collaboration-template.md) as the starting point.
 3. Apply EDPS validation rules (VR-1, VR-2, VR-3) before writing.
 
 If `collaboration.md` already exists, validate and annotate:
 
-1. Add missing `@{ "type": "..." }` annotations for any participant lacking a stereotype (infer from hierarchy-management §Participant Stereotype Inference).
+1. Add any participant missing from the diagram's `%% Stereotypes:` comment, inferring its type with the rules in `diagram-generatecollaboration`'s `references/stereotype-classification.md`. Declare participants as `participant [Alias] as "[Label]"`; never use the `@{ "type": ... }` form, which most Mermaid renderers reject.
 2. Add `%% BOUNDARY SUMMARY` comment block at the top of each `sequenceDiagram` block if absent:
    ```
    %% [B-N] [BoxName]
@@ -223,7 +227,7 @@ If `collaboration.md` already exists, validate and annotate:
    %%         Decomposable: [control aliases]
    %%         External actor: [actor alias]
    ```
-3. Ensure every `box` block uses the `box rgb(...) [Name]` syntax with level-appropriate color:
+3. Ensure every `box` block uses the `box rgb(...) "[Name]"` syntax (quoted label) with level-appropriate color:
    - Level 1: `rgb(235, 245, 255)` (light blue)
    - Level 2: `rgb(235, 255, 240)` (light green)
    - Level 3: `rgb(255, 248, 225)` (light amber)
@@ -261,9 +265,20 @@ classDiagram
 ```
 
 **Class diagram inference rules:**
-- Each participant record → one `class [Alias]:::[type]` block.
-- Infer 2–3 attributes from message labels (e.g., a message "Submit Order" → `order_id: String`, `submit()`).
+- Each participant record → one `class [PascalCaseAlias]:::[type]` block. Reuse that name in class diagram relationships without renaming the collaboration participant.
+- Infer PascalCase properties and methods from message labels (e.g., "Submit Order" → `OrderId: String`, `SubmitOrder()`).
 - Infer relationships from directional message arrows: `->>` becomes `-->` association; `-->>` becomes `..>` dependency.
+
+### 7. Refresh `hierarchy-metadata.json`
+
+After writing or annotating any `collaboration.md`, run `hierarchy-management`'s build/refresh operation on the process root so the metadata records the participants, stereotypes and boxes just written (PRJ-08 gap G-03):
+
+```bash
+python3 .github/skills/hierarchy-management/scripts/build_metadata.py "[process-folder]"
+python3 .github/skills/hierarchy-management/scripts/build_metadata.py --index OrgDocument/orgModel
+```
+
+`[process-folder]` is the process root (the folder under `OrgDocument/orgModel/`), not the boundary folder. Report any warnings it prints, for example a boundary folder it cannot link to a participant.
 
 ---
 
@@ -298,7 +313,7 @@ To override the default templates for an organization:
 |-------|-------------|
 | `hierarchy-management` | Creates folder structure and hierarchy-metadata.json; documentation-automation populates file content |
 | `diagram-generatecollaboration` | Validates EDPS boundary rules used in Step 5; apply its stereotype classification rules when adding annotations |
-| `orgmodel-update` | **Downstream / lower precedence for shared files**. Consumes completed per-node docs to update root-level OrgModel analysis. Must be run after `documentation-automation` completes for hierarchy-managed folders. When `hierarchy-metadata.json` is present, `orgmodel-update` defers to this skill for `main.md`, `process.md`, `collaboration.md`, `domain-model.md` and writes proposed changes to `pending-orgmodel-updates.md` instead. See `orgmodel-update/SKILL.md §Scope and Pipeline Position` for details. |
+| `orgmodel-update` | **Downstream / lower precedence for shared files**. Consumes completed per-node docs to update root-level OrgModel analysis. Must be run after `documentation-automation` completes for hierarchy-managed folders. When the folder is hierarchy-managed (a boundary folder, or a decomposition recorded in `hierarchy-metadata.json`), `orgmodel-update` defers to this skill for `main.md`, `process.md`, `collaboration.md`, `domain-model.md` and writes proposed changes to `pending-orgmodel-updates.md` instead. See `orgmodel-update/SKILL.md §Scope and Pipeline Position` for details. |
 
 ---
 
@@ -312,6 +327,7 @@ After generating all files, confirm:
 - [ ] `process.md` flowchart entry/terminal nodes match collaboration.md first/last messages
 - [ ] `collaboration.md` every participant has a stereotype listed in the `%% Stereotypes:` comment
 - [ ] `domain-model.md` class count equals participant count in collaboration.md
+- [ ] Class names, properties, and methods use PascalCase
 - [ ] VR-1 and VR-2 status in `main.md` correctly reflects collaboration.md structure
 - [ ] Every Mermaid block in `process.md`, `collaboration.md`, and `domain-model.md` parses and renders with the target renderer
-- [ ] Mermaid labels and text contain no literal semicolons (`;`) that could be interpreted as statement separators; rephrase with commas/conjunctions or split into separate statements
+- [ ] Literal semicolons in Mermaid labels, messages, and notes are encoded as `#59;`

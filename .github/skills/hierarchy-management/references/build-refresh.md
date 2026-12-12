@@ -1,0 +1,64 @@
+# Build/Refresh Operation (`--op refresh`)
+
+`scripts/build_metadata.py` builds `hierarchy-metadata.json` (schema 1.3) and `hierarchy-index.md` for an orgModel process folder from what is actually in the folder, or refreshes existing files. It works for processes that were never decomposed, and it is safe to run after any orgModel edit. Folder names follow [folder-naming.md](folder-naming.md): process and sub-model folders are named by their two-digit number only.
+
+```bash
+python3 .github/skills/hierarchy-management/scripts/build_metadata.py OrgDocument/orgModel/01
+python3 .github/skills/hierarchy-management/scripts/build_metadata.py OrgDocument/orgModel/*/            # every process
+python3 .github/skills/hierarchy-management/scripts/build_metadata.py --check OrgDocument/orgModel/*/    # exit 1 if any file is missing or stale
+python3 .github/skills/hierarchy-management/scripts/build_metadata.py --index OrgDocument/orgModel        # every process, plus the orgModel index
+```
+
+`--index ORGMODEL_FOLDER` refreshes every process folder in it, then writes `ORGMODEL_FOLDER/hierarchy-index.json` and `ORGMODEL_FOLDER/hierarchy-index.md`.
+- `hierarchy-index.json` (index version 1.1) lists each process (`folder`, `name`, `metadata` path, `schema_version`, `total_nodes`, `last_updated`, and `models`: each sub-model's number `path` from the orgModel folder, `level` and `name`, the name taken from its `main.md` heading or, without one, the participant label) and, under `skipped`, any non-empty folder without a `collaboration.md` or whose name is not two digits. Completely empty folders are left out, because git does not track them and listing them would make the index differ between machines. Readers such as the Org Model Map start from this index and take every model's name from it.
+- `hierarchy-index.md` is for people: one row per model in every process, with its number path (`01/02`), level (organisation 0, process 1) and name.
+
+With `--check`, both index files are compared too.
+
+Each folder gets one status line: `CREATED`, `UPDATED`, `UNCHANGED`, `MISSING` or `STALE` (with `--check`), `INVALID`, `OLD-NAMING`, or `SKIP` (no `collaboration.md`), followed by any warnings or errors.
+
+**Old folder names.** If the process folder is named `[NN] - [Name]`, or any folder in it is named `[NN]-[Name]Boundary`, the result is `OLD-NAMING`: the folders are listed, nothing is written, and the exit code is 1. `--index` likewise writes neither index file while any process folder uses the old name. Convert the tree with `migration-tools` first; building it would lose the sub-models the builder no longer recognises.
+
+## What it reads
+
+| Source | Gives |
+|---|---|
+| Every ```` ```mermaid ```` block that starts with `sequenceDiagram` in the process's `collaboration.md` | Level 0 participants, their boxes and messages. Flowcharts and class diagrams are ignored |
+| The same in each sub-model folder's `collaboration.md` (a direct sub-folder named `^\d{2}$`), recursively | Participants of each submodel, one level deeper. Other folders such as `test-cases` are ignored |
+| The process's `main.md` first heading, `# [NN] - [Name]` | `root_process.name` and `.id`, only when the existing file has no name |
+| Each sub-model's `main.md` first heading | The model name shown in `hierarchy-index.md` (the participant label when there is no heading) |
+| `%% Stereotypes: A=actor \| B=boundary, C=control` comment, the `@{ "type": ..., "label": ... }` form, or the `actor` keyword | Participant `type` |
+| `participant Alias as "Label"`, or the `label` in `@{...}` | `label` (the alias when no label is given) |
+| `box [colour] [label] ... end` | `box_boundary` and `box_boundaries`. The colour may be `rgb()`/`rgba()`/`hsl()`, `#hex` or a CSS colour name; the label may be quoted. An `end` that closes a `loop`/`alt`/`opt`/`par`/`critical`/`break`/`rect` block does not close the box |
+| Message lines (`A->>B: ...` and the other arrow forms) | `complexity_metrics.interaction_count` and `total_interactions_by_level` |
+
+## Rules
+
+1. **Several diagrams in one file form one model.** Participants with the same alias are merged into one node. If their label, type or box differs, the first declaration wins and a warning is printed.
+2. **Re-declared participants are not duplicated.** A participant in a child diagram whose alias is already a node in a model above it (the decomposed control shown as an external actor, or a shared actor) is skipped, so each participant appears once, at the highest level where it is declared.
+3. **Other id clashes are qualified.** If a child diagram uses an alias that already names a node in another branch, its node key becomes `ParentId.Alias` and a warning is printed.
+4. **Linking a sub-model folder to its participant.** The builder tries, in order:
+   1. `%% Decomposition: <participant> → <NN>/collaboration.md` in the parent diagram, which the decompose operation writes and which every sub-model should have;
+   2. the `Decomposed:` line for that folder in the parent folder's `folder-creation.log`;
+   3. the node that already had this `folder` in the existing file.
+
+   The folder name is never used to guess the participant. A folder that matches none of these is reported with the comment to add, and left out.
+5. **Process name.** `root_process.name` and `.id` are kept once written. For a new file the name comes from the process `main.md` heading; if there is no heading either, the result is `INVALID` and nothing is written. The folder name is never used as a name.
+6. **Status.** A linked participant becomes `decomposed`, with `folder`, `decomposition_link` and `children` set. Other control participants become `available`, and all other types become `leaf`.
+7. **Missing stereotype.** A participant with no stereotype is typed `control`, the documented default, with a warning. A participant labelled `To be defined` (the template placeholder) is skipped.
+8. **No depth limit.** Sub-models are read at any depth; nothing warns about depth.
+9. **Fields kept on refresh.** `generated_at`, `root_process.id` and `.name`, `complexity_thresholds`, `performance_baseline`, any other top-level field, `domain_class` on entity nodes, and any node field the builder does not own. Everything else is rebuilt from the orgModel.
+10. **Idempotent.** If the rebuilt content equals the file apart from timestamps, and `hierarchy-index.md` is current, nothing is rewritten. Otherwise `last_updated` is set to the current time and the changed files are written.
+11. **Validated before writing.** The result must pass `metadata_schema.validate`. If it does not, the file is not written and the errors are printed.
+
+## When to run it
+
+- Once per process to create the file.
+- After any edit to a `collaboration.md` or a model `main.md` heading in the process, or after adding or removing a sub-model folder. `orgmodel-update` and `documentation-automation` should run it after they change a collaboration diagram.
+- In CI or before a release, `--check` shows whether any file is out of date.
+
+## Limits
+
+- Sub-folders' scoped copies of `hierarchy-metadata.json` are not written or read; only the process root's file is.
+- Types come from the explicit annotations above. The naming-based inference in `diagram-generatecollaboration` is not applied.
+- `complexity_metrics.nesting_depth` is 1 when the participant's diagram has any box, and 0 otherwise, because Mermaid does not nest boxes.

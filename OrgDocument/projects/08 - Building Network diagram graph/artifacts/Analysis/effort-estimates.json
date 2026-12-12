@@ -1,0 +1,572 @@
+{
+  "project_id": "PRJ-08",
+  "generated_at": "2026-12-10T00:00:00Z",
+  "estimation_methods": [
+    "PERT",
+    "complexity-points",
+    "risk-adjustment"
+  ],
+  "historical_data_used": false,
+  "total_project_estimate": {
+    "optimistic_days": 25.75,
+    "most_likely_days": 36.5,
+    "pessimistic_days": 72.5,
+    "expected_days": 43.38,
+    "standard_deviation": 2.13,
+    "interval_widening_factor": 1.5,
+    "confidence_interval_80": {
+      "min": 39.28,
+      "max": 47.48
+    },
+    "confidence_interval_95": {
+      "min": 37.11,
+      "max": 49.65
+    }
+  },
+  "estimation_factors": {
+    "team_experience": "intermediate",
+    "technology_familiarity": "familiar",
+    "project_complexity": "moderate",
+    "requirements_clarity": "moderate",
+    "integration_complexity": "moderate"
+  },
+  "task_estimates": [
+    {
+      "task_id": "T01",
+      "title": "Resolve Remaining Open Questions",
+      "category": "research",
+      "pert_estimate": {
+        "optimistic_days": 0.75,
+        "most_likely_days": 1,
+        "pessimistic_days": 2,
+        "expected_days": 1.12,
+        "variance": 0.043
+      },
+      "risk_adjusted_days": 1.12,
+      "risk_multiplier": 1.0,
+      "complexity_factors": {
+        "technical_complexity": 1,
+        "business_logic_complexity": 3,
+        "integration_complexity": 1,
+        "uncertainty_factor": 4,
+        "total_story_points": 2.25
+      },
+      "risk_factors": [],
+      "historical_analogies": [],
+      "confidence_level": 68,
+      "rationale": "Decision work with the project owner: four open questions plus the delivery form. Most time goes to agreeing simple checks for the quality goals.",
+      "estimation_notes": [
+        "No recorded actual effort from earlier projects; estimate made without historical data"
+      ]
+    },
+    {
+      "task_id": "T02",
+      "title": "Extend hierarchy-metadata.json Schema (v1.3)",
+      "category": "design",
+      "pert_estimate": {
+        "optimistic_days": 0.5,
+        "most_likely_days": 1,
+        "pessimistic_days": 1.5,
+        "expected_days": 1.0,
+        "variance": 0.028
+      },
+      "risk_adjusted_days": 1.0,
+      "risk_multiplier": 1.0,
+      "complexity_factors": {
+        "technical_complexity": 2,
+        "business_logic_complexity": 2,
+        "integration_complexity": 3,
+        "uncertainty_factor": 2,
+        "total_story_points": 2.25
+      },
+      "risk_factors": [],
+      "historical_analogies": [],
+      "confidence_level": 84,
+      "rationale": "A documentation change to one schema reference plus a compatibility fixture; the fields are already identified in the gap analysis.",
+      "estimation_notes": [
+        "No recorded actual effort from earlier projects; estimate made without historical data"
+      ]
+    },
+    {
+      "task_id": "T03",
+      "title": "Add Build/Refresh Operation to hierarchy-management",
+      "category": "development",
+      "pert_estimate": {
+        "optimistic_days": 3,
+        "most_likely_days": 4,
+        "pessimistic_days": 8,
+        "expected_days": 4.5,
+        "variance": 0.694
+      },
+      "risk_adjusted_days": 5.17,
+      "risk_multiplier": 1.15,
+      "complexity_factors": {
+        "technical_complexity": 4,
+        "business_logic_complexity": 3,
+        "integration_complexity": 4,
+        "uncertainty_factor": 3,
+        "total_story_points": 3.5
+      },
+      "risk_factors": [
+        {
+          "risk": "Parsing Mermaid box blocks and participants from Markdown is fragile",
+          "impact": "medium",
+          "probability": "medium",
+          "effort_multiplier": 1.15
+        }
+      ],
+      "historical_analogies": [],
+      "confidence_level": 71,
+      "rationale": "The largest skill change: a new script that reads every collaboration.md and sub-folder, writes schema 1.3, and is idempotent, with fixtures and tests.",
+      "estimation_notes": [
+        "No recorded actual effort from earlier projects; estimate made without historical data"
+      ]
+    },
+    {
+      "task_id": "T04",
+      "title": "Update Related Skills for Schema 1.3",
+      "category": "integration",
+      "pert_estimate": {
+        "optimistic_days": 2,
+        "most_likely_days": 3,
+        "pessimistic_days": 6,
+        "expected_days": 3.33,
+        "variance": 0.444
+      },
+      "risk_adjusted_days": 3.33,
+      "risk_multiplier": 1.0,
+      "complexity_factors": {
+        "technical_complexity": 3,
+        "business_logic_complexity": 2,
+        "integration_complexity": 4,
+        "uncertainty_factor": 3,
+        "total_story_points": 3.0
+      },
+      "risk_factors": [],
+      "historical_analogies": [],
+      "confidence_level": 76,
+      "rationale": "Four to five skills touched, mostly small edits, but each needs its tests and the integration-testing run.",
+      "estimation_notes": [
+        "No recorded actual effort from earlier projects; estimate made without historical data"
+      ]
+    },
+    {
+      "task_id": "T05",
+      "title": "Generate Metadata for Existing orgModel Processes",
+      "category": "integration",
+      "pert_estimate": {
+        "optimistic_days": 1.5,
+        "most_likely_days": 2,
+        "pessimistic_days": 4,
+        "expected_days": 2.25,
+        "variance": 0.174
+      },
+      "risk_adjusted_days": 2.48,
+      "risk_multiplier": 1.1,
+      "complexity_factors": {
+        "technical_complexity": 2,
+        "business_logic_complexity": 3,
+        "integration_complexity": 3,
+        "uncertainty_factor": 3,
+        "total_story_points": 2.75
+      },
+      "risk_factors": [
+        {
+          "risk": "Existing diagrams and domain models disagree on entity names",
+          "impact": "medium",
+          "probability": "medium",
+          "effort_multiplier": 1.1
+        }
+      ],
+      "historical_analogies": [],
+      "confidence_level": 71,
+      "rationale": "Running the operation is quick; reviewing the entity-to-class mismatches across three processes and deciding each one takes most of the time.",
+      "estimation_notes": [
+        "No recorded actual effort from earlier projects; estimate made without historical data"
+      ]
+    },
+    {
+      "task_id": "T06",
+      "title": "Design the Map Data Format",
+      "category": "design",
+      "pert_estimate": {
+        "optimistic_days": 1,
+        "most_likely_days": 1.5,
+        "pessimistic_days": 3,
+        "expected_days": 1.67,
+        "variance": 0.111
+      },
+      "risk_adjusted_days": 1.67,
+      "risk_multiplier": 1.0,
+      "complexity_factors": {
+        "technical_complexity": 2,
+        "business_logic_complexity": 3,
+        "integration_complexity": 2,
+        "uncertainty_factor": 3,
+        "total_story_points": 2.5
+      },
+      "risk_factors": [],
+      "historical_analogies": [],
+      "confidence_level": 76,
+      "rationale": "One specification with a field table and an example; depends on T01's answer on related models.",
+      "estimation_notes": [
+        "No recorded actual effort from earlier projects; estimate made without historical data"
+      ]
+    },
+    {
+      "task_id": "T07",
+      "title": "Build the Map Data Builder",
+      "category": "development",
+      "pert_estimate": {
+        "optimistic_days": 2,
+        "most_likely_days": 3,
+        "pessimistic_days": 6,
+        "expected_days": 3.33,
+        "variance": 0.444
+      },
+      "risk_adjusted_days": 3.33,
+      "risk_multiplier": 1.0,
+      "complexity_factors": {
+        "technical_complexity": 3,
+        "business_logic_complexity": 2,
+        "integration_complexity": 3,
+        "uncertainty_factor": 3,
+        "total_story_points": 2.75
+      },
+      "risk_factors": [],
+      "historical_analogies": [],
+      "confidence_level": 76,
+      "rationale": "A builder that joins metadata with parsed class diagrams, plus validation and tests across all domain-model.md files.",
+      "estimation_notes": [
+        "No recorded actual effort from earlier projects; estimate made without historical data"
+      ]
+    },
+    {
+      "task_id": "T08",
+      "title": "Design the Map Interaction and Look",
+      "category": "design",
+      "pert_estimate": {
+        "optimistic_days": 2,
+        "most_likely_days": 3,
+        "pessimistic_days": 6,
+        "expected_days": 3.33,
+        "variance": 0.444
+      },
+      "risk_adjusted_days": 4.0,
+      "risk_multiplier": 1.2,
+      "complexity_factors": {
+        "technical_complexity": 3,
+        "business_logic_complexity": 3,
+        "integration_complexity": 1,
+        "uncertainty_factor": 4,
+        "total_story_points": 2.75
+      },
+      "risk_factors": [
+        {
+          "risk": "Game-like feel is subjective and may need more than one mockup round",
+          "impact": "medium",
+          "probability": "medium",
+          "effort_multiplier": 1.2
+        }
+      ],
+      "historical_analogies": [],
+      "confidence_level": 63,
+      "rationale": "Layout and behaviour design plus a clickable mockup and one walkthrough with feedback.",
+      "estimation_notes": [
+        "No recorded actual effort from earlier projects; estimate made without historical data"
+      ]
+    },
+    {
+      "task_id": "T09",
+      "title": "Build Page Shell and Hierarchy View",
+      "category": "development",
+      "pert_estimate": {
+        "optimistic_days": 1.5,
+        "most_likely_days": 2,
+        "pessimistic_days": 4,
+        "expected_days": 2.25,
+        "variance": 0.174
+      },
+      "risk_adjusted_days": 2.25,
+      "risk_multiplier": 1.0,
+      "complexity_factors": {
+        "technical_complexity": 3,
+        "business_logic_complexity": 2,
+        "integration_complexity": 2,
+        "uncertainty_factor": 2,
+        "total_story_points": 2.25
+      },
+      "risk_factors": [],
+      "historical_analogies": [],
+      "confidence_level": 84,
+      "rationale": "Page shell, data loading and a level-grouped tree with selection.",
+      "estimation_notes": [
+        "No recorded actual effort from earlier projects; estimate made without historical data"
+      ]
+    },
+    {
+      "task_id": "T10",
+      "title": "Build the Relationship View",
+      "category": "development",
+      "pert_estimate": {
+        "optimistic_days": 3,
+        "most_likely_days": 4,
+        "pessimistic_days": 8,
+        "expected_days": 4.5,
+        "variance": 0.694
+      },
+      "risk_adjusted_days": 4.95,
+      "risk_multiplier": 1.1,
+      "complexity_factors": {
+        "technical_complexity": 4,
+        "business_logic_complexity": 3,
+        "integration_complexity": 2,
+        "uncertainty_factor": 3,
+        "total_story_points": 3.0
+      },
+      "risk_factors": [
+        {
+          "risk": "Laying out nested boundaries, bubbles and crossing lines readably",
+          "impact": "medium",
+          "probability": "medium",
+          "effort_multiplier": 1.1
+        }
+      ],
+      "historical_analogies": [],
+      "confidence_level": 71,
+      "rationale": "The hardest rendering task: nested shapes, entities inside boxes and lines across them, tested on the largest diagram.",
+      "estimation_notes": [
+        "No recorded actual effort from earlier projects; estimate made without historical data"
+      ]
+    },
+    {
+      "task_id": "T11",
+      "title": "Build Focus and Exploration",
+      "category": "development",
+      "pert_estimate": {
+        "optimistic_days": 2.5,
+        "most_likely_days": 3.5,
+        "pessimistic_days": 7,
+        "expected_days": 3.92,
+        "variance": 0.562
+      },
+      "risk_adjusted_days": 4.11,
+      "risk_multiplier": 1.05,
+      "complexity_factors": {
+        "technical_complexity": 4,
+        "business_logic_complexity": 3,
+        "integration_complexity": 2,
+        "uncertainty_factor": 3,
+        "total_story_points": 3.0
+      },
+      "risk_factors": [
+        {
+          "risk": "Meaning of related models (OQ-3) changes the shrink behaviour",
+          "impact": "medium",
+          "probability": "low",
+          "effort_multiplier": 1.05
+        }
+      ],
+      "historical_analogies": [],
+      "confidence_level": 71,
+      "rationale": "Animated focus with context kept visible and selection shared between views.",
+      "estimation_notes": [
+        "No recorded actual effort from earlier projects; estimate made without historical data"
+      ]
+    },
+    {
+      "task_id": "T12",
+      "title": "Build Entity Properties and Cross-Boundary Highlighting",
+      "category": "development",
+      "pert_estimate": {
+        "optimistic_days": 1.5,
+        "most_likely_days": 2,
+        "pessimistic_days": 4,
+        "expected_days": 2.25,
+        "variance": 0.174
+      },
+      "risk_adjusted_days": 2.25,
+      "risk_multiplier": 1.0,
+      "complexity_factors": {
+        "technical_complexity": 3,
+        "business_logic_complexity": 2,
+        "integration_complexity": 2,
+        "uncertainty_factor": 2,
+        "total_story_points": 2.25
+      },
+      "risk_factors": [],
+      "historical_analogies": [],
+      "confidence_level": 84,
+      "rationale": "Properties panel and line hit-testing with boundary highlighting; builds on T11's selection model.",
+      "estimation_notes": [
+        "No recorded actual effort from earlier projects; estimate made without historical data"
+      ]
+    },
+    {
+      "task_id": "T13",
+      "title": "Polish the Game-like Feel and Ease of Use",
+      "category": "design",
+      "pert_estimate": {
+        "optimistic_days": 1.5,
+        "most_likely_days": 2,
+        "pessimistic_days": 4.5,
+        "expected_days": 2.33,
+        "variance": 0.25
+      },
+      "risk_adjusted_days": 2.8,
+      "risk_multiplier": 1.2,
+      "complexity_factors": {
+        "technical_complexity": 3,
+        "business_logic_complexity": 2,
+        "integration_complexity": 1,
+        "uncertainty_factor": 4,
+        "total_story_points": 2.5
+      },
+      "risk_factors": [
+        {
+          "risk": "Polish expands beyond the agreed effects",
+          "impact": "medium",
+          "probability": "medium",
+          "effort_multiplier": 1.2
+        }
+      ],
+      "historical_analogies": [],
+      "confidence_level": 63,
+      "rationale": "Transitions and visual feedback limited to the effects listed in T08, checked against T01's agreed checks.",
+      "estimation_notes": [
+        "No recorded actual effort from earlier projects; estimate made without historical data"
+      ]
+    },
+    {
+      "task_id": "T14",
+      "title": "Make Map Updates Routine",
+      "category": "deployment",
+      "pert_estimate": {
+        "optimistic_days": 1,
+        "most_likely_days": 1.5,
+        "pessimistic_days": 3,
+        "expected_days": 1.67,
+        "variance": 0.111
+      },
+      "risk_adjusted_days": 1.67,
+      "risk_multiplier": 1.0,
+      "complexity_factors": {
+        "technical_complexity": 2,
+        "business_logic_complexity": 2,
+        "integration_complexity": 3,
+        "uncertainty_factor": 2,
+        "total_story_points": 2.25
+      },
+      "risk_factors": [],
+      "historical_analogies": [],
+      "confidence_level": 84,
+      "rationale": "Chaining refresh, builder and page update into one documented step, demonstrated end to end.",
+      "estimation_notes": [
+        "No recorded actual effort from earlier projects; estimate made without historical data"
+      ]
+    },
+    {
+      "task_id": "T15",
+      "title": "End-to-End Validation",
+      "category": "testing",
+      "pert_estimate": {
+        "optimistic_days": 1.5,
+        "most_likely_days": 2,
+        "pessimistic_days": 4,
+        "expected_days": 2.25,
+        "variance": 0.174
+      },
+      "risk_adjusted_days": 2.25,
+      "risk_multiplier": 1.0,
+      "complexity_factors": {
+        "technical_complexity": 2,
+        "business_logic_complexity": 3,
+        "integration_complexity": 2,
+        "uncertainty_factor": 2,
+        "total_story_points": 2.25
+      },
+      "risk_factors": [],
+      "historical_analogies": [],
+      "confidence_level": 84,
+      "rationale": "Checking eight success criteria and tracing 21 requirements with evidence.",
+      "estimation_notes": [
+        "No recorded actual effort from earlier projects; estimate made without historical data"
+      ]
+    },
+    {
+      "task_id": "T16",
+      "title": "Write User and Maintainer Guide",
+      "category": "documentation",
+      "pert_estimate": {
+        "optimistic_days": 0.5,
+        "most_likely_days": 1,
+        "pessimistic_days": 1.5,
+        "expected_days": 1.0,
+        "variance": 0.028
+      },
+      "risk_adjusted_days": 1.0,
+      "risk_multiplier": 1.0,
+      "complexity_factors": {
+        "technical_complexity": 1,
+        "business_logic_complexity": 1,
+        "integration_complexity": 1,
+        "uncertainty_factor": 1,
+        "total_story_points": 1.0
+      },
+      "risk_factors": [],
+      "historical_analogies": [],
+      "confidence_level": 92,
+      "rationale": "Short user and maintainer guide; most content comes from T08 and T14.",
+      "estimation_notes": [
+        "No recorded actual effort from earlier projects; estimate made without historical data"
+      ]
+    }
+  ],
+  "summary_statistics": {
+    "total_tasks": 16,
+    "tasks_by_category": {
+      "research": {
+        "count": 1,
+        "total_effort": 1.12
+      },
+      "design": {
+        "count": 4,
+        "total_effort": 9.47
+      },
+      "development": {
+        "count": 6,
+        "total_effort": 22.06
+      },
+      "integration": {
+        "count": 2,
+        "total_effort": 5.81
+      },
+      "deployment": {
+        "count": 1,
+        "total_effort": 1.67
+      },
+      "testing": {
+        "count": 1,
+        "total_effort": 2.25
+      },
+      "documentation": {
+        "count": 1,
+        "total_effort": 1.0
+      }
+    },
+    "critical_path": [
+      "T02",
+      "T03",
+      "T05",
+      "T07",
+      "T10",
+      "T11",
+      "T12",
+      "T13",
+      "T15"
+    ],
+    "critical_path_effort": 28.34,
+    "critical_path_sd": 1.79,
+    "parallel_work_potential": 15.04
+  }
+}

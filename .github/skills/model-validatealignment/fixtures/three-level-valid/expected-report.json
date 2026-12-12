@@ -1,0 +1,21 @@
+{
+  "round_id": "ROUND-FIXTURE-001",
+  "boundary_scope": [
+    {
+      "boundary_id": "BND-ROOT",
+      "boundary_type": "non-software"
+    },
+    {
+      "boundary_id": "BND-CHILD-SW",
+      "boundary_type": "software"
+    },
+    {
+      "boundary_id": "BND-GRANDCHILD",
+      "boundary_type": "software"
+    }
+  ],
+  "status": "PASS",
+  "findings": [],
+  "fixture_notes": "Demonstrates: (1) a non-software root boundary coexisting with software child/grandchild boundaries without any boundary_type being inferred from folder name or nesting depth; (2) a deliberate entity-name collision -- both 01 and 01 define entity_id E-002 under the display name 'ServiceRequest' -- resolved correctly as two DIFFERENT entities because their scope (01 vs. 01/01) differs. A correct validator implementation must report PASS with zero findings for this fixture, proving (scope, entity_id) disambiguation works, not entity_id alone.",
+  "_comparison": "run_fixtures.py compares status and each finding's finding_id and severity. Model versions and timestamps are computed at run time and appear only in generated-report.json."
+}

@@ -1,10 +1,38 @@
 ---
 name: migration-tools
-description: "Migrate Project 1 flat collaboration diagrams to the Project 3 hierarchical format with boundary groupings and participant-type annotations. Supports non-destructive batch or individual migration: reads collaboration-diagrams.md and collaboration-diagrams.json produced by diagram-generatecollaboration (Project 1 mode), applies boundary-detection heuristics and stereotype-classification rules from diagram-generatecollaboration, and writes an enhanced counterpart file (collaboration-diagrams-enhanced.md / collaboration-diagrams-enhanced.json) alongside the originals. All existing requirement-traceability links and message sequences are preserved. Use when a user wants to upgrade legacy flat diagrams, batch-migrate all Project 1 diagrams, preview migration changes before applying, or add participant annotations to existing diagrams."
+description: "Convert model trees made with earlier skill versions to index-only folder names (orgModel/01/02 instead of '01 - Process' and '01-NameBoundary') and use-case scripts to UC-###.md, rewriting every link and metadata path into them, with a preview that changes nothing and checks after applying; and migrate Project 1 flat collaboration diagrams to the Project 3 hierarchical format with boundary groupings and participant-type annotations, non-destructively, preserving requirement traceability. Use when hierarchy-management reports OLD-NAMING, when model paths are too long for Windows, when a user wants to convert an older document tree, or when a user wants to upgrade, batch-migrate or preview the migration of legacy flat diagrams."
 license: MIT
 ---
 
 # Migration Tools
+
+This skill has two operations:
+
+1. **[Convert model folder naming](#convert-model-folder-naming)**: rename the process and sub-model folders of a tree made with earlier skill versions to their two-digit numbers, and rename use-case scripts `UC-[###]-[slug].md` to `UC-[###].md`, keeping every link and metadata path into them working.
+2. **Flat diagram migration** (the rest of this page): upgrade Project 1 flat collaboration diagrams to the boundary-annotated format.
+
+## Convert Model Folder Naming
+
+Earlier skill versions named process folders `[NN] - [Process Name]` and sub-model folders `[NN]-[Name]Boundary`. Deep trees then exceed the Windows path limit, so folders are now named by number only (see `hierarchy-management`'s [folder naming](../hierarchy-management/references/folder-naming.md)). For the same reason use-case scripts are named by their use case ID alone (`use-case-scripts/UC-001.md`, see `usecase-generatemodel`); older `UC-[###]-[slug].md` scripts are renamed in the same run, also in trees whose folders are already numbered. `hierarchy-management` reports an old-named tree as `OLD-NAMING` and does not build it; convert it first:
+
+```bash
+# 1. Preview: lists every rename, link, path, heading and comment change; writes nothing
+python3 .github/skills/migration-tools/scripts/convert_naming.py OrgDocument/orgModel \
+    --fix-links-in OrgDocument --report conversion-preview.md
+
+# 2. Apply: makes the changes, rebuilds metadata and indexes, and checks the result
+python3 .github/skills/migration-tools/scripts/convert_naming.py OrgDocument/orgModel \
+    --fix-links-in OrgDocument --apply --report conversion-report.md
+```
+
+- The tree is an orgModel folder (holding process folders) or one process folder. `--fix-links-in` names other folders or files whose links into the tree must be fixed (repeatable); give the whole document tree so nothing is missed.
+- Always preview first and show the preview to the user before applying. The run stops before writing anything when two sibling folders would get the same number, two scripts in one folder have the same use case number, or when a sub-model cannot be linked to its participant; the report says what to fix.
+- Apply exits with status 1 if a check fails: a link that resolved before no longer resolves, a model name changed, the builder could not link a sub-model, or a second run would still change something. Commit or back up the tree before applying, so a failed run can be undone.
+- Generated `.html` pages (such as the Org Model Map) are not rewritten; rebuild them after converting.
+
+What it changes, and the exact rules, are in [references/folder-naming-conversion.md](references/folder-naming-conversion.md).
+
+> The deprecation notice below applies to the flat diagram migration only. The naming conversion lives here (PRJ-09 DD-003).
 
 Convert existing flat (Project 1 style) collaboration diagrams into hierarchical, boundary-annotated (Project 3 style) collaboration diagrams, preserving 100 % of requirement traceability and message-flow content.
 
@@ -72,7 +100,7 @@ Non-destructively upgrade pre-Project 3 flat `sequenceDiagram` EDPS collaboratio
 
 ### Step 2 — Participant Stereotype Inference
 
-Apply the same inference rules as `diagram-generatecollaboration` §Participant Stereotype Classification. Evaluate in order; use the **first matching rule**:
+Apply the same inference rules as `diagram-generatecollaboration` ([stereotype-classification.md](../diagram-generatecollaboration/references/stereotype-classification.md)). Evaluate in order; use the **first matching rule**:
 
 | Priority | Rule | Inferred type |
 |----------|------|---------------|
@@ -111,7 +139,7 @@ Apply in order:
 - Maximum 8 participants per boundary. If a candidate group exceeds 8, split by rule 2 (closed subgraph) first, then alphabetically.
 
 #### 3d. Box Color Assignment
-Use the palette from `diagram-generatecollaboration` §Box Syntax Generation:
+Use the palette from `diagram-generatecollaboration` ([box-syntax.md](../diagram-generatecollaboration/references/box-syntax.md)):
 
 | Boundary index | Color |
 |----------------|-------|
@@ -125,7 +153,7 @@ Use the palette from `diagram-generatecollaboration` §Box Syntax Generation:
 
 ### Step 4 — Build Enhanced Diagram Block
 
-For each source diagram, produce an enhanced `sequenceDiagram` block:
+For each source diagram, produce an enhanced `sequenceDiagram` block. Apply the shared [Mermaid generation rules](../diagram-generatecollaboration/SKILL.md#3-mermaid-generation-rules): escape literal semicolons in visible diagram text as `#59;` without changing the original files or the structured JSON message records.
 
 ```
 ### <Original Title> — Enhanced *(Diagram <id>-E)*
@@ -146,16 +174,14 @@ sequenceDiagram
     end
     participant <ActorAlias> as "<ActorLabel>"
 
-    %% --- messages preserved verbatim from original ---
-    <all original message lines, alt/loop/note blocks unchanged>
+    %% --- message text preserved with Mermaid escaping ---
+    <all original message lines and alt/loop/note blocks in source order>
 ```
 ```
 
 **Preservation rules**:
-- Every message line from the original must appear in the enhanced version unchanged.
-- `Note over`, `Note left of`, `Note right of` blocks preserved verbatim.
-- `alt/else/end`, `loop/end`, `opt/end`, `par/and/end`, `critical/option/end` blocks preserved verbatim.
-- Only the `participant` declarations change (reordered by boundary grouping, annotations added).
+- Preserve every message, note, and control-flow block (`alt`, `loop`, `opt`, `par`, `critical`) in source order; the only change to their text is Mermaid semicolon escaping.
+- Reorder `participant` declarations by boundary grouping and add annotations.
 
 ---
 
@@ -284,7 +310,7 @@ When `--mode apply`:
 
 | Skill | Relationship |
 |-------|-------------|
-| `diagram-generatecollaboration` | **Authoritative source** for stereotype inference rules and box syntax. Migration-tools delegates classification logic to this skill's §Participant Stereotype Classification and §Box Syntax Generation sections. |
+| `diagram-generatecollaboration` | **Authoritative source** for stereotype inference rules and box syntax. Migration-tools delegates classification logic to this skill's `references/stereotype-classification.md` and `references/box-syntax.md`. |
 | `hierarchy-management` | Run after migration to decompose any `control`-type participant in the enhanced diagram into a sub-process hierarchy. |
 | `documentation-automation` | Run after `hierarchy-management` to generate `main.md`, `process.md`, and fully annotated `collaboration.md` for each decomposed level. |
 | `edps-compliance` | Run after migration to validate the enhanced diagram against VR-1–VR-4 boundary rules. |
@@ -309,7 +335,7 @@ When `--mode apply`:
 After `--mode apply` completes, verify:
 1. `collaboration-diagrams.md` and `collaboration-diagrams.json` are **unchanged** (bit-for-bit).
 2. Every `**Source Requirements**: [R-xxx]` reference from the original appears in the corresponding enhanced block.
-3. No message lines are missing, reordered, or altered in content.
+3. No message lines are missing, reordered, or altered in content beyond escaping semicolons in enhanced Mermaid text.
 4. Every non-actor participant belongs to exactly one boundary box.
 5. The `migration-log.md` lists every diagram processed and shows zero omitted requirement links.
 6. If any LOW-confidence participants were noted, they are listed in the `## Human Review Required` section of the log.

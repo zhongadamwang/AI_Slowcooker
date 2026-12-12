@@ -1,0 +1,34 @@
+{
+  "index_version": "1.1",
+  "description": "Every orgModel process, its hierarchy-metadata.json and the number path, level and name of each of its sub-models, written by hierarchy-management build_metadata.py --index.",
+  "processes": [
+    {
+      "folder": "01",
+      "name": "Skill Development Process",
+      "metadata": "01/hierarchy-metadata.json",
+      "schema_version": "1.3",
+      "total_nodes": 39,
+      "last_updated": "2026-12-12T02:10:10Z",
+      "models": []
+    },
+    {
+      "folder": "02",
+      "name": "UI Prototype Skill Development Process",
+      "metadata": "02/hierarchy-metadata.json",
+      "schema_version": "1.3",
+      "total_nodes": 0,
+      "last_updated": "2026-12-12T02:10:10Z",
+      "models": []
+    },
+    {
+      "folder": "03",
+      "name": "Network Diagram Graph Process",
+      "metadata": "03/hierarchy-metadata.json",
+      "schema_version": "1.3",
+      "total_nodes": 0,
+      "last_updated": "2026-12-12T02:10:10Z",
+      "models": []
+    }
+  ],
+  "skipped": []
+}

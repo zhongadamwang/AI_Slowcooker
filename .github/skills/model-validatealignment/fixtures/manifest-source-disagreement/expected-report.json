@@ -1,0 +1,31 @@
+{
+  "round_id": "ROUND-FIXTURE-004",
+  "boundary_scope": [
+    {
+      "boundary_id": "BND-BILLING",
+      "boundary_type": "software"
+    }
+  ],
+  "status": "INVALID_INPUT",
+  "findings": [
+    {
+      "finding_id": "F-001",
+      "severity": "error",
+      "reference_a": {
+        "entity_id": "E-011",
+        "entity_name": "DiscountCode",
+        "scope": "01",
+        "defined_in": "01/domain-model.md"
+      },
+      "reference_b": null,
+      "description": "Use case UC-001 references entity E-011 (DiscountCode) claiming it is defined in 01/domain-model.md, but that document was opened and parsed and does not contain an entity with ID E-011. Only E-010 (Invoice) is actually defined there. The reference does not resolve against the real document.",
+      "affected_models": [
+        "domain",
+        "use-case"
+      ]
+    }
+  ],
+  "clarification_questions": [],
+  "fixture_notes": "Demonstrates the validator must actually open and parse defined_in targets rather than trusting a manifest's claim at face value. A validator implementation that merely checks the JSON shape of the reference (without resolving it against real domain-model.md content) would incorrectly report PASS on this fixture -- that is the specific failure mode this fixture exists to catch.",
+  "_comparison": "run_fixtures.py compares status and each finding's finding_id and severity. Model versions and timestamps are computed at run time and appear only in generated-report.json."
+}

@@ -1,0 +1,150 @@
+{
+  "project_id": "PRJ-09",
+  "goal_statement": "Keep the organisation's model documents usable on Windows as model hierarchies grow deeper, by switching to short index-only model folder names without losing information, and bring the existing documents, the skills and older document trees onto the new naming.",
+  "success_criteria": [
+    {
+      "id": "SC-001",
+      "criteria": "Every model folder in OrgDocument (process folders and sub-model folders) is named by its 2-digit index only",
+      "source_refs": [
+        "R-002",
+        "R-006",
+        "R-010",
+        "R-013"
+      ]
+    },
+    {
+      "id": "SC-002",
+      "criteria": "No information is lost by the rename: every model's name and every reference that used a folder name can still be found after the change",
+      "source_refs": [
+        "R-003",
+        "R-012"
+      ]
+    },
+    {
+      "id": "SC-003",
+      "criteria": "Every skill that creates, reads or refers to model folders works with the new naming and recognises a sub-model folder as exactly two digits",
+      "source_refs": [
+        "R-007",
+        "R-011"
+      ]
+    },
+    {
+      "id": "SC-004",
+      "criteria": "The extended migration-tools skill converts a document tree made with earlier skill versions to the new naming",
+      "source_refs": [
+        "R-008",
+        "R-014"
+      ]
+    },
+    {
+      "id": "SC-005",
+      "criteria": "A model hierarchy 10 sub-model levels deep fits within the 260-character Windows path limit when the repository is cloned to a folder path of up to 100 characters",
+      "source_refs": [
+        "R-001",
+        "R-016"
+      ]
+    },
+    {
+      "id": "SC-006",
+      "criteria": "A review of the whole OrgDocument folder records every place affected by the naming change",
+      "source_refs": [
+        "R-005"
+      ]
+    },
+    {
+      "id": "SC-007",
+      "criteria": "Every model folder's main.md starts with the model's number and name, and a generated index lists number → name for the whole tree",
+      "source_refs": [
+        "R-009",
+        "R-015"
+      ]
+    }
+  ],
+  "kpis": [
+    {
+      "kpi": "Sub-model levels that fit within the Windows path limit",
+      "source_refs": [
+        "R-016"
+      ],
+      "target_value": "at least 10 levels, with a clone folder path of up to 100 characters",
+      "timeframe": "at project completion"
+    }
+  ],
+  "constraints": [
+    {
+      "constraint": "Windows path length limit (260 characters for a full path)",
+      "source_refs": [
+        "R-001"
+      ]
+    },
+    {
+      "constraint": "Sub-model and process folders use the 2-digit index only",
+      "source_refs": [
+        "R-010",
+        "R-013"
+      ]
+    },
+    {
+      "constraint": "Conversion of older trees extends migration-tools rather than adding a new skill",
+      "source_refs": [
+        "R-014"
+      ]
+    },
+    {
+      "constraint": "Project folders keep their names; only model folders are renamed",
+      "source_refs": [
+        "R-017"
+      ]
+    },
+    {
+      "constraint": "Hierarchy depth is not limited; only actual path length is checked",
+      "source_refs": [
+        "R-018"
+      ]
+    }
+  ],
+  "assumptions": [
+    {
+      "assumption": "Everything a folder name carries today (such as the model name) is already held in the metadata files",
+      "source_refs": [
+        "R-004"
+      ]
+    }
+  ],
+  "open_questions": [
+    {
+      "question": "Is any ID, link or tool output derived from a folder name (hierarchy-index.json, org-model-map ids, links from project documents into orgModel)? R-004 must be verified",
+      "source_refs": [
+        "R-004",
+        "R-003"
+      ]
+    }
+  ],
+  "traceability": {
+    "source_requirements": [
+      "R-001",
+      "R-002",
+      "R-003",
+      "R-004",
+      "R-005",
+      "R-006",
+      "R-007",
+      "R-008",
+      "R-009",
+      "R-010",
+      "R-011",
+      "R-012",
+      "R-013",
+      "R-014",
+      "R-015",
+      "R-016",
+      "R-017",
+      "R-018"
+    ],
+    "extraction_timestamp": "2026-12-11T00:00:00Z",
+    "confidence_scores": {
+      "goal_statement": 0.85,
+      "overall": 0.8
+    }
+  }
+}

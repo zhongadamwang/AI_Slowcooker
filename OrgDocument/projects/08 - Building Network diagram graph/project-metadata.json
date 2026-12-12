@@ -1,0 +1,147 @@
+{
+  "project_id": "PRJ-08",
+  "project_name": "Building Network diagram graph",
+  "project_number": "08",
+  "archetype": "standard",
+  "collaboration_mode": "solo",
+  "created": "2026-12-09",
+  "last_updated": "2026-12-12",
+  "status": "In Progress",
+  "version": "1.0.19",
+  "evolution_history": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-09",
+      "change": "Initial project structure created",
+      "archetype": "standard",
+      "collaboration_mode": "solo",
+      "changed_by": "project-document-management"
+    },
+    {
+      "version": "1.0.1",
+      "date": "2026-12-10",
+      "change": "Kickoff: start date set to 2026-12-10, schedule dated (finish 2027-02-15 with buffer), T01 started",
+      "changed_by": "project-planning-tracking"
+    },
+    {
+      "version": "1.0.2",
+      "date": "2026-12-10",
+      "change": "T01 completed: OQ-2 to OQ-5 and delivery form decided (DD-006 to DD-009); M1 reached",
+      "changed_by": "project-planning-tracking"
+    },
+    {
+      "version": "1.0.3",
+      "date": "2026-12-10",
+      "change": "T02 completed: hierarchy-metadata.json schema 1.3 with validator and tests",
+      "changed_by": "project-planning-tracking"
+    },
+    {
+      "version": "1.0.4",
+      "date": "2026-12-10",
+      "change": "T03 completed: build/refresh operation for hierarchy-metadata.json",
+      "changed_by": "project-planning-tracking"
+    },
+    {
+      "version": "1.0.5",
+      "date": "2026-12-10",
+      "change": "T05 completed: metadata for orgModel processes, orgModel index, entity/class mismatch report",
+      "changed_by": "project-planning-tracking"
+    },
+    {
+      "version": "1.0.6",
+      "date": "2026-12-10",
+      "change": "T04 completed; Phase 1 and milestone M2 complete",
+      "changed_by": "project-planning-tracking"
+    },
+    {
+      "version": "1.0.7",
+      "date": "2026-12-10",
+      "change": "T06 completed: map data format 1.0",
+      "changed_by": "project-planning-tracking"
+    },
+    {
+      "version": "1.0.8",
+      "date": "2026-12-10",
+      "change": "T08 started: map-design.md, map-design-feedback.md, mockup/ and Sample Data/sample-map-data.json added; Model boundary field added to map data format 1.0",
+      "changed_by": "project-planning-tracking"
+    },
+    {
+      "version": "1.0.9",
+      "date": "2026-12-10",
+      "change": "T07 completed: org-model-map skill (builder, format checker, tests, gate S42); artifacts/Testing/org-model-map-data.json added",
+      "changed_by": "project-planning-tracking"
+    },
+    {
+      "version": "1.0.10",
+      "date": "2026-12-11",
+      "change": "M3 walkthrough round 1 recorded; SCOPE-CHG-001 (DD-010, DD-011): Organisation model at Level 0, focused-model view; map data format 2.0; mockup revised",
+      "changed_by": "change-management"
+    },
+    {
+      "version": "1.0.11",
+      "date": "2026-12-11",
+      "change": "M3 round 2 approved (I-1, I-2 Keep; R-019 Pass); T08 completed; M3 and M4 reached; SCOPE-CHG-001 implemented",
+      "changed_by": "project-planning-tracking"
+    },
+    {
+      "version": "1.0.12",
+      "date": "2026-12-11",
+      "change": "T10 completed: map page (template, scene layout, SVG renderer, build_map_page.py, tests); real and sample pages in artifacts/Testing",
+      "changed_by": "project-planning-tracking"
+    },
+    {
+      "version": "1.0.13",
+      "date": "2026-12-11",
+      "change": "T09 completed: model tree beside the relationship view, shared selection (DD-007); tree tests",
+      "changed_by": "project-planning-tracking"
+    },
+    {
+      "version": "1.0.14",
+      "date": "2026-12-11",
+      "change": "T11 completed: focused-model view with named rings (DD-011), springy move, ring/submodel/bubble/tree navigation, Esc and level tabs; focus tests",
+      "changed_by": "project-planning-tracking"
+    },
+    {
+      "version": "1.0.15",
+      "date": "2026-12-11",
+      "change": "T12 completed: entity property cards, selectable lines with cards, cross-boundary highlighting of exactly the two boxes; tests",
+      "changed_by": "project-planning-tracking"
+    },
+    {
+      "version": "1.0.16",
+      "date": "2026-12-11",
+      "change": "M5 reached: example relationship HierarchyMetadata --> OrgModel added to orgModel 01 domain model at the owner's request; cross-boundary highlighting checked on real data",
+      "changed_by": "project-planning-tracking"
+    },
+    {
+      "version": "1.0.17",
+      "date": "2026-12-11",
+      "change": "Paused (On Hold) after T12 to fix a critical issue in the EDPS skill system first; resume note added to main.md; next task T13",
+      "changed_by": "project-planning-tracking"
+    },
+    {
+      "version": "1.0.18",
+      "date": "2026-12-12",
+      "change": "DD-013: Org Model Map takes model names from hierarchy-index.json (index 1.1); org-model-map and hierarchy-management updated; test map page rebuilt. Status stays On Hold",
+      "changed_by": "project-planning-tracking"
+    },
+    {
+      "version": "1.0.19",
+      "date": "2026-12-12",
+      "change": "Resumed after a one-day pause (PRJ-09 renamed model folders to number-only; DD-013 model names from the index); T13 started",
+      "changed_by": "project-planning-tracking"
+    }
+  ],
+  "linked_orgmodel": "OrgDocument/orgModel/03",
+  "skills_used": [
+    "requirements-ingest",
+    "goals-extract",
+    "domain-extractconcepts",
+    "domain-alignentities",
+    "plan-derivetasks",
+    "plan-estimateeffort",
+    "plan-buildschedule",
+    "project-planning-tracking"
+  ],
+  "implementation_start": "2026-12-10"
+}

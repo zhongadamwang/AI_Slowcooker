@@ -1,0 +1,1060 @@
+{
+  "project_id": "PRJ-08",
+  "generated_at": "2026-12-10T00:00:00Z",
+  "total_tasks": 16,
+  "task_categories": [
+    "development",
+    "design",
+    "testing",
+    "documentation",
+    "integration",
+    "deployment",
+    "research"
+  ],
+  "phases": [
+    {
+      "phase_id": "P1",
+      "phase_name": "Phase 1 - Decisions & Data Foundation",
+      "description": "Settle the remaining open questions and make hierarchy-metadata.json carry everything the map needs (DD-004, gaps G-01 to G-07).",
+      "tasks": [
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05"
+      ],
+      "dependencies": [],
+      "estimated_duration": "TBD (plan-estimateeffort)"
+    },
+    {
+      "phase_id": "P2",
+      "phase_name": "Phase 2 - Map Data & Design",
+      "description": "Turn the orgModel into one map data file and design how the map looks and behaves.",
+      "tasks": [
+        "T06",
+        "T07",
+        "T08"
+      ],
+      "dependencies": [
+        "P1"
+      ],
+      "estimated_duration": "TBD (plan-estimateeffort)"
+    },
+    {
+      "phase_id": "P3",
+      "phase_name": "Phase 3 - Map Web Page",
+      "description": "Build the two views and the progressive exploration on the web page.",
+      "tasks": [
+        "T09",
+        "T10",
+        "T11",
+        "T12",
+        "T13"
+      ],
+      "dependencies": [
+        "P2"
+      ],
+      "estimated_duration": "TBD (plan-estimateeffort)"
+    },
+    {
+      "phase_id": "P4",
+      "phase_name": "Phase 4 - Maintenance, Validation & Release",
+      "description": "Make updates a routine step, validate against the real orgModel, and document the map.",
+      "tasks": [
+        "T14",
+        "T15",
+        "T16"
+      ],
+      "dependencies": [
+        "P3"
+      ],
+      "estimated_duration": "TBD (plan-estimateeffort)"
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "T01",
+      "title": "Resolve Remaining Open Questions",
+      "description": "Answer the open questions that block design: which models count as related to a selected model and how they shrink into a shared level (OQ-3), whether the two views share one selection (OQ-4), how game-like, easy and not technically heavy will be judged (OQ-5), how the page picks up a refreshed hierarchy-metadata.json (OQ-2), and the delivery form of the page (REC-005: standalone HTML opened via file:// or hosted).",
+      "category": "research",
+      "phase": "P1",
+      "priority": "P0",
+      "estimated_effort": null,
+      "acceptance_criteria": [
+        {
+          "criterion": "OQ-2, OQ-3, OQ-4 and OQ-5 each have a recorded answer in design-decisions.md and a status of answered in requirements.md",
+          "testable": true,
+          "definition_of_done": "design-decisions.md has new DD entries citing each OQ"
+        },
+        {
+          "criterion": "Each of R-017, R-018, R-019 and R-021 has at least one agreed check (for example a walkthrough task list or a step count for updating) recorded in design-decisions.md",
+          "testable": true,
+          "definition_of_done": "The checks are referenced by T15"
+        },
+        {
+          "criterion": "The page delivery form is decided and recorded",
+          "testable": true,
+          "definition_of_done": "A DD entry names the delivery form and how it is opened"
+        }
+      ],
+      "dependencies": [],
+      "source_requirements": [
+        "R-008",
+        "R-010",
+        "R-017",
+        "R-018",
+        "R-019",
+        "R-020",
+        "R-021"
+      ],
+      "source_goals": [
+        "SC-005",
+        "SC-006",
+        "SC-007",
+        "SC-008"
+      ],
+      "deliverables": [
+        "Updated design-decisions.md",
+        "Updated requirements.md / goals.md open-question status"
+      ],
+      "risk_factors": [
+        {
+          "risk": "Vague quality goals stay unmeasurable",
+          "mitigation": "Agree simple observable checks rather than numeric targets if no numbers are available"
+        }
+      ]
+    },
+    {
+      "task_id": "T02",
+      "title": "Extend hierarchy-metadata.json Schema (v1.3)",
+      "description": "Add the model information the map needs to the hierarchy-metadata.json schema in hierarchy-management/references/hierarchy-metadata-schema.md, keeping existing fields backward compatible: box_boundary per participant node (G-01), the process root as a node or a documented convention (G-04), optional domain_class on entity nodes (G-06), and box_boundary_count plus a note on how boundary_count differs (G-07).",
+      "category": "design",
+      "phase": "P1",
+      "priority": "P0",
+      "estimated_effort": null,
+      "acceptance_criteria": [
+        {
+          "criterion": "The schema reference documents schema_version 1.3 with box_boundary, root representation, domain_class and box_boundary_count, each with type, meaning and an example",
+          "testable": true,
+          "definition_of_done": "hierarchy-metadata-schema.md updated, with the example document at 1.3"
+        },
+        {
+          "criterion": "A schema 1.2 file is still valid under 1.3 (all new fields optional or defaulted)",
+          "testable": true,
+          "definition_of_done": "The rule is stated in the schema reference and checked by a unit test or fixture"
+        },
+        {
+          "criterion": "The difference between boundary_count (boundary-stereotype participants) and box_boundary_count (box boundaries) is stated in the schema reference",
+          "testable": true,
+          "definition_of_done": "Text present"
+        }
+      ],
+      "dependencies": [],
+      "source_requirements": [
+        "R-001",
+        "R-002",
+        "R-003",
+        "R-004",
+        "R-005",
+        "R-015"
+      ],
+      "source_goals": [
+        "SC-001",
+        "SC-002",
+        "SC-004"
+      ],
+      "deliverables": [
+        "hierarchy-metadata-schema.md v1.3"
+      ],
+      "risk_factors": [
+        {
+          "risk": "Other skills break on new fields",
+          "mitigation": "Keep fields optional; T04 checks every reader"
+        }
+      ]
+    },
+    {
+      "task_id": "T03",
+      "title": "Add Build/Refresh Operation to hierarchy-management",
+      "description": "Add an operation to hierarchy-management that builds hierarchy-metadata.json for an existing orgModel process folder, or refreshes an existing one, by reading its collaboration.md files and sub-folders. It must work for processes that have never been decomposed (G-02), record each participant's box_boundary, and be safe to rerun after any orgModel edit (G-03).",
+      "category": "development",
+      "phase": "P1",
+      "priority": "P0",
+      "estimated_effort": null,
+      "acceptance_criteria": [
+        {
+          "criterion": "Given a process folder with no hierarchy-metadata.json, when the operation runs, then a schema 1.3 file is written listing the root and every participant with type, level, parent and box_boundary",
+          "testable": true,
+          "definition_of_done": "Verified on a fixture process folder"
+        },
+        {
+          "criterion": "Given a decomposed process, the generated tree matches the folder structure: every [NN]-[Name]Boundary folder appears as a decomposed node with the correct parent",
+          "testable": true,
+          "definition_of_done": "Verified on a fixture with at least two levels"
+        },
+        {
+          "criterion": "Running the operation twice with no orgModel change produces an identical file apart from timestamps",
+          "testable": true,
+          "definition_of_done": "Idempotence check passes"
+        },
+        {
+          "criterion": "Adding an entity participant to a collaboration.md and rerunning adds that node with the right box_boundary",
+          "testable": true,
+          "definition_of_done": "Verified on a fixture"
+        },
+        {
+          "criterion": "The hierarchy-management gate and unit tests pass",
+          "testable": true,
+          "definition_of_done": "run_gate.py and the skill's tests are green"
+        }
+      ],
+      "dependencies": [
+        {
+          "depends_on": "T02",
+          "dependency_type": "prerequisite"
+        }
+      ],
+      "source_requirements": [
+        "R-001",
+        "R-002",
+        "R-003",
+        "R-004",
+        "R-005",
+        "R-020"
+      ],
+      "source_goals": [
+        "SC-001",
+        "SC-002",
+        "SC-008"
+      ],
+      "deliverables": [
+        "Updated hierarchy-management SKILL.md",
+        "Build/refresh script and tests"
+      ],
+      "risk_factors": [
+        {
+          "risk": "Parsing Mermaid box blocks from Markdown is fragile",
+          "mitigation": "Reuse diagram-generatecollaboration's box conventions and test against every existing collaboration.md"
+        }
+      ]
+    },
+    {
+      "task_id": "T04",
+      "title": "Update Related Skills for Schema 1.3",
+      "description": "Bring the other skills that read or write hierarchy-metadata.json in line with schema 1.3: hierarchy-validation checks box_boundary against each collaboration.md; orgmodel-update and documentation-automation run the refresh operation after they change a collaboration diagram (G-03); change-impact-analysis and edps-compliance are confirmed to accept the new optional fields.",
+      "category": "integration",
+      "phase": "P1",
+      "priority": "P1",
+      "estimated_effort": null,
+      "acceptance_criteria": [
+        {
+          "criterion": "hierarchy-validation reports an error when a node's box_boundary does not match a box in its source_diagram, and passes when it does",
+          "testable": true,
+          "definition_of_done": "Fixture tests for both cases"
+        },
+        {
+          "criterion": "After orgmodel-update or documentation-automation changes a collaboration.md, hierarchy-metadata.json reflects the change without a manual step",
+          "testable": true,
+          "definition_of_done": "Demonstrated on a fixture or documented step in each skill's workflow"
+        },
+        {
+          "criterion": "change-impact-analysis and edps-compliance run without errors on a schema 1.3 file",
+          "testable": true,
+          "definition_of_done": "Their tests pass with a 1.3 fixture"
+        },
+        {
+          "criterion": "integration-testing passes for the skill suite",
+          "testable": true,
+          "definition_of_done": "integration-test-report shows no failures"
+        }
+      ],
+      "dependencies": [
+        {
+          "depends_on": "T03",
+          "dependency_type": "prerequisite"
+        }
+      ],
+      "source_requirements": [
+        "R-020"
+      ],
+      "source_goals": [
+        "SC-008"
+      ],
+      "deliverables": [
+        "Updated SKILL.md files and tests for the affected skills"
+      ],
+      "risk_factors": [
+        {
+          "risk": "Changes ripple into gates and the orchestrator catalogue",
+          "mitigation": "Run integration-testing after each skill change"
+        }
+      ]
+    },
+    {
+      "task_id": "T05",
+      "title": "Generate Metadata for Existing orgModel Processes",
+      "description": "Run the build operation on every orgModel process (01 Skill Development, 02 UI Prototype, 03 Network Diagram Graph) and create the orgModel-level index of process metadata files (G-05). Report business entities with no matching domain-model class (DD-003) and fix or record each mismatch.",
+      "category": "integration",
+      "phase": "P1",
+      "priority": "P0",
+      "estimated_effort": null,
+      "acceptance_criteria": [
+        {
+          "criterion": "Every orgModel process folder with a collaboration.md has a schema 1.3 hierarchy-metadata.json",
+          "testable": true,
+          "definition_of_done": "Files present and valid against the schema"
+        },
+        {
+          "criterion": "An orgModel index lists each process and the path to its hierarchy-metadata.json",
+          "testable": true,
+          "definition_of_done": "Index file present; every listed path exists"
+        },
+        {
+          "criterion": "Every entity-type participant either matches a domain-model class by name or appears in a recorded mismatch list with a decision",
+          "testable": true,
+          "definition_of_done": "Mismatch report saved in artifacts/Analysis"
+        }
+      ],
+      "dependencies": [
+        {
+          "depends_on": "T03",
+          "dependency_type": "prerequisite"
+        }
+      ],
+      "source_requirements": [
+        "R-001",
+        "R-002",
+        "R-005",
+        "R-013",
+        "R-020"
+      ],
+      "source_goals": [
+        "SC-001",
+        "SC-002",
+        "SC-003"
+      ],
+      "deliverables": [
+        "hierarchy-metadata.json per orgModel process",
+        "orgModel index",
+        "Entity/class mismatch report"
+      ],
+      "risk_factors": [
+        {
+          "risk": "Empty or placeholder processes (for example 03, and the empty '01 - Skill Development Process 2' folder) give an empty tree",
+          "mitigation": "Decide whether to include, skip or remove them and record it"
+        }
+      ]
+    },
+    {
+      "task_id": "T06",
+      "title": "Design the Map Data Format",
+      "description": "Define the single data file the page reads: models (from hierarchy-metadata.json nodes), levels (derived from level, DD-005), box boundaries, business entities, their properties and relationships (from domain-model.md classes, DD-003), with stable IDs taken from the metadata (REC-003). Specify how related models are found, following T01's answer.",
+      "category": "design",
+      "phase": "P2",
+      "priority": "P0",
+      "estimated_effort": null,
+      "acceptance_criteria": [
+        {
+          "criterion": "The format is documented with a field table and an example covering every entity in domain-concepts.md's Org Model Content area",
+          "testable": true,
+          "definition_of_done": "Spec saved in artifacts/Documentation"
+        },
+        {
+          "criterion": "Each field states its source file and field (hierarchy-metadata.json, collaboration.md or domain-model.md)",
+          "testable": true,
+          "definition_of_done": "Source column complete"
+        },
+        {
+          "criterion": "A cross-boundary relationship can be identified from the data alone (both entity boundaries are present)",
+          "testable": true,
+          "definition_of_done": "Shown in the example"
+        }
+      ],
+      "dependencies": [
+        {
+          "depends_on": "T01",
+          "dependency_type": "prerequisite"
+        },
+        {
+          "depends_on": "T02",
+          "dependency_type": "prerequisite"
+        }
+      ],
+      "source_requirements": [
+        "R-001",
+        "R-002",
+        "R-003",
+        "R-004",
+        "R-005",
+        "R-006",
+        "R-010",
+        "R-013",
+        "R-014"
+      ],
+      "source_goals": [
+        "SC-001",
+        "SC-002",
+        "SC-003",
+        "SC-004"
+      ],
+      "deliverables": [
+        "Map data format specification"
+      ],
+      "risk_factors": [
+        {
+          "risk": "Format couples the page to orgModel internals",
+          "mitigation": "Keep page-facing names (model, boundary, entity) and map them in the builder"
+        }
+      ]
+    },
+    {
+      "task_id": "T07",
+      "title": "Build the Map Data Builder",
+      "description": "Write the builder that reads the orgModel index, each hierarchy-metadata.json and the domain-model.md class diagrams, and writes the map data file in T06's format. It lists any entity it could not match to a class.",
+      "category": "development",
+      "phase": "P2",
+      "priority": "P0",
+      "estimated_effort": null,
+      "acceptance_criteria": [
+        {
+          "criterion": "Run on the repository's orgModel, the builder writes a data file that validates against T06's format",
+          "testable": true,
+          "definition_of_done": "Validation passes"
+        },
+        {
+          "criterion": "Every model, box boundary and business entity in the metadata appears in the data file",
+          "testable": true,
+          "definition_of_done": "Count check against the metadata files"
+        },
+        {
+          "criterion": "An entity's properties equal its matching class's attributes, and its relationships equal that class's class-diagram relationships",
+          "testable": true,
+          "definition_of_done": "Spot-checked on at least three entities across two processes"
+        },
+        {
+          "criterion": "Unmatched entities are listed in the builder's output instead of failing silently",
+          "testable": true,
+          "definition_of_done": "Shown with a fixture containing an unmatched entity"
+        }
+      ],
+      "dependencies": [
+        {
+          "depends_on": "T05",
+          "dependency_type": "prerequisite"
+        },
+        {
+          "depends_on": "T06",
+          "dependency_type": "prerequisite"
+        }
+      ],
+      "source_requirements": [
+        "R-001",
+        "R-003",
+        "R-004",
+        "R-005",
+        "R-006",
+        "R-013",
+        "R-020"
+      ],
+      "source_goals": [
+        "SC-002",
+        "SC-003",
+        "SC-008"
+      ],
+      "deliverables": [
+        "Builder script and tests",
+        "Generated map data file"
+      ],
+      "risk_factors": [
+        {
+          "risk": "Class-diagram parsing misses some relationship syntaxes",
+          "mitigation": "Test against all existing domain-model.md files"
+        }
+      ]
+    },
+    {
+      "task_id": "T08",
+      "title": "Design the Map Interaction and Look",
+      "description": "Design the two-view layout and the exploration behaviour: the tree beside the relationship view, the bubble enlarging and related models shrinking into a shared level, boundaries and lines staying visible, entity property reveal, cross-boundary highlighting, and the game-like but simple feel. Produce a clickable mockup and walk through it with the project owner.",
+      "category": "design",
+      "phase": "P2",
+      "priority": "P0",
+      "estimated_effort": null,
+      "acceptance_criteria": [
+        {
+          "criterion": "A clickable mockup shows every interaction in R-009 to R-016 on sample data",
+          "testable": true,
+          "definition_of_done": "Mockup saved in artifacts/UI Prototype or Documentation"
+        },
+        {
+          "criterion": "The project owner has walked through the mockup and the feedback is recorded with a decision for each item",
+          "testable": true,
+          "definition_of_done": "Feedback log saved"
+        },
+        {
+          "criterion": "The design states what technical detail is deliberately hidden (R-019)",
+          "testable": true,
+          "definition_of_done": "Section present in the design notes"
+        }
+      ],
+      "dependencies": [
+        {
+          "depends_on": "T01",
+          "dependency_type": "prerequisite"
+        }
+      ],
+      "source_requirements": [
+        "R-007",
+        "R-009",
+        "R-010",
+        "R-011",
+        "R-012",
+        "R-013",
+        "R-015",
+        "R-016",
+        "R-017",
+        "R-018",
+        "R-019"
+      ],
+      "source_goals": [
+        "SC-005",
+        "SC-007"
+      ],
+      "deliverables": [
+        "Interaction and visual design notes",
+        "Clickable mockup",
+        "Walkthrough feedback"
+      ],
+      "risk_factors": [
+        {
+          "risk": "Game-like visuals add complexity",
+          "mitigation": "Check each effect against R-018 and R-019 during the walkthrough"
+        }
+      ]
+    },
+    {
+      "task_id": "T09",
+      "title": "Build Page Shell and Hierarchy View",
+      "description": "Create the web page in the delivery form chosen in T01, load the map data file, and build the hierarchy view: a model tree grouped by level, displayed beside the relationship view area, where selecting a model updates the shared selection.",
+      "category": "development",
+      "phase": "P3",
+      "priority": "P0",
+      "estimated_effort": null,
+      "acceptance_criteria": [
+        {
+          "criterion": "Opening the page shows the model tree with every model from the data file under its level",
+          "testable": true,
+          "definition_of_done": "Checked against the data file"
+        },
+        {
+          "criterion": "The tree and the relationship view area are visible side by side on a desktop screen",
+          "testable": true,
+          "definition_of_done": "Visual check"
+        },
+        {
+          "criterion": "Selecting a model in the tree updates the selection used by the relationship view (per T01's OQ-4 answer)",
+          "testable": true,
+          "definition_of_done": "Manual or automated UI test"
+        }
+      ],
+      "dependencies": [
+        {
+          "depends_on": "T07",
+          "dependency_type": "prerequisite"
+        },
+        {
+          "depends_on": "T08",
+          "dependency_type": "prerequisite"
+        }
+      ],
+      "source_requirements": [
+        "R-002",
+        "R-007",
+        "R-008",
+        "R-021"
+      ],
+      "source_goals": [
+        "SC-001",
+        "SC-006"
+      ],
+      "deliverables": [
+        "Web page with hierarchy view"
+      ],
+      "risk_factors": [
+        {
+          "risk": "Large trees become hard to read",
+          "mitigation": "Collapse levels by default beyond the first two"
+        }
+      ]
+    },
+    {
+      "task_id": "T10",
+      "title": "Build the Relationship View",
+      "description": "Render a level in the relationship view: model bubbles with their submodels, box boundaries, the business entities inside each boundary, and relationship lines between entities.",
+      "category": "development",
+      "phase": "P3",
+      "priority": "P0",
+      "estimated_effort": null,
+      "acceptance_criteria": [
+        {
+          "criterion": "For a selected level, every box boundary, submodel and business entity from the data file is drawn",
+          "testable": true,
+          "definition_of_done": "Count check on two levels"
+        },
+        {
+          "criterion": "Every relationship between drawn entities appears as a line, including lines that cross boundaries",
+          "testable": true,
+          "definition_of_done": "Spot check against the data file"
+        },
+        {
+          "criterion": "Actor, boundary-stereotype and control participants are not drawn as entities (DD-002)",
+          "testable": true,
+          "definition_of_done": "Visual check on a diagram containing all four types"
+        }
+      ],
+      "dependencies": [
+        {
+          "depends_on": "T07",
+          "dependency_type": "prerequisite"
+        },
+        {
+          "depends_on": "T08",
+          "dependency_type": "prerequisite"
+        }
+      ],
+      "source_requirements": [
+        "R-003",
+        "R-004",
+        "R-005",
+        "R-006"
+      ],
+      "source_goals": [
+        "SC-002"
+      ],
+      "deliverables": [
+        "Relationship view"
+      ],
+      "risk_factors": [
+        {
+          "risk": "Dense levels clutter",
+          "mitigation": "Apply the layout rules from T08 and test on the largest existing diagram"
+        }
+      ]
+    },
+    {
+      "task_id": "T11",
+      "title": "Build Focus and Exploration",
+      "description": "Implement model selection in the relationship view: the selected bubble enlarges, related models shrink into a shared level, boundaries and relationship lines stay visible, the selection stays in step with the tree, and the user can continue by selecting another model.",
+      "category": "development",
+      "phase": "P3",
+      "priority": "P0",
+      "estimated_effort": null,
+      "acceptance_criteria": [
+        {
+          "criterion": "Selecting a model enlarges its bubble and shrinks the models T01 defined as related",
+          "testable": true,
+          "definition_of_done": "UI test"
+        },
+        {
+          "criterion": "While a model is selected, all boundaries and relationship lines of the level remain visible",
+          "testable": true,
+          "definition_of_done": "UI test"
+        },
+        {
+          "criterion": "Selecting another model moves the focus to it without reloading or returning to the start",
+          "testable": true,
+          "definition_of_done": "UI test"
+        },
+        {
+          "criterion": "A selection made in either view is shown in the other",
+          "testable": true,
+          "definition_of_done": "UI test"
+        }
+      ],
+      "dependencies": [
+        {
+          "depends_on": "T09",
+          "dependency_type": "prerequisite"
+        },
+        {
+          "depends_on": "T10",
+          "dependency_type": "prerequisite"
+        }
+      ],
+      "source_requirements": [
+        "R-008",
+        "R-009",
+        "R-010",
+        "R-011",
+        "R-012",
+        "R-016"
+      ],
+      "source_goals": [
+        "SC-005",
+        "SC-006"
+      ],
+      "deliverables": [
+        "Focus and exploration behaviour"
+      ],
+      "risk_factors": [
+        {
+          "risk": "Animation glitches when switching quickly",
+          "mitigation": "Cancel in-flight transitions on new selection"
+        }
+      ]
+    },
+    {
+      "task_id": "T12",
+      "title": "Build Entity Properties and Cross-Boundary Highlighting",
+      "description": "Selecting a business entity reveals its properties; selecting a link between entities in different boundaries highlights both containing boundaries.",
+      "category": "development",
+      "phase": "P3",
+      "priority": "P0",
+      "estimated_effort": null,
+      "acceptance_criteria": [
+        {
+          "criterion": "Selecting an entity shows exactly the attributes of its matching domain-model class",
+          "testable": true,
+          "definition_of_done": "Checked on three entities"
+        },
+        {
+          "criterion": "A relationship line between entities in different boundaries can be selected",
+          "testable": true,
+          "definition_of_done": "UI test"
+        },
+        {
+          "criterion": "Selecting such a line highlights both boundaries that contain its two entities, and only those",
+          "testable": true,
+          "definition_of_done": "UI test"
+        },
+        {
+          "criterion": "Lines between entities in the same boundary do not trigger boundary highlighting",
+          "testable": true,
+          "definition_of_done": "UI test"
+        }
+      ],
+      "dependencies": [
+        {
+          "depends_on": "T11",
+          "dependency_type": "prerequisite"
+        }
+      ],
+      "source_requirements": [
+        "R-013",
+        "R-014",
+        "R-015"
+      ],
+      "source_goals": [
+        "SC-003",
+        "SC-004"
+      ],
+      "deliverables": [
+        "Properties panel",
+        "Cross-boundary highlighting"
+      ],
+      "risk_factors": [
+        {
+          "risk": "Thin lines are hard to click",
+          "mitigation": "Use a wider invisible hit area per T08"
+        }
+      ]
+    },
+    {
+      "task_id": "T13",
+      "title": "Polish the Game-like Feel and Ease of Use",
+      "description": "Apply the transitions, feedback and visual style from T08 so the map feels active and game-like, while keeping it simple to operate and free of unneeded technical detail.",
+      "category": "design",
+      "phase": "P3",
+      "priority": "P1",
+      "estimated_effort": null,
+      "acceptance_criteria": [
+        {
+          "criterion": "Every check agreed in T01 for R-017, R-018 and R-019 passes in a walkthrough",
+          "testable": true,
+          "definition_of_done": "Walkthrough results recorded"
+        },
+        {
+          "criterion": "No raw file paths, JSON field names or stereotype codes appear in the page's default views",
+          "testable": true,
+          "definition_of_done": "Visual check"
+        }
+      ],
+      "dependencies": [
+        {
+          "depends_on": "T12",
+          "dependency_type": "prerequisite"
+        }
+      ],
+      "source_requirements": [
+        "R-017",
+        "R-018",
+        "R-019"
+      ],
+      "source_goals": [
+        "SC-007"
+      ],
+      "deliverables": [
+        "Polished page"
+      ],
+      "risk_factors": [
+        {
+          "risk": "Polish expands without end",
+          "mitigation": "Limit to the effects listed in T08"
+        }
+      ]
+    },
+    {
+      "task_id": "T14",
+      "title": "Make Map Updates Routine",
+      "description": "Combine the metadata refresh, the data builder and the page update into one documented step so the page can be brought up to date after an orgModel change, in the way chosen for OQ-2.",
+      "category": "deployment",
+      "phase": "P4",
+      "priority": "P0",
+      "estimated_effort": null,
+      "acceptance_criteria": [
+        {
+          "criterion": "After adding an entity participant to an orgModel collaboration.md, running the documented update step shows the new entity on the page",
+          "testable": true,
+          "definition_of_done": "Demonstrated end to end"
+        },
+        {
+          "criterion": "The update step meets the ease-of-update check agreed in T01",
+          "testable": true,
+          "definition_of_done": "Check recorded"
+        }
+      ],
+      "dependencies": [
+        {
+          "depends_on": "T04",
+          "dependency_type": "prerequisite"
+        },
+        {
+          "depends_on": "T07",
+          "dependency_type": "prerequisite"
+        },
+        {
+          "depends_on": "T09",
+          "dependency_type": "prerequisite"
+        }
+      ],
+      "source_requirements": [
+        "R-020",
+        "R-021"
+      ],
+      "source_goals": [
+        "SC-008"
+      ],
+      "deliverables": [
+        "Update script or command",
+        "Update instructions"
+      ],
+      "risk_factors": [
+        {
+          "risk": "Someone edits the orgModel and forgets the update",
+          "mitigation": "Run the update from orgmodel-update (T04) or document it in the orgModel workflow"
+        }
+      ]
+    },
+    {
+      "task_id": "T15",
+      "title": "End-to-End Validation",
+      "description": "Validate the finished map against the real orgModel and every success criterion SC-001 to SC-008, including the walkthrough checks from T01.",
+      "category": "testing",
+      "phase": "P4",
+      "priority": "P0",
+      "estimated_effort": null,
+      "acceptance_criteria": [
+        {
+          "criterion": "Each success criterion SC-001 to SC-008 has a recorded pass or fail with evidence",
+          "testable": true,
+          "definition_of_done": "Validation report in artifacts/Testing"
+        },
+        {
+          "criterion": "Every requirement R-001 to R-021 is traced to a passing check or a recorded exception",
+          "testable": true,
+          "definition_of_done": "Traceability table in the report"
+        },
+        {
+          "criterion": "Any failure has a linked change document or follow-up task",
+          "testable": true,
+          "definition_of_done": "Links present"
+        }
+      ],
+      "dependencies": [
+        {
+          "depends_on": "T12",
+          "dependency_type": "prerequisite"
+        },
+        {
+          "depends_on": "T13",
+          "dependency_type": "prerequisite"
+        },
+        {
+          "depends_on": "T14",
+          "dependency_type": "prerequisite"
+        }
+      ],
+      "source_requirements": [
+        "R-001",
+        "R-002",
+        "R-003",
+        "R-004",
+        "R-005",
+        "R-006",
+        "R-007",
+        "R-008",
+        "R-009",
+        "R-010",
+        "R-011",
+        "R-012",
+        "R-013",
+        "R-014",
+        "R-015",
+        "R-016",
+        "R-017",
+        "R-018",
+        "R-019",
+        "R-020",
+        "R-021"
+      ],
+      "source_goals": [
+        "SC-001",
+        "SC-002",
+        "SC-003",
+        "SC-004",
+        "SC-005",
+        "SC-006",
+        "SC-007",
+        "SC-008"
+      ],
+      "deliverables": [
+        "Validation report"
+      ],
+      "risk_factors": [
+        {
+          "risk": "Subjective criteria are disputed",
+          "mitigation": "Use the checks agreed in T01"
+        }
+      ]
+    },
+    {
+      "task_id": "T16",
+      "title": "Write User and Maintainer Guide",
+      "description": "Write a short guide for people exploring the map and for maintainers who update it after orgModel changes.",
+      "category": "documentation",
+      "phase": "P4",
+      "priority": "P2",
+      "estimated_effort": null,
+      "acceptance_criteria": [
+        {
+          "criterion": "The user section explains selecting models, entities and cross-boundary links in plain language",
+          "testable": true,
+          "definition_of_done": "Reviewed by the project owner"
+        },
+        {
+          "criterion": "The maintainer section lets someone who did not build the map run the update step successfully",
+          "testable": true,
+          "definition_of_done": "Followed once by someone else or in a fresh checkout"
+        }
+      ],
+      "dependencies": [
+        {
+          "depends_on": "T14",
+          "dependency_type": "prerequisite"
+        }
+      ],
+      "source_requirements": [
+        "R-018",
+        "R-020"
+      ],
+      "source_goals": [
+        "SC-007",
+        "SC-008"
+      ],
+      "deliverables": [
+        "Guide in artifacts/Documentation"
+      ],
+      "risk_factors": []
+    }
+  ],
+  "dependency_graph": {
+    "critical_path": [
+      "T02",
+      "T03",
+      "T05",
+      "T07",
+      "T09",
+      "T11",
+      "T12",
+      "T13",
+      "T15"
+    ],
+    "parallel_tracks": [
+      {
+        "track_name": "Skill and metadata track",
+        "tasks": [
+          "T02",
+          "T03",
+          "T04",
+          "T05"
+        ]
+      },
+      {
+        "track_name": "Design track",
+        "tasks": [
+          "T01",
+          "T06",
+          "T08"
+        ]
+      },
+      {
+        "track_name": "Page track (after T07 and T08)",
+        "tasks": [
+          "T09",
+          "T10"
+        ]
+      },
+      {
+        "track_name": "Release track",
+        "tasks": [
+          "T14",
+          "T16"
+        ]
+      }
+    ]
+  },
+  "coverage": {
+    "requirements_covered": [
+      "R-001",
+      "R-002",
+      "R-003",
+      "R-004",
+      "R-005",
+      "R-006",
+      "R-007",
+      "R-008",
+      "R-009",
+      "R-010",
+      "R-011",
+      "R-012",
+      "R-013",
+      "R-014",
+      "R-015",
+      "R-016",
+      "R-017",
+      "R-018",
+      "R-019",
+      "R-020",
+      "R-021"
+    ],
+    "uncovered": []
+  },
+  "sources": [
+    "requirements.json",
+    "goals.json",
+    "domain-concepts.json",
+    "domain-alignment.json",
+    "design-decisions.md"
+  ],
+  "scope_note": "No scope-analysis.json exists; all 21 requirements are treated as in scope."
+}

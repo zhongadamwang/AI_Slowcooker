@@ -1,0 +1,53 @@
+{
+  "model_id": "UCM-BND-01-RecipeWorkflow",
+  "boundary_ref": {
+    "boundary_id": "BND-01-RecipeWorkflow",
+    "boundary_name": "RecipeWorkflow Boundary",
+    "boundary_type": "software",
+    "hierarchy_level": 3,
+    "hierarchy_path": "01-EServiceExpressOperationsBoundary/01-EServiceExpressBoundary/01-RecipeWorkflowBoundary",
+    "parent_boundary_id": "BND-02-EServiceExpress"
+  },
+  "actors": [
+    { "actor_id": "A-001", "actor_name": "Recipe Package Workflow", "boundary_id": "BND-01-RecipeWorkflow", "actor_kind": "internal-role", "interaction": "automated" },
+    { "actor_id": "A-002", "actor_name": "SCMDC Interface", "boundary_id": "BND-01-RecipeWorkflow", "actor_kind": "external-system", "interaction": "automated" }
+  ],
+  "use_cases": [
+    {
+      "use_case_id": "UC-001",
+      "name": "Load Reviewable Package",
+      "goal": "The Recipe Package Workflow obtains the job and its ordered procedure steps as a reviewable package",
+      "primary_actor_ref": "A-001",
+      "boundary_ref": "BND-01-RecipeWorkflow",
+      "requirement_refs": ["R-001", "R-005", "R-008", "R-022", "R-062"],
+      "script_ref": "use-case-scripts/UC-001.md"
+    },
+    {
+      "use_case_id": "UC-002",
+      "name": "Confirm and Lock Package Revision",
+      "goal": "The Recipe Package Workflow confirms the package, locks it as a new revision and sets the job status Confirmed",
+      "primary_actor_ref": "A-001",
+      "boundary_ref": "BND-01-RecipeWorkflow",
+      "requirement_refs": ["R-002", "R-027", "R-039", "R-054", "R-064", "R-065", "R-092"],
+      "script_ref": "use-case-scripts/UC-002.md"
+    },
+    {
+      "use_case_id": "UC-003",
+      "name": "Publish Locked Package to SCMDC",
+      "goal": "The Recipe Package Workflow saves the locked package and the selected WITS configuration in the JobProcedure table that SCMDC reads",
+      "primary_actor_ref": "A-001",
+      "boundary_ref": "BND-01-RecipeWorkflow",
+      "requirement_refs": ["R-003", "R-006", "R-007", "R-029", "R-031", "R-052", "R-053", "R-068", "R-093"],
+      "script_ref": "use-case-scripts/UC-003.md"
+    }
+  ],
+  "generated_at": "2026-11-28T12:00:00Z",
+  "changelog": [
+    { "version": "1.0", "date": "2026-11-24", "change": "Initial generation from the boundary's collaboration, process and domain models and PRJ-01 requirements. Only the Recipe Package Workflow sends into this boundary; the SCMDC Interface is an outbound-only recipient." },
+    { "version": "1.1", "date": "2026-11-25", "change": "Applied REQ-CHG-003 and REQ-ADD-001: publication is a save to the shared table that SCMDC reads, confirming sets the status Confirmed, and unlock is possible before the job starts." },
+    { "version": "1.2", "date": "2026-11-26", "change": "Applied REQ-CHG-005: unlock returns the job to Pending, and the SCMDC notice is a later phase." },
+    { "version": "1.3", "date": "2026-11-26", "change": "Hierarchy move: boundary is now Level 2 under 01-EServiceExpressOperationsBoundary; level and path updated, no content change" },
+    { "version": "1.4", "date": "2026-11-27", "change": "Hierarchy move: boundary is now Level 3 under 01-EServiceExpressBoundary (BND-02-EServiceExpress); level, path and parent boundary updated, no content change" },
+    { "version": "2.0", "date": "2026-11-28", "change": "Applied REQ-CHG-009 and REQ-CHG-011 (exchange contract v1, requirements v2.0). UC-001 returns release-one stage types (R-022) and NULL for missing values. UC-002 locks a new revision on each confirm with no concurrency lock (R-054), and Unlock after start is not prevented (R-092). UC-003 encodes values per R-093, saves only the first three units (R-007), never writes index 22 (R-031) and falls back to manual HMI operation when delivery fails (R-053). Script hierarchy levels corrected from 2 to 3. Use-case and actor IDs are unchanged." }
+  ]
+}

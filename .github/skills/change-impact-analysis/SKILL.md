@@ -1,6 +1,7 @@
 ---
 name: change-impact-analysis
 description: Trace how changes at one EDPS hierarchy level propagate to parent and child levels. Given a boundary restructuring, participant rename, or requirement modification, this skill identifies all affected artifacts across the full hierarchy tree, generates a prioritised impact report, and supports what-if mode so proposed changes can be evaluated without being applied. Use when a user wants to understand the blast radius of a hierarchy or requirement change, trace a requirement to all implementing artifacts, or run a pre-flight check before executing a hierarchy modification.
+license: MIT
 ---
 
 # Change Impact Analysis
@@ -19,10 +20,10 @@ Trace and enumerate all artifacts impacted by a boundary rename, boundary restru
   - `participant-change` — a participant is renamed, retyped, or removed within a `collaboration.md`
   - `requirement-change` — a requirement (e.g., R-302) is modified or removed
 - **Target**: one of:
-  - Folder path for boundary changes (e.g., `orgModel/01 - Skill Development Process/01-OrderBoundary/`)
+  - Folder path for boundary changes (e.g., `orgModel/01/02/`; model folders are named by number only)
   - Participant name for participant changes
   - Requirement ID for requirement changes (e.g., `R-302`)
-- **Root folder**: root of the hierarchy to scan (e.g., `orgModel/01 - Skill Development Process/`)
+- **Root folder**: root of the hierarchy to scan (e.g., `orgModel/01/`)
 - **Optional**: `--mode what-if` — enumerate all impacts without modifying any files (default: `what-if`)
 - **Optional**: `--mode apply` — apply safe navigational fixes automatically (path updates, breadcrumb rebuilds) after reporting impact; structural edits always require human review
 - **Optional**: `--depth [N]` — limit upward/downward traversal to N levels from the change point (default: unlimited)
@@ -76,7 +77,7 @@ The `change-impact-analysis` skill uses a 5-level internal severity scale. When 
 |----|------|-----------|----------|-------------|
 | CI-1 | Parent Reference Impact | Upward (N→N-1) | HIGH | A boundary change at Level N invalidates the parent's `## Sub-Processes` table entry and any `%% Decomposition:` comments in the parent `collaboration.md`. |
 | CI-2 | Child Navigation Impact | Downward (N→N+1…) | HIGH | A boundary change at Level N invalidates every child sub-process `**Parent Process**` link and every breadcrumb segment that passes through the changed folder. |
-| CI-3 | Participant Propagation Impact | Downward (N→N+1) | MEDIUM | Renaming or retyping a `control`-type participant at Level N invalidates the matching external `actor` entry in the Level N+1 `collaboration.md` and the sub-folder name derived from it. |
+| CI-3 | Participant Propagation Impact | Downward (N→N+1) | MEDIUM | Renaming or retyping a `control`-type participant at Level N invalidates the matching external `actor` entry in the Level N+1 `collaboration.md` and the child's name (its `main.md` heading, the parent's Sub-Processes link text and `hierarchy-index.md`). The numbered folder itself does not change. |
 | CI-4 | Hierarchy Index Impact | Global | MEDIUM | Any boundary change anywhere in the tree invalidates `hierarchy-index.md` at the root — specifically all rows referencing the changed folder path. |
 | CI-5 | Side-Document Impact | Local | LOW | Changes to a `collaboration.md` may require corresponding updates to the sibling `process.md` and `domain-model.md` files if they reference the changed boundary or participant by name. |
 
@@ -94,7 +95,7 @@ The `change-impact-analysis` skill uses a 5-level internal severity scale. When 
 
 ### Step 1 — Load Hierarchy Map
 
-1. Read `[root-folder]/hierarchy-metadata.json` if present (accelerates traversal); otherwise walk the filesystem.
+1. Read `[root-folder]/hierarchy-metadata.json` if present (accelerates traversal); otherwise walk the filesystem. Schema 1.2 and 1.3 files are both accepted; use only `nodes`, `folder`, `parent_id`, `children` and `level` for the map, and ignore fields this skill does not use (for example the 1.3 `box_boundary` and `box_boundaries`). If `build_metadata.py --check [root-folder]` reports the file `STALE`, walk the filesystem instead, or refresh it first.
 2. Build a **full parent-child map**: `{ folder → { level, parent, children: [...], files: [...] } }`.
 3. Locate the **change point** within the map:
    - For boundary changes: find the folder entry whose path matches the target.
@@ -120,7 +121,7 @@ For each folder at the change point or above (up to root or `--depth` limit):
 1. Identify the **immediate parent folder** (one level up).
 2. In the parent `main.md`, locate the `## Sub-Processes` table row whose link path contains the changed folder name.
 3. **Record as HIGH impact** if:
-   - The folder is renamed → the link path is now broken.
+   - The folder is renumbered or moved → the link path is now broken. (Renaming the model only changes its `main.md` heading; links keep working, but the row's link text `[NN] - [Name]` is stale — record that as MEDIUM.)
    - The folder is deleted → the row referencing it becomes a dangling link.
 4. In the parent `collaboration.md`, scan for `%% [Dd]ecompos(ed|ition):\s*\S*[ChangedName]`.
 5. **Record as HIGH impact** for each matching comment whose referenced path is now invalid.
@@ -138,11 +139,11 @@ For each folder **at or below** the change point (down to leaves or `--depth` li
 
 For participant-change or boundary-rename events:
 
-1. Derive the expected child `collaboration.md` location: `[parent-folder]/[NN]-[ParticipantName]Boundary/collaboration.md`.
+1. Find the child `collaboration.md` from the parent's `%% Decomposition: [ParticipantId] → [NN]/collaboration.md` comment (folder names are numbers and do not name the participant).
 2. Read the child `collaboration.md`.
 3. Find the external `actor`-type participant (outside `box … end`) whose label matches the old participant name.
 4. **Record as MEDIUM impact** on the child `collaboration.md` (actor label must be updated).
-5. If the participant is a `control` type being renamed, the **sub-folder name** itself is derived from the participant name — **record as HIGH impact** (folder rename required, triggering CI-1 and CI-2 cascades).
+5. If the participant is a `control` type being renamed, the folder keeps its number, so no folder rename and no CI-1/CI-2 cascade follow. **Record as MEDIUM impact** the child `main.md` heading (`# [NN] - [Label] Boundary`), the parent's Sub-Processes link text, breadcrumbs that show the name, and `hierarchy-index.md` (refreshed by `hierarchy-management`'s build). If the participant **alias** changes, the parent's `%% Decomposition:` comment must change too — **record as HIGH impact**, because without it the sub-model is no longer linked.
 
 #### CI-4 — Hierarchy Index Impact
 
@@ -286,8 +287,8 @@ Change Impact Analysis — [change type]: [target]
       "critical_flag": false,
       "affected_file": "path/to/parent/main.md",
       "affected_level": 0,
-      "impact_description": "Sub-Processes table row for '01-OrderBoundary' contains a broken link after folder rename to '01-NewOrderBoundary'",
-      "remediation": "Update the link in the ## Sub-Processes table from '../01-OrderBoundary/main.md' to '../01-NewOrderBoundary/main.md'",
+      "impact_description": "Sub-Processes table row for '02 - Order Boundary' contains a broken link after folder 02 was renumbered to 03",
+      "remediation": "Update the link in the ## Sub-Processes table from '02/main.md' to '03/main.md'",
       "remediation_required": true,
       "auto_fixable": true
     }
@@ -387,7 +388,7 @@ Change Impact Analysis — [change type]: [target]
 What-if mode (`--mode what-if`) is the default and is designed for pre-flight evaluation of proposed changes.
 
 **Typical workflow**:
-1. Invoke with the proposed target: `change-impact-analysis --mode what-if boundary-rename orgModel/01 - Skill Development Process/01-OrderBoundary/`
+1. Invoke with the proposed target: `change-impact-analysis --mode what-if boundary-rename orgModel/01/02/`
 2. Review the generated `change-impact-report.md` to assess all impacts.
 3. Decide whether to proceed, scope the change differently, or cancel.
 4. If proceeding, run the hierarchy change, then execute `change-impact-analysis --mode apply` to repair navigational artifacts.
@@ -417,7 +418,7 @@ What-if mode (`--mode what-if`) is the default and is designed for pre-flight ev
 |------|-----------|
 | CI-1 | Update the broken `## Sub-Processes` table link in the parent `main.md` to use the new folder name or remove the row if the boundary was deleted |
 | CI-2 | Rebuild `**Parent Process**` links and breadcrumb trails in all child `main.md` files; use `hierarchy-management` link rebuild or `--mode apply` |
-| CI-3 | Rename the external `actor` participant in the child `collaboration.md` to match the new parent participant label; update sub-folder name if derived from participant name |
+| CI-3 | Rename the external `actor` participant in the child `collaboration.md` to match the new parent participant label; update the child `main.md` heading, the parent's Sub-Processes link text and, if the alias changed, the `%% Decomposition:` comment; then refresh `hierarchy-index.md` |
 | CI-4 | Regenerate `hierarchy-index.md` at the root using `hierarchy-management`, or use `--mode apply` to auto-update the index |
 | CI-5 | Manually update `process.md` and `domain-model.md` to reflect the new boundary or participant name; review for semantic accuracy |
 | CR-1 | Review all flagged `collaboration.md` and `main.md` files to determine whether the requirement change affects the modelled constraints |

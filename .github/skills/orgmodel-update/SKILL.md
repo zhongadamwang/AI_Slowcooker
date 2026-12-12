@@ -1,7 +1,10 @@
 ---
 name: orgmodel-update
-description: Manage updates to organizational model documents and folder structures. Updates orgModel hierarchy including process documentation, domain models, collaboration diagrams, and test cases based on requirements processing results and domain analysis outputs.
+description: Apply accepted changes to the organization's model documents in OrgDocument/orgModel - process overviews, domain models with class diagrams, process flows, collaboration diagrams, vocabulary, and test case lists - from a project's domain analysis and the accepted plans of process-merge, model-integration, and process-findtopandupdate, without overwriting files documentation-automation owns, and record what changed in orgmodel-update-summary.md. The only skill that writes the orgModel from project analysis. Use when analysis or an accepted integration plan should now be reflected in the organizational model, or when the user asks to update the orgModel, vocabulary, or test case list.
 license: MIT
+metadata:
+  version: 1.1.0
+  last-updated: "2026-11-17"
 ---
 
 # OrgModel Update
@@ -11,13 +14,21 @@ Systematically manages updates to organizational model documents and folder stru
 ## Intent
 Maintain the orgModel hierarchy with systematic updates to process documentation, domain models, collaboration diagrams, and test cases. Ensures organizational models remain current with evolving requirements while preserving existing content structure and maintaining cross-reference integrity.
 
+### Use-Case and UI Model Index Awareness
+
+When a boundary folder this skill updates already has a `use-case-model.md`/`.json` (from `usecase-generatemodel`) and/or a `ui-model.md`/`.json` (from `ui-generatemodel`), this skill's updates to that folder's `main.md` must include them in its navigation/index content — alongside the existing `domain-model.md`/`process.md`/`collaboration.md`/`vocabulary.md`/`test-case-list.md` links — rather than silently omitting them because they predate this skill's own file set. This skill does **not** generate or modify `use-case-model.*`/`ui-model.*` content itself; it only ensures `main.md`'s navigation stays complete when those files exist. See [cross-model-alignment-contract.md](../model-validatealignment/references/cross-model-alignment-contract.md) Section 5 for the full additive file/folder layout these two new file types follow.
+
+## Sole Writer
+
+This is the only skill that writes organizational model documents from project analysis. `process-merge`, `model-integration`, and `process-findtopandupdate` produce plans; apply a plan only once it is accepted (in `traditional` collaboration mode by the process owner; in `solo` mode by the developer, stated explicitly), and say in the update summary which plan and which items were applied. The orgModel is under version control: commit each applied update so it can be reviewed and, if needed, reverted.
+
 ## Scope and Pipeline Position
 
 **Trigger**: Project analysis outputs — domain concept extraction ([domain-extractconcepts](../domain-extractconcepts/SKILL.md)), entity alignment ([domain-alignentities](../domain-alignentities/SKILL.md)), and collaboration diagram data ([diagram-generatecollaboration](../diagram-generatecollaboration/SKILL.md)).
 
 **Primary inputs**: `domain-alignment.json` / `domain-concepts.json` from the project analysis phase.
 
-**Operates at**: The orgModel process folder level (e.g., `orgModel/01 - Skill Development Process/`). Does **not** recurse into per-hierarchy-node sub-folders created by `hierarchy-management`.
+**Operates at**: The orgModel process folder level (e.g., `OrgDocument/orgModel/01/`). Does **not** recurse into per-hierarchy-node sub-folders created by `hierarchy-management`.
 
 ### Relative to `documentation-automation`
 
@@ -39,26 +50,27 @@ hierarchy-management → documentation-automation → [hierarchy node files per 
 domain-extractconcepts ┐
 domain-alignentities   ├─→ orgmodel-update ─→ vocabulary.md, test-case-list.md (always)
                        │                  └─→ pending-orgmodel-updates.md  (if EDPS-hierarchy-managed folder)
-                       └─→ [normal file generation if no hierarchy-metadata.json]
+                       └─→ [normal file generation if the folder is not hierarchy-managed]
 ```
 
 ## Inputs
-- **Primary**: `projects/[project-name]/artifacts/Analysis/domain-concepts.json` (from domain-extractconcepts skill)
-- **Secondary**: `projects/[project-name]/artifacts/Analysis/domain-alignment.json` (from domain-alignentities skill)
-- **Tertiary**: `projects/[project-name]/artifacts/Analysis/collaboration-diagrams.json` (from diagram-generatecollaboration skill)
-- **Context**: `projects/[project-name]/artifacts/Analysis/requirements.json` (for traceability)
-- **Existing**: `orgModel/[NN] - [Process Name]/` (existing organizational model content)
+- **Primary**: `OrgDocument/projects/[NN] - [Project Name]/artifacts/Analysis/domain-concepts.json` (from domain-extractconcepts skill)
+- **Secondary**: `OrgDocument/projects/[NN] - [Project Name]/artifacts/Analysis/domain-alignment.json` (from domain-alignentities skill)
+- **Tertiary**: `OrgDocument/projects/[NN] - [Project Name]/artifacts/Analysis/collaboration-diagrams.json` (from diagram-generatecollaboration skill)
+- **Context**: `OrgDocument/projects/[NN] - [Project Name]/artifacts/Analysis/requirements.json` (for traceability)
+- **Existing**: `OrgDocument/orgModel/[NN]/` (existing organizational model content)
 - **Diagram Updates**: Class diagram updates triggered by domain alignment results
+- **Accepted plans** (when the integration skills ran): `process-integration-plan.md` (from `process-merge`), `model-integration.json` (from `model-integration`), `orgmodel-update-plan.md` (from `process-findtopandupdate`)
 
 ## Outputs
 **Files Updated/Generated:**
-- `orgModel/[NN] - [Process Name]/main.md` - Updated process overview with new elements
-- `orgModel/[NN] - [Process Name]/domain-model.md` - Updated domain model with aligned entities
-- `orgModel/[NN] - [Process Name]/process.md` - Updated process flow documentation  
-- `orgModel/[NN] - [Process Name]/collaboration.md` - Updated collaboration diagrams
-- `orgModel/[NN] - [Process Name]/vocabulary.md` - Updated terminology consistency mapping
-- `orgModel/[NN] - [Process Name]/test-case-list.md` - Updated test case master list
-- `projects/[project-name]/artifacts/Analysis/orgmodel-update-summary.md` - Change summary and validation report
+- `OrgDocument/orgModel/[NN]/main.md` - Updated process overview with new elements
+- `OrgDocument/orgModel/[NN]/domain-model.md` - Updated domain model with aligned entities
+- `OrgDocument/orgModel/[NN]/process.md` - Updated process flow documentation  
+- `OrgDocument/orgModel/[NN]/collaboration.md` - Updated collaboration diagrams
+- `OrgDocument/orgModel/[NN]/vocabulary.md` - Updated terminology consistency mapping
+- `OrgDocument/orgModel/[NN]/test-case-list.md` - Updated test case master list
+- `OrgDocument/projects/[NN] - [Project Name]/artifacts/Analysis/orgmodel-update-summary.md` - Change summary and validation report
 
 ### Update Summary Structure (`orgmodel-update-summary.md`)
 ```markdown
@@ -66,13 +78,13 @@ domain-alignentities   ├─→ orgmodel-update ─→ vocabulary.md, test-case
 
 **Project**: [Project Name]  
 **Generated**: [ISO8601 timestamp]  
-**Process Model**: [NN] - [Process Name]  
+**Process Model**: [NN] - [Process Name] (`OrgDocument/orgModel/[NN]/`)  
 **Source Analysis**: [source file references]
 
 ## Changes Applied
 
 ### Structure Updates
-- [ ] Created new orgModel folder: `orgModel/[NN] - [Process Name]/`
+- [ ] Created new orgModel folder: `OrgDocument/orgModel/[NN]/`
 - [ ] Updated existing structure with [N] new elements
 - [ ] Preserved [N] existing elements
 
@@ -103,8 +115,8 @@ domain-alignentities   ├─→ orgmodel-update ─→ vocabulary.md, test-case
 
 **Create/Update Process Folder**
 ```
-orgModel/[NN] - [Process Name]/
-├── main.md               # Process overview with navigation
+orgModel/[NN]/             # Named by number only; a new process takes the next unused number
+├── main.md               # Process overview with navigation; first heading # [NN] - [Process Name]
 ├── domain-model.md       # Actors, systems, entities from domain analysis
 ├── process.md            # Process flows, activities, decision points
 ├── collaboration.md      # Entity interactions and sequence diagrams  
@@ -114,182 +126,15 @@ orgModel/[NN] - [Process Name]/
     └── tc-[proc-id]-[sequence].md
 ```
 
+Process and boundary folders are named by their two-digit number only; the name lives in the `main.md` heading and in `hierarchy-index.md` (see `hierarchy-management`'s [folder naming](../hierarchy-management/references/folder-naming.md)). Never name a new folder `[NN] - [Process Name]`; to find an existing process by name, read `OrgDocument/orgModel/hierarchy-index.md`.
+
 **Numbering Convention**: Use next available NN sequence number in orgModel folder structure
 
 ### 2. Content Generation Patterns
 
-#### main.md Structure
-```markdown
-<!-- Identifier: I-[NN] -->
+The templates for `main.md`, `domain-model.md`, `process.md`, `collaboration.md`, `vocabulary.md`, and `test-case-list.md` are in [references/document-templates.md](references/document-templates.md). Follow them when creating a document; when updating one, change only the sections the update concerns.
 
-# [NN] - [Process Name]
-
-## Purpose
-[Business purpose derived from requirements analysis]
-
-## Process Flow  
-See [process.md](process.md) for detailed activity diagram.
-
-## Collaborations
-See [collaboration.md](collaboration.md) for entity interactions.
-
-## Domain Model
-See [domain-model.md](domain-model.md) for actors and entities.
-
-## Sub-Processes
-[List nested processes identified from analysis]
-
-## Test Coverage
-See [test-case-list.md](test-case-list.md) for verification test cases.
-
-## Related Changes
-<!-- Traceability to source requirements and changes -->
-```
-
-#### domain-model.md Structure  
-```markdown
-<!-- Identifier: DM-[NN] -->
-
-# Domain Model: [Process Name]
-
-## Actors
-[Human and system actors from domain analysis]
-
-### [Actor Name]
-- **Type**: Human/System/External
-- **Responsibilities**: [key responsibilities]
-- **Interactions**: [primary entity interactions]
-
-## Key Entities
-[Business entities from domain concepts extraction]
-
-### [Entity Name] 
-- **Definition**: [entity definition]
-- **Attributes**: [key attributes]
-- **Relationships**: [entity relationships]
-- **Domain Area**: [functional area]
-
-## Systems and Components
-[Technical systems involved in process]
-
-### [System Name]
-- **Purpose**: [system role]
-- **Interfaces**: [external connections]
-- **Key Functions**: [primary capabilities]
-```
-
-#### process.md Structure
-```markdown
-<!-- Identifier: P-[NN] -->
-
-# Process: [Process Name]
-
-## Overview
-[Process purpose and scope]
-
-## Process Flow
-
-```mermaid
-flowchart TD
-    A[Start] --> B[Activity 1]
-    B --> C{Decision Point}
-    C -->|Yes| D[Activity 2]
-    C -->|No| E[Activity 3]
-    D --> F[End]
-    E --> F
-```
-
-## Activities
-
-### [Activity Name]
-- **Input**: [required inputs]
-- **Process**: [activity description]
-- **Output**: [produced outputs]
-- **Responsible**: [actor/role responsible]
-- **Validation**: [quality checks]
-
-## Decision Points
-[Critical decision points with criteria]
-
-## Exception Handling  
-[Error conditions and recovery procedures]
-```
-
-#### collaboration.md Structure
-```markdown
-<!-- Identifier: C-[NN] -->
-
-# Collaboration: [Process Name]
-
-## Entity Interactions
-
-```mermaid
-sequenceDiagram
-    participant A as Actor
-    participant S as System
-    participant D as Data Store
-    
-    A->>S: Request
-    S->>D: Query
-    D-->>S: Response
-    S-->>A: Result
-```
-
-## Interaction Patterns
-[Description of key interaction patterns]
-
-## Communication Channels
-[How entities communicate]
-
-## Data Flow
-[Information flow between entities]
-```
-
-#### vocabulary.md Structure
-```markdown
-<!-- Identifier: V-[NN] -->
-
-# Vocabulary: [Process Name]
-
-## Canonical Terms
-[Standardized terminology for the process]
-
-| Term | Definition | Aliases | Context |
-|------|------------|---------|---------|
-| [Term] | [Definition] | [Synonyms] | [Usage context] |
-
-## Domain Alignment
-[Mapping to enterprise domain models]
-
-## Consistency Rules
-[Guidelines for term usage across process]
-```
-
-#### test-case-list.md Structure
-```markdown
-<!-- Identifier: TCL-[NN] -->
-
-# Test Case List: [Process Name]
-
-## Test Coverage Overview
-[Summary of testing scope and approach]
-
-## Test Cases
-
-| TC ID | Test Category | Title | Priority | Source Requirement |
-|-------|---------------|-------|----------|-------------------|
-| tc-[NN]-001 | Functional | [Test title] | High | R-[ID] |
-
-## Test Categories
-- **Functional**: Core process functionality
-- **Integration**: Cross-entity interactions  
-- **Exception**: Error handling and recovery
-- **Performance**: Process efficiency measures
-- **Compliance**: Regulatory/standards adherence
-
-## Validation Criteria
-[Process success criteria for testing]
-```
+Apply the shared [Mermaid generation rules](../diagram-generatecollaboration/SKILL.md#3-mermaid-generation-rules) to generated or updated diagrams: escape semicolons in visible text as `#59;` and use PascalCase for class names, properties, and methods.
 
 ### 3. Content Update Logic
 
@@ -326,12 +171,12 @@ When updating `domain-model.md`, this skill now integrates with diagram generati
 
 ```mermaid
 classDiagram
-    class Entity:::category {
-        +attribute: Type
-        +operation()
+    class DomainEntity:::category {
+        +PropertyName: Type
+        +MethodName()
     }
     
-    Entity --> RelatedEntity
+    DomainEntity --> RelatedEntity
     
     %% Styling Definitions
     classDef actor fill:#e1f5fe
@@ -392,26 +237,30 @@ classDiagram
 
 #### Guard Algorithm (run before writing `main.md`, `process.md`, `collaboration.md`, or `domain-model.md`)
 
-1. For each target orgModel folder, search for `hierarchy-metadata.json` in:
-   - The folder itself
-   - Up to 3 ancestor levels within `orgModel/` (e.g., `../`, `../../`, `../../../`)
-2. **If `hierarchy-metadata.json` IS found** → folder is EDPS-hierarchy-managed:
+1. For each target orgModel folder, decide whether it is hierarchy-managed. A folder is **hierarchy-managed** when it is itself a boundary sub-process folder (a numbered folder `[NN]` inside a process or boundary folder), or when the process's `hierarchy-metadata.json` records at least one decomposition (`hierarchy_statistics.decomposed_count` > 0, or any node with `status: "decomposed"`). The file existing is not enough: `hierarchy-management`'s build/refresh operation writes it for every process, decomposed or not (schema 1.3). Look for `hierarchy-metadata.json` in the folder itself and up to 3 ancestor levels within `OrgDocument/orgModel/` (e.g., `../`, `../../`, `../../../`).
+2. **If the folder IS hierarchy-managed** → do not write the shared files:
    - **Do NOT generate** `main.md`, `process.md`, `collaboration.md`, or `domain-model.md` directly.
    - Instead, write all proposed additions (new domain entities, aligned concepts, process notes) to `[folder]/pending-orgmodel-updates.md` using the format below.
    - Log a recommendation: *"Re-run `documentation-automation` with the updated `domain-concepts.json` as context to incorporate these changes into the hierarchy-managed files."*
    - **Exception — `--force-overwrite` flag**: When `orgmodel-update` is invoked with `--force-overwrite`, skip the guard and overwrite all files unconditionally. Use only for deliberate full regeneration in controlled workflows.
-3. **If `hierarchy-metadata.json` is NOT found** → generate all files normally per existing behavior.
+3. **If the folder is NOT hierarchy-managed** (no metadata file, or a file with no decomposition) → generate all files normally per existing behavior.
 4. **Exempt files** — `vocabulary.md` and `test-case-list.md` are **always updated directly** regardless of guard outcome (step 2 or 3). These files are not generated by `documentation-automation`.
+5. **Refresh the hierarchy metadata** — whenever this skill wrote a `collaboration.md` (step 3, or `--force-overwrite`), run `hierarchy-management`'s build/refresh operation on the process folder so `hierarchy-metadata.json` and the orgModel index stay in step with the diagram (PRJ-08 gap G-03):
+   ```bash
+   python3 .github/skills/hierarchy-management/scripts/build_metadata.py "[process-folder]"
+   python3 .github/skills/hierarchy-management/scripts/build_metadata.py --index OrgDocument/orgModel
+   ```
+   Report its warnings in `orgmodel-update-summary.md`. Skip this step when the guard wrote `pending-orgmodel-updates.md` instead.
 
 #### `pending-orgmodel-updates.md` Format
 
 ```markdown
 # Pending OrgModel Updates
 
-**Folder**: `orgModel/[NN] - [Process Name]/`
+**Folder**: `OrgDocument/orgModel/[NN]/`
 **Generated**: [ISO8601 timestamp]
 **Source Analysis**: [path to domain-concepts.json and/or domain-alignment.json used as input]
-**Guard Triggered By**: `hierarchy-metadata.json` found at `[path]`
+**Guard Triggered By**: `[path]` is a boundary folder, or `hierarchy-metadata.json` at `[path]` records a decomposition
 
 > ⚠ This folder is managed by an EDPS hierarchy. The four shared files (`main.md`, `process.md`,
 > `collaboration.md`, `domain-model.md`) were NOT overwritten. Apply the additions below manually,
@@ -470,11 +319,11 @@ classDiagram
 
 | Skill | Relationship |
 |-------|-------------|
-| `documentation-automation` | **Upstream / higher precedence for shared files**. Triggered by `hierarchy-management` decomposition; owns `main.md`, `process.md`, `collaboration.md`, `domain-model.md` in hierarchy-managed folders. `orgmodel-update` defers to `documentation-automation` for those files when `hierarchy-metadata.json` is present. See `documentation-automation/SKILL.md` for its scope. |
+| `documentation-automation` | **Upstream / higher precedence for shared files**. Triggered by `hierarchy-management` decomposition; owns `main.md`, `process.md`, `collaboration.md`, `domain-model.md` in hierarchy-managed folders. `orgmodel-update` defers to `documentation-automation` for those files when the folder is hierarchy-managed (see §5). See `documentation-automation/SKILL.md` for its scope. |
 | `domain-extractconcepts` | Provides `domain-concepts.json` — the primary input for this skill |
 | `domain-alignentities` | Provides `domain-alignment.json` — the secondary input for entity alignment |
 | `diagram-generatecollaboration` | Provides `collaboration-diagrams.json`; also validates EDPS boundary rules referenced in collaboration.md updates |
-| `hierarchy-management` | Creates folder structure and `hierarchy-metadata.json`; presence of that file activates the EDPS-Hierarchy Guard in this skill |
+| `hierarchy-management` | Creates folder structure and `hierarchy-metadata.json`. A recorded decomposition in that file (not the file alone) activates the EDPS-Hierarchy Guard in this skill; its build/refresh operation is run after this skill changes a `collaboration.md` |
 
 ## Configuration Options
 
@@ -499,3 +348,10 @@ classDiagram
 **Integration**: GitHub Copilot, VS Code environment, EDPS skill framework, Mermaid class diagram generation
 **Maintenance**: Update templates based on organizational model evolution
 **Diagram Support**: Automatic class diagram generation and synchronization with textual domain models
+
+## Completion Gate
+
+```bash
+python3 .github/skills/edps-workflow-orchestrator/scripts/run_gate.py orgmodel-update \
+    --project "OrgDocument/projects/[NN] - [Project Name]"
+```

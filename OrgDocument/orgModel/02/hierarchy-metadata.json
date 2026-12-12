@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.3",
+  "root_process": {
+    "id": "ui-prototype-skill-development-process",
+    "name": "UI Prototype Skill Development Process",
+    "folder": "02",
+    "level": 0
+  },
+  "generated_at": "2026-12-10T18:14:40Z",
+  "last_updated": "2026-12-12T02:10:10Z",
+  "complexity_thresholds": {
+    "level_0_max_interactions": 7,
+    "level_n_max_interactions": 12,
+    "decomposition_candidate_min_interactions": 5
+  },
+  "nodes": {},
+  "hierarchy_statistics": {
+    "total_nodes": 0,
+    "max_depth": 0,
+    "leaf_count": 0,
+    "decomposed_count": 0,
+    "available_count": 0,
+    "boundary_count": 0,
+    "box_boundary_count": 0,
+    "nodes_by_level": {},
+    "breadth_at_deepest_level": 0,
+    "scale_management": {
+      "critical_warnings": [],
+      "advisory_warnings": [],
+      "decomposition_candidates": [],
+      "total_interactions_by_level": {
+        "0": 0
+      }
+    }
+  }
+}

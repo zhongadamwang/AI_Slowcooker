@@ -1,0 +1,56 @@
+{
+  "round_id": "ROUND-FIXTURE-001",
+  "boundary_scope": [
+    {
+      "boundary_id": "BND-ROOT",
+      "boundary_name": "Root Boundary",
+      "boundary_type": "non-software",
+      "hierarchy_level": 0,
+      "hierarchy_path": "01",
+      "parent_boundary_id": null
+    },
+    {
+      "boundary_id": "BND-CHILD-SW",
+      "boundary_name": "Child Software Boundary",
+      "boundary_type": "software",
+      "hierarchy_level": 1,
+      "hierarchy_path": "01/01",
+      "parent_boundary_id": "BND-ROOT"
+    },
+    {
+      "boundary_id": "BND-GRANDCHILD",
+      "boundary_name": "Grandchild Boundary",
+      "boundary_type": "software",
+      "hierarchy_level": 2,
+      "hierarchy_path": "01/01/01",
+      "parent_boundary_id": "BND-CHILD-SW"
+    }
+  ],
+  "source_model_versions": {
+    "BND-ROOT": {
+      "boundary": "d211f97da8f7aa28",
+      "domain_model": "6786714b64c330b9",
+      "process_model": null,
+      "use_case_model": "c914a3022e93cfb0",
+      "ui_model": "e614891d78dba4d3"
+    },
+    "BND-CHILD-SW": {
+      "boundary": "c4f96db565df00b1",
+      "domain_model": "af2afeba40724f07",
+      "process_model": null,
+      "use_case_model": "eb20fffac7c60293",
+      "ui_model": "f18d49789b07e306"
+    },
+    "BND-GRANDCHILD": {
+      "boundary": "93064cb3a2299bbc",
+      "domain_model": "0a9f11a0cdfd13ed",
+      "process_model": null,
+      "use_case_model": "7455c091f452d3d4",
+      "ui_model": "31674aabdf2fb991"
+    }
+  },
+  "status": "PASS",
+  "findings": [],
+  "clarification_questions": [],
+  "generated_at": "2026-11-08T00:00:00Z"
+}

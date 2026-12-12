@@ -2,8 +2,9 @@
 name: project-document-management
 description: Initialize and manage project documentation structures following hierarchical folder guidelines. Creates consistent project trees with requirements, artifacts, and organizational modeling documents. Supports flat (Project 1) and EDPS-hierarchical (Project 3) archetypes, an opt-in UI Prototype artifact category for UI prototyping skills, integrates with documentation-automation for stub generation, tracks project evolution metadata, and supports a solo vs. traditional collaboration mode orthogonal to archetype.
 license: MIT
-version: 2.3.0
-last-updated: 2026-10-27
+metadata:
+  version: 2.3.0
+  last-updated: "2026-10-27"
 ---
 
 # Project Document Management
@@ -29,7 +30,7 @@ Bootstrap and maintain a standardised EDPS project documentation tree — creati
 - `main.md` in every directory created or managed by the initialization workflow
 - `README.md`, `project-plan.md`, task files, and process documentation appropriate to the selected archetype
 - `project-metadata.json` — Machine-readable project metadata and evolution history
-- *(standard and hierarchical archetypes)* `orgModel/[NN] - [Process Name]/` tree; hierarchical boundary folders receive `documentation-automation` stubs
+- *(standard and hierarchical archetypes)* `orgModel/[NN]/` tree (folder named by number only; the process name is the `main.md` heading); hierarchical boundary folders receive `documentation-automation` stubs
 
 ## `main.md` Directory Documentation Rules
 
@@ -122,8 +123,8 @@ Full project artifacts + `orgModel` process folder with standard modeling files.
 ├── project-plan.md
 └── README.md
 
-orgModel/[NN] - [Process Name]/
-├── main.md
+orgModel/[NN]/                      ← process folder, named by its number only
+├── main.md                          ← first heading: # [NN] - [Process Name]
 ├── process.md
 ├── collaboration.md
 ├── domain-model.md
@@ -134,21 +135,22 @@ orgModel/[NN] - [Process Name]/
 ```
 
 ### `hierarchical` — EDPS Boundary-First Style (Project 3+)
-All `standard` content plus `orgModel` folders using the `[NN]-[Name]Boundary/` hierarchy pattern. Each boundary sub-folder receives a meaningful `main.md` summary and `documentation-automation` stubs for its remaining process documents. Use when designing multi-level EDPS process hierarchies.
+All `standard` content plus numbered boundary sub-folders (`[NN]/`, see `hierarchy-management`'s [folder naming](../hierarchy-management/references/folder-naming.md)). Each boundary sub-folder receives a meaningful `main.md` summary and `documentation-automation` stubs for its remaining process documents. Use when designing multi-level EDPS process hierarchies.
 
 ```
-orgModel/[NN] - [Process Name]/
-├── main.md
+orgModel/[NN]/
+├── main.md                        ← # [NN] - [Process Name]
 ├── process.md
-├── collaboration.md               ← defines boundary sub-folders
+├── collaboration.md               ← defines boundary sub-folders (%% Decomposition: <Participant> → [NN]/collaboration.md)
 ├── domain-model.md
 ├── vocabulary.md
 ├── test-case-list.md
 ├── test-cases/
 │   └── main.md
 ├── hierarchy-metadata.json        ← created by hierarchy-management
-└── [NN]-[BoundaryName]Boundary/   ← one per control-type participant
-    ├── main.md                    ← concise directory summary, then expanded by documentation-automation
+├── hierarchy-index.md             ← number-to-name index, written by hierarchy-management
+└── [NN]/                          ← one per decomposed control-type participant
+    ├── main.md                    ← # [NN] - [Participant Label] Boundary; directory summary, then expanded by documentation-automation
     ├── process.md                 ← [TO BE GENERATED - invoke documentation-automation]
     ├── collaboration.md           ← [TO BE GENERATED - invoke documentation-automation]
     └── domain-model.md            ← [TO BE GENERATED - invoke documentation-automation]
@@ -270,8 +272,8 @@ Add row to `OrgDocument/projects/projects.md`:
 If `orgModel process name` was provided or archetype requires it:
 
 ```
-OrgDocument/orgModel/[NN] - [Process Name]/
-├── main.md
+OrgDocument/orgModel/[NN]/
+├── main.md                  ← first heading: # [NN] - [Process Name]
 ├── process.md
 ├── collaboration.md
 ├── domain-model.md
@@ -283,18 +285,20 @@ OrgDocument/orgModel/[NN] - [Process Name]/
 ```
 
 **File initialization rules**:
-- `main.md`, `process.md`, `collaboration.md`, `domain-model.md` → write with the standard EDPS templates (see below); `main.md` must also summarize the process folder's purpose and contents
+- The folder is named by the process number only (`01`), never `[NN] - [Process Name]`; the next unused number among `OrgDocument/orgModel`'s numbered folders
+- `main.md`, `process.md`, `collaboration.md`, `domain-model.md` → write with the standard EDPS templates (see below); `main.md` must also summarize the process folder's purpose and contents, and its first heading `# [NN] - [Process Name]` is where the process name lives
+- Afterwards run `python3 .github/skills/hierarchy-management/scripts/build_metadata.py --index OrgDocument/orgModel` so the process appears in `orgModel/hierarchy-index.md`
 - `vocabulary.md`, `test-case-list.md` → write empty stubs with heading only; `orgmodel-update` owns their content
 - `test-cases/main.md` → describe the folder's purpose and explain that individual test cases belong there
 
 ### Step 6 — Initialize Boundary Sub-folders (hierarchical archetype only)
 
-For each `control`-type participant identified in the top-level `collaboration.md`, create a boundary sub-folder:
+For each `control`-type participant identified in the top-level `collaboration.md`, create a boundary sub-folder named by the next unused two-digit number, and add `%% Decomposition: [ParticipantId] → [NN]/collaboration.md` to the parent `collaboration.md` (the folder name does not say which participant it decomposes). Prefer `hierarchy-management`'s decompose operation, which does all of this:
 
 ```
-orgModel/[NN] - [Process Name]/
-└── [NN]-[BoundaryName]Boundary/
-    ├── main.md          ← create a meaningful directory summary; documentation-automation expands it
+orgModel/[NN]/
+└── [NN]/
+    ├── main.md          ← # [NN] - [Participant Label] Boundary, then a meaningful directory summary; documentation-automation expands it
     ├── process.md       ← insert stub: [TO BE GENERATED - invoke documentation-automation]
     ├── collaboration.md ← insert stub: [TO BE GENERATED - invoke documentation-automation]
     └── domain-model.md  ← insert stub: [TO BE GENERATED - invoke documentation-automation]
@@ -304,7 +308,7 @@ After creating each boundary folder, **invoke `documentation-automation`** to re
 
 **Invocation pattern**:
 ```
-[After creating boundary folder] → invoke documentation-automation for [process-folder]/[NN]-[Name]Boundary/
+[After creating boundary folder] → invoke documentation-automation for [process-folder]/[NN]/
 ```
 
 ## Iterative Update Workflow
@@ -318,7 +322,7 @@ Use this workflow when evolving an **existing** project structure to add EDPS me
 ### Upgrade Archetype
 | From → To | Actions |
 |-----------|---------|
-| `flat` → `standard` | Add `Documentation/` to artifacts; create `orgModel/[NN] - [Process Name]/` tree if process name provided |
+| `flat` → `standard` | Add `Documentation/` to artifacts; create `orgModel/[NN]/` tree if process name provided |
 | `flat` → `hierarchical` | All standard actions plus boundary sub-folder stubs |
 | `standard` → `hierarchical` | Add boundary sub-folder stubs for `control`-type participants in existing `collaboration.md` |
 
@@ -356,7 +360,7 @@ Use the directory documentation rules above for every generated folder that does
 - [`README.md`](README.md) — Project summary and quick reference
 - [`tasks/README.md`](tasks/README.md) — Task overview and tracking
 - [`artifacts/Source Materials/main.md`](artifacts/Source%20Materials/main.md) — Original project documents, transcripts, references, and drafts
-- [`../../orgModel/[NN] - [Process Name]/main.md`](../../orgModel/[NN]%20-%20[Process%20Name]/main.md) — Linked organizational process model
+- [`[NN] - [Process Name]`](../../orgModel/[NN]/main.md) — Linked organizational process model
 
 ## Dependencies
 - [List of project dependencies]
@@ -409,7 +413,7 @@ See [collaboration.md](collaboration.md) for entity interactions.
 See [domain-model.md](domain-model.md) for actors and entities.
 
 ## Sub-Processes
-[List of boundary sub-folder links — e.g., [01-OrderServiceBoundary](01-OrderServiceBoundary/main.md)]
+[List of boundary sub-folder links — e.g., [01 - Order Service Boundary](01/main.md)]
 
 ## Test Coverage
 See [test-case-list.md](test-case-list.md) for verification test cases.
@@ -468,13 +472,13 @@ Use the standard directory `main.md` template for `main.md` so the folder is sea
 7. Create `main.md` indexes in `artifacts/`, each artifact category, and `tasks/`
 8. Create `tasks/` with `README.md`, `task-tracking.md`, and `task-template.md`
 9. Update `projects.md` registry
-10. *(standard/hierarchical)* Create `orgModel/[NN] - [Process Name]/` tree and `test-cases/main.md`
+10. *(standard/hierarchical)* Create `orgModel/[NN]/` tree and `test-cases/main.md`
 11. *(hierarchical)* Create boundary-folder summaries and process-document stubs; invoke `documentation-automation` per boundary folder
 
 ### Initialize Process Model
 **Parameters**: `process_number`, `process_name`, `scope_description`, `archetype` (default: `standard`)  
 **Actions**:
-1. Create `orgModel/[NN] - [Process Name]/` folder
+1. Create `orgModel/[NN]/` folder (number only; the name goes in the `main.md` heading)
 2. Generate `main.md`, `process.md`, `collaboration.md`, `domain-model.md` from templates
 3. Create `vocabulary.md`, `test-case-list.md` stubs (content owned by `orgmodel-update`)
 4. Create `test-cases/` folder with a descriptive `main.md`
@@ -503,7 +507,7 @@ This operation never touches folder structure, archetype, or any other metadata 
 
 ### Structure Validation
 **Actions**:
-1. Verify folder naming conventions (`[NN] - [Name]` for projects; `[NN]-[Name]Boundary` for hierarchy nodes)
+1. Verify folder naming conventions (`[NN] - [Name]` for projects; `[NN]` for process and boundary folders). A model folder still named `[NN] - [Name]` or `[NN]-[Name]Boundary` uses the old convention: report it and point to `migration-tools`
 2. Check that every directory in the managed tree contains a non-empty `main.md` with a purpose and an accurate immediate-contents summary
 3. Check expected archetype-specific files and folders
 4. Validate `project-metadata.json` presence and schema
@@ -514,25 +518,10 @@ This operation never touches folder structure, archetype, or any other metadata 
 ## Naming Conventions
 
 ### Folders
-- Projects: `[NN] - [Project Name]` (e.g., "01 - Customer Portal")
-- Processes: `[NN] - [Process Name]` (e.g., "02 - User Authentication")
-- Artifacts: Descriptive names without numbering (e.g., "Analysis", "UI Mockups")
-
-### Files  
-- Main documentation: `main.md`
-- Process diagrams: `process.md`  
-- Collaboration diagrams: `collaboration.md`
-- Domain models: `domain-model.md`
-- Vocabulary: `vocabulary.md`
-- Test case lists: `test-case-list.md`
-- Individual test cases: `tc-[identifier]-[3-digit-sequence].md`
-
-## Naming Conventions
-
-### Folders
 - Projects: `[NN] - [Project Name]` (e.g., `03 - Building Skills Iteration 2`)
-- Standard process nodes: `[NN] - [Process Name]` (e.g., `01 - Skill Development Process`)
-- Hierarchical boundary nodes: `[NN]-[NamePascalCase]Boundary` (e.g., `01-OrderServiceBoundary`)
+- Process folders: `[NN]`, number only (e.g., `orgModel/01`); the name is the `main.md` heading `# 01 - Skill Development Process`
+- Boundary sub-folders: `[NN]`, number only (e.g., `orgModel/01/02`); heading `# 02 - Order Service Boundary`
+- Model folders are named by number only so that deep hierarchies stay within the Windows path limit; see `hierarchy-management`'s [folder naming](../hierarchy-management/references/folder-naming.md). Project folders keep their `[NN] - [Name]` form
 - Artifacts: Descriptive names without numbering (e.g., `Analysis`, `Testing`)
 
 ### Files
@@ -556,7 +545,7 @@ This operation never touches folder structure, archetype, or any other metadata 
 
 ### `hierarchy-management`
 - **Coordination**: `hierarchy-management` creates `hierarchy-metadata.json` and boundary sub-folders when decomposing control-type participants. This skill creates the initial top-level process tree; `hierarchy-management` extends it downward.
-- **Conflict avoidance**: Do not create `[NN]-[Name]Boundary/` folders if `hierarchy-management` will do so based on `collaboration.md` decomposition.
+- **Conflict avoidance**: Do not create numbered boundary folders if `hierarchy-management` will do so based on `collaboration.md` decomposition.
 
 ### `orgmodel-update`
 - **Files owned by `orgmodel-update`**: `vocabulary.md`, `test-case-list.md` — initialize as empty stubs only; never overwrite content in these files.
@@ -571,6 +560,12 @@ This operation never touches folder structure, archetype, or any other metadata 
 - **Folder dependency**: These skills write to `artifacts/UI Prototype/`, a category this skill introduces but does not populate — create the empty `main.md`-only folder at init time (Step 2) or via the Iterative Update Workflow's "Add Missing Files" path for existing projects; the UI Prototyping skills themselves own everything written inside it
 - **Ordering rule**: This skill creates the folder → UI Prototyping skills fill the content, the same ordering convention used for `documentation-automation` and `orgmodel-update` below
 - **Non-standard categories are opt-in**: Unlike `Documentation/` (tied to archetype), `UI Prototype/` is tied to whether the project actually uses these skills, not to archetype alone — do not create it by default for every standard/hierarchical project
+
+### `usecase-generatemodel` / `ui-generatemodel` / `model-validatealignment` *(PRJ-07 integration)*
+- **Trigger**: When a hierarchical project's boundary folder (created by `hierarchy-management`) has its `boundary_type` confirmed (no longer `unknown`) in its `## System Boundary` section
+- **Folder dependency**: This skill does not create `use-case-model.md`/`.json`, `use-case-scripts/`, or `ui-model.md`/`.json` at project-initialization time — those are generated per-boundary, on demand, by `usecase-generatemodel`/`ui-generatemodel` once a boundary exists and its type is confirmed, not scaffolded preemptively for every boundary at init
+- **`main.md` directory-documentation rule applies unchanged**: once `usecase-generatemodel` creates a `use-case-scripts/` folder, its own `main.md` (a meaningful index of that boundary's scripts, per `usecase-generatemodel`'s own Step 4) follows this skill's general `main.md` rules above — no new exception is introduced
+- **Ordering rule**: `hierarchy-management` creates the boundary folder with `boundary_type: unknown` → user/developer confirms the type → `usecase-generatemodel` (and, for software boundaries, `ui-generatemodel`) populate that boundary's own model files → `model-validatealignment` validates at end of round. This skill is not in that chain past creating the initial boundary-agnostic project tree.
 
 ### `goals-extract`
 - Output can seed the `## Success Criteria` section of `main.md` after project initialization.

@@ -24,7 +24,7 @@ This project's goal is to build the skills needed for evolutionary development p
 - [Changes Management](artifacts/Changes/) - Requirements change tracking and documentation  
 - [Analysis artifacts (artifacts/Analysis/)](artifacts/Analysis/) - Technical analysis documents
 - [Requirements Process Description](artifacts/Source%20Materials/requirements-process-description.md) - Development process transcript
-- [Skill Development Process Model](../../orgModel/01%20-%20Skill%20Development%20Process/main.md) - Process modeling for skill development
+- [Skill Development Process Model](../../orgModel/01/main.md) - Process modeling for skill development
 
 ## MVP Scope
 **Core Objective**: Establish the foundational AI Agent Skills system that can analyze requirements and produce iterative outputs using the GitHub Agent Skills Standard for VS Code.
