@@ -5,9 +5,9 @@
   "archetype": "flat",
   "collaboration_mode": "solo",
   "created": "2026-12-11",
-  "last_updated": "2026-12-11",
+  "last_updated": "2026-12-12",
   "status": "Complete",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "evolution_history": [
     {
       "version": "1.0.0",
@@ -28,6 +28,12 @@
       "date": "2026-12-11",
       "change": "T01–T09 completed: skills updated for index-only model folders, migration-tools converter, OrgDocument converted, validation, conversion guide and release notes. Status In Progress → Complete",
       "changed_by": "project-planning-tracking"
+    },
+    {
+      "version": "1.3.0",
+      "date": "2026-12-12",
+      "change": "SCOPE-CHG-001: use-case script naming UC-[###].md (DD-011); usecase-generatemodel, model-validatealignment, hierarchy-validation, hierarchy-management reference and migration-tools updated; PRJ-08 sample tree converted",
+      "changed_by": "change-management"
     }
   ],
   "linked_orgmodel": null,

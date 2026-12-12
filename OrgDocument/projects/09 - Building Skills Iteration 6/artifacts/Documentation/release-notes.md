@@ -17,6 +17,7 @@ Model folders are now named by their two-digit number only: `OrgDocument/orgMode
 - **Builder refuses old-named trees.** `hierarchy-management` reports `OLD-NAMING` for a tree with `NN - Name` process folders or `NN-NameBoundary` sub-model folders, and does not build it. Convert it first.
 - **Parent → sub-model link.** A sub-model is linked to its parent participant by `%% Decomposition: <Participant> → NN/collaboration.md`, not by its folder name.
 - **Renaming a participant no longer renames its folder.** It changes the heading, the link text and the index.
+- **Use-case script names (added 2026-12-12, DD-011).** `usecase-generatemodel` names each script by its use case ID alone: `use-case-scripts/UC-001.md`, numbered 001 to 999 within one use-case model. The `usecase-generatemodel` gate and `model-validatealignment` report a `script_ref` that is anything else. `migration-tools` renames older `UC-[###]-[slug].md` scripts and fixes their links and `script_ref` values.
 - **Boundary id fallback.** When a boundary has no `Boundary ID` field, `model-validatealignment` falls back to its path below the root (`01/02`), not to its folder name.
 
 Project folders keep their `NN - Name` names.

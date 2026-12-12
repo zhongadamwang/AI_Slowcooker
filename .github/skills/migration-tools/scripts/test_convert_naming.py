@@ -102,6 +102,16 @@ GRANDCHILD_MAIN = """# 01 - Pricing Engine Boundary
 - **Hierarchy Path**: `01/01`
 """
 
+USE_CASE_JSON = json.dumps({"use_cases": [{"use_case_id": "UC-001", "name": "Place Order",
+                                          "script_ref": "use-case-scripts/UC-001.md"}]}, indent=2) + "\n"
+USE_CASE_MD = """# Use-Case Model
+
+### Place Order *(UC-001)*
+**Script**: [use-case-scripts/UC-001.md](use-case-scripts/UC-001.md)
+"""
+SCRIPTS_MAIN = "# Use-Case Scripts\n\n| [UC-001.md](UC-001.md) | Place Order |\n"
+SCRIPT = "# Use Case Script — Place Order (UC-001)\n\nModel: [use-case model](../use-case-model.md); file `UC-001.md`.\n"
+
 LOG = "[2026-12-10T00:00:00Z] CREATED  01/\n  Decomposed: Pricing\n"
 
 OLD_NAMES = {"01": "01 - Order Process", "01/01": "01-OrderHandlingBoundary", "01/01/01": "01-PricingEngineBoundary"}
@@ -115,11 +125,15 @@ def build_reference(repo):
     grandchild = child / "01"
     grandchild.mkdir(parents=True)
     (proc / "test-cases").mkdir()
+    (child / "use-case-scripts").mkdir()
     (proc / "test-cases" / "main.md").write_text("# Test Cases\n\n[Process](../main.md)\n", encoding="utf-8")
     files = {proc / "main.md": PROCESS_MAIN, proc / "collaboration.md": ROOT_DIAGRAM,
              proc / "vocabulary.md": "# Vocabulary\n\n## Terms\n",
              child / "main.md": CHILD_MAIN, child / "collaboration.md": CHILD_DIAGRAM,
              child / "folder-creation.log": LOG, child / "domain-model.md": "# Domain\n",
+             child / "use-case-model.json": USE_CASE_JSON, child / "use-case-model.md": USE_CASE_MD,
+             child / "use-case-scripts" / "main.md": SCRIPTS_MAIN,
+             child / "use-case-scripts" / "UC-001.md": SCRIPT,
              grandchild / "main.md": GRANDCHILD_MAIN, grandchild / "collaboration.md": GRANDCHILD_DIAGRAM,
              grandchild / "domain-model.md": "# Domain\n"}
     for path, text in files.items():
@@ -130,7 +144,8 @@ def build_reference(repo):
     project.mkdir(parents=True)
     (project / "notes.md").write_text(
         "See [01-OrderHandlingBoundary](../../orgModel/01/01/main.md) and "
-        "[the process](<../../orgModel/01/main.md>).\n", encoding="utf-8")
+        "[the process](<../../orgModel/01/main.md>). "
+        "Script: [UC-001-place-order.md](../../orgModel/01/01/use-case-scripts/UC-001.md)\n", encoding="utf-8")
     (project / "project-metadata.json").write_text(
         json.dumps({"project_id": "PRJ-05", "linked_orgmodel": "OrgDocument/orgModel/01"}, indent=2) + "\n",
         encoding="utf-8")
@@ -161,6 +176,10 @@ def make_old(reference_repo, repo):
          ("[01 - Pricing Engine Boundary](01/main.md) | [model](01/domain-model.md)",
           "[01-PricingEngineBoundary](01-PricingEngineBoundary/main.md) | [model](01-PricingEngineBoundary/domain-model.md)"))
     edit(proc / "01" / "collaboration.md", ("        %% Decomposition: Pricing → 01/collaboration.md\n", ""))
+    child = proc / "01"
+    for name in ("use-case-model.json", "use-case-model.md", "use-case-scripts/main.md", "use-case-scripts/UC-001.md"):
+        edit(child / name, ("UC-001.md", "UC-001-place-order.md"))
+    (child / "use-case-scripts" / "UC-001.md").rename(child / "use-case-scripts" / "UC-001-place-order.md")
     edit(proc / "01" / "folder-creation.log", ("CREATED  01/", "CREATED  01-PricingEngineBoundary/"))
     edit(proc / "01" / "01" / "main.md", ("# 01 - Pricing Engine Boundary", "# Pricing Engine Boundary"),
          ("`01/01`", "`01-OrderHandlingBoundary/01-PricingEngineBoundary`"))
@@ -180,6 +199,8 @@ def make_old(reference_repo, repo):
     project = repo / "OrgDocument" / "projects" / "05 - Order Project"
     edit(project / "notes.md", ("../../orgModel/01/01/main.md",
                                 "../../orgModel/01%20-%20Order%20Process/01-OrderHandlingBoundary/main.md"),
+         ("../../orgModel/01/01/use-case-scripts/UC-001.md",
+          "../../orgModel/01%20-%20Order%20Process/01-OrderHandlingBoundary/use-case-scripts/UC-001-place-order.md"),
          ("<../../orgModel/01/main.md>", "<../../orgModel/01 - Order Process/main.md>"))
     edit(project / "project-metadata.json", ('"OrgDocument/orgModel/01"', '"OrgDocument/orgModel/01 - Order Process"'))
     (proc / "01" / "01").rename(proc / "01" / OLD_NAMES["01/01/01"])
@@ -238,6 +259,9 @@ class ConvertTest(unittest.TestCase):
         self.assertEqual(kinds.count("heading"), 2)
         self.assertEqual(kinds.count("decomposition"), 2)  # one rewritten, one added
         self.assertEqual(kinds.count("hierarchy path"), 2)
+        self.assertEqual(kinds.count("script rename"), 1)
+        self.assertIn(("json path", "OrgDocument/orgModel/01 - Order Process/01-OrderHandlingBoundary/use-case-model.json",
+                       "use-case-scripts/UC-001-place-order.md → use-case-scripts/UC-001.md"), conv.changes)
         links = [d for k, loc, d in conv.changes if k == "link"]
         self.assertIn("../../orgModel/01%20-%20Order%20Process/01-OrderHandlingBoundary/main.md → "
                       "../../orgModel/01/01/main.md", links)
@@ -285,6 +309,8 @@ class ConvertTest(unittest.TestCase):
                          "OrgDocument/orgModel/01")
         # records of finished work keep their wording; only the target changes
         self.assertIn("[01-OrderHandlingBoundary](../../orgModel/01/01/main.md)", (project / "notes.md").read_text())
+        self.assertIn("[UC-001-place-order.md](../../orgModel/01/01/use-case-scripts/UC-001.md)",
+                      (project / "notes.md").read_text())
 
     def test_apply_twice_changes_nothing(self):
         self.convert()
@@ -313,6 +339,24 @@ class ConvertTest(unittest.TestCase):
         with redirect_stdout(io.StringIO()):
             self.assertEqual(main([str(self.org), "--apply"]), 1)
         self.assertEqual(snapshot(self.repo), before)
+
+    def test_two_scripts_with_one_number_block_the_run(self):
+        scripts = self.org / OLD_NAMES["01"] / OLD_NAMES["01/01"] / "use-case-scripts"
+        (scripts / "UC-001-cancel-order.md").write_text("# Cancel\n", encoding="utf-8")
+        conv = Converter(self.org).plan()
+        self.assertEqual(len(conv.problems), 1)
+        self.assertIn("UC-001-cancel-order.md", conv.problems[0])
+        self.assertIn("would all become UC-001.md", conv.problems[0])
+
+    def test_scripts_in_an_index_only_tree_are_renamed(self):
+        self.convert()
+        scripts = self.org / "01" / "01" / "use-case-scripts"
+        (scripts / "UC-001.md").rename(scripts / "UC-001-place-order.md")
+        conv = Converter(self.org).plan()
+        self.assertEqual(conv.problems, [])
+        self.assertEqual([c[0] for c in conv.changes if c[0] != "warning"].count("script rename"), 1)
+        self.assertEqual(conv.apply(), [])
+        self.assertEqual(sorted(p.name for p in scripts.iterdir()), ["UC-001.md", "main.md"])
 
     def test_sub_model_without_a_participant_blocks_the_run(self):
         child = self.org / OLD_NAMES["01"] / OLD_NAMES["01/01"]

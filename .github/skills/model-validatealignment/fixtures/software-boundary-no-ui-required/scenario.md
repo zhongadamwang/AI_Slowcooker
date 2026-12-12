@@ -33,7 +33,7 @@
       "primary_actor_ref": "A-001",
       "boundary_ref": { "boundary_id": "BND-BATCH-RECON" },
       "requirement_refs": ["R-700"],
-      "script_ref": "use-case-scripts/UC-001-reconcile-daily-transactions.md"
+      "script_ref": "use-case-scripts/UC-001.md"
     }
   ]
 }

@@ -23,13 +23,13 @@
 ### Request Field Service *(UC-001)*
 **Goal**: Customer requests field work be scheduled, before any software system is involved
 **Primary Actor**: Customer (A-001)
-**Script**: [use-case-scripts/UC-001-request-field-service.md](use-case-scripts/UC-001-request-field-service.md)
+**Script**: [use-case-scripts/UC-001.md](use-case-scripts/UC-001.md)
 *(Ref: R-900)*
 
 ### Accept Service Request *(UC-002)*
 **Goal**: Field Operations Coordinator reviews and accepts an incoming service request, handing it to the dispatch software system
 **Primary Actor**: Field Operations Coordinator (A-002)
-**Script**: [use-case-scripts/UC-002-accept-service-request.md](use-case-scripts/UC-002-accept-service-request.md)
+**Script**: [use-case-scripts/UC-002.md](use-case-scripts/UC-002.md)
 *(Ref: R-901)*
 
 ---

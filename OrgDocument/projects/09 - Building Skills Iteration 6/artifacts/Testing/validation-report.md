@@ -112,6 +112,20 @@ DD-010 means no depth limit is enforced; HN-5 reports how many levels still fit 
 - `hierarchy-index.md` and `hierarchy-index.json` exist in `OrgDocument/orgModel` and in `test-orgModel`.
 - Every process folder (`orgModel/01`, `02`, `03`, `test-orgModel/01`) has a generated `hierarchy-index.md` listing number → name. All of them are written by `build_metadata.py`.
 
+## Addendum 2026-12-12: Use-Case Script Names (SCOPE-CHG-001)
+
+After completion, commit 4572c7b replaced PRJ-08's sample tree, and HN-5 failed on it: six use-case script paths were 262–266 characters (limit 259). DD-011 names scripts `UC-[###].md`; the skills, examples and fixtures were changed and the sample tree was converted with `convert_naming.py`.
+
+| Check | Result |
+|---|---|
+| Converter on the sample tree | 14 scripts renamed, 33 links, 14 `script_ref` values and 28 text mentions updated; every check passes (links still resolve, names kept, second run changes nothing) |
+| HN-5 on the sample tree | PASS; longest path 240 characters (was 266) |
+| Unit tests | migration-tools 11 (2 new), model-validatealignment 46 (1 new), hierarchy-validation 15, hierarchy-management 33, org-model-map 27, orchestrator 30: all OK |
+| `run_fixtures.py` | 5/5 |
+| Suite | 101/101 |
+
+SC-001 to SC-007 still pass.
+
 ## Not Covered
 
 - **Windows itself was not tested.** The path lengths were measured on macOS, against the 260-character `MAX_PATH` rule, by counting the clone folder plus the repository-relative path. A real checkout on Windows is not part of this project.

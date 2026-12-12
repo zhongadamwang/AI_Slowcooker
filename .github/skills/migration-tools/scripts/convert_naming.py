@@ -1,4 +1,4 @@
-"""Convert a model tree made with earlier skill versions to index-only folder names.
+"""Convert a model tree made with earlier skill versions to index-only folder and script names.
 
 Earlier versions named process folders "[NN] - [Process Name]" and sub-model folders
 "[NN]-[Name]Boundary". Deep trees then exceed the Windows path limit. This converter
@@ -16,7 +16,10 @@ working (PRJ-09 naming convention, section 8):
   5. puts the number in front of each model main.md heading ("# 01 - Name") and writes every
      `%% Decomposition: <Participant> → NN/collaboration.md` comment in the standard form,
      adding it where it is missing;
-  6. with --apply, renames deepest first, rebuilds hierarchy-metadata.json and the hierarchy
+  6. renames use-case scripts "use-case-scripts/UC-[###]-[slug].md" to "UC-[###].md" (DD-011);
+     links and script_ref values follow, and inside the tree plain mentions of the old file
+     name change too; two scripts with the same number in one folder stop the run;
+  7. with --apply, renames deepest first, rebuilds hierarchy-metadata.json and the hierarchy
      indexes with hierarchy-management's builder, and checks the result: every link that
      resolved before still resolves, every model name is still found, the builder links every
      sub-model, and a second run would change nothing.
@@ -41,6 +44,9 @@ import build_metadata as bm  # noqa: E402
 MODEL = re.compile(r"^\d{2}$")
 OLD_PROCESS = bm.OLD_PROCESS_FOLDER
 OLD_BOUNDARY = bm.OLD_BOUNDARY_FOLDER
+OLD_SCRIPT = re.compile(r"^(UC-\d{3})-[^/\\]+\.md$")
+SCRIPT_MENTION = re.compile(r"(?<![\w-])(UC-\d{3})-[A-Za-z0-9][A-Za-z0-9_-]*\.md\b")
+SCRIPTS_DIR = "use-case-scripts"
 TEXT_SUFFIXES = {".md", ".json", ".log"}
 SKIP_DIRS = {".git", "node_modules", "__pycache__", "worktrees"}
 LINK = re.compile(r"(!?\[)([^\]\n]*)\]\((<[^>\n]+>|[^)\s]+)((?:\s+\"[^\"\n]*\")?)\)")
@@ -105,6 +111,7 @@ class Converter:
         self.repo = Path(repo_root).resolve() if repo_root else find_repo_root(self.tree)
         self.extra = [Path(d).resolve() for d in fix_links_in]
         self.models = []
+        self.script_renames = {}  # old script path -> new file name ("UC-001.md")
         self.edits = {}      # original file path -> new text
         self.changes = []    # (kind, location, detail) for the report
         self.problems = []   # blocking problems
@@ -142,6 +149,25 @@ class Converter:
                                      f"{self.rel(new)}; renumber one of them first")
             elif new.exists() and new != group[0].old:
                 self.problems.append(f"clash: {self.rel(group[0].old)} would become {self.rel(new)}, which already exists")
+
+    def plan_script_renames(self):
+        for m in self.models:
+            folder = m.old / SCRIPTS_DIR
+            if not folder.is_dir():
+                continue
+            targets = {}
+            for f in sorted(folder.iterdir()):
+                match = OLD_SCRIPT.match(f.name)
+                if f.is_file() and match:
+                    targets.setdefault(match.group(1) + ".md", []).append(f)
+            for new_name, group in targets.items():
+                if len(group) > 1:
+                    self.problems.append(f"clash: {', '.join(self.rel(g) for g in group)} would all become "
+                                         f"{new_name}; give one of them a free number first")
+                elif (folder / new_name).exists():
+                    self.problems.append(f"clash: {self.rel(group[0])} would become {new_name}, which already exists")
+                else:
+                    self.script_renames[group[0]] = new_name
 
     # ---------------------------------------------------------------- names
     def metadata(self, process):
@@ -184,8 +210,10 @@ class Converter:
             return Path(path).as_posix()
 
     def map_path(self, abs_path):
-        """New location of abs_path (a normalised absolute path string), or None if no renamed folder is on it."""
+        """New location of abs_path (a normalised absolute path string), or None if nothing on it is renamed."""
         p = Path(abs_path)
+        if p in self.script_renames:
+            return (self.map_path(str(p.parent)) or p.parent) / self.script_renames[p]
         best = None
         for m in self.models:
             if m.renamed and (p == m.old or m.old in p.parents):
@@ -270,7 +298,17 @@ class Converter:
             self.changes.append(("click path", self.rel(path), f"{m.group(2)} → {new_raw}"))
             return m.group(1) + new_raw + m.group(3)
 
-        return CLICK.sub(click, text)
+        text = CLICK.sub(click, text)
+        if own_tree and path.name not in GENERATED and self.script_renames:
+            old_names = {f.name for f in self.script_renames}
+
+            def mention(m):
+                if m.group(0) not in old_names:
+                    return m.group(0)
+                self.changes.append(("script name", self.rel(path), f"{m.group(0)} → {m.group(1)}.md"))
+                return m.group(1) + ".md"
+            text = SCRIPT_MENTION.sub(mention, text)
+        return text
 
     def edit_json(self, path, text):
         try:
@@ -398,10 +436,13 @@ class Converter:
     def plan(self):
         self.discover()
         self.plan_renames()
+        self.plan_script_renames()
         self.find_names()
         for m in self.models:
             if m.renamed:
                 self.changes.append(("rename", self.rel(m.old), f"→ {self.rel(m.new)}  ({m.number} - {m.name})"))
+        for old, new_name in self.script_renames.items():
+            self.changes.append(("script rename", self.rel(old), f"→ {new_name}"))
         for m in self.models:
             if not (m.old / "main.md").is_file():
                 self.changes.append(("warning", self.rel(m.old), "no main.md; the model's name is only in the metadata"))
@@ -452,6 +493,8 @@ class Converter:
         before_names = {k: v for k, v in self.names(after=False).items() if v}
         for path, text in self.edits.items():
             path.write_text(text, encoding="utf-8", errors="surrogateescape")
+        for old, new_name in self.script_renames.items():
+            old.rename(old.parent / new_name)  # before any folder on its path is renamed
         for m in sorted(self.models, key=lambda m: len(m.old.parts), reverse=True):
             if m.renamed:
                 # deepest first, so each folder's parent still has its old name

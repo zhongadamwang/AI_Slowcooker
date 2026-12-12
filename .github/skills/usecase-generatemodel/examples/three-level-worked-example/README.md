@@ -17,19 +17,19 @@ This example demonstrates `usecase-generatemodel` producing independent, boundar
 ├── use-case-model.md / .json          ← BND-ROOT, non-software, 2 use cases
 ├── use-case-scripts/
 │   ├── main.md
-│   ├── UC-001-request-field-service.md
-│   └── UC-002-accept-service-request.md
+│   ├── UC-001.md
+│   └── UC-002.md
 └── 01/                 # 01 - Child Software Boundary (BND-CHILD-SW)
     ├── use-case-model.md / .json       ← BND-CHILD-SW, software, 2 use cases
     ├── use-case-scripts/
     │   ├── main.md
-    │   ├── UC-001-schedule-technician.md
-    │   └── UC-002-update-job-status.md
+    │   ├── UC-001.md
+    │   └── UC-002.md
     └── 01/             # 01 - Grandchild Boundary (BND-GRANDCHILD)
         ├── use-case-model.md / .json   ← BND-GRANDCHILD, software, 1 use case
         └── use-case-scripts/
             ├── main.md
-            └── UC-001-log-time-entry.md
+            └── UC-001.md
 ```
 
 Note: this example folder does not include the `domain-model.md`/`main.md`/`collaboration.md` files that would normally sit alongside these use-case models in a real project — those already exist as T01's fixtures under `../../model-validatealignment/fixtures/three-level-valid/`, and are not duplicated here. This folder is scoped to exactly this skill's own output.

@@ -26,7 +26,7 @@
       "requirement_refs": [
         "R-500"
       ],
-      "script_ref": "use-case-scripts/UC-001-apply-discount.md",
+      "script_ref": "use-case-scripts/UC-001.md",
       "referenced_entities": [
         {
           "entity_id": "E-011",

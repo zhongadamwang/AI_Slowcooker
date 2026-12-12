@@ -34,68 +34,68 @@ SCMDC, the HMI, the PLC and the WITS box are inside this boundary (the SCM Contr
 ### Review Job Procedure and Recipe *(UC-001)*
 **Goal**: The Job Supervisor reviews the imported procedure and recipe against the job program before confirming the package
 **Primary Actor**: Job Supervisor (A-001)
-**Script**: [use-case-scripts/UC-001-review-job-procedure-and-recipe.md](use-case-scripts/UC-001-review-job-procedure-and-recipe.md)
+**Script**: [use-case-scripts/UC-001.md](use-case-scripts/UC-001.md)
 *(Ref: R-001, R-005, R-008, R-012 to R-020, R-022, R-054, R-062, R-089, R-093, R-094)*
 
 ### Validate Pressure Data *(UC-002)*
 **Goal**: The Job Supervisor verifies the low-test, high-test and job-maximum pressures so that invalid or missing values are corrected before confirmation
 **Primary Actor**: Job Supervisor (A-001)
-**Script**: [use-case-scripts/UC-002-validate-pressure-data.md](use-case-scripts/UC-002-validate-pressure-data.md)
+**Script**: [use-case-scripts/UC-002.md](use-case-scripts/UC-002.md)
 *(Ref: R-010, R-011, R-049, R-059, R-060, R-061, R-093)*
 
 ### Review Unit Targets and Step Counts *(UC-003)*
 **Goal**: The Job Supervisor sets each unit's target share and checks each unit's step count against the 30-step limit before confirming, and sees a warning when units or steps are dropped
 **Primary Actor**: Job Supervisor (A-001)
-**Script**: [use-case-scripts/UC-003-review-unit-targets-and-step-counts.md](use-case-scripts/UC-003-review-unit-targets-and-step-counts.md)
+**Script**: [use-case-scripts/UC-003.md](use-case-scripts/UC-003.md)
 *(Ref: R-006, R-007, R-009, R-020, R-043, R-045, R-046)*
 
 ### Confirm and Lock Recipe Package *(UC-004)*
 **Goal**: The Job Supervisor confirms the reviewed package so that a new revision is locked, the job status becomes Confirmed and SCMDC can read the package
 **Primary Actor**: Job Supervisor (A-001)
-**Script**: [use-case-scripts/UC-004-confirm-and-lock-recipe-package.md](use-case-scripts/UC-004-confirm-and-lock-recipe-package.md)
+**Script**: [use-case-scripts/UC-004.md](use-case-scripts/UC-004.md)
 *(Ref: R-002, R-003, R-027, R-029, R-039, R-054, R-064, R-065, R-067, R-082, R-092)*
 
 ### Select WITS Configuration *(UC-005)*
 **Goal**: The Job Supervisor supplies the per-job WITS unit, index and selection values that SCMDC keeps reading from the shared data
 **Primary Actor**: Job Supervisor (A-001)
-**Script**: [use-case-scripts/UC-005-select-wits-configuration.md](use-case-scripts/UC-005-select-wits-configuration.md)
+**Script**: [use-case-scripts/UC-005.md](use-case-scripts/UC-005.md)
 *(Ref: R-031, R-058)*
 
 ### Check Saved Package *(UC-006)*
 **Goal**: The Job Supervisor sees when the package was saved to the JobProcedure table, with its revision, expected counts and completion marker. The SCMDC notice is a later phase
 **Primary Actor**: Job Supervisor (A-001)
-**Script**: [use-case-scripts/UC-006-check-saved-package.md](use-case-scripts/UC-006-check-saved-package.md)
+**Script**: [use-case-scripts/UC-006.md](use-case-scripts/UC-006.md)
 *(Ref: R-052, R-053, R-057, R-068)*
 
 ### View Recipe on HMI *(UC-007)*
 **Goal**: The Field Operator views the confirmed recipe on the HMI and confirms the job procedure before pumping
 **Primary Actor**: Field Operator (or authorized Job Supervisor) (A-002)
-**Script**: [use-case-scripts/UC-007-view-recipe-on-hmi.md](use-case-scripts/UC-007-view-recipe-on-hmi.md)
+**Script**: [use-case-scripts/UC-007.md](use-case-scripts/UC-007.md)
 *(Ref: R-004, R-005, R-039, R-040, R-053, R-082, R-094)*
 
 ### Edit Permitted Values Before Pumping *(UC-008)*
 **Goal**: The Field Operator adjusts the permitted recipe values on the HMI before pumping starts, or programs the whole job when the Field Supervisor authorizes manual operation
 **Primary Actor**: Field Operator (or authorized Job Supervisor) (A-002)
-**Script**: [use-case-scripts/UC-008-edit-permitted-values-before-pumping.md](use-case-scripts/UC-008-edit-permitted-values-before-pumping.md)
+**Script**: [use-case-scripts/UC-008.md](use-case-scripts/UC-008.md)
 *(Ref: R-019, R-024, R-025, R-027, R-046, R-053, R-090, R-091)*
 
 ### Review Targets After Unit Reconnect *(UC-009)* — DEFERRED
 **Status**: Deferred to a later release by SCOPE-CHG-001 (R-085); not part of release one
 **Goal**: The Job Supervisor reviews the targets of an assigned unit that reconnected
 **Primary Actor**: Job Supervisor (A-001)
-**Script**: [use-case-scripts/UC-009-review-targets-after-unit-reconnect.md](use-case-scripts/UC-009-review-targets-after-unit-reconnect.md)
+**Script**: [use-case-scripts/UC-009.md](use-case-scripts/UC-009.md)
 *(Ref: R-085, R-040, R-063)*
 
 ### Receive Job WITS Data *(UC-010)*
 **Goal**: Pason / NOV receives WITS data from the WITS box that was configured from the job's eService selections
 **Primary Actor**: Pason / NOV (A-003)
-**Script**: [use-case-scripts/UC-010-receive-job-wits-data.md](use-case-scripts/UC-010-receive-job-wits-data.md)
+**Script**: [use-case-scripts/UC-010.md](use-case-scripts/UC-010.md)
 *(Ref: R-031, R-056, R-058)*
 
 ### Unlock Confirmed Package Before Start *(UC-011)*
 **Goal**: The Job Supervisor reopens a Confirmed package to change it before the job starts, then confirms it again
 **Primary Actor**: Job Supervisor (A-001)
-**Script**: [use-case-scripts/UC-011-unlock-confirmed-package-before-start.md](use-case-scripts/UC-011-unlock-confirmed-package-before-start.md)
+**Script**: [use-case-scripts/UC-011.md](use-case-scripts/UC-011.md)
 *(Ref: R-027, R-054, R-064, R-065, R-092)*
 
 ## Not Modeled as Use Cases

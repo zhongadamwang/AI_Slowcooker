@@ -30,19 +30,19 @@ The internal components named in the scripts are refined in the [Package Coordin
 ### Load Reviewable Package *(UC-001)*
 **Goal**: The Recipe Package Workflow obtains the job and its ordered procedure steps as a reviewable package
 **Primary Actor**: Recipe Package Workflow (A-001)
-**Script**: [use-case-scripts/UC-001-load-reviewable-package.md](use-case-scripts/UC-001-load-reviewable-package.md)
+**Script**: [use-case-scripts/UC-001.md](use-case-scripts/UC-001.md)
 *(Ref: R-001, R-005, R-008, R-022, R-062)*
 
 ### Confirm and Lock Package Revision *(UC-002)*
 **Goal**: The Recipe Package Workflow confirms the package, locks it as a new revision and sets the job status Confirmed
 **Primary Actor**: Recipe Package Workflow (A-001)
-**Script**: [use-case-scripts/UC-002-confirm-and-lock-package-revision.md](use-case-scripts/UC-002-confirm-and-lock-package-revision.md)
+**Script**: [use-case-scripts/UC-002.md](use-case-scripts/UC-002.md)
 *(Ref: R-002, R-027, R-039, R-054, R-064, R-065, R-092)*
 
 ### Publish Locked Package to SCMDC *(UC-003)*
 **Goal**: The Recipe Package Workflow saves the locked package and the selected WITS configuration in the JobProcedure table that SCMDC reads
 **Primary Actor**: Recipe Package Workflow (A-001)
-**Script**: [use-case-scripts/UC-003-publish-locked-package-to-scmdc.md](use-case-scripts/UC-003-publish-locked-package-to-scmdc.md)
+**Script**: [use-case-scripts/UC-003.md](use-case-scripts/UC-003.md)
 *(Ref: R-003, R-006, R-007, R-029, R-031, R-052, R-053, R-068, R-093)*
 
 ## Open Items

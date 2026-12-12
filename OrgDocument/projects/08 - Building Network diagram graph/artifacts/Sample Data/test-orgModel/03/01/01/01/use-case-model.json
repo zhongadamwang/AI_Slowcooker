@@ -20,7 +20,7 @@
       "primary_actor_ref": "A-001",
       "boundary_ref": "BND-01-RecipeWorkflow",
       "requirement_refs": ["R-001", "R-005", "R-008", "R-022", "R-062"],
-      "script_ref": "use-case-scripts/UC-001-load-reviewable-package.md"
+      "script_ref": "use-case-scripts/UC-001.md"
     },
     {
       "use_case_id": "UC-002",
@@ -29,7 +29,7 @@
       "primary_actor_ref": "A-001",
       "boundary_ref": "BND-01-RecipeWorkflow",
       "requirement_refs": ["R-002", "R-027", "R-039", "R-054", "R-064", "R-065", "R-092"],
-      "script_ref": "use-case-scripts/UC-002-confirm-and-lock-package-revision.md"
+      "script_ref": "use-case-scripts/UC-002.md"
     },
     {
       "use_case_id": "UC-003",
@@ -38,7 +38,7 @@
       "primary_actor_ref": "A-001",
       "boundary_ref": "BND-01-RecipeWorkflow",
       "requirement_refs": ["R-003", "R-006", "R-007", "R-029", "R-031", "R-052", "R-053", "R-068", "R-093"],
-      "script_ref": "use-case-scripts/UC-003-publish-locked-package-to-scmdc.md"
+      "script_ref": "use-case-scripts/UC-003.md"
     }
   ],
   "generated_at": "2026-11-28T12:00:00Z",

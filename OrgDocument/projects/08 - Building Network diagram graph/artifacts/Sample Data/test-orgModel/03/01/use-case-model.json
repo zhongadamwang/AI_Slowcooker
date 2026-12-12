@@ -21,7 +21,7 @@
       "primary_actor_ref": "A-001",
       "boundary_ref": "BND-00-eServiceExpressOperations",
       "requirement_refs": ["R-001", "R-005", "R-008", "R-012", "R-013", "R-014", "R-015", "R-016", "R-017", "R-018", "R-019", "R-020", "R-022", "R-054", "R-062", "R-089", "R-093", "R-094"],
-      "script_ref": "use-case-scripts/UC-001-review-job-procedure-and-recipe.md"
+      "script_ref": "use-case-scripts/UC-001.md"
     },
     {
       "use_case_id": "UC-002",
@@ -30,7 +30,7 @@
       "primary_actor_ref": "A-001",
       "boundary_ref": "BND-00-eServiceExpressOperations",
       "requirement_refs": ["R-010", "R-011", "R-049", "R-059", "R-060", "R-061", "R-093"],
-      "script_ref": "use-case-scripts/UC-002-validate-pressure-data.md"
+      "script_ref": "use-case-scripts/UC-002.md"
     },
     {
       "use_case_id": "UC-003",
@@ -39,7 +39,7 @@
       "primary_actor_ref": "A-001",
       "boundary_ref": "BND-00-eServiceExpressOperations",
       "requirement_refs": ["R-006", "R-007", "R-009", "R-020", "R-043", "R-045", "R-046"],
-      "script_ref": "use-case-scripts/UC-003-review-unit-targets-and-step-counts.md"
+      "script_ref": "use-case-scripts/UC-003.md"
     },
     {
       "use_case_id": "UC-004",
@@ -48,7 +48,7 @@
       "primary_actor_ref": "A-001",
       "boundary_ref": "BND-00-eServiceExpressOperations",
       "requirement_refs": ["R-002", "R-003", "R-027", "R-029", "R-039", "R-054", "R-064", "R-065", "R-067", "R-082", "R-092"],
-      "script_ref": "use-case-scripts/UC-004-confirm-and-lock-recipe-package.md"
+      "script_ref": "use-case-scripts/UC-004.md"
     },
     {
       "use_case_id": "UC-005",
@@ -57,7 +57,7 @@
       "primary_actor_ref": "A-001",
       "boundary_ref": "BND-00-eServiceExpressOperations",
       "requirement_refs": ["R-031", "R-058"],
-      "script_ref": "use-case-scripts/UC-005-select-wits-configuration.md"
+      "script_ref": "use-case-scripts/UC-005.md"
     },
     {
       "use_case_id": "UC-006",
@@ -66,7 +66,7 @@
       "primary_actor_ref": "A-001",
       "boundary_ref": "BND-00-eServiceExpressOperations",
       "requirement_refs": ["R-052", "R-053", "R-057", "R-068"],
-      "script_ref": "use-case-scripts/UC-006-check-saved-package.md"
+      "script_ref": "use-case-scripts/UC-006.md"
     },
     {
       "use_case_id": "UC-007",
@@ -75,7 +75,7 @@
       "primary_actor_ref": "A-002",
       "boundary_ref": "BND-00-eServiceExpressOperations",
       "requirement_refs": ["R-004", "R-005", "R-039", "R-040", "R-053", "R-082", "R-094"],
-      "script_ref": "use-case-scripts/UC-007-view-recipe-on-hmi.md"
+      "script_ref": "use-case-scripts/UC-007.md"
     },
     {
       "use_case_id": "UC-008",
@@ -84,7 +84,7 @@
       "primary_actor_ref": "A-002",
       "boundary_ref": "BND-00-eServiceExpressOperations",
       "requirement_refs": ["R-019", "R-024", "R-025", "R-027", "R-046", "R-053", "R-090", "R-091"],
-      "script_ref": "use-case-scripts/UC-008-edit-permitted-values-before-pumping.md"
+      "script_ref": "use-case-scripts/UC-008.md"
     },
     {
       "use_case_id": "UC-009",
@@ -93,7 +93,7 @@
       "primary_actor_ref": "A-001",
       "boundary_ref": "BND-00-eServiceExpressOperations",
       "requirement_refs": ["R-085", "R-040", "R-063"],
-      "script_ref": "use-case-scripts/UC-009-review-targets-after-unit-reconnect.md",
+      "script_ref": "use-case-scripts/UC-009.md",
       "status": "deferred",
       "status_note": "Deferred to a later release by SCOPE-CHG-001 (R-085); not part of release one"
     },
@@ -104,7 +104,7 @@
       "primary_actor_ref": "A-003",
       "boundary_ref": "BND-00-eServiceExpressOperations",
       "requirement_refs": ["R-031", "R-056", "R-058"],
-      "script_ref": "use-case-scripts/UC-010-receive-job-wits-data.md"
+      "script_ref": "use-case-scripts/UC-010.md"
     },
     {
       "use_case_id": "UC-011",
@@ -113,7 +113,7 @@
       "primary_actor_ref": "A-001",
       "boundary_ref": "BND-00-eServiceExpressOperations",
       "requirement_refs": ["R-027", "R-054", "R-064", "R-065", "R-092"],
-      "script_ref": "use-case-scripts/UC-011-unlock-confirmed-package-before-start.md"
+      "script_ref": "use-case-scripts/UC-011.md"
     }
   ],
   "generated_at": "2026-11-28T12:00:00Z",

@@ -107,3 +107,4 @@ Review points for the project owner: **M1** (inventory and naming convention, be
 - 2026-12-11: T07 completed: OrgDocument converted (orgModel and PRJ-08 sample); no link broke, all names kept, HN-5 passes. M4 OrgDocument converted reached (owner review point).
 - 2026-12-11: T08 completed: all seven success criteria pass (validation-report.md); gates identical before and after on projects 01–08; 10 levels fit in 226 characters.
 - 2026-12-11: T09 completed: conversion guide, release notes, guide walkthrough on the pre-PRJ-09 repository. M5 Release reached (owner review point). All 9 tasks done; Status In Progress → Complete.
+- 2026-12-12: SCOPE-CHG-001 (after completion): use-case scripts named `UC-[###].md` (DD-011) because the owner's new PRJ-08 sample failed HN-5. Skills, examples, fixtures and migration-tools updated; sample tree converted; HN-5 passes. Status stays Complete.

@@ -104,9 +104,9 @@ Windows limits a full path to 259 characters (`MAX_PATH` = 260 including the ter
 | `\` before the file's path inside its model folder | 1 |
 | **Left for the path inside the deepest model folder** | **104** |
 
-- **Rule**: a file's path inside its own model folder (for example `use-case-scripts/UC-001-reconcile-daily-transactions.md`) must be at most **80 characters**. This leaves 24 characters of margin.
+- **Rule**: a file's path inside its own model folder (for example `use-case-scripts/UC-001.md`) must be at most **80 characters**. This leaves 24 characters of margin.
   - The longest such path today is 55 characters (a use-case script in a skill example). In live trees it is 31 (`boundary-validation-report.json`).
-  - Skills that write slugged file names (`usecase-generatemodel`'s `UC-[###]-[slug].md`, `orgmodel-update`'s `tc-[identifier]-[NNN].md`) cut the slug to stay within the rule.
+  - Use-case scripts are named `UC-[###].md` (DD-011, added 2026-12-12; `[###]` runs from 001 to 999 within one use-case model), so they take 26 characters with their folder. `orgmodel-update`'s `tc-[identifier]-[NNN].md` cuts its slug to stay within the rule.
 - **Check** (T05, in `hierarchy-validation`): for every file in a model tree, it computes `100 + len(path from the repository root) + 1`. It reports any result over 259, with the folder to shorten, and reports how many more levels the tree could take as information. It never fails a tree for its depth alone.
 - **Trees outside `orgModel`** (for example PRJ-08's `test-orgModel`): the check runs the same way. Their longer prefix lowers their own depth limit, and the check reports that limit.
 - **Comparison**: with the old names the process folder costs about 52 characters (`\OrgDocument\orgModel\01 - Skill Development Process`) and each sub-model level about 26 (`\01-RecipeWorkflowBoundary`). With the same 100-character clone folder and the 80-character file rule, only about one sub-model level fits. Even with today's longest live file (31 characters), only about two fit.

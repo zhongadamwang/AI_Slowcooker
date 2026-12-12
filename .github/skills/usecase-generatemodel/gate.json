@@ -65,11 +65,11 @@
       "id": "script_refs_well_formed",
       "type": "content_pattern",
       "severity": "hard",
-      "description": "Every use case's script_ref must follow use-case-scripts/UC-[###]-[slug].md",
+      "description": "Every use case's script_ref must be use-case-scripts/UC-[###].md, named by the use case ID alone",
       "file": "{boundary}/use-case-model.json",
       "json_path": "$.use_cases[*].script_ref",
-      "must_contain_pattern": "^use-case-scripts/UC-\\d{3}-.+\\.md$",
-      "remediation": "Generate a linked script at use-case-scripts/UC-[###]-[slug].md for every modeled use case (model-validatealignment verifies each file actually exists)"
+      "must_contain_pattern": "^use-case-scripts/UC-\\d{3}\\.md$",
+      "remediation": "Generate a linked script at use-case-scripts/UC-[###].md for every modeled use case; rename older UC-[###]-[slug].md scripts with migration-tools' convert_naming.py (model-validatealignment verifies each file actually exists)"
     },
     {
       "id": "scripts_have_required_sections",

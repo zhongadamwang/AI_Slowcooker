@@ -12,6 +12,7 @@ Process folders and sub-model folders are named by their **two-digit number only
 - `[NN]` runs from `01` to `99` and is unique among its siblings. A new sub-model takes the next unused number; numbers of removed sub-models are not reused.
 - No other folder inside a model folder may have a two-digit name. Folders such as `test-cases` or `use-case-scripts` are never read as sub-models.
 - **No depth limit.** No skill rejects, blocks or warns about a hierarchy because of its depth. The only limit is each file's actual path length, which `hierarchy-validation` checks (rule HN-5, `scripts/check_path_length.py`): at most 259 characters with a clone folder of up to 100 characters. A file's path inside its own model folder should be at most 80 characters.
+- **Use-case scripts** are named by their use case ID alone: `use-case-scripts/UC-[###].md` (for example `UC-001.md`), where `[###]` is a sequence number from `001` to `999` within that model's use-case model (`usecase-generatemodel`). The use case's name is in the script heading. Older `UC-[###]-[slug].md` scripts are renamed with `migration-tools`.
 
 ## Where the Name Lives
 

@@ -20,7 +20,7 @@
       "primary_actor_ref": "A-001",
       "boundary_ref": "BND-CHILD-SW",
       "requirement_refs": ["R-902"],
-      "script_ref": "use-case-scripts/UC-001-schedule-technician.md"
+      "script_ref": "use-case-scripts/UC-001.md"
     },
     {
       "use_case_id": "UC-002",
@@ -29,7 +29,7 @@
       "primary_actor_ref": "A-002",
       "boundary_ref": "BND-CHILD-SW",
       "requirement_refs": ["R-903"],
-      "script_ref": "use-case-scripts/UC-002-update-job-status.md"
+      "script_ref": "use-case-scripts/UC-002.md"
     }
   ],
   "generated_at": "2026-11-08T00:00:00Z",

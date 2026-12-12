@@ -9,7 +9,7 @@
 
 ## Source Model Versions
 
-- **BND-BILLING**: boundary=90c5bfa712f89b5e, domain_model=3326de7e58a85248, process_model=absent, use_case_model=23c9410c43610010, ui_model=absent
+- **BND-BILLING**: boundary=90c5bfa712f89b5e, domain_model=3326de7e58a85248, process_model=absent, use_case_model=ef830b2165b721fa, ui_model=absent
 
 ## Findings
 

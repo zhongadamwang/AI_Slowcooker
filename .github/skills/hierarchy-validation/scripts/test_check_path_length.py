@@ -10,7 +10,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from check_path_length import check, main  # noqa: E402
 
 # The longest path inside a model folder the file rule allows (80 characters).
-LONG_FILE = "use-case-scripts/UC-001-" + "x" * (80 - len("use-case-scripts/UC-001-") - 3) + ".md"
+LONG_FILE = "test-cases/" + "x" * (80 - len("test-cases/") - 3) + ".md"
 
 
 def make_tree(repo, levels, prefix="OrgDocument/orgModel", file_in_deepest=LONG_FILE):
@@ -69,7 +69,7 @@ class PathLengthTest(unittest.TestCase):
             self.assertEqual(main([str(org)]), 1)
 
     def test_long_file_inside_a_model_folder_names_the_file_to_shorten(self):
-        long_name = "use-case-scripts/UC-001-" + "y" * 120 + ".md"
+        long_name = "test-cases/" + "y" * 120 + ".md"
         org, deepest = make_tree(self.repo, 10, file_in_deepest=long_name)
         errors = [f for f in check([org])[0] if f["severity"] == "ERROR"]
         self.assertEqual(len(errors), 1)

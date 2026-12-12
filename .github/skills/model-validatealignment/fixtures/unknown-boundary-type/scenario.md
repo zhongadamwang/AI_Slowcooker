@@ -27,7 +27,7 @@ Note the **absence** of a `Boundary Type` line — this is the fixture's point: 
   "boundary_ref": { "boundary_id": "BND-UNCLASSIFIED", "boundary_type": "unknown", "hierarchy_level": 0, "hierarchy_path": "01/", "parent_boundary_id": null },
   "actors": [{ "actor_id": "A-001", "actor_name": "Operator", "boundary_id": "BND-UNCLASSIFIED", "actor_kind": "human" }],
   "use_cases": [
-    { "use_case_id": "UC-001", "name": "Review Pending Item", "goal": "Operator reviews a pending item", "primary_actor_ref": "A-001", "boundary_ref": { "boundary_id": "BND-UNCLASSIFIED" }, "requirement_refs": ["R-900"], "script_ref": "use-case-scripts/UC-001-review-pending-item.md" }
+    { "use_case_id": "UC-001", "name": "Review Pending Item", "goal": "Operator reviews a pending item", "primary_actor_ref": "A-001", "boundary_ref": { "boundary_id": "BND-UNCLASSIFIED" }, "requirement_refs": ["R-900"], "script_ref": "use-case-scripts/UC-001.md" }
   ]
 }
 ```

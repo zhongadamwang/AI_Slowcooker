@@ -38,7 +38,7 @@ This skill produces content; it does **not** self-certify alignment. `model-vali
 - `use-case-model.md` — human-readable model (primary)
 - `use-case-model.json` — structured model for downstream consumption (`model-validatealignment`, `ui-generatemodel`)
 - `use-case-scripts/main.md` — index of this boundary's scripts
-- `use-case-scripts/UC-[###]-[slug].md` — one detailed script per modeled use case
+- `use-case-scripts/UC-[###].md` — one detailed script per modeled use case, named by its use case ID alone (for example `UC-001.md`; see Script file names)
 
 ### JSON Structure (`use-case-model.json`)
 
@@ -64,7 +64,7 @@ This skill produces content; it does **not** self-certify alignment. `model-vali
       "primary_actor_ref": "A-001",
       "boundary_ref": "same boundary_id as the model's own boundary_ref",
       "requirement_refs": ["R-xxx"],
-      "script_ref": "use-case-scripts/UC-001-[slug].md"
+      "script_ref": "use-case-scripts/UC-001.md"
     }
   ],
   "generated_at": "ISO-8601",
@@ -73,7 +73,12 @@ This skill produces content; it does **not** self-certify alignment. `model-vali
 ```
 
 Field conventions (per contract Section 3.1/3.3):
-- `use_case_id`: `UC-[###]`, zero-padded 3-digit, **scoped per boundary** — not globally unique across the project. Scan this boundary's own existing `use-case-model.json` for the highest number, increment, verify uniqueness (same algorithm as `screen-generateinventory`'s `SCR-[###]` and `change-management`'s `generate_change_id()`).
+- `use_case_id`: `UC-[###]`, a sequence number within this one use-case model, from `UC-001` to `UC-999`, always three digits. It is **scoped per boundary** — not globally unique across the project. Scan this boundary's own existing `use-case-model.json` for the highest number, increment, verify uniqueness (same algorithm as `screen-generateinventory`'s `SCR-[###]` and `change-management`'s `generate_change_id()`). A model that would need more than 999 use cases is too broad: decompose the boundary instead.
+- `script_ref`: always `use-case-scripts/[use_case_id].md`.
+
+#### Script file names
+
+A script file is named by its use case ID and nothing else: `UC-001.md`, `UC-002.md`, … `UC-999.md`. The use case's name belongs in the script's heading (`# Use Case Script — [Name] (UC-001)`) and in `use-case-scripts/main.md`, not in the file name. Short, fixed-length names keep deep model trees under the Windows path limit (`hierarchy-validation` HN-5). Scripts written by earlier skill versions as `UC-[###]-[slug].md` are renamed by `migration-tools` (`convert_naming.py`), which also fixes every link and `script_ref` to them.
 - `actor_kind` says **what the actor is**; `interaction` says **how it engages this boundary**. `direct` means a person performs the steps themselves (a customer, a coordinator, a technician — including an `internal-role` held by a person). `automated` means no person is present at the moment of interaction (another system, a scheduled trigger, a batch job). `ui-generatemodel` uses `interaction`, not `actor_kind`, to decide whether a use case can need a screen, so set it deliberately.
 - `primary_actor_ref`: singular — a use case has exactly one primary actor (secondary/supporting actors, if any, are documented in the script's Main Flow narrative, not modeled as additional structured references in v1).
 - `boundary_ref` (on each use case): always identical to the model's own `boundary_ref.boundary_id` — a use case never references a different boundary than the model it belongs to. (A use case's *script* may reference process activities or entities from the same boundary; it does not reach into a different boundary's use-case model.)
@@ -101,7 +106,7 @@ Field conventions (per contract Section 3.1/3.3):
 ### [Use Case Name] *(UC-001)*
 **Goal**: [string]
 **Primary Actor**: [Actor Name] (A-001)
-**Script**: [use-case-scripts/UC-001-[slug].md](use-case-scripts/UC-001-[slug].md)
+**Script**: [use-case-scripts/UC-001.md](use-case-scripts/UC-001.md)
 *(Ref: R-xxx)*
 
 ---
@@ -109,7 +114,7 @@ Field conventions (per contract Section 3.1/3.3):
 **Generated**: [timestamp]
 ```
 
-### Use-Case Script Structure (`use-case-scripts/UC-[###]-[slug].md`)
+### Use-Case Script Structure (`use-case-scripts/UC-[###].md`)
 
 Exactly the shape in contract Section 3.2 — reproduced here for convenience, contract is authoritative:
 
@@ -176,7 +181,7 @@ For every use case, write its linked script per the structure above. The Main Fl
 
 ### Step 4 — Assign IDs and write output
 
-Assign `UC-[###]` per the scoped-per-boundary algorithm (contract Section 3.3), then write `use-case-model.md`/`.json` and each script file, plus `use-case-scripts/main.md` as a meaningful index (not a stub) listing every script with its use case name and a one-line summary.
+Assign `UC-[###]` per the scoped-per-boundary algorithm (contract Section 3.3), then write `use-case-model.md`/`.json` and each script file as `use-case-scripts/UC-[###].md`, plus `use-case-scripts/main.md` as a meaningful index (not a stub) listing every script with its use case name and a one-line summary.
 
 ### Step 5 — Revision discipline
 
@@ -186,7 +191,7 @@ On a re-run against an existing `use-case-model.json` (e.g., after the boundary'
 
 1. **Boundary readiness enforced**: this skill never runs against a boundary with an undeclared `boundary_type` — verified by Step 0, not assumed.
 2. **No actor reuse across boundaries**: every actor is locally defined to this boundary's `use-case-model.json`; a shared name with a parent/child boundary's actor is not treated as the same `actor_id`.
-3. **Script completeness**: every `use_case_id` listed in `use-case-model.json` has a corresponding script file at its `script_ref` path, and that script has at minimum Trigger, Preconditions, Main Flow, and Postconditions sections (Alternative/Exception Paths and UI References are conditionally omitted, never required).
+3. **Script completeness**: every `use_case_id` listed in `use-case-model.json` has a corresponding script file at its `script_ref` path, which is `use-case-scripts/[use_case_id].md`, and that script has at minimum Trigger, Preconditions, Main Flow, and Postconditions sections (Alternative/Exception Paths and UI References are conditionally omitted, never required).
 4. **No invented UI content**: a non-software or software-but-not-yet-screened use case's script has no UI References section — confirmed by absence, not an empty section.
 5. **Revision preserves identity**: re-running against an existing model does not change any `use_case_id`/`actor_id` for use cases that still apply, and unresolved references are flagged, not silently dropped or guessed.
 

@@ -19,7 +19,7 @@
       "primary_actor_ref": "A-001",
       "boundary_ref": "BND-GRANDCHILD",
       "requirement_refs": ["R-904"],
-      "script_ref": "use-case-scripts/UC-001-log-time-entry.md"
+      "script_ref": "use-case-scripts/UC-001.md"
     }
   ],
   "generated_at": "2026-11-08T00:00:00Z",

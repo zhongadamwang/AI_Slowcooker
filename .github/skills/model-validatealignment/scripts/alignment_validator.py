@@ -257,6 +257,12 @@ def _check_use_case_model(boundary, model, domain_model, add):
                 add("clarification-needed",
                     f"Use case {ucid} in boundary {bid} carries an unresolved requirement reference: {req}",
                     ["use-case"], uref)
+        expected_ref = f"use-case-scripts/{ucid}.md"
+        if ucid and uc.get("script_ref") and uc.get("script_ref") != expected_ref:
+            add("error",
+                f"Use case {ucid} in boundary {bid} points at script {uc.get('script_ref')}; a script is "
+                f"named by its use case ID alone ({expected_ref}). Rename older scripts with "
+                f"migration-tools' convert_naming.py.", ["use-case"], uref)
         if ucid in model.scripts:
             script = model.scripts[ucid]
             if script is None:

@@ -378,7 +378,7 @@ This enables fast validation after making changes to a single sub-tree without r
 | HN-2 | Create the missing `collaboration.md` or `main.md` using `hierarchy-management` templates |
 | HN-3 | Renumber sub-folders to eliminate ordinal conflicts (assign unique two-digit prefixes in order) and update all references |
 | HN-4 | Update `**Level**: [N]` in `main.md` to the correct depth value, or run `--fix` |
-| HN-5 | Old folder names: convert the tree with `migration-tools`. A long file: shorten its name (slugs in `UC-[###]-[slug].md` and `tc-[identifier]-[NNN].md` may be cut). Otherwise: move the tree to a shorter folder |
+| HN-5 | Old folder names: convert the tree with `migration-tools`. A long file: shorten its name (use-case scripts are `UC-[###].md`; rename older `UC-[###]-[slug].md` scripts with `migration-tools`; the slug in `tc-[identifier]-[NNN].md` may be cut). Otherwise: move the tree to a shorter folder |
 
 ---
 

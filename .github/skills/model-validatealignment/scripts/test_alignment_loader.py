@@ -142,18 +142,25 @@ class RealFileChecksTests(unittest.TestCase):
         self.assertTrue(findings(self.validate(), "cites use case UC-042"))
 
     def test_script_citing_another_boundarys_entity_is_an_error(self):
-        script = self.child / "use-case-scripts" / "UC-002-update-job-status.md"
+        script = self.child / "use-case-scripts" / "UC-002.md"
         script.write_text(script.read_text(encoding="utf-8") + "\nAlso touches TimeEntry (E-004).\n", encoding="utf-8")
         report = self.validate()
         self.assertEqual(report["status"], "INVALID_INPUT")
         self.assertTrue(findings(report, "references entity E-004"))
 
     def test_missing_script_file_is_an_error(self):
-        (self.child / "use-case-scripts" / "UC-001-schedule-technician.md").unlink()
+        (self.child / "use-case-scripts" / "UC-001.md").unlink()
         self.assertTrue(findings(self.validate(), "which does not exist"))
 
+    def test_script_not_named_by_its_use_case_id_is_an_error(self):
+        scripts = self.child / "use-case-scripts"
+        (scripts / "UC-001.md").rename(scripts / "UC-001-schedule-technician.md")
+        self.edit_json(self.child / "use-case-model.json",
+                       lambda d: d["use_cases"][0].update(script_ref="use-case-scripts/UC-001-schedule-technician.md"))
+        self.assertTrue(findings(self.validate(), "named by its use case ID alone (use-case-scripts/UC-001.md)"))
+
     def test_ui_references_section_in_a_non_software_script_is_an_error(self):
-        script = self.root / "use-case-scripts" / "UC-001-request-field-service.md"
+        script = self.root / "use-case-scripts" / "UC-001.md"
         script.write_text(script.read_text(encoding="utf-8") + "\n## UI References\n- Step 1 → Screen SCR-001\n", encoding="utf-8")
         self.assertTrue(findings(self.validate(), "has a UI References section"))
 
@@ -212,7 +219,7 @@ class RoundPersistenceTests(unittest.TestCase):
 
     def test_editing_a_script_also_makes_the_round_stale(self):
         main(self.args)
-        script = self.tmp / "01" / "use-case-scripts" / "UC-001-request-field-service.md"
+        script = self.tmp / "01" / "use-case-scripts" / "UC-001.md"
         script.write_text(script.read_text(encoding="utf-8") + "\nExtra step.\n", encoding="utf-8")
         self.assertEqual(check_stale(self.out / "alignment-report-ROUND-001.json", self.tmp), "stale")
 

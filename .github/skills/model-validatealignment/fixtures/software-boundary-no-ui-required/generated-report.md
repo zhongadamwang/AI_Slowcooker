@@ -9,7 +9,7 @@
 
 ## Source Model Versions
 
-- **BND-BATCH-RECON**: boundary=25aaf4ed19ab3bcf, domain_model=efa29abecf11e04b, process_model=absent, use_case_model=e1b98b46e04ece85, ui_model=2089c3be9f5caa30
+- **BND-BATCH-RECON**: boundary=25aaf4ed19ab3bcf, domain_model=efa29abecf11e04b, process_model=absent, use_case_model=d536ba0042635533, ui_model=2089c3be9f5caa30
 
 ## Findings
 

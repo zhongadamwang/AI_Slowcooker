@@ -23,6 +23,7 @@ Fix a critical model hierarchy naming issue in the EDPS skill system. The detail
 - [`artifacts/Documentation/conversion-guide.md`](artifacts/Documentation/conversion-guide.md) — How to convert an older document tree
 - [`artifacts/Documentation/release-notes.md`](artifacts/Documentation/release-notes.md) — What changed in each skill
 - [`artifacts/Testing/validation-report.md`](artifacts/Testing/validation-report.md) — Success criteria with evidence
+- [`artifacts/Changes/2026-12-12-SCOPE-CHG-001-use-case-script-names.md`](artifacts/Changes/2026-12-12-SCOPE-CHG-001-use-case-script-names.md) — Use-case scripts named `UC-[###].md` (added after completion)
 
 ## Dependencies
 - [PRJ-08](../08%20-%20Building%20Network%20diagram%20graph/main.md) is on hold until this fix is done; this branch includes its unmerged skill changes (hierarchy-metadata schema 1.3, the `org-model-map` skill)
@@ -35,5 +36,5 @@ To be defined in [project-plan.md](project-plan.md).
 
 ---
 **Project Status**: Complete  
-**Last Updated**: 2026-12-11  
+**Last Updated**: 2026-12-12  
 **Next Steps**: Owner review at M5; merge branch fix-model-hierarchy-naming. Users of older trees: see [conversion-guide.md](artifacts/Documentation/conversion-guide.md)

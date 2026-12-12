@@ -25,13 +25,13 @@
 ### Schedule Technician *(UC-001)*
 **Goal**: Coordinator assigns a Technician to a dispatch-system ServiceRequest and sets a scheduled time slot
 **Primary Actor**: Field Operations Coordinator (A-001)
-**Script**: [use-case-scripts/UC-001-schedule-technician.md](use-case-scripts/UC-001-schedule-technician.md)
+**Script**: [use-case-scripts/UC-001.md](use-case-scripts/UC-001.md)
 *(Ref: R-902)*
 
 ### Update Job Status *(UC-002)*
 **Goal**: Technician updates a ServiceRequest's status as field work progresses
 **Primary Actor**: Technician (A-002)
-**Script**: [use-case-scripts/UC-002-update-job-status.md](use-case-scripts/UC-002-update-job-status.md)
+**Script**: [use-case-scripts/UC-002.md](use-case-scripts/UC-002.md)
 *(Ref: R-903)*
 
 ---

@@ -21,7 +21,7 @@
 ### Log Time Entry *(UC-001)*
 **Goal**: Technician logs a block of time spent on a ServiceRequest within this nested time-tracking sub-module
 **Primary Actor**: Technician (A-001)
-**Script**: [use-case-scripts/UC-001-log-time-entry.md](use-case-scripts/UC-001-log-time-entry.md)
+**Script**: [use-case-scripts/UC-001.md](use-case-scripts/UC-001.md)
 *(Ref: R-904)*
 
 ---
