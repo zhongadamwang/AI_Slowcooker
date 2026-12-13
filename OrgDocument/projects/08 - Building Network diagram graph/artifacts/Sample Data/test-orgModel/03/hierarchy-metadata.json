@@ -7,7 +7,7 @@
     "level": 0
   },
   "generated_at": "2026-11-27T03:50:00Z",
-  "last_updated": "2026-12-12T06:04:43Z",
+  "last_updated": "2026-12-13T02:55:22Z",
   "complexity_thresholds": {
     "level_0_max_interactions": 7,
     "level_n_max_interactions": 12,
@@ -69,7 +69,7 @@
       "decomposition_link": null,
       "complexity_metrics": {
         "interaction_count": 1,
-        "participant_count": 8,
+        "participant_count": 11,
         "nesting_depth": 1,
         "complexity_warning": "none",
         "decomposition_candidates": []
@@ -89,7 +89,7 @@
       "decomposition_link": null,
       "complexity_metrics": {
         "interaction_count": 2,
-        "participant_count": 8,
+        "participant_count": 11,
         "nesting_depth": 1,
         "complexity_warning": "none",
         "decomposition_candidates": []
@@ -119,7 +119,7 @@
       "decomposition_link": "01/collaboration.md",
       "complexity_metrics": {
         "interaction_count": 3,
-        "participant_count": 8,
+        "participant_count": 11,
         "nesting_depth": 1,
         "complexity_warning": "none",
         "decomposition_candidates": []
@@ -138,17 +138,17 @@
       "source_diagram": "collaboration.md",
       "decomposition_link": null,
       "complexity_metrics": {
-        "interaction_count": 2,
-        "participant_count": 8,
+        "interaction_count": 5,
+        "participant_count": 11,
         "nesting_depth": 1,
         "complexity_warning": "none",
         "decomposition_candidates": []
       },
       "box_boundary": "Cementing Service Operations"
     },
-    "JobFile": {
-      "id": "JobFile",
-      "label": "Job File",
+    "ActualVolume": {
+      "id": "ActualVolume",
+      "label": "Actual Volume",
       "type": "entity",
       "level": 0,
       "status": "leaf",
@@ -157,8 +157,50 @@
       "children": [],
       "source_diagram": "collaboration.md",
       "decomposition_link": null,
-      "complexity_metrics": null,
-      "box_boundary": "Cementing Service Operations"
+      "box_boundary": "Cementing Service Operations",
+      "complexity_metrics": null
+    },
+    "ChangeRequest": {
+      "id": "ChangeRequest",
+      "label": "Change Request",
+      "type": "entity",
+      "level": 0,
+      "status": "leaf",
+      "folder": null,
+      "parent_id": null,
+      "children": [],
+      "source_diagram": "collaboration.md",
+      "decomposition_link": null,
+      "box_boundary": "Cementing Service Operations",
+      "complexity_metrics": null
+    },
+    "BillingRecord": {
+      "id": "BillingRecord",
+      "label": "Billing Record",
+      "type": "entity",
+      "level": 0,
+      "status": "leaf",
+      "folder": null,
+      "parent_id": null,
+      "children": [],
+      "source_diagram": "collaboration.md",
+      "decomposition_link": null,
+      "box_boundary": "Cementing Service Operations",
+      "complexity_metrics": null
+    },
+    "PostJobReport": {
+      "id": "PostJobReport",
+      "label": "Post-Job Report",
+      "type": "entity",
+      "level": 0,
+      "status": "leaf",
+      "folder": null,
+      "parent_id": null,
+      "children": [],
+      "source_diagram": "collaboration.md",
+      "decomposition_link": null,
+      "box_boundary": "Cementing Service Operations",
+      "complexity_metrics": null
     },
     "EServiceExpressOps": {
       "id": "EServiceExpressOps",
@@ -733,7 +775,10 @@
           "JobScheduling",
           "EServiceExpressOperations",
           "JobCloseout",
-          "JobFile"
+          "ActualVolume",
+          "ChangeRequest",
+          "BillingRecord",
+          "PostJobReport"
         ]
       }
     ],
@@ -805,15 +850,15 @@
     ]
   },
   "hierarchy_statistics": {
-    "total_nodes": 42,
+    "total_nodes": 45,
     "max_depth": 4,
-    "leaf_count": 37,
+    "leaf_count": 40,
     "decomposed_count": 5,
     "available_count": 8,
     "boundary_count": 8,
     "box_boundary_count": 7,
     "nodes_by_level": {
-      "0": 8,
+      "0": 11,
       "1": 9,
       "2": 13,
       "3": 4,
@@ -827,7 +872,7 @@
         "CoordLogic"
       ],
       "total_interactions_by_level": {
-        "0": 7,
+        "0": 10,
         "1": 11,
         "2": 14,
         "3": 7,

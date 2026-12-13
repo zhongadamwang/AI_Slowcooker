@@ -23,13 +23,13 @@ Participants inside the Cementing Service Operations boundary:
 - **Job Scheduling and Dispatch** (control) — The Dispatcher creates and revises the Call Sheet from the approved program, adjusts quantities, assigns equipment and personnel, designates the Field Supervisor, and calls out the crew.
 - **eService Express Operations** (control, decomposed) — The Field Supervisor creates the job package, reviews and confirms the procedure and recipe, and coordinates field setup; the package reaches the Field Operator through the HMI. The recipe exchange across eService Express, SCMDC / Data Collector, PLC, HMI, and WITS box is modeled in the child boundary. Physical deployment and system-to-system contracts are not asserted here.
 - **Job Completion and Billing** (control) — The Field Operator's actual quantities are compared with the plan, the Dispatcher records a change request when required, billing is finalized, and the post-job report is prepared.
-- **Job File** (entity) — The job record that holds the actual quantities, change request, billing, and post-job report.
+- **Actual Volume**, **Change Request**, **Billing Record**, **Post-Job Report** (entities) — The job's actual quantities, change request, final billing, and post-job report, kept on the job record at completion (see [domain-model.md](domain-model.md)).
 
 ## Interaction Diagram
 
 ```mermaid
 sequenceDiagram
-    %% Stereotypes: OilCompany=actor, DrillingCompany=actor | CustomerContact=boundary, BidAndProgram=control, JobScheduling=control, EServiceExpressOperations=control, JobCloseout=control | JobFile=entity
+    %% Stereotypes: OilCompany=actor, DrillingCompany=actor | CustomerContact=boundary, BidAndProgram=control, JobScheduling=control, EServiceExpressOperations=control, JobCloseout=control | ActualVolume=entity, ChangeRequest=entity, BillingRecord=entity, PostJobReport=entity
     actor OilCompany as Oil Company
     actor DrillingCompany as Drilling Company
 
@@ -41,7 +41,10 @@ sequenceDiagram
         participant EServiceExpressOperations@{ "type": "control", "alias": "eService Express Operations" }
         %% Decomposition: EServiceExpressOperations → 01/collaboration.md
         participant JobCloseout@{ "type": "control", "alias": "Job Completion and Billing" }
-        participant JobFile@{ "type": "entity", "alias": "Job File" }
+        participant ActualVolume@{ "type": "entity", "alias": "Actual Volume" }
+        participant ChangeRequest@{ "type": "entity", "alias": "Change Request" }
+        participant BillingRecord@{ "type": "entity", "alias": "Billing Record" }
+        participant PostJobReport@{ "type": "entity", "alias": "Post-Job Report" }
     end
 
     OilCompany->>CustomerContact: Invitation to bid, award decision, and schedule request
@@ -50,7 +53,10 @@ sequenceDiagram
     JobScheduling->>EServiceExpressOperations: Hand over Call Sheet, resources, and job package
     EServiceExpressOperations-->>DrillingCompany: Operational visibility through WITS (source-level flow)
     EServiceExpressOperations->>JobCloseout: Actual quantities and job observations
-    JobCloseout->>JobFile: Change request, final billing, and post-job report
+    JobCloseout->>ActualVolume: Record actual quantities
+    JobCloseout->>ChangeRequest: Record a change request when required
+    JobCloseout->>BillingRecord: Finalize billing
+    JobCloseout->>PostJobReport: Prepare the post-job report
     Note over BidAndProgram,JobScheduling: The approved program is the source of the Call Sheet#59; only Sales may change contract pricing
     Note over EServiceExpressOperations,JobCloseout: Dispatch may change quantities, not rates
 ```

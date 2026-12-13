@@ -35,6 +35,9 @@ Apply the transitions, feedback and visual style from T08 so the map feels activ
 - Tests: `test_map_page.py` checks every focused model of the sample, fixture, real and test data: one chip per entity and class, no overlaps, inside the view, names in words, submodel names inside their box (32 tests pass).
 - Remaining: the owner's walkthrough of R-017 to R-019 (criterion 1).
 
+**2026-12-13**
+- The eService Express test models showed one entity per level because each collaboration diagram had a single entity participant standing for a group of domain classes, named unlike any class (DD-002, DD-003). The owner kept DD-002 and chose to fix the sample: in `test-orgModel/02` the "Entries, Statements and Batches" participant became Pay Entry, Pay Statement and Pay Batch, and in `test-orgModel/03` "Job File" became Actual Volume, Change Request, Billing Record and Post-Job Report, each named after its domain class with its message split accordingly. Metadata and index refreshed; the test page now shows their properties and lines with no warnings.
+
 ## Deliverables
 
 - Polished page

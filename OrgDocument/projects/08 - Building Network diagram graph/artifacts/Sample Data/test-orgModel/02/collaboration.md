@@ -14,7 +14,7 @@ The coordinator, manager, payroll administrator and administrator roles all ente
 
 ```mermaid
 sequenceDiagram
-    %% Stereotypes: PayUser=actor, Payroll=actor | PayWorkspace=boundary, PayAdmin=control | PayRecords=entity
+    %% Stereotypes: PayUser=actor, Payroll=actor | PayWorkspace=boundary, PayAdmin=control | PayEntry=entity, PayStatement=entity, PayBatch=entity
     participant PayUser as "Pay Administration User (Coordinator, Manager, Payroll administrator or administrator)"
     participant Payroll as "Payroll"
 
@@ -22,12 +22,16 @@ sequenceDiagram
     box "Operations Variable Pay"
         participant PayWorkspace as "Pay Administration Entry Point"
         participant PayAdmin as "Pay Administration Process"
-        participant PayRecords as "Entries, Statements and Batches"
+        participant PayEntry as "Pay Entry"
+        participant PayStatement as "Pay Statement"
+        participant PayBatch as "Pay Batch"
     end
 
     PayUser->>PayWorkspace: Prepare or correct entries, organize a batch and cut it off for approval
     PayWorkspace->>PayAdmin: Create entries, aggregate employee statements and apply cutoff
-    PayAdmin->>PayRecords: Keep entries, statements and batch state
+    PayAdmin->>PayEntry: Keep entries
+    PayAdmin->>PayStatement: Keep employee statements
+    PayAdmin->>PayBatch: Keep batch state
     PayWorkspace-->>PayUser: Present entries and employee statements
     PayUser->>PayWorkspace: Review within authority, approve statements and batch, then submit the approved batch
     PayWorkspace->>PayAdmin: Approve batch and submit
@@ -48,4 +52,4 @@ After a change the affected statement and batch must be reviewed again; the appr
 
 ## Boundary Status
 
-The Operations Variable Pay boundary is declared `software` (see [main.md](main.md)). It contains one boundary entry point, one control, and one entity; none is decomposed yet, and `PayAdmin` remains a candidate when its internal interactions are modeled. The participants are conceptual and imply no technical deployment. The boundary rules hold in this diagram: only the Pay Administration User sends into the boundary (VR-1), it reaches the entry point first (VR-2), and no participant has been decomposed (VR-3).
+The Operations Variable Pay boundary is declared `software` (see [main.md](main.md)). It contains one boundary entry point, one control, and three entities (PayEntry, PayStatement and PayBatch, the entries, statements and batches the process keeps); none is decomposed yet, and `PayAdmin` remains a candidate when its internal interactions are modeled. The participants are conceptual and imply no technical deployment. The boundary rules hold in this diagram: only the Pay Administration User sends into the boundary (VR-1), it reaches the entry point first (VR-2), and no participant has been decomposed (VR-3).

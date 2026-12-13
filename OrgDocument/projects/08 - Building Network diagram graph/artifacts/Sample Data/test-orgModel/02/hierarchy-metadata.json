@@ -7,7 +7,7 @@
     "level": 0
   },
   "generated_at": "2026-11-27T03:55:00Z",
-  "last_updated": "2026-12-12T06:04:43Z",
+  "last_updated": "2026-12-13T02:55:22Z",
   "complexity_thresholds": {
     "level_0_max_interactions": 7,
     "level_n_max_interactions": 12,
@@ -68,17 +68,17 @@
       "source_diagram": "collaboration.md",
       "decomposition_link": null,
       "complexity_metrics": {
-        "interaction_count": 4,
-        "participant_count": 5,
+        "interaction_count": 6,
+        "participant_count": 7,
         "nesting_depth": 1,
-        "complexity_warning": "none",
+        "complexity_warning": "advisory",
         "decomposition_candidates": []
       },
       "box_boundary": "Operations Variable Pay"
     },
-    "PayRecords": {
-      "id": "PayRecords",
-      "label": "Entries, Statements and Batches",
+    "PayEntry": {
+      "id": "PayEntry",
+      "label": "Pay Entry",
       "type": "entity",
       "level": 0,
       "status": "leaf",
@@ -87,8 +87,36 @@
       "children": [],
       "source_diagram": "collaboration.md",
       "decomposition_link": null,
-      "complexity_metrics": null,
-      "box_boundary": "Operations Variable Pay"
+      "box_boundary": "Operations Variable Pay",
+      "complexity_metrics": null
+    },
+    "PayStatement": {
+      "id": "PayStatement",
+      "label": "Pay Statement",
+      "type": "entity",
+      "level": 0,
+      "status": "leaf",
+      "folder": null,
+      "parent_id": null,
+      "children": [],
+      "source_diagram": "collaboration.md",
+      "decomposition_link": null,
+      "box_boundary": "Operations Variable Pay",
+      "complexity_metrics": null
+    },
+    "PayBatch": {
+      "id": "PayBatch",
+      "label": "Pay Batch",
+      "type": "entity",
+      "level": 0,
+      "status": "leaf",
+      "folder": null,
+      "parent_id": null,
+      "children": [],
+      "source_diagram": "collaboration.md",
+      "decomposition_link": null,
+      "box_boundary": "Operations Variable Pay",
+      "complexity_metrics": null
     }
   },
   "box_boundaries": {
@@ -99,29 +127,33 @@
         "participants": [
           "PayWorkspace",
           "PayAdmin",
-          "PayRecords"
+          "PayEntry",
+          "PayStatement",
+          "PayBatch"
         ]
       }
     ]
   },
   "hierarchy_statistics": {
-    "total_nodes": 5,
+    "total_nodes": 7,
     "max_depth": 0,
-    "leaf_count": 5,
+    "leaf_count": 7,
     "decomposed_count": 0,
     "available_count": 1,
     "boundary_count": 1,
     "box_boundary_count": 1,
     "nodes_by_level": {
-      "0": 5
+      "0": 7
     },
-    "breadth_at_deepest_level": 5,
+    "breadth_at_deepest_level": 7,
     "scale_management": {
       "critical_warnings": [],
-      "advisory_warnings": [],
+      "advisory_warnings": [
+        "PayAdmin"
+      ],
       "decomposition_candidates": [],
       "total_interactions_by_level": {
-        "0": 7
+        "0": 9
       }
     }
   }
