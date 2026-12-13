@@ -251,6 +251,7 @@ classDiagram
    python3 .github/skills/hierarchy-management/scripts/build_metadata.py --index OrgDocument/orgModel
    ```
    Report its warnings in `orgmodel-update-summary.md`. Skip this step when the guard wrote `pending-orgmodel-updates.md` instead.
+   If an Org Model Map page is kept, bring it up to date in the same step with `org-model-map`'s one-command update instead (`build_map_page.py --refresh --out [page]`); it runs the same refresh before rebuilding the page.
 
 #### `pending-orgmodel-updates.md` Format
 

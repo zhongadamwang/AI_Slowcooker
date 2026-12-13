@@ -1,23 +1,23 @@
 # Task Tracking - Building Network diagram graph
 
 **Project**: 08 - Building Network diagram graph
-**Last Updated**: 2026-12-12
+**Last Updated**: 2026-12-13
 **Total Tasks**: 16
-**Completed**: 12
-**In Progress**: 1
-**Not Started**: 3
+**Completed**: 13
+**In Progress**: 2
+**Not Started**: 1
 **Blocked**: 0
 
 ## Summary Dashboard
 
 ```
-Progress: [████████████████░░░░░░] 75% Complete (12/16 tasks)
+Progress: [██████████████████░░░░] 81% Complete (13/16 tasks)
 ```
 
 ### Phase Completion Status
 - **Phase 1 - Decisions & Data Foundation**: 5/5 (T01, T02, T03, T04, T05)
 - **Phase 2 - Map Data & Design**: 3/3 (T06, T07, T08)
-- **Phase 3 - Map Web Page**: 4/5 (T09, T10, T11, T12, T13)
+- **Phase 3 - Map Web Page**: 5/5 (T09, T10, T11, T12, T13)
 - **Phase 4 - Maintenance, Validation & Release**: 0/3 (T14, T15, T16)
 
 ## Task List
@@ -36,14 +36,14 @@ Progress: [████████████████░░░░░░] 7
 | [T10](T10-build-the-relationship-view.md) | Build the Relationship View | 3 | P0 | 4.95 | ✅ Completed | 2027-01-11 → 2027-01-18 | T07, T08 |
 | [T11](T11-build-focus-and-exploration.md) | Build Focus and Exploration | 3 | P0 | 4.11 | ✅ Completed | 2027-01-20 → 2027-01-26 | T09, T10 |
 | [T12](T12-build-entity-properties-and-cross-boundary-highlighting.md) | Build Entity Properties and Cross-Boundary Highlighting | 3 | P0 | 2.25 | ✅ Completed | 2027-01-26 → 2027-01-28 | T11 |
-| [T13](T13-polish-the-game-like-feel-and-ease-of-use.md) | Polish the Game-like Feel and Ease of Use | 3 | P1 | 2.8 | 🔄 In Progress | 2027-01-28 → 2027-02-02 | T12 |
-| [T14](T14-make-map-updates-routine.md) | Make Map Updates Routine | 4 | P0 | 1.67 | ⬜ Not Started | 2027-02-02 → 2027-02-04 | T04, T07, T09 |
+| [T13](T13-polish-the-game-like-feel-and-ease-of-use.md) | Polish the Game-like Feel and Ease of Use | 3 | P1 | 2.8 | ✅ Completed | 2027-01-28 → 2027-02-02 | T12 |
+| [T14](T14-make-map-updates-routine.md) | Make Map Updates Routine | 4 | P0 | 1.67 | 🔄 In Progress | 2027-02-02 → 2027-02-04 | T04, T07, T09 |
 | [T15](T15-end-to-end-validation.md) | End-to-End Validation | 4 | P0 | 2.25 | ⬜ Not Started | 2027-02-04 → 2027-02-08 | T12, T13, T14 |
-| [T16](T16-write-user-and-maintainer-guide.md) | Write User and Maintainer Guide | 4 | P2 | 1.0 | ⬜ Not Started | 2027-02-08 → 2027-02-09 | T14 |
+| [T16](T16-write-user-and-maintainer-guide.md) | Write User and Maintainer Guide | 4 | P2 | 1.0 | 🔄 In Progress | 2027-02-08 → 2027-02-09 | T14 |
 
 ## Progress Against Schedule
 
-- **Status**: Started 2026-12-10. Phase 1 (T01–T05), T06 and T07 completed 2026-12-10, T08–T12 on 2026-12-11; M2 reached (planned 2026-12-29). M3 (map design approved) reached 2026-12-11 after two walkthrough rounds (planned 2027-01-05); M4 (map data available) reached the same day. M5 (map explorable end to end) reached 2026-12-11 (planned 2027-01-28), checked on real data. On hold 2026-12-11, resumed 2026-12-12 (one working day; schedule not re-run). Now: T13 (game-like look and simplicity), then T14–T16 towards M6. The schedule's dates assume no pause, so re-run plan-buildschedule if the pause is long.
+- **Status**: Started 2026-12-10. Phase 1 (T01–T05), T06 and T07 completed 2026-12-10, T08–T12 on 2026-12-11; M2 reached (planned 2026-12-29). M3 (map design approved) reached 2026-12-11 after two walkthrough rounds (planned 2027-01-05); M4 (map data available) reached the same day. M5 (map explorable end to end) reached 2026-12-11 (planned 2027-01-28), checked on real data. On hold 2026-12-11, resumed 2026-12-12 (one working day; schedule not re-run). T13 completed 2026-12-13 (owner signed off R-017 to R-019 for the current modeling specifications). Now: T14 (started 2026-12-13: one-command update built and demonstrated; the owner's run of it is checked at M6 per DD-009), T16 started 2026-12-13: guide written and its maintainer section followed in a fresh copy; the owner's review of the user section is open. Then T15 towards M6. The schedule's dates assume no pause, so re-run plan-buildschedule if the pause is long.
 - **Planned duration**: 43.38 working days + 4.09 buffer = 47.47 for one person ([project-schedule.md](../artifacts/Analysis/project-schedule.md)).
 - **Critical path**: T02 → T03 → T05 → T07 → T10 → T11 → T12 → T13 → T15 — 28.34 working days with unlimited parallel work; with one person every task is critical, so any slip moves the finish.
 - **Forecast completion**: 2027-02-09 (2027-02-15 with buffer), as planned. The schedule is not re-forecast for one early task; holidays are not deducted.

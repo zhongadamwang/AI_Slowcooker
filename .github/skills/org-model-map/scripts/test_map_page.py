@@ -521,5 +521,64 @@ class PageTest(unittest.TestCase):
             self.assertFalse((Path(tmp) / "p.html").exists())
 
 
+def embedded(html_path):
+    """The map data embedded in a written page."""
+    html = Path(html_path).read_text(encoding="utf-8")
+    m = re.search(r'<script type="application/json" id="org-model-map-data">(.*?)</script>', html, re.S)
+    return json.loads(m.group(1).replace("<\\/", "</"))
+
+
+class UpdateStepTest(unittest.TestCase):
+    """T14: after an entity participant is added to a collaboration.md, one command puts it on the page."""
+
+    def run_page(self, *args):
+        import contextlib
+        import io
+        err = io.StringIO()
+        with contextlib.redirect_stderr(err):
+            code = page_main(list(args))
+        return code, err.getvalue()
+
+    def test_new_entity_reaches_the_page(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            orgmodel = Path(tmp) / "OrgDocument" / "orgModel"
+            shutil.copytree(REPO_ROOT / "OrgDocument/orgModel", orgmodel)
+            collab = orgmodel / "01" / "collaboration.md"
+            text = collab.read_text(encoding="utf-8")
+            anchor = '    participant HR@{ "type": "entity", "label": "HR / Learning Dept" }\n'
+            self.assertIn(anchor, text)
+            collab.write_text(text.replace(anchor, anchor + '    participant Ledger@{ "type": "entity", '
+                                           '"label": "Skill Ledger" }\n', 1), encoding="utf-8")
+            page = Path(tmp) / "out" / "org-model-map.html"
+
+            # without the refresh the stale metadata leaves the entity out
+            code, _ = self.run_page("--orgmodel", str(orgmodel), "--out", str(page))
+            self.assertEqual(code, 0)
+            self.assertNotIn("Skill Ledger", [e["name"] for e in embedded(page)["entities"]])
+
+            code, err = self.run_page("--orgmodel", str(orgmodel), "--refresh", "--out", str(page))
+            self.assertEqual(code, 0, err)
+            names = [e["name"] for e in embedded(page)["entities"]]
+            self.assertIn("Skill Ledger", names)
+            self.assertIn("Skill Ledger", (orgmodel / "01" / "hierarchy-metadata.json").read_text(encoding="utf-8"))
+
+    def test_refresh_failure_writes_no_page(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            orgmodel = Path(tmp) / "OrgDocument" / "orgModel"
+            shutil.copytree(REPO_ROOT / "OrgDocument/orgModel", orgmodel)
+            (orgmodel / "01").rename(orgmodel / "01 - Old Name")  # old naming: the refresh refuses it
+            page = Path(tmp) / "p.html"
+            code, err = self.run_page("--orgmodel", str(orgmodel), "--refresh", "--out", str(page))
+            self.assertEqual(code, 1)
+            self.assertIn("REFRESH FAILED", err)
+            self.assertFalse(page.exists())
+
+    def test_refresh_with_data_is_refused(self):
+        import contextlib
+        import io
+        with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
+            page_main(["--data", "x.json", "--refresh", "--out", "p.html"])
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -4,11 +4,12 @@
 **Phase**: Phase 3 - Map Web Page  
 **Priority**: P1  
 **Estimated Effort**: 2.8 person-days (PERT 1.5/2/4.5, confidence 63%)  
-**Status**: In Progress  
+**Status**: Completed  
 **Assigned**: Unassigned  
 **Category**: design  
 **Created**: 2026-12-10  
-**Last Updated**: 2026-12-12
+**Last Updated**: 2026-12-13  
+**Completed**: 2026-12-13
 
 ## Description
 
@@ -21,7 +22,7 @@ Apply the transitions, feedback and visual style from T08 so the map feels activ
 
 ## Acceptance Criteria
 
-- [ ] Every check agreed in T01 for R-017, R-018 and R-019 passes in a walkthrough — *Done when: Walkthrough results recorded*
+- [x] Every check agreed in T01 for R-017, R-018 and R-019 passes in a walkthrough — *Done when: Walkthrough results recorded* (2026-12-13: owner sign-off, DD-009; see Progress)
 - [x] No raw file paths, JSON field names or stereotype codes appear in the page's default views — *Done when: Visual check* (2026-12-12: every model focused and every entity card opened on the real orgModel page, text scanned and screenshots checked; raw class names and types now shown in words, DD-014)
 
 ## Progress
@@ -37,6 +38,7 @@ Apply the transitions, feedback and visual style from T08 so the map feels activ
 
 **2026-12-13**
 - The eService Express test models showed one entity per level because each collaboration diagram had a single entity participant standing for a group of domain classes, named unlike any class (DD-002, DD-003). The owner kept DD-002 and chose to fix the sample: in `test-orgModel/02` the "Entries, Statements and Batches" participant became Pay Entry, Pay Statement and Pay Batch, and in `test-orgModel/03` "Job File" became Actual Volume, Change Request, Billing Record and Post-Job Report, each named after its domain class with its message split accordingly. Metadata and index refreshed; the test page now shows their properties and lines with no warnings.
+- **Owner walkthrough (criterion 1)**: the owner worked through the finished page and signed off R-017 (game-like), R-018 (easy to operate) and R-019 (not technically heavy) as passing: "it is good for the modeling specifications for now. I approve to move forward." The sign-off holds for the current modeling specifications; the owner is still correcting other defects in the sample model data, and the map will be rebuilt from it (`build_map_page.py --refresh`) when that is done. Per DD-009 the results are carried into the T15 validation report, and R-017 to R-019 are looked at again at M6.
 
 ## Deliverables
 

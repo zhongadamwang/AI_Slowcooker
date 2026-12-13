@@ -1,24 +1,41 @@
 """Write the Org Model Map page: one self-contained HTML file with the map data embedded (DD-008).
 
 Usage:
-  python3 build_map_page.py --out FILE [--data FILE | --orgmodel DIR [--repo-root DIR] [--root-name NAME]]
+  python3 build_map_page.py --out FILE [--data FILE | --orgmodel DIR [--refresh] [--repo-root DIR] [--root-name NAME]]
 
   --out       HTML file to write
   --data      embed this map data file instead of building it from the orgModel
   --orgmodel  orgModel folder to build the data from (default: OrgDocument/orgModel)
+  --refresh   first refresh every process's hierarchy-metadata.json and the orgModel index
+              (hierarchy-management build_metadata.py --index), so one command brings the page
+              up to date after an orgModel edit (PRJ-08 T14)
 
-The data is checked with map_format.validate before it is embedded; the exit code is 1 if it is invalid.
+The data is checked with map_format.validate before it is embedded; the exit code is 1 if it is invalid
+or if the refresh fails.
 """
 import argparse
+import contextlib
 import json
 import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ASSETS = HERE.parent / "assets"
+HIERARCHY_SCRIPTS = HERE.parents[1] / "hierarchy-management" / "scripts"
 sys.path.insert(0, str(HERE))
 from build_map_data import build  # noqa: E402
 from map_format import validate  # noqa: E402
+
+
+def refresh_metadata(orgmodel):
+    """Run hierarchy-management's build/refresh over the whole orgModel. Returns its exit code."""
+    sys.path.insert(0, str(HIERARCHY_SCRIPTS))
+    try:
+        import build_metadata
+    finally:
+        sys.path.remove(str(HIERARCHY_SCRIPTS))
+    with contextlib.redirect_stdout(sys.stderr):  # keep stdout free, as for the rest of this script
+        return build_metadata.main(["--index", str(orgmodel)])
 
 
 def render_page(doc):
@@ -43,7 +60,13 @@ def main(argv=None):
     ap.add_argument("--orgmodel", default="OrgDocument/orgModel")
     ap.add_argument("--repo-root")
     ap.add_argument("--root-name", default="Organisation")
+    ap.add_argument("--refresh", action="store_true")
     args = ap.parse_args(argv)
+    if args.refresh and args.data:
+        ap.error("--refresh builds from the orgModel; it cannot be used with --data")
+    if args.refresh and refresh_metadata(args.orgmodel) != 0:
+        print("REFRESH FAILED: hierarchy metadata not refreshed; page not written", file=sys.stderr)
+        return 1
     if args.data:
         doc = json.loads(Path(args.data).read_text(encoding="utf-8"))
     else:

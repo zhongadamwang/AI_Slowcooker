@@ -6,7 +6,7 @@
 **Project Created**: 2026-12-09  
 **Implementation Start**: 2026-12-10  
 **Target Completion**: 2027-02-15 with buffer (2027-02-09 without); 47.47 working days for one person (43.38 + 4.09 buffer), holidays not deducted  
-**Status**: In Progress (resumed 2026-12-12 at T13 after a one-day pause)
+**Status**: In Progress (resumed 2026-12-12 after a one-day pause; 13 of 16 tasks done)
 
 ## Executive Summary
 
@@ -117,3 +117,6 @@ Review points for the project owner: **M1** (confirm answers to OQ-2 to OQ-5), *
 - 2026-12-11: Paused (On Hold) after T12 to fix a critical issue in the EDPS skill system first. 12 of 16 tasks done, M1–M5 reached. Resume at T13.
 - 2026-12-12 (on hold): DD-013: the map takes model names from hierarchy-index.json (index 1.1 lists every sub-model's name), after PRJ-09 named model folders by number only. org-model-map and hierarchy-management updated; test map page rebuilt. Status unchanged.
 - 2026-12-12: Resumed (In Progress) on branch fix-model-hierarchy-naming, where PRJ-09 renamed model folders to number-only. org-model-map tests and the suite pass. The pause lasted one working day, so the schedule was not re-run. T13 started.
+- 2026-12-13: T14 started: `build_map_page.py --refresh` refreshes the hierarchy metadata and rebuilds the page in one command; demonstrated by a test that adds an entity. The owner's run of it is checked at M6 (DD-009).
+- 2026-12-13: T13 completed: the owner walked through the page and signed off R-017 to R-019 for the current modeling specifications. Phase 3 done.
+- 2026-12-13: T16 started: user and maintainer guide written (artifacts/Documentation/org-model-map-guide.md) and its maintainer steps followed in a fresh copy. Owner review open.

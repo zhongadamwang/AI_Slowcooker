@@ -3,8 +3,8 @@ name: org-model-map
 description: Build the Org Model Map data - one JSON document (map data format 2.0) listing the Organisation model and every process model, level, box boundary, business entity with its domain-model properties, and class-diagram relationship in OrgDocument/orgModel - by running the bundled build_map_data.py over hierarchy-index.json, each hierarchy-metadata.json and the domain-model.md class diagrams, check it with map_format.py, and write the self-contained map page with build_map_page.py. Lists entities with no matching class and unreadable class-diagram lines as warnings. Use when the user wants the org model map built or refreshed after orgModel edits, wants to know which entities lack a domain-model class, or needs map data checked against the format.
 license: MIT
 metadata:
-  version: 2.4.0
-  last-updated: "2026-12-11"
+  version: 2.5.0
+  last-updated: "2026-12-13"
 ---
 
 # Org Model Map
@@ -61,6 +61,14 @@ python3 .github/skills/org-model-map/scripts/build_map_page.py --out "<folder>/o
 ```
 
 Writes one self-contained HTML file (DD-008) with the map data embedded; it opens from disk with no server. It builds the data from `--orgmodel` (default `OrgDocument/orgModel`), or embeds an existing file with `--data FILE`. Invalid data is refused.
+
+**After any orgModel edit, this is the whole update step:**
+
+```bash
+python3 .github/skills/org-model-map/scripts/build_map_page.py --refresh --out "<folder>/org-model-map.html"
+```
+
+`--refresh` first runs `hierarchy-management`'s build/refresh over every process and the orgModel index (`build_metadata.py --index`), then builds the page from the refreshed files. Without it, an entity added to a `collaboration.md` does not reach the page until the metadata is refreshed. If the refresh fails (invalid metadata, old folder naming), nothing is written and the exit code is 1. `--refresh` cannot be combined with `--data`.
 
 The page is assembled from [assets/org-model-map.html](assets/org-model-map.html), [assets/map-scene.js](assets/map-scene.js) (level overview, focused-model view with rings per DD-011, model tree rows, entity, line and ghost-chip cards, cross-boundary highlighting, and class names and types in words; no DOM; tested with Node) and [assets/map-page.js](assets/map-page.js) (SVG rendering).
 

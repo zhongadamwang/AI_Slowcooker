@@ -4,11 +4,11 @@
 **Phase**: Phase 4 - Maintenance, Validation & Release  
 **Priority**: P0  
 **Estimated Effort**: 1.67 person-days (PERT 1/1.5/3, confidence 84%)  
-**Status**: Not Started  
+**Status**: In Progress  
 **Assigned**: Unassigned  
 **Category**: deployment  
 **Created**: 2026-12-10  
-**Last Updated**: 2026-12-10
+**Last Updated**: 2026-12-13
 
 ## Description
 
@@ -21,8 +21,16 @@ Combine the metadata refresh, the data builder and the page update into one docu
 
 ## Acceptance Criteria
 
-- [ ] After adding an entity participant to an orgModel collaboration.md, running the documented update step shows the new entity on the page — *Done when: Demonstrated end to end*
+- [x] After adding an entity participant to an orgModel collaboration.md, running the documented update step shows the new entity on the page — *Done when: Demonstrated end to end*
 - [ ] The update step meets the ease-of-update check agreed in T01 — *Done when: Check recorded*
+
+## Progress
+
+- 2026-12-13: Started while T13 waits for the owner's walkthrough (T14 depends only on T04, T07 and T09).
+  - **Update step**: `build_map_page.py --refresh --out [page]` refreshes every process's `hierarchy-metadata.json` and the orgModel index (`build_metadata.py --index`), then rebuilds the page. One command replaces the two in the earlier instructions (DD-008). If the refresh fails, no page is written and the exit code is 1.
+  - **Instructions**: `org-model-map/SKILL.md` step 3 (skill 2.5.0); `orgmodel-update` step 5 points to it, which covers the risk below.
+  - **Demonstrated end to end** (`test_map_page.UpdateStepTest`): on a copy of the real orgModel, an entity participant "Skill Ledger" added to `01/collaboration.md` is missing from the page built without `--refresh` and present after `--refresh`. Run on the real orgModel, the command changed nothing but the page's build time.
+  - **Open**: the ease-of-update check. Per DD-009 it is the owner's sign-off at M6 after running the step once, recorded in the T15 report.
 
 ## Deliverables
 
