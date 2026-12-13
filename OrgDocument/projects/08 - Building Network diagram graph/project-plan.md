@@ -120,3 +120,4 @@ Review points for the project owner: **M1** (confirm answers to OQ-2 to OQ-5), *
 - 2026-12-13: T14 started: `build_map_page.py --refresh` refreshes the hierarchy metadata and rebuilds the page in one command; demonstrated by a test that adds an entity. The owner's run of it is checked at M6 (DD-009).
 - 2026-12-13: T13 completed: the owner walked through the page and signed off R-017 to R-019 for the current modeling specifications. Phase 3 done.
 - 2026-12-13: T16 started: user and maintainer guide written (artifacts/Documentation/org-model-map-guide.md) and its maintainer steps followed in a fresh copy. Owner review open.
+- 2026-12-13: T15 started: validation report drafted (artifacts/Testing/validation-report.md). SC-001 to SC-007 pass; SC-008 waits for the owner's run of the update step. No failures.

@@ -4,11 +4,11 @@
 **Phase**: Phase 4 - Maintenance, Validation & Release  
 **Priority**: P0  
 **Estimated Effort**: 2.25 person-days (PERT 1.5/2/4, confidence 84%)  
-**Status**: Not Started  
+**Status**: In Progress  
 **Assigned**: Unassigned  
 **Category**: testing  
 **Created**: 2026-12-10  
-**Last Updated**: 2026-12-10
+**Last Updated**: 2026-12-13
 
 ## Description
 
@@ -22,8 +22,13 @@ Validate the finished map against the real orgModel and every success criterion 
 ## Acceptance Criteria
 
 - [ ] Each success criterion SC-001 to SC-008 has a recorded pass or fail with evidence — *Done when: Validation report in artifacts/Testing*
-- [ ] Every requirement R-001 to R-021 is traced to a passing check or a recorded exception — *Done when: Traceability table in the report*
-- [ ] Any failure has a linked change document or follow-up task — *Done when: Links present*
+- [x] Every requirement R-001 to R-021 is traced to a passing check or a recorded exception — *Done when: Traceability table in the report*
+- [x] Any failure has a linked change document or follow-up task — *Done when: Links present*
+
+## Progress
+
+- 2026-12-13: Draft [validation report](../artifacts/Testing/validation-report.md). SC-001 to SC-007 pass; SC-008 is open until the owner runs the update step (DD-009). Every requirement R-001 to R-021 is traced to a check in the report; R-021 is open for the same reason. No failures, so no change documents are needed (criterion 3). Evidence: 35 org-model-map tests, map data from the real and test orgModels, a browser walkthrough of both pages, the owner's walkthroughs (M3, T13), the T14 update test, and the suite and gates. Three orgModel content gaps recorded as observations, not map faults.
+- Open: criterion 1 waits for SC-008. The owner's review of the guide (T16) is recorded in the same report.
 
 ## Deliverables
 

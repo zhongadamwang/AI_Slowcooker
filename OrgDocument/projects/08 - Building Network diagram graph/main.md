@@ -38,6 +38,8 @@ No legend: the owner kept the T08 design (2026-12-12).
 
 **Also in progress: [T16 - Write user and maintainer guide](tasks/T16-write-user-and-maintainer-guide.md)**: [org-model-map-guide.md](artifacts/Documentation/org-model-map-guide.md) written; its maintainer steps work in a fresh copy. Open: the owner's review.
 
+**In progress: [T15 - End-to-end validation](tasks/T15-end-to-end-validation.md)**: [validation report](artifacts/Testing/validation-report.md) drafted. SC-001 to SC-007 pass, SC-008 open, no failures.
+
 **Code** (in the [`org-model-map`](../../../.github/skills/org-model-map/SKILL.md) skill):
 - `scripts/build_map_data.py` builds the map data; `scripts/build_map_page.py` writes the single-file page
 - `assets/map-scene.js` (layout and card logic, no DOM) and `assets/map-page.js` (SVG rendering and interaction)
@@ -63,6 +65,6 @@ See [goals.md](artifacts/Analysis/goals.md) — 8 success criteria (SC-001 to SC
 See [project-plan.md](project-plan.md): started 2026-12-10; planned finish 2027-02-15 including buffer (one person, holidays not deducted)
 
 ---
-**Project Status**: In Progress — T14 and T16 in progress (13 of 16 tasks done, M1–M5 reached)  
+**Project Status**: In Progress — T14, T15 and T16 in progress (13 of 16 tasks done, M1–M5 reached)  
 **Last Updated**: 2026-12-13  
-**Next Steps**: owner runs the update step once (T14) and reviews the guide (T16), then T15 validation towards M6
+**Next Steps**: owner runs the update step once (T14) and reviews the guide (T16); record both in the validation report (T15), then M6
