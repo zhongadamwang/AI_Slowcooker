@@ -203,7 +203,7 @@ OrgDocument/projects/[NN] - [Project Name]/
 │   ├── Changes/           # [DATE]-[TYPE]-CHG-[NUM]-[description].md
 │   ├── Documentation/     # Standard and hierarchical projects only
 │   ├── Sample Data/
-│   ├── Testing/
+│   ├── Testing/           # Test cases, test results and generated test reports
 │   └── UI Prototype/      # Only when the screen-* skills are in use
 ├── tasks/                 # task-tracking.md, T[NN]-[task-name].md
 ├── project-plan.md
@@ -216,6 +216,8 @@ Organizational models (process hierarchies with `main.md`, `process.md`, `collab
 Path conventions used across the skills:
 - In a `SKILL.md`, project paths are written in full from the repository root: `OrgDocument/projects/[NN] - [Project Name]/artifacts/Analysis/requirements.json`.
 - In a `gate.json`, artifact paths are relative to the project root: `artifacts/Analysis/requirements.json`.
+
+What a skill folder may hold: `SKILL.md`, `gate.json`, `references/`, `scripts/` (with the skill's own tests), `assets/`, `examples/` (worked examples linked from `SKILL.md`) and `fixtures/` (test inputs and their expected results, read by the skill's tests). It never holds run output: test results, generated reports and test cases written while working on a project go to that project's `artifacts/Testing/`. A script that can save its results takes an output folder (for example `model-validatealignment`'s `run_fixtures.py --out`) and writes nothing into the skill folder.
 
 ## Completion Gates
 

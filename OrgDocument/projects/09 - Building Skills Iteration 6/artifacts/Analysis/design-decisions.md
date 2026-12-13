@@ -2,7 +2,7 @@
 
 **Last Updated**: 2026-12-12
 
-Decisions on the model folder naming fix, taken with the project owner: DD-001 to DD-003 after the first survey below, DD-004 to DD-006 while extracting goals, DD-007 to DD-009 after the T01 inventory, DD-010 at the M1 review, DD-011 after completion (SCOPE-CHG-001). Source: [model-folder-naming-issue.md](../Source%20Materials/model-folder-naming-issue.md).
+Decisions on the model folder naming fix, taken with the project owner: DD-001 to DD-003 after the first survey below, DD-004 to DD-006 while extracting goals, DD-007 to DD-009 after the T01 inventory, DD-010 at the M1 review, DD-011 after completion (SCOPE-CHG-001), DD-012 after completion (SCOPE-CHG-002). Source: [model-folder-naming-issue.md](../Source%20Materials/model-folder-naming-issue.md).
 
 | ID | Decision | Why | Date |
 |---|---|---|---|
@@ -17,6 +17,7 @@ Decisions on the model folder naming fix, taken with the project owner: DD-001 t
 | DD-009 | **The empty untracked folder `orgModel/01 - Skill Development Process 2` was deleted** on 2026-12-11. | It held nothing, was not in git, and would clash with `01` (inventory §7). | 2026-12-11 |
 | DD-010 | **Depth is not limited.** The 10-level figure in DD-005 is the capacity the naming must provide, not a limit: no skill rejects, blocks or warns about a hierarchy because of its depth. The only check is the actual path length of each file against the Windows limit (with the clone-folder assumption), and the check reports how many more levels a tree can take. | Owner's review of the convention at M1. | 2026-12-11 |
 | DD-011 | **Use-case scripts are named by their use case ID alone:** `use-case-scripts/UC-[###].md`, where `[###]` is a sequence number within one use-case model, from `001` to `999`. The use case's name lives in the script heading and in `use-case-scripts/main.md`. Older `UC-[###]-[slug].md` scripts are renamed by `migration-tools`. Replaces the rule in naming-convention §7 that slugs are cut to fit. | The owner's new PRJ-08 sample tree (commit 4572c7b) failed HN-5: six script paths reached 262–266 characters, all because of the slug. A fixed 9-character name removes the variable part. | 2026-12-12 |
+| DD-012 | **Skill folders hold no run output.** A skill folder holds `SKILL.md`, `gate.json`, `references/`, `scripts/` (with its own tests), `assets/`, `examples/` and `fixtures/` (test inputs and expected results). Test results, generated reports and test cases produced while working on a project go to that project's `artifacts/Testing/`. A script that saves results takes an output folder; `model-validatealignment`'s `run_fixtures.py` writes only with `--out` and refuses a folder inside the skill. | The owner found test material in the skill folders: `run_fixtures.py` rewrote and committed 10 `generated-report` files inside `model-validatealignment/fixtures/`. Fixture inputs stay with the skill so its tests are self-contained. | 2026-12-13 |
 
 ## First Survey (2026-12-11)
 

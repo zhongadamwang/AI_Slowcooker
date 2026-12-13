@@ -18,6 +18,7 @@ Model folders are now named by their two-digit number only: `OrgDocument/orgMode
 - **Parent → sub-model link.** A sub-model is linked to its parent participant by `%% Decomposition: <Participant> → NN/collaboration.md`, not by its folder name.
 - **Renaming a participant no longer renames its folder.** It changes the heading, the link text and the index.
 - **Use-case script names (added 2026-12-12, DD-011).** `usecase-generatemodel` names each script by its use case ID alone: `use-case-scripts/UC-001.md`, numbered 001 to 999 within one use-case model. The `usecase-generatemodel` gate and `model-validatealignment` report a `script_ref` that is anything else. `migration-tools` renames older `UC-[###]-[slug].md` scripts and fixes their links and `script_ref` values.
+- **Fixture reports are no longer written (added 2026-12-13, DD-012).** `model-validatealignment`'s `run_fixtures.py` only compares results with `expected-report.json`. To keep the generated reports, pass `--out` with a folder outside the skill, usually the project's `artifacts/Testing`. The `generated-report.json/.md` files are gone from `fixtures/`.
 - **Boundary id fallback.** When a boundary has no `Boundary ID` field, `model-validatealignment` falls back to its path below the root (`01/02`), not to its folder name.
 
 Project folders keep their `NN - Name` names.

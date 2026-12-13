@@ -96,13 +96,15 @@ State these limits when reporting a `PASS`, if the user asks what was verified.
 
 ## Tests and fixtures
 
-`fixtures/` holds five boundary trees as real files, each with a `scenario.md` and an `expected-report.json`: `three-level-valid`, `unknown-boundary-type`, `missing-applicable-model`, `manifest-source-disagreement`, `software-boundary-no-ui-required`.
+`fixtures/` holds five boundary trees as real files, each with a `scenario.md` and an `expected-report.json`: `three-level-valid`, `unknown-boundary-type`, `missing-applicable-model`, `manifest-source-disagreement`, `software-boundary-no-ui-required`. Fixture folders hold test inputs and expected results only; never save run output in them.
 
 ```bash
 cd .github/skills/model-validatealignment/scripts
-python3 -m unittest test_alignment_contract test_alignment_report test_alignment_loader
+python3 -m unittest test_alignment_contract test_alignment_report test_alignment_loader test_run_fixtures
 python3 run_fixtures.py     # validates each fixture from disk and compares with its expected report
 ```
+
+`run_fixtures.py` writes nothing by default. To keep the generated reports as test evidence, pass `--out` with a folder outside the skill, usually the project's `artifacts/Testing` (for example `--out "OrgDocument/projects/[NN] - [Project Name]/artifacts/Testing/alignment-fixtures"`).
 
 Run both after changing any script here.
 

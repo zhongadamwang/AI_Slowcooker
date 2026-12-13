@@ -126,6 +126,22 @@ After completion, commit 4572c7b replaced PRJ-08's sample tree, and HN-5 failed 
 
 SC-001 to SC-007 still pass.
 
+## Addendum 2026-12-13: Test Output Location (SCOPE-CHG-002)
+
+The owner found test material in the skill folders. Fixture inputs and worked examples stay with their skills; the 10 `generated-report.json/.md` files that `run_fixtures.py` rewrote inside `model-validatealignment/fixtures/` were run output and are removed (DD-012).
+
+| Check | Result |
+|---|---|
+| `run_fixtures.py` with no options | 5/5 match; no file in the skill folder created or changed |
+| `run_fixtures.py --out <folder outside the skill>` | 10 reports written there, none in the skill |
+| `run_fixtures.py --out <folder inside the skill>` | Refused with an error |
+| Unit tests | model-validatealignment 50 (4 new in `test_run_fixtures.py`), orchestrator 30: all OK |
+| Suite | 102/102 (one more test module); the run leaves no report in `fixtures/` |
+| Gate lint | 43/43 |
+| PRJ-09 gates change-management, project-planning-tracking | PASSED |
+
+SC-001 to SC-007 still pass.
+
 ## Not Covered
 
 - **Windows itself was not tested.** The path lengths were measured on macOS, against the 260-character `MAX_PATH` rule, by counting the clone folder plus the repository-relative path. A real checkout on Windows is not part of this project.
