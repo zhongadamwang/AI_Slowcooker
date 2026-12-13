@@ -20,13 +20,13 @@ The complete templates for this skill's JSON and Markdown outputs. Values shown 
       "description": "System user who interacts with the application",
       "attributes": [
         {
-          "name": "user_id",
+          "name": "UserId",
           "type": "identifier",
           "description": "Unique user identifier",
           "visibility": "public"
         },
         {
-          "name": "role",
+          "name": "Role",
           "type": "enumeration",
           "description": "User access level",
           "values": ["admin", "user", "guest"],
@@ -35,16 +35,16 @@ The complete templates for this skill's JSON and Markdown outputs. Values shown 
       ],
       "operations": [
         {
-          "name": "authenticate",
+          "name": "Authenticate",
           "description": "Verify user credentials",
           "parameters": ["username", "password"],
           "return_type": "boolean",
           "visibility": "public"
         },
         {
-          "name": "updateProfile",
+          "name": "UpdateProfile",
           "description": "Modify user profile data",
-          "parameters": ["profile_data"],
+          "parameters": ["profile data"],
           "return_type": "void",
           "visibility": "public"
         }
@@ -122,14 +122,14 @@ The complete templates for this skill's JSON and Markdown outputs. Values shown 
 **Description**: System user who interacts with the application
 
 **Attributes**:
-- `user_id` (identifier): Unique user identifier [public]
-- `role` (enumeration): User access level [admin, user, guest] [public]
-- `email` (string): User contact information [public]
+- `UserId` (identifier): Unique user identifier [public]
+- `Role` (enumeration): User access level [admin, user, guest] [public]
+- `Email` (string): User contact information [public]
 
 **Operations**:
-- `authenticate(username, password)` → boolean: Verify user credentials [public]
-- `updateProfile(profile_data)` → void: Modify user profile data [public]
-- `validateSession()` → boolean: Check session validity [private]
+- `Authenticate(username, password)` → boolean: Verify user credentials [public]
+- `UpdateProfile(profile data)` → void: Modify user profile data [public]
+- `ValidateSession()` → boolean: Check session validity [private]
 
 **Source References**: [R-001:section1], [R-003:section2]
 

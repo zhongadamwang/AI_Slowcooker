@@ -266,7 +266,7 @@ classDiagram
 
 **Class diagram inference rules:**
 - Each participant record → one `class [PascalCaseAlias]:::[type]` block. Reuse that name in class diagram relationships without renaming the collaboration participant.
-- Infer PascalCase properties and methods from message labels (e.g., "Submit Order" → `OrderId: String`, `SubmitOrder()`).
+- Apply the [shared class diagram naming conventions](../diagram-generatecollaboration/SKILL.md#naming-conventions-for-class-diagrams) when inferring properties and methods (e.g., "Submit Order" → `OrderId: String`, `SubmitOrder()`) and use the same names in the accompanying model text.
 - Infer relationships from directional message arrows: `->>` becomes `-->` association; `-->>` becomes `..>` dependency.
 
 ### 7. Refresh `hierarchy-metadata.json`

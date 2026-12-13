@@ -80,7 +80,7 @@ The complete templates are in [references/output-format.md](references/output-fo
 ### 3. Mermaid Generation Rules
 
 **Mermaid text and render checks:**
-- Escape literal semicolons in visible diagram text (labels, messages, and notes) as Mermaid's numeric entity `#59;`, not `&#59;`. For example, write `Note over User: Request received#59; validation pending` to render "Request received; validation pending". Leave Mermaid syntax, existing entity codes, and non-diagram text unchanged.
+- Escape literal semicolons in visible diagram text (including quoted labels, sequence conditions, messages, and notes) as Mermaid's numeric entity `#59;`, not `&#59;`. For example, write `Note over User: Request received#59; validation pending` to render "Request received; validation pending". Leave Mermaid syntax, existing entity codes, and non-diagram text unchanged.
 - Use the same escaped Mermaid source in Markdown blocks and JSON `mermaid_code` fields.
 - Before finalizing output, parse and render every fenced Mermaid block with the target renderer (for example, the project's VS Code Markdown preview). Fix render errors and repeat the check; EDPS boundary validation does not validate Mermaid syntax.
 
@@ -125,7 +125,8 @@ classDiagram
 
 **Naming Conventions for Class Diagrams:**
 - Use PascalCase for class names (`UserProfile`), property names (`UserId`, `CreatedAt`), and method names (`Authenticate()`, `UpdateProfile()`). Capitalize the first letter of every word and join them without separators.
-- Use the same PascalCase class names in relationship endpoints and type references. Preserve source entity IDs, built-in types, and style categories.
+- Preserve established domain acronyms and unit spellings in conceptual names (`WITSConfiguration`, `SyncTimeUTC`, `LowTestPressureMPa`); use `Id` for identifier suffixes.
+- Reuse the same class, property, and method names in the model's Markdown and JSON and in other documents that reference them. Use the same class names in relationship endpoints and type references. Preserve entity IDs, built-in types, and style categories. Keep actual code, schema, and wire identifiers as documented; distinguish them from conceptual names.
 - Relationships: **Use UML notation only** — `-->` (association), `*--` (composition), `o--` (aggregation), `<|--` (inheritance), `..>` (dependency)
 - Multiplicity: Always annotate with `"1"`, `"*"`, `"0..1"`, etc. on both sides of the relationship
 - **NEVER use ER notation** (`||--o{`, `}o--||`, `}o--o{`, `||--||`) in class diagrams — those belong in `erDiagram` blocks only

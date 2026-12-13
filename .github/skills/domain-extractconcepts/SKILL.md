@@ -43,6 +43,8 @@ Systematically identify and extract domain entities, business concepts, terminol
 
 The complete templates for both files are in [references/output-format.md](references/output-format.md).
 
+Use the [shared class diagram naming conventions](../diagram-generatecollaboration/SKILL.md#naming-conventions-for-class-diagrams) for conceptual entity, attribute, and operation names in both outputs. Keep source identifiers verbatim when documenting implementation mappings.
+
 ## Core Extraction Process
 
 ### 1. Entity Identification

@@ -99,12 +99,12 @@ Advanced patterns and techniques for extracting domain concepts from requirement
 
 | Pattern | Type | Example |
 |---------|------|---------|
-| ID, Code, Number | Identifier | user_id, order_number |
-| Name, Title, Label | String | full_name, product_title |
-| Amount, Count, Size | Numeric | price, quantity, file_size |
-| Date, Time, Timestamp | Temporal | created_date, updated_at |
-| Status, State, Type | Enumeration | order_status, user_type |
-| Flag, Enabled, Active | Boolean | is_active, enabled |
+| ID, Code, Number | Identifier | UserId, OrderNumber |
+| Name, Title, Label | String | FullName, ProductTitle |
+| Amount, Count, Size | Numeric | Price, Quantity, FileSize |
+| Date, Time, Timestamp | Temporal | CreatedDate, UpdatedAt |
+| Status, State, Type | Enumeration | OrderStatus, UserType |
+| Flag, Enabled, Active | Boolean | IsActive, Enabled |
 
 ### Data Constraint Extraction
 
