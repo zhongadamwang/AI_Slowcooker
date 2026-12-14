@@ -492,7 +492,7 @@ class Converter:
         found = {}
         for m in self.models:
             folder = m.new if after else m.old
-            found[m.number_path() or m.number] = bm.heading_name(folder / "main.md")
+            found[self.rel(m.new)] = bm.heading_name(folder / "main.md")
         return found
 
     def apply(self):
