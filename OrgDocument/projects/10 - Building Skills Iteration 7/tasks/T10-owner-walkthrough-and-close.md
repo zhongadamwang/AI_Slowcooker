@@ -4,11 +4,12 @@
 **Phase**: Phase 4 - Validation & Sign-off  
 **Priority**: P0  
 **Estimated Effort**: 1.12 person-days (PERT 0.75/1/2, confidence 75%)  
-**Status**: Not Started  
+**Status**: In Progress  
 **Assigned**: Unassigned  
 **Category**: testing  
 **Created**: 2026-12-13  
-**Last Updated**: 2026-12-13
+**Last Updated**: 2026-12-13  
+**Started**: 2026-12-13
 
 ## Description
 
@@ -23,7 +24,7 @@ Rebuild the org model map on the improved orgModel and have the owner walk throu
 
 - [ ] The owner walks through the map and agrees it describes the organization — *Done when: The owner's sign-off is quoted in the validation report*
 - [ ] Every change the walkthrough asks for is made or recorded as a follow-up — *Done when: Listed in the validation report*
-- [ ] A summary of what changed in the orgModel is written — *Done when: orgmodel-update-summary.md in artifacts/Documentation*
+- [x] A summary of what changed in the orgModel is written — *Done when: orgmodel-update-summary.md in artifacts/Documentation*
 
 ## Deliverables
 
@@ -37,3 +38,11 @@ Rebuild the org model map on the improved orgModel and have the owner walk throu
 ## Risks
 
 - The walkthrough asks for structural changes late — *Mitigation: Show the map to the owner after T03 and T06 as well*
+
+## Progress
+
+- Map rebuilt with `--refresh` from the committed models and shared with the owner.
+- Walkthrough route and sign-off section added to the [validation report](../artifacts/Testing/validation-report.md#owner-walkthrough-t10).
+- [orgmodel-update-summary.md](../artifacts/Documentation/orgmodel-update-summary.md) written.
+
+**Waiting for the owner:** the walkthrough and sign-off, and any changes it asks for.

@@ -37,4 +37,4 @@ See [project-plan.md](project-plan.md): started 2026-12-13, one person full time
 ---
 **Project Status**: In Progress  
 **Last Updated**: 2026-12-13  
-**Next Steps**: T10, the owner walkthrough and close
+**Next Steps**: owner walks through the map and signs off (T10)

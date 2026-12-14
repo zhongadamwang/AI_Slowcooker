@@ -39,3 +39,18 @@ The map page is rebuilt from the models and is not stored in this project.
 - **Use-case models** for model 01's 11 software boundaries (`model-validatealignment`), outside PRJ-10's checks ([DD-009](../Analysis/design-decisions.md)).
 - **VR-1 and external-system boxes**: clarify the rule in a later skill iteration (SKILL-CHG-002, option A).
 - **146 older broken links** elsewhere in `OrgDocument`, in other projects' records ([DD-007](../Analysis/design-decisions.md)).
+
+## Owner Walkthrough (T10)
+
+**Status**: Waiting for the owner  
+**Map**: rebuilt 2026-12-13 with `build_map_page.py --refresh` from the committed models
+
+Suggested route through the map:
+
+1. **Top level.** Model 01, EDPS Skill Development Process: do the eight stages describe how work is done here? Models 02 and 03 beside it.
+2. **One stage in depth.** Focus Design and Visualization (01/05) and open its three children.
+3. **Cross-model links.** Click a line between models (for example Domain Concepts or Org Model) and check its card.
+4. **Model 03.** The update-then-map cycle: is this how the org model is kept current?
+
+**Sign-off**: *(owner's words to be quoted here)*  
+**Changes asked for**: *(to be listed here, each made or recorded as a follow-up)*
