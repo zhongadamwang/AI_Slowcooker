@@ -7,7 +7,7 @@
   "created": "2026-12-13",
   "last_updated": "2026-12-13",
   "status": "In Progress",
-  "version": "1.3.6",
+  "version": "1.3.8",
   "evolution_history": [
     {
       "version": "1.0.0",
@@ -69,6 +69,18 @@
       "version": "1.3.6",
       "date": "2026-12-13",
       "change": "T05 completed: children 06 to 08; model 01 complete",
+      "changed_by": "project-planning-tracking"
+    },
+    {
+      "version": "1.3.7",
+      "date": "2026-12-13",
+      "change": "T07 work done: model 02 is a pointer; one criterion waits on the owner",
+      "changed_by": "project-planning-tracking"
+    },
+    {
+      "version": "1.3.8",
+      "date": "2026-12-13",
+      "change": "T07 completed (DD-007)",
       "changed_by": "project-planning-tracking"
     }
   ],

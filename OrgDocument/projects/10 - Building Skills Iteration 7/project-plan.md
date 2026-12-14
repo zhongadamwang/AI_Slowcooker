@@ -99,3 +99,5 @@ Check the whole tree and the map, then the owner's walkthrough.
 - 2026-12-13: T04 completed: children 01 to 04 written in full. Map: 35 entities, 0 warnings. One map test fails on the name "GitHub Issue" (SKILL-CHG-001 addendum, waiting for the owner). Next T05.
 - 2026-12-13: SKILL-CHG-001 addendum implemented (owner approved): the map's words test accepts names like "GitHub Issue". Suite 102/102.
 - 2026-12-13: T05 completed: children 06 to 08 written in full; model 01 complete (M3 criteria met). Map: 45 entities all with a class, 0 warnings; suite 102/102. Next T07.
+- 2026-12-13: T07 work done: model 02 is a pointer (domain model and vocabulary kept, DD-001); PRJ-06 links reworded. One criterion open: 146 older broken links elsewhere in OrgDocument (none added, none in the orgModel); owner to decide.
+- 2026-12-13: T07 completed: owner narrowed its link check to the orgModel and links into model 02 (DD-007). Next T08.

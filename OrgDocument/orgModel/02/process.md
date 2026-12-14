@@ -2,12 +2,4 @@
 
 **Level**: 0
 
-## Description
-To be defined after requirements analysis.
-
-## Activity Diagram
-```mermaid
-flowchart TD
-    A[Start] --> B[To be defined]
-    B --> C[End]
-```
+This process is modeled in [01/05/03 UI Prototyping — Process](../01/05/03/process.md) (PRJ-10 D-2). See [main.md](main.md).

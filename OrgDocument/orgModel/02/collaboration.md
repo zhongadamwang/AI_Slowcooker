@@ -2,11 +2,4 @@
 
 **Level**: 0
 
-## Participants
-To be defined after requirements analysis.
-
-## Collaboration Diagram
-```mermaid
-sequenceDiagram
-    participant Placeholder as To be defined
-```
+This process is modeled in [01/05/03 UI Prototyping — Collaboration](../01/05/03/collaboration.md) (PRJ-10 D-2). See [main.md](main.md).

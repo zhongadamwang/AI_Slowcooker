@@ -1,7 +1,7 @@
 # Test Cases
 
 ## Purpose
-Individual test cases (`tc-[identifier]-[3-digit-sequence].md`) verifying this process. Indexed in [../test-case-list.md](../test-case-list.md).
+This folder holds no test cases: model 02 is a pointer (PRJ-10 D-2).
 
 ## Contents
-No content has been added yet.
+The test cases are in [01/05/03 UI Prototyping](../../01/05/03/test-cases/main.md) and [01/05/02 Use-Case and UI Models](../../01/05/02/test-cases/main.md).
