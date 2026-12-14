@@ -2,8 +2,8 @@
 
 **Project**: PRJ-08
 **Task**: T15 - End-to-End Validation
-**Status**: Draft — 1 owner check open (the T16 guide review)
-**Date**: 2026-12-13
+**Status**: Final — 2026-12-14; all owner checks recorded
+**Date**: 2026-12-13 (drafted); 2026-12-14 (re-checked on the improved orgModel and made final)
 **Branch**: `fix-model-hierarchy-naming`, after commit `4fc33da`
 **For**: Milestone M6 (Release). M6 criterion: all success criteria SC-001 to SC-008 pass in this report, and the update step and guide are delivered.
 
@@ -103,9 +103,13 @@ PRJ-10 rebuilt the real orgModel while this project was on hold. Checks B and D2
 
 The map page is now kept at [`OrgDocument/orgModel/org-model-map.html`](../../../../orgModel/org-model-map.html); the guide's update step builds it there.
 
-## Owner Checks Still Open
+## Owner Checks
 
 | Check | Covers | How | Result |
 |---|---|---|---|
 | Run the update step once, following the guide's "Keeping the Map Up to Date" | SC-008, R-021 (T14 criterion 2) | Edit the orgModel (or not), run the one command, open the page | ✅ 2026-12-14. Owner: "I ran the update step and the map looks right" |
-| Review the guide's "Using the Map" section | T16 criterion 1 (M6 deliverable) | Read [org-model-map-guide.md](../Documentation/org-model-map-guide.md) | _To be recorded_ |
+| Review the guide's "Using the Map" section | T16 criterion 1 (M6 deliverable) | Read [org-model-map-guide.md](../Documentation/org-model-map-guide.md) | ✅ 2026-12-14. Owner: "The guide's user section is fine" |
+
+## Conclusion
+
+All success criteria SC-001 to SC-008 pass, all 21 requirements trace to a passing check, and the update step and the guide are delivered: the M6 criterion is met (2026-12-14).

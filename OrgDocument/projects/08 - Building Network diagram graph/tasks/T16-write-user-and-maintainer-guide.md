@@ -4,11 +4,12 @@
 **Phase**: Phase 4 - Maintenance, Validation & Release  
 **Priority**: P2  
 **Estimated Effort**: 1.0 person-days (PERT 0.5/1/1.5, confidence 92%)  
-**Status**: In Progress  
+**Status**: Completed  
 **Assigned**: Unassigned  
 **Category**: documentation  
 **Created**: 2026-12-10  
-**Last Updated**: 2026-12-13
+**Last Updated**: 2026-12-14  
+**Completed**: 2026-12-14
 
 ## Description
 
@@ -21,7 +22,7 @@ Write a short guide for people exploring the map and for maintainers who update 
 
 ## Acceptance Criteria
 
-- [ ] The user section explains selecting models, entities and cross-boundary links in plain language — *Done when: Reviewed by the project owner*
+- [x] The user section explains selecting models, entities and cross-boundary links in plain language — *Done when: Reviewed by the project owner*
 - [x] The maintainer section lets someone who did not build the map run the update step successfully — *Done when: Followed once by someone else or in a fresh checkout*
 
 ## Progress
@@ -37,3 +38,7 @@ Write a short guide for people exploring the map and for maintainers who update 
 ## Dependencies
 
 - T14 - Make Map Updates Routine
+
+## Result (2026-12-14)
+
+The owner reviewed the guide's user section on 2026-12-14: "The guide's user section is fine". Recorded in the validation report.

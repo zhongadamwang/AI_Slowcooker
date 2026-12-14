@@ -7,7 +7,7 @@
   "created": "2026-12-09",
   "last_updated": "2026-12-14",
   "status": "In Progress",
-  "version": "1.0.22",
+  "version": "1.0.23",
   "evolution_history": [
     {
       "version": "1.0.0",
@@ -147,6 +147,12 @@
       "version": "1.0.22",
       "date": "2026-12-14",
       "change": "T14 completed (owner ran the update step)",
+      "changed_by": "project-planning-tracking"
+    },
+    {
+      "version": "1.0.23",
+      "date": "2026-12-14",
+      "change": "T15 and T16 completed; validation report final; M6 reached",
       "changed_by": "project-planning-tracking"
     }
   ],

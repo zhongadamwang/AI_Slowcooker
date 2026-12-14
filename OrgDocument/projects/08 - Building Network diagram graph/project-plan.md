@@ -69,7 +69,7 @@ Make updates a routine step, validate against the real orgModel, and document th
 | M3 Map design approved | 2027-01-05 | 18.77 | T06, T08 ; M1, M2 | Reached 2026-12-11 |
 | M4 Map data available | 2027-01-11 | 22.1 | T07 ; M2, M3 | Reached 2026-12-11 |
 | M5 Map explorable end to end | 2027-01-28 | 35.66 | T09, T10, T11, T12 ; M3, M4 | Reached 2026-12-11 |
-| M6 Release | 2027-02-09 | 43.38 | T13, T14, T15, T16 ; M2, M4, M5 | Not reached |
+| M6 Release | 2027-02-09 | 43.38 | T13, T14, T15, T16 ; M2, M4, M5 | Reached 2026-12-14 |
 
 Review points for the project owner: **M1** (confirm answers to OQ-2 to OQ-5), **M3** (approve the mockup), **M6** (accept the validation report). Criteria are in [milestone-plan.md](artifacts/Analysis/milestone-plan.md).
 
@@ -124,3 +124,4 @@ Review points for the project owner: **M1** (confirm answers to OQ-2 to OQ-5), *
 - 2026-12-13 (on hold): The owner found the real orgModel underdeveloped and put the project on hold while PRJ-10 improves it. Status In Progress → On Hold. T14–T16 still wait on the two owner checks; re-run plan-buildschedule before resuming.
 - 2026-12-14: Resumed at the owner's request after PRJ-10 completed. Status On Hold → In Progress. Schedule not re-run: the pause was one working day and the remaining work is two owner checks, so the forecast (2027-02-09, 2027-02-15 with buffer) is not at risk. Map re-checked on the improved orgModel (validation report); the guide's update step now builds the page at OrgDocument/orgModel/org-model-map.html.
 - 2026-12-14: T14 completed: the owner ran the update step and found the map right; SC-008 and R-021 pass. Left: the guide review (T16), then M6.
+- 2026-12-14: Owner reviewed the guide's user section ("fine"). T15 and T16 completed; validation report final; M6 reached. All 16 tasks done; project status left for the owner to change.

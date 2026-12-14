@@ -7,7 +7,7 @@ Build standalone software that creates and displays network diagram graphs (node
 
 **Archetype**: standard  
 **Collaboration Mode**: Solo  
-**Status**: In Progress — resumed 2026-12-14 after [PRJ-10](../10%20-%20Building%20Skills%20Iteration%207/main.md) improved the orgModel (14 of 16 tasks done, M1–M5 reached)  
+**Status**: In Progress — resumed 2026-12-14 after [PRJ-10](../10%20-%20Building%20Skills%20Iteration%207/main.md) improved the orgModel (all 16 tasks done, M1–M6 reached)  
 **Created**: 2026-12-09  
 
 ## Structure
@@ -23,7 +23,7 @@ Build standalone software that creates and displays network diagram graphs (node
 
 ## Current Work
 
-**Resumed** 2026-12-14 after [PRJ-10](../10%20-%20Building%20Skills%20Iteration%207/main.md) improved the orgModel (on hold 2026-12-13 to 2026-12-14). The map was re-checked on the improved models: 15 models on 4 levels, 50 entities all with a class, 0 warnings ([validation report](artifacts/Testing/validation-report.md#re-check-on-the-improved-orgmodel-2026-12-14)). T14 completed 2026-12-14 (the owner ran the update step). T15 and T16 wait on the owner's review of the guide.
+**Resumed** 2026-12-14 after [PRJ-10](../10%20-%20Building%20Skills%20Iteration%207/main.md) improved the orgModel (on hold 2026-12-13 to 2026-12-14). The map was re-checked on the improved models: 15 models on 4 levels, 50 entities all with a class, 0 warnings ([validation report](artifacts/Testing/validation-report.md#re-check-on-the-improved-orgmodel-2026-12-14)). T14 completed 2026-12-14 (the owner ran the update step); T15 and T16 completed the same day after the owner reviewed the guide. M6 reached.
 
 **Paused** 2026-12-11 to 2026-12-12 while PRJ-09 renamed model folders to number-only (model names now come from the hierarchy index, DD-013).
 
@@ -38,9 +38,9 @@ No legend: the owner kept the T08 design (2026-12-12).
 
 **Completed 2026-12-14: [T14 - Make map updates routine](tasks/T14-make-map-updates-routine.md)**. One command refreshes the hierarchy metadata and rebuilds the page (`--refresh`), shown end to end by a test that adds an entity; the owner ran it and found the map right (DD-009).
 
-**Also in progress: [T16 - Write user and maintainer guide](tasks/T16-write-user-and-maintainer-guide.md)**: [org-model-map-guide.md](artifacts/Documentation/org-model-map-guide.md) written; its maintainer steps work in a fresh copy. Open: the owner's review.
+**Completed 2026-12-14: [T16 - Write user and maintainer guide](tasks/T16-write-user-and-maintainer-guide.md)**: [org-model-map-guide.md](artifacts/Documentation/org-model-map-guide.md); its maintainer steps work in a fresh copy, and the owner reviewed the user section.
 
-**In progress: [T15 - End-to-end validation](tasks/T15-end-to-end-validation.md)**: [validation report](artifacts/Testing/validation-report.md) drafted. SC-001 to SC-008 pass; final once the guide is reviewed.
+**Completed 2026-12-14: [T15 - End-to-end validation](tasks/T15-end-to-end-validation.md)**: [validation report](artifacts/Testing/validation-report.md) final; SC-001 to SC-008 pass.
 
 **Code** (in the [`org-model-map`](../../../.github/skills/org-model-map/SKILL.md) skill):
 - `scripts/build_map_data.py` builds the map data; `scripts/build_map_page.py` writes the single-file page
@@ -68,6 +68,6 @@ See [goals.md](artifacts/Analysis/goals.md) — 8 success criteria (SC-001 to SC
 See [project-plan.md](project-plan.md): started 2026-12-10; planned finish 2027-02-15 including buffer (one person, holidays not deducted)
 
 ---
-**Project Status**: In Progress — T15 and T16 wait on the guide review (14 of 16 tasks done, M1–M5 reached)  
+**Project Status**: In Progress — all 16 tasks done, M1–M6 reached  
 **Last Updated**: 2026-12-13  
-**Next Steps**: owner reviews the guide's user section (T16); record it in the validation report (T15), then M6
+**Next Steps**: owner decides whether to mark the project Complete
