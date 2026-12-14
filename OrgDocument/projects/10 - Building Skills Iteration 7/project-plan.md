@@ -4,10 +4,10 @@
 **Archetype**: flat  
 **Start Date**: Uncommitted  
 **Target Completion**: To be set by plan-buildschedule  
-**Status**: Planning Phase — Awaiting Requirements  
+**Status**: Planning Phase — Requirements, goals and tasks written; estimates and schedule next  
 
 ## Executive Summary
-Bring the organization's process models (orgModel 01, 02 and 03) up to a usable level of detail. To be refined once the requirements are written.
+Bring the organization's process models (orgModel 01, 02 and 03) up to a usable level of detail. The work is broken into [10 tasks in 4 phases](artifacts/Analysis/task-breakdown.md); success is defined in [goals.md](artifacts/Analysis/goals.md).
 
 ## Project Phases
 
@@ -26,3 +26,5 @@ To be updated as risks are identified.
 
 ## Changelog
 - 2026-12-13: Project created (flat, solo).
+- 2026-12-13: Owner accepted the definition of a well-developed orgModel and decisions D-1 to D-5; 46 requirements ingested.
+- 2026-12-13: Goals (SC-001 to SC-008) extracted and 10 tasks derived in 4 phases.

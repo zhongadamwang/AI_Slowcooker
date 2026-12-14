@@ -1,0 +1,784 @@
+{
+  "project_id": "PRJ-10",
+  "generated_at": "2026-12-13T17:00:00Z",
+  "total_tasks": 10,
+  "task_categories": [
+    "development",
+    "design",
+    "testing",
+    "documentation",
+    "integration",
+    "deployment",
+    "research"
+  ],
+  "phases": [
+    {
+      "phase_id": "P1",
+      "phase_name": "Phase 1 - Inventory & Target Structure",
+      "description": "Map today's models onto the accepted structure and fix the target design before any model is changed.",
+      "tasks": [
+        "T01",
+        "T02"
+      ],
+      "dependencies": [],
+      "estimated_duration": "TBD (plan-estimateeffort)"
+    },
+    {
+      "phase_id": "P2",
+      "phase_name": "Phase 2 - Model 01",
+      "description": "Rebuild model 01 around EDPS skill development and model its eight children.",
+      "tasks": [
+        "T03",
+        "T04",
+        "T05",
+        "T06"
+      ],
+      "dependencies": [
+        "P1"
+      ],
+      "estimated_duration": "TBD (plan-estimateeffort)"
+    },
+    {
+      "phase_id": "P3",
+      "phase_name": "Phase 3 - Models 02 and 03",
+      "description": "Turn model 02 into a pointer and model 03 as Org Model Maintenance and Viewing.",
+      "tasks": [
+        "T07",
+        "T08"
+      ],
+      "dependencies": [
+        "P1",
+        "P2"
+      ],
+      "estimated_duration": "TBD (plan-estimateeffort)"
+    },
+    {
+      "phase_id": "P4",
+      "phase_name": "Phase 4 - Validation & Sign-off",
+      "description": "Check the whole tree and the map, then the owner's walkthrough.",
+      "tasks": [
+        "T09",
+        "T10"
+      ],
+      "dependencies": [
+        "P2",
+        "P3"
+      ],
+      "estimated_duration": "TBD (plan-estimateeffort)"
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "T01",
+      "title": "Inventory the Current Models",
+      "phase": "P1",
+      "category": "research",
+      "priority": "P0",
+      "description": "Go through models 01, 02 and 03 and record, for every process step, collaboration diagram, participant, class, vocabulary term and test case, where it goes in the accepted structure: one of model 01's eight children, model 03, or removal as people-training content (D-1). List the entities with no class, the participants that name people or tools, and every link in OrgDocument that points into models 02 and 03.",
+      "acceptance_criteria": [
+        {
+          "criterion": "Every process step, diagram, participant and test case of models 01 to 03 is listed with its destination: a named child of 01, model 03, or removed",
+          "testable": true,
+          "definition_of_done": "model-inventory.md in artifacts/Analysis, with the search commands used"
+        },
+        {
+          "criterion": "The people-training content to remove is listed item by item",
+          "testable": true,
+          "definition_of_done": "A removal list in the inventory, covering learning paths, mentoring, assessments and HR / Learning Dept"
+        },
+        {
+          "criterion": "Every entity without a same-named class, and every participant that names a person, is listed",
+          "testable": true,
+          "definition_of_done": "Lists in the inventory, checked against the map build's no-class warnings"
+        },
+        {
+          "criterion": "Every link into models 02 and 03 from OrgDocument and the skills is listed",
+          "testable": true,
+          "definition_of_done": "A link list in the inventory, used by T07 and T08"
+        }
+      ],
+      "source_requirements": [
+        "R-001",
+        "R-006",
+        "R-008",
+        "R-014",
+        "R-029",
+        "R-046"
+      ],
+      "source_goals": [
+        "SC-001",
+        "SC-004"
+      ],
+      "deliverables": [
+        "artifacts/Analysis/model-inventory.md"
+      ],
+      "risk_factors": [
+        {
+          "risk": "Content is lost because it fits no child",
+          "mitigation": "Every item gets a destination or an explicit removal entry"
+        }
+      ],
+      "dependencies": {
+        "depends_on": [],
+        "dependency_type": "data and decision: each predecessor's output is this task's input"
+      }
+    },
+    {
+      "task_id": "T02",
+      "title": "Design the Target Model Structure",
+      "phase": "P1",
+      "category": "design",
+      "priority": "P0",
+      "description": "Fix the target design: model 01's top collaboration diagram with its eight control participants and their order (which sets their folder numbers), the actors and external-system boundaries at each level (D-5), the proposed boundary_type for each child, which children get their own children under the depth rule, and model 03's participants. Record the decisions so later tasks follow one design.",
+      "acceptance_criteria": [
+        {
+          "criterion": "Model 01's top diagram is drafted with exactly eight control participants, one per child in the D-4 table",
+          "testable": true,
+          "definition_of_done": "target-structure.md in artifacts/Analysis with the draft Mermaid diagram"
+        },
+        {
+          "criterion": "Each child has a proposed boundary_type (software or non-software) with a one-line reason",
+          "testable": true,
+          "definition_of_done": "A table in target-structure.md"
+        },
+        {
+          "criterion": "The depth rule is applied to each child, with the children that get their own children named",
+          "testable": true,
+          "definition_of_done": "A table in target-structure.md; Design and Visualization assessed against R-018"
+        },
+        {
+          "criterion": "Model 03's actors, boundaries, controls and entities are drafted",
+          "testable": true,
+          "definition_of_done": "A section in target-structure.md"
+        },
+        {
+          "criterion": "No participant names a person; external systems are boundaries",
+          "testable": true,
+          "definition_of_done": "Checked against the T01 participant list"
+        }
+      ],
+      "source_requirements": [
+        "R-006",
+        "R-014",
+        "R-015",
+        "R-016",
+        "R-017",
+        "R-018",
+        "R-019",
+        "R-020",
+        "R-046"
+      ],
+      "source_goals": [
+        "SC-001",
+        "SC-005"
+      ],
+      "deliverables": [
+        "artifacts/Analysis/target-structure.md"
+      ],
+      "risk_factors": [
+        {
+          "risk": "The eight-child design proves awkward once modeled",
+          "mitigation": "Record changes as design decisions; re-plan through change-management if the child list changes"
+        }
+      ],
+      "dependencies": {
+        "depends_on": [
+          "T01"
+        ],
+        "dependency_type": "data and decision: each predecessor's output is this task's input"
+      }
+    },
+    {
+      "task_id": "T03",
+      "title": "Rebuild Model 01's Top Level",
+      "phase": "P2",
+      "category": "development",
+      "priority": "P0",
+      "description": "Rewrite model 01 as the EDPS Skill Development Process: remove the people-training content, write its main.md, process.md, collaboration.md (the T02 top diagram), domain-model.md, vocabulary.md and test cases for the top level, then decompose the eight control participants with hierarchy-management and confirm each child's boundary_type.",
+      "acceptance_criteria": [
+        {
+          "criterion": "No people-training content remains in model 01",
+          "testable": true,
+          "definition_of_done": "Every item on T01's removal list is gone; a search for Mentor, Learning Path and HR finds nothing in orgModel/01"
+        },
+        {
+          "criterion": "Model 01's top level meets the per-folder definition of done",
+          "testable": true,
+          "definition_of_done": "Each R-021 to R-034 item checked for orgModel/01 and recorded"
+        },
+        {
+          "criterion": "Model 01 has eight child folders, each with a %% Decomposition: comment in the parent diagram",
+          "testable": true,
+          "definition_of_done": "hierarchy-metadata.json lists eight decomposed children"
+        },
+        {
+          "criterion": "Each child's boundary_type is confirmed, not unknown",
+          "testable": true,
+          "definition_of_done": "Each child main.md's System Boundary section shows software or non-software"
+        }
+      ],
+      "source_requirements": [
+        "R-007",
+        "R-008",
+        "R-014",
+        "R-015",
+        "R-019",
+        "R-021",
+        "R-022",
+        "R-023",
+        "R-024",
+        "R-025",
+        "R-026",
+        "R-027",
+        "R-028",
+        "R-029",
+        "R-030",
+        "R-031",
+        "R-032",
+        "R-033",
+        "R-034"
+      ],
+      "source_goals": [
+        "SC-001",
+        "SC-004",
+        "SC-005"
+      ],
+      "deliverables": [
+        "orgModel/01 top-level files",
+        "orgModel/01/01 to orgModel/01/08 child folders"
+      ],
+      "risk_factors": [
+        {
+          "risk": "documentation-automation stubs overwrite hand-written content",
+          "mitigation": "Follow orgmodel-update's EDPS-Hierarchy Guard; fill stubs, do not regenerate filled files"
+        }
+      ],
+      "dependencies": {
+        "depends_on": [
+          "T02"
+        ],
+        "dependency_type": "data and decision: each predecessor's output is this task's input"
+      }
+    },
+    {
+      "task_id": "T04",
+      "title": "Model the Initialization, Requirements, Domain and Planning Children",
+      "phase": "P2",
+      "category": "development",
+      "priority": "P0",
+      "description": "Model four children of model 01: Project Initialization and Tracking (with the GitHub issue skills), Requirements Processing, Domain Analysis, and Planning. Each gets the full per-folder content, using the content T01 assigned to it.",
+      "acceptance_criteria": [
+        {
+          "criterion": "Each of the four children meets the per-folder definition of done",
+          "testable": true,
+          "definition_of_done": "Each R-021 to R-034 item checked per folder and recorded"
+        },
+        {
+          "criterion": "Each child's diagram shows its catalogue skills as participants, with GitHub as an external-system boundary where it appears",
+          "testable": true,
+          "definition_of_done": "Diagrams checked against .github/skills/README.md"
+        },
+        {
+          "criterion": "Each child has at least one test case for each of its process steps",
+          "testable": true,
+          "definition_of_done": "test-case-list.md entries with files in test-cases/"
+        }
+      ],
+      "source_requirements": [
+        "R-021",
+        "R-022",
+        "R-023",
+        "R-024",
+        "R-025",
+        "R-026",
+        "R-027",
+        "R-028",
+        "R-029",
+        "R-030",
+        "R-031",
+        "R-032",
+        "R-033",
+        "R-034",
+        "R-046"
+      ],
+      "source_goals": [
+        "SC-001",
+        "SC-004"
+      ],
+      "deliverables": [
+        "Four child model folders under orgModel/01"
+      ],
+      "risk_factors": [
+        {
+          "risk": "Children duplicate each other's steps",
+          "mitigation": "Each step belongs to one child; the others reference it"
+        }
+      ],
+      "dependencies": {
+        "depends_on": [
+          "T03"
+        ],
+        "dependency_type": "data and decision: each predecessor's output is this task's input"
+      }
+    },
+    {
+      "task_id": "T05",
+      "title": "Model the Change, Compliance and Orchestration Children",
+      "phase": "P2",
+      "category": "development",
+      "priority": "P0",
+      "description": "Model three children of model 01: Process, Change and Model Integration; Compliance and Validation; and Orchestration and Meta. Each gets the full per-folder content, using the content T01 assigned to it.",
+      "acceptance_criteria": [
+        {
+          "criterion": "Each of the three children meets the per-folder definition of done",
+          "testable": true,
+          "definition_of_done": "Each R-021 to R-034 item checked per folder and recorded"
+        },
+        {
+          "criterion": "Each child's diagram shows its catalogue skills as participants",
+          "testable": true,
+          "definition_of_done": "Diagrams checked against .github/skills/README.md"
+        },
+        {
+          "criterion": "Each child has at least one test case for each of its process steps",
+          "testable": true,
+          "definition_of_done": "test-case-list.md entries with files in test-cases/"
+        }
+      ],
+      "source_requirements": [
+        "R-021",
+        "R-022",
+        "R-023",
+        "R-024",
+        "R-025",
+        "R-026",
+        "R-027",
+        "R-028",
+        "R-029",
+        "R-030",
+        "R-031",
+        "R-032",
+        "R-033",
+        "R-034",
+        "R-046"
+      ],
+      "source_goals": [
+        "SC-001",
+        "SC-004"
+      ],
+      "deliverables": [
+        "Three child model folders under orgModel/01"
+      ],
+      "risk_factors": [
+        {
+          "risk": "Overlap with model 03 (orgmodel-update, hierarchy refresh)",
+          "mitigation": "Model 01 shows the skills; model 03 shows the maintenance cycle and refers to them"
+        }
+      ],
+      "dependencies": {
+        "depends_on": [
+          "T03"
+        ],
+        "dependency_type": "data and decision: each predecessor's output is this task's input"
+      }
+    },
+    {
+      "task_id": "T06",
+      "title": "Model the Design and Visualization Child",
+      "phase": "P2",
+      "category": "development",
+      "priority": "P0",
+      "description": "Model the Design and Visualization child of model 01, including UI prototype skill development folded in from model 02 (D-2). Apply the depth rule: decompose into its own children (for example modeling, use-case and UI models, UI prototyping) where its diagram calls for it, and give every resulting folder the full per-folder content. Move model 02's useful domain model and vocabulary content here.",
+      "acceptance_criteria": [
+        {
+          "criterion": "UI prototype skill development is modeled in this child or one of its children",
+          "testable": true,
+          "definition_of_done": "The screen-* skills appear as participants; model 02's domain classes and vocabulary terms that still apply are present here"
+        },
+        {
+          "criterion": "The depth rule is applied and recorded: children are created only where the diagram has more than about 7 control steps or a multi-skill step",
+          "testable": true,
+          "definition_of_done": "A note in the child's main.md naming its children, or why there are none"
+        },
+        {
+          "criterion": "Every folder in this branch meets the per-folder definition of done and has its boundary_type confirmed",
+          "testable": true,
+          "definition_of_done": "Each R-021 to R-034 item and R-019 checked per folder"
+        }
+      ],
+      "source_requirements": [
+        "R-010",
+        "R-016",
+        "R-017",
+        "R-018",
+        "R-019",
+        "R-021",
+        "R-022",
+        "R-023",
+        "R-024",
+        "R-025",
+        "R-026",
+        "R-027",
+        "R-028",
+        "R-029",
+        "R-030",
+        "R-031",
+        "R-032",
+        "R-033",
+        "R-034"
+      ],
+      "source_goals": [
+        "SC-001",
+        "SC-002",
+        "SC-004",
+        "SC-005"
+      ],
+      "deliverables": [
+        "orgModel/01 Design and Visualization branch"
+      ],
+      "risk_factors": [
+        {
+          "risk": "15 skills make this the largest branch",
+          "mitigation": "Split by sub-group early; the schedule should treat it as the critical path"
+        }
+      ],
+      "dependencies": {
+        "depends_on": [
+          "T03"
+        ],
+        "dependency_type": "data and decision: each predecessor's output is this task's input"
+      }
+    },
+    {
+      "task_id": "T07",
+      "title": "Turn Model 02 into a Pointer",
+      "phase": "P3",
+      "category": "integration",
+      "priority": "P1",
+      "description": "Replace model 02's content with a short pointer to the Design and Visualization child of model 01, keeping folder number 02. Update the links listed in T01 that should now point to the new place, and record which still point at 02.",
+      "acceptance_criteria": [
+        {
+          "criterion": "Model 02's main.md points to the Design and Visualization child and says why",
+          "testable": true,
+          "definition_of_done": "No placeholder diagrams remain in orgModel/02; the hierarchy index still lists 02"
+        },
+        {
+          "criterion": "Every link from T01's list into model 02 resolves, and those that should move are updated",
+          "testable": true,
+          "definition_of_done": "A link check over OrgDocument finds no broken links"
+        }
+      ],
+      "source_requirements": [
+        "R-006",
+        "R-011",
+        "R-003",
+        "R-004"
+      ],
+      "source_goals": [
+        "SC-002",
+        "SC-006"
+      ],
+      "deliverables": [
+        "orgModel/02 pointer",
+        "Updated links"
+      ],
+      "risk_factors": [
+        {
+          "risk": "Skills expect full model files in every model folder",
+          "mitigation": "Check build_metadata and hierarchy-validation on the pointer early; raise a change if a skill blocks it"
+        }
+      ],
+      "dependencies": {
+        "depends_on": [
+          "T06"
+        ],
+        "dependency_type": "data and decision: each predecessor's output is this task's input"
+      }
+    },
+    {
+      "task_id": "T08",
+      "title": "Model 03 as Org Model Maintenance and Viewing",
+      "phase": "P3",
+      "category": "development",
+      "priority": "P0",
+      "description": "Rename model 03 from Network Diagram Graph Process to Org Model Maintenance and Viewing, and model the update-then-map cycle: updating the orgModel after a project, refreshing hierarchy metadata and the index, and viewing the result in the org model map. Give it the full per-folder content at one level, unless the depth rule calls for children. Update links and names that refer to the old name.",
+      "acceptance_criteria": [
+        {
+          "criterion": "Model 03 carries the new name in its main.md heading and in the hierarchy index",
+          "testable": true,
+          "definition_of_done": "hierarchy-index.md and hierarchy-index.json show Org Model Maintenance and Viewing for 03"
+        },
+        {
+          "criterion": "Model 03's diagrams show the update, refresh and map-viewing steps",
+          "testable": true,
+          "definition_of_done": "process.md steps and collaboration.md participants cover orgmodel-update, the metadata refresh and the org model map"
+        },
+        {
+          "criterion": "Model 03 meets the per-folder definition of done",
+          "testable": true,
+          "definition_of_done": "Each R-021 to R-034 item checked and recorded"
+        },
+        {
+          "criterion": "No link or project record still uses the old name for model 03",
+          "testable": true,
+          "definition_of_done": "A search for Network Diagram Graph Process finds only historical entries"
+        }
+      ],
+      "source_requirements": [
+        "R-012",
+        "R-013",
+        "R-020",
+        "R-021",
+        "R-022",
+        "R-023",
+        "R-024",
+        "R-025",
+        "R-026",
+        "R-027",
+        "R-028",
+        "R-029",
+        "R-030",
+        "R-031",
+        "R-032",
+        "R-033",
+        "R-034"
+      ],
+      "source_goals": [
+        "SC-003",
+        "SC-004"
+      ],
+      "deliverables": [
+        "orgModel/03 model files"
+      ],
+      "risk_factors": [
+        {
+          "risk": "PRJ-08 records refer to the old name",
+          "mitigation": "Update PRJ-08's link text only; leave its history entries"
+        }
+      ],
+      "dependencies": {
+        "depends_on": [
+          "T02"
+        ],
+        "dependency_type": "data and decision: each predecessor's output is this task's input"
+      }
+    },
+    {
+      "task_id": "T09",
+      "title": "Validate the Whole Model Tree",
+      "phase": "P4",
+      "category": "testing",
+      "priority": "P0",
+      "description": "Refresh the hierarchy metadata and index, then run hierarchy-validation, edps-compliance, build_metadata.py --index and the org model map build on the whole tree. Fix what they find. Record any skill that blocked good modeling with change-management instead of changing the skill.",
+      "acceptance_criteria": [
+        {
+          "criterion": "hierarchy-validation reports no errors on the whole tree",
+          "testable": true,
+          "definition_of_done": "Report saved in artifacts/Testing"
+        },
+        {
+          "criterion": "edps-compliance passes",
+          "testable": true,
+          "definition_of_done": "Report saved in artifacts/Testing"
+        },
+        {
+          "criterion": "build_metadata.py --index reports no invalid or old-naming models",
+          "testable": true,
+          "definition_of_done": "Output recorded in the validation report"
+        },
+        {
+          "criterion": "The org model map builds with 0 no-class warnings, shows at least 3 levels, and has relationships joining entities across models",
+          "testable": true,
+          "definition_of_done": "Map page rebuilt with --refresh; counts recorded in the validation report"
+        },
+        {
+          "criterion": "Any skill obstacle is recorded as a change document, not fixed in the skill",
+          "testable": true,
+          "definition_of_done": "Changes/ entries, or 'none' stated"
+        }
+      ],
+      "source_requirements": [
+        "R-003",
+        "R-004",
+        "R-034",
+        "R-035",
+        "R-036",
+        "R-037",
+        "R-038",
+        "R-039",
+        "R-040",
+        "R-042"
+      ],
+      "source_goals": [
+        "SC-006",
+        "SC-007"
+      ],
+      "deliverables": [
+        "artifacts/Testing/validation-report.md",
+        "Check reports"
+      ],
+      "risk_factors": [
+        {
+          "risk": "The number of cross-model relationships needed is not stated (open question)",
+          "mitigation": "Record the count; ask the owner if it looks thin"
+        }
+      ],
+      "dependencies": {
+        "depends_on": [
+          "T04",
+          "T05",
+          "T07",
+          "T08"
+        ],
+        "dependency_type": "data and decision: each predecessor's output is this task's input"
+      }
+    },
+    {
+      "task_id": "T10",
+      "title": "Owner Walkthrough and Close",
+      "phase": "P4",
+      "category": "testing",
+      "priority": "P0",
+      "description": "Rebuild the org model map on the improved orgModel and have the owner walk through it. Record the walkthrough and any follow-ups in the validation report, and write a short summary of what changed in the orgModel.",
+      "acceptance_criteria": [
+        {
+          "criterion": "The owner walks through the map and agrees it describes the organization",
+          "testable": true,
+          "definition_of_done": "The owner's sign-off is quoted in the validation report"
+        },
+        {
+          "criterion": "Every change the walkthrough asks for is made or recorded as a follow-up",
+          "testable": true,
+          "definition_of_done": "Listed in the validation report"
+        },
+        {
+          "criterion": "A summary of what changed in the orgModel is written",
+          "testable": true,
+          "definition_of_done": "orgmodel-update-summary.md in artifacts/Documentation"
+        }
+      ],
+      "source_requirements": [
+        "R-001",
+        "R-002",
+        "R-005",
+        "R-041"
+      ],
+      "source_goals": [
+        "SC-008"
+      ],
+      "deliverables": [
+        "Final validation report",
+        "artifacts/Documentation/orgmodel-update-summary.md"
+      ],
+      "risk_factors": [
+        {
+          "risk": "The walkthrough asks for structural changes late",
+          "mitigation": "Show the map to the owner after T03 and T06 as well"
+        }
+      ],
+      "dependencies": {
+        "depends_on": [
+          "T09"
+        ],
+        "dependency_type": "data and decision: each predecessor's output is this task's input"
+      }
+    }
+  ],
+  "dependency_graph": {
+    "critical_path": [
+      "T01",
+      "T02",
+      "T03",
+      "T06",
+      "T07",
+      "T09",
+      "T10"
+    ],
+    "critical_path_note": "Provisional (longest dependency chain, Design and Visualization expected largest); plan-buildschedule computes the real one",
+    "parallel_tracks": [
+      {
+        "track_name": "Other model 01 children",
+        "tasks": [
+          "T04",
+          "T05"
+        ]
+      },
+      {
+        "track_name": "Model 03",
+        "tasks": [
+          "T08"
+        ]
+      }
+    ]
+  },
+  "coverage": {
+    "covered": [
+      "R-001",
+      "R-002",
+      "R-003",
+      "R-004",
+      "R-005",
+      "R-006",
+      "R-007",
+      "R-008",
+      "R-010",
+      "R-011",
+      "R-012",
+      "R-013",
+      "R-014",
+      "R-015",
+      "R-016",
+      "R-017",
+      "R-018",
+      "R-019",
+      "R-020",
+      "R-021",
+      "R-022",
+      "R-023",
+      "R-024",
+      "R-025",
+      "R-026",
+      "R-027",
+      "R-028",
+      "R-029",
+      "R-030",
+      "R-031",
+      "R-032",
+      "R-033",
+      "R-034",
+      "R-035",
+      "R-036",
+      "R-037",
+      "R-038",
+      "R-039",
+      "R-040",
+      "R-041",
+      "R-042",
+      "R-046"
+    ],
+    "not_covered": [
+      {
+        "requirement": "R-009",
+        "reason": "Out of scope: a people-training model is created only if the organization later finds it trains people this way"
+      },
+      {
+        "requirement": "R-043",
+        "reason": "Out of scope: PRJ-08's code"
+      },
+      {
+        "requirement": "R-044",
+        "reason": "Out of scope: other organizations' models"
+      },
+      {
+        "requirement": "R-045",
+        "reason": "Out of scope: PRJ-08 sample test models"
+      }
+    ]
+  },
+  "sources": [
+    "artifacts/Analysis/requirements.json",
+    "artifacts/Analysis/goals.json",
+    "artifacts/Source Materials/well-developed-orgmodel.md"
+  ],
+  "scope_note": "No scope-analysis.json; the owner's accepted definition fixes the scope."
+}

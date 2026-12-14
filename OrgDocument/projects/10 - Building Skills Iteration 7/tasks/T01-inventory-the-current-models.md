@@ -1,0 +1,39 @@
+# T01 - Inventory the Current Models
+
+**Task ID**: T01  
+**Phase**: Phase 1 - Inventory & Target Structure  
+**Priority**: P0  
+**Estimated Effort**: TBD  
+**Status**: Not Started  
+**Assigned**: Unassigned  
+**Category**: research  
+**Created**: 2026-12-13  
+**Last Updated**: 2026-12-13
+
+## Description
+
+Go through models 01, 02 and 03 and record, for every process step, collaboration diagram, participant, class, vocabulary term and test case, where it goes in the accepted structure: one of model 01's eight children, model 03, or removal as people-training content (D-1). List the entities with no class, the participants that name people or tools, and every link in OrgDocument that points into models 02 and 03.
+
+## Detailed Requirements
+
+- **Requirements**: R-001, R-006, R-008, R-014, R-029, R-046 (see [requirements.md](../artifacts/Analysis/requirements.md))
+- **Success criteria**: SC-001, SC-004 (see [goals.md](../artifacts/Analysis/goals.md))
+
+## Acceptance Criteria
+
+- [ ] Every process step, diagram, participant and test case of models 01 to 03 is listed with its destination: a named child of 01, model 03, or removed — *Done when: model-inventory.md in artifacts/Analysis, with the search commands used*
+- [ ] The people-training content to remove is listed item by item — *Done when: A removal list in the inventory, covering learning paths, mentoring, assessments and HR / Learning Dept*
+- [ ] Every entity without a same-named class, and every participant that names a person, is listed — *Done when: Lists in the inventory, checked against the map build's no-class warnings*
+- [ ] Every link into models 02 and 03 from OrgDocument and the skills is listed — *Done when: A link list in the inventory, used by T07 and T08*
+
+## Deliverables
+
+- artifacts/Analysis/model-inventory.md
+
+## Dependencies
+
+- None
+
+## Risks
+
+- Content is lost because it fits no child — *Mitigation: Every item gets a destination or an explicit removal entry*

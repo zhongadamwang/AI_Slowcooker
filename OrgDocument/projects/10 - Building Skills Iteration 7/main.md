@@ -7,7 +7,7 @@ Improve the organization's own process models in `OrgDocument/orgModel`. They ar
 
 **Archetype**: flat  
 **Collaboration Mode**: Solo  
-**Status**: Initialized — Awaiting Requirements  
+**Status**: Planning — requirements, goals and 10 tasks written; estimates and schedule next  
 **Created**: 2026-12-13  
 
 ## Structure
@@ -18,19 +18,21 @@ Improve the organization's own process models in `OrgDocument/orgModel`. They ar
 - [`project-plan.md`](project-plan.md) — Project planning and timeline
 - [`README.md`](README.md) — Project summary and quick reference
 - [`tasks/README.md`](tasks/README.md) — Task overview and tracking
-- [`artifacts/Source Materials/main.md`](artifacts/Source%20Materials/main.md) — The owner's request and the gaps found so far
+- [`artifacts/Source Materials/main.md`](artifacts/Source%20Materials/main.md) — The owner's request, the gaps found so far, and the accepted definition of a well-developed orgModel
+- [`artifacts/Analysis/requirements.md`](artifacts/Analysis/requirements.md) — Requirements R-001 to R-046
+- [`artifacts/Analysis/task-breakdown.md`](artifacts/Analysis/task-breakdown.md) — 10 tasks in 4 phases; tracking in [`tasks/task-tracking.md`](tasks/task-tracking.md)
 - [`../../orgModel/hierarchy-index.md`](../../orgModel/hierarchy-index.md) — The organization model this project improves (models 01, 02 and 03)
 
 ## Dependencies
 - [PRJ-08](../08%20-%20Building%20Network%20diagram%20graph/main.md) is on hold until this project improves the orgModel. Its map (`org-model-map`) can show the result after each change.
 
 ## Success Criteria
-To be defined from the requirements.
+See [goals.md](artifacts/Analysis/goals.md): 8 success criteria (SC-001 to SC-008), ending with the owner's walkthrough of the org model map.
 
 ## Timeline
 To be defined in [project-plan.md](project-plan.md).
 
 ---
-**Project Status**: Initialized — Awaiting Requirements  
+**Project Status**: Planning  
 **Last Updated**: 2026-12-13  
-**Next Steps**: Describe what "well developed" means for the orgModel, then run requirements-ingest on the source material
+**Next Steps**: plan-estimateeffort and plan-buildschedule, then the project plan

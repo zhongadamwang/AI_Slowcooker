@@ -6,8 +6,8 @@
   "collaboration_mode": "solo",
   "created": "2026-12-13",
   "last_updated": "2026-12-13",
-  "status": "Initialized",
-  "version": "1.0.0",
+  "status": "Planning",
+  "version": "1.2.0",
   "evolution_history": [
     {
       "version": "1.0.0",
@@ -16,6 +16,18 @@
       "archetype": "flat",
       "collaboration_mode": "solo",
       "changed_by": "project-document-management"
+    },
+    {
+      "version": "1.1.0",
+      "date": "2026-12-13",
+      "change": "Owner accepted the well-developed orgModel definition (D-1 to D-5); requirements R-001 to R-046 ingested",
+      "changed_by": "requirements-ingest"
+    },
+    {
+      "version": "1.2.0",
+      "date": "2026-12-13",
+      "change": "Goals SC-001 to SC-008 extracted; 10 tasks derived in 4 phases",
+      "changed_by": "plan-derivetasks"
     }
   ],
   "linked_orgmodel": null,
@@ -24,5 +36,9 @@
     "OrgDocument/orgModel/02",
     "OrgDocument/orgModel/03"
   ],
-  "skills_used": []
+  "skills_used": [
+    "requirements-ingest",
+    "goals-extract",
+    "plan-derivetasks"
+  ]
 }
