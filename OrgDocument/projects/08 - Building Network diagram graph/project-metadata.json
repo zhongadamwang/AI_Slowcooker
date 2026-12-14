@@ -7,7 +7,7 @@
   "created": "2026-12-09",
   "last_updated": "2026-12-14",
   "status": "In Progress",
-  "version": "1.0.21",
+  "version": "1.0.22",
   "evolution_history": [
     {
       "version": "1.0.0",
@@ -141,6 +141,12 @@
       "version": "1.0.21",
       "date": "2026-12-14",
       "change": "Resumed after PRJ-10: status On Hold → In Progress; map re-checked on the improved orgModel",
+      "changed_by": "project-planning-tracking"
+    },
+    {
+      "version": "1.0.22",
+      "date": "2026-12-14",
+      "change": "T14 completed (owner ran the update step)",
       "changed_by": "project-planning-tracking"
     }
   ],

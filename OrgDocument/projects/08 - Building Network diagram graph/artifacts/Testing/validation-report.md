@@ -2,7 +2,7 @@
 
 **Project**: PRJ-08
 **Task**: T15 - End-to-End Validation
-**Status**: Draft — 2 owner checks open (SC-008 / R-021, and the T16 guide review)
+**Status**: Draft — 1 owner check open (the T16 guide review)
 **Date**: 2026-12-13
 **Branch**: `fix-model-hierarchy-naming`, after commit `4fc33da`
 **For**: Milestone M6 (Release). M6 criterion: all success criteria SC-001 to SC-008 pass in this report, and the update step and guide are delivered.
@@ -11,11 +11,10 @@
 
 | Result | Success criteria |
 |---|---|
-| ✅ Pass | SC-001, SC-002, SC-003, SC-004, SC-005, SC-006, SC-007 |
-| ⏳ Open | SC-008: the update step is built and demonstrated; the owner's run of it (DD-009) is still to be recorded |
+| ✅ Pass | SC-001, SC-002, SC-003, SC-004, SC-005, SC-006, SC-007, SC-008 |
 | ❌ Fail | None |
 
-20 of 21 requirements trace to a passing check; R-021 waits for the same owner check as SC-008. No requirement failed, so no change document or follow-up task is needed. Two orgModel content gaps were seen; they are not map faults (see [Observations](#observations)).
+All 21 requirements trace to a passing check (R-021 since the owner's run of the update step, 2026-12-14). No requirement failed, so no change document or follow-up task is needed. Two orgModel content gaps were seen; they are not map faults (see [Observations](#observations)).
 
 When the owner has run the update step and reviewed the guide, record both below and change the status to **Final**.
 
@@ -54,7 +53,7 @@ When the owner has run the update step and reviewed the guide, record both below
 | SC-005 | While a model is in focus, related models, boundaries and relationship lines stay visible | ✅ Pass | A: `FocusChecks` (parent, siblings and related branches as rings; every boundary of the shown models drawn; every relationship of the focused model's entities on exactly one line). D2 |
 | SC-006 | Users can move from one model to another, and between the two views, without starting over | ✅ Pass | D2 (tree → view), D5 (ring → focus, tree follows). Shared selection DD-007, T09 and T11 criteria |
 | SC-007 | Users find the map engaging and easy to operate, and it shows no technical detail they do not need | ✅ Pass | E: owner sign-off of R-017 to R-019 at M3 and at T13 (2026-12-13, "good for the modeling specifications for now"). A: `GhostTest.test_cards_use_words` (no raw class names in cards) |
-| SC-008 | When the Org model document changes, the web page can be brought up to date with little effort | ⏳ Open | F: one command, shown end to end. Open: the owner's run of the step (DD-009) |
+| SC-008 | When the Org model document changes, the web page can be brought up to date with little effort | ✅ Pass | F: one command, shown end to end; the owner ran it and found the map right (2026-12-14, DD-009) |
 
 ## Requirement Traceability
 
@@ -80,7 +79,7 @@ When the owner has run the update step and reviewed the guide, record both below
 | R-018 | Easy to operate | E; D1–D7 (every state one or two clicks away; Esc clears) | ✅ Pass (owner) |
 | R-019 | Structure clearer without unneeded technical detail | E; `GhostTest` (names and types in words, DD-014); T13 criterion 2 (no paths, field names or stereotype codes) | ✅ Pass (owner) |
 | R-020 | Delivered as a web page | `PageTest.test_page_embeds_data_and_scripts` (one self-contained HTML file, no external scripts, DD-008); D1 (opens from disk) | ✅ Pass |
-| R-021 | Straightforward to update when the Org model changes | F: `UpdateStepTest`, fresh-copy run; guide's maintainer section | ⏳ Open: owner's run (DD-009) |
+| R-021 | Straightforward to update when the Org model changes | F: `UpdateStepTest`, fresh-copy run; guide's maintainer section | ✅ Pass: owner's run 2026-12-14 (DD-009) |
 
 ## Observations
 
@@ -108,5 +107,5 @@ The map page is now kept at [`OrgDocument/orgModel/org-model-map.html`](../../..
 
 | Check | Covers | How | Result |
 |---|---|---|---|
-| Run the update step once, following the guide's "Keeping the Map Up to Date" | SC-008, R-021 (T14 criterion 2) | Edit the orgModel (or not), run the one command, open the page | _To be recorded_ |
+| Run the update step once, following the guide's "Keeping the Map Up to Date" | SC-008, R-021 (T14 criterion 2) | Edit the orgModel (or not), run the one command, open the page | ✅ 2026-12-14. Owner: "I ran the update step and the map looks right" |
 | Review the guide's "Using the Map" section | T16 criterion 1 (M6 deliverable) | Read [org-model-map-guide.md](../Documentation/org-model-map-guide.md) | _To be recorded_ |
