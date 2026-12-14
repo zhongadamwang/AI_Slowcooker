@@ -24,7 +24,7 @@
 | [T10](T10-owner-walkthrough-and-close.md) | Owner Walkthrough and Close | Validation & Sign-off | P0 | ⬜ Not Started | T09 |
 
 ## Progress Against Schedule
-No schedule yet; effort and dates come from plan-estimateeffort and plan-buildschedule.
+Not started. The plan is 29.82 working days of work plus a 3.63 day buffer for one person; the start date is uncommitted. Critical path: T01 → T02 → T03 → T06 → T07 → T09 → T10. See [project-schedule.md](../artifacts/Analysis/project-schedule.md).
 
 ## Blockers
 None.

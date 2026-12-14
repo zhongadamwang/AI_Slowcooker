@@ -3,7 +3,7 @@
 **Task ID**: T09  
 **Phase**: Phase 4 - Validation & Sign-off  
 **Priority**: P0  
-**Estimated Effort**: TBD  
+**Estimated Effort**: 2.83 person-days (PERT 2/2.5/5, confidence 62%)  
 **Status**: Not Started  
 **Assigned**: Unassigned  
 **Category**: testing  

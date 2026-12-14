@@ -3,7 +3,7 @@
 **Task ID**: T07  
 **Phase**: Phase 3 - Models 02 and 03  
 **Priority**: P1  
-**Estimated Effort**: TBD  
+**Estimated Effort**: 1.12 person-days (PERT 0.75/1/2, confidence 70%)  
 **Status**: Not Started  
 **Assigned**: Unassigned  
 **Category**: integration  

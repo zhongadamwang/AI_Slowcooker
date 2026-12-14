@@ -3,7 +3,7 @@
 **Task ID**: T05  
 **Phase**: Phase 2 - Model 01  
 **Priority**: P0  
-**Estimated Effort**: TBD  
+**Estimated Effort**: 3.67 person-days (PERT 2/3.5/6, confidence 68%)  
 **Status**: Not Started  
 **Assigned**: Unassigned  
 **Category**: development  

@@ -7,7 +7,7 @@ Improve the organization's own process models in `OrgDocument/orgModel`. They ar
 
 **Archetype**: flat  
 **Collaboration Mode**: Solo  
-**Status**: Planning — requirements, goals and 10 tasks written; estimates and schedule next  
+**Status**: Planned — 29.82 person-days estimated; 33.45 working days with buffer; start uncommitted  
 **Created**: 2026-12-13  
 
 ## Structure
@@ -30,9 +30,9 @@ Improve the organization's own process models in `OrgDocument/orgModel`. They ar
 See [goals.md](artifacts/Analysis/goals.md): 8 success criteria (SC-001 to SC-008), ending with the owner's walkthrough of the org model map.
 
 ## Timeline
-To be defined in [project-plan.md](project-plan.md).
+See [project-plan.md](project-plan.md): 29.82 working days of work plus a 3.63 day buffer for one person; the start date is not yet agreed. Milestones M1 to M6.
 
 ---
-**Project Status**: Planning  
+**Project Status**: Planned  
 **Last Updated**: 2026-12-13  
-**Next Steps**: plan-estimateeffort and plan-buildschedule, then the project plan
+**Next Steps**: agree a start date, then begin T01 (inventory of the current models)

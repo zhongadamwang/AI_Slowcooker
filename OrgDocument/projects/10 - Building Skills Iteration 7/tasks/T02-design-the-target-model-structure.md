@@ -3,7 +3,7 @@
 **Task ID**: T02  
 **Phase**: Phase 1 - Inventory & Target Structure  
 **Priority**: P0  
-**Estimated Effort**: TBD  
+**Estimated Effort**: 2.25 person-days (PERT 1.5/2/4, confidence 72%)  
 **Status**: Not Started  
 **Assigned**: Unassigned  
 **Category**: design  

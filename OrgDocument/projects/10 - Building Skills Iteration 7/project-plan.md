@@ -2,29 +2,90 @@
 
 **Project ID**: PRJ-10  
 **Archetype**: flat  
-**Start Date**: Uncommitted  
-**Target Completion**: To be set by plan-buildschedule  
-**Status**: Planning Phase — Requirements, goals and tasks written; estimates and schedule next  
+**Project Created**: 2026-12-13  
+**Implementation Start**: Uncommitted  
+**Target Completion**: 33.45 working days after the start, including a 3.63 day buffer (one person; calendar uncommitted)  
+**Status**: Planned  
 
 ## Executive Summary
-Bring the organization's process models (orgModel 01, 02 and 03) up to a usable level of detail. The work is broken into [10 tasks in 4 phases](artifacts/Analysis/task-breakdown.md); success is defined in [goals.md](artifacts/Analysis/goals.md).
+
+Make the organization's own process models an accurate, complete and navigable description of how it works, covering how people and AI agent skills take a project from request to release and how the skills are built, so that newcomers, the skills and the org model map can all rely on it.
+
+The work rebuilds model 01 around EDPS skill development with eight child models, folds UI prototyping into it (model 02 becomes a pointer), renames and models model 03 as Org Model Maintenance and Viewing, and ends with the checks and the owner's walkthrough of the org model map.
+
+## Planning Artifacts
+
+- [Accepted definition](artifacts/Source%20Materials/well-developed-orgmodel.md) — what a well-developed orgModel means, decisions D-1 to D-5
+- [Requirements](artifacts/Analysis/requirements.md) — R-001 to R-046
+- [Goals](artifacts/Analysis/goals.md) — SC-001 to SC-008
+- [Task breakdown](artifacts/Analysis/task-breakdown.md) — 10 tasks in 4 phases
+- [Effort estimates](artifacts/Analysis/effort-estimates.md) and [estimation confidence](artifacts/Analysis/estimation-confidence.md)
+- [Schedule](artifacts/Analysis/project-schedule.md), [critical path](artifacts/Analysis/critical-path-analysis.md), [milestones](artifacts/Analysis/milestone-plan.md)
+- [Task tracking](tasks/task-tracking.md)
 
 ## Project Phases
 
-### Phase 0: Requirements Analysis and Planning
-**Duration**: TBD  
-**Deliverables**: Requirements, goals, task breakdown, estimates, schedule
+### Phase 1: Inventory & Target Structure
+Map today's models onto the accepted structure and fix the target design before any model is changed.
 
-### Phase 1: To be defined
-**Deliverables**: TBD
+**Tasks**: T01, T02  
+**Expected effort**: 3.92 person-days  
+**Deliverables**: artifacts/Analysis/model-inventory.md; artifacts/Analysis/target-structure.md
 
-### Phase 4: Integration and Testing
-**Deliverables**: Model checks (hierarchy-validation, edps-compliance), refreshed hierarchy metadata, documentation updates
+### Phase 2: Model 01
+Rebuild model 01 around EDPS skill development and model its eight children.
+
+**Tasks**: T03, T04, T05, T06  
+**Expected effort**: 18.16 person-days  
+**Deliverables**: Four child model folders under orgModel/01; Three child model folders under orgModel/01; orgModel/01 Design and Visualization branch; orgModel/01 top-level files; orgModel/01/01 to orgModel/01/08 child folders
+
+### Phase 3: Models 02 and 03
+Turn model 02 into a pointer and model 03 as Org Model Maintenance and Viewing.
+
+**Tasks**: T07, T08  
+**Expected effort**: 3.79 person-days  
+**Deliverables**: Updated links; orgModel/02 pointer; orgModel/03 model files
+
+### Phase 4: Validation & Sign-off
+Check the whole tree and the map, then the owner's walkthrough.
+
+**Tasks**: T09, T10  
+**Expected effort**: 3.95 person-days  
+**Deliverables**: Check reports; Final validation report; artifacts/Documentation/orgmodel-update-summary.md; artifacts/Testing/validation-report.md
+
+## Milestones
+
+| Milestone | Target (working day, one person) | Depends On | Status |
+|---|---|---|---|
+| M1 Target structure agreed: Inventory done and the target structure reviewed by the owner | Day 3.92 | T01, T02 | Not reached |
+| M2 Model 01 top level rebuilt: Model 01 refocused with eight child folders; owner sees the map (early look) | Day 6.75 | T03 | Not reached |
+| M3 Model 01 complete: All eight children of model 01 modeled to the definition of done | Day 22.08 | T04, T05, T06 | Not reached |
+| M4 Models 02 and 03 done: Model 02 is a pointer; model 03 renamed and modeled | Day 25.87 | T07, T08 | Not reached |
+| M5 Tree validated: All checks pass on the whole tree and the map | Day 28.7 | T09 | Not reached |
+| M6 Owner sign-off: Owner walks through the map and agrees it describes the organization | Day 29.82 | T10 | Not reached |
+
+## Schedule and Capacity
+
+- **Total expected effort**: 29.82 person-days (80% interval 26.19 to 33.45; estimated without historical data, interval widened by 1.5).
+- **Staffing**: one person at 100% (assumed, not confirmed).
+- **Start date**: uncommitted. Dates will be set when a start is agreed; until then, targets are working days from day 0.
+- **Duration**: 29.82 working days of work plus a 3.63 day buffer (1.28 x project standard deviation x 1.5 widening (about 90% one-sided), because with one person the whole project is one chain).
+- **Critical path**: T01 → T02 → T03 → T06 → T07 → T09 → T10, 18.15 days with unlimited people. With one person every task is on one chain.
+- **Faster option** (not applied): a second modeler on T04, T05 and T08 while T06 runs brings the work to about 18.15 days plus buffer.
 
 ## Risk Management
-To be updated as risks are identified.
+
+| Risk | Task | Mitigation |
+|---|---|---|
+| The Design and Visualization branch (15 skills) needs more children than expected | T06 | Decide its children in T02; re-estimate after T01's counts |
+| A skill rejects a pointer-only model 02 folder | T07 | Check the skills on the pointer early; raise a change request, do not change the skill (R-042) |
+| documentation-automation stubs overwrite hand-written content | T03 | Follow orgmodel-update's EDPS-Hierarchy Guard |
+| The owner's walkthrough asks for structural changes late | T10 | Early map review at M2 |
+| Open questions (depth limit, enough cross-model relationships, newcomer test) affect done-ness | T02, T09, T10 | Raise them at M1 |
 
 ## Changelog
+
 - 2026-12-13: Project created (flat, solo).
 - 2026-12-13: Owner accepted the definition of a well-developed orgModel and decisions D-1 to D-5; 46 requirements ingested.
 - 2026-12-13: Goals (SC-001 to SC-008) extracted and 10 tasks derived in 4 phases.
+- 2026-12-13: Effort estimated (29.82 person-days) and schedule built (33.45 working days with buffer, one person, start uncommitted). Status → Planned.

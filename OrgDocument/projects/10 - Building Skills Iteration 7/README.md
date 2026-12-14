@@ -7,7 +7,7 @@ Improve the organization's own process models in `OrgDocument/orgModel` (models 
 | Project ID | PRJ-10 |
 | Archetype | flat |
 | Collaboration mode | Solo |
-| Status | Planning — 46 requirements, 8 success criteria, 10 tasks |
+| Status | Planned — 29.82 person-days estimated; 33.45 working days with buffer; start uncommitted |
 | Created | 2026-12-13 |
 | Process model | None of its own; revises orgModel/01, orgModel/02 and orgModel/03 |
 

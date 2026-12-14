@@ -1,0 +1,302 @@
+{
+  "project_id": "PRJ-10",
+  "generated_at": "2026-12-13T18:00:00Z",
+  "schedule_version": "1.0",
+  "calendar_status": "uncommitted: no start date agreed; times are working days from day 0, one person",
+  "staffing_assumption": "One person (R1) at 100%, matching the estimates",
+  "project_duration": {
+    "start_date": null,
+    "end_date": null,
+    "working_days": 29.82,
+    "buffer_days": 3.63,
+    "total_duration_days": 33.45,
+    "unlimited_people_duration": 18.15
+  },
+  "critical_path": {
+    "duration_days": 18.15,
+    "tasks": [
+      "T01",
+      "T02",
+      "T03",
+      "T06",
+      "T07",
+      "T09",
+      "T10"
+    ],
+    "slack_analysis": {
+      "T01": 0.0,
+      "T02": 0.0,
+      "T03": 0.0,
+      "T04": 2.12,
+      "T05": 3.78,
+      "T06": 0.0,
+      "T07": 0.0,
+      "T08": 7.61,
+      "T09": 0.0,
+      "T10": 0.0
+    },
+    "near_critical": [],
+    "note": "From the unlimited-people network; with one person every task is on one chain"
+  },
+  "resource_allocation": {
+    "total_effort_days": 29.82,
+    "peak_resource_demand": 3,
+    "resource_leveling_applied": true,
+    "team_assignments": [
+      {
+        "resource_id": "R1",
+        "resource_type": "modeler",
+        "allocation_percentage": 100.0,
+        "assigned_tasks": [
+          "T01",
+          "T02",
+          "T03",
+          "T06",
+          "T04",
+          "T05",
+          "T07",
+          "T08",
+          "T09",
+          "T10"
+        ]
+      }
+    ]
+  },
+  "buffer": {
+    "days": 3.63,
+    "method": "1.28 x project standard deviation x 1.5 widening (about 90% one-sided), because with one person the whole project is one chain"
+  },
+  "milestones": [
+    {
+      "milestone_id": "M1",
+      "name": "Target structure agreed",
+      "description": "Inventory done and the target structure reviewed by the owner",
+      "target_date": null,
+      "target_working_day": 3.92,
+      "target_working_day_unlimited": 3.92,
+      "milestone_type": "review",
+      "tasks": [
+        "T01",
+        "T02"
+      ],
+      "success_criteria": [
+        "Inventory done and the target structure reviewed by the owner"
+      ],
+      "stakeholders": [
+        "Project owner"
+      ]
+    },
+    {
+      "milestone_id": "M2",
+      "name": "Model 01 top level rebuilt",
+      "description": "Model 01 refocused with eight child folders; owner sees the map (early look)",
+      "target_date": null,
+      "target_working_day": 6.75,
+      "target_working_day_unlimited": 6.75,
+      "milestone_type": "review",
+      "tasks": [
+        "T03"
+      ],
+      "success_criteria": [
+        "Model 01 refocused with eight child folders; owner sees the map (early look)"
+      ],
+      "stakeholders": [
+        "Project owner"
+      ]
+    },
+    {
+      "milestone_id": "M3",
+      "name": "Model 01 complete",
+      "description": "All eight children of model 01 modeled to the definition of done",
+      "target_date": null,
+      "target_working_day": 22.08,
+      "target_working_day_unlimited": 13.08,
+      "milestone_type": "phase-end",
+      "tasks": [
+        "T04",
+        "T05",
+        "T06"
+      ],
+      "success_criteria": [
+        "All eight children of model 01 modeled to the definition of done"
+      ],
+      "stakeholders": [
+        "Project owner"
+      ]
+    },
+    {
+      "milestone_id": "M4",
+      "name": "Models 02 and 03 done",
+      "description": "Model 02 is a pointer; model 03 renamed and modeled",
+      "target_date": null,
+      "target_working_day": 25.87,
+      "target_working_day_unlimited": 14.2,
+      "milestone_type": "phase-end",
+      "tasks": [
+        "T07",
+        "T08"
+      ],
+      "success_criteria": [
+        "Model 02 is a pointer; model 03 renamed and modeled"
+      ],
+      "stakeholders": [
+        "Project owner"
+      ]
+    },
+    {
+      "milestone_id": "M5",
+      "name": "Tree validated",
+      "description": "All checks pass on the whole tree and the map",
+      "target_date": null,
+      "target_working_day": 28.7,
+      "target_working_day_unlimited": 17.03,
+      "milestone_type": "quality-gate",
+      "tasks": [
+        "T09"
+      ],
+      "success_criteria": [
+        "All checks pass on the whole tree and the map"
+      ],
+      "stakeholders": [
+        "Project owner"
+      ]
+    },
+    {
+      "milestone_id": "M6",
+      "name": "Owner sign-off",
+      "description": "Owner walks through the map and agrees it describes the organization",
+      "target_date": null,
+      "target_working_day": 29.82,
+      "target_working_day_unlimited": 18.15,
+      "milestone_type": "sign-off",
+      "tasks": [
+        "T10"
+      ],
+      "success_criteria": [
+        "Owner walks through the map and agrees it describes the organization"
+      ],
+      "stakeholders": [
+        "Project owner"
+      ]
+    }
+  ],
+  "schedule_tasks": [
+    {
+      "task_id": "T01",
+      "one_person_start": 0,
+      "one_person_finish": 1.67,
+      "earliest_start": 0,
+      "earliest_finish": 1.67,
+      "latest_start": 0.0,
+      "latest_finish": 1.67,
+      "slack": 0.0,
+      "resource": "R1"
+    },
+    {
+      "task_id": "T02",
+      "one_person_start": 1.67,
+      "one_person_finish": 3.92,
+      "earliest_start": 1.67,
+      "earliest_finish": 3.92,
+      "latest_start": 1.67,
+      "latest_finish": 3.92,
+      "slack": 0.0,
+      "resource": "R1"
+    },
+    {
+      "task_id": "T03",
+      "one_person_start": 3.92,
+      "one_person_finish": 6.75,
+      "earliest_start": 3.92,
+      "earliest_finish": 6.75,
+      "latest_start": 3.92,
+      "latest_finish": 6.75,
+      "slack": 0.0,
+      "resource": "R1"
+    },
+    {
+      "task_id": "T06",
+      "one_person_start": 6.75,
+      "one_person_finish": 13.08,
+      "earliest_start": 6.75,
+      "earliest_finish": 13.08,
+      "latest_start": 6.75,
+      "latest_finish": 13.08,
+      "slack": 0.0,
+      "resource": "R1"
+    },
+    {
+      "task_id": "T04",
+      "one_person_start": 13.08,
+      "one_person_finish": 18.41,
+      "earliest_start": 6.75,
+      "earliest_finish": 12.08,
+      "latest_start": 8.87,
+      "latest_finish": 14.2,
+      "slack": 2.12,
+      "resource": "R1"
+    },
+    {
+      "task_id": "T05",
+      "one_person_start": 18.41,
+      "one_person_finish": 22.08,
+      "earliest_start": 6.75,
+      "earliest_finish": 10.42,
+      "latest_start": 10.53,
+      "latest_finish": 14.2,
+      "slack": 3.78,
+      "resource": "R1"
+    },
+    {
+      "task_id": "T07",
+      "one_person_start": 22.08,
+      "one_person_finish": 23.2,
+      "earliest_start": 13.08,
+      "earliest_finish": 14.2,
+      "latest_start": 13.08,
+      "latest_finish": 14.2,
+      "slack": 0.0,
+      "resource": "R1"
+    },
+    {
+      "task_id": "T08",
+      "one_person_start": 23.2,
+      "one_person_finish": 25.87,
+      "earliest_start": 3.92,
+      "earliest_finish": 6.59,
+      "latest_start": 11.53,
+      "latest_finish": 14.2,
+      "slack": 7.61,
+      "resource": "R1"
+    },
+    {
+      "task_id": "T09",
+      "one_person_start": 25.87,
+      "one_person_finish": 28.7,
+      "earliest_start": 14.2,
+      "earliest_finish": 17.03,
+      "latest_start": 14.2,
+      "latest_finish": 17.03,
+      "slack": 0.0,
+      "resource": "R1"
+    },
+    {
+      "task_id": "T10",
+      "one_person_start": 28.7,
+      "one_person_finish": 29.82,
+      "earliest_start": 17.03,
+      "earliest_finish": 18.15,
+      "latest_start": 17.03,
+      "latest_finish": 18.15,
+      "slack": 0.0,
+      "resource": "R1"
+    }
+  ],
+  "what_if_scenarios": [
+    {
+      "scenario": "Two people (T04/T05/T08 run beside T06)",
+      "duration_days": 18.15,
+      "note": "Close to the unlimited-people duration; needs a second modeler"
+    }
+  ]
+}

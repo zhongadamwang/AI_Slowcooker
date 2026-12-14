@@ -1,0 +1,437 @@
+{
+  "project_id": "PRJ-10",
+  "generated_at": "2026-12-13T18:00:00Z",
+  "estimation_methods": [
+    "PERT",
+    "complexity-points"
+  ],
+  "historical_data_used": false,
+  "total_project_estimate": {
+    "optimistic_days": 18.5,
+    "most_likely_days": 27.5,
+    "pessimistic_days": 50.5,
+    "expected_days": 29.82,
+    "standard_deviation": 1.89,
+    "interval_widening_factor": 1.5,
+    "confidence_interval_80": {
+      "min": 26.19,
+      "max": 33.45
+    },
+    "confidence_interval_95": {
+      "min": 24.27,
+      "max": 35.37
+    }
+  },
+  "estimation_factors": {
+    "team_experience": "experienced with the skills, new to modeling this orgModel",
+    "technology_familiarity": "familiar",
+    "project_complexity": "moderate",
+    "requirements_clarity": "good (accepted definition) with four open questions",
+    "integration_complexity": "moderate (skill rules on model folders)"
+  },
+  "task_estimates": [
+    {
+      "task_id": "T01",
+      "title": "Inventory the Current Models",
+      "category": "research",
+      "pert_estimate": {
+        "optimistic_days": 1,
+        "most_likely_days": 1.5,
+        "pessimistic_days": 3,
+        "expected_days": 1.67,
+        "variance": 0.111
+      },
+      "risk_adjusted_days": 1.67,
+      "risk_multiplier": 1.0,
+      "complexity_factors": {
+        "technical_complexity": 2,
+        "business_logic_complexity": 3,
+        "integration_complexity": 1,
+        "uncertainty_factor": 3,
+        "total_story_points": 2.25
+      },
+      "risk_factors": [
+        {
+          "risk": "Some content fits no child cleanly",
+          "impact": "medium",
+          "probability": "medium",
+          "effort_multiplier": 1.0
+        }
+      ],
+      "historical_analogies": [],
+      "confidence_level": 75,
+      "rationale": "Read about 1,900 lines of model 01 plus models 02 and 03, and assign each step, diagram, participant and test case a destination. Mostly careful reading; the destinations come from the D-4 table.",
+      "estimation_notes": [
+        "No recorded actual effort from earlier projects; estimate made without historical data",
+        "Risk is reflected in the pessimistic point, so no separate multiplier is applied"
+      ]
+    },
+    {
+      "task_id": "T02",
+      "title": "Design the Target Model Structure",
+      "category": "design",
+      "pert_estimate": {
+        "optimistic_days": 1.5,
+        "most_likely_days": 2,
+        "pessimistic_days": 4,
+        "expected_days": 2.25,
+        "variance": 0.174
+      },
+      "risk_adjusted_days": 2.25,
+      "risk_multiplier": 1.0,
+      "complexity_factors": {
+        "technical_complexity": 2,
+        "business_logic_complexity": 4,
+        "integration_complexity": 2,
+        "uncertainty_factor": 3,
+        "total_story_points": 2.75
+      },
+      "risk_factors": [
+        {
+          "risk": "The child split needs rework once drafted",
+          "impact": "medium",
+          "probability": "low",
+          "effort_multiplier": 1.0
+        }
+      ],
+      "historical_analogies": [],
+      "confidence_level": 72,
+      "rationale": "Draft model 01's top diagram, boundary types and the depth rule for eight children, and model 03's participants. Design judgement on a fixed child list.",
+      "estimation_notes": [
+        "No recorded actual effort from earlier projects; estimate made without historical data",
+        "Risk is reflected in the pessimistic point, so no separate multiplier is applied"
+      ]
+    },
+    {
+      "task_id": "T03",
+      "title": "Rebuild Model 01's Top Level",
+      "category": "development",
+      "pert_estimate": {
+        "optimistic_days": 2,
+        "most_likely_days": 2.5,
+        "pessimistic_days": 5,
+        "expected_days": 2.83,
+        "variance": 0.25
+      },
+      "risk_adjusted_days": 2.83,
+      "risk_multiplier": 1.0,
+      "complexity_factors": {
+        "technical_complexity": 3,
+        "business_logic_complexity": 3,
+        "integration_complexity": 3,
+        "uncertainty_factor": 3,
+        "total_story_points": 3.0
+      },
+      "risk_factors": [
+        {
+          "risk": "Decomposition and documentation-automation stubs need manual repair",
+          "impact": "medium",
+          "probability": "medium",
+          "effort_multiplier": 1.0
+        }
+      ],
+      "historical_analogies": [],
+      "confidence_level": 70,
+      "rationale": "Rewrite model 01's top level files and run eight hierarchy-management decompositions; stubs then need checking against the guard rules.",
+      "estimation_notes": [
+        "No recorded actual effort from earlier projects; estimate made without historical data",
+        "Risk is reflected in the pessimistic point, so no separate multiplier is applied"
+      ]
+    },
+    {
+      "task_id": "T04",
+      "title": "Model the Initialization, Requirements, Domain and Planning Children",
+      "category": "development",
+      "pert_estimate": {
+        "optimistic_days": 3,
+        "most_likely_days": 5,
+        "pessimistic_days": 9,
+        "expected_days": 5.33,
+        "variance": 1.0
+      },
+      "risk_adjusted_days": 5.33,
+      "risk_multiplier": 1.0,
+      "complexity_factors": {
+        "technical_complexity": 2,
+        "business_logic_complexity": 3,
+        "integration_complexity": 2,
+        "uncertainty_factor": 3,
+        "total_story_points": 2.5
+      },
+      "risk_factors": [
+        {
+          "risk": "Overlap between children takes rework",
+          "impact": "medium",
+          "probability": "medium",
+          "effort_multiplier": 1.0
+        }
+      ],
+      "historical_analogies": [],
+      "confidence_level": 68,
+      "rationale": "Four children, about 1.25 days each for six model files and test cases; content partly exists in model 01 today.",
+      "estimation_notes": [
+        "No recorded actual effort from earlier projects; estimate made without historical data",
+        "Risk is reflected in the pessimistic point, so no separate multiplier is applied"
+      ]
+    },
+    {
+      "task_id": "T05",
+      "title": "Model the Change, Compliance and Orchestration Children",
+      "category": "development",
+      "pert_estimate": {
+        "optimistic_days": 2,
+        "most_likely_days": 3.5,
+        "pessimistic_days": 6,
+        "expected_days": 3.67,
+        "variance": 0.444
+      },
+      "risk_adjusted_days": 3.67,
+      "risk_multiplier": 1.0,
+      "complexity_factors": {
+        "technical_complexity": 2,
+        "business_logic_complexity": 3,
+        "integration_complexity": 2,
+        "uncertainty_factor": 3,
+        "total_story_points": 2.5
+      },
+      "risk_factors": [
+        {
+          "risk": "Overlap with model 03's maintenance cycle",
+          "impact": "low",
+          "probability": "medium",
+          "effort_multiplier": 1.0
+        }
+      ],
+      "historical_analogies": [],
+      "confidence_level": 68,
+      "rationale": "Three children at the same rate as T04; the change and compliance skills are well documented.",
+      "estimation_notes": [
+        "No recorded actual effort from earlier projects; estimate made without historical data",
+        "Risk is reflected in the pessimistic point, so no separate multiplier is applied"
+      ]
+    },
+    {
+      "task_id": "T06",
+      "title": "Model the Design and Visualization Child",
+      "category": "development",
+      "pert_estimate": {
+        "optimistic_days": 4,
+        "most_likely_days": 6,
+        "pessimistic_days": 10,
+        "expected_days": 6.33,
+        "variance": 1.0
+      },
+      "risk_adjusted_days": 6.33,
+      "risk_multiplier": 1.0,
+      "complexity_factors": {
+        "technical_complexity": 3,
+        "business_logic_complexity": 4,
+        "integration_complexity": 3,
+        "uncertainty_factor": 4,
+        "total_story_points": 3.5
+      },
+      "risk_factors": [
+        {
+          "risk": "Branch needs more children than expected",
+          "impact": "high",
+          "probability": "medium",
+          "effort_multiplier": 1.0
+        },
+        {
+          "risk": "Model 02 content does not map cleanly",
+          "impact": "medium",
+          "probability": "medium",
+          "effort_multiplier": 1.0
+        }
+      ],
+      "historical_analogies": [],
+      "confidence_level": 60,
+      "rationale": "Fifteen skills, the UI prototyping content folded in from model 02, and likely its own children (each a full folder). The largest and least certain task.",
+      "estimation_notes": [
+        "No recorded actual effort from earlier projects; estimate made without historical data",
+        "Risk is reflected in the pessimistic point, so no separate multiplier is applied"
+      ]
+    },
+    {
+      "task_id": "T07",
+      "title": "Turn Model 02 into a Pointer",
+      "category": "integration",
+      "pert_estimate": {
+        "optimistic_days": 0.75,
+        "most_likely_days": 1,
+        "pessimistic_days": 2,
+        "expected_days": 1.12,
+        "variance": 0.043
+      },
+      "risk_adjusted_days": 1.12,
+      "risk_multiplier": 1.0,
+      "complexity_factors": {
+        "technical_complexity": 2,
+        "business_logic_complexity": 1,
+        "integration_complexity": 3,
+        "uncertainty_factor": 3,
+        "total_story_points": 2.25
+      },
+      "risk_factors": [
+        {
+          "risk": "A skill rejects a pointer-only model folder",
+          "impact": "high",
+          "probability": "low",
+          "effort_multiplier": 1.0
+        }
+      ],
+      "historical_analogies": [],
+      "confidence_level": 70,
+      "rationale": "Small content change; the effort is in checking that the skills accept a pointer folder and fixing links.",
+      "estimation_notes": [
+        "No recorded actual effort from earlier projects; estimate made without historical data",
+        "Risk is reflected in the pessimistic point, so no separate multiplier is applied"
+      ]
+    },
+    {
+      "task_id": "T08",
+      "title": "Model 03 as Org Model Maintenance and Viewing",
+      "category": "development",
+      "pert_estimate": {
+        "optimistic_days": 1.5,
+        "most_likely_days": 2.5,
+        "pessimistic_days": 4.5,
+        "expected_days": 2.67,
+        "variance": 0.25
+      },
+      "risk_adjusted_days": 2.67,
+      "risk_multiplier": 1.0,
+      "complexity_factors": {
+        "technical_complexity": 2,
+        "business_logic_complexity": 3,
+        "integration_complexity": 2,
+        "uncertainty_factor": 3,
+        "total_story_points": 2.5
+      },
+      "risk_factors": [
+        {
+          "risk": "Old name appears in many project records",
+          "impact": "low",
+          "probability": "medium",
+          "effort_multiplier": 1.0
+        }
+      ],
+      "historical_analogies": [],
+      "confidence_level": 72,
+      "rationale": "One level, a cycle that is already documented in the org-model-map guide and the skills; plus renaming links.",
+      "estimation_notes": [
+        "No recorded actual effort from earlier projects; estimate made without historical data",
+        "Risk is reflected in the pessimistic point, so no separate multiplier is applied"
+      ]
+    },
+    {
+      "task_id": "T09",
+      "title": "Validate the Whole Model Tree",
+      "category": "testing",
+      "pert_estimate": {
+        "optimistic_days": 2,
+        "most_likely_days": 2.5,
+        "pessimistic_days": 5,
+        "expected_days": 2.83,
+        "variance": 0.25
+      },
+      "risk_adjusted_days": 2.83,
+      "risk_multiplier": 1.0,
+      "complexity_factors": {
+        "technical_complexity": 3,
+        "business_logic_complexity": 2,
+        "integration_complexity": 3,
+        "uncertainty_factor": 4,
+        "total_story_points": 3.0
+      },
+      "risk_factors": [
+        {
+          "risk": "Many findings across the new folders",
+          "impact": "medium",
+          "probability": "medium",
+          "effort_multiplier": 1.0
+        }
+      ],
+      "historical_analogies": [],
+      "confidence_level": 62,
+      "rationale": "Running five checks is quick; fixing what they find across about 15 folders is the uncertain part.",
+      "estimation_notes": [
+        "No recorded actual effort from earlier projects; estimate made without historical data",
+        "Risk is reflected in the pessimistic point, so no separate multiplier is applied"
+      ]
+    },
+    {
+      "task_id": "T10",
+      "title": "Owner Walkthrough and Close",
+      "category": "testing",
+      "pert_estimate": {
+        "optimistic_days": 0.75,
+        "most_likely_days": 1,
+        "pessimistic_days": 2,
+        "expected_days": 1.12,
+        "variance": 0.043
+      },
+      "risk_adjusted_days": 1.12,
+      "risk_multiplier": 1.0,
+      "complexity_factors": {
+        "technical_complexity": 1,
+        "business_logic_complexity": 2,
+        "integration_complexity": 1,
+        "uncertainty_factor": 3,
+        "total_story_points": 1.75
+      },
+      "risk_factors": [
+        {
+          "risk": "The walkthrough asks for structural changes",
+          "impact": "high",
+          "probability": "low",
+          "effort_multiplier": 1.0
+        }
+      ],
+      "historical_analogies": [],
+      "confidence_level": 75,
+      "rationale": "One walkthrough session, small follow-up changes and a short summary.",
+      "estimation_notes": [
+        "No recorded actual effort from earlier projects; estimate made without historical data",
+        "Risk is reflected in the pessimistic point, so no separate multiplier is applied"
+      ]
+    }
+  ],
+  "summary_statistics": {
+    "total_tasks": 10,
+    "tasks_by_category": {
+      "research": {
+        "count": 1,
+        "total_effort": 1.67
+      },
+      "design": {
+        "count": 1,
+        "total_effort": 2.25
+      },
+      "development": {
+        "count": 5,
+        "total_effort": 20.83
+      },
+      "integration": {
+        "count": 1,
+        "total_effort": 1.12
+      },
+      "testing": {
+        "count": 2,
+        "total_effort": 3.95
+      }
+    },
+    "critical_path": [
+      "T01",
+      "T02",
+      "T03",
+      "T06",
+      "T07",
+      "T09",
+      "T10"
+    ],
+    "critical_path_effort": 18.15,
+    "critical_path_sd": 1.37,
+    "parallel_work_potential": 11.67
+  }
+}
