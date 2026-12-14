@@ -7,7 +7,7 @@ Improve the organization's own process models in `OrgDocument/orgModel`. They ar
 
 **Archetype**: flat  
 **Collaboration Mode**: Solo  
-**Status**: In Progress — all 10 tasks done; owner signed off 2026-12-14  
+**Status**: Complete — 2026-12-14; all 10 tasks done, owner signed off  
 **Created**: 2026-12-13  
 
 ## Structure
@@ -35,6 +35,6 @@ See [goals.md](artifacts/Analysis/goals.md): 8 success criteria (SC-001 to SC-00
 See [project-plan.md](project-plan.md): started 2026-12-13, one person full time; M1 2026-12-17, M6 2027-01-22, finish 2027-01-28 with buffer (holidays not deducted).
 
 ---
-**Project Status**: In Progress  
+**Project Status**: Complete  
 **Last Updated**: 2026-12-13  
-**Next Steps**: owner decides whether to mark the project Complete
+**Next Steps**: none in PRJ-10; follow-ups for a later iteration are listed in the [validation report](artifacts/Testing/validation-report.md#known-gaps-recorded-for-later)
