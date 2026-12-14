@@ -7,7 +7,7 @@ Build standalone software that creates and displays network diagram graphs (node
 
 **Archetype**: standard  
 **Collaboration Mode**: Solo  
-**Status**: In Progress — resumed 2026-12-14 after [PRJ-10](../10%20-%20Building%20Skills%20Iteration%207/main.md) improved the orgModel (all 16 tasks done, M1–M6 reached)  
+**Status**: Complete — 2026-12-14; all 16 tasks done, M1–M6 reached  
 **Created**: 2026-12-09  
 
 ## Structure
@@ -21,7 +21,7 @@ Build standalone software that creates and displays network diagram graphs (node
 - [`artifacts/Source Materials/main.md`](artifacts/Source%20Materials/main.md) — Original project documents, references, and drafts
 - [`../../orgModel/03/main.md`](../../orgModel/03/main.md) — Linked organizational process model (03 - Org Model Maintenance and Viewing; named Network Diagram Graph Process until PRJ-10, 2026-12-13)
 
-## Current Work
+## Final State
 
 **Resumed** 2026-12-14 after [PRJ-10](../10%20-%20Building%20Skills%20Iteration%207/main.md) improved the orgModel (on hold 2026-12-13 to 2026-12-14). The map was re-checked on the improved models: 15 models on 4 levels, 50 entities all with a class, 0 warnings ([validation report](artifacts/Testing/validation-report.md#re-check-on-the-improved-orgmodel-2026-12-14)). T14 completed 2026-12-14 (the owner ran the update step); T15 and T16 completed the same day after the owner reviewed the guide. M6 reached.
 
@@ -68,6 +68,6 @@ See [goals.md](artifacts/Analysis/goals.md) — 8 success criteria (SC-001 to SC
 See [project-plan.md](project-plan.md): started 2026-12-10; planned finish 2027-02-15 including buffer (one person, holidays not deducted)
 
 ---
-**Project Status**: In Progress — all 16 tasks done, M1–M6 reached  
+**Project Status**: Complete — all 16 tasks done, M1–M6 reached  
 **Last Updated**: 2026-12-13  
-**Next Steps**: owner decides whether to mark the project Complete
+**Next Steps**: none; keep the map current with the update step in the [guide](artifacts/Documentation/org-model-map-guide.md)

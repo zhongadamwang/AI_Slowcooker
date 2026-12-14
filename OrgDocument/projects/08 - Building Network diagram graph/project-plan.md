@@ -6,7 +6,7 @@
 **Project Created**: 2026-12-09  
 **Implementation Start**: 2026-12-10  
 **Target Completion**: 2027-02-15 with buffer (2027-02-09 without); 47.47 working days for one person (43.38 + 4.09 buffer), holidays not deducted  
-**Status**: In Progress — resumed 2026-12-14 (13 of 16 tasks done)
+**Status**: Complete — 2026-12-14 (all 16 tasks done)
 
 ## Executive Summary
 
@@ -125,3 +125,4 @@ Review points for the project owner: **M1** (confirm answers to OQ-2 to OQ-5), *
 - 2026-12-14: Resumed at the owner's request after PRJ-10 completed. Status On Hold → In Progress. Schedule not re-run: the pause was one working day and the remaining work is two owner checks, so the forecast (2027-02-09, 2027-02-15 with buffer) is not at risk. Map re-checked on the improved orgModel (validation report); the guide's update step now builds the page at OrgDocument/orgModel/org-model-map.html.
 - 2026-12-14: T14 completed: the owner ran the update step and found the map right; SC-008 and R-021 pass. Left: the guide review (T16), then M6.
 - 2026-12-14: Owner reviewed the guide's user section ("fine"). T15 and T16 completed; validation report final; M6 reached. All 16 tasks done; project status left for the owner to change.
+- 2026-12-14: Owner: "Mark PRJ-08 Complete". Status In Progress → Complete, ahead of the planned finish (2027-02-09; 2027-02-15 with buffer).
