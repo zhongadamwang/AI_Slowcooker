@@ -5,9 +5,9 @@
   "archetype": "standard",
   "collaboration_mode": "solo",
   "created": "2026-12-09",
-  "last_updated": "2026-12-12",
-  "status": "In Progress",
-  "version": "1.0.19",
+  "last_updated": "2026-12-13",
+  "status": "On Hold",
+  "version": "1.0.20",
   "evolution_history": [
     {
       "version": "1.0.0",
@@ -129,6 +129,12 @@
       "version": "1.0.19",
       "date": "2026-12-12",
       "change": "Resumed after a one-day pause (PRJ-09 renamed model folders to number-only; DD-013 model names from the index); T13 started",
+      "changed_by": "project-planning-tracking"
+    },
+    {
+      "version": "1.0.20",
+      "date": "2026-12-13",
+      "change": "On hold while PRJ-10 improves the real orgModel; T13 completed, T14–T16 wait on two owner checks",
       "changed_by": "project-planning-tracking"
     }
   ],

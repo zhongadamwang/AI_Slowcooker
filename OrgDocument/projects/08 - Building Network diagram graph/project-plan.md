@@ -6,7 +6,7 @@
 **Project Created**: 2026-12-09  
 **Implementation Start**: 2026-12-10  
 **Target Completion**: 2027-02-15 with buffer (2027-02-09 without); 47.47 working days for one person (43.38 + 4.09 buffer), holidays not deducted  
-**Status**: In Progress (resumed 2026-12-12 after a one-day pause; 13 of 16 tasks done)
+**Status**: On Hold since 2026-12-13, waiting for PRJ-10 to improve the orgModel (13 of 16 tasks done)
 
 ## Executive Summary
 
@@ -121,3 +121,4 @@ Review points for the project owner: **M1** (confirm answers to OQ-2 to OQ-5), *
 - 2026-12-13: T13 completed: the owner walked through the page and signed off R-017 to R-019 for the current modeling specifications. Phase 3 done.
 - 2026-12-13: T16 started: user and maintainer guide written (artifacts/Documentation/org-model-map-guide.md) and its maintainer steps followed in a fresh copy. Owner review open.
 - 2026-12-13: T15 started: validation report drafted (artifacts/Testing/validation-report.md). SC-001 to SC-007 pass; SC-008 waits for the owner's run of the update step. No failures.
+- 2026-12-13 (on hold): The owner found the real orgModel underdeveloped and put the project on hold while PRJ-10 improves it. Status In Progress → On Hold. T14–T16 still wait on the two owner checks; re-run plan-buildschedule before resuming.

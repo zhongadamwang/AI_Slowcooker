@@ -7,7 +7,7 @@ Build standalone software that creates and displays network diagram graphs (node
 
 **Archetype**: standard  
 **Collaboration Mode**: Solo  
-**Status**: In Progress — T13 in progress (12 of 16 tasks done, M1–M5 reached; resumed 2026-12-12 after a one-day pause)  
+**Status**: On Hold since 2026-12-13 — waiting for [PRJ-10](../10%20-%20Building%20Skills%20Iteration%207/main.md) to improve the orgModel (13 of 16 tasks done, M1–M5 reached)  
 **Created**: 2026-12-09  
 
 ## Structure
@@ -21,7 +21,9 @@ Build standalone software that creates and displays network diagram graphs (node
 - [`artifacts/Source Materials/main.md`](artifacts/Source%20Materials/main.md) — Original project documents, references, and drafts
 - [`../../orgModel/03/main.md`](../../orgModel/03/main.md) — Linked organizational process model (03 - Network Diagram Graph Process)
 
-## Current Work (resumed 2026-12-12)
+## Current Work (on hold since 2026-12-13)
+
+**On hold** 2026-12-13: the owner found the real orgModel underdeveloped and started [PRJ-10](../10%20-%20Building%20Skills%20Iteration%207/main.md) to improve it. T14, T15 and T16 stay in progress, each waiting on the two owner checks below.
 
 **Paused** 2026-12-11 to 2026-12-12 while PRJ-09 renamed model folders to number-only (model names now come from the hierarchy index, DD-013).
 
@@ -65,6 +67,6 @@ See [goals.md](artifacts/Analysis/goals.md) — 8 success criteria (SC-001 to SC
 See [project-plan.md](project-plan.md): started 2026-12-10; planned finish 2027-02-15 including buffer (one person, holidays not deducted)
 
 ---
-**Project Status**: In Progress — T14, T15 and T16 in progress (13 of 16 tasks done, M1–M5 reached)  
+**Project Status**: On Hold — waiting for PRJ-10; T14, T15 and T16 in progress (13 of 16 tasks done, M1–M5 reached)  
 **Last Updated**: 2026-12-13  
-**Next Steps**: owner runs the update step once (T14) and reviews the guide (T16); record both in the validation report (T15), then M6
+**Next Steps**: when resumed, owner runs the update step once (T14) and reviews the guide (T16); record both in the validation report (T15), then M6
