@@ -1,158 +1,66 @@
 <!-- Identifier: P-01 -->
 
-# Skill Development Process Flow
+# 01 - EDPS Skill Development Process — Process Flow
+
+**Hierarchy Level**: 0
 
 ```mermaid
 flowchart TD
-    A[Skills Gap Analysis] --> B[Define Learning Objectives]
-    B --> C[Create Learning Path]
-    C --> D[Assign Learning Resources]
-    D --> E[Execute Learning Activities]
-    E --> F[Apply Skills in Practice]
-    F --> G[Assess Skill Acquisition]
-    G --> H{Skills Validated?}
-    H -->|Yes| I[Update Skill Profile]
-    H -->|No| J[Identify Improvement Areas]
-    J --> E
-    I --> K[Share Knowledge with Team]
-    K --> L[Document Lessons Learned]
-    L --> M[End Process]
-    
-    %% Enhanced feedback loops
-    F --> N[Collect Feedback]
-    N --> O{Need Adjustment?}
-    O -->|Yes| P[Change Management Process]
-    O -->|No| G
-    
-    P --> Q[Assess Change Impact]
-    Q --> R[Update Learning Path]
-    R --> C
-    
-    %% Skill Navigator integration
-    A --> S[Skill Navigator Assessment]
-    S --> T[Intelligent Recommendations]
-    T --> B
-    
-    %% Incremental requirements integration  
-    Q --> U[Requirements Traceability]
-    U --> V[Validate Against New Requirements]
-    V --> W{Requirements Met?}
-    W -->|Yes| G
-    W -->|No| B
-
-    %% GitHub integration
-    I --> X[Sync to GitHub Issues]
-    X --> Y[github-issue-create-update]
-    Y --> Z[github-issue-sync-status]
-    Z --> I
-
-    %% Hierarchical diagram generation
-    S --> AA[Generate Hierarchical Diagrams]
-    AA --> AB[Classify Participant Stereotypes]
-    AB --> AC[Apply Boundary Validation Rules]
-    AC --> AD[Decompose Complex Processes]
-    AD --> AE[Run EDPS Compliance Check]
-    AE --> AF{Compliance Passed?}
-    AF -->|Yes| T
-    AF -->|No| AG[Remediate Compliance Issues]
-    AG --> AD
+    A[Owner requests an improvement] --> S1[1. Start the iteration project]
+    S1 --> S2[2. Process requirements]
+    S2 --> S3[3. Analyse domain concepts]
+    S3 --> S4[4. Plan the work]
+    S4 --> Q1{Plan approved?}
+    Q1 -->|No| S2
+    Q1 -->|Yes| S5[5. Build each task: design, build, check, record]
+    S5 --> Q2{All tasks done and checks pass?}
+    Q2 -->|No| S5
+    Q2 -->|Yes| S6[6. Integrate accepted changes]
+    S6 --> S7[7. Sign off and release]
+    S7 --> Q3{Owner signs off?}
+    Q3 -->|No, changes needed| S5
+    Q3 -->|Yes| S8[8. Start the next iteration]
+    S8 --> A
 ```
 
 ## Process Description
 
-### 1. Skills Gap Analysis
-- Assess current team capabilities
-- Identify required skills for evolutionary development
-- Map skill gaps and priorities
+### 1. Start the iteration project
+The Project Owner asks for an improvement. The Developer starts an iteration project; the AI Assistant recommends the skill sequence (08) and creates the project record (01).
 
-### 2. Define Learning Objectives
-- Set specific, measurable skill targets
-- Define success criteria
-- Establish timeline and milestones
+**Stages**: 01, 08. **Test case**: [tc-iteration-001](test-cases/tc-iteration-001.md)
 
-### 3. Create Learning Path
-- Design structured learning approach
-- Select appropriate learning methods
-- Sequence learning activities
+### 2. Process requirements
+The source material is turned into numbered requirements and goals (02).
 
-### 4. Assign Learning Resources
-- Identify training materials
-- Assign mentors or coaches
-- Allocate time and budget
+**Stages**: 02. **Test case**: [tc-iteration-002](test-cases/tc-iteration-002.md)
 
-### 5. Execute Learning Activities
-- Participate in training sessions
-- Complete practical exercises
-- Engage in peer learning
+### 3. Analyse domain concepts
+The concepts in the requirements are extracted and aligned with the org model (03).
 
-### 6. Apply Skills in Practice
-- Use new skills in real projects
-- Practice in safe environments
-- Document experiences
+**Stages**: 03. **Test case**: [tc-iteration-003](test-cases/tc-iteration-003.md)
 
-### 7. Assess Skill Acquisition
-- Evaluate skill demonstration
-- Collect performance feedback
-- Measure against objectives
+### 4. Plan the work
+Tasks are derived, estimated and scheduled (04); the Developer asks the Project Owner to approve the plan.
 
-### 8. Continuous Improvement
-- Adjust learning approaches based on feedback
-- Refine skill development process
-- Share learnings across organization
+**Stages**: 04. **Test case**: [tc-iteration-004](test-cases/tc-iteration-004.md)
 
-### 9. Change Management Integration
-- **Change Detection**: Monitor for requirements changes during skill development
-- **Impact Assessment**: Analyze how changes affect learning paths and skill priorities
-- **Process Adaptation**: Adjust skill development based on evolving needs
-- **Reference Updates**: Maintain consistency between skill development and organizational changes
+### 5. Build each task
+For each task: model and design (05), build or change the skill (08), check it with gates, tests and model checks (07), and record progress (01).
 
-### 10. Skill Navigator Orchestration
-- **Intelligent Workflow**: Use AI navigation to optimize skill development sequences
-- **Context Awareness**: Consider project needs and individual capabilities
-- **Automated Recommendation**: Provide personalized learning path suggestions
-- **Progress Tracking**: Monitor advancement through automated assessment integration
+**Stages**: 05, 08, 07, 01. **Test case**: [tc-iteration-005](test-cases/tc-iteration-005.md)
 
-### 11. Incremental Requirements Processing
-- **Dynamic Skill Requirements**: Identify new skill needs from updated requirements
-- **Traceability Maintenance**: Connect skill development to specific requirement sources
-- **Progressive Enhancement**: Build skills incrementally as requirements evolve
-- **Validation Cycles**: Verify skill adequacy against changing requirements
+### 6. Integrate accepted changes
+Accepted changes to processes and concepts are applied to the organization's models (06).
 
-### 12. GitHub Integration Workflow
-- **Task Synchronization**: Create and update GitHub Issues from local task markdown files using `github-issue-create-update` skill
-- **Status Synchronization**: Pull GitHub Issue state changes back to local task files using `github-issue-sync-status` skill
-- **Format Preservation**: Maintain existing local task file format and frontmatter metadata during sync
-- **Authentication**: Personal Access Token with `repo` scope for GitHub REST API v3
+**Stages**: 06. **Test case**: [tc-iteration-006](test-cases/tc-iteration-006.md)
 
-### 13. Requirements Merging
-- **Multi-Source Ingestion**: Combine multiple requirement documents using `requirements-merge` skill
-- **Conflict Resolution**: Identify and resolve redundancies and contradictions across sources
-- **Traceability Preservation**: Maintain source-requirement mapping in merged specification
-- **Stakeholder Review**: Route merged specification for stakeholder review and approval
+### 7. Sign off and release
+The Developer asks the Project Owner for sign-off; the final checks pass (07) and the release is recorded in the project record (01).
 
-### 14. Hierarchical Diagram Generation
-- **Stereotype Classification**: Classify all diagram participants as actor, boundary, control, or entity using inference rules; manual overrides take precedence; a `participant_type_summary` is generated
-- **Boundary Naming & Coloring**: Auto-derive boundary names from domain concepts (manual → domain concept → participant name → functional role → generic ordinal); optional round-robin color palette
-- **Boundary Summary Comments**: Inject structured `%% BOUNDARY SUMMARY` header into Mermaid output listing participants, decomposable controls, and external actors per boundary
-- **EDPS Boundary Validation (pre-render)**: Four rules applied before diagram output — VR-1 Single External Interface (error), VR-2 Boundary-First Reception (error), VR-3 Control-Only Decomposition (error), VR-4 Cohesive Responsibility (warning)
-- **Validation Mode**: Strict mode blocks generation on VR-1/VR-2/VR-3 errors; advisory mode (default) generates diagram with inline violation comments
-- **Multi-Level Diagrams**: Generate Level 0 (high-level) and Level N (detailed) diagrams; only `control`-type participants may produce sub-process child diagrams
+**Stages**: 07, 01. **Test case**: [tc-iteration-007](test-cases/tc-iteration-007.md)
 
-### 15. Hierarchical Process Decomposition
-- **Eligibility Validation**: Use `hierarchy-management` skill to verify only control-type participants are decomposed; non-control requests rejected with structured error
-- **Sub-Folder Generation**: Create Level N+1 folder with sanitized process name; write machine-detectable stub files for `main.md`, `process.md`, `collaboration.md`, and `domain-model.md`
-- **Documentation Automation**: Invoke `documentation-automation` to generate level-calibrated content from parent diagram context; content guard prevents silent overwrite of manually-authored stubs
-- **Cross-Reference Navigation**: Inject breadcrumb trail in child `main.md`; update Sub-Processes table in parent; regenerate `hierarchy-index.md` with BFS Mermaid and flat table
-- **Scale Management**: Monitor complexity metrics per node; emit advisory warnings at 80% of threshold and critical warnings at threshold; identify decomposition candidates among control-type participants
+### 8. Start the next iteration
+Feedback and change requests are recorded (06) and become the input to the next iteration project.
 
-### 16. EDPS Compliance Validation
-- **Group A Delegation**: Invoke `diagram-generatecollaboration --mode boundary-validation-only` for VR-1–VR-4 boundary rule evaluation; consume resulting `boundary_validation_report.json`
-- **Group B Pre-Condition Gate**: Confirm `hierarchy-validation` PASS before evaluating HR-2, HR-6; on FAIL emit BLOCKED status and stop evaluation
-- **Group C Evolutionary Principles**: Evaluate EP-1 (iterative evolution), EP-2 (artifact traceability), EP-3 (feedback loops), EP-4 (minimal disruption) using `edps-compliance` skill
-- **Compliance Scoring**: Generate scored report (0–100) with COMPLIANT / MOSTLY_COMPLIANT / NEEDS_IMPROVEMENT / NON_COMPLIANT classification, trend delta, and prioritized remediation guidance
-- **Remediation Loop**: Address compliance violations and re-run decomposition if hierarchy structural issues are identified
-
-### 17. Project Documentation Management
-- **Structure Initialization**: Use `project-document-management` skill to initialize consistent documentation folder trees
-- **Milestone Tracking**: Apply `project-planning-tracking` skill to plan phases and track progress
-- **Status Reporting**: Generate executive dashboards and stakeholder reports with `project-status-reporting` skill
+**Stages**: 06. **Test case**: [tc-iteration-008](test-cases/tc-iteration-008.md)

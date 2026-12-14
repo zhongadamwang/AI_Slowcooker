@@ -3,4 +3,5 @@
 ## Purpose
 Numbered change documents recording scope or requirement changes for this project.
 
-No content has been added yet.
+## Contents
+- [`2026-12-13-SKILL-CHG-001-map-tests-tied-to-old-model-01.md`](2026-12-13-SKILL-CHG-001-map-tests-tied-to-old-model-01.md) — Map tests that break on the rebuilt model 01 (Implemented, option A)

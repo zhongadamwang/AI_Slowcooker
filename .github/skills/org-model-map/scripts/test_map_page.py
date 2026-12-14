@@ -117,13 +117,15 @@ class RealSceneTest(SceneChecks, unittest.TestCase):
                 self.check_level(doc, level, scene)
         # Find the process through the index, not by folder name (folders are renamed to numbers).
         index = json.loads((org / "hierarchy-index.json").read_text(encoding="utf-8"))
-        meta_path = next(p["metadata"] for p in index["processes"] if p["name"] == "Skill Development Process")
+        # Process 01 by folder, and its id from its metadata, so a rename of the model does not break the test.
+        meta_path = next(p["metadata"] for p in index["processes"] if p["folder"] == "01")
         meta = json.loads((org / meta_path).read_text(encoding="utf-8"))
+        pid = meta["root_process"]["id"]
         types = {n["type"] for n in meta["nodes"].values()}
         self.assertTrue({"actor", "boundary", "control", "entity"} <= types)
         drawn = {e["id"] for s in all_scenes.values() for e in s["entities"]}
-        entity_nodes = {f"skill-development-process/{k}" for k, n in meta["nodes"].items() if n["type"] == "entity"}
-        others = {f"skill-development-process/{k}" for k, n in meta["nodes"].items() if n["type"] != "entity"}
+        entity_nodes = {f"{pid}/{k}" for k, n in meta["nodes"].items() if n["type"] == "entity"}
+        others = {f"{pid}/{k}" for k, n in meta["nodes"].items() if n["type"] != "entity"}
         self.assertEqual(drawn & (entity_nodes | others), entity_nodes)
 
 
@@ -545,9 +547,12 @@ class UpdateStepTest(unittest.TestCase):
             shutil.copytree(REPO_ROOT / "OrgDocument/orgModel", orgmodel)
             collab = orgmodel / "01" / "collaboration.md"
             text = collab.read_text(encoding="utf-8")
-            anchor = '    participant HR@{ "type": "entity", "label": "HR / Learning Dept" }\n'
-            self.assertIn(anchor, text)
-            collab.write_text(text.replace(anchor, anchor + '    participant Ledger@{ "type": "entity", '
+            # after the first entity participant in model 01's diagram, whatever it is called
+            match = re.search(r'^ *participant \w+@\{ *"type": *"entity".*\n', text, re.M)
+            self.assertIsNotNone(match)
+            anchor = match.group(0)
+            indent = anchor[:len(anchor) - len(anchor.lstrip())]
+            collab.write_text(text.replace(anchor, anchor + indent + 'participant Ledger@{ "type": "entity", '
                                            '"label": "Skill Ledger" }\n', 1), encoding="utf-8")
             page = Path(tmp) / "out" / "org-model-map.html"
 

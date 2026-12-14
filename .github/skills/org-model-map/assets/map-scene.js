@@ -112,7 +112,9 @@
             // a labelled icon sits a little above the middle of its cell so that its name, drawn
             // underneath, stays inside the cell and off the boundary's bottom edge
             const r = big ? Math.max(5, Math.min(cw * 0.36, ch * 0.36, ch / 2 - 19)) : Math.max(3, Math.min(cw, ch) * 0.3);
-            const sy = big ? y - Math.min(7, Math.max(0, ch / 2 - r - 19)) : y;
+            // in a short cell (a box holding many items) the minimum radius leaves no room, so the
+            // icon moves up until its name ends inside the cell (SKILL-CHG-001)
+            const sy = big ? Math.min(y - Math.min(7, Math.max(0, ch / 2 - r - 19)), y + ch / 2 - r - 15.5) : y;
             const sm = ix.M.get(it.id);
             scene.submodels.push({ model: it.id, name: sm.name, level: sm.level, parent: b.model, x, y: sy, r, labelled: big, cw });
             if (!focus || b.model === focus) modelAt.set(it.id, { x, y: sy });
