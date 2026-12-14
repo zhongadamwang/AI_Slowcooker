@@ -1,0 +1,536 @@
+{
+  "project_id": "PRJ-10",
+  "generated_at": "2026-12-13T16:00:00Z",
+  "total_requirements": 46,
+  "requirements": [
+    {
+      "id": "R-001",
+      "source_file": "well-developed-orgmodel.md",
+      "location_hint": "1. What the orgModel Is For, para 1",
+      "section": "1. What the orgModel Is For",
+      "text": "The orgModel shall describe how the organization actually works: how people and AI agent skills take a project from a request to a released result, and how the skills themselves are built and improved.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.85
+    },
+    {
+      "id": "R-002",
+      "source_file": "well-developed-orgmodel.md",
+      "location_hint": "1. What the orgModel Is For, list item 1",
+      "section": "1. What the orgModel Is For",
+      "text": "A newcomer shall be able to understand the organization from the orgModel.",
+      "tags": [
+        "nonfunctional"
+      ],
+      "confidence": 0.6
+    },
+    {
+      "id": "R-003",
+      "source_file": "well-developed-orgmodel.md",
+      "location_hint": "1. What the orgModel Is For, list item 2",
+      "section": "1. What the orgModel Is For",
+      "text": "The skills shall be able to read the orgModel with no placeholder content left in it.",
+      "tags": [
+        "nonfunctional"
+      ],
+      "confidence": 0.8
+    },
+    {
+      "id": "R-004",
+      "source_file": "well-developed-orgmodel.md",
+      "location_hint": "1. What the orgModel Is For, list item 2",
+      "section": "1. What the orgModel Is For",
+      "text": "The skills shall be able to read the orgModel with no broken structure.",
+      "tags": [
+        "nonfunctional"
+      ],
+      "confidence": 0.8
+    },
+    {
+      "id": "R-005",
+      "source_file": "well-developed-orgmodel.md",
+      "location_hint": "1. What the orgModel Is For, list item 3",
+      "section": "1. What the orgModel Is For",
+      "text": "The org model map shall show the orgModel in a useful way.",
+      "tags": [
+        "nonfunctional"
+      ],
+      "confidence": 0.6
+    },
+    {
+      "id": "R-006",
+      "source_file": "well-developed-orgmodel.md",
+      "location_hint": "2. Which Processes Should Exist, Proposed process set, intro",
+      "section": "2. Which Processes Should Exist",
+      "text": "The existing model folder numbers 01, 02 and 03 shall be kept, because projects and links point at them.",
+      "tags": [
+        "constraint"
+      ],
+      "confidence": 0.9
+    },
+    {
+      "id": "R-007",
+      "source_file": "well-developed-orgmodel.md",
+      "location_hint": "2. Which Processes Should Exist, Proposed process set, row 01",
+      "section": "2. Which Processes Should Exist",
+      "text": "Model 01 shall be the EDPS Skill Development Process: how the organization builds, tests and releases its AI agent skills through iteration projects.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.9
+    },
+    {
+      "id": "R-008",
+      "source_file": "well-developed-orgmodel.md",
+      "location_hint": "Decisions, D-1, row D-1; section 2 row 01",
+      "section": "Decisions, D-1",
+      "text": "The people-training content (learning paths, mentoring, assessments, Team Member, Mentor, HR / Learning Dept) shall be removed from model 01.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.9
+    },
+    {
+      "id": "R-009",
+      "source_file": "well-developed-orgmodel.md",
+      "location_hint": "Decisions, D-1, row D-1",
+      "section": "Decisions, D-1",
+      "text": "A people-training model (a new top-level model 04) is created only if the organization later finds it really trains people this way; it is not part of this work unless that is established.",
+      "tags": [
+        "out-of-scope"
+      ],
+      "confidence": 0.7
+    },
+    {
+      "id": "R-010",
+      "source_file": "well-developed-orgmodel.md",
+      "location_hint": "Decisions, D-2, row D-2",
+      "section": "Decisions, D-2",
+      "text": "UI prototype skill development shall be modeled as part of model 01's Design and Visualization child instead of as its own process.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.9
+    },
+    {
+      "id": "R-011",
+      "source_file": "well-developed-orgmodel.md",
+      "location_hint": "Decisions, D-2, row D-2",
+      "section": "Decisions, D-2",
+      "text": "Model 02 shall be left as a short pointer to the Design and Visualization child of model 01 for its process, collaboration and test cases, until the links to model 02 are updated; its domain-model.md and vocabulary.md stay as the home of the UI model classes (DD-001).",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.85,
+      "revision_note": "2026-12-13: clarified by DD-001 (owner decision on finding F-1)"
+    },
+    {
+      "id": "R-012",
+      "source_file": "well-developed-orgmodel.md",
+      "location_hint": "Decisions, D-3, row D-3; section 2 row 03",
+      "section": "Decisions, D-3",
+      "text": "Model 03 shall be renamed from \"Network Diagram Graph Process\" to \"Org Model Maintenance and Viewing\".",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.9
+    },
+    {
+      "id": "R-013",
+      "source_file": "well-developed-orgmodel.md",
+      "location_hint": "Decisions, D-3, row D-3; section 2 row 03",
+      "section": "Decisions, D-3",
+      "text": "Model 03 shall model the update-then-map cycle: how the orgModel is updated after a project, how its hierarchy metadata is refreshed, and how it is viewed in the org model map.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.9
+    },
+    {
+      "id": "R-014",
+      "source_file": "well-developed-orgmodel.md",
+      "location_hint": "D-4 Applied, child table",
+      "section": "D-4 Applied",
+      "text": "Model 01 shall have eight child models: Project Initialization and Tracking; Requirements Processing; Domain Analysis; Planning; Design and Visualization; Process, Change and Model Integration; Compliance and Validation; Orchestration and Meta.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.9
+    },
+    {
+      "id": "R-015",
+      "source_file": "well-developed-orgmodel.md",
+      "location_hint": "3. How Deep Each Process Should Go, bullet 1",
+      "section": "3. How Deep Each Process Should Go",
+      "text": "Each child of model 01 shall be a control participant in model 01's top collaboration diagram and shall be decomposed with hierarchy-management.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.9
+    },
+    {
+      "id": "R-016",
+      "source_file": "well-developed-orgmodel.md",
+      "location_hint": "3. How Deep Each Process Should Go, bullet 2",
+      "section": "3. How Deep Each Process Should Go",
+      "text": "A child model shall get its own children only when its diagram has more than about 7 control steps, or when one of its steps is itself a multi-skill workflow.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.7
+    },
+    {
+      "id": "R-017",
+      "source_file": "well-developed-orgmodel.md",
+      "location_hint": "3. How Deep Each Process Should Go, bullet 2",
+      "section": "3. How Deep Each Process Should Go",
+      "text": "The model hierarchy shall aim at 2 to 3 levels below the root, not a fixed depth.",
+      "tags": [
+        "nonfunctional"
+      ],
+      "confidence": 0.7
+    },
+    {
+      "id": "R-018",
+      "source_file": "well-developed-orgmodel.md",
+      "location_hint": "D-4 Applied, closing paragraph",
+      "section": "D-4 Applied",
+      "text": "The Design and Visualization child of model 01 is expected to need its own children, for example modeling, use-case and UI models, and UI prototyping.",
+      "tags": [
+        "assumption"
+      ],
+      "confidence": 0.65
+    },
+    {
+      "id": "R-019",
+      "source_file": "well-developed-orgmodel.md",
+      "location_hint": "3. How Deep Each Process Should Go, bullet 3",
+      "section": "3. How Deep Each Process Should Go",
+      "text": "Every decomposed model shall have its boundary_type confirmed as software or non-software, not left as unknown.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.9
+    },
+    {
+      "id": "R-020",
+      "source_file": "well-developed-orgmodel.md",
+      "location_hint": "3. How Deep Each Process Should Go, bullet 4",
+      "section": "3. How Deep Each Process Should Go",
+      "text": "Models 02 and 03 shall have one level, with children only if the depth rule for child models calls for them.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.8
+    },
+    {
+      "id": "R-021",
+      "source_file": "well-developed-orgmodel.md",
+      "location_hint": "4. What Every Model Folder Must Contain, row main.md",
+      "section": "4. What Every Model Folder Must Contain",
+      "text": "Every model folder's main.md shall have its purpose, scope, stakeholders and requirement sources filled in, with no \"To be defined\" left.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.9
+    },
+    {
+      "id": "R-022",
+      "source_file": "well-developed-orgmodel.md",
+      "location_hint": "4. What Every Model Folder Must Contain, row main.md",
+      "section": "4. What Every Model Folder Must Contain",
+      "text": "Every model folder's main.md shall link to its sub-models.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.9
+    },
+    {
+      "id": "R-023",
+      "source_file": "well-developed-orgmodel.md",
+      "location_hint": "4. What Every Model Folder Must Contain, row process.md",
+      "section": "4. What Every Model Folder Must Contain",
+      "text": "Every model folder's process.md shall have an activity diagram of the real process steps.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.9
+    },
+    {
+      "id": "R-024",
+      "source_file": "well-developed-orgmodel.md",
+      "location_hint": "4. What Every Model Folder Must Contain, row process.md",
+      "section": "4. What Every Model Folder Must Contain",
+      "text": "Every model folder's process.md shall give a short description of each process step.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.9
+    },
+    {
+      "id": "R-025",
+      "source_file": "well-developed-orgmodel.md",
+      "location_hint": "4. What Every Model Folder Must Contain, row collaboration.md",
+      "section": "4. What Every Model Folder Must Contain",
+      "text": "Every model folder's collaboration.md shall have one main diagram.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.85
+    },
+    {
+      "id": "R-026",
+      "source_file": "well-developed-orgmodel.md",
+      "location_hint": "4. What Every Model Folder Must Contain, row collaboration.md",
+      "section": "4. What Every Model Folder Must Contain",
+      "text": "Every participant in a collaboration diagram shall be typed actor, boundary, control or entity.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.95
+    },
+    {
+      "id": "R-027",
+      "source_file": "well-developed-orgmodel.md",
+      "location_hint": "4. What Every Model Folder Must Contain, row collaboration.md",
+      "section": "4. What Every Model Folder Must Contain",
+      "text": "Each control participant shall be either decomposed, with its %% Decomposition: comment, or marked as intentionally not decomposed.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.9
+    },
+    {
+      "id": "R-028",
+      "source_file": "well-developed-orgmodel.md",
+      "location_hint": "4. What Every Model Folder Must Contain, row collaboration.md",
+      "section": "4. What Every Model Folder Must Contain",
+      "text": "Extra scenario diagrams in a collaboration.md shall use only participants from that file's main diagram.",
+      "tags": [
+        "constraint"
+      ],
+      "confidence": 0.85
+    },
+    {
+      "id": "R-029",
+      "source_file": "well-developed-orgmodel.md",
+      "location_hint": "4. What Every Model Folder Must Contain, row domain-model.md",
+      "section": "4. What Every Model Folder Must Contain",
+      "text": "Every model folder's domain-model.md shall have a class for every entity participant, named the same way as the participant (PRJ-08 DD-003).",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.95
+    },
+    {
+      "id": "R-030",
+      "source_file": "well-developed-orgmodel.md",
+      "location_hint": "4. What Every Model Folder Must Contain, row domain-model.md",
+      "section": "4. What Every Model Folder Must Contain",
+      "text": "Every domain-model class shall have its properties and relationships.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.85
+    },
+    {
+      "id": "R-031",
+      "source_file": "well-developed-orgmodel.md",
+      "location_hint": "4. What Every Model Folder Must Contain, row domain-model.md",
+      "section": "4. What Every Model Folder Must Contain",
+      "text": "Every class diagram shall include classDef styling.",
+      "tags": [
+        "constraint"
+      ],
+      "confidence": 0.9
+    },
+    {
+      "id": "R-032",
+      "source_file": "well-developed-orgmodel.md",
+      "location_hint": "4. What Every Model Folder Must Contain, row vocabulary.md",
+      "section": "4. What Every Model Folder Must Contain",
+      "text": "Every model folder's vocabulary.md shall define every participant label and class name used in that folder.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.9
+    },
+    {
+      "id": "R-033",
+      "source_file": "well-developed-orgmodel.md",
+      "location_hint": "4. What Every Model Folder Must Contain, row test-case-list.md and test-cases/",
+      "section": "4. What Every Model Folder Must Contain",
+      "text": "Every model folder shall have at least one test case for each process step, traced to the step, listed in test-case-list.md with its file in test-cases/.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.85
+    },
+    {
+      "id": "R-034",
+      "source_file": "well-developed-orgmodel.md",
+      "location_hint": "4. What Every Model Folder Must Contain, row hierarchy-metadata.json",
+      "section": "4. What Every Model Folder Must Contain",
+      "text": "Every model folder's hierarchy-metadata.json shall be refreshed after edits and show no invalid status.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.9
+    },
+    {
+      "id": "R-035",
+      "source_file": "well-developed-orgmodel.md",
+      "location_hint": "5. How We Know It Is Done, bullet 1",
+      "section": "5. How We Know It Is Done",
+      "text": "hierarchy-validation shall report no errors on the whole orgModel tree.",
+      "tags": [
+        "nonfunctional"
+      ],
+      "confidence": 0.95
+    },
+    {
+      "id": "R-036",
+      "source_file": "well-developed-orgmodel.md",
+      "location_hint": "5. How We Know It Is Done, bullet 2",
+      "section": "5. How We Know It Is Done",
+      "text": "edps-compliance shall pass on the orgModel.",
+      "tags": [
+        "nonfunctional"
+      ],
+      "confidence": 0.85
+    },
+    {
+      "id": "R-037",
+      "source_file": "well-developed-orgmodel.md",
+      "location_hint": "5. How We Know It Is Done, bullet 3",
+      "section": "5. How We Know It Is Done",
+      "text": "build_metadata.py --index shall report no invalid or old-naming models.",
+      "tags": [
+        "nonfunctional"
+      ],
+      "confidence": 0.95
+    },
+    {
+      "id": "R-038",
+      "source_file": "well-developed-orgmodel.md",
+      "location_hint": "5. How We Know It Is Done, bullet 4",
+      "section": "5. How We Know It Is Done",
+      "text": "The org model map shall build from the orgModel with no \"no class\" warnings.",
+      "tags": [
+        "nonfunctional"
+      ],
+      "confidence": 0.95
+    },
+    {
+      "id": "R-039",
+      "source_file": "well-developed-orgmodel.md",
+      "location_hint": "5. How We Know It Is Done, bullet 4",
+      "section": "5. How We Know It Is Done",
+      "text": "The org model map's model tree shall show at least 3 levels.",
+      "tags": [
+        "nonfunctional"
+      ],
+      "confidence": 0.9
+    },
+    {
+      "id": "R-040",
+      "source_file": "well-developed-orgmodel.md",
+      "location_hint": "5. How We Know It Is Done, bullet 4",
+      "section": "5. How We Know It Is Done",
+      "text": "Entities in the org model map shall be joined by relationships across models.",
+      "tags": [
+        "nonfunctional"
+      ],
+      "confidence": 0.6
+    },
+    {
+      "id": "R-041",
+      "source_file": "well-developed-orgmodel.md",
+      "location_hint": "5. How We Know It Is Done, bullet 5",
+      "section": "5. How We Know It Is Done",
+      "text": "The owner shall walk through the org model map and agree that it describes the organization.",
+      "tags": [
+        "nonfunctional"
+      ],
+      "confidence": 0.9
+    },
+    {
+      "id": "R-042",
+      "source_file": "well-developed-orgmodel.md",
+      "location_hint": "6. Out of Scope, bullet 1",
+      "section": "6. Out of Scope",
+      "text": "Changing skills is out of scope; a skill that gets in the way of good modeling is recorded with change-management and decided then.",
+      "tags": [
+        "out-of-scope"
+      ],
+      "confidence": 0.9
+    },
+    {
+      "id": "R-043",
+      "source_file": "well-developed-orgmodel.md",
+      "location_hint": "6. Out of Scope, bullet 2",
+      "section": "6. Out of Scope",
+      "text": "PRJ-08's code is out of scope.",
+      "tags": [
+        "out-of-scope"
+      ],
+      "confidence": 0.95
+    },
+    {
+      "id": "R-044",
+      "source_file": "well-developed-orgmodel.md",
+      "location_hint": "6. Out of Scope, bullet 3",
+      "section": "6. Out of Scope",
+      "text": "Models of other organizations are out of scope.",
+      "tags": [
+        "out-of-scope"
+      ],
+      "confidence": 0.95
+    },
+    {
+      "id": "R-045",
+      "source_file": "well-developed-orgmodel.md",
+      "location_hint": "6. Out of Scope, bullet 3",
+      "section": "6. Out of Scope",
+      "text": "The test models in PRJ-08's sample data are out of scope.",
+      "tags": [
+        "out-of-scope"
+      ],
+      "confidence": 0.95
+    },
+    {
+      "id": "R-046",
+      "source_file": "well-developed-orgmodel.md",
+      "location_hint": "Decisions, D-5, row D-5",
+      "section": "Decisions, D-5",
+      "text": "Model participants shall be roles, skills, and external systems modeled as boundaries; no named people.",
+      "tags": [
+        "constraint"
+      ],
+      "confidence": 0.9
+    }
+  ],
+  "glossary_suspects": [
+    "EDPS",
+    "orgModel",
+    "org model map",
+    "AI agent skill",
+    "skill catalogue",
+    "iteration project",
+    "control participant",
+    "boundary participant",
+    "boundary_type",
+    "hierarchy-management",
+    "hierarchy-validation",
+    "edps-compliance",
+    "hierarchy-metadata.json",
+    "build_metadata.py",
+    "classDef",
+    "Mermaid",
+    "DD-003 (PRJ-08)"
+  ],
+  "context_sources": [
+    "orgmodel-gaps.md (observations of the current orgModel; background, no requirements taken from it)"
+  ]
+}

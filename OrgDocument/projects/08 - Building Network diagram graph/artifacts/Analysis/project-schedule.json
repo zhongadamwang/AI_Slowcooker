@@ -1,0 +1,1076 @@
+{
+  "project_id": "PRJ-08",
+  "generated_at": "2026-12-10T00:00:00Z",
+  "schedule_version": "1.1",
+  "calendar_status": "committed: start 2026-12-10, one person; Mon-Fri working days, public holidays and leave not deducted",
+  "staffing_assumption": "One person (R1) at 100%, matching the estimation assumption; a two-person scenario is shown for comparison",
+  "project_duration": {
+    "start_date": "2026-12-10",
+    "end_date": "2027-02-15",
+    "end_date_without_buffer": "2027-02-09",
+    "total_duration_days": 47.47,
+    "working_days": 43.38,
+    "buffer_days": 4.09
+  },
+  "critical_path": {
+    "duration_days": 28.34,
+    "tasks": [
+      "T02",
+      "T03",
+      "T05",
+      "T07",
+      "T10",
+      "T11",
+      "T12",
+      "T13",
+      "T15"
+    ],
+    "slack_analysis": {
+      "total_slack": 57.83,
+      "free_slack": 28.89,
+      "critical_tasks": [
+        "T02",
+        "T03",
+        "T05",
+        "T07",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T15"
+      ]
+    },
+    "near_critical": [
+      {
+        "task_id": "T09",
+        "slack_days": 2.7
+      }
+    ],
+    "note": "Critical path from the unlimited-resource network; with one person every task is on the critical chain"
+  },
+  "resource_allocation": {
+    "total_effort_days": 43.38,
+    "peak_resource_demand": 3,
+    "resource_leveling_applied": true,
+    "team_assignments": [
+      {
+        "resource_id": "R1",
+        "resource_type": "developer",
+        "allocation_percentage": 100.0,
+        "assigned_tasks": [
+          "T01",
+          "T02",
+          "T03",
+          "T05",
+          "T04",
+          "T06",
+          "T08",
+          "T07",
+          "T10",
+          "T09",
+          "T11",
+          "T12",
+          "T13",
+          "T14",
+          "T15",
+          "T16"
+        ],
+        "workload_distribution": {
+          "peak_utilization": 100.0,
+          "average_utilization": 100.0,
+          "utilization_by_week": [
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0
+          ]
+        }
+      }
+    ]
+  },
+  "milestones": [
+    {
+      "milestone_id": "M1",
+      "name": "Open questions settled",
+      "description": "OQ-2 to OQ-5 answered and recorded in design-decisions.md; quality checks agreed",
+      "target_date": "2026-12-11",
+      "target_working_day": 1.12,
+      "target_working_day_two_people": 1.12,
+      "target_working_day_unlimited": 1.12,
+      "milestone_type": "review",
+      "tasks": [
+        "T01"
+      ],
+      "dependencies": [],
+      "deliverables": [
+        "Updated design-decisions.md",
+        "Updated requirements.md / goals.md open-question status"
+      ],
+      "success_criteria": [
+        "OQ-2 to OQ-5 answered and recorded in design-decisions.md; quality checks agreed"
+      ],
+      "stakeholders": [
+        "Project owner"
+      ],
+      "risk_assessment": {
+        "probability_on_time": null,
+        "risk_factors": [
+          "Vague quality goals stay unmeasurable"
+        ],
+        "mitigation_strategies": [
+          "Agree simple observable checks rather than numeric targets if no numbers are available"
+        ]
+      }
+    },
+    {
+      "milestone_id": "M2",
+      "name": "Metadata foundation ready",
+      "description": "Every orgModel process has a schema 1.3 hierarchy-metadata.json; related skills updated; integration-testing passes",
+      "target_date": "2026-12-29",
+      "target_working_day": 13.1,
+      "target_working_day_two_people": 10.12,
+      "target_working_day_unlimited": 9.5,
+      "milestone_type": "phase_completion",
+      "tasks": [
+        "T02",
+        "T03",
+        "T04",
+        "T05"
+      ],
+      "dependencies": [],
+      "deliverables": [
+        "hierarchy-metadata-schema.md v1.3",
+        "Updated hierarchy-management SKILL.md",
+        "Build/refresh script and tests",
+        "Updated SKILL.md files and tests for the affected skills",
+        "hierarchy-metadata.json per orgModel process",
+        "orgModel index",
+        "Entity/class mismatch report"
+      ],
+      "success_criteria": [
+        "Every orgModel process has a schema 1.3 hierarchy-metadata.json; related skills updated; integration-testing passes"
+      ],
+      "stakeholders": [
+        "Project owner",
+        "Skill maintainers"
+      ],
+      "risk_assessment": {
+        "probability_on_time": null,
+        "risk_factors": [
+          "Other skills break on new fields",
+          "Parsing Mermaid box blocks from Markdown is fragile",
+          "Changes ripple into gates and the orchestrator catalogue"
+        ],
+        "mitigation_strategies": [
+          "Keep fields optional; T04 checks every reader",
+          "Reuse diagram-generatecollaboration's box conventions and test against every existing collaboration.md",
+          "Run integration-testing after each skill change"
+        ]
+      }
+    },
+    {
+      "milestone_id": "M3",
+      "name": "Map design approved",
+      "description": "Map data format documented; mockup walked through and feedback decided",
+      "target_date": "2027-01-05",
+      "target_working_day": 18.77,
+      "target_working_day_two_people": 6.79,
+      "target_working_day_unlimited": 5.12,
+      "milestone_type": "approval",
+      "tasks": [
+        "T06",
+        "T08"
+      ],
+      "dependencies": [
+        "M1",
+        "M2"
+      ],
+      "deliverables": [
+        "Map data format specification",
+        "Interaction and visual design notes",
+        "Clickable mockup",
+        "Walkthrough feedback"
+      ],
+      "success_criteria": [
+        "Map data format documented; mockup walked through and feedback decided"
+      ],
+      "stakeholders": [
+        "Project owner"
+      ],
+      "risk_assessment": {
+        "probability_on_time": null,
+        "risk_factors": [
+          "Format couples the page to orgModel internals",
+          "Game-like visuals add complexity"
+        ],
+        "mitigation_strategies": [
+          "Keep page-facing names (model, boundary, entity) and map them in the builder",
+          "Check each effect against R-018 and R-019 during the walkthrough"
+        ]
+      }
+    },
+    {
+      "milestone_id": "M4",
+      "name": "Map data available",
+      "description": "Builder produces a valid map data file from the real orgModel",
+      "target_date": "2027-01-11",
+      "target_working_day": 22.1,
+      "target_working_day_two_people": 11.98,
+      "target_working_day_unlimited": 11.98,
+      "milestone_type": "delivery",
+      "tasks": [
+        "T07"
+      ],
+      "dependencies": [
+        "M2",
+        "M3"
+      ],
+      "deliverables": [
+        "Builder script and tests",
+        "Generated map data file"
+      ],
+      "success_criteria": [
+        "Builder produces a valid map data file from the real orgModel"
+      ],
+      "stakeholders": [
+        "Project owner"
+      ],
+      "risk_assessment": {
+        "probability_on_time": null,
+        "risk_factors": [
+          "Class-diagram parsing misses some relationship syntaxes"
+        ],
+        "mitigation_strategies": [
+          "Test against all existing domain-model.md files"
+        ]
+      }
+    },
+    {
+      "milestone_id": "M5",
+      "name": "Map explorable end to end",
+      "description": "Tree, relationship view, focus, entity properties and cross-boundary highlighting work on real data",
+      "target_date": "2027-01-28",
+      "target_working_day": 35.66,
+      "target_working_day_two_people": 23.29,
+      "target_working_day_unlimited": 23.29,
+      "milestone_type": "delivery",
+      "tasks": [
+        "T09",
+        "T10",
+        "T11",
+        "T12"
+      ],
+      "dependencies": [
+        "M3",
+        "M4"
+      ],
+      "deliverables": [
+        "Web page with hierarchy view",
+        "Relationship view",
+        "Focus and exploration behaviour",
+        "Properties panel",
+        "Cross-boundary highlighting"
+      ],
+      "success_criteria": [
+        "Tree, relationship view, focus, entity properties and cross-boundary highlighting work on real data"
+      ],
+      "stakeholders": [
+        "Project owner",
+        "Map users"
+      ],
+      "risk_assessment": {
+        "probability_on_time": null,
+        "risk_factors": [
+          "Large trees become hard to read",
+          "Dense levels clutter",
+          "Animation glitches when switching quickly"
+        ],
+        "mitigation_strategies": [
+          "Collapse levels by default beyond the first two",
+          "Apply the layout rules from T08 and test on the largest existing diagram",
+          "Cancel in-flight transitions on new selection"
+        ]
+      }
+    },
+    {
+      "milestone_id": "M6",
+      "name": "Release",
+      "description": "All success criteria SC-001 to SC-008 pass in the validation report; update step and guide delivered",
+      "target_date": "2027-02-09",
+      "target_working_day": 43.38,
+      "target_working_day_two_people": 28.34,
+      "target_working_day_unlimited": 28.34,
+      "milestone_type": "delivery",
+      "tasks": [
+        "T13",
+        "T14",
+        "T15",
+        "T16"
+      ],
+      "dependencies": [
+        "M2",
+        "M4",
+        "M5"
+      ],
+      "deliverables": [
+        "Polished page",
+        "Update script or command",
+        "Update instructions",
+        "Validation report",
+        "Guide in artifacts/Documentation"
+      ],
+      "success_criteria": [
+        "All success criteria SC-001 to SC-008 pass in the validation report; update step and guide delivered"
+      ],
+      "stakeholders": [
+        "Project owner",
+        "Map users"
+      ],
+      "risk_assessment": {
+        "probability_on_time": null,
+        "risk_factors": [
+          "Polish expands without end",
+          "Someone edits the orgModel and forgets the update",
+          "Subjective criteria are disputed"
+        ],
+        "mitigation_strategies": [
+          "Limit to the effects listed in T08",
+          "Run the update from orgmodel-update (T04) or document it in the orgModel workflow",
+          "Use the checks agreed in T01"
+        ]
+      }
+    }
+  ],
+  "schedule_tasks": [
+    {
+      "task_id": "T01",
+      "title": "Resolve Remaining Open Questions",
+      "scheduled_start": "2026-12-10",
+      "scheduled_end": "2026-12-11",
+      "scheduled_start_day": 0.0,
+      "scheduled_end_day": 1.12,
+      "duration_days": 1.12,
+      "actual_effort_days": null,
+      "dependencies": [],
+      "resource_assignments": [
+        {
+          "resource_id": "R1",
+          "allocation_percentage": 100.0,
+          "scheduled_effort_days": 1.12
+        }
+      ],
+      "schedule_flexibility": {
+        "early_start": 0.0,
+        "early_finish": 1.12,
+        "late_start": 5.86,
+        "late_finish": 6.98,
+        "total_slack_days": 5.86,
+        "free_slack_days": 0.0,
+        "is_critical": false,
+        "units": "working days from day 0, unlimited resources"
+      },
+      "two_person_schedule": {
+        "start_day": 0.0,
+        "end_day": 1.12,
+        "resource_id": "R2"
+      },
+      "milestone_deliverable": "M1"
+    },
+    {
+      "task_id": "T02",
+      "title": "Extend hierarchy-metadata.json Schema (v1.3)",
+      "scheduled_start": "2026-12-11",
+      "scheduled_end": "2026-12-14",
+      "scheduled_start_day": 1.12,
+      "scheduled_end_day": 2.12,
+      "duration_days": 1.0,
+      "actual_effort_days": null,
+      "dependencies": [],
+      "resource_assignments": [
+        {
+          "resource_id": "R1",
+          "allocation_percentage": 100.0,
+          "scheduled_effort_days": 1.0
+        }
+      ],
+      "schedule_flexibility": {
+        "early_start": 0.0,
+        "early_finish": 1.0,
+        "late_start": 0.0,
+        "late_finish": 1.0,
+        "total_slack_days": 0.0,
+        "free_slack_days": 0.0,
+        "is_critical": true,
+        "units": "working days from day 0, unlimited resources"
+      },
+      "two_person_schedule": {
+        "start_day": 0.0,
+        "end_day": 1.0,
+        "resource_id": "R1"
+      },
+      "milestone_deliverable": "M2"
+    },
+    {
+      "task_id": "T03",
+      "title": "Add Build/Refresh Operation to hierarchy-management",
+      "scheduled_start": "2026-12-14",
+      "scheduled_end": "2026-12-21",
+      "scheduled_start_day": 2.12,
+      "scheduled_end_day": 7.29,
+      "duration_days": 5.17,
+      "actual_effort_days": null,
+      "dependencies": [
+        {
+          "predecessor_id": "T02",
+          "dependency_type": "finish_to_start",
+          "lag_days": 0.0
+        }
+      ],
+      "resource_assignments": [
+        {
+          "resource_id": "R1",
+          "allocation_percentage": 100.0,
+          "scheduled_effort_days": 5.17
+        }
+      ],
+      "schedule_flexibility": {
+        "early_start": 1.0,
+        "early_finish": 6.17,
+        "late_start": 1.0,
+        "late_finish": 6.17,
+        "total_slack_days": 0.0,
+        "free_slack_days": 0.0,
+        "is_critical": true,
+        "units": "working days from day 0, unlimited resources"
+      },
+      "two_person_schedule": {
+        "start_day": 1.0,
+        "end_day": 6.17,
+        "resource_id": "R1"
+      },
+      "milestone_deliverable": "M2"
+    },
+    {
+      "task_id": "T04",
+      "title": "Update Related Skills for Schema 1.3",
+      "scheduled_start": "2026-12-23",
+      "scheduled_end": "2026-12-29",
+      "scheduled_start_day": 9.77,
+      "scheduled_end_day": 13.1,
+      "duration_days": 3.33,
+      "actual_effort_days": null,
+      "dependencies": [
+        {
+          "predecessor_id": "T03",
+          "dependency_type": "finish_to_start",
+          "lag_days": 0.0
+        }
+      ],
+      "resource_assignments": [
+        {
+          "resource_id": "R1",
+          "allocation_percentage": 100.0,
+          "scheduled_effort_days": 3.33
+        }
+      ],
+      "schedule_flexibility": {
+        "early_start": 6.17,
+        "early_finish": 9.5,
+        "late_start": 21.09,
+        "late_finish": 24.42,
+        "total_slack_days": 14.92,
+        "free_slack_days": 4.73,
+        "is_critical": false,
+        "units": "working days from day 0, unlimited resources"
+      },
+      "two_person_schedule": {
+        "start_day": 6.79,
+        "end_day": 10.12,
+        "resource_id": "R2"
+      },
+      "milestone_deliverable": "M2"
+    },
+    {
+      "task_id": "T05",
+      "title": "Generate Metadata for Existing orgModel Processes",
+      "scheduled_start": "2026-12-21",
+      "scheduled_end": "2026-12-23",
+      "scheduled_start_day": 7.29,
+      "scheduled_end_day": 9.77,
+      "duration_days": 2.48,
+      "actual_effort_days": null,
+      "dependencies": [
+        {
+          "predecessor_id": "T03",
+          "dependency_type": "finish_to_start",
+          "lag_days": 0.0
+        }
+      ],
+      "resource_assignments": [
+        {
+          "resource_id": "R1",
+          "allocation_percentage": 100.0,
+          "scheduled_effort_days": 2.48
+        }
+      ],
+      "schedule_flexibility": {
+        "early_start": 6.17,
+        "early_finish": 8.65,
+        "late_start": 6.17,
+        "late_finish": 8.65,
+        "total_slack_days": 0.0,
+        "free_slack_days": 0.0,
+        "is_critical": true,
+        "units": "working days from day 0, unlimited resources"
+      },
+      "two_person_schedule": {
+        "start_day": 6.17,
+        "end_day": 8.65,
+        "resource_id": "R1"
+      },
+      "milestone_deliverable": "M2"
+    },
+    {
+      "task_id": "T06",
+      "title": "Design the Map Data Format",
+      "scheduled_start": "2026-12-29",
+      "scheduled_end": "2026-12-30",
+      "scheduled_start_day": 13.1,
+      "scheduled_end_day": 14.77,
+      "duration_days": 1.67,
+      "actual_effort_days": null,
+      "dependencies": [
+        {
+          "predecessor_id": "T01",
+          "dependency_type": "finish_to_start",
+          "lag_days": 0.0
+        },
+        {
+          "predecessor_id": "T02",
+          "dependency_type": "finish_to_start",
+          "lag_days": 0.0
+        }
+      ],
+      "resource_assignments": [
+        {
+          "resource_id": "R1",
+          "allocation_percentage": 100.0,
+          "scheduled_effort_days": 1.67
+        }
+      ],
+      "schedule_flexibility": {
+        "early_start": 1.12,
+        "early_finish": 2.79,
+        "late_start": 6.98,
+        "late_finish": 8.65,
+        "total_slack_days": 5.86,
+        "free_slack_days": 5.86,
+        "is_critical": false,
+        "units": "working days from day 0, unlimited resources"
+      },
+      "two_person_schedule": {
+        "start_day": 1.12,
+        "end_day": 2.79,
+        "resource_id": "R2"
+      },
+      "milestone_deliverable": "M3"
+    },
+    {
+      "task_id": "T07",
+      "title": "Build the Map Data Builder",
+      "scheduled_start": "2027-01-05",
+      "scheduled_end": "2027-01-11",
+      "scheduled_start_day": 18.77,
+      "scheduled_end_day": 22.1,
+      "duration_days": 3.33,
+      "actual_effort_days": null,
+      "dependencies": [
+        {
+          "predecessor_id": "T05",
+          "dependency_type": "finish_to_start",
+          "lag_days": 0.0
+        },
+        {
+          "predecessor_id": "T06",
+          "dependency_type": "finish_to_start",
+          "lag_days": 0.0
+        }
+      ],
+      "resource_assignments": [
+        {
+          "resource_id": "R1",
+          "allocation_percentage": 100.0,
+          "scheduled_effort_days": 3.33
+        }
+      ],
+      "schedule_flexibility": {
+        "early_start": 8.65,
+        "early_finish": 11.98,
+        "late_start": 8.65,
+        "late_finish": 11.98,
+        "total_slack_days": 0.0,
+        "free_slack_days": 0.0,
+        "is_critical": true,
+        "units": "working days from day 0, unlimited resources"
+      },
+      "two_person_schedule": {
+        "start_day": 8.65,
+        "end_day": 11.98,
+        "resource_id": "R1"
+      },
+      "milestone_deliverable": "M4"
+    },
+    {
+      "task_id": "T08",
+      "title": "Design the Map Interaction and Look",
+      "scheduled_start": "2026-12-30",
+      "scheduled_end": "2027-01-05",
+      "scheduled_start_day": 14.77,
+      "scheduled_end_day": 18.77,
+      "duration_days": 4.0,
+      "actual_effort_days": null,
+      "dependencies": [
+        {
+          "predecessor_id": "T01",
+          "dependency_type": "finish_to_start",
+          "lag_days": 0.0
+        }
+      ],
+      "resource_assignments": [
+        {
+          "resource_id": "R1",
+          "allocation_percentage": 100.0,
+          "scheduled_effort_days": 4.0
+        }
+      ],
+      "schedule_flexibility": {
+        "early_start": 1.12,
+        "early_finish": 5.12,
+        "late_start": 7.98,
+        "late_finish": 11.98,
+        "total_slack_days": 6.86,
+        "free_slack_days": 6.86,
+        "is_critical": false,
+        "units": "working days from day 0, unlimited resources"
+      },
+      "two_person_schedule": {
+        "start_day": 2.79,
+        "end_day": 6.79,
+        "resource_id": "R2"
+      },
+      "milestone_deliverable": "M3"
+    },
+    {
+      "task_id": "T09",
+      "title": "Build Page Shell and Hierarchy View",
+      "scheduled_start": "2027-01-18",
+      "scheduled_end": "2027-01-20",
+      "scheduled_start_day": 27.05,
+      "scheduled_end_day": 29.3,
+      "duration_days": 2.25,
+      "actual_effort_days": null,
+      "dependencies": [
+        {
+          "predecessor_id": "T07",
+          "dependency_type": "finish_to_start",
+          "lag_days": 0.0
+        },
+        {
+          "predecessor_id": "T08",
+          "dependency_type": "finish_to_start",
+          "lag_days": 0.0
+        }
+      ],
+      "resource_assignments": [
+        {
+          "resource_id": "R1",
+          "allocation_percentage": 100.0,
+          "scheduled_effort_days": 2.25
+        }
+      ],
+      "schedule_flexibility": {
+        "early_start": 11.98,
+        "early_finish": 14.23,
+        "late_start": 14.68,
+        "late_finish": 16.93,
+        "total_slack_days": 2.7,
+        "free_slack_days": 0.0,
+        "is_critical": false,
+        "units": "working days from day 0, unlimited resources"
+      },
+      "two_person_schedule": {
+        "start_day": 11.98,
+        "end_day": 14.23,
+        "resource_id": "R2"
+      },
+      "milestone_deliverable": "M5"
+    },
+    {
+      "task_id": "T10",
+      "title": "Build the Relationship View",
+      "scheduled_start": "2027-01-11",
+      "scheduled_end": "2027-01-18",
+      "scheduled_start_day": 22.1,
+      "scheduled_end_day": 27.05,
+      "duration_days": 4.95,
+      "actual_effort_days": null,
+      "dependencies": [
+        {
+          "predecessor_id": "T07",
+          "dependency_type": "finish_to_start",
+          "lag_days": 0.0
+        },
+        {
+          "predecessor_id": "T08",
+          "dependency_type": "finish_to_start",
+          "lag_days": 0.0
+        }
+      ],
+      "resource_assignments": [
+        {
+          "resource_id": "R1",
+          "allocation_percentage": 100.0,
+          "scheduled_effort_days": 4.95
+        }
+      ],
+      "schedule_flexibility": {
+        "early_start": 11.98,
+        "early_finish": 16.93,
+        "late_start": 11.98,
+        "late_finish": 16.93,
+        "total_slack_days": 0.0,
+        "free_slack_days": 0.0,
+        "is_critical": true,
+        "units": "working days from day 0, unlimited resources"
+      },
+      "two_person_schedule": {
+        "start_day": 11.98,
+        "end_day": 16.93,
+        "resource_id": "R1"
+      },
+      "milestone_deliverable": "M5"
+    },
+    {
+      "task_id": "T11",
+      "title": "Build Focus and Exploration",
+      "scheduled_start": "2027-01-20",
+      "scheduled_end": "2027-01-26",
+      "scheduled_start_day": 29.3,
+      "scheduled_end_day": 33.41,
+      "duration_days": 4.11,
+      "actual_effort_days": null,
+      "dependencies": [
+        {
+          "predecessor_id": "T09",
+          "dependency_type": "finish_to_start",
+          "lag_days": 0.0
+        },
+        {
+          "predecessor_id": "T10",
+          "dependency_type": "finish_to_start",
+          "lag_days": 0.0
+        }
+      ],
+      "resource_assignments": [
+        {
+          "resource_id": "R1",
+          "allocation_percentage": 100.0,
+          "scheduled_effort_days": 4.11
+        }
+      ],
+      "schedule_flexibility": {
+        "early_start": 16.93,
+        "early_finish": 21.04,
+        "late_start": 16.93,
+        "late_finish": 21.04,
+        "total_slack_days": 0.0,
+        "free_slack_days": 0.0,
+        "is_critical": true,
+        "units": "working days from day 0, unlimited resources"
+      },
+      "two_person_schedule": {
+        "start_day": 16.93,
+        "end_day": 21.04,
+        "resource_id": "R1"
+      },
+      "milestone_deliverable": "M5"
+    },
+    {
+      "task_id": "T12",
+      "title": "Build Entity Properties and Cross-Boundary Highlighting",
+      "scheduled_start": "2027-01-26",
+      "scheduled_end": "2027-01-28",
+      "scheduled_start_day": 33.41,
+      "scheduled_end_day": 35.66,
+      "duration_days": 2.25,
+      "actual_effort_days": null,
+      "dependencies": [
+        {
+          "predecessor_id": "T11",
+          "dependency_type": "finish_to_start",
+          "lag_days": 0.0
+        }
+      ],
+      "resource_assignments": [
+        {
+          "resource_id": "R1",
+          "allocation_percentage": 100.0,
+          "scheduled_effort_days": 2.25
+        }
+      ],
+      "schedule_flexibility": {
+        "early_start": 21.04,
+        "early_finish": 23.29,
+        "late_start": 21.04,
+        "late_finish": 23.29,
+        "total_slack_days": 0.0,
+        "free_slack_days": 0.0,
+        "is_critical": true,
+        "units": "working days from day 0, unlimited resources"
+      },
+      "two_person_schedule": {
+        "start_day": 21.04,
+        "end_day": 23.29,
+        "resource_id": "R1"
+      },
+      "milestone_deliverable": "M5"
+    },
+    {
+      "task_id": "T13",
+      "title": "Polish the Game-like Feel and Ease of Use",
+      "scheduled_start": "2027-01-28",
+      "scheduled_end": "2027-02-02",
+      "scheduled_start_day": 35.66,
+      "scheduled_end_day": 38.46,
+      "duration_days": 2.8,
+      "actual_effort_days": null,
+      "dependencies": [
+        {
+          "predecessor_id": "T12",
+          "dependency_type": "finish_to_start",
+          "lag_days": 0.0
+        }
+      ],
+      "resource_assignments": [
+        {
+          "resource_id": "R1",
+          "allocation_percentage": 100.0,
+          "scheduled_effort_days": 2.8
+        }
+      ],
+      "schedule_flexibility": {
+        "early_start": 23.29,
+        "early_finish": 26.09,
+        "late_start": 23.29,
+        "late_finish": 26.09,
+        "total_slack_days": 0.0,
+        "free_slack_days": 0.0,
+        "is_critical": true,
+        "units": "working days from day 0, unlimited resources"
+      },
+      "two_person_schedule": {
+        "start_day": 23.29,
+        "end_day": 26.09,
+        "resource_id": "R1"
+      },
+      "milestone_deliverable": "M6"
+    },
+    {
+      "task_id": "T14",
+      "title": "Make Map Updates Routine",
+      "scheduled_start": "2027-02-02",
+      "scheduled_end": "2027-02-04",
+      "scheduled_start_day": 38.46,
+      "scheduled_end_day": 40.13,
+      "duration_days": 1.67,
+      "actual_effort_days": null,
+      "dependencies": [
+        {
+          "predecessor_id": "T04",
+          "dependency_type": "finish_to_start",
+          "lag_days": 0.0
+        },
+        {
+          "predecessor_id": "T07",
+          "dependency_type": "finish_to_start",
+          "lag_days": 0.0
+        },
+        {
+          "predecessor_id": "T09",
+          "dependency_type": "finish_to_start",
+          "lag_days": 0.0
+        }
+      ],
+      "resource_assignments": [
+        {
+          "resource_id": "R1",
+          "allocation_percentage": 100.0,
+          "scheduled_effort_days": 1.67
+        }
+      ],
+      "schedule_flexibility": {
+        "early_start": 14.23,
+        "early_finish": 15.9,
+        "late_start": 24.42,
+        "late_finish": 26.09,
+        "total_slack_days": 10.19,
+        "free_slack_days": 0.0,
+        "is_critical": false,
+        "units": "working days from day 0, unlimited resources"
+      },
+      "two_person_schedule": {
+        "start_day": 14.23,
+        "end_day": 15.9,
+        "resource_id": "R2"
+      },
+      "milestone_deliverable": "M6"
+    },
+    {
+      "task_id": "T15",
+      "title": "End-to-End Validation",
+      "scheduled_start": "2027-02-04",
+      "scheduled_end": "2027-02-08",
+      "scheduled_start_day": 40.13,
+      "scheduled_end_day": 42.38,
+      "duration_days": 2.25,
+      "actual_effort_days": null,
+      "dependencies": [
+        {
+          "predecessor_id": "T12",
+          "dependency_type": "finish_to_start",
+          "lag_days": 0.0
+        },
+        {
+          "predecessor_id": "T13",
+          "dependency_type": "finish_to_start",
+          "lag_days": 0.0
+        },
+        {
+          "predecessor_id": "T14",
+          "dependency_type": "finish_to_start",
+          "lag_days": 0.0
+        }
+      ],
+      "resource_assignments": [
+        {
+          "resource_id": "R1",
+          "allocation_percentage": 100.0,
+          "scheduled_effort_days": 2.25
+        }
+      ],
+      "schedule_flexibility": {
+        "early_start": 26.09,
+        "early_finish": 28.34,
+        "late_start": 26.09,
+        "late_finish": 28.34,
+        "total_slack_days": 0.0,
+        "free_slack_days": 0.0,
+        "is_critical": true,
+        "units": "working days from day 0, unlimited resources"
+      },
+      "two_person_schedule": {
+        "start_day": 26.09,
+        "end_day": 28.34,
+        "resource_id": "R1"
+      },
+      "milestone_deliverable": "M6"
+    },
+    {
+      "task_id": "T16",
+      "title": "Write User and Maintainer Guide",
+      "scheduled_start": "2027-02-08",
+      "scheduled_end": "2027-02-09",
+      "scheduled_start_day": 42.38,
+      "scheduled_end_day": 43.38,
+      "duration_days": 1.0,
+      "actual_effort_days": null,
+      "dependencies": [
+        {
+          "predecessor_id": "T14",
+          "dependency_type": "finish_to_start",
+          "lag_days": 0.0
+        }
+      ],
+      "resource_assignments": [
+        {
+          "resource_id": "R1",
+          "allocation_percentage": 100.0,
+          "scheduled_effort_days": 1.0
+        }
+      ],
+      "schedule_flexibility": {
+        "early_start": 15.9,
+        "early_finish": 16.9,
+        "late_start": 27.34,
+        "late_finish": 28.34,
+        "total_slack_days": 11.44,
+        "free_slack_days": 11.44,
+        "is_critical": false,
+        "units": "working days from day 0, unlimited resources"
+      },
+      "two_person_schedule": {
+        "start_day": 15.9,
+        "end_day": 16.9,
+        "resource_id": "R2"
+      },
+      "milestone_deliverable": "M6"
+    }
+  ],
+  "schedule_optimization": {
+    "optimization_applied": [
+      "resource_leveling"
+    ],
+    "baseline_duration": 28.34,
+    "optimized_duration": 43.38,
+    "time_savings": -15.04,
+    "cost_impact": "None; leveling to one person lengthens the schedule rather than adding cost",
+    "risk_impact": "Every task becomes critical for one person"
+  },
+  "what_if_scenarios": [
+    {
+      "scenario_name": "One person (baseline)",
+      "scenario_type": "resource_constrained",
+      "assumptions": [
+        "R1 at 100%"
+      ],
+      "duration_impact": 43.38,
+      "resource_impact": 1,
+      "risk_assessment": "No parallel work; any slip moves the finish"
+    },
+    {
+      "scenario_name": "Two people",
+      "scenario_type": "accelerated",
+      "assumptions": [
+        "Second person takes design or skill work in parallel"
+      ],
+      "duration_impact": 28.34,
+      "resource_impact": 2,
+      "risk_assessment": "Coordination on shared decisions (T01, T06, T08)"
+    },
+    {
+      "scenario_name": "Unlimited parallelism",
+      "scenario_type": "best_case",
+      "assumptions": [
+        "Every ready task starts at once"
+      ],
+      "duration_impact": 28.34,
+      "resource_impact": null,
+      "risk_assessment": "Lower bound set by the critical path"
+    },
+    {
+      "scenario_name": "Worst case (one person)",
+      "scenario_type": "worst_case",
+      "assumptions": [
+        "Every task at its pessimistic estimate"
+      ],
+      "duration_impact": 77.35,
+      "resource_impact": 1,
+      "risk_assessment": "Unlikely that every task hits its worst case"
+    }
+  ]
+}

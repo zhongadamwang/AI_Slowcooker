@@ -40,7 +40,7 @@ Project scope expanded to 14 skills with addition of Change Management skill tha
 - [ ] Integration testing - Additional skill to include in testing
 
 ### Affected OrgModel Components
-- [ ] [Skill Development Process](../../../../orgModel/01%20-%20Skill%20Development%20Process/main.md) - This skill automates part of the process
+- [ ] [Skill Development Process](../../../../orgModel/01/main.md) - This skill automates part of the process
 
 ### Risk Assessment
 - **Low Risk**: Additive change, doesn't modify existing scope destructively

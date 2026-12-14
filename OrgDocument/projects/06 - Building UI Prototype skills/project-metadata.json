@@ -26,6 +26,7 @@
       "changed_by": "OpenClaw assistant (manual requirements drafting)"
     }
   ],
-  "linked_orgmodel": "OrgDocument/orgModel/02 - UI Prototype Skill Development Process",
+  "linked_orgmodel": "OrgDocument/orgModel/02",
+  "linked_orgmodel_note": "Since PRJ-10 (2026-12-13), orgModel/02 keeps the UI model classes and points to orgModel/01/05/03, where the UI prototyping process is modeled.",
   "skills_used": ["project-document-management"]
 }

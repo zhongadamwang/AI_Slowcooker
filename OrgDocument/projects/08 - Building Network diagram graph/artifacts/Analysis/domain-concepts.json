@@ -1,0 +1,1116 @@
+{
+  "project_id": "PRJ-08",
+  "extraction_metadata": {
+    "generated_at": "2026-12-10T00:00:00Z",
+    "source_files": [
+      "requirements.json",
+      "goals.json"
+    ],
+    "revision_note": "2026-12-10: Boundary and Entity definitions fixed per domain-alignment CONF-001 and CONF-002; properties and relationship lines taken from the matching domain-model class; model tree from hierarchy-metadata.json and levels derived from node level (DD-004, DD-005)",
+    "total_concepts": 8,
+    "total_entities": 12,
+    "confidence_score": 0.79
+  },
+  "domain_entities": [
+    {
+      "id": "ENT-001",
+      "name": "OrgModelDocument",
+      "description": "The orgModel content the map is generated from: for each process, its hierarchy-metadata.json (the model tree, DD-004) plus the collaboration.md and domain-model.md files of each model folder.",
+      "attributes": [
+        {
+          "name": "document_id",
+          "type": "identifier",
+          "description": "Identifies the orgModel process",
+          "visibility": "public"
+        },
+        {
+          "name": "hierarchy_metadata_path",
+          "type": "string",
+          "description": "Path to the process's hierarchy-metadata.json, the source of the model tree",
+          "visibility": "public"
+        },
+        {
+          "name": "last_modified",
+          "type": "datetime",
+          "description": "last_updated value of hierarchy-metadata.json",
+          "visibility": "public"
+        }
+      ],
+      "operations": [
+        {
+          "name": "getModels",
+          "description": "List the models the document describes",
+          "parameters": [],
+          "return_type": "Model[]",
+          "visibility": "public"
+        },
+        {
+          "name": "hasChangedSince",
+          "description": "Tell whether the document changed after a given time",
+          "parameters": [
+            "timestamp"
+          ],
+          "return_type": "boolean",
+          "visibility": "public"
+        }
+      ],
+      "domain_area": "Org Model Content",
+      "source_refs": [
+        "R-001",
+        "R-020"
+      ],
+      "confidence": 0.75
+    },
+    {
+      "id": "ENT-002",
+      "name": "Model",
+      "description": "A model in the Org model hierarchy: a process root or a decomposed control participant, read from hierarchy-metadata.json (DD-004). A model can contain submodels and boundaries.",
+      "attributes": [
+        {
+          "name": "model_id",
+          "type": "identifier",
+          "description": "Unique model identifier",
+          "visibility": "public"
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "description": "Display name",
+          "visibility": "public"
+        },
+        {
+          "name": "level",
+          "type": "ModelLevel",
+          "description": "The hierarchy level the model sits on",
+          "visibility": "public"
+        },
+        {
+          "name": "parent_model",
+          "type": "Model",
+          "description": "The model this one is a submodel of; empty at the top level",
+          "visibility": "public"
+        },
+        {
+          "name": "submodels",
+          "type": "Model[]",
+          "description": "Models nested inside this one",
+          "visibility": "public"
+        }
+      ],
+      "operations": [
+        {
+          "name": "getSubmodels",
+          "description": "List nested models",
+          "parameters": [],
+          "return_type": "Model[]",
+          "visibility": "public"
+        },
+        {
+          "name": "getBoundaries",
+          "description": "List the boundaries inside this model",
+          "parameters": [],
+          "return_type": "Boundary[]",
+          "visibility": "public"
+        },
+        {
+          "name": "getRelatedModels",
+          "description": "List models related to this one (meaning of 'related' is open, OQ-3)",
+          "parameters": [],
+          "return_type": "Model[]",
+          "visibility": "public"
+        }
+      ],
+      "domain_area": "Org Model Content",
+      "source_refs": [
+        "R-001",
+        "R-002",
+        "R-004",
+        "R-009",
+        "R-010",
+        "R-016"
+      ],
+      "confidence": 0.85
+    },
+    {
+      "id": "ENT-003",
+      "name": "ModelLevel",
+      "description": "One level of the model hierarchy; groups the models at the same depth. Derived from each node's level value in hierarchy-metadata.json, not stored separately (DD-005).",
+      "attributes": [
+        {
+          "name": "level_number",
+          "type": "integer",
+          "description": "Depth in the hierarchy, 0 at the top",
+          "visibility": "public"
+        },
+        {
+          "name": "models",
+          "type": "Model[]",
+          "description": "Models on this level",
+          "visibility": "public"
+        }
+      ],
+      "operations": [
+        {
+          "name": "getModels",
+          "description": "List models on this level",
+          "parameters": [],
+          "return_type": "Model[]",
+          "visibility": "public"
+        }
+      ],
+      "domain_area": "Org Model Content",
+      "source_refs": [
+        "R-002",
+        "R-003",
+        "R-004",
+        "R-005",
+        "R-006"
+      ],
+      "confidence": 0.8
+    },
+    {
+      "id": "ENT-004",
+      "name": "Boundary",
+      "description": "A box boundary from a model's collaboration diagram (a Mermaid `box ... end` block) that groups participants under a named system boundary. On the map it contains the business entities placed inside that box. Decided 2026-12-10 (domain-alignment CONF-001).",
+      "attributes": [
+        {
+          "name": "boundary_id",
+          "type": "identifier",
+          "description": "Unique boundary identifier",
+          "visibility": "public"
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "description": "Box label from the collaboration diagram",
+          "visibility": "public"
+        },
+        {
+          "name": "model",
+          "type": "Model",
+          "description": "Model whose collaboration diagram declares the box",
+          "visibility": "public"
+        },
+        {
+          "name": "entities",
+          "type": "Entity[]",
+          "description": "Business entities (entity-type participants) inside the box",
+          "visibility": "public"
+        }
+      ],
+      "operations": [
+        {
+          "name": "containsEntity",
+          "description": "Tell whether an entity is inside this boundary",
+          "parameters": [
+            "entity"
+          ],
+          "return_type": "boolean",
+          "visibility": "public"
+        }
+      ],
+      "domain_area": "Org Model Content",
+      "source_refs": [
+        "R-003",
+        "R-011",
+        "R-014",
+        "R-015"
+      ],
+      "confidence": 0.9
+    },
+    {
+      "id": "ENT-005",
+      "name": "Entity",
+      "description": "A business entity: a collaboration-diagram participant with the `entity` participant stereotype (one of actor, boundary, control, entity), placed inside a box boundary. Actor, boundary and control participants are not entities. Decided 2026-12-10 (domain-alignment CONF-002).",
+      "attributes": [
+        {
+          "name": "entity_id",
+          "type": "identifier",
+          "description": "Unique entity identifier",
+          "visibility": "public"
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "description": "Participant name from the collaboration diagram",
+          "visibility": "public"
+        },
+        {
+          "name": "stereotype",
+          "type": "enumeration",
+          "description": "Participant stereotype; always 'entity' for a map entity",
+          "visibility": "public",
+          "values": [
+            "entity"
+          ]
+        },
+        {
+          "name": "boundary",
+          "type": "Boundary",
+          "description": "Box boundary that contains the entity",
+          "visibility": "public"
+        },
+        {
+          "name": "properties",
+          "type": "Property[]",
+          "description": "Details revealed when the entity is selected",
+          "visibility": "public"
+        }
+      ],
+      "operations": [
+        {
+          "name": "getProperties",
+          "description": "List the entity's properties",
+          "parameters": [],
+          "return_type": "Property[]",
+          "visibility": "public"
+        }
+      ],
+      "domain_area": "Org Model Content",
+      "source_refs": [
+        "R-005",
+        "R-013",
+        "R-014",
+        "R-015"
+      ],
+      "confidence": 0.9
+    },
+    {
+      "id": "ENT-006",
+      "name": "Property",
+      "description": "A named detail of a business entity, revealed when the entity is selected. Taken from the attributes of the domain-model class with the same name as the entity. Decided 2026-12-10.",
+      "attributes": [
+        {
+          "name": "name",
+          "type": "string",
+          "description": "Property name",
+          "visibility": "public"
+        },
+        {
+          "name": "value_type",
+          "type": "string",
+          "description": "Type or value of the property",
+          "visibility": "public"
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "description": "Plain-language explanation",
+          "visibility": "public"
+        }
+      ],
+      "operations": [],
+      "domain_area": "Org Model Content",
+      "source_refs": [
+        "R-013"
+      ],
+      "confidence": 0.85
+    },
+    {
+      "id": "ENT-007",
+      "name": "Relationship",
+      "description": "A link between two business entities, drawn as a relationship line. When the two entities are in different box boundaries it is a cross-boundary link. Links are taken from the domain model: the class-diagram relationships between the classes matching the two entities (not collaboration messages). Decided 2026-12-10.",
+      "attributes": [
+        {
+          "name": "relationship_id",
+          "type": "identifier",
+          "description": "Unique relationship identifier",
+          "visibility": "public"
+        },
+        {
+          "name": "source_entity",
+          "type": "Entity",
+          "description": "Entity the link starts from",
+          "visibility": "public"
+        },
+        {
+          "name": "target_entity",
+          "type": "Entity",
+          "description": "Entity the link goes to",
+          "visibility": "public"
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "description": "Description of the link",
+          "visibility": "public"
+        }
+      ],
+      "operations": [
+        {
+          "name": "isCrossBoundary",
+          "description": "True when the two entities are in different boundaries",
+          "parameters": [],
+          "return_type": "boolean",
+          "visibility": "public"
+        },
+        {
+          "name": "getContainingBoundaries",
+          "description": "Return the boundaries that contain the two linked entities",
+          "parameters": [],
+          "return_type": "Boundary[]",
+          "visibility": "public"
+        }
+      ],
+      "domain_area": "Org Model Content",
+      "source_refs": [
+        "R-006",
+        "R-012",
+        "R-014",
+        "R-015"
+      ],
+      "confidence": 0.85
+    },
+    {
+      "id": "ENT-008",
+      "name": "OrgModelMap",
+      "description": "The interactive web page that presents the Org model as a navigable visual map with two connected views.",
+      "attributes": [
+        {
+          "name": "source_document",
+          "type": "OrgModelDocument",
+          "description": "Document the map's content comes from",
+          "visibility": "public"
+        },
+        {
+          "name": "generated_at",
+          "type": "datetime",
+          "description": "When the map content was last refreshed from the document",
+          "visibility": "public"
+        }
+      ],
+      "operations": [
+        {
+          "name": "load",
+          "description": "Build the map content from the Org model document",
+          "parameters": [
+            "document"
+          ],
+          "return_type": "void",
+          "visibility": "public"
+        },
+        {
+          "name": "refresh",
+          "description": "Bring the map up to date after the document changes",
+          "parameters": [],
+          "return_type": "void",
+          "visibility": "public"
+        }
+      ],
+      "domain_area": "Map Presentation & Exploration",
+      "source_refs": [
+        "R-001",
+        "R-007",
+        "R-020",
+        "R-021"
+      ],
+      "confidence": 0.85
+    },
+    {
+      "id": "ENT-009",
+      "name": "HierarchyView",
+      "description": "The model tree that presents the models in levels, shown alongside the relationship view.",
+      "attributes": [
+        {
+          "name": "expanded_levels",
+          "type": "ModelLevel[]",
+          "description": "Levels currently expanded in the tree",
+          "visibility": "public"
+        }
+      ],
+      "operations": [
+        {
+          "name": "selectModel",
+          "description": "Select a model from the tree",
+          "parameters": [
+            "model"
+          ],
+          "return_type": "void",
+          "visibility": "public"
+        },
+        {
+          "name": "toggleLevel",
+          "description": "Expand or collapse a level",
+          "parameters": [
+            "level"
+          ],
+          "return_type": "void",
+          "visibility": "public"
+        }
+      ],
+      "domain_area": "Map Presentation & Exploration",
+      "source_refs": [
+        "R-002",
+        "R-007",
+        "R-008"
+      ],
+      "confidence": 0.85
+    },
+    {
+      "id": "ENT-010",
+      "name": "RelationshipView",
+      "description": "The companion view that shows a level's boundaries, submodels, entities and relationships as bubbles and lines.",
+      "attributes": [
+        {
+          "name": "current_level",
+          "type": "ModelLevel",
+          "description": "Level currently displayed",
+          "visibility": "public"
+        }
+      ],
+      "operations": [
+        {
+          "name": "focusModel",
+          "description": "Enlarge the selected model and shrink related models while keeping boundaries and lines visible",
+          "parameters": [
+            "model"
+          ],
+          "return_type": "void",
+          "visibility": "public"
+        },
+        {
+          "name": "showEntityProperties",
+          "description": "Reveal a selected entity's properties",
+          "parameters": [
+            "entity"
+          ],
+          "return_type": "void",
+          "visibility": "public"
+        },
+        {
+          "name": "highlightBoundaries",
+          "description": "Highlight the boundaries containing both ends of a selected cross-boundary link",
+          "parameters": [
+            "relationship"
+          ],
+          "return_type": "void",
+          "visibility": "public"
+        }
+      ],
+      "domain_area": "Map Presentation & Exploration",
+      "source_refs": [
+        "R-003",
+        "R-004",
+        "R-005",
+        "R-006",
+        "R-009",
+        "R-010",
+        "R-011",
+        "R-012",
+        "R-013",
+        "R-015"
+      ],
+      "confidence": 0.85
+    },
+    {
+      "id": "ENT-011",
+      "name": "ModelBubble",
+      "description": "The visual shape representing a model in the relationship view; it grows when the model is selected and shrinks when a related model is selected.",
+      "attributes": [
+        {
+          "name": "model",
+          "type": "Model",
+          "description": "Model the bubble represents",
+          "visibility": "public"
+        },
+        {
+          "name": "size_state",
+          "type": "enumeration",
+          "description": "Current size",
+          "visibility": "public",
+          "values": [
+            "normal",
+            "enlarged",
+            "shrunk"
+          ]
+        }
+      ],
+      "operations": [
+        {
+          "name": "enlarge",
+          "description": "Grow the bubble for the selected model",
+          "parameters": [],
+          "return_type": "void",
+          "visibility": "public"
+        },
+        {
+          "name": "shrink",
+          "description": "Shrink the bubble into the shared level",
+          "parameters": [],
+          "return_type": "void",
+          "visibility": "public"
+        }
+      ],
+      "domain_area": "Map Presentation & Exploration",
+      "source_refs": [
+        "R-009",
+        "R-010"
+      ],
+      "confidence": 0.8
+    },
+    {
+      "id": "ENT-012",
+      "name": "ExplorationState",
+      "description": "What the user currently has selected and highlighted; shared by both views so exploration can continue without starting over.",
+      "attributes": [
+        {
+          "name": "selected_model",
+          "type": "Model",
+          "description": "Model in focus",
+          "visibility": "public"
+        },
+        {
+          "name": "selected_entity",
+          "type": "Entity",
+          "description": "Entity whose properties are shown",
+          "visibility": "public"
+        },
+        {
+          "name": "selected_link",
+          "type": "Relationship",
+          "description": "Cross-boundary link selected",
+          "visibility": "public"
+        },
+        {
+          "name": "highlighted_boundaries",
+          "type": "Boundary[]",
+          "description": "Boundaries currently highlighted",
+          "visibility": "public"
+        }
+      ],
+      "operations": [
+        {
+          "name": "select",
+          "description": "Change the current selection and update highlights",
+          "parameters": [
+            "item"
+          ],
+          "return_type": "void",
+          "visibility": "public"
+        },
+        {
+          "name": "clear",
+          "description": "Clear the selection",
+          "parameters": [],
+          "return_type": "void",
+          "visibility": "public"
+        }
+      ],
+      "domain_area": "Map Presentation & Exploration",
+      "source_refs": [
+        "R-008",
+        "R-013",
+        "R-015",
+        "R-016"
+      ],
+      "confidence": 0.6
+    }
+  ],
+  "business_concepts": [
+    {
+      "id": "CON-001",
+      "name": "Model Hierarchy",
+      "definition": "The arrangement of models into levels, with submodels nested inside parent models.",
+      "synonyms": [
+        "model tree",
+        "levels"
+      ],
+      "domain_area": "Org Model Content",
+      "source_refs": [
+        "R-002",
+        "R-004"
+      ],
+      "confidence": 0.85
+    },
+    {
+      "id": "CON-002",
+      "name": "Collaboration Diagram",
+      "definition": "The diagram in the Org model document that shows boundaries, participants and their interactions; one of the two sources the map visualizes.",
+      "synonyms": [],
+      "domain_area": "Org Model Content",
+      "source_refs": [
+        "R-001"
+      ],
+      "confidence": 0.7
+    },
+    {
+      "id": "CON-003",
+      "name": "Cross-Boundary Link",
+      "definition": "A relationship between two business entities that sit in different box boundaries; selecting it highlights both boxes.",
+      "synonyms": [
+        "cross-boundary relationship"
+      ],
+      "domain_area": "Org Model Content",
+      "source_refs": [
+        "R-014",
+        "R-015"
+      ],
+      "confidence": 0.9
+    },
+    {
+      "id": "CON-004",
+      "name": "Progressive Exploration",
+      "definition": "Moving step by step from model to entity to property and across links, then on to another model.",
+      "synonyms": [
+        "drill-down"
+      ],
+      "domain_area": "Map Presentation & Exploration",
+      "source_refs": [
+        "R-009",
+        "R-013",
+        "R-015",
+        "R-016"
+      ],
+      "confidence": 0.85
+    },
+    {
+      "id": "CON-005",
+      "name": "Focus and Context",
+      "definition": "Enlarging what is selected while related items shrink but boundaries and relationship lines stay visible.",
+      "synonyms": [
+        "focus+context"
+      ],
+      "domain_area": "Map Presentation & Exploration",
+      "source_refs": [
+        "R-009",
+        "R-010",
+        "R-011",
+        "R-012"
+      ],
+      "confidence": 0.8
+    },
+    {
+      "id": "CON-006",
+      "name": "Game-like Interaction",
+      "definition": "An active, engaging feel to the interaction that remains easy to operate.",
+      "synonyms": [
+        "engaging",
+        "playful"
+      ],
+      "domain_area": "Map Presentation & Exploration",
+      "source_refs": [
+        "R-017",
+        "R-018"
+      ],
+      "confidence": 0.6
+    },
+    {
+      "id": "CON-007",
+      "name": "Low Technical Complexity",
+      "definition": "Showing model structure and relationships clearly without unnecessary technical detail.",
+      "synonyms": [
+        "not technically heavy"
+      ],
+      "domain_area": "Map Presentation & Exploration",
+      "source_refs": [
+        "R-019"
+      ],
+      "confidence": 0.6
+    },
+    {
+      "id": "CON-008",
+      "name": "Map Update",
+      "definition": "Bringing the web page up to date when the Org model document changes; the mechanism is not yet defined.",
+      "synonyms": [
+        "content synchronization",
+        "refresh"
+      ],
+      "domain_area": "Map Maintenance",
+      "source_refs": [
+        "R-020"
+      ],
+      "confidence": 0.6
+    }
+  ],
+  "terminology": [
+    {
+      "term": "Org model",
+      "definition": "The organization's set of process and domain models",
+      "context": "Subject matter of the map",
+      "domain_area": "Org Model Content",
+      "source_refs": [
+        "R-001"
+      ]
+    },
+    {
+      "term": "Org model document",
+      "definition": "The source document containing the models' hierarchy and collaboration diagrams",
+      "context": "Input the map is built from",
+      "domain_area": "Org Model Content",
+      "source_refs": [
+        "R-001",
+        "R-020"
+      ]
+    },
+    {
+      "term": "Org Model Map",
+      "definition": "The interactive web page that visualizes the Org model",
+      "context": "The product being built",
+      "domain_area": "Map Presentation & Exploration",
+      "source_refs": [
+        "R-001",
+        "R-021"
+      ]
+    },
+    {
+      "term": "Model",
+      "definition": "One node in the model hierarchy",
+      "context": "Selectable as a bubble or in the tree",
+      "domain_area": "Org Model Content",
+      "source_refs": [
+        "R-002",
+        "R-009"
+      ]
+    },
+    {
+      "term": "Submodel",
+      "definition": "A model nested inside another model",
+      "context": "Shown in the relationship view",
+      "domain_area": "Org Model Content",
+      "source_refs": [
+        "R-004"
+      ]
+    },
+    {
+      "term": "Model level",
+      "definition": "One depth of the model hierarchy",
+      "context": "Rows of the tree; the shared level related models shrink into",
+      "domain_area": "Org Model Content",
+      "source_refs": [
+        "R-002",
+        "R-010"
+      ]
+    },
+    {
+      "term": "Boundary",
+      "definition": "A box boundary (Mermaid box ... end block) in a collaboration diagram",
+      "context": "Stays visible; highlighted for cross-boundary links",
+      "domain_area": "Org Model Content",
+      "source_refs": [
+        "R-003",
+        "R-011",
+        "R-015"
+      ]
+    },
+    {
+      "term": "Entity",
+      "definition": "A business entity: a participant with the entity stereotype",
+      "context": "Shown inside its box boundary; selecting it reveals its properties",
+      "domain_area": "Org Model Content",
+      "source_refs": [
+        "R-005",
+        "R-013"
+      ]
+    },
+    {
+      "term": "Property",
+      "definition": "A detail of a business entity: an attribute of the matching domain-model class",
+      "context": "Revealed on entity selection",
+      "domain_area": "Org Model Content",
+      "source_refs": [
+        "R-013"
+      ]
+    },
+    {
+      "term": "Relationship line",
+      "definition": "The drawn line for a relationship between entities",
+      "context": "Stays visible during focus",
+      "domain_area": "Map Presentation & Exploration",
+      "source_refs": [
+        "R-006",
+        "R-012"
+      ]
+    },
+    {
+      "term": "Cross-boundary link",
+      "definition": "A relationship between business entities in different box boundaries",
+      "context": "Selecting it highlights both boundaries",
+      "domain_area": "Org Model Content",
+      "source_refs": [
+        "R-014",
+        "R-015"
+      ]
+    },
+    {
+      "term": "Hierarchy view",
+      "definition": "The model tree showing models in levels",
+      "context": "One of the two views",
+      "domain_area": "Map Presentation & Exploration",
+      "source_refs": [
+        "R-002"
+      ]
+    },
+    {
+      "term": "Relationship view",
+      "definition": "The view showing boundaries, submodels, entities and relationships",
+      "context": "One of the two views",
+      "domain_area": "Map Presentation & Exploration",
+      "source_refs": [
+        "R-003"
+      ]
+    },
+    {
+      "term": "Bubble",
+      "definition": "The shape representing a model in the relationship view",
+      "context": "Enlarges on selection, shrinks when another model is selected",
+      "domain_area": "Map Presentation & Exploration",
+      "source_refs": [
+        "R-009",
+        "R-010"
+      ]
+    },
+    {
+      "term": "Model landscape",
+      "definition": "The whole set of models and their relationships",
+      "context": "What both views navigate",
+      "domain_area": "Map Presentation & Exploration",
+      "source_refs": [
+        "R-008"
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "id": "REL-001",
+      "type": "composition",
+      "source_entity": "OrgModelDocument",
+      "target_entity": "Model",
+      "description": "The document describes the models",
+      "cardinality": "one-to-many",
+      "source_refs": [
+        "R-001"
+      ]
+    },
+    {
+      "id": "REL-002",
+      "type": "composition",
+      "source_entity": "Model",
+      "target_entity": "Model",
+      "description": "A model contains submodels",
+      "cardinality": "one-to-many",
+      "source_refs": [
+        "R-004"
+      ]
+    },
+    {
+      "id": "REL-003",
+      "type": "aggregation",
+      "source_entity": "ModelLevel",
+      "target_entity": "Model",
+      "description": "A level groups the models at the same depth",
+      "cardinality": "one-to-many",
+      "source_refs": [
+        "R-002"
+      ]
+    },
+    {
+      "id": "REL-004",
+      "type": "composition",
+      "source_entity": "Model",
+      "target_entity": "Boundary",
+      "description": "A model's collaboration diagram declares box boundaries",
+      "cardinality": "one-to-many",
+      "source_refs": [
+        "R-003"
+      ]
+    },
+    {
+      "id": "REL-005",
+      "type": "composition",
+      "source_entity": "Boundary",
+      "target_entity": "Entity",
+      "description": "A box boundary contains business entities (entity-type participants)",
+      "cardinality": "one-to-many",
+      "source_refs": [
+        "R-005",
+        "R-015"
+      ]
+    },
+    {
+      "id": "REL-006",
+      "type": "composition",
+      "source_entity": "Entity",
+      "target_entity": "Property",
+      "description": "An entity has properties",
+      "cardinality": "one-to-many",
+      "source_refs": [
+        "R-013"
+      ]
+    },
+    {
+      "id": "REL-007",
+      "type": "association",
+      "source_entity": "Relationship",
+      "target_entity": "Entity",
+      "description": "A relationship starts at a source entity",
+      "cardinality": "many-to-one",
+      "source_refs": [
+        "R-006",
+        "R-014"
+      ]
+    },
+    {
+      "id": "REL-008",
+      "type": "association",
+      "source_entity": "Relationship",
+      "target_entity": "Entity",
+      "description": "A relationship ends at a target entity",
+      "cardinality": "many-to-one",
+      "source_refs": [
+        "R-006",
+        "R-014"
+      ]
+    },
+    {
+      "id": "REL-009",
+      "type": "association",
+      "source_entity": "Model",
+      "target_entity": "Model",
+      "description": "A model is related to other models (meaning of 'related' open, OQ-3)",
+      "cardinality": "many-to-many",
+      "source_refs": [
+        "R-010"
+      ]
+    },
+    {
+      "id": "REL-010",
+      "type": "dependency",
+      "source_entity": "OrgModelMap",
+      "target_entity": "OrgModelDocument",
+      "description": "The map is built from and refreshed from the document",
+      "cardinality": "many-to-one",
+      "source_refs": [
+        "R-001",
+        "R-020"
+      ]
+    },
+    {
+      "id": "REL-011",
+      "type": "composition",
+      "source_entity": "OrgModelMap",
+      "target_entity": "HierarchyView",
+      "description": "The map has a hierarchy view",
+      "cardinality": "one-to-one",
+      "source_refs": [
+        "R-002",
+        "R-007"
+      ]
+    },
+    {
+      "id": "REL-012",
+      "type": "composition",
+      "source_entity": "OrgModelMap",
+      "target_entity": "RelationshipView",
+      "description": "The map has a relationship view",
+      "cardinality": "one-to-one",
+      "source_refs": [
+        "R-003",
+        "R-007"
+      ]
+    },
+    {
+      "id": "REL-013",
+      "type": "composition",
+      "source_entity": "RelationshipView",
+      "target_entity": "ModelBubble",
+      "description": "The relationship view displays model bubbles",
+      "cardinality": "one-to-many",
+      "source_refs": [
+        "R-009"
+      ]
+    },
+    {
+      "id": "REL-014",
+      "type": "association",
+      "source_entity": "ModelBubble",
+      "target_entity": "Model",
+      "description": "A bubble represents one model",
+      "cardinality": "one-to-one",
+      "source_refs": [
+        "R-009"
+      ]
+    },
+    {
+      "id": "REL-015",
+      "type": "association",
+      "source_entity": "HierarchyView",
+      "target_entity": "ExplorationState",
+      "description": "Both views read and update the shared selection",
+      "cardinality": "many-to-one",
+      "source_refs": [
+        "R-008",
+        "R-016"
+      ]
+    },
+    {
+      "id": "REL-016",
+      "type": "association",
+      "source_entity": "RelationshipView",
+      "target_entity": "ExplorationState",
+      "description": "Both views read and update the shared selection",
+      "cardinality": "many-to-one",
+      "source_refs": [
+        "R-008",
+        "R-016"
+      ]
+    }
+  ],
+  "domain_areas": [
+    {
+      "name": "Org Model Content",
+      "description": "What the Org model document describes: the model hierarchy and what is inside each model",
+      "entities": [
+        "OrgModelDocument",
+        "Model",
+        "ModelLevel",
+        "Boundary",
+        "Entity",
+        "Property",
+        "Relationship"
+      ],
+      "concepts": [
+        "Model Hierarchy",
+        "Collaboration Diagram",
+        "Cross-Boundary Link"
+      ],
+      "key_processes": [
+        "Read models from the document",
+        "Resolve cross-boundary links"
+      ]
+    },
+    {
+      "name": "Map Presentation & Exploration",
+      "description": "How the map shows the content and how users move through it",
+      "entities": [
+        "OrgModelMap",
+        "HierarchyView",
+        "RelationshipView",
+        "ModelBubble",
+        "ExplorationState"
+      ],
+      "concepts": [
+        "Progressive Exploration",
+        "Focus and Context",
+        "Game-like Interaction",
+        "Low Technical Complexity"
+      ],
+      "key_processes": [
+        "Select a model",
+        "Reveal entity properties",
+        "Highlight boundaries for a link",
+        "Continue to another model"
+      ]
+    },
+    {
+      "name": "Map Maintenance",
+      "description": "Keeping the web page in step with the Org model document",
+      "entities": [],
+      "concepts": [
+        "Map Update"
+      ],
+      "key_processes": [
+        "Refresh map after document change"
+      ]
+    }
+  ]
+}

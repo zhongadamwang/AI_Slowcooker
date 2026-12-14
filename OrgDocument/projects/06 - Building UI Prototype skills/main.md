@@ -21,7 +21,7 @@ Build a set of EDPS skills that help users turn requirements and process models 
 - [`README.md`](README.md) — Project summary and quick reference
 - [`tasks/README.md`](tasks/README.md) — Task overview and tracking
 - [`artifacts/Source Materials/main.md`](artifacts/Source%20Materials/main.md) — Original project documents, transcripts, references, and drafts
-- [`../../orgModel/02 - UI Prototype Skill Development Process/main.md`](../../orgModel/02%20-%20UI%20Prototype%20Skill%20Development%20Process/main.md) — Linked organizational process model
+- [`../../orgModel/02 - UI Prototype Skill Development Process/main.md`](../../orgModel/02/main.md) — Linked organizational process model; keeps the UI model classes. Since PRJ-10 (2026-12-13) the process is modeled in [`orgModel/01/05/03` UI Prototyping](../../orgModel/01/05/03/main.md)
 
 ## Dependencies
 - Existing EDPS skills framework (see [PRJ-01](../01%20-%20Building%20Skills/main.md) and later iterations)

@@ -1,0 +1,621 @@
+{
+  "project_id": "PRJ-09",
+  "generated_at": "2026-12-11T00:00:00Z",
+  "total_tasks": 9,
+  "task_categories": [
+    "development",
+    "design",
+    "testing",
+    "documentation",
+    "integration",
+    "deployment",
+    "research"
+  ],
+  "phases": [
+    {
+      "phase_id": "P1",
+      "phase_name": "Phase 1 - Inventory & Convention",
+      "description": "Find every place that depends on model folder names and fix the new convention in detail.",
+      "tasks": [
+        "T01",
+        "T02"
+      ],
+      "dependencies": [],
+      "estimated_duration": "TBD (plan-estimateeffort)"
+    },
+    {
+      "phase_id": "P2",
+      "phase_name": "Phase 2 - Skills",
+      "description": "Update the skills that create, read or refer to model folders, and add the path-length check.",
+      "tasks": [
+        "T03",
+        "T04",
+        "T05"
+      ],
+      "dependencies": [
+        "P1"
+      ],
+      "estimated_duration": "TBD (plan-estimateeffort)"
+    },
+    {
+      "phase_id": "P3",
+      "phase_name": "Phase 3 - Conversion",
+      "description": "Extend migration-tools to convert older trees, then convert OrgDocument with it.",
+      "tasks": [
+        "T06",
+        "T07"
+      ],
+      "dependencies": [
+        "P2"
+      ],
+      "estimated_duration": "TBD (plan-estimateeffort)"
+    },
+    {
+      "phase_id": "P4",
+      "phase_name": "Phase 4 - Validation & Release",
+      "description": "Check the whole result end to end and document it for people converting their own trees.",
+      "tasks": [
+        "T08",
+        "T09"
+      ],
+      "dependencies": [
+        "P3"
+      ],
+      "estimated_duration": "TBD (plan-estimateeffort)"
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "T01",
+      "title": "Inventory Naming Dependencies",
+      "phase": "P1",
+      "category": "research",
+      "priority": "P0",
+      "description": "Review the whole OrgDocument folder and every skill for places that build, parse or link to model folder names: folder patterns in scripts, folder fields in hierarchy-metadata.json and hierarchy-index.json, IDs derived from folder names (for example org-model-map model ids), relative links in main.md files and project documents that point into orgModel, skill documentation and examples, and test fixtures. Verify the assumption that everything a folder name carries is also in the metadata files.",
+      "acceptance_criteria": [
+        {
+          "criterion": "An inventory lists every file in OrgDocument and .github/skills that depends on model folder names, with what each dependency is (pattern, folder field, derived id, link, example)",
+          "testable": true,
+          "definition_of_done": "inventory.md in artifacts/Analysis, with the search commands used so it can be repeated"
+        },
+        {
+          "criterion": "The R-004 assumption is confirmed or refuted for each kind of information a folder name carries today",
+          "testable": true,
+          "definition_of_done": "Each gap found is listed with how T02 will close it"
+        },
+        {
+          "criterion": "The empty untracked folder '01 - Skill Development Process 2' and any other name clash under the new naming are listed with a proposed resolution",
+          "testable": true,
+          "definition_of_done": "Listed in the inventory"
+        }
+      ],
+      "dependencies": [],
+      "source_requirements": [
+        "R-004",
+        "R-005",
+        "R-003",
+        "R-007"
+      ],
+      "source_goals": [
+        "SC-006",
+        "SC-002"
+      ],
+      "deliverables": [
+        "artifacts/Analysis/inventory.md"
+      ],
+      "risk_factors": [
+        {
+          "risk": "A dependency is missed and breaks after the rename",
+          "mitigation": "Search by several patterns (NN - Name, NN-NameBoundary, folder fields, link targets) and re-run the search after T07"
+        }
+      ],
+      "estimated_effort": null
+    },
+    {
+      "task_id": "T02",
+      "title": "Specify the Index-Only Naming Convention",
+      "phase": "P1",
+      "category": "design",
+      "priority": "P0",
+      "description": "Write the convention the skills and the converter follow: process and sub-model folders named by 2-digit index only (DD-001, DD-002); how a sub-model folder is recognised (exactly two digits); where the model name lives (main.md heading format and hierarchy-metadata.json fields); the generated number-to-name index (file name, place, format, who writes it; DD-004); the path-length rule (10 sub-model levels with a 100-character clone path within 260 characters; DD-005); and how each gap found in T01 is closed.",
+      "acceptance_criteria": [
+        {
+          "criterion": "A naming convention document covers folder names, recognition rule, main.md heading, number-to-name index and path-length rule, each with an example",
+          "testable": true,
+          "definition_of_done": "naming-convention.md in artifacts/Analysis, reviewed against DD-001 to DD-006"
+        },
+        {
+          "criterion": "The hierarchy-metadata.json schema notes say which field holds the model name and the folder, and whether the schema version changes",
+          "testable": true,
+          "definition_of_done": "Schema change recorded in the convention, or 'no change' stated with the reason"
+        },
+        {
+          "criterion": "Every gap from T01 has a stated resolution",
+          "testable": true,
+          "definition_of_done": "Each T01 gap links to a section of the convention"
+        }
+      ],
+      "dependencies": [
+        {
+          "depends_on": "T01",
+          "dependency_type": "prerequisite"
+        }
+      ],
+      "source_requirements": [
+        "R-002",
+        "R-010",
+        "R-011",
+        "R-012",
+        "R-013",
+        "R-015",
+        "R-016",
+        "R-003"
+      ],
+      "source_goals": [
+        "SC-001",
+        "SC-002",
+        "SC-005",
+        "SC-007"
+      ],
+      "deliverables": [
+        "artifacts/Analysis/naming-convention.md"
+      ],
+      "risk_factors": [
+        {
+          "risk": "A schema change ripples into PRJ-08's org-model-map",
+          "mitigation": "Check org-model-map ids against the convention in T01 and T02; keep ids from metadata, not folder names"
+        }
+      ],
+      "estimated_effort": null
+    },
+    {
+      "task_id": "T03",
+      "title": "Update hierarchy-management for Index-Only Folders",
+      "phase": "P2",
+      "category": "development",
+      "priority": "P0",
+      "description": "Make hierarchy-management create and recognise index-only folders: decomposition creates NN sub-model folders, build_metadata.py recognises exactly-two-digit folders, main.md files start with the model's number and name, and the number-to-name index is generated on build/refresh. Update its SKILL.md, references and tests.",
+      "acceptance_criteria": [
+        {
+          "criterion": "Decomposing a control participant creates a folder named with the next 2-digit index, whose main.md starts with the number and name",
+          "testable": true,
+          "definition_of_done": "Unit test on a fixture"
+        },
+        {
+          "criterion": "build_metadata.py builds the same nodes from an index-only tree as from the equivalent old-named tree",
+          "testable": true,
+          "definition_of_done": "Unit test comparing both fixtures"
+        },
+        {
+          "criterion": "Build/refresh writes the number-to-name index in the place and format T02 defines",
+          "testable": true,
+          "definition_of_done": "Unit test"
+        },
+        {
+          "criterion": "SKILL.md, references and gate describe only the new naming",
+          "testable": true,
+          "definition_of_done": "No remaining NN-NameBoundary pattern except where older trees are described"
+        },
+        {
+          "criterion": "Decomposition has no depth limit: a sub-model can be created at any level",
+          "testable": true,
+          "definition_of_done": "No depth check in hierarchy-management scripts or SKILL.md"
+        }
+      ],
+      "dependencies": [
+        {
+          "depends_on": "T02",
+          "dependency_type": "prerequisite"
+        }
+      ],
+      "source_requirements": [
+        "R-007",
+        "R-011",
+        "R-012",
+        "R-015",
+        "R-010",
+        "R-018"
+      ],
+      "source_goals": [
+        "SC-003",
+        "SC-007"
+      ],
+      "deliverables": [
+        "Updated hierarchy-management skill and tests"
+      ],
+      "risk_factors": [
+        {
+          "risk": "Old-named trees stop building before they are converted",
+          "mitigation": "Have build_metadata.py report an old-named folder with a pointer to migration-tools instead of silently skipping it"
+        }
+      ],
+      "estimated_effort": null
+    },
+    {
+      "task_id": "T04",
+      "title": "Update Other Skills for the New Naming",
+      "phase": "P2",
+      "category": "development",
+      "priority": "P0",
+      "description": "Update every other skill found in T01 (expected: hierarchy-validation, documentation-automation, change-impact-analysis, edps-compliance, orgmodel-update, project-document-management, domain-alignentities, org-model-map, model-validatealignment examples and fixtures, the orchestrator test, and the skills README) so their scripts, documentation, examples and fixtures use index-only folders.",
+      "acceptance_criteria": [
+        {
+          "criterion": "Every skill item listed in the T01 inventory is updated or marked as not needing a change, with the reason",
+          "testable": true,
+          "definition_of_done": "Inventory checklist complete"
+        },
+        {
+          "criterion": "All skill unit tests and the integration suite pass",
+          "testable": true,
+          "definition_of_done": "Suite report in artifacts/Testing"
+        },
+        {
+          "criterion": "Searching .github/skills for the old patterns finds only descriptions of older trees",
+          "testable": true,
+          "definition_of_done": "Search output recorded"
+        }
+      ],
+      "dependencies": [
+        {
+          "depends_on": "T03",
+          "dependency_type": "prerequisite"
+        }
+      ],
+      "source_requirements": [
+        "R-007",
+        "R-011"
+      ],
+      "source_goals": [
+        "SC-003"
+      ],
+      "deliverables": [
+        "Updated skills",
+        "Integration suite report"
+      ],
+      "risk_factors": [
+        {
+          "risk": "org-model-map ids change and break PRJ-08's pages",
+          "mitigation": "Rebuild PRJ-08's pages and run its tests as part of this task"
+        }
+      ],
+      "estimated_effort": null
+    },
+    {
+      "task_id": "T05",
+      "title": "Add the Path-Length Check",
+      "phase": "P2",
+      "category": "development",
+      "priority": "P1",
+      "description": "Add a check (in hierarchy-validation) that reports any model path that would exceed the Windows limit with a clone path of up to 100 characters, and a test that a tree 10 sub-model levels deep passes it.",
+      "acceptance_criteria": [
+        {
+          "criterion": "A 10-level index-only fixture passes the check with a 100-character clone path assumed",
+          "testable": true,
+          "definition_of_done": "Unit test"
+        },
+        {
+          "criterion": "A path that would exceed 260 characters is reported with its length and the folder to shorten",
+          "testable": true,
+          "definition_of_done": "Unit test with an over-long fixture"
+        },
+        {
+          "criterion": "The check never fails or warns about a tree because of its depth alone; a tree deeper than 10 levels whose paths fit passes",
+          "testable": true,
+          "definition_of_done": "Unit test with a 12-level fixture"
+        }
+      ],
+      "dependencies": [
+        {
+          "depends_on": "T02",
+          "dependency_type": "prerequisite"
+        }
+      ],
+      "source_requirements": [
+        "R-001",
+        "R-016",
+        "R-018"
+      ],
+      "source_goals": [
+        "SC-005"
+      ],
+      "deliverables": [
+        "Path-length rule and tests in hierarchy-validation"
+      ],
+      "risk_factors": [
+        {
+          "risk": "Long file names (not folders) push a path over the limit",
+          "mitigation": "Measure against the longest file name the skills write, not just folder depth"
+        }
+      ],
+      "estimated_effort": null
+    },
+    {
+      "task_id": "T06",
+      "title": "Extend migration-tools to Convert Older Trees",
+      "phase": "P3",
+      "category": "development",
+      "priority": "P0",
+      "description": "Add a conversion mode to migration-tools that takes a document tree made with earlier skill versions and renames process and sub-model folders to index-only names, updates folder fields in the metadata, rewrites relative links that point into renamed folders, adds the number and name to each main.md, and writes the number-to-name index. Keep the preview mode that changes nothing, and report every rename and link change.",
+      "acceptance_criteria": [
+        {
+          "criterion": "Preview lists every rename and link change and changes no file",
+          "testable": true,
+          "definition_of_done": "Unit test comparing the tree before and after preview"
+        },
+        {
+          "criterion": "Apply converts an old-named fixture with at least two sub-model levels into the same tree T03 builds for new projects",
+          "testable": true,
+          "definition_of_done": "Unit test"
+        },
+        {
+          "criterion": "No information is lost: every model name and every link target before conversion can be found after it",
+          "testable": true,
+          "definition_of_done": "Unit test that checks names and resolves every link"
+        },
+        {
+          "criterion": "Running apply twice changes nothing the second time",
+          "testable": true,
+          "definition_of_done": "Unit test"
+        }
+      ],
+      "dependencies": [
+        {
+          "depends_on": "T03",
+          "dependency_type": "prerequisite"
+        }
+      ],
+      "source_requirements": [
+        "R-008",
+        "R-014",
+        "R-003",
+        "R-012"
+      ],
+      "source_goals": [
+        "SC-004",
+        "SC-002"
+      ],
+      "deliverables": [
+        "Conversion mode in migration-tools, with tests and documentation"
+      ],
+      "risk_factors": [
+        {
+          "risk": "Links written in unusual forms are not rewritten",
+          "mitigation": "Resolve every link in the converted tree as part of the apply check and report unresolved ones"
+        }
+      ],
+      "estimated_effort": null
+    },
+    {
+      "task_id": "T07",
+      "title": "Convert OrgDocument to the New Naming",
+      "phase": "P3",
+      "category": "integration",
+      "priority": "P0",
+      "description": "Use the extended migration-tools to convert every model tree in OrgDocument: the orgModel process folders and the model trees inside project folders (for example PRJ-08's test-orgModel and older test fixtures as decided in T01). Update links from project documents into orgModel. Resolve the name clashes found in T01.",
+      "acceptance_criteria": [
+        {
+          "criterion": "Every model folder in OrgDocument is named by index only",
+          "testable": true,
+          "definition_of_done": "Search finds no NN - Name process folder or NN-NameBoundary folder in model trees"
+        },
+        {
+          "criterion": "Every relative link in OrgDocument resolves after the conversion",
+          "testable": true,
+          "definition_of_done": "Link check output recorded"
+        },
+        {
+          "criterion": "Every model name from before the conversion is in the converted tree's main.md headings and metadata",
+          "testable": true,
+          "definition_of_done": "Comparison recorded"
+        },
+        {
+          "criterion": "Project folders keep their names",
+          "testable": true,
+          "definition_of_done": "OrgDocument/projects listing unchanged"
+        }
+      ],
+      "dependencies": [
+        {
+          "depends_on": "T04",
+          "dependency_type": "prerequisite"
+        },
+        {
+          "depends_on": "T06",
+          "dependency_type": "prerequisite"
+        }
+      ],
+      "source_requirements": [
+        "R-006",
+        "R-002",
+        "R-013",
+        "R-003",
+        "R-017"
+      ],
+      "source_goals": [
+        "SC-001",
+        "SC-002"
+      ],
+      "deliverables": [
+        "Converted OrgDocument",
+        "Conversion report in artifacts/Testing"
+      ],
+      "risk_factors": [
+        {
+          "risk": "Other branches (PRJ-08) still use the old folder names and conflict on merge",
+          "mitigation": "Convert on this branch, which already holds PRJ-08's work, and resume PRJ-08 from it"
+        }
+      ],
+      "estimated_effort": null
+    },
+    {
+      "task_id": "T08",
+      "title": "End-to-End Validation",
+      "phase": "P4",
+      "category": "testing",
+      "priority": "P0",
+      "description": "Check every success criterion on the converted repository: naming, no information loss, all skills working (unit tests, integration suite, gates on existing projects), the 10-level path check, the reading aids, and PRJ-08's map pages rebuilt from the converted orgModel.",
+      "acceptance_criteria": [
+        {
+          "criterion": "SC-001 to SC-007 each have a recorded pass or fail with evidence",
+          "testable": true,
+          "definition_of_done": "validation-report.md in artifacts/Testing"
+        },
+        {
+          "criterion": "The integration suite passes and the gates of existing projects give the same results as before the change",
+          "testable": true,
+          "definition_of_done": "Before and after results recorded"
+        },
+        {
+          "criterion": "PRJ-08's map pages rebuilt from the converted orgModel show the same models, entities and lines as before",
+          "testable": true,
+          "definition_of_done": "Counts compared"
+        }
+      ],
+      "dependencies": [
+        {
+          "depends_on": "T05",
+          "dependency_type": "prerequisite"
+        },
+        {
+          "depends_on": "T07",
+          "dependency_type": "prerequisite"
+        }
+      ],
+      "source_requirements": [
+        "R-001",
+        "R-003",
+        "R-006",
+        "R-007",
+        "R-009",
+        "R-015",
+        "R-016"
+      ],
+      "source_goals": [
+        "SC-001",
+        "SC-002",
+        "SC-003",
+        "SC-005",
+        "SC-007"
+      ],
+      "deliverables": [
+        "artifacts/Testing/validation-report.md"
+      ],
+      "risk_factors": [
+        {
+          "risk": "A failure late in the project forces rework in several skills",
+          "mitigation": "Run the suite at the end of T03, T04 and T06, not only here"
+        }
+      ],
+      "estimated_effort": null
+    },
+    {
+      "task_id": "T09",
+      "title": "Write the Conversion Guide and Release Notes",
+      "phase": "P4",
+      "category": "documentation",
+      "priority": "P1",
+      "description": "Document the new naming for skill users and how to convert a document tree made with earlier skill versions using migration-tools (preview, apply, checks), and write release notes listing the changed skills.",
+      "acceptance_criteria": [
+        {
+          "criterion": "Following the guide on a copy of an old-named tree converts it without help",
+          "testable": true,
+          "definition_of_done": "Walkthrough on a fixture copy recorded"
+        },
+        {
+          "criterion": "The release notes list every changed skill and what changed in each",
+          "testable": true,
+          "definition_of_done": "Matches the T01 inventory and T04 checklist"
+        }
+      ],
+      "dependencies": [
+        {
+          "depends_on": "T06",
+          "dependency_type": "prerequisite"
+        },
+        {
+          "depends_on": "T08",
+          "dependency_type": "prerequisite"
+        }
+      ],
+      "source_requirements": [
+        "R-008",
+        "R-014"
+      ],
+      "source_goals": [
+        "SC-004"
+      ],
+      "deliverables": [
+        "artifacts/Documentation/conversion-guide.md",
+        "Release notes"
+      ],
+      "risk_factors": [
+        {
+          "risk": "Users convert without preview and lose links",
+          "mitigation": "Guide makes preview the first step and explains the report"
+        }
+      ],
+      "estimated_effort": null
+    }
+  ],
+  "dependency_graph": {
+    "critical_path": [
+      "T01",
+      "T02",
+      "T03",
+      "T04",
+      "T07",
+      "T08",
+      "T09"
+    ],
+    "parallel_tracks": [
+      {
+        "track_name": "Core skills track",
+        "tasks": [
+          "T03",
+          "T04"
+        ]
+      },
+      {
+        "track_name": "Converter track (after T03)",
+        "tasks": [
+          "T06"
+        ]
+      },
+      {
+        "track_name": "Path check track (after T02)",
+        "tasks": [
+          "T05"
+        ]
+      }
+    ]
+  },
+  "coverage": {
+    "requirements_covered": [
+      "R-001",
+      "R-002",
+      "R-003",
+      "R-004",
+      "R-005",
+      "R-006",
+      "R-007",
+      "R-008",
+      "R-009",
+      "R-010",
+      "R-011",
+      "R-012",
+      "R-013",
+      "R-014",
+      "R-015",
+      "R-016",
+      "R-017",
+      "R-018"
+    ],
+    "uncovered": []
+  },
+  "sources": [
+    "requirements.json",
+    "goals.json",
+    "design-decisions.md"
+  ],
+  "scope_note": "No scope-analysis.json exists; all requirements are in scope except R-017 (project folders keep their names), which T07 checks is respected."
+}

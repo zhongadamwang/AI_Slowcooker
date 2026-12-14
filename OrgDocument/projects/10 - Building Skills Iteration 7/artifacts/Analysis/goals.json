@@ -1,0 +1,293 @@
+{
+  "project_id": "PRJ-10",
+  "goal_statement": "Make the organization's own process models an accurate, complete and navigable description of how it works, covering how people and AI agent skills take a project from request to release and how the skills are built, so that newcomers, the skills and the org model map can all rely on it.",
+  "success_criteria": [
+    {
+      "id": "SC-001",
+      "criteria": "Model 01 describes EDPS skill development only: the people-training content is gone and the model has eight child models, one per stage group, each decomposed from a control participant.",
+      "source_refs": [
+        "R-007",
+        "R-008",
+        "R-014",
+        "R-015"
+      ]
+    },
+    {
+      "id": "SC-002",
+      "criteria": "UI prototype skill development is modeled in model 01's Design and Visualization child, and model 02 is a pointer to it.",
+      "source_refs": [
+        "R-010",
+        "R-011"
+      ]
+    },
+    {
+      "id": "SC-003",
+      "criteria": "Model 03 is named Org Model Maintenance and Viewing and models the update, refresh and map-viewing cycle.",
+      "source_refs": [
+        "R-012",
+        "R-013"
+      ]
+    },
+    {
+      "id": "SC-004",
+      "criteria": "Every model folder, at every level, meets the per-folder definition of done: filled main.md with sub-model links, real process steps with descriptions, one typed main collaboration diagram, a class for every entity, a complete vocabulary, a test case per step, and refreshed metadata.",
+      "source_refs": [
+        "R-021",
+        "R-022",
+        "R-023",
+        "R-024",
+        "R-025",
+        "R-026",
+        "R-027",
+        "R-029",
+        "R-030",
+        "R-032",
+        "R-033",
+        "R-034"
+      ]
+    },
+    {
+      "id": "SC-005",
+      "criteria": "Every decomposed model has its boundary_type confirmed as software or non-software.",
+      "source_refs": [
+        "R-019"
+      ]
+    },
+    {
+      "id": "SC-006",
+      "criteria": "hierarchy-validation reports no errors, edps-compliance passes, and build_metadata.py --index reports no invalid or old-naming models.",
+      "source_refs": [
+        "R-035",
+        "R-036",
+        "R-037",
+        "R-003",
+        "R-004"
+      ]
+    },
+    {
+      "id": "SC-007",
+      "criteria": "The org model map builds with no \"no class\" warnings, shows at least 3 levels, and shows relationships joining entities across models.",
+      "source_refs": [
+        "R-038",
+        "R-039",
+        "R-040",
+        "R-005"
+      ]
+    },
+    {
+      "id": "SC-008",
+      "criteria": "The owner walks through the org model map and agrees it describes the organization.",
+      "source_refs": [
+        "R-041",
+        "R-001",
+        "R-002"
+      ]
+    }
+  ],
+  "kpis": [
+    {
+      "kpi": "\"No class\" warnings from the org model map build",
+      "source_refs": [
+        "R-038"
+      ],
+      "target_value": "0",
+      "timeframe": "At project completion (no date stated)"
+    },
+    {
+      "kpi": "Levels shown in the org model map's model tree",
+      "source_refs": [
+        "R-039",
+        "R-017"
+      ],
+      "target_value": "At least 3 (aim: 2 to 3 levels below the root)",
+      "timeframe": "At project completion (no date stated)"
+    },
+    {
+      "kpi": "hierarchy-validation errors on the whole tree",
+      "source_refs": [
+        "R-035"
+      ],
+      "target_value": "0",
+      "timeframe": "At project completion (no date stated)"
+    },
+    {
+      "kpi": "Invalid or old-naming models reported by build_metadata.py --index",
+      "source_refs": [
+        "R-037"
+      ],
+      "target_value": "0",
+      "timeframe": "At project completion (no date stated)"
+    },
+    {
+      "kpi": "Child models of model 01",
+      "source_refs": [
+        "R-014"
+      ],
+      "target_value": "8",
+      "timeframe": "At project completion (no date stated)"
+    }
+  ],
+  "constraints": [
+    {
+      "constraint": "Model folder numbers 01, 02 and 03 are kept.",
+      "source_refs": [
+        "R-006"
+      ]
+    },
+    {
+      "constraint": "Participants are roles, skills, and external systems as boundaries; no named people.",
+      "source_refs": [
+        "R-046"
+      ]
+    },
+    {
+      "constraint": "Extra scenario diagrams use only participants from the main diagram.",
+      "source_refs": [
+        "R-028"
+      ]
+    },
+    {
+      "constraint": "Class diagrams include classDef styling.",
+      "source_refs": [
+        "R-031"
+      ]
+    },
+    {
+      "constraint": "A child model gets its own children only when its diagram has more than about 7 control steps or a step is a multi-skill workflow.",
+      "source_refs": [
+        "R-016"
+      ]
+    },
+    {
+      "constraint": "Skills are not changed; obstacles go through change-management.",
+      "source_refs": [
+        "R-042"
+      ]
+    },
+    {
+      "constraint": "PRJ-08's code, other organizations' models and PRJ-08's sample test models are not touched.",
+      "source_refs": [
+        "R-043",
+        "R-044",
+        "R-045"
+      ]
+    },
+    {
+      "constraint": "Models 02 and 03 have one level unless the depth rule calls for children.",
+      "source_refs": [
+        "R-020"
+      ]
+    }
+  ],
+  "assumptions": [
+    {
+      "assumption": "The Design and Visualization child of model 01 will need its own children.",
+      "source_refs": [
+        "R-018"
+      ]
+    },
+    {
+      "assumption": "The organization does not train people through learning paths and mentoring, so that content can be removed without a replacement model.",
+      "source_refs": [
+        "R-008",
+        "R-009"
+      ]
+    }
+  ],
+  "open_questions": [
+    {
+      "question": "How is \"a newcomer can understand the organization\" judged, beyond the owner's walkthrough?",
+      "source_refs": [
+        "R-002",
+        "R-041"
+      ]
+    },
+    {
+      "question": "What makes the map \"useful\", beyond the build checks?",
+      "source_refs": [
+        "R-005"
+      ]
+    },
+    {
+      "question": "Is \"about 7 control steps\" a firm limit for adding child models?",
+      "source_refs": [
+        "R-016"
+      ]
+    },
+    {
+      "question": "How many cross-model relationships are enough?",
+      "source_refs": [
+        "R-040"
+      ]
+    },
+    {
+      "question": "Who decides whether people-training content returns as model 04, and when?",
+      "source_refs": [
+        "R-009"
+      ]
+    },
+    {
+      "question": "No completion date is stated; when should the improved orgModel be ready?",
+      "source_refs": [
+        "R-001"
+      ]
+    }
+  ],
+  "traceability": {
+    "source_requirements": [
+      "R-001",
+      "R-002",
+      "R-003",
+      "R-004",
+      "R-005",
+      "R-006",
+      "R-007",
+      "R-008",
+      "R-009",
+      "R-010",
+      "R-011",
+      "R-012",
+      "R-013",
+      "R-014",
+      "R-015",
+      "R-016",
+      "R-017",
+      "R-018",
+      "R-019",
+      "R-020",
+      "R-021",
+      "R-022",
+      "R-023",
+      "R-024",
+      "R-025",
+      "R-026",
+      "R-027",
+      "R-028",
+      "R-029",
+      "R-030",
+      "R-031",
+      "R-032",
+      "R-033",
+      "R-034",
+      "R-035",
+      "R-036",
+      "R-037",
+      "R-038",
+      "R-039",
+      "R-040",
+      "R-041",
+      "R-042",
+      "R-043",
+      "R-044",
+      "R-045",
+      "R-046"
+    ],
+    "extraction_timestamp": "2026-12-13T16:30:00Z",
+    "confidence_scores": {
+      "goal_statement": 0.85,
+      "success_criteria": 0.9,
+      "kpis": 0.85,
+      "overall": 0.85
+    }
+  }
+}

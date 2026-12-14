@@ -1,0 +1,1391 @@
+{
+  "project_id": "PRJ-08",
+  "alignment_metadata": {
+    "generated_at": "2026-12-10T00:00:00Z",
+    "source_concepts_file": "domain-concepts.json",
+    "reference_models": [
+      "orgModel/01 - Skill Development Process/domain-model.md",
+      "orgModel/02 - UI Prototype Skill Development Process/domain-model.md"
+    ],
+    "reference_vocabularies": [
+      "orgModel/01 - Skill Development Process/vocabulary.md",
+      "orgModel/02 - UI Prototype Skill Development Process/vocabulary.md"
+    ],
+    "total_alignments": 64,
+    "conflict_count": 4,
+    "open_conflict_count": 0,
+    "alignment_confidence": 0.8
+  },
+  "entity_alignments": [
+    {
+      "extracted_entity": {
+        "id": "ENT-001",
+        "name": "OrgModelDocument",
+        "attributes": [
+          "document_id",
+          "hierarchy_metadata_path",
+          "last_modified"
+        ],
+        "operations": [
+          "getModels",
+          "hasChangedSince"
+        ],
+        "source": "domain-concepts.json"
+      },
+      "alignment_result": {
+        "type": "partial_match",
+        "target_entity": {
+          "name": "HierarchyMetadata + orgModel process folder",
+          "source": "orgModel/01 - Skill Development Process/domain-model.md",
+          "section": "Core Entities.HierarchyMetadata"
+        },
+        "confidence": 0.8,
+        "mapping_rationale": "The org stores a model hierarchy as process folders (main.md, process.md, collaboration.md, domain-model.md) plus hierarchy-metadata.json for decomposed hierarchies. Together these are the 'Org model document'.",
+        "recommended_action": "map_to_existing",
+        "notes": "Decided 2026-12-10 (DD-004): the model tree comes from hierarchy-metadata.json; missing information is added to the file. See design-decisions.md gap analysis G-01 to G-07."
+      }
+    },
+    {
+      "extracted_entity": {
+        "id": "ENT-002",
+        "name": "Model",
+        "attributes": [
+          "model_id",
+          "name",
+          "level",
+          "parent_model",
+          "submodels"
+        ],
+        "operations": [
+          "getSubmodels",
+          "getBoundaries",
+          "getRelatedModels"
+        ],
+        "source": "domain-concepts.json"
+      },
+      "alignment_result": {
+        "type": "partial_match",
+        "target_entity": {
+          "name": "ProcessNode",
+          "source": "orgModel/01 - Skill Development Process/domain-model.md",
+          "section": "Core Entities.ProcessNode"
+        },
+        "confidence": 0.8,
+        "mapping_rationale": "ProcessNode has node_id, name, level, parent_id and children_ids: the same structure as Model with its submodels.",
+        "recommended_action": "map_to_existing",
+        "notes": "Adopt ProcessNode's identifiers (node_id, level, parent_id, children_ids) in the map's data format; keep 'Model' as the user-facing label."
+      }
+    },
+    {
+      "extracted_entity": {
+        "id": "ENT-003",
+        "name": "ModelLevel",
+        "attributes": [
+          "level_number",
+          "models"
+        ],
+        "operations": [
+          "getModels"
+        ],
+        "source": "domain-concepts.json"
+      },
+      "alignment_result": {
+        "type": "partial_match",
+        "target_entity": {
+          "name": "ProcessNode.level / Level Content Guide",
+          "source": "orgModel/01 - Skill Development Process/vocabulary.md",
+          "section": "Level Content Guide"
+        },
+        "confidence": 0.7,
+        "mapping_rationale": "The org treats level as an attribute of ProcessNode (0 = root) and describes levels in the Level Content Guide; it has no separate level entity.",
+        "recommended_action": "map_to_existing",
+        "notes": "Decided 2026-12-10 (DD-005): derive ModelLevel by grouping hierarchy-metadata.json nodes on level."
+      }
+    },
+    {
+      "extracted_entity": {
+        "id": "ENT-004",
+        "name": "Boundary",
+        "attributes": [
+          "boundary_id",
+          "name",
+          "model",
+          "entities"
+        ],
+        "operations": [
+          "containsEntity"
+        ],
+        "source": "domain-concepts.json"
+      },
+      "alignment_result": {
+        "type": "direct_match",
+        "target_entity": {
+          "name": "Box Boundary",
+          "source": "orgModel/01 - Skill Development Process/vocabulary.md",
+          "section": "Box Boundary"
+        },
+        "confidence": 0.9,
+        "mapping_rationale": "Decided 2026-12-10 (CONF-001): the map's Boundary is a collaboration-diagram box boundary, the Mermaid box ... end block that groups participants under a named system boundary.",
+        "recommended_action": "map_to_existing",
+        "notes": "Boundary-stereotype participants and [NN]-[Name]Boundary folders are not map boundaries; boundary folders appear as submodels."
+      }
+    },
+    {
+      "extracted_entity": {
+        "id": "ENT-005",
+        "name": "Entity",
+        "attributes": [
+          "entity_id",
+          "name",
+          "stereotype",
+          "boundary",
+          "properties"
+        ],
+        "operations": [
+          "getProperties"
+        ],
+        "source": "domain-concepts.json"
+      },
+      "alignment_result": {
+        "type": "direct_match",
+        "target_entity": {
+          "name": "Participant Stereotype: entity (business entity)",
+          "source": "orgModel/01 - Skill Development Process/vocabulary.md",
+          "section": "Participant Stereotype; ParticipantStereotype.ENTITY"
+        },
+        "confidence": 0.9,
+        "mapping_rationale": "Decided 2026-12-10 (CONF-002): the map's Entity is a business entity, a collaboration participant with the entity stereotype. Actor, boundary and control participants are not map entities.",
+        "recommended_action": "map_to_existing",
+        "notes": ""
+      }
+    },
+    {
+      "extracted_entity": {
+        "id": "ENT-006",
+        "name": "Property",
+        "attributes": [
+          "name",
+          "value_type",
+          "description"
+        ],
+        "operations": [],
+        "source": "domain-concepts.json"
+      },
+      "alignment_result": {
+        "type": "partial_match",
+        "target_entity": {
+          "name": "Class attribute in domain-model.md class diagrams",
+          "source": "orgModel/01 - Skill Development Process/domain-model.md",
+          "section": "Domain Class Diagram"
+        },
+        "confidence": 0.85,
+        "mapping_rationale": "Decided 2026-12-10: a business entity's properties are the attributes of the domain-model class with the same name (collaboration participants carry no attributes).",
+        "recommended_action": "map_to_existing",
+        "notes": "Requires participant names to match class names."
+      }
+    },
+    {
+      "extracted_entity": {
+        "id": "ENT-007",
+        "name": "Relationship",
+        "attributes": [
+          "relationship_id",
+          "source_entity",
+          "target_entity",
+          "label"
+        ],
+        "operations": [
+          "isCrossBoundary",
+          "getContainingBoundaries"
+        ],
+        "source": "domain-concepts.json"
+      },
+      "alignment_result": {
+        "type": "partial_match",
+        "target_entity": {
+          "name": "Class diagram relationships / Key Relationships",
+          "source": "orgModel/01 - Skill Development Process/domain-model.md",
+          "section": "Domain Class Diagram; Key Relationships"
+        },
+        "confidence": 0.8,
+        "mapping_rationale": "Relationships between business entities appear as class-diagram associations and Key Relationships in domain-model.md; messages in collaboration.md usually run from control participants to entities rather than between entities.",
+        "recommended_action": "map_to_existing",
+        "notes": "Decided 2026-12-10: relationship lines come from the domain-model class-diagram relationships between the matching classes, not collaboration messages."
+      }
+    },
+    {
+      "extracted_entity": {
+        "id": "ENT-008",
+        "name": "OrgModelMap",
+        "attributes": [
+          "source_document",
+          "generated_at"
+        ],
+        "operations": [
+          "load",
+          "refresh"
+        ],
+        "source": "domain-concepts.json"
+      },
+      "alignment_result": {
+        "type": "new_entity",
+        "target_entity": null,
+        "confidence": 0.85,
+        "mapping_rationale": "No organizational entity represents an interactive visualization of the orgModel. The closest pattern is Interactive Mockup (a standalone HTML file opened via file:// with no build step).",
+        "recommended_action": "create_new",
+        "notes": "Consider reusing the Interactive Mockup delivery pattern for R-021 (see REC-005)."
+      }
+    },
+    {
+      "extracted_entity": {
+        "id": "ENT-009",
+        "name": "HierarchyView",
+        "attributes": [
+          "expanded_levels"
+        ],
+        "operations": [
+          "selectModel",
+          "toggleLevel"
+        ],
+        "source": "domain-concepts.json"
+      },
+      "alignment_result": {
+        "type": "partial_match",
+        "target_entity": {
+          "name": "Hierarchy Index",
+          "source": "orgModel/01 - Skill Development Process/vocabulary.md",
+          "section": "Hierarchy Index; Breadcrumb Navigation"
+        },
+        "confidence": 0.65,
+        "mapping_rationale": "hierarchy-management already produces hierarchy-index.md: a breadth-first table and flowchart of all process nodes. HierarchyView is an interactive version of the same tree.",
+        "recommended_action": "map_to_existing",
+        "notes": "Reuse Hierarchy Index's breadth-first ordering for the tree."
+      }
+    },
+    {
+      "extracted_entity": {
+        "id": "ENT-010",
+        "name": "RelationshipView",
+        "attributes": [
+          "current_level"
+        ],
+        "operations": [
+          "focusModel",
+          "showEntityProperties",
+          "highlightBoundaries"
+        ],
+        "source": "domain-concepts.json"
+      },
+      "alignment_result": {
+        "type": "new_entity",
+        "target_entity": null,
+        "confidence": 0.75,
+        "mapping_rationale": "No org entity combines collaboration boundaries and domain entities into one interactive view.",
+        "recommended_action": "create_new",
+        "notes": ""
+      }
+    },
+    {
+      "extracted_entity": {
+        "id": "ENT-011",
+        "name": "ModelBubble",
+        "attributes": [
+          "model",
+          "size_state"
+        ],
+        "operations": [
+          "enlarge",
+          "shrink"
+        ],
+        "source": "domain-concepts.json"
+      },
+      "alignment_result": {
+        "type": "new_entity",
+        "target_entity": null,
+        "confidence": 0.9,
+        "mapping_rationale": "Presentation-only concept with no org counterpart.",
+        "recommended_action": "create_new",
+        "notes": "Project-specific; not proposed for the orgModel."
+      }
+    },
+    {
+      "extracted_entity": {
+        "id": "ENT-012",
+        "name": "ExplorationState",
+        "attributes": [
+          "selected_model",
+          "selected_entity",
+          "selected_link",
+          "highlighted_boundaries"
+        ],
+        "operations": [
+          "select",
+          "clear"
+        ],
+        "source": "domain-concepts.json"
+      },
+      "alignment_result": {
+        "type": "new_entity",
+        "target_entity": null,
+        "confidence": 0.9,
+        "mapping_rationale": "Presentation-only concept with no org counterpart.",
+        "recommended_action": "create_new",
+        "notes": "Project-specific; not proposed for the orgModel."
+      }
+    }
+  ],
+  "operation_alignments": [
+    {
+      "extracted_operation": {
+        "entity": "Model",
+        "operation": "getSubmodels",
+        "parameters": [],
+        "return_type": "Model[]",
+        "source": "domain-concepts.json"
+      },
+      "alignment_result": {
+        "type": "method_match",
+        "target_operation": {
+          "entity": "ProcessNode",
+          "operation": "getDescendants",
+          "parameters": [],
+          "source": "orgModel/01 - Skill Development Process/domain-model.md"
+        },
+        "confidence": 0.75,
+        "similarity": "similar",
+        "recommended_action": "use_existing",
+        "notes": "getDescendants returns all descendants; getSubmodels needs direct children only (children_ids)."
+      }
+    },
+    {
+      "extracted_operation": {
+        "entity": "Model",
+        "operation": "getRelatedModels",
+        "parameters": [],
+        "return_type": "Model[]",
+        "source": "domain-concepts.json"
+      },
+      "alignment_result": {
+        "type": "method_match",
+        "target_operation": {
+          "entity": "ProcessNode",
+          "operation": "getAncestors",
+          "parameters": [],
+          "source": "orgModel/01 - Skill Development Process/domain-model.md"
+        },
+        "confidence": 0.4,
+        "similarity": "different",
+        "recommended_action": "define_new",
+        "notes": "Only matches if 'related' means ancestors (OQ-3)."
+      }
+    },
+    {
+      "extracted_operation": {
+        "entity": "OrgModelDocument",
+        "operation": "getModels",
+        "parameters": [],
+        "return_type": "Model[]",
+        "source": "domain-concepts.json"
+      },
+      "alignment_result": {
+        "type": "new_method",
+        "target_operation": null,
+        "confidence": 0.85,
+        "similarity": "different",
+        "recommended_action": "define_new",
+        "notes": ""
+      }
+    },
+    {
+      "extracted_operation": {
+        "entity": "OrgModelDocument",
+        "operation": "hasChangedSince",
+        "parameters": [
+          "timestamp"
+        ],
+        "return_type": "boolean",
+        "source": "domain-concepts.json"
+      },
+      "alignment_result": {
+        "type": "new_method",
+        "target_operation": null,
+        "confidence": 0.85,
+        "similarity": "different",
+        "recommended_action": "define_new",
+        "notes": ""
+      }
+    },
+    {
+      "extracted_operation": {
+        "entity": "Model",
+        "operation": "getBoundaries",
+        "parameters": [],
+        "return_type": "Boundary[]",
+        "source": "domain-concepts.json"
+      },
+      "alignment_result": {
+        "type": "new_method",
+        "target_operation": null,
+        "confidence": 0.85,
+        "similarity": "different",
+        "recommended_action": "define_new",
+        "notes": ""
+      }
+    },
+    {
+      "extracted_operation": {
+        "entity": "ModelLevel",
+        "operation": "getModels",
+        "parameters": [],
+        "return_type": "Model[]",
+        "source": "domain-concepts.json"
+      },
+      "alignment_result": {
+        "type": "new_method",
+        "target_operation": null,
+        "confidence": 0.85,
+        "similarity": "different",
+        "recommended_action": "define_new",
+        "notes": ""
+      }
+    },
+    {
+      "extracted_operation": {
+        "entity": "Boundary",
+        "operation": "containsEntity",
+        "parameters": [
+          "entity"
+        ],
+        "return_type": "boolean",
+        "source": "domain-concepts.json"
+      },
+      "alignment_result": {
+        "type": "new_method",
+        "target_operation": null,
+        "confidence": 0.85,
+        "similarity": "different",
+        "recommended_action": "define_new",
+        "notes": ""
+      }
+    },
+    {
+      "extracted_operation": {
+        "entity": "Entity",
+        "operation": "getProperties",
+        "parameters": [],
+        "return_type": "Property[]",
+        "source": "domain-concepts.json"
+      },
+      "alignment_result": {
+        "type": "new_method",
+        "target_operation": null,
+        "confidence": 0.85,
+        "similarity": "different",
+        "recommended_action": "define_new",
+        "notes": ""
+      }
+    },
+    {
+      "extracted_operation": {
+        "entity": "Relationship",
+        "operation": "isCrossBoundary",
+        "parameters": [],
+        "return_type": "boolean",
+        "source": "domain-concepts.json"
+      },
+      "alignment_result": {
+        "type": "new_method",
+        "target_operation": null,
+        "confidence": 0.85,
+        "similarity": "different",
+        "recommended_action": "define_new",
+        "notes": ""
+      }
+    },
+    {
+      "extracted_operation": {
+        "entity": "Relationship",
+        "operation": "getContainingBoundaries",
+        "parameters": [],
+        "return_type": "Boundary[]",
+        "source": "domain-concepts.json"
+      },
+      "alignment_result": {
+        "type": "new_method",
+        "target_operation": null,
+        "confidence": 0.85,
+        "similarity": "different",
+        "recommended_action": "define_new",
+        "notes": ""
+      }
+    },
+    {
+      "extracted_operation": {
+        "entity": "OrgModelMap",
+        "operation": "load",
+        "parameters": [
+          "document"
+        ],
+        "return_type": "void",
+        "source": "domain-concepts.json"
+      },
+      "alignment_result": {
+        "type": "new_method",
+        "target_operation": null,
+        "confidence": 0.85,
+        "similarity": "different",
+        "recommended_action": "define_new",
+        "notes": ""
+      }
+    },
+    {
+      "extracted_operation": {
+        "entity": "OrgModelMap",
+        "operation": "refresh",
+        "parameters": [],
+        "return_type": "void",
+        "source": "domain-concepts.json"
+      },
+      "alignment_result": {
+        "type": "new_method",
+        "target_operation": null,
+        "confidence": 0.85,
+        "similarity": "different",
+        "recommended_action": "define_new",
+        "notes": ""
+      }
+    },
+    {
+      "extracted_operation": {
+        "entity": "HierarchyView",
+        "operation": "selectModel",
+        "parameters": [
+          "model"
+        ],
+        "return_type": "void",
+        "source": "domain-concepts.json"
+      },
+      "alignment_result": {
+        "type": "new_method",
+        "target_operation": null,
+        "confidence": 0.85,
+        "similarity": "different",
+        "recommended_action": "define_new",
+        "notes": ""
+      }
+    },
+    {
+      "extracted_operation": {
+        "entity": "HierarchyView",
+        "operation": "toggleLevel",
+        "parameters": [
+          "level"
+        ],
+        "return_type": "void",
+        "source": "domain-concepts.json"
+      },
+      "alignment_result": {
+        "type": "new_method",
+        "target_operation": null,
+        "confidence": 0.85,
+        "similarity": "different",
+        "recommended_action": "define_new",
+        "notes": ""
+      }
+    },
+    {
+      "extracted_operation": {
+        "entity": "RelationshipView",
+        "operation": "focusModel",
+        "parameters": [
+          "model"
+        ],
+        "return_type": "void",
+        "source": "domain-concepts.json"
+      },
+      "alignment_result": {
+        "type": "new_method",
+        "target_operation": null,
+        "confidence": 0.85,
+        "similarity": "different",
+        "recommended_action": "define_new",
+        "notes": ""
+      }
+    },
+    {
+      "extracted_operation": {
+        "entity": "RelationshipView",
+        "operation": "showEntityProperties",
+        "parameters": [
+          "entity"
+        ],
+        "return_type": "void",
+        "source": "domain-concepts.json"
+      },
+      "alignment_result": {
+        "type": "new_method",
+        "target_operation": null,
+        "confidence": 0.85,
+        "similarity": "different",
+        "recommended_action": "define_new",
+        "notes": ""
+      }
+    },
+    {
+      "extracted_operation": {
+        "entity": "RelationshipView",
+        "operation": "highlightBoundaries",
+        "parameters": [
+          "relationship"
+        ],
+        "return_type": "void",
+        "source": "domain-concepts.json"
+      },
+      "alignment_result": {
+        "type": "new_method",
+        "target_operation": null,
+        "confidence": 0.85,
+        "similarity": "different",
+        "recommended_action": "define_new",
+        "notes": ""
+      }
+    },
+    {
+      "extracted_operation": {
+        "entity": "ModelBubble",
+        "operation": "enlarge",
+        "parameters": [],
+        "return_type": "void",
+        "source": "domain-concepts.json"
+      },
+      "alignment_result": {
+        "type": "new_method",
+        "target_operation": null,
+        "confidence": 0.85,
+        "similarity": "different",
+        "recommended_action": "define_new",
+        "notes": ""
+      }
+    },
+    {
+      "extracted_operation": {
+        "entity": "ModelBubble",
+        "operation": "shrink",
+        "parameters": [],
+        "return_type": "void",
+        "source": "domain-concepts.json"
+      },
+      "alignment_result": {
+        "type": "new_method",
+        "target_operation": null,
+        "confidence": 0.85,
+        "similarity": "different",
+        "recommended_action": "define_new",
+        "notes": ""
+      }
+    },
+    {
+      "extracted_operation": {
+        "entity": "ExplorationState",
+        "operation": "select",
+        "parameters": [
+          "item"
+        ],
+        "return_type": "void",
+        "source": "domain-concepts.json"
+      },
+      "alignment_result": {
+        "type": "new_method",
+        "target_operation": null,
+        "confidence": 0.85,
+        "similarity": "different",
+        "recommended_action": "define_new",
+        "notes": ""
+      }
+    },
+    {
+      "extracted_operation": {
+        "entity": "ExplorationState",
+        "operation": "clear",
+        "parameters": [],
+        "return_type": "void",
+        "source": "domain-concepts.json"
+      },
+      "alignment_result": {
+        "type": "new_method",
+        "target_operation": null,
+        "confidence": 0.85,
+        "similarity": "different",
+        "recommended_action": "define_new",
+        "notes": ""
+      }
+    }
+  ],
+  "terminology_alignments": [
+    {
+      "extracted_term": {
+        "term": "Org model",
+        "definition": "The organization's set of process and domain models",
+        "source": "domain-concepts.json"
+      },
+      "alignment_result": {
+        "type": "vocabulary_match",
+        "target_term": {
+          "term": "orgModel (folder)",
+          "definition": "The organization's process models stored under OrgDocument/orgModel",
+          "source": "orgModel"
+        },
+        "confidence": 0.7,
+        "relationship": "synonym",
+        "recommended_action": "adopt_standard",
+        "notes": "Use the existing folder name as the definition of scope."
+      }
+    },
+    {
+      "extracted_term": {
+        "term": "Org model document",
+        "definition": "The source document containing the models' hierarchy and collaboration diagrams",
+        "source": "domain-concepts.json"
+      },
+      "alignment_result": {
+        "type": "synonym_detected",
+        "target_term": {
+          "term": "Process folder documents + hierarchy-metadata.json",
+          "definition": "main.md, process.md, collaboration.md, domain-model.md per process; hierarchy-metadata.json for hierarchies",
+          "source": "orgModel/01 - Skill Development Process/vocabulary.md"
+        },
+        "confidence": 0.6,
+        "relationship": "similar",
+        "recommended_action": "clarify_distinction",
+        "notes": "It is a set of files, not one document (CONF-004)."
+      }
+    },
+    {
+      "extracted_term": {
+        "term": "Org Model Map",
+        "definition": "The interactive web page that visualizes the Org model",
+        "source": "domain-concepts.json"
+      },
+      "alignment_result": {
+        "type": "new_term",
+        "target_term": null,
+        "confidence": 0.9,
+        "relationship": "unrelated",
+        "recommended_action": "define_new",
+        "notes": "Product name."
+      }
+    },
+    {
+      "extracted_term": {
+        "term": "Model",
+        "definition": "One node in the model hierarchy",
+        "source": "domain-concepts.json"
+      },
+      "alignment_result": {
+        "type": "synonym_detected",
+        "target_term": {
+          "term": "Process Node",
+          "definition": "A single node in a hierarchical process tree",
+          "source": "orgModel/01 - Skill Development Process/vocabulary.md"
+        },
+        "confidence": 0.8,
+        "relationship": "synonym",
+        "recommended_action": "adopt_standard",
+        "notes": "Keep 'model' as on-screen wording; use Process Node in data and docs."
+      }
+    },
+    {
+      "extracted_term": {
+        "term": "Submodel",
+        "definition": "A model nested inside another model",
+        "source": "domain-concepts.json"
+      },
+      "alignment_result": {
+        "type": "synonym_detected",
+        "target_term": {
+          "term": "Process Decomposition / sub-process",
+          "definition": "Breaking a control participant into a child sub-process at Level N+1",
+          "source": "orgModel/01 - Skill Development Process/vocabulary.md"
+        },
+        "confidence": 0.8,
+        "relationship": "synonym",
+        "recommended_action": "adopt_standard",
+        "notes": ""
+      }
+    },
+    {
+      "extracted_term": {
+        "term": "Model level",
+        "definition": "One depth of the model hierarchy",
+        "source": "domain-concepts.json"
+      },
+      "alignment_result": {
+        "type": "vocabulary_match",
+        "target_term": {
+          "term": "Level (Level Content Guide)",
+          "definition": "Hierarchy depth, Level 0 = system overview",
+          "source": "orgModel/01 - Skill Development Process/vocabulary.md"
+        },
+        "confidence": 0.8,
+        "relationship": "synonym",
+        "recommended_action": "adopt_standard",
+        "notes": ""
+      }
+    },
+    {
+      "extracted_term": {
+        "term": "Boundary",
+        "definition": "A box boundary (Mermaid box ... end block) in a collaboration diagram",
+        "source": "domain-concepts.json"
+      },
+      "alignment_result": {
+        "type": "vocabulary_match",
+        "target_term": {
+          "term": "Box Boundary",
+          "definition": "Mermaid box block grouping participants under a named system boundary",
+          "source": "orgModel/01 - Skill Development Process/vocabulary.md"
+        },
+        "confidence": 0.9,
+        "relationship": "synonym",
+        "recommended_action": "adopt_standard",
+        "notes": "Resolved: CONF-001"
+      }
+    },
+    {
+      "extracted_term": {
+        "term": "Entity",
+        "definition": "A business entity: a participant with the entity stereotype",
+        "source": "domain-concepts.json"
+      },
+      "alignment_result": {
+        "type": "vocabulary_match",
+        "target_term": {
+          "term": "Participant Stereotype (entity)",
+          "definition": "One of four participant roles: actor, boundary, control, entity",
+          "source": "orgModel/01 - Skill Development Process/vocabulary.md"
+        },
+        "confidence": 0.9,
+        "relationship": "synonym",
+        "recommended_action": "adopt_standard",
+        "notes": "Resolved: CONF-002; means business entity"
+      }
+    },
+    {
+      "extracted_term": {
+        "term": "Property",
+        "definition": "A detail of a business entity: an attribute of the matching domain-model class",
+        "source": "domain-concepts.json"
+      },
+      "alignment_result": {
+        "type": "new_term",
+        "target_term": null,
+        "confidence": 0.7,
+        "relationship": "unrelated",
+        "recommended_action": "define_new",
+        "notes": "Decided: attribute of the matching domain-model class."
+      }
+    },
+    {
+      "extracted_term": {
+        "term": "Relationship line",
+        "definition": "The drawn line for a relationship between entities",
+        "source": "domain-concepts.json"
+      },
+      "alignment_result": {
+        "type": "new_term",
+        "target_term": null,
+        "confidence": 0.8,
+        "relationship": "unrelated",
+        "recommended_action": "define_new",
+        "notes": ""
+      }
+    },
+    {
+      "extracted_term": {
+        "term": "Cross-boundary link",
+        "definition": "A relationship between business entities in different box boundaries",
+        "source": "domain-concepts.json"
+      },
+      "alignment_result": {
+        "type": "new_term",
+        "target_term": null,
+        "confidence": 0.8,
+        "relationship": "unrelated",
+        "recommended_action": "define_new",
+        "notes": "Related to VR-1/VR-2 boundary rules, which govern messages entering a box boundary."
+      }
+    },
+    {
+      "extracted_term": {
+        "term": "Hierarchy view",
+        "definition": "The model tree showing models in levels",
+        "source": "domain-concepts.json"
+      },
+      "alignment_result": {
+        "type": "synonym_detected",
+        "target_term": {
+          "term": "Hierarchy Index",
+          "definition": "Root-level table and flowchart of all process nodes",
+          "source": "orgModel/01 - Skill Development Process/vocabulary.md"
+        },
+        "confidence": 0.65,
+        "relationship": "similar",
+        "recommended_action": "clarify_distinction",
+        "notes": "Hierarchy view is the interactive form of the Hierarchy Index."
+      }
+    },
+    {
+      "extracted_term": {
+        "term": "Relationship view",
+        "definition": "The view showing boundaries, submodels, entities and relationships",
+        "source": "domain-concepts.json"
+      },
+      "alignment_result": {
+        "type": "new_term",
+        "target_term": null,
+        "confidence": 0.8,
+        "relationship": "unrelated",
+        "recommended_action": "define_new",
+        "notes": ""
+      }
+    },
+    {
+      "extracted_term": {
+        "term": "Bubble",
+        "definition": "The shape representing a model in the relationship view",
+        "source": "domain-concepts.json"
+      },
+      "alignment_result": {
+        "type": "new_term",
+        "target_term": null,
+        "confidence": 0.9,
+        "relationship": "unrelated",
+        "recommended_action": "define_new",
+        "notes": "Project-specific UI term."
+      }
+    },
+    {
+      "extracted_term": {
+        "term": "Model landscape",
+        "definition": "The whole set of models and their relationships",
+        "source": "domain-concepts.json"
+      },
+      "alignment_result": {
+        "type": "new_term",
+        "target_term": null,
+        "confidence": 0.7,
+        "relationship": "unrelated",
+        "recommended_action": "define_new",
+        "notes": "Informal; could be dropped in favour of 'orgModel'."
+      }
+    }
+  ],
+  "relationship_alignments": [
+    {
+      "extracted_relationship": {
+        "id": "REL-001",
+        "source_entity": "OrgModelDocument",
+        "target_entity": "Model",
+        "type": "composition"
+      },
+      "alignment_result": {
+        "alignment_pattern": "existing_pattern",
+        "similar_relationships": [
+          {
+            "source": "HierarchyMetadata",
+            "target": "ProcessNode",
+            "type": "contains",
+            "model": "orgModel/01 - Skill Development Process/domain-model.md"
+          }
+        ],
+        "recommended_action": "use_existing_pattern",
+        "notes": ""
+      }
+    },
+    {
+      "extracted_relationship": {
+        "id": "REL-002",
+        "source_entity": "Model",
+        "target_entity": "Model",
+        "type": "composition"
+      },
+      "alignment_result": {
+        "alignment_pattern": "existing_pattern",
+        "similar_relationships": [
+          {
+            "source": "ProcessNode",
+            "target": "ProcessNode",
+            "type": "is parent of",
+            "model": "orgModel/01 - Skill Development Process/domain-model.md"
+          }
+        ],
+        "recommended_action": "use_existing_pattern",
+        "notes": ""
+      }
+    },
+    {
+      "extracted_relationship": {
+        "id": "REL-003",
+        "source_entity": "ModelLevel",
+        "target_entity": "Model",
+        "type": "aggregation"
+      },
+      "alignment_result": {
+        "alignment_pattern": "existing_pattern",
+        "similar_relationships": [
+          {
+            "source": "HierarchyMetadata",
+            "target": "ProcessNode",
+            "type": "nodes grouped by level in hierarchy_statistics.nodes_by_level",
+            "model": "orgModel/01 - Skill Development Process/domain-model.md"
+          }
+        ],
+        "recommended_action": "use_existing_pattern",
+        "notes": ""
+      }
+    },
+    {
+      "extracted_relationship": {
+        "id": "REL-004",
+        "source_entity": "Model",
+        "target_entity": "Boundary",
+        "type": "composition"
+      },
+      "alignment_result": {
+        "alignment_pattern": "new_pattern",
+        "similar_relationships": [],
+        "recommended_action": "define_new_pattern",
+        "notes": ""
+      }
+    },
+    {
+      "extracted_relationship": {
+        "id": "REL-005",
+        "source_entity": "Boundary",
+        "target_entity": "Entity",
+        "type": "composition"
+      },
+      "alignment_result": {
+        "alignment_pattern": "new_pattern",
+        "similar_relationships": [],
+        "recommended_action": "define_new_pattern",
+        "notes": "Entity = business entity (entity-stereotype participant)."
+      }
+    },
+    {
+      "extracted_relationship": {
+        "id": "REL-006",
+        "source_entity": "Entity",
+        "target_entity": "Property",
+        "type": "composition"
+      },
+      "alignment_result": {
+        "alignment_pattern": "existing_pattern",
+        "similar_relationships": [
+          {
+            "source": "Domain class",
+            "target": "Attribute",
+            "type": "has (class diagram attributes)",
+            "model": "orgModel/01 - Skill Development Process/domain-model.md"
+          }
+        ],
+        "recommended_action": "use_existing_pattern",
+        "notes": ""
+      }
+    },
+    {
+      "extracted_relationship": {
+        "id": "REL-007",
+        "source_entity": "Relationship",
+        "target_entity": "Entity",
+        "type": "association"
+      },
+      "alignment_result": {
+        "alignment_pattern": "new_pattern",
+        "similar_relationships": [],
+        "recommended_action": "define_new_pattern",
+        "notes": "Entity = business entity (entity-stereotype participant)."
+      }
+    },
+    {
+      "extracted_relationship": {
+        "id": "REL-008",
+        "source_entity": "Relationship",
+        "target_entity": "Entity",
+        "type": "association"
+      },
+      "alignment_result": {
+        "alignment_pattern": "new_pattern",
+        "similar_relationships": [],
+        "recommended_action": "define_new_pattern",
+        "notes": "Entity = business entity (entity-stereotype participant)."
+      }
+    },
+    {
+      "extracted_relationship": {
+        "id": "REL-009",
+        "source_entity": "Model",
+        "target_entity": "Model",
+        "type": "association"
+      },
+      "alignment_result": {
+        "alignment_pattern": "new_pattern",
+        "similar_relationships": [],
+        "recommended_action": "define_new_pattern",
+        "notes": ""
+      }
+    },
+    {
+      "extracted_relationship": {
+        "id": "REL-010",
+        "source_entity": "OrgModelMap",
+        "target_entity": "OrgModelDocument",
+        "type": "dependency"
+      },
+      "alignment_result": {
+        "alignment_pattern": "new_pattern",
+        "similar_relationships": [],
+        "recommended_action": "define_new_pattern",
+        "notes": ""
+      }
+    },
+    {
+      "extracted_relationship": {
+        "id": "REL-011",
+        "source_entity": "OrgModelMap",
+        "target_entity": "HierarchyView",
+        "type": "composition"
+      },
+      "alignment_result": {
+        "alignment_pattern": "new_pattern",
+        "similar_relationships": [],
+        "recommended_action": "define_new_pattern",
+        "notes": ""
+      }
+    },
+    {
+      "extracted_relationship": {
+        "id": "REL-012",
+        "source_entity": "OrgModelMap",
+        "target_entity": "RelationshipView",
+        "type": "composition"
+      },
+      "alignment_result": {
+        "alignment_pattern": "new_pattern",
+        "similar_relationships": [],
+        "recommended_action": "define_new_pattern",
+        "notes": ""
+      }
+    },
+    {
+      "extracted_relationship": {
+        "id": "REL-013",
+        "source_entity": "RelationshipView",
+        "target_entity": "ModelBubble",
+        "type": "composition"
+      },
+      "alignment_result": {
+        "alignment_pattern": "new_pattern",
+        "similar_relationships": [],
+        "recommended_action": "define_new_pattern",
+        "notes": ""
+      }
+    },
+    {
+      "extracted_relationship": {
+        "id": "REL-014",
+        "source_entity": "ModelBubble",
+        "target_entity": "Model",
+        "type": "association"
+      },
+      "alignment_result": {
+        "alignment_pattern": "new_pattern",
+        "similar_relationships": [],
+        "recommended_action": "define_new_pattern",
+        "notes": ""
+      }
+    },
+    {
+      "extracted_relationship": {
+        "id": "REL-015",
+        "source_entity": "HierarchyView",
+        "target_entity": "ExplorationState",
+        "type": "association"
+      },
+      "alignment_result": {
+        "alignment_pattern": "new_pattern",
+        "similar_relationships": [],
+        "recommended_action": "define_new_pattern",
+        "notes": ""
+      }
+    },
+    {
+      "extracted_relationship": {
+        "id": "REL-016",
+        "source_entity": "RelationshipView",
+        "target_entity": "ExplorationState",
+        "type": "association"
+      },
+      "alignment_result": {
+        "alignment_pattern": "new_pattern",
+        "similar_relationships": [],
+        "recommended_action": "define_new_pattern",
+        "notes": ""
+      }
+    }
+  ],
+  "conflicts_detected": [
+    {
+      "conflict_id": "CONF-001",
+      "type": "naming_conflict",
+      "severity": "high",
+      "status": "resolved",
+      "resolution": "map_to_box_boundary (decided 2026-12-10)",
+      "affected_items": [
+        "ENT-004",
+        "Boundary"
+      ],
+      "description": "'Boundary' means three different things in the orgModel: a box grouping in collaboration.md, a participant with the boundary stereotype, and a decomposed [NN]-[Name]Boundary sub-process folder. The map's 'boundary' (a container of entities that can be highlighted) most closely matches the box grouping.",
+      "resolution_options": [
+        {
+          "option": "map_to_box_boundary",
+          "description": "Define the map's Boundary as a collaboration-diagram box boundary",
+          "impact": "Consistent with the org's diagrams; boundary sub-folders then appear as submodels, not boundaries"
+        },
+        {
+          "option": "map_to_boundary_folder",
+          "description": "Define the map's Boundary as a [NN]-[Name]Boundary sub-process folder",
+          "impact": "Mixes boundaries and submodels; contradicts R-003/R-004 listing them separately"
+        }
+      ]
+    },
+    {
+      "conflict_id": "CONF-002",
+      "type": "definition_conflict",
+      "severity": "high",
+      "status": "resolved",
+      "resolution": "entity_stereotype_only: Entity means business entity, a participant with the entity stereotype; properties and relationship lines taken from the matching domain-model class (decided 2026-12-10)",
+      "affected_items": [
+        "ENT-005",
+        "ENT-006",
+        "ENT-007",
+        "Entity",
+        "Property"
+      ],
+      "description": "The map's 'entity' sits inside a boundary and has properties. Collaboration participants sit inside boundaries but have no properties; domain-model classes have properties (attributes) but are not placed in boundaries. 'Entity' is also one of the four participant stereotypes.",
+      "resolution_options": [
+        {
+          "option": "participants_with_class_details",
+          "description": "Show collaboration participants inside boundaries; when a participant matches a domain-model class, show that class's attributes as its properties",
+          "impact": "Uses both existing documents; needs a name match between participants and classes"
+        },
+        {
+          "option": "domain_classes_only",
+          "description": "Treat entities as domain-model classes and group them by boundary using a new mapping",
+          "impact": "Requires recording which boundary each class belongs to, which the orgModel does not do today"
+        },
+        {
+          "option": "entity_stereotype_only",
+          "description": "Show only participants with the entity stereotype (business entities)",
+          "impact": "Hides actors, boundaries and controls; keeps the map focused on business entities"
+        }
+      ]
+    },
+    {
+      "conflict_id": "CONF-003",
+      "type": "structure_conflict",
+      "severity": "medium",
+      "status": "resolved",
+      "resolution": "derive_levels from node level in hierarchy-metadata.json (DD-005, decided 2026-12-10)",
+      "affected_items": [
+        "ENT-003",
+        "ModelLevel"
+      ],
+      "description": "The map treats a model level as its own thing; the org stores level only as a ProcessNode attribute.",
+      "resolution_options": [
+        {
+          "option": "derive_levels",
+          "description": "Derive levels by grouping ProcessNodes on their level value",
+          "impact": "No orgModel change needed"
+        }
+      ]
+    },
+    {
+      "conflict_id": "CONF-004",
+      "type": "structure_conflict",
+      "severity": "medium",
+      "status": "resolved",
+      "resolution": "require_hierarchy_metadata: the model tree comes from hierarchy-metadata.json; missing model information is added to the file and the writing skills updated as needed (DD-004, decided 2026-12-10)",
+      "affected_items": [
+        "ENT-001",
+        "OrgModelDocument"
+      ],
+      "description": "The requirements speak of one 'Org model document', but the orgModel is a set of folders and Markdown files, and no folder yet has hierarchy-metadata.json, so the hierarchy must be read from folder names and main.md links.",
+      "resolution_options": [
+        {
+          "option": "read_orgmodel_folders",
+          "description": "Build the map's data by reading the orgModel folders and their Mermaid diagrams",
+          "impact": "Works with today's files; parsing Markdown/Mermaid is fragile"
+        },
+        {
+          "option": "require_hierarchy_metadata",
+          "description": "Use hierarchy-metadata.json as the structural source and Markdown only for details",
+          "impact": "More reliable; needs hierarchy-management run on each orgModel process first"
+        }
+      ]
+    }
+  ],
+  "recommendations": [
+    {
+      "id": "REC-001",
+      "type": "clarification",
+      "priority": "high",
+      "status": "accepted",
+      "description": "Decide what the map's Boundary is (CONF-001). Accepted 2026-12-10: a collaboration-diagram box boundary.",
+      "impact": "Fixes the meaning of R-003, R-011 and R-015",
+      "implementation": "Record the decision through change-management or as a note in requirements; update domain-concepts.json"
+    },
+    {
+      "id": "REC-002",
+      "type": "clarification",
+      "priority": "high",
+      "status": "accepted_with_change",
+      "description": "Decide what the map's Entity and Property are (CONF-002). Decided 2026-12-10: Entity is a business entity (participant with the entity stereotype), not any participant; properties and relationship lines taken from the matching domain-model class.",
+      "impact": "Fixes the meaning of R-005, R-013, R-014 and the data the page needs",
+      "implementation": "Update domain-concepts.json; answer as part of OQ-1"
+    },
+    {
+      "id": "REC-003",
+      "type": "standardization",
+      "priority": "medium",
+      "description": "Use ProcessNode's identifiers (node_id, level, parent_id, children_ids) for Model in the map's data format, keeping 'model' as on-screen wording.",
+      "impact": "Lets the map read hierarchy-metadata.json directly where it exists",
+      "implementation": "Apply when designing the data format"
+    },
+    {
+      "id": "REC-004",
+      "type": "clarification",
+      "priority": "medium",
+      "status": "accepted",
+      "description": "Decided 2026-12-10: hierarchy-metadata.json is the model-tree source (CONF-004). Options were: read orgModel folders directly, or rely on hierarchy-metadata.json.",
+      "impact": "Answers OQ-1 for the model tree and shapes the update process (R-020, OQ-2)",
+      "implementation": "Add the missing information to hierarchy-metadata.json and update hierarchy-management and related skills (design-decisions.md G-01 to G-07)"
+    },
+    {
+      "id": "REC-005",
+      "type": "standardization",
+      "priority": "low",
+      "description": "Consider the org's Interactive Mockup pattern (standalone HTML opened via file://, no build step or server) for delivering the web page.",
+      "impact": "Simple to host and update; consistent with an existing org convention",
+      "implementation": "Evaluate during design"
+    },
+    {
+      "id": "REC-006",
+      "type": "extension",
+      "priority": "low",
+      "description": "Propose OrgModelMap, Hierarchy view, Relationship view and Cross-boundary link as new vocabulary terms; keep ModelBubble and ExplorationState project-only.",
+      "impact": "Adds reusable visualization terms to the orgModel vocabulary",
+      "implementation": "orgmodel-update after the design is settled"
+    }
+  ]
+}

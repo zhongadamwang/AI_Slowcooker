@@ -1,0 +1,62 @@
+{
+  "$schema": "https://edps.dev/schemas/gate/v1.0.0",
+  "skill_id": "S39",
+  "skill_name": "model-validatealignment",
+  "version": "2.0.0",
+  "gate_type": "completion",
+  "severity": "hard",
+  "description": "Validates that the project's most recent modeling round was actually validated by validate_alignment.py and reached PASS. Hard in every archetype and not mode-aware: no archetype or collaboration mode can soften it.",
+  "checks": [
+    {
+      "id": "alignment_round_report_exists",
+      "type": "artifact_existence",
+      "severity": "hard",
+      "description": "At least one round report and the latest-round status pointer must exist",
+      "artifacts": [
+        "artifacts/Analysis/alignment-report-*.json",
+        "artifacts/Analysis/alignment-status.json"
+      ],
+      "remediation": "Run model-validatealignment/scripts/validate_alignment.py with --output-dir set to the project's artifacts/Analysis folder"
+    },
+    {
+      "id": "latest_round_passed",
+      "type": "json_query",
+      "severity": "hard",
+      "description": "The most recent modeling round must have status PASS",
+      "file": "artifacts/Analysis/alignment-status.json",
+      "json_path": "$.status",
+      "expected_value": "PASS",
+      "remediation": "Resolve the findings in the latest alignment report (answer clarification questions, fix or regenerate the affected models), then re-run validate_alignment.py under a new round ID"
+    },
+    {
+      "id": "round_scope_recorded",
+      "type": "json_query",
+      "severity": "hard",
+      "description": "The latest round must cover at least one boundary",
+      "file": "artifacts/Analysis/alignment-status.json",
+      "json_path": "$.boundary_scope.length",
+      "min_value": 1,
+      "remediation": "Run the validator with --root or --scope naming the boundary folders modeled in this round"
+    },
+    {
+      "id": "model_versions_recorded",
+      "type": "json_schema",
+      "severity": "hard",
+      "description": "The latest round must record the model versions it validated, so later edits can be detected as stale",
+      "file": "artifacts/Analysis/alignment-status.json",
+      "required_fields": [
+        "latest_round_id",
+        "source_model_versions",
+        "report_ref"
+      ],
+      "remediation": "Do not hand-write alignment-status.json; it is produced by validate_alignment.py. Before relying on an earlier PASS, run validate_alignment.py --check-stale on its report"
+    }
+  ],
+  "quality_score_weight": 0.08,
+  "bypass_allowed": false,
+  "workflow_archetypes": {
+    "standard": "hard",
+    "rapid": "hard",
+    "compliance": "hard"
+  }
+}

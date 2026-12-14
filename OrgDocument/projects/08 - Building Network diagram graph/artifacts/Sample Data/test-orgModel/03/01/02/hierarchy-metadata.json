@@ -1,0 +1,155 @@
+{
+  "schema_version": "1.2",
+  "root_process": {
+    "id": "scm-control-system",
+    "name": "SCM Control System Boundary",
+    "folder": ".",
+    "level": 2
+  },
+  "hierarchy_scope": {
+    "type": "subtree",
+    "parent_metadata": "../hierarchy-metadata.json",
+    "parent_participant": "SCMControlSystem",
+    "level_offset": 2,
+    "note": "Node levels in this file are relative to this folder (0 = this boundary). Add level_offset for the level in the full tree, which the root hierarchy-metadata.json records."
+  },
+  "generated_at": "2026-11-27T06:30:00Z",
+  "last_updated": "2026-11-27T06:30:00Z",
+  "complexity_thresholds": {
+    "level_0_max_interactions": 7,
+    "level_n_max_interactions": 12,
+    "decomposition_candidate_min_interactions": 5
+  },
+  "nodes": {
+    "SCMParent": {
+      "id": "SCMParent",
+      "label": "SCM Control Processing",
+      "type": "actor",
+      "level": 0,
+      "status": "leaf",
+      "folder": null,
+      "parent_id": null,
+      "children": [],
+      "source_diagram": "collaboration.md",
+      "decomposition_link": null,
+      "complexity_metrics": null
+    },
+    "SCMJobProcedure": {
+      "id": "SCMJobProcedure",
+      "label": "JobProcedure Package",
+      "type": "actor",
+      "level": 0,
+      "status": "leaf",
+      "folder": null,
+      "parent_id": null,
+      "children": [],
+      "source_diagram": "collaboration.md",
+      "decomposition_link": null,
+      "complexity_metrics": null
+    },
+    "SCMHMI": {
+      "id": "SCMHMI",
+      "label": "HMI",
+      "type": "actor",
+      "level": 0,
+      "status": "leaf",
+      "folder": null,
+      "parent_id": null,
+      "children": [],
+      "source_diagram": "collaboration.md",
+      "decomposition_link": null,
+      "complexity_metrics": null
+    },
+    "WITSReceiver": {
+      "id": "WITSReceiver",
+      "label": "Pason / NOV",
+      "type": "actor",
+      "level": 0,
+      "status": "leaf",
+      "folder": null,
+      "parent_id": null,
+      "children": [],
+      "source_diagram": "collaboration.md",
+      "decomposition_link": null,
+      "complexity_metrics": null
+    },
+    "SCMDCInterface": {
+      "id": "SCMDCInterface",
+      "label": "SCMDC Interface",
+      "type": "boundary",
+      "level": 0,
+      "status": "leaf",
+      "folder": null,
+      "parent_id": null,
+      "children": [],
+      "source_diagram": "collaboration.md",
+      "decomposition_link": null,
+      "complexity_metrics": null
+    },
+    "DataCollector": {
+      "id": "DataCollector",
+      "label": "Data Collector",
+      "type": "control",
+      "level": 0,
+      "status": "available",
+      "folder": null,
+      "parent_id": null,
+      "children": [],
+      "source_diagram": "collaboration.md",
+      "decomposition_link": null,
+      "complexity_metrics": {
+        "interaction_count": 8,
+        "participant_count": 8,
+        "nesting_depth": 1,
+        "complexity_warning": "none",
+        "decomposition_candidates": []
+      }
+    },
+    "PLC": {
+      "id": "PLC",
+      "label": "PLC",
+      "type": "entity",
+      "level": 0,
+      "status": "leaf",
+      "folder": null,
+      "parent_id": null,
+      "children": [],
+      "source_diagram": "collaboration.md",
+      "decomposition_link": null,
+      "complexity_metrics": null
+    },
+    "WITSBox": {
+      "id": "WITSBox",
+      "label": "WITS Box",
+      "type": "boundary",
+      "level": 0,
+      "status": "leaf",
+      "folder": null,
+      "parent_id": null,
+      "children": [],
+      "source_diagram": "collaboration.md",
+      "decomposition_link": null,
+      "complexity_metrics": null
+    }
+  },
+  "hierarchy_statistics": {
+    "total_nodes": 8,
+    "max_depth": 0,
+    "leaf_count": 8,
+    "decomposed_count": 0,
+    "available_count": 1,
+    "boundary_count": 2,
+    "nodes_by_level": {
+      "0": 8
+    },
+    "breadth_at_deepest_level": 8,
+    "scale_management": {
+      "critical_warnings": [],
+      "advisory_warnings": [],
+      "decomposition_candidates": [],
+      "total_interactions_by_level": {
+        "0": 8
+      }
+    }
+  }
+}
