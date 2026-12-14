@@ -10,7 +10,8 @@
 
 ## Participants
 
-- **Developer** (actor): Runs the iteration project and asks the AI Assistant for this work.
+- **Developer** (actor): Runs the iteration project and asks for this work through Process, Change and Model Integration.
+- **Process, Change and Model Integration** (actor): The parent skill group in [01](../collaboration.md). It passes the Developer's requests to the AI Assistant and the results back (hierarchy-validation HV-2; PRJ-10 DD-008).
 - **Project Owner** (actor): Approves or rejects changes, through the Developer.
 - **AI Assistant** (boundary): The role that runs the skills for the Developer (DD-003).
 - **Change Recording** (control): `change-management`: records and classifies a change.
@@ -31,10 +32,11 @@
 
 ```mermaid
 sequenceDiagram
-    %% Stereotypes: Developer=actor, ProjectOwner=actor | AIAssistant=boundary | ChangeRecording=control, ImpactAnalysis=control, ProcessMergePlanning=control, TopRequirementsUpdate=control, IntegrationPlanning=control, OrgModelUpdate=control | DomainConcepts=entity, ChangeRecord=entity, ImpactReport=entity, ProcessMergePlan=entity, OrgModelUpdatePlan=entity, IntegrationPlan=entity, OrgModel=entity
+    %% Stereotypes: Developer=actor, ProjectOwner=actor, ChangeIntegration=actor | AIAssistant=boundary | ChangeRecording=control, ImpactAnalysis=control, ProcessMergePlanning=control, TopRequirementsUpdate=control, IntegrationPlanning=control, OrgModelUpdate=control | DomainConcepts=entity, ChangeRecord=entity, ImpactReport=entity, ProcessMergePlan=entity, OrgModelUpdatePlan=entity, IntegrationPlan=entity, OrgModel=entity
     %% Not decomposed: ChangeRecording, ImpactAnalysis, ProcessMergePlanning, TopRequirementsUpdate, IntegrationPlanning, OrgModelUpdate (each is one skill; PRJ-10 DD-005)
     participant Developer@{ "type": "actor", "label": "Developer" }
     participant ProjectOwner@{ "type": "actor", "label": "Project Owner" }
+    participant ChangeIntegration@{ "type": "actor", "label": "Process, Change and Model Integration" }
 
     box Process, Change and Model Integration
         participant AIAssistant@{ "type": "boundary", "label": "AI Assistant" }
@@ -53,16 +55,19 @@ sequenceDiagram
         participant OrgModel@{ "type": "entity", "label": "Org Model" }
     end
 
-    Developer->>AIAssistant: Record a change
+    Developer->>ChangeIntegration: Record a change
+    ChangeIntegration->>AIAssistant: Record a change
     AIAssistant->>ChangeRecording: Classify and record it
     ChangeRecording->>ChangeRecord: Write the change record
     AIAssistant->>ImpactAnalysis: Trace the impact
     ImpactAnalysis->>OrgModel: Read the affected levels
     ImpactAnalysis->>ImpactReport: Write risk and affected artifacts
-    AIAssistant-->>Developer: Change and impact ready
+    AIAssistant-->>ChangeIntegration: Change and impact ready
+    ChangeIntegration-->>Developer: Change and impact ready
     Developer->>ProjectOwner: Ask for a decision
     ProjectOwner-->>Developer: Accept or reject
-    Developer->>AIAssistant: Integrate the accepted changes
+    Developer->>ChangeIntegration: Integrate the accepted changes
+    ChangeIntegration->>AIAssistant: Integrate the accepted changes
     AIAssistant->>ProcessMergePlanning: Plan where new processes fit
     ProcessMergePlanning->>DomainConcepts: Read new process entities
     ProcessMergePlanning->>ProcessMergePlan: Write the merge plan
@@ -75,11 +80,13 @@ sequenceDiagram
     OrgModelUpdate->>IntegrationPlan: Read accepted items
     OrgModelUpdate->>OrgModel: Update model documents
     OrgModelUpdate->>ChangeRecord: Mark implemented
-    AIAssistant-->>Developer: Org model updated
+    AIAssistant-->>ChangeIntegration: Org model updated
+    ChangeIntegration-->>Developer: Org model updated
 ```
 
 ## Key Interactions
 
+- The Developer's requests reach this level through **Process, Change and Model Integration**, the parent skill group, which hands them to the AI Assistant (HV-2).
 - Nothing reaches the org model without the Project Owner's decision, relayed by the Developer.
 - The four planning skills only write plans; **Org Model Update** is the only writer to `OrgDocument/orgModel`.
 - **Impact Analysis** runs in what-if mode first; apply mode only repairs navigation links.

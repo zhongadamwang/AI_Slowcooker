@@ -6,6 +6,7 @@
 **Parent Process**: Root
 **Archetype**: standard
 **Last Updated**: 2026-12-13
+**Status**: Active  
 
 ## Business Model Overview
 

@@ -10,7 +10,8 @@
 
 ## Participants
 
-- **Developer** (actor): Runs the iteration project and asks the AI Assistant for this work.
+- **Developer** (actor): Runs the iteration project and asks for this work through Compliance and Validation.
+- **Compliance and Validation** (actor): The parent skill group in [01](../collaboration.md). It passes the Developer's requests to the AI Assistant and the results back (hierarchy-validation HV-2; PRJ-10 DD-008).
 - **AI Assistant** (boundary): The role that runs the skills for the Developer (DD-003).
 - **Hierarchy Validation Check** (control): `hierarchy-validation`: checks types, cross-references and naming across levels.
 - **Compliance Check** (control): `edps-compliance`: scores compliance in groups A, B and C.
@@ -25,9 +26,10 @@
 
 ```mermaid
 sequenceDiagram
-    %% Stereotypes: Developer=actor | AIAssistant=boundary | HierarchyValidationCheck=control, ComplianceCheck=control, SuiteTesting=control | OrgModel=entity, AIAgentSkill=entity, HierarchyValidationReport=entity, ComplianceReport=entity, IntegrationTestReport=entity
+    %% Stereotypes: Developer=actor, ComplianceValidation=actor | AIAssistant=boundary | HierarchyValidationCheck=control, ComplianceCheck=control, SuiteTesting=control | OrgModel=entity, AIAgentSkill=entity, HierarchyValidationReport=entity, ComplianceReport=entity, IntegrationTestReport=entity
     %% Not decomposed: HierarchyValidationCheck, ComplianceCheck, SuiteTesting (each is one skill; PRJ-10 DD-005)
     participant Developer@{ "type": "actor", "label": "Developer" }
+    participant ComplianceValidation@{ "type": "actor", "label": "Compliance and Validation" }
 
     box Compliance and Validation
         participant AIAssistant@{ "type": "boundary", "label": "AI Assistant" }
@@ -41,7 +43,8 @@ sequenceDiagram
         participant IntegrationTestReport@{ "type": "entity", "label": "Integration Test Report" }
     end
 
-    Developer->>AIAssistant: Check the work
+    Developer->>ComplianceValidation: Check the work
+    ComplianceValidation->>AIAssistant: Check the work
     AIAssistant->>HierarchyValidationCheck: Validate the hierarchy
     HierarchyValidationCheck->>OrgModel: Read folders, diagrams and metadata
     HierarchyValidationCheck->>HierarchyValidationReport: Write HV, HX and HN results
@@ -52,10 +55,12 @@ sequenceDiagram
     AIAssistant->>SuiteTesting: Run the suite
     SuiteTesting->>AIAgentSkill: Run each skill's checks
     SuiteTesting->>IntegrationTestReport: Write results
-    AIAssistant-->>Developer: Results, with each failure named
+    AIAssistant-->>ComplianceValidation: Results, with each failure named
+    ComplianceValidation-->>Developer: Results, with each failure named
 ```
 
 ## Key Interactions
 
+- The Developer's requests reach this level through **Compliance and Validation**, the parent skill group, which hands them to the AI Assistant (HV-2).
 - **Compliance Check** does not re-implement the boundary or hierarchy rules: group A uses the results of [05/01](../05/01/main.md)'s boundary validation and group B uses the Hierarchy Validation Report.
 - If the hierarchy is INVALID, groups B and C are BLOCKED.

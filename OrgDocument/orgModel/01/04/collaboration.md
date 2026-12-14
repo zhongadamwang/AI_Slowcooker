@@ -10,7 +10,8 @@
 
 ## Participants
 
-- **Developer** (actor): Runs the iteration project and asks the AI Assistant for this work.
+- **Developer** (actor): Runs the iteration project and asks for this work through Planning.
+- **Planning** (actor): The parent skill group in [01](../collaboration.md). It passes the Developer's requests to the AI Assistant and the results back (hierarchy-validation HV-2; PRJ-10 DD-008).
 - **AI Assistant** (boundary): The role that runs the skills for the Developer (DD-003).
 - **Task Derivation** (control): `plan-derivetasks`.
 - **Effort Estimation** (control): `plan-estimateeffort`.
@@ -24,9 +25,10 @@
 
 ```mermaid
 sequenceDiagram
-    %% Stereotypes: Developer=actor | AIAssistant=boundary | TaskDerivation=control, EffortEstimation=control, ScheduleBuilding=control | RequirementsSet=entity, TaskBreakdown=entity, EffortEstimate=entity, ProjectSchedule=entity
+    %% Stereotypes: Developer=actor, Planning=actor | AIAssistant=boundary | TaskDerivation=control, EffortEstimation=control, ScheduleBuilding=control | RequirementsSet=entity, TaskBreakdown=entity, EffortEstimate=entity, ProjectSchedule=entity
     %% Not decomposed: TaskDerivation, EffortEstimation, ScheduleBuilding (each is one skill; PRJ-10 DD-005)
     participant Developer@{ "type": "actor", "label": "Developer" }
+    participant Planning@{ "type": "actor", "label": "Planning" }
 
     box Planning
         participant AIAssistant@{ "type": "boundary", "label": "AI Assistant" }
@@ -39,7 +41,8 @@ sequenceDiagram
         participant ProjectSchedule@{ "type": "entity", "label": "Project Schedule" }
     end
 
-    Developer->>AIAssistant: Plan the work
+    Developer->>Planning: Plan the work
+    Planning->>AIAssistant: Plan the work
     AIAssistant->>TaskDerivation: Derive the tasks
     TaskDerivation->>RequirementsSet: Read requirements, goals and scope
     TaskDerivation->>TaskBreakdown: Write tasks, criteria and dependencies
@@ -50,10 +53,12 @@ sequenceDiagram
     ScheduleBuilding->>TaskBreakdown: Read dependencies
     ScheduleBuilding->>EffortEstimate: Read expected durations
     ScheduleBuilding->>ProjectSchedule: Write schedule, critical path and milestones
-    AIAssistant-->>Developer: Plan ready for approval
+    AIAssistant-->>Planning: Plan ready for approval
+    Planning-->>Developer: Plan ready for approval
 ```
 
 ## Key Interactions
 
+- The Developer's requests reach this level through **Planning**, the parent skill group, which hands them to the AI Assistant (HV-2).
 - The three skills run in order; a change to tasks means re-running the estimates and the schedule.
 - No dates are invented: without a start date the schedule is in working days and marked uncommitted.

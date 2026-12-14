@@ -7,6 +7,7 @@ Terms used in this folder. Terms shared across the stages (Developer, AI Assista
 | Term | Definition | Synonyms | Notes |
 |---|---|---|---|
 | **Developer** | Runs the iteration project |  | Actor; see model 01 |
+| **UI Prototyping** | The parent skill group (participant `UIPrototyping` in 01/05), which passes the Developer's requests to this level |  | Actor; HV-2, DD-008 |
 | **Project Owner** | Reviews the prototype and gives feedback | Stakeholder, reviewer | Actor; see model 01 |
 | **AI Assistant** | The role that runs the skills for the Developer |  | Boundary; DD-003 |
 | **Inventory Generation** | Listing the screens with `screen-generateinventory` |  | Control |

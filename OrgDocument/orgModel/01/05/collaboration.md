@@ -10,7 +10,8 @@
 
 ## Participants
 
-- **Developer** (actor): Runs the iteration project and asks the AI Assistant for this work.
+- **Developer** (actor): Runs the iteration project and asks for this work through Design and Visualization.
+- **Design and Visualization** (actor): The parent skill group in [01](../collaboration.md). It passes the Developer's requests to the AI Assistant and the results back (hierarchy-validation HV-2; PRJ-10 DD-008).
 - **Project Owner** (actor): Reviews the prototype through the Developer.
 - **AI Assistant** (boundary): The role that runs the skills for the Developer (DD-003).
 - **Process Modeling and Hierarchy** (control): Draws diagrams, decomposes and documents models, builds the map.
@@ -27,9 +28,10 @@
 
 ```mermaid
 sequenceDiagram
-    %% Stereotypes: Developer=actor, ProjectOwner=actor | AIAssistant=boundary | ProcessModeling=control, UseCaseUIModeling=control, UIPrototyping=control | RequirementsSet=entity, DomainConcepts=entity, OrgModel=entity, ModelFolder=entity, UIModel=entity, UIPrototype=entity
+    %% Stereotypes: Developer=actor, ProjectOwner=actor, DesignVisualization=actor | AIAssistant=boundary | ProcessModeling=control, UseCaseUIModeling=control, UIPrototyping=control | RequirementsSet=entity, DomainConcepts=entity, OrgModel=entity, ModelFolder=entity, UIModel=entity, UIPrototype=entity
     participant Developer@{ "type": "actor", "label": "Developer" }
     participant ProjectOwner@{ "type": "actor", "label": "Project Owner" }
+    participant DesignVisualization@{ "type": "actor", "label": "Design and Visualization" }
 
     box Design and Visualization
         participant AIAssistant@{ "type": "boundary", "label": "AI Assistant" }
@@ -47,7 +49,8 @@ sequenceDiagram
         participant UIPrototype@{ "type": "entity", "label": "UI Prototype" }
     end
 
-    Developer->>AIAssistant: Design the work for this task
+    Developer->>DesignVisualization: Design the work for this task
+    DesignVisualization->>AIAssistant: Design the work for this task
     AIAssistant->>ProcessModeling: Model the processes
     ProcessModeling->>DomainConcepts: Read the concepts
     ProcessModeling->>ModelFolder: Write model folders and diagrams
@@ -60,16 +63,20 @@ sequenceDiagram
         AIAssistant->>UIPrototyping: Build the prototype
         UIPrototyping->>UIModel: Read the UI model
         UIPrototyping->>UIPrototype: Write screens, flows and design document
-        AIAssistant-->>Developer: Prototype ready
+        AIAssistant-->>DesignVisualization: Prototype ready
+        DesignVisualization-->>Developer: Prototype ready
         Developer->>ProjectOwner: Walk through the prototype
         ProjectOwner-->>Developer: Feedback
-        Developer->>AIAssistant: Record the feedback
+        Developer->>DesignVisualization: Record the feedback
+        DesignVisualization->>AIAssistant: Record the feedback
         AIAssistant->>UIPrototyping: Log and route the feedback
     end
-    AIAssistant-->>Developer: Design ready
+    AIAssistant-->>DesignVisualization: Design ready
+    DesignVisualization-->>Developer: Design ready
 ```
 
 ## Key Interactions
 
+- The Developer's requests reach this level through **Design and Visualization**, the parent skill group, which hands them to the AI Assistant (HV-2).
 - The three groups run in order: models first, then boundary models, then prototypes.
 - Prototyping happens only for a software boundary that has a UI model.

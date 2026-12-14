@@ -7,6 +7,7 @@ Terms used in this folder. Terms shared across the stages (Developer, AI Assista
 | Term | Definition | Synonyms | Notes |
 |---|---|---|---|
 | **Developer** | Runs the iteration project |  | Actor; see model 01 |
+| **Orchestration and Meta** | The parent skill group (participant `OrchestrationMeta` in 01), which passes the Developer's requests to this level |  | Actor; HV-2, DD-008 |
 | **AI Assistant** | The role that runs the skills for the Developer |  | Boundary; DD-003 |
 | **Skill Navigation** | Recommending skills with `edps-skill-navigator` | Skill Navigator | Control |
 | **Workflow Orchestration** | Running multi-skill workflows with `edps-workflow-orchestrator` | Natural Language Orchestration | Control |

@@ -7,6 +7,7 @@ Terms used in this folder. Terms shared across the stages (Developer, AI Assista
 | Term | Definition | Synonyms | Notes |
 |---|---|---|---|
 | **Developer** | Runs the iteration project |  | Actor; see model 01 |
+| **Requirements Processing** | The parent skill group (participant `RequirementsProcessing` in 01), which passes the Developer's requests to this level |  | Actor; HV-2, DD-008 |
 | **AI Assistant** | The role that runs the skills for the Developer |  | Boundary; DD-003 |
 | **Requirement Source** | A stakeholder or document that supplies requirements | Stakeholder | Actor |
 | **Requirements Sanitize** | Cleaning a source of non-business detail with `requirements-sanitize` |  | Control |

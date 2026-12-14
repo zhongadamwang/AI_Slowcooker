@@ -10,7 +10,8 @@
 
 ## Participants
 
-- **Developer** (actor): Runs the iteration project and asks the AI Assistant for this work.
+- **Developer** (actor): Runs the iteration project and asks for this work through Project Initialization and Tracking.
+- **Project Initialization and Tracking** (actor): The parent skill group in [01](../collaboration.md). It passes the Developer's requests to the AI Assistant and the results back (hierarchy-validation HV-2; PRJ-10 DD-008).
 - **Project Owner** (actor): Asks for the work and reads the status reports, through the Developer.
 - **AI Assistant** (boundary): The role that runs the skills for the Developer (DD-003).
 - **Project Setup** (control): `project-document-management`: creates the project folders and metadata.
@@ -29,10 +30,11 @@
 
 ```mermaid
 sequenceDiagram
-    %% Stereotypes: Developer=actor, ProjectOwner=actor | AIAssistant=boundary, GitHubAPI=boundary | ProjectSetup=control, PlanningTracking=control, StatusReporting=control, IssueCreateUpdate=control, IssueSync=control | ProjectRecord=entity, TaskBreakdown=entity, TaskFile=entity, StatusReport=entity, GitHubIssue=entity
+    %% Stereotypes: Developer=actor, ProjectOwner=actor, ProjectTracking=actor | AIAssistant=boundary, GitHubAPI=boundary | ProjectSetup=control, PlanningTracking=control, StatusReporting=control, IssueCreateUpdate=control, IssueSync=control | ProjectRecord=entity, TaskBreakdown=entity, TaskFile=entity, StatusReport=entity, GitHubIssue=entity
     %% Not decomposed: ProjectSetup, PlanningTracking, StatusReporting, IssueCreateUpdate, IssueSync (each is one skill; PRJ-10 DD-005)
     participant Developer@{ "type": "actor", "label": "Developer" }
     participant ProjectOwner@{ "type": "actor", "label": "Project Owner" }
+    participant ProjectTracking@{ "type": "actor", "label": "Project Initialization and Tracking" }
 
     box Project Initialization and Tracking
         participant AIAssistant@{ "type": "boundary", "label": "AI Assistant" }
@@ -53,7 +55,8 @@ sequenceDiagram
     end
 
     ProjectOwner->>Developer: Request an improvement
-    Developer->>AIAssistant: Start an iteration project
+    Developer->>ProjectTracking: Start an iteration project
+    ProjectTracking->>AIAssistant: Start an iteration project
     AIAssistant->>ProjectSetup: Create the project
     ProjectSetup->>ProjectRecord: Write folders, metadata and registry row
     AIAssistant->>PlanningTracking: Write the plan and tracking
@@ -67,7 +70,8 @@ sequenceDiagram
         IssueCreateUpdate->>TaskFile: Record the issue number
     end
     loop As tasks progress
-        Developer->>AIAssistant: Report progress
+        Developer->>ProjectTracking: Report progress
+        ProjectTracking->>AIAssistant: Report progress
         AIAssistant->>PlanningTracking: Record the task's status
         PlanningTracking->>TaskFile: Update status and criteria
         opt Tasks tracked on GitHub
@@ -79,12 +83,14 @@ sequenceDiagram
     AIAssistant->>StatusReporting: Report status
     StatusReporting->>ProjectRecord: Read plan and tracking
     StatusReporting->>StatusReport: Write the report
-    AIAssistant-->>Developer: Report ready
+    AIAssistant-->>ProjectTracking: Report ready
+    ProjectTracking-->>Developer: Report ready
     Developer->>ProjectOwner: Share the status report
 ```
 
 ## Key Interactions
 
+- The Developer's requests reach this level through **Project Initialization and Tracking**, the parent skill group, which hands them to the AI Assistant (HV-2).
 - **Project Setup** runs once per project; **Planning and Tracking** runs whenever a task starts, finishes or is blocked.
 - GitHub is optional and reached only through its REST API; the token stays in the local credentials file and is never committed.
 - The Project Owner hears about progress only through the Developer.

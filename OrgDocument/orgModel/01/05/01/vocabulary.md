@@ -7,6 +7,7 @@ Terms used in this folder. Terms shared across the stages (Developer, AI Assista
 | Term | Definition | Synonyms | Notes |
 |---|---|---|---|
 | **Developer** | Runs the iteration project |  | Actor; see model 01 |
+| **Process Modeling and Hierarchy** | The parent skill group (participant `ProcessModeling` in 01/05), which passes the Developer's requests to this level |  | Actor; HV-2, DD-008 |
 | **AI Assistant** | The role that runs the skills for the Developer |  | Boundary; DD-003 |
 | **Diagram Generation** | Drawing collaboration and class diagrams with `diagram-generatecollaboration` |  | Control |
 | **Hierarchy Management** | Decomposing control participants into sub-model folders with `hierarchy-management` |  | Control |

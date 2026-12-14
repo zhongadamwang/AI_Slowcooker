@@ -7,6 +7,7 @@ Terms used in this folder. Terms shared across the stages (Developer, AI Assista
 | Term | Definition | Synonyms | Notes |
 |---|---|---|---|
 | **Developer** | Runs the iteration project |  | Actor; see model 01 |
+| **Domain Analysis** | The parent skill group (participant `DomainAnalysis` in 01), which passes the Developer's requests to this level |  | Actor; HV-2, DD-008 |
 | **AI Assistant** | The role that runs the skills for the Developer |  | Boundary; DD-003 |
 | **Concept Extraction** | Extracting domain concepts with `domain-extractconcepts` |  | Control |
 | **Entity Alignment** | Comparing concepts with the org model using `domain-alignentities` |  | Control |

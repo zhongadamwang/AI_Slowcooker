@@ -7,6 +7,7 @@ Terms used in this folder. Terms shared across the stages (Developer, AI Assista
 | Term | Definition | Synonyms | Notes |
 |---|---|---|---|
 | **Developer** | Runs the iteration project |  | Actor; see model 01 |
+| **Planning** | The parent skill group (participant `Planning` in 01), which passes the Developer's requests to this level |  | Actor; HV-2, DD-008 |
 | **AI Assistant** | The role that runs the skills for the Developer |  | Boundary; DD-003 |
 | **Task Derivation** | Breaking requirements into tasks with `plan-derivetasks` |  | Control |
 | **Effort Estimation** | Estimating tasks with `plan-estimateeffort` |  | Control |

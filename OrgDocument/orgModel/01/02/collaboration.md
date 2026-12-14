@@ -10,7 +10,8 @@
 
 ## Participants
 
-- **Developer** (actor): Runs the iteration project and asks the AI Assistant for this work.
+- **Developer** (actor): Runs the iteration project and asks for this work through Requirements Processing.
+- **Requirements Processing** (actor): The parent skill group in [01](../collaboration.md). It passes the Developer's requests to the AI Assistant and the results back (hierarchy-validation HV-2; PRJ-10 DD-008).
 - **Requirement Source** (actor): A stakeholder or document that supplies requirements, through the Developer.
 - **AI Assistant** (boundary): The role that runs the skills for the Developer (DD-003).
 - **Requirements Sanitize** (control): `requirements-sanitize`.
@@ -29,10 +30,11 @@
 
 ```mermaid
 sequenceDiagram
-    %% Stereotypes: Developer=actor, RequirementSource=actor | AIAssistant=boundary | Sanitize=control, Ingest=control, Merge=control, GoalsExtraction=control, W5HAnalysisStep=control, ScopeMinimization=control | SourceMaterial=entity, SanitizedRequirements=entity, RequirementsSet=entity, W5HAnalysis=entity, ScopeAnalysis=entity
+    %% Stereotypes: Developer=actor, RequirementSource=actor, RequirementsProcessing=actor | AIAssistant=boundary | Sanitize=control, Ingest=control, Merge=control, GoalsExtraction=control, W5HAnalysisStep=control, ScopeMinimization=control | SourceMaterial=entity, SanitizedRequirements=entity, RequirementsSet=entity, W5HAnalysis=entity, ScopeAnalysis=entity
     %% Not decomposed: Sanitize, Ingest, Merge, GoalsExtraction, W5HAnalysisStep, ScopeMinimization (each is one skill; PRJ-10 DD-005)
     participant Developer@{ "type": "actor", "label": "Developer" }
     participant RequirementSource@{ "type": "actor", "label": "Requirement Source" }
+    participant RequirementsProcessing@{ "type": "actor", "label": "Requirements Processing" }
 
     box Requirements Processing
         participant AIAssistant@{ "type": "boundary", "label": "AI Assistant" }
@@ -50,7 +52,8 @@ sequenceDiagram
     end
 
     RequirementSource->>Developer: Supply documents and needs
-    Developer->>AIAssistant: Process the requirements
+    Developer->>RequirementsProcessing: Process the requirements
+    RequirementsProcessing->>AIAssistant: Process the requirements
     opt Source mixes business needs with implementation detail
         AIAssistant->>Sanitize: Clean the source
         Sanitize->>SourceMaterial: Read the original
@@ -69,12 +72,14 @@ sequenceDiagram
     W5HAnalysisStep->>W5HAnalysis: Write the analysis
     AIAssistant->>ScopeMinimization: Find the minimum viable scope
     ScopeMinimization->>ScopeAnalysis: Write features and MVP
-    AIAssistant-->>Developer: Requirements and goals ready
+    AIAssistant-->>RequirementsProcessing: Requirements and goals ready
+    RequirementsProcessing-->>Developer: Requirements and goals ready
     Developer->>RequirementSource: Confirm open questions
 ```
 
 ## Key Interactions
 
+- The Developer's requests reach this level through **Requirements Processing**, the parent skill group, which hands them to the AI Assistant (HV-2).
 - **Ingest** assigns the permanent requirement ids; a re-ingest keeps them.
 - **Sanitize** and **Merge** run only when the sources call for them.
 - Open questions found by goals, W5H and scope go back to the Requirement Source through the Developer.

@@ -10,7 +10,8 @@
 
 ## Participants
 
-- **Developer** (actor): Runs the iteration project and asks the AI Assistant for this work.
+- **Developer** (actor): Runs the iteration project and asks for this work through Domain Analysis.
+- **Domain Analysis** (actor): The parent skill group in [01](../collaboration.md). It passes the Developer's requests to the AI Assistant and the results back (hierarchy-validation HV-2; PRJ-10 DD-008).
 - **AI Assistant** (boundary): The role that runs the skills for the Developer (DD-003).
 - **Concept Extraction** (control): `domain-extractconcepts`.
 - **Entity Alignment** (control): `domain-alignentities`.
@@ -25,9 +26,10 @@
 
 ```mermaid
 sequenceDiagram
-    %% Stereotypes: Developer=actor | AIAssistant=boundary | ConceptExtraction=control, EntityAlignment=control, ConceptProposal=control | RequirementsSet=entity, OrgModel=entity, DomainConcepts=entity, DomainAlignment=entity, NewConceptProposal=entity
+    %% Stereotypes: Developer=actor, DomainAnalysis=actor | AIAssistant=boundary | ConceptExtraction=control, EntityAlignment=control, ConceptProposal=control | RequirementsSet=entity, OrgModel=entity, DomainConcepts=entity, DomainAlignment=entity, NewConceptProposal=entity
     %% Not decomposed: ConceptExtraction, EntityAlignment, ConceptProposal (each is one skill; PRJ-10 DD-005)
     participant Developer@{ "type": "actor", "label": "Developer" }
+    participant DomainAnalysis@{ "type": "actor", "label": "Domain Analysis" }
 
     box Domain Analysis
         participant AIAssistant@{ "type": "boundary", "label": "AI Assistant" }
@@ -41,7 +43,8 @@ sequenceDiagram
         participant NewConceptProposal@{ "type": "entity", "label": "New Concept Proposal" }
     end
 
-    Developer->>AIAssistant: Analyse the domain
+    Developer->>DomainAnalysis: Analyse the domain
+    DomainAnalysis->>AIAssistant: Analyse the domain
     AIAssistant->>ConceptExtraction: Extract the concepts
     ConceptExtraction->>RequirementsSet: Read requirements and goals
     ConceptExtraction->>DomainConcepts: Write entities, concepts, terms and relationships
@@ -52,10 +55,12 @@ sequenceDiagram
     AIAssistant->>ConceptProposal: Propose missing concepts
     ConceptProposal->>DomainAlignment: Read the gaps
     ConceptProposal->>NewConceptProposal: Write the proposals
-    AIAssistant-->>Developer: Concepts, alignment and proposals ready
+    AIAssistant-->>DomainAnalysis: Concepts, alignment and proposals ready
+    DomainAnalysis-->>Developer: Concepts, alignment and proposals ready
 ```
 
 ## Key Interactions
 
+- The Developer's requests reach this level through **Domain Analysis**, the parent skill group, which hands them to the AI Assistant (HV-2).
 - The three skills run in order; each reads the one before.
 - **Entity Alignment** only reads the org model; accepted changes are applied later by [06](../06/main.md).

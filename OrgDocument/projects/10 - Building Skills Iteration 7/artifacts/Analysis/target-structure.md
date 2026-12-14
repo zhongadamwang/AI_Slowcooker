@@ -13,7 +13,7 @@ This is the one design that T03 to T08 follow. **Points for your review are mark
 
 1. **Participants** are written as `participant Id@{ "type": "...", "label": "..." }`, the form model 01 uses today. The id is PascalCase and the label is in words.
 2. **Actors** are roles: Developer, Project Owner and Requirement Source. **The AI Assistant** is the boundary through which the Developer reaches each process (DD-003). **GitHub** is an external-system boundary. No people's names and no product names as actors (D-5).
-3. **Only the Developer sends into a box.** The Project Owner talks only to the Developer. This keeps one external actor per boundary (VR-1), and the first message lands on the AI Assistant boundary (VR-2).
+3. **Only the Developer sends into a box.** The Project Owner talks only to the Developer. This keeps one external actor per boundary (VR-1), and the first message lands on the AI Assistant boundary (VR-2). *Amended in T09 ([DD-008](design-decisions.md)): in a child diagram the parent skill group is the actor outside the box; the Developer asks it, and it sends into the box (HV-2).*
 4. **Controls are skills, or groups of skills.** Entities are the artifacts the skills write or read, and each entity has a class with the same name as its participant id (DD-002).
 5. **Shared artifact classes live in model 01's top domain model**, and each child defines only its own (DD-004).
 6. **A model is decomposed when its main diagram has more than 7 control participants** (DD-005). Each decomposed control gets a `%% Decomposition: Id → NN/collaboration.md` comment.

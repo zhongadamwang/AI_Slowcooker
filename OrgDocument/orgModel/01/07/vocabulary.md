@@ -7,6 +7,7 @@ Terms used in this folder. Terms shared across the stages (Developer, AI Assista
 | Term | Definition | Synonyms | Notes |
 |---|---|---|---|
 | **Developer** | Runs the iteration project |  | Actor; see model 01 |
+| **Compliance and Validation** | The parent skill group (participant `ComplianceValidation` in 01), which passes the Developer's requests to this level |  | Actor; HV-2, DD-008 |
 | **AI Assistant** | The role that runs the skills for the Developer |  | Boundary; DD-003 |
 | **Hierarchy Validation Check** | Checking the model hierarchy with `hierarchy-validation` | Hierarchy Validation | Control |
 | **Compliance Check** | Scoring EDPS compliance with `edps-compliance` | EDPS Compliance | Control |

@@ -7,6 +7,7 @@ Terms used in this folder. Terms shared across the stages (Developer, AI Assista
 | Term | Definition | Synonyms | Notes |
 |---|---|---|---|
 | **Developer** | Runs the iteration project |  | Actor; see model 01 |
+| **Design and Visualization** | The parent skill group (participant `DesignVisualization` in 01), which passes the Developer's requests to this level |  | Actor; HV-2, DD-008 |
 | **Project Owner** | Reviews the prototype and gives feedback |  | Actor; see model 01 |
 | **AI Assistant** | The role that runs the skills for the Developer |  | Boundary; DD-003 |
 | **Process Modeling and Hierarchy** | The group of five skills that make and show the process models |  | Control; child [01](01/main.md) |

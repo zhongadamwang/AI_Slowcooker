@@ -10,7 +10,8 @@
 
 ## Participants
 
-- **Developer** (actor): Runs the iteration project and asks the AI Assistant for this work.
+- **Developer** (actor): Runs the iteration project and asks for this work through UI Prototyping.
+- **UI Prototyping** (actor): The parent skill group in [01/05](../collaboration.md). It passes the Developer's requests to the AI Assistant and the results back (hierarchy-validation HV-2; PRJ-10 DD-008).
 - **Project Owner** (actor): Reviews the mockup and gives feedback through the Developer; role-played in solo mode.
 - **AI Assistant** (boundary): The role that runs the skills for the Developer (DD-003).
 - **Inventory Generation** (control): `screen-generateinventory`.
@@ -31,10 +32,11 @@
 
 ```mermaid
 sequenceDiagram
-    %% Stereotypes: Developer=actor, ProjectOwner=actor | AIAssistant=boundary | InventoryGeneration=control, LayoutGeneration=control, MockupGeneration=control, FlowGeneration=control, DocumentAssembly=control, FeedbackDiscussion=control | UIModel=entity, ScreenInventory=entity, LayoutSpec=entity, InteractiveMockup=entity, InteractionFlow=entity, DesignDocument=entity, FeedbackItem=entity
+    %% Stereotypes: Developer=actor, ProjectOwner=actor, UIPrototyping=actor | AIAssistant=boundary | InventoryGeneration=control, LayoutGeneration=control, MockupGeneration=control, FlowGeneration=control, DocumentAssembly=control, FeedbackDiscussion=control | UIModel=entity, ScreenInventory=entity, LayoutSpec=entity, InteractiveMockup=entity, InteractionFlow=entity, DesignDocument=entity, FeedbackItem=entity
     %% Not decomposed: InventoryGeneration, LayoutGeneration, MockupGeneration, FlowGeneration, DocumentAssembly, FeedbackDiscussion (each is one skill; PRJ-10 DD-005)
     participant Developer@{ "type": "actor", "label": "Developer" }
     participant ProjectOwner@{ "type": "actor", "label": "Project Owner" }
+    participant UIPrototyping@{ "type": "actor", "label": "UI Prototyping" }
 
     box UI Prototyping
         participant AIAssistant@{ "type": "boundary", "label": "AI Assistant" }
@@ -53,7 +55,8 @@ sequenceDiagram
         participant FeedbackItem@{ "type": "entity", "label": "Feedback Item" }
     end
 
-    Developer->>AIAssistant: Prototype the screens for a boundary
+    Developer->>UIPrototyping: Prototype the screens for a boundary
+    UIPrototyping->>AIAssistant: Prototype the screens for a boundary
     AIAssistant->>InventoryGeneration: List the screens
     InventoryGeneration->>UIModel: Read the UI model entries
     InventoryGeneration->>ScreenInventory: Write the screens
@@ -69,16 +72,19 @@ sequenceDiagram
     AIAssistant->>DocumentAssembly: Assemble the design document
     DocumentAssembly->>ScreenInventory: Read the screens
     DocumentAssembly->>DesignDocument: Write the summary and guide
-    AIAssistant-->>Developer: Prototype ready
+    AIAssistant-->>UIPrototyping: Prototype ready
+    UIPrototyping-->>Developer: Prototype ready
     Developer->>ProjectOwner: Walk through the mockup
     ProjectOwner-->>Developer: Feedback
-    Developer->>AIAssistant: Record the feedback
+    Developer->>UIPrototyping: Record the feedback
+    UIPrototyping->>AIAssistant: Record the feedback
     AIAssistant->>FeedbackDiscussion: Capture and route the feedback
     FeedbackDiscussion->>FeedbackItem: Log each item with its screen
 ```
 
 ## Key Interactions
 
+- The Developer's requests reach this level through **UI Prototyping**, the parent skill group, which hands them to the AI Assistant (HV-2).
 - The screens trace to **UI model entries**, never to domain entities directly.
 - **Feedback** goes to `change-management` and, once accepted, the affected screens are regenerated with a changelog entry.
 - The Project Owner never talks to the AI Assistant directly; the Developer relays the walkthrough (VR-1).

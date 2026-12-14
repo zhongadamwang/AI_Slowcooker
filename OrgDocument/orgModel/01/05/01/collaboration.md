@@ -10,7 +10,8 @@
 
 ## Participants
 
-- **Developer** (actor): Runs the iteration project and asks the AI Assistant for this work.
+- **Developer** (actor): Runs the iteration project and asks for this work through Process Modeling and Hierarchy.
+- **Process Modeling and Hierarchy** (actor): The parent skill group in [01/05](../collaboration.md). It passes the Developer's requests to the AI Assistant and the results back (hierarchy-validation HV-2; PRJ-10 DD-008).
 - **AI Assistant** (boundary): The role that runs the skills for the Developer (DD-003).
 - **Diagram Generation** (control): `diagram-generatecollaboration`: draws collaboration and class diagrams and checks boundaries.
 - **Hierarchy Management** (control): `hierarchy-management`: decomposes a control participant into a sub-model folder and refreshes the metadata.
@@ -29,9 +30,10 @@
 
 ```mermaid
 sequenceDiagram
-    %% Stereotypes: Developer=actor | AIAssistant=boundary | DiagramGeneration=control, HierarchyManagement=control, DocumentationAutomation=control, MigrationTools=control, OrgModelMapBuild=control | DomainConcepts=entity, CollaborationDiagram=entity, BoundaryValidationReport=entity, ModelFolder=entity, HierarchyMetadata=entity, MigrationReport=entity, OrgModelMapPage=entity
+    %% Stereotypes: Developer=actor, ProcessModeling=actor | AIAssistant=boundary | DiagramGeneration=control, HierarchyManagement=control, DocumentationAutomation=control, MigrationTools=control, OrgModelMapBuild=control | DomainConcepts=entity, CollaborationDiagram=entity, BoundaryValidationReport=entity, ModelFolder=entity, HierarchyMetadata=entity, MigrationReport=entity, OrgModelMapPage=entity
     %% Not decomposed: DiagramGeneration, HierarchyManagement, DocumentationAutomation, MigrationTools, OrgModelMapBuild (each is one skill; PRJ-10 DD-005)
     participant Developer@{ "type": "actor", "label": "Developer" }
+    participant ProcessModeling@{ "type": "actor", "label": "Process Modeling and Hierarchy" }
 
     box Process Modeling
         participant AIAssistant@{ "type": "boundary", "label": "AI Assistant" }
@@ -49,7 +51,8 @@ sequenceDiagram
         participant OrgModelMapPage@{ "type": "entity", "label": "Org Model Map Page" }
     end
 
-    Developer->>AIAssistant: Model the processes for this project
+    Developer->>ProcessModeling: Model the processes for this project
+    ProcessModeling->>AIAssistant: Model the processes for this project
     AIAssistant->>DiagramGeneration: Generate the collaboration diagram
     DiagramGeneration->>DomainConcepts: Read entities and relationships
     DiagramGeneration->>CollaborationDiagram: Write participants, boxes and messages
@@ -70,11 +73,13 @@ sequenceDiagram
     AIAssistant->>OrgModelMapBuild: Build the map
     OrgModelMapBuild->>HierarchyMetadata: Read models, levels and names
     OrgModelMapBuild->>OrgModelMapPage: Write the page
-    AIAssistant-->>Developer: Diagrams, folders and map ready
+    AIAssistant-->>ProcessModeling: Diagrams, folders and map ready
+    ProcessModeling-->>Developer: Diagrams, folders and map ready
 ```
 
 ## Key Interactions
 
+- The Developer's requests reach this level through **Process Modeling and Hierarchy**, the parent skill group, which hands them to the AI Assistant (HV-2).
 - **Diagram Generation** writes the diagram and checks it in one step; in strict mode a VR-1 to VR-3 error stops the diagram.
 - **Hierarchy Management and Documentation Automation** work as a pair for each decomposed participant: the first makes the folder and stubs, the second fills them (it never overwrites a filled file without asking).
 - **Org Model Map Build** reads only the metadata, so the metadata is refreshed before the map is built.

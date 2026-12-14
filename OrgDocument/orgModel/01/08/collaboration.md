@@ -10,7 +10,8 @@
 
 ## Participants
 
-- **Developer** (actor): Runs the iteration project and asks the AI Assistant for this work.
+- **Developer** (actor): Runs the iteration project and asks for this work through Orchestration and Meta.
+- **Orchestration and Meta** (actor): The parent skill group in [01](../collaboration.md). It passes the Developer's requests to the AI Assistant and the results back (hierarchy-validation HV-2; PRJ-10 DD-008).
 - **AI Assistant** (boundary): The role that runs the skills for the Developer (DD-003).
 - **Skill Navigation** (control): `edps-skill-navigator`: recommends skills and the next step.
 - **Workflow Orchestration** (control): `edps-workflow-orchestrator`: runs a workflow across sessions.
@@ -24,9 +25,10 @@
 
 ```mermaid
 sequenceDiagram
-    %% Stereotypes: Developer=actor | AIAssistant=boundary | SkillNavigation=control, WorkflowOrchestration=control, SkillCreation=control | SkillRegistry=entity, ProjectRecord=entity, ProjectState=entity, AIAgentSkill=entity
+    %% Stereotypes: Developer=actor, OrchestrationMeta=actor | AIAssistant=boundary | SkillNavigation=control, WorkflowOrchestration=control, SkillCreation=control | SkillRegistry=entity, ProjectRecord=entity, ProjectState=entity, AIAgentSkill=entity
     %% Not decomposed: SkillNavigation, WorkflowOrchestration, SkillCreation (each is one skill; PRJ-10 DD-005)
     participant Developer@{ "type": "actor", "label": "Developer" }
+    participant OrchestrationMeta@{ "type": "actor", "label": "Orchestration and Meta" }
 
     box Orchestration and Meta
         participant AIAssistant@{ "type": "boundary", "label": "AI Assistant" }
@@ -39,28 +41,34 @@ sequenceDiagram
         participant AIAgentSkill@{ "type": "entity", "label": "AI Agent Skill" }
     end
 
-    Developer->>AIAssistant: Ask what to do next
+    Developer->>OrchestrationMeta: Ask what to do next
+    OrchestrationMeta->>AIAssistant: Ask what to do next
     AIAssistant->>SkillNavigation: Recommend skills
     SkillNavigation->>SkillRegistry: Read the catalogue
     SkillNavigation->>ProjectRecord: Read the project's outputs
-    AIAssistant-->>Developer: Recommended sequence and next step
-    Developer->>AIAssistant: Run the workflow
+    AIAssistant-->>OrchestrationMeta: Recommended sequence and next step
+    OrchestrationMeta-->>Developer: Recommended sequence and next step
+    Developer->>OrchestrationMeta: Run the workflow
+    OrchestrationMeta->>AIAssistant: Run the workflow
     AIAssistant->>WorkflowOrchestration: Run the archetype's skills
     loop Each skill in the workflow
         WorkflowOrchestration->>AIAgentSkill: Run the skill and its gate
         WorkflowOrchestration->>ProjectState: Save progress
     end
     opt A new or changed skill is needed
-        Developer->>AIAssistant: Create the skill
+        Developer->>OrchestrationMeta: Create the skill
+        OrchestrationMeta->>AIAssistant: Create the skill
         AIAssistant->>SkillCreation: Write the skill
         SkillCreation->>AIAgentSkill: Write SKILL.md, scripts and gate
         SkillCreation->>SkillRegistry: Add it to the catalogue
     end
-    AIAssistant-->>Developer: Workflow done, or stopped at a gate
+    AIAssistant-->>OrchestrationMeta: Workflow done, or stopped at a gate
+    OrchestrationMeta-->>Developer: Workflow done, or stopped at a gate
 ```
 
 ## Key Interactions
 
+- The Developer's requests reach this level through **Orchestration and Meta**, the parent skill group, which hands them to the AI Assistant (HV-2).
 - **Skill Navigation** only recommends; **Workflow Orchestration** runs and stops at the first failed gate.
 - **Project State** lets a workflow resume in a later session.
 - A new skill is added to the **Skill Registry** so the navigator can recommend it.
