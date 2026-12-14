@@ -95,3 +95,4 @@ Check the whole tree and the map, then the owner's walkthrough.
 - 2026-12-13: M1 reached: owner approved the target structure and all four review points (DD-006). T03 started.
 - 2026-12-13: T03 completed: model 01 rebuilt as the EDPS Skill Development Process with eight software-typed child folders (stubs). Next T06.
 - 2026-12-13: SKILL-CHG-001 implemented (owner chose option A): two org-model-map tests no longer depend on model 01's wording, and sub-model names stay inside their box. Suite 102/102.
+- 2026-12-13: T06 completed: Design and Visualization (05) with three children, model 02's UI prototyping folded in. Map: 15 models on 4 levels, 0 warnings. Finding for T09: model-validatealignment expects use-case models in software boundaries. Next T04.

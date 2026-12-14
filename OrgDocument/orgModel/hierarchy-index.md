@@ -12,6 +12,9 @@ Model folders are named by number only. This index gives the name of every model
 | [01/03](01/03/main.md) | 2 | Domain Analysis Boundary |
 | [01/04](01/04/main.md) | 2 | Planning Boundary |
 | [01/05](01/05/main.md) | 2 | Design and Visualization Boundary |
+| [01/05/01](01/05/01/main.md) | 3 | Process Modeling and Hierarchy Boundary |
+| [01/05/02](01/05/02/main.md) | 3 | Use-Case and UI Models Boundary |
+| [01/05/03](01/05/03/main.md) | 3 | UI Prototyping Boundary |
 | [01/06](01/06/main.md) | 2 | Process, Change and Model Integration Boundary |
 | [01/07](01/07/main.md) | 2 | Compliance and Validation Boundary |
 | [01/08](01/08/main.md) | 2 | Orchestration and Meta Boundary |

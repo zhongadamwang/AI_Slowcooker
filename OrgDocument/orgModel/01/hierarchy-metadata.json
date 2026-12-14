@@ -7,7 +7,7 @@
     "level": 0
   },
   "generated_at": "2026-12-14T04:50:37Z",
-  "last_updated": "2026-12-14T04:50:37Z",
+  "last_updated": "2026-12-14T05:07:24Z",
   "complexity_thresholds": {
     "level_0_max_interactions": 7,
     "level_n_max_interactions": 12,
@@ -144,7 +144,14 @@
       "status": "decomposed",
       "folder": "05",
       "parent_id": null,
-      "children": [],
+      "children": [
+        "ProcessModeling",
+        "UseCaseUIModeling",
+        "UIPrototyping",
+        "ModelFolder",
+        "UIModel",
+        "UIPrototype"
+      ],
       "source_diagram": "collaboration.md",
       "decomposition_link": "05/collaboration.md",
       "box_boundary": "EDPS Skill Development",
@@ -313,6 +320,617 @@
       "decomposition_link": null,
       "box_boundary": "EDPS Skill Development",
       "complexity_metrics": null
+    },
+    "ProcessModeling": {
+      "id": "ProcessModeling",
+      "label": "Process Modeling and Hierarchy",
+      "type": "control",
+      "level": 1,
+      "status": "decomposed",
+      "folder": "05/01",
+      "parent_id": "DesignVisualization",
+      "children": [
+        "DiagramGeneration",
+        "HierarchyManagement",
+        "DocumentationAutomation",
+        "MigrationTools",
+        "OrgModelMapBuild",
+        "CollaborationDiagram",
+        "BoundaryValidationReport",
+        "HierarchyMetadata",
+        "MigrationReport",
+        "OrgModelMapPage"
+      ],
+      "source_diagram": "05/collaboration.md",
+      "decomposition_link": "05/01/collaboration.md",
+      "box_boundary": "Design and Visualization",
+      "complexity_metrics": {
+        "interaction_count": 4,
+        "participant_count": 12,
+        "nesting_depth": 1,
+        "complexity_warning": "none",
+        "decomposition_candidates": []
+      }
+    },
+    "UseCaseUIModeling": {
+      "id": "UseCaseUIModeling",
+      "label": "Use-Case and UI Models",
+      "type": "control",
+      "level": 1,
+      "status": "decomposed",
+      "folder": "05/02",
+      "parent_id": "DesignVisualization",
+      "children": [
+        "UseCaseModeling",
+        "UIModeling",
+        "AlignmentValidation",
+        "UseCaseModel",
+        "UseCaseScript",
+        "AlignmentReport"
+      ],
+      "source_diagram": "05/collaboration.md",
+      "decomposition_link": "05/02/collaboration.md",
+      "box_boundary": "Design and Visualization",
+      "complexity_metrics": {
+        "interaction_count": 4,
+        "participant_count": 12,
+        "nesting_depth": 1,
+        "complexity_warning": "none",
+        "decomposition_candidates": [
+          "UseCaseModeling"
+        ]
+      }
+    },
+    "UIPrototyping": {
+      "id": "UIPrototyping",
+      "label": "UI Prototyping",
+      "type": "control",
+      "level": 1,
+      "status": "decomposed",
+      "folder": "05/03",
+      "parent_id": "DesignVisualization",
+      "children": [
+        "InventoryGeneration",
+        "LayoutGeneration",
+        "MockupGeneration",
+        "FlowGeneration",
+        "DocumentAssembly",
+        "FeedbackDiscussion",
+        "ScreenInventory",
+        "LayoutSpec",
+        "InteractiveMockup",
+        "InteractionFlow",
+        "DesignDocument",
+        "FeedbackItem"
+      ],
+      "source_diagram": "05/collaboration.md",
+      "decomposition_link": "05/03/collaboration.md",
+      "box_boundary": "Design and Visualization",
+      "complexity_metrics": {
+        "interaction_count": 4,
+        "participant_count": 12,
+        "nesting_depth": 1,
+        "complexity_warning": "none",
+        "decomposition_candidates": []
+      }
+    },
+    "ModelFolder": {
+      "id": "ModelFolder",
+      "label": "Model Folder",
+      "type": "entity",
+      "level": 1,
+      "status": "leaf",
+      "folder": null,
+      "parent_id": "DesignVisualization",
+      "children": [],
+      "source_diagram": "05/collaboration.md",
+      "decomposition_link": null,
+      "box_boundary": "Design and Visualization",
+      "complexity_metrics": null
+    },
+    "UIModel": {
+      "id": "UIModel",
+      "label": "UI Model",
+      "type": "entity",
+      "level": 1,
+      "status": "leaf",
+      "folder": null,
+      "parent_id": "DesignVisualization",
+      "children": [],
+      "source_diagram": "05/collaboration.md",
+      "decomposition_link": null,
+      "box_boundary": "Design and Visualization",
+      "complexity_metrics": null
+    },
+    "UIPrototype": {
+      "id": "UIPrototype",
+      "label": "UI Prototype",
+      "type": "entity",
+      "level": 1,
+      "status": "leaf",
+      "folder": null,
+      "parent_id": "DesignVisualization",
+      "children": [],
+      "source_diagram": "05/collaboration.md",
+      "decomposition_link": null,
+      "box_boundary": "Design and Visualization",
+      "complexity_metrics": null
+    },
+    "DiagramGeneration": {
+      "id": "DiagramGeneration",
+      "label": "Diagram Generation",
+      "type": "control",
+      "level": 2,
+      "status": "available",
+      "folder": null,
+      "parent_id": "ProcessModeling",
+      "children": [],
+      "source_diagram": "05/01/collaboration.md",
+      "decomposition_link": null,
+      "box_boundary": "Process Modeling",
+      "complexity_metrics": {
+        "interaction_count": 4,
+        "participant_count": 14,
+        "nesting_depth": 1,
+        "complexity_warning": "none",
+        "decomposition_candidates": []
+      }
+    },
+    "HierarchyManagement": {
+      "id": "HierarchyManagement",
+      "label": "Hierarchy Management",
+      "type": "control",
+      "level": 2,
+      "status": "available",
+      "folder": null,
+      "parent_id": "ProcessModeling",
+      "children": [],
+      "source_diagram": "05/01/collaboration.md",
+      "decomposition_link": null,
+      "box_boundary": "Process Modeling",
+      "complexity_metrics": {
+        "interaction_count": 3,
+        "participant_count": 14,
+        "nesting_depth": 1,
+        "complexity_warning": "none",
+        "decomposition_candidates": []
+      }
+    },
+    "DocumentationAutomation": {
+      "id": "DocumentationAutomation",
+      "label": "Documentation Automation",
+      "type": "control",
+      "level": 2,
+      "status": "available",
+      "folder": null,
+      "parent_id": "ProcessModeling",
+      "children": [],
+      "source_diagram": "05/01/collaboration.md",
+      "decomposition_link": null,
+      "box_boundary": "Process Modeling",
+      "complexity_metrics": {
+        "interaction_count": 3,
+        "participant_count": 14,
+        "nesting_depth": 1,
+        "complexity_warning": "none",
+        "decomposition_candidates": []
+      }
+    },
+    "MigrationTools": {
+      "id": "MigrationTools",
+      "label": "Migration Tools",
+      "type": "control",
+      "level": 2,
+      "status": "available",
+      "folder": null,
+      "parent_id": "ProcessModeling",
+      "children": [],
+      "source_diagram": "05/01/collaboration.md",
+      "decomposition_link": null,
+      "box_boundary": "Process Modeling",
+      "complexity_metrics": {
+        "interaction_count": 3,
+        "participant_count": 14,
+        "nesting_depth": 1,
+        "complexity_warning": "none",
+        "decomposition_candidates": []
+      }
+    },
+    "OrgModelMapBuild": {
+      "id": "OrgModelMapBuild",
+      "label": "Org Model Map Build",
+      "type": "control",
+      "level": 2,
+      "status": "available",
+      "folder": null,
+      "parent_id": "ProcessModeling",
+      "children": [],
+      "source_diagram": "05/01/collaboration.md",
+      "decomposition_link": null,
+      "box_boundary": "Process Modeling",
+      "complexity_metrics": {
+        "interaction_count": 3,
+        "participant_count": 14,
+        "nesting_depth": 1,
+        "complexity_warning": "none",
+        "decomposition_candidates": []
+      }
+    },
+    "CollaborationDiagram": {
+      "id": "CollaborationDiagram",
+      "label": "Collaboration Diagram",
+      "type": "entity",
+      "level": 2,
+      "status": "leaf",
+      "folder": null,
+      "parent_id": "ProcessModeling",
+      "children": [],
+      "source_diagram": "05/01/collaboration.md",
+      "decomposition_link": null,
+      "box_boundary": "Process Modeling",
+      "complexity_metrics": null
+    },
+    "BoundaryValidationReport": {
+      "id": "BoundaryValidationReport",
+      "label": "Boundary Validation Report",
+      "type": "entity",
+      "level": 2,
+      "status": "leaf",
+      "folder": null,
+      "parent_id": "ProcessModeling",
+      "children": [],
+      "source_diagram": "05/01/collaboration.md",
+      "decomposition_link": null,
+      "box_boundary": "Process Modeling",
+      "complexity_metrics": null
+    },
+    "HierarchyMetadata": {
+      "id": "HierarchyMetadata",
+      "label": "Hierarchy Metadata",
+      "type": "entity",
+      "level": 2,
+      "status": "leaf",
+      "folder": null,
+      "parent_id": "ProcessModeling",
+      "children": [],
+      "source_diagram": "05/01/collaboration.md",
+      "decomposition_link": null,
+      "box_boundary": "Process Modeling",
+      "complexity_metrics": null
+    },
+    "MigrationReport": {
+      "id": "MigrationReport",
+      "label": "Migration Report",
+      "type": "entity",
+      "level": 2,
+      "status": "leaf",
+      "folder": null,
+      "parent_id": "ProcessModeling",
+      "children": [],
+      "source_diagram": "05/01/collaboration.md",
+      "decomposition_link": null,
+      "box_boundary": "Process Modeling",
+      "complexity_metrics": null
+    },
+    "OrgModelMapPage": {
+      "id": "OrgModelMapPage",
+      "label": "Org Model Map Page",
+      "type": "entity",
+      "level": 2,
+      "status": "leaf",
+      "folder": null,
+      "parent_id": "ProcessModeling",
+      "children": [],
+      "source_diagram": "05/01/collaboration.md",
+      "decomposition_link": null,
+      "box_boundary": "Process Modeling",
+      "complexity_metrics": null
+    },
+    "UseCaseModeling": {
+      "id": "UseCaseModeling",
+      "label": "Use-Case Modeling",
+      "type": "control",
+      "level": 2,
+      "status": "available",
+      "folder": null,
+      "parent_id": "UseCaseUIModeling",
+      "children": [],
+      "source_diagram": "05/02/collaboration.md",
+      "decomposition_link": null,
+      "box_boundary": "Use-Case and UI Modeling",
+      "complexity_metrics": {
+        "interaction_count": 5,
+        "participant_count": 11,
+        "nesting_depth": 1,
+        "complexity_warning": "none",
+        "decomposition_candidates": []
+      }
+    },
+    "UIModeling": {
+      "id": "UIModeling",
+      "label": "UI Modeling",
+      "type": "control",
+      "level": 2,
+      "status": "available",
+      "folder": null,
+      "parent_id": "UseCaseUIModeling",
+      "children": [],
+      "source_diagram": "05/02/collaboration.md",
+      "decomposition_link": null,
+      "box_boundary": "Use-Case and UI Modeling",
+      "complexity_metrics": {
+        "interaction_count": 3,
+        "participant_count": 11,
+        "nesting_depth": 1,
+        "complexity_warning": "none",
+        "decomposition_candidates": []
+      }
+    },
+    "AlignmentValidation": {
+      "id": "AlignmentValidation",
+      "label": "Alignment Validation",
+      "type": "control",
+      "level": 2,
+      "status": "available",
+      "folder": null,
+      "parent_id": "UseCaseUIModeling",
+      "children": [],
+      "source_diagram": "05/02/collaboration.md",
+      "decomposition_link": null,
+      "box_boundary": "Use-Case and UI Modeling",
+      "complexity_metrics": {
+        "interaction_count": 3,
+        "participant_count": 11,
+        "nesting_depth": 1,
+        "complexity_warning": "none",
+        "decomposition_candidates": []
+      }
+    },
+    "UseCaseModel": {
+      "id": "UseCaseModel",
+      "label": "Use-Case Model",
+      "type": "entity",
+      "level": 2,
+      "status": "leaf",
+      "folder": null,
+      "parent_id": "UseCaseUIModeling",
+      "children": [],
+      "source_diagram": "05/02/collaboration.md",
+      "decomposition_link": null,
+      "box_boundary": "Use-Case and UI Modeling",
+      "complexity_metrics": null
+    },
+    "UseCaseScript": {
+      "id": "UseCaseScript",
+      "label": "Use-Case Script",
+      "type": "entity",
+      "level": 2,
+      "status": "leaf",
+      "folder": null,
+      "parent_id": "UseCaseUIModeling",
+      "children": [],
+      "source_diagram": "05/02/collaboration.md",
+      "decomposition_link": null,
+      "box_boundary": "Use-Case and UI Modeling",
+      "complexity_metrics": null
+    },
+    "AlignmentReport": {
+      "id": "AlignmentReport",
+      "label": "Alignment Report",
+      "type": "entity",
+      "level": 2,
+      "status": "leaf",
+      "folder": null,
+      "parent_id": "UseCaseUIModeling",
+      "children": [],
+      "source_diagram": "05/02/collaboration.md",
+      "decomposition_link": null,
+      "box_boundary": "Use-Case and UI Modeling",
+      "complexity_metrics": null
+    },
+    "InventoryGeneration": {
+      "id": "InventoryGeneration",
+      "label": "Inventory Generation",
+      "type": "control",
+      "level": 2,
+      "status": "available",
+      "folder": null,
+      "parent_id": "UIPrototyping",
+      "children": [],
+      "source_diagram": "05/03/collaboration.md",
+      "decomposition_link": null,
+      "box_boundary": "UI Prototyping",
+      "complexity_metrics": {
+        "interaction_count": 3,
+        "participant_count": 16,
+        "nesting_depth": 1,
+        "complexity_warning": "none",
+        "decomposition_candidates": []
+      }
+    },
+    "LayoutGeneration": {
+      "id": "LayoutGeneration",
+      "label": "Layout Generation",
+      "type": "control",
+      "level": 2,
+      "status": "available",
+      "folder": null,
+      "parent_id": "UIPrototyping",
+      "children": [],
+      "source_diagram": "05/03/collaboration.md",
+      "decomposition_link": null,
+      "box_boundary": "UI Prototyping",
+      "complexity_metrics": {
+        "interaction_count": 2,
+        "participant_count": 16,
+        "nesting_depth": 1,
+        "complexity_warning": "none",
+        "decomposition_candidates": []
+      }
+    },
+    "MockupGeneration": {
+      "id": "MockupGeneration",
+      "label": "Mockup Generation",
+      "type": "control",
+      "level": 2,
+      "status": "available",
+      "folder": null,
+      "parent_id": "UIPrototyping",
+      "children": [],
+      "source_diagram": "05/03/collaboration.md",
+      "decomposition_link": null,
+      "box_boundary": "UI Prototyping",
+      "complexity_metrics": {
+        "interaction_count": 2,
+        "participant_count": 16,
+        "nesting_depth": 1,
+        "complexity_warning": "none",
+        "decomposition_candidates": []
+      }
+    },
+    "FlowGeneration": {
+      "id": "FlowGeneration",
+      "label": "Flow Generation",
+      "type": "control",
+      "level": 2,
+      "status": "available",
+      "folder": null,
+      "parent_id": "UIPrototyping",
+      "children": [],
+      "source_diagram": "05/03/collaboration.md",
+      "decomposition_link": null,
+      "box_boundary": "UI Prototyping",
+      "complexity_metrics": {
+        "interaction_count": 3,
+        "participant_count": 16,
+        "nesting_depth": 1,
+        "complexity_warning": "none",
+        "decomposition_candidates": []
+      }
+    },
+    "DocumentAssembly": {
+      "id": "DocumentAssembly",
+      "label": "Document Assembly",
+      "type": "control",
+      "level": 2,
+      "status": "available",
+      "folder": null,
+      "parent_id": "UIPrototyping",
+      "children": [],
+      "source_diagram": "05/03/collaboration.md",
+      "decomposition_link": null,
+      "box_boundary": "UI Prototyping",
+      "complexity_metrics": {
+        "interaction_count": 3,
+        "participant_count": 16,
+        "nesting_depth": 1,
+        "complexity_warning": "none",
+        "decomposition_candidates": []
+      }
+    },
+    "FeedbackDiscussion": {
+      "id": "FeedbackDiscussion",
+      "label": "Feedback Discussion",
+      "type": "control",
+      "level": 2,
+      "status": "available",
+      "folder": null,
+      "parent_id": "UIPrototyping",
+      "children": [],
+      "source_diagram": "05/03/collaboration.md",
+      "decomposition_link": null,
+      "box_boundary": "UI Prototyping",
+      "complexity_metrics": {
+        "interaction_count": 2,
+        "participant_count": 16,
+        "nesting_depth": 1,
+        "complexity_warning": "none",
+        "decomposition_candidates": []
+      }
+    },
+    "ScreenInventory": {
+      "id": "ScreenInventory",
+      "label": "Screen Inventory",
+      "type": "entity",
+      "level": 2,
+      "status": "leaf",
+      "folder": null,
+      "parent_id": "UIPrototyping",
+      "children": [],
+      "source_diagram": "05/03/collaboration.md",
+      "decomposition_link": null,
+      "box_boundary": "UI Prototyping",
+      "complexity_metrics": null
+    },
+    "LayoutSpec": {
+      "id": "LayoutSpec",
+      "label": "Layout Spec",
+      "type": "entity",
+      "level": 2,
+      "status": "leaf",
+      "folder": null,
+      "parent_id": "UIPrototyping",
+      "children": [],
+      "source_diagram": "05/03/collaboration.md",
+      "decomposition_link": null,
+      "box_boundary": "UI Prototyping",
+      "complexity_metrics": null
+    },
+    "InteractiveMockup": {
+      "id": "InteractiveMockup",
+      "label": "Interactive Mockup",
+      "type": "entity",
+      "level": 2,
+      "status": "leaf",
+      "folder": null,
+      "parent_id": "UIPrototyping",
+      "children": [],
+      "source_diagram": "05/03/collaboration.md",
+      "decomposition_link": null,
+      "box_boundary": "UI Prototyping",
+      "complexity_metrics": null
+    },
+    "InteractionFlow": {
+      "id": "InteractionFlow",
+      "label": "Interaction Flow",
+      "type": "entity",
+      "level": 2,
+      "status": "leaf",
+      "folder": null,
+      "parent_id": "UIPrototyping",
+      "children": [],
+      "source_diagram": "05/03/collaboration.md",
+      "decomposition_link": null,
+      "box_boundary": "UI Prototyping",
+      "complexity_metrics": null
+    },
+    "DesignDocument": {
+      "id": "DesignDocument",
+      "label": "Design Document",
+      "type": "entity",
+      "level": 2,
+      "status": "leaf",
+      "folder": null,
+      "parent_id": "UIPrototyping",
+      "children": [],
+      "source_diagram": "05/03/collaboration.md",
+      "decomposition_link": null,
+      "box_boundary": "UI Prototyping",
+      "complexity_metrics": null
+    },
+    "FeedbackItem": {
+      "id": "FeedbackItem",
+      "label": "Feedback Item",
+      "type": "entity",
+      "level": 2,
+      "status": "leaf",
+      "folder": null,
+      "parent_id": "UIPrototyping",
+      "children": [],
+      "source_diagram": "05/03/collaboration.md",
+      "decomposition_link": null,
+      "box_boundary": "UI Prototyping",
+      "complexity_metrics": null
     }
   },
   "box_boundaries": {
@@ -339,27 +957,98 @@
           "CheckReport"
         ]
       }
+    ],
+    "05/collaboration.md": [
+      {
+        "label": "Design and Visualization",
+        "color": null,
+        "participants": [
+          "ProcessModeling",
+          "UseCaseUIModeling",
+          "UIPrototyping",
+          "ModelFolder",
+          "UIModel",
+          "UIPrototype"
+        ]
+      }
+    ],
+    "05/01/collaboration.md": [
+      {
+        "label": "Process Modeling",
+        "color": null,
+        "participants": [
+          "DiagramGeneration",
+          "HierarchyManagement",
+          "DocumentationAutomation",
+          "MigrationTools",
+          "OrgModelMapBuild",
+          "CollaborationDiagram",
+          "BoundaryValidationReport",
+          "HierarchyMetadata",
+          "MigrationReport",
+          "OrgModelMapPage"
+        ]
+      }
+    ],
+    "05/02/collaboration.md": [
+      {
+        "label": "Use-Case and UI Modeling",
+        "color": null,
+        "participants": [
+          "UseCaseModeling",
+          "UIModeling",
+          "AlignmentValidation",
+          "UseCaseModel",
+          "UseCaseScript",
+          "AlignmentReport"
+        ]
+      }
+    ],
+    "05/03/collaboration.md": [
+      {
+        "label": "UI Prototyping",
+        "color": null,
+        "participants": [
+          "InventoryGeneration",
+          "LayoutGeneration",
+          "MockupGeneration",
+          "FlowGeneration",
+          "DocumentAssembly",
+          "FeedbackDiscussion",
+          "ScreenInventory",
+          "LayoutSpec",
+          "InteractiveMockup",
+          "InteractionFlow",
+          "DesignDocument",
+          "FeedbackItem"
+        ]
+      }
     ]
   },
   "hierarchy_statistics": {
-    "total_nodes": 18,
-    "max_depth": 0,
-    "leaf_count": 18,
-    "decomposed_count": 8,
-    "available_count": 0,
+    "total_nodes": 52,
+    "max_depth": 2,
+    "leaf_count": 48,
+    "decomposed_count": 11,
+    "available_count": 14,
     "boundary_count": 1,
-    "box_boundary_count": 1,
+    "box_boundary_count": 5,
     "nodes_by_level": {
-      "0": 18
+      "0": 18,
+      "1": 6,
+      "2": 28
     },
-    "breadth_at_deepest_level": 18,
+    "breadth_at_deepest_level": 28,
     "scale_management": {
       "critical_warnings": [],
       "advisory_warnings": [],
-      "decomposition_candidates": [],
+      "decomposition_candidates": [
+        "UseCaseModeling"
+      ],
       "total_interactions_by_level": {
         "0": 27,
-        "1": 0
+        "1": 18,
+        "2": 53
       }
     }
   }

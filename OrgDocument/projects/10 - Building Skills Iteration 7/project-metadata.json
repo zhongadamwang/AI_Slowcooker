@@ -7,7 +7,7 @@
   "created": "2026-12-13",
   "last_updated": "2026-12-13",
   "status": "In Progress",
-  "version": "1.3.3",
+  "version": "1.3.4",
   "evolution_history": [
     {
       "version": "1.0.0",
@@ -52,6 +52,12 @@
       "date": "2026-12-13",
       "change": "SKILL-CHG-001 implemented (option A)",
       "changed_by": "change-management"
+    },
+    {
+      "version": "1.3.4",
+      "date": "2026-12-13",
+      "change": "T06 completed: Design and Visualization branch",
+      "changed_by": "project-planning-tracking"
     }
   ],
   "linked_orgmodel": null,
@@ -69,7 +75,9 @@
     "project-planning-tracking",
     "hierarchy-management",
     "orgmodel-update",
-    "change-management"
+    "change-management",
+    "documentation-automation",
+    "diagram-generatecollaboration"
   ],
   "implementation_start": "2026-12-13"
 }

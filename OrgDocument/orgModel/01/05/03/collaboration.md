@@ -1,0 +1,84 @@
+<!-- Identifier: C-05-03 -->
+
+# 03 - UI Prototyping Boundary — Level 2
+
+**Parent Process**: [05 - Design and Visualization Boundary](../collaboration.md)
+**Hierarchy Level**: 2
+**Decomposed From**: `UIPrototyping` (05 - Design and Visualization Boundary)
+**Diagram Status**: Generated 2026-12-13 (PRJ-10 T06)
+**Source Requirements**: PRJ-10 R-014 to R-019, R-025 to R-028; [target structure](../../../../projects/10%20-%20Building%20Skills%20Iteration%207/artifacts/Analysis/target-structure.md) section 4
+
+## Participants
+
+- **Developer** (actor): Runs the iteration project and asks the AI Assistant for this work.
+- **Project Owner** (actor): Reviews the mockup and gives feedback through the Developer; role-played in solo mode.
+- **AI Assistant** (boundary): The role that runs the skills for the Developer (DD-003).
+- **Inventory Generation** (control): `screen-generateinventory`.
+- **Layout Generation** (control): `screen-generatelayout`.
+- **Mockup Generation** (control): `screen-generatemockup`.
+- **Flow Generation** (control): `screen-generateflow`.
+- **Document Assembly** (control): `screen-assembledocument`.
+- **Feedback Discussion** (control): `screen-discussfeedback`.
+- **UI Model** (entity): The boundary's UI model (05/02).
+- **Screen Inventory** (entity): `screen-inventory.md/.json`.
+- **Layout Spec** (entity): `SCR-###/layout-spec.md`.
+- **Interactive Mockup** (entity): `SCR-###/mockup.html`.
+- **Interaction Flow** (entity): `interaction-flows.md`.
+- **Design Document** (entity): `design-document.md/.json`.
+- **Feedback Item** (entity): An entry in `feedback-log.md`.
+
+## Interaction Diagram
+
+```mermaid
+sequenceDiagram
+    %% Stereotypes: Developer=actor, ProjectOwner=actor | AIAssistant=boundary | InventoryGeneration=control, LayoutGeneration=control, MockupGeneration=control, FlowGeneration=control, DocumentAssembly=control, FeedbackDiscussion=control | UIModel=entity, ScreenInventory=entity, LayoutSpec=entity, InteractiveMockup=entity, InteractionFlow=entity, DesignDocument=entity, FeedbackItem=entity
+    %% Not decomposed: InventoryGeneration, LayoutGeneration, MockupGeneration, FlowGeneration, DocumentAssembly, FeedbackDiscussion (each is one skill; PRJ-10 DD-005)
+    participant Developer@{ "type": "actor", "label": "Developer" }
+    participant ProjectOwner@{ "type": "actor", "label": "Project Owner" }
+
+    box UI Prototyping
+        participant AIAssistant@{ "type": "boundary", "label": "AI Assistant" }
+        participant InventoryGeneration@{ "type": "control", "label": "Inventory Generation" }
+        participant LayoutGeneration@{ "type": "control", "label": "Layout Generation" }
+        participant MockupGeneration@{ "type": "control", "label": "Mockup Generation" }
+        participant FlowGeneration@{ "type": "control", "label": "Flow Generation" }
+        participant DocumentAssembly@{ "type": "control", "label": "Document Assembly" }
+        participant FeedbackDiscussion@{ "type": "control", "label": "Feedback Discussion" }
+        participant UIModel@{ "type": "entity", "label": "UI Model" }
+        participant ScreenInventory@{ "type": "entity", "label": "Screen Inventory" }
+        participant LayoutSpec@{ "type": "entity", "label": "Layout Spec" }
+        participant InteractiveMockup@{ "type": "entity", "label": "Interactive Mockup" }
+        participant InteractionFlow@{ "type": "entity", "label": "Interaction Flow" }
+        participant DesignDocument@{ "type": "entity", "label": "Design Document" }
+        participant FeedbackItem@{ "type": "entity", "label": "Feedback Item" }
+    end
+
+    Developer->>AIAssistant: Prototype the screens for a boundary
+    AIAssistant->>InventoryGeneration: List the screens
+    InventoryGeneration->>UIModel: Read the UI model entries
+    InventoryGeneration->>ScreenInventory: Write the screens
+    loop Each screen
+        AIAssistant->>LayoutGeneration: Specify the layout
+        LayoutGeneration->>LayoutSpec: Write HTML, CSS and rationale
+        AIAssistant->>MockupGeneration: Build the clickable page
+        MockupGeneration->>InteractiveMockup: Write the page
+    end
+    AIAssistant->>FlowGeneration: Draw the interaction flows
+    FlowGeneration->>InteractiveMockup: Read the transitions
+    FlowGeneration->>InteractionFlow: Write the flows
+    AIAssistant->>DocumentAssembly: Assemble the design document
+    DocumentAssembly->>ScreenInventory: Read the screens
+    DocumentAssembly->>DesignDocument: Write the summary and guide
+    AIAssistant-->>Developer: Prototype ready
+    Developer->>ProjectOwner: Walk through the mockup
+    ProjectOwner-->>Developer: Feedback
+    Developer->>AIAssistant: Record the feedback
+    AIAssistant->>FeedbackDiscussion: Capture and route the feedback
+    FeedbackDiscussion->>FeedbackItem: Log each item with its screen
+```
+
+## Key Interactions
+
+- The screens trace to **UI model entries**, never to domain entities directly.
+- **Feedback** goes to `change-management` and, once accepted, the affected screens are regenerated with a changelog entry.
+- The Project Owner never talks to the AI Assistant directly; the Developer relays the walkthrough (VR-1).
