@@ -45,3 +45,9 @@ R-042 puts skill changes out of scope unless decided here, and R-043 puts PRJ-08
 - `assets/map-scene.js`: a labelled sub-model icon now also moves up far enough that its name ends inside its cell (at least 15.5 px above the cell's bottom) when the cell is too short for the minimum icon size.
 - Result: the org-model-map tests pass (35 tests), and the suite passes 102/102.
 - PRJ-08's saved test pages in `artifacts/Testing/` keep the older copy of the layout code. They are dated evidence and are not rebuilt.
+
+## Addendum (2026-12-13, T04) — Implemented
+
+After T04 added the GitHub Issue entity to model 01/01, one more test in the same file fails: `GhostTest.test_cards_use_words` checks that relationship cards use words by rejecting any name matching `^[A-Z][a-z]+[A-Z]`. "GitHub Issue" is in words, but "GitHub" matches. The rule cannot tell a raw class name (no spaces, e.g. `GitHubIssue`) from a name in words that contains a brand with an inner capital.
+
+**Proposed fix:** reject only a name that is one unbroken PascalCase word, `^[A-Z][a-z]+[A-Z][A-Za-z]*$`. A raw `GitHubIssue` or `TaskFile` still fails; "GitHub Issue" passes. One line in `test_map_page.py`. Approved by the owner on 2026-12-13 ("Yes, fix the test") and implemented; suite 102/102.

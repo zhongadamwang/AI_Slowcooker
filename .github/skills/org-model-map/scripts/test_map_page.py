@@ -403,7 +403,8 @@ class GhostTest(GhostChecks, unittest.TestCase):
         for card in out["cards"].values():
             for rel in card["relationships"]:
                 for side in ("source", "target"):
-                    self.assertNotRegex(rel[side], r"^[A-Z][a-z]+[A-Z]", rel)
+                    # a raw class name is one unbroken PascalCase word; "GitHub Issue" is in words
+                    self.assertNotRegex(rel[side], r"^[A-Z][a-z]+[A-Z][A-Za-z]*$", rel)
 
 
 PICK_JS = """

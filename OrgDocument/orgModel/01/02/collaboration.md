@@ -1,13 +1,80 @@
+<!-- Identifier: C-02 -->
+
 # 02 - Requirements Processing Boundary — Level 1
 
-**Parent Process**: [01 - EDPS Skill Development Process](../collaboration.md)  
-**Hierarchy Level**: 1  
-**Decomposed From**: `RequirementsProcessing` (01 - EDPS Skill Development Process)  
-**Diagram Status**: [TO BE GENERATED - invoke documentation-automation]
+**Parent Process**: [01 - EDPS Skill Development Process](../collaboration.md)
+**Hierarchy Level**: 1
+**Decomposed From**: `RequirementsProcessing` (01 - EDPS Skill Development Process)
+**Diagram Status**: Generated 2026-12-13 (PRJ-10 T04)
+**Source Requirements**: PRJ-10 R-014 to R-019, R-025 to R-028; [target structure](../../../projects/10%20-%20Building%20Skills%20Iteration%207/artifacts/Analysis/target-structure.md) section 4
+
+## Participants
+
+- **Developer** (actor): Runs the iteration project and asks the AI Assistant for this work.
+- **Requirement Source** (actor): A stakeholder or document that supplies requirements, through the Developer.
+- **AI Assistant** (boundary): The role that runs the skills for the Developer (DD-003).
+- **Requirements Sanitize** (control): `requirements-sanitize`.
+- **Requirements Ingest** (control): `requirements-ingest`.
+- **Requirements Merge** (control): `requirements-merge`.
+- **Goals Extraction** (control): `goals-extract`.
+- **W5H Analysis Step** (control): `process-w5h`.
+- **Scope Minimization** (control): `process-scopemin`.
+- **Source Material** (entity): The original documents in `artifacts/Source Materials/`.
+- **Sanitized Requirements** (entity): `sanitized-requirements.md` and its report.
+- **Requirements Set** (entity): `requirements.json/.md` and `goals.json/.md`.
+- **W5H Analysis** (entity): `w5h-analysis.json/.md`.
+- **Scope Analysis** (entity): `scope-analysis.json/.md`.
+
+## Interaction Diagram
 
 ```mermaid
 sequenceDiagram
-    %% TO BE GENERATED — invoke documentation-automation to populate this diagram
+    %% Stereotypes: Developer=actor, RequirementSource=actor | AIAssistant=boundary | Sanitize=control, Ingest=control, Merge=control, GoalsExtraction=control, W5HAnalysisStep=control, ScopeMinimization=control | SourceMaterial=entity, SanitizedRequirements=entity, RequirementsSet=entity, W5HAnalysis=entity, ScopeAnalysis=entity
+    %% Not decomposed: Sanitize, Ingest, Merge, GoalsExtraction, W5HAnalysisStep, ScopeMinimization (each is one skill; PRJ-10 DD-005)
+    participant Developer@{ "type": "actor", "label": "Developer" }
+    participant RequirementSource@{ "type": "actor", "label": "Requirement Source" }
+
+    box Requirements Processing
+        participant AIAssistant@{ "type": "boundary", "label": "AI Assistant" }
+        participant Sanitize@{ "type": "control", "label": "Requirements Sanitize" }
+        participant Ingest@{ "type": "control", "label": "Requirements Ingest" }
+        participant Merge@{ "type": "control", "label": "Requirements Merge" }
+        participant GoalsExtraction@{ "type": "control", "label": "Goals Extraction" }
+        participant W5HAnalysisStep@{ "type": "control", "label": "W5H Analysis Step" }
+        participant ScopeMinimization@{ "type": "control", "label": "Scope Minimization" }
+        participant SourceMaterial@{ "type": "entity", "label": "Source Material" }
+        participant SanitizedRequirements@{ "type": "entity", "label": "Sanitized Requirements" }
+        participant RequirementsSet@{ "type": "entity", "label": "Requirements Set" }
+        participant W5HAnalysis@{ "type": "entity", "label": "W5H Analysis" }
+        participant ScopeAnalysis@{ "type": "entity", "label": "Scope Analysis" }
+    end
+
+    RequirementSource->>Developer: Supply documents and needs
+    Developer->>AIAssistant: Process the requirements
+    opt Source mixes business needs with implementation detail
+        AIAssistant->>Sanitize: Clean the source
+        Sanitize->>SourceMaterial: Read the original
+        Sanitize->>SanitizedRequirements: Write cleaned text and report
+    end
+    AIAssistant->>Ingest: Ingest the requirements
+    Ingest->>SourceMaterial: Read each source in full
+    Ingest->>RequirementsSet: Write numbered requirements
+    opt Several overlapping sources
+        AIAssistant->>Merge: Merge the sources
+        Merge->>RequirementsSet: Write the unified set and conflicts
+    end
+    AIAssistant->>GoalsExtraction: Extract the goals
+    GoalsExtraction->>RequirementsSet: Write goals, criteria and KPIs
+    AIAssistant->>W5HAnalysisStep: Analyse Who, What, When, Where, Why, How
+    W5HAnalysisStep->>W5HAnalysis: Write the analysis
+    AIAssistant->>ScopeMinimization: Find the minimum viable scope
+    ScopeMinimization->>ScopeAnalysis: Write features and MVP
+    AIAssistant-->>Developer: Requirements and goals ready
+    Developer->>RequirementSource: Confirm open questions
 ```
 
-**Source Requirements**: [TBD]
+## Key Interactions
+
+- **Ingest** assigns the permanent requirement ids; a re-ingest keeps them.
+- **Sanitize** and **Merge** run only when the sources call for them.
+- Open questions found by goals, W5H and scope go back to the Requirement Source through the Developer.

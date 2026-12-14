@@ -3,9 +3,9 @@
 **Project**: 10 - Building Skills Iteration 7
 **Last Updated**: 2026-12-13
 **Total Tasks**: 10
-**Completed**: 4
+**Completed**: 5
 **In Progress**: 0
-**Not Started**: 6
+**Not Started**: 5
 **Blocked**: 0
 
 ## Task List
@@ -15,7 +15,7 @@
 | [T01](T01-inventory-the-current-models.md) | Inventory the Current Models | Inventory & Target Structure | P0 | ✅ Completed | None |
 | [T02](T02-design-the-target-model-structure.md) | Design the Target Model Structure | Inventory & Target Structure | P0 | ✅ Completed | T01 |
 | [T03](T03-rebuild-model-01-top-level.md) | Rebuild Model 01's Top Level | Model 01 | P0 | ✅ Completed | T02 |
-| [T04](T04-model-the-initialization-requirements-domain-and-planning-children.md) | Model the Initialization, Requirements, Domain and Planning Children | Model 01 | P0 | ⬜ Not Started | T03 |
+| [T04](T04-model-the-initialization-requirements-domain-and-planning-children.md) | Model the Initialization, Requirements, Domain and Planning Children | Model 01 | P0 | ✅ Completed | T03 |
 | [T05](T05-model-the-change-compliance-and-orchestration-children.md) | Model the Change, Compliance and Orchestration Children | Model 01 | P0 | ⬜ Not Started | T03 |
 | [T06](T06-model-the-design-and-visualization-child.md) | Model the Design and Visualization Child | Model 01 | P0 | ✅ Completed | T03 |
 | [T07](T07-turn-model-02-into-a-pointer.md) | Turn Model 02 into a Pointer | Models 02 and 03 | P1 | ⬜ Not Started | T06 |
@@ -24,7 +24,7 @@
 | [T10](T10-owner-walkthrough-and-close.md) | Owner Walkthrough and Close | Validation & Sign-off | P0 | ⬜ Not Started | T09 |
 
 ## Progress Against Schedule
-Started 2026-12-13 (one person, full time). T01 and T02 completed 2026-12-13, ahead of plan (T02 planned to finish 2026-12-17). M1 reached 2026-12-13 (planned 2026-12-17). T03 completed 2026-12-13 (planned 2026-12-22). T06 completed 2026-12-13 (planned 2026-12-31). Next on the one-person order: T04, then T05. Project finish 2027-01-28 with buffer; holidays not deducted.
+Started 2026-12-13 (one person, full time). T01 and T02 completed 2026-12-13, ahead of plan (T02 planned to finish 2026-12-17). M1 reached 2026-12-13 (planned 2026-12-17). T03 completed 2026-12-13 (planned 2026-12-22). T06 completed 2026-12-13 (planned 2026-12-31). T04 completed 2026-12-13. Next on the one-person order: T05. Project finish 2027-01-28 with buffer; holidays not deducted.
 
 ## Blockers
 None.

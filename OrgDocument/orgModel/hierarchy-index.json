@@ -7,8 +7,8 @@
       "name": "EDPS Skill Development Process",
       "metadata": "01/hierarchy-metadata.json",
       "schema_version": "1.3",
-      "total_nodes": 52,
-      "last_updated": "2026-12-14T05:07:24Z",
+      "total_nodes": 82,
+      "last_updated": "2026-12-14T05:11:51Z",
       "models": [
         {
           "path": "01/01",

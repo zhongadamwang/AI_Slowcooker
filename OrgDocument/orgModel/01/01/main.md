@@ -1,9 +1,9 @@
 # 01 - Project Initialization and Tracking Boundary
 
-**Level**: 1  
-**Parent Process**: [01 - EDPS Skill Development Process](../main.md)  
-**Last Updated**: 2026-12-13  
-**Status**: Draft — content to be written by PRJ-10 T04  
+**Level**: 1
+**Parent Process**: [01 - EDPS Skill Development Process](../main.md)
+**Last Updated**: 2026-12-13
+**Status**: Draft
 **Decomposed From**: `ProjectTracking` (type: control)
 
 ## System Boundary
@@ -12,7 +12,7 @@
 - **Boundary Type**: `software`
 - **Rationale**: Declared by the project owner on 2026-12-13 (PRJ-10 M1, DD-006). The boundary is a group of AI agent skills: `SKILL.md` files, scripts and gates that the organization builds and runs. The Developer reaches it through the AI Assistant. No UI screens are expected, because the skills are used in conversation.
 - **Hierarchy Path**: `01`
-- **Parent Boundary ID**: `none` (hierarchy root)
+- **Parent Boundary ID**: `none (hierarchy root)`
 - **Corresponds To Participant**: `ProjectTracking` (control-type, decomposed per HV-1 in parent's collaboration.md)
 
 ## Navigation
@@ -23,22 +23,45 @@
 
 **Sub-Processes**: none
 
-## Overview
+## Business Model Overview
 
-Starts each iteration project and keeps its record: project folders, plan and task tracking, status reports, and the two-way sync of tasks with GitHub issues.
+Starts each iteration project and keeps its record: creates the project folders and metadata, writes the project plan and the task tracking document and keeps them current, reports status to the Project Owner, and keeps task files and GitHub issues in step.
 
-**Skills (controls)**: project-document-management, project-planning-tracking, project-status-reporting, github-issue-create-update, github-issue-sync-status.
+**Skills**: project-document-management, project-planning-tracking, project-status-reporting, github-issue-create-update, github-issue-sync-status.
 
-The planned participants, artifacts and test cases are in the [PRJ-10 target structure](../../../projects/10%20-%20Building%20Skills%20Iteration%207/artifacts/Analysis/target-structure.md), section 4.
+## Requirements Source
 
-## Collaboration Diagram
+The skills' own `SKILL.md` files in `.github/skills/` and the projects that built them: [PRJ-01](../../../projects/01%20-%20Building%20Skills/main.md) (project documents, planning and tracking, status reports), [PRJ-02](../../../projects/02%20-%20Integration%20with%20GitHub/main.md) (GitHub issues), [PRJ-05](../../../projects/05%20-%20Building%20Skills%20Iteration%204/main.md) (collaboration mode). This folder was written by [PRJ-10 Building Skills Iteration 7](../../../projects/10%20-%20Building%20Skills%20Iteration%207/main.md) (task T04) from its [target structure](../../../projects/10%20-%20Building%20Skills%20Iteration%207/artifacts/Analysis/target-structure.md).
 
-See [collaboration.md](collaboration.md)
+## Process Scope
+
+In scope: a project's record from its creation to its close, and its tasks on GitHub. Out of scope: deriving, estimating and scheduling the tasks ([04 Planning](../04/main.md)).
+
+## Business Context
+
+Every iteration project lives in `OrgDocument/projects/[NN] - [Name]/` and is listed in `projects.md`. Tasks can also be tracked as GitHub issues; GitHub is an external system reached through its REST API.
+
+## Key Stakeholders
+
+- **Developer**: Runs the iteration project and asks the AI Assistant for this work.
+- **Project Owner**: Asks for the work and reads the status reports, through the Developer.
+- **AI Assistant**: the role through which the Developer reaches the skills (PRJ-10 DD-003).
 
 ## Process Flow
+See [process.md](process.md) for the activity diagram.
 
-See [process.md](process.md)
+## Collaborations
+See [collaboration.md](collaboration.md) for the participants and their messages.
 
 ## Domain Model
+See [domain-model.md](domain-model.md) for the artifacts this process works with.
 
-See [domain-model.md](domain-model.md)
+## Sub-Processes
+
+None. The diagram has five control participants, each a single skill, so none is decomposed (PRJ-10 DD-005).
+
+## Test Coverage
+See [test-case-list.md](test-case-list.md); the files are in [test-cases/](test-cases/main.md).
+
+## Folder Contents
+- [`vocabulary.md`](vocabulary.md) — Terms used in this folder

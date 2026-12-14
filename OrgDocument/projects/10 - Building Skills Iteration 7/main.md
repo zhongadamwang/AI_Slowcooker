@@ -7,7 +7,7 @@ Improve the organization's own process models in `OrgDocument/orgModel`. They ar
 
 **Archetype**: flat  
 **Collaboration Mode**: Solo  
-**Status**: In Progress — 4 of 10 tasks done (T01 to T03, T06); M1 reached; finish 2027-01-28 with buffer  
+**Status**: In Progress — 5 of 10 tasks done (T01 to T04, T06); M1 reached; finish 2027-01-28 with buffer  
 **Created**: 2026-12-13  
 
 ## Structure
@@ -37,4 +37,4 @@ See [project-plan.md](project-plan.md): started 2026-12-13, one person full time
 ---
 **Project Status**: In Progress  
 **Last Updated**: 2026-12-13  
-**Next Steps**: T04 writes the Initialization, Requirements, Domain Analysis and Planning children; then T05
+**Next Steps**: T05 writes the Change, Compliance and Orchestration children

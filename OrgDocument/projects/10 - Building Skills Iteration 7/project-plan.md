@@ -96,3 +96,5 @@ Check the whole tree and the map, then the owner's walkthrough.
 - 2026-12-13: T03 completed: model 01 rebuilt as the EDPS Skill Development Process with eight software-typed child folders (stubs). Next T06.
 - 2026-12-13: SKILL-CHG-001 implemented (owner chose option A): two org-model-map tests no longer depend on model 01's wording, and sub-model names stay inside their box. Suite 102/102.
 - 2026-12-13: T06 completed: Design and Visualization (05) with three children, model 02's UI prototyping folded in. Map: 15 models on 4 levels, 0 warnings. Finding for T09: model-validatealignment expects use-case models in software boundaries. Next T04.
+- 2026-12-13: T04 completed: children 01 to 04 written in full. Map: 35 entities, 0 warnings. One map test fails on the name "GitHub Issue" (SKILL-CHG-001 addendum, waiting for the owner). Next T05.
+- 2026-12-13: SKILL-CHG-001 addendum implemented (owner approved): the map's words test accepts names like "GitHub Issue". Suite 102/102.
