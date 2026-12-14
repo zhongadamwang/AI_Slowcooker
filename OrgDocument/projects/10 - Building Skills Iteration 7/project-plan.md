@@ -58,8 +58,8 @@ Check the whole tree and the map, then the owner's walkthrough.
 | Milestone | Target | Depends On | Status |
 |---|---|---|---|
 | M1 Target structure agreed: Inventory done and the target structure reviewed by the owner | 2026-12-17 (day 3.92) | T01, T02 | ✅ Reached 2026-12-13 |
-| M2 Model 01 top level rebuilt: Model 01 refocused with eight child folders; owner sees the map (early look) | 2026-12-22 (day 6.75) | T03 | Not reached |
-| M3 Model 01 complete: All eight children of model 01 modeled to the definition of done | 2027-01-13 (day 22.08) | T04, T05, T06 | Not reached |
+| M2 Model 01 top level rebuilt: Model 01 refocused with eight child folders; owner sees the map (early look) | 2026-12-22 (day 6.75) | T03 | Work done 2026-12-13; owner's early look at the map pending |
+| M3 Model 01 complete: All eight children of model 01 modeled to the definition of done | 2027-01-13 (day 22.08) | T04, T05, T06 | ✅ Reached 2026-12-13 |
 | M4 Models 02 and 03 done: Model 02 is a pointer; model 03 renamed and modeled | 2027-01-18 (day 25.87) | T07, T08 | Not reached |
 | M5 Tree validated: All checks pass on the whole tree and the map | 2027-01-21 (day 28.7) | T09 | Not reached |
 | M6 Owner sign-off: Owner walks through the map and agrees it describes the organization | 2027-01-22 (day 29.82) | T10 | Not reached |
@@ -98,3 +98,4 @@ Check the whole tree and the map, then the owner's walkthrough.
 - 2026-12-13: T06 completed: Design and Visualization (05) with three children, model 02's UI prototyping folded in. Map: 15 models on 4 levels, 0 warnings. Finding for T09: model-validatealignment expects use-case models in software boundaries. Next T04.
 - 2026-12-13: T04 completed: children 01 to 04 written in full. Map: 35 entities, 0 warnings. One map test fails on the name "GitHub Issue" (SKILL-CHG-001 addendum, waiting for the owner). Next T05.
 - 2026-12-13: SKILL-CHG-001 addendum implemented (owner approved): the map's words test accepts names like "GitHub Issue". Suite 102/102.
+- 2026-12-13: T05 completed: children 06 to 08 written in full; model 01 complete (M3 criteria met). Map: 45 entities all with a class, 0 warnings; suite 102/102. Next T07.

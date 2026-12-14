@@ -1,9 +1,9 @@
 # 08 - Orchestration and Meta Boundary
 
-**Level**: 1  
-**Parent Process**: [01 - EDPS Skill Development Process](../main.md)  
-**Last Updated**: 2026-12-13  
-**Status**: Draft — content to be written by PRJ-10 T05  
+**Level**: 1
+**Parent Process**: [01 - EDPS Skill Development Process](../main.md)
+**Last Updated**: 2026-12-13
+**Status**: Draft
 **Decomposed From**: `OrchestrationMeta` (type: control)
 
 ## System Boundary
@@ -12,7 +12,7 @@
 - **Boundary Type**: `software`
 - **Rationale**: Declared by the project owner on 2026-12-13 (PRJ-10 M1, DD-006). The boundary is a group of AI agent skills: `SKILL.md` files, scripts and gates that the organization builds and runs. The Developer reaches it through the AI Assistant. No UI screens are expected, because the skills are used in conversation.
 - **Hierarchy Path**: `08`
-- **Parent Boundary ID**: `none` (hierarchy root)
+- **Parent Boundary ID**: `none (hierarchy root)`
 - **Corresponds To Participant**: `OrchestrationMeta` (control-type, decomposed per HV-1 in parent's collaboration.md)
 
 ## Navigation
@@ -23,22 +23,44 @@
 
 **Sub-Processes**: none
 
-## Overview
+## Business Model Overview
 
-Recommends and sequences skills for a request, tracks workflow state across sessions, and creates new skills.
+Works on the skill suite itself: recommends which skills fit a request and what to do next, runs multi-skill workflows across sessions with their gates, and creates new skills.
 
-**Skills (controls)**: edps-workflow-orchestrator, edps-skill-navigator, skill-creator.
+**Skills**: edps-workflow-orchestrator, edps-skill-navigator, skill-creator.
 
-The planned participants, artifacts and test cases are in the [PRJ-10 target structure](../../../projects/10%20-%20Building%20Skills%20Iteration%207/artifacts/Analysis/target-structure.md), section 4.
+## Requirements Source
 
-## Collaboration Diagram
+The skills' own `SKILL.md` files in `.github/skills/` and the projects that built them: [PRJ-01](../../../projects/01%20-%20Building%20Skills/main.md) (skill navigator), [PRJ-03](../../../projects/03%20-%20Building%20Skills%20Iteration%202/main.md) and [PRJ-05](../../../projects/05%20-%20Building%20Skills%20Iteration%204/main.md) (workflow orchestrator, gates). This folder was written by [PRJ-10 Building Skills Iteration 7](../../../projects/10%20-%20Building%20Skills%20Iteration%207/main.md) (task T05) from its [target structure](../../../projects/10%20-%20Building%20Skills%20Iteration%207/artifacts/Analysis/target-structure.md).
 
-See [collaboration.md](collaboration.md)
+## Process Scope
+
+In scope: choosing and sequencing skills, keeping a workflow's state, and creating or changing skills. Out of scope: what each skill does, which its own stage models.
+
+## Business Context
+
+The skill catalogue in `.github/skills/README.md` is the registry the navigator and orchestrator read. Every skill has a completion gate, run with `run_gate.py`, which the orchestrator checks before moving on.
+
+## Key Stakeholders
+
+- **Developer**: Runs the iteration project and asks the AI Assistant for this work.
+- **AI Assistant**: the role through which the Developer reaches the skills (PRJ-10 DD-003).
 
 ## Process Flow
+See [process.md](process.md) for the activity diagram.
 
-See [process.md](process.md)
+## Collaborations
+See [collaboration.md](collaboration.md) for the participants and their messages.
 
 ## Domain Model
+See [domain-model.md](domain-model.md) for the artifacts this process works with.
 
-See [domain-model.md](domain-model.md)
+## Sub-Processes
+
+None. The diagram has three control participants, each a single skill, so none is decomposed (PRJ-10 DD-005).
+
+## Test Coverage
+See [test-case-list.md](test-case-list.md); the files are in [test-cases/](test-cases/main.md).
+
+## Folder Contents
+- [`vocabulary.md`](vocabulary.md) — Terms used in this folder

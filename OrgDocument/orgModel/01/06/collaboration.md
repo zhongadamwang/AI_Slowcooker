@@ -1,13 +1,85 @@
+<!-- Identifier: C-06 -->
+
 # 06 - Process, Change and Model Integration Boundary — Level 1
 
-**Parent Process**: [01 - EDPS Skill Development Process](../collaboration.md)  
-**Hierarchy Level**: 1  
-**Decomposed From**: `ChangeIntegration` (01 - EDPS Skill Development Process)  
-**Diagram Status**: [TO BE GENERATED - invoke documentation-automation]
+**Parent Process**: [01 - EDPS Skill Development Process](../collaboration.md)
+**Hierarchy Level**: 1
+**Decomposed From**: `ChangeIntegration` (01 - EDPS Skill Development Process)
+**Diagram Status**: Generated 2026-12-13 (PRJ-10 T05)
+**Source Requirements**: PRJ-10 R-014 to R-019, R-025 to R-028; [target structure](../../../projects/10%20-%20Building%20Skills%20Iteration%207/artifacts/Analysis/target-structure.md) section 4
+
+## Participants
+
+- **Developer** (actor): Runs the iteration project and asks the AI Assistant for this work.
+- **Project Owner** (actor): Approves or rejects changes, through the Developer.
+- **AI Assistant** (boundary): The role that runs the skills for the Developer (DD-003).
+- **Change Recording** (control): `change-management`: records and classifies a change.
+- **Impact Analysis** (control): `change-impact-analysis`: traces a change through the hierarchy.
+- **Process Merge Planning** (control): `process-merge`: plans where new processes fit.
+- **Top Requirements Update** (control): `process-findtopandupdate`: finds top-level requirements and proposes model updates.
+- **Integration Planning** (control): `model-integration`: plans how concepts integrate into the models.
+- **Org Model Update** (control): `orgmodel-update`: applies accepted changes to the model documents.
+- **Domain Concepts** (entity): The project's concepts, alignment and proposals.
+- **Change Record** (entity): A change document in `artifacts/Changes/`.
+- **Impact Report** (entity): `change-impact-report.json/.md`.
+- **Process Merge Plan** (entity): The process-merge output.
+- **Org Model Update Plan** (entity): `orgmodel-update-plan.md`.
+- **Integration Plan** (entity): `model-integration.json/.md`.
+- **Org Model** (entity): The organization's model documents.
+
+## Interaction Diagram
 
 ```mermaid
 sequenceDiagram
-    %% TO BE GENERATED — invoke documentation-automation to populate this diagram
+    %% Stereotypes: Developer=actor, ProjectOwner=actor | AIAssistant=boundary | ChangeRecording=control, ImpactAnalysis=control, ProcessMergePlanning=control, TopRequirementsUpdate=control, IntegrationPlanning=control, OrgModelUpdate=control | DomainConcepts=entity, ChangeRecord=entity, ImpactReport=entity, ProcessMergePlan=entity, OrgModelUpdatePlan=entity, IntegrationPlan=entity, OrgModel=entity
+    %% Not decomposed: ChangeRecording, ImpactAnalysis, ProcessMergePlanning, TopRequirementsUpdate, IntegrationPlanning, OrgModelUpdate (each is one skill; PRJ-10 DD-005)
+    participant Developer@{ "type": "actor", "label": "Developer" }
+    participant ProjectOwner@{ "type": "actor", "label": "Project Owner" }
+
+    box Process, Change and Model Integration
+        participant AIAssistant@{ "type": "boundary", "label": "AI Assistant" }
+        participant ChangeRecording@{ "type": "control", "label": "Change Recording" }
+        participant ImpactAnalysis@{ "type": "control", "label": "Impact Analysis" }
+        participant ProcessMergePlanning@{ "type": "control", "label": "Process Merge Planning" }
+        participant TopRequirementsUpdate@{ "type": "control", "label": "Top Requirements Update" }
+        participant IntegrationPlanning@{ "type": "control", "label": "Integration Planning" }
+        participant OrgModelUpdate@{ "type": "control", "label": "Org Model Update" }
+        participant DomainConcepts@{ "type": "entity", "label": "Domain Concepts" }
+        participant ChangeRecord@{ "type": "entity", "label": "Change Record" }
+        participant ImpactReport@{ "type": "entity", "label": "Impact Report" }
+        participant ProcessMergePlan@{ "type": "entity", "label": "Process Merge Plan" }
+        participant OrgModelUpdatePlan@{ "type": "entity", "label": "Org Model Update Plan" }
+        participant IntegrationPlan@{ "type": "entity", "label": "Integration Plan" }
+        participant OrgModel@{ "type": "entity", "label": "Org Model" }
+    end
+
+    Developer->>AIAssistant: Record a change
+    AIAssistant->>ChangeRecording: Classify and record it
+    ChangeRecording->>ChangeRecord: Write the change record
+    AIAssistant->>ImpactAnalysis: Trace the impact
+    ImpactAnalysis->>OrgModel: Read the affected levels
+    ImpactAnalysis->>ImpactReport: Write risk and affected artifacts
+    AIAssistant-->>Developer: Change and impact ready
+    Developer->>ProjectOwner: Ask for a decision
+    ProjectOwner-->>Developer: Accept or reject
+    Developer->>AIAssistant: Integrate the accepted changes
+    AIAssistant->>ProcessMergePlanning: Plan where new processes fit
+    ProcessMergePlanning->>DomainConcepts: Read new process entities
+    ProcessMergePlanning->>ProcessMergePlan: Write the merge plan
+    AIAssistant->>TopRequirementsUpdate: Find top-level requirements
+    TopRequirementsUpdate->>OrgModelUpdatePlan: Write the update plan
+    AIAssistant->>IntegrationPlanning: Plan concept integration
+    IntegrationPlanning->>DomainConcepts: Read alignment and proposals
+    IntegrationPlanning->>IntegrationPlan: Write the integration plan
+    AIAssistant->>OrgModelUpdate: Apply the accepted plans
+    OrgModelUpdate->>IntegrationPlan: Read accepted items
+    OrgModelUpdate->>OrgModel: Update model documents
+    OrgModelUpdate->>ChangeRecord: Mark implemented
+    AIAssistant-->>Developer: Org model updated
 ```
 
-**Source Requirements**: [TBD]
+## Key Interactions
+
+- Nothing reaches the org model without the Project Owner's decision, relayed by the Developer.
+- The four planning skills only write plans; **Org Model Update** is the only writer to `OrgDocument/orgModel`.
+- **Impact Analysis** runs in what-if mode first; apply mode only repairs navigation links.

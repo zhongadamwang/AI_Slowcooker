@@ -7,7 +7,7 @@
     "level": 0
   },
   "generated_at": "2026-12-14T04:50:37Z",
-  "last_updated": "2026-12-14T05:11:51Z",
+  "last_updated": "2026-12-14T05:29:04Z",
   "complexity_thresholds": {
     "level_0_max_interactions": 7,
     "level_n_max_interactions": 12,
@@ -207,7 +207,19 @@
       "status": "decomposed",
       "folder": "06",
       "parent_id": null,
-      "children": [],
+      "children": [
+        "ChangeRecording",
+        "ImpactAnalysis",
+        "ProcessMergePlanning",
+        "TopRequirementsUpdate",
+        "IntegrationPlanning",
+        "OrgModelUpdate",
+        "ChangeRecord",
+        "ImpactReport",
+        "ProcessMergePlan",
+        "OrgModelUpdatePlan",
+        "IntegrationPlan"
+      ],
       "source_diagram": "collaboration.md",
       "decomposition_link": "06/collaboration.md",
       "box_boundary": "EDPS Skill Development",
@@ -227,7 +239,14 @@
       "status": "decomposed",
       "folder": "07",
       "parent_id": null,
-      "children": [],
+      "children": [
+        "HierarchyValidationCheck",
+        "ComplianceCheck",
+        "SuiteTesting",
+        "HierarchyValidationReport",
+        "ComplianceReport",
+        "IntegrationTestReport"
+      ],
       "source_diagram": "collaboration.md",
       "decomposition_link": "07/collaboration.md",
       "box_boundary": "EDPS Skill Development",
@@ -247,7 +266,13 @@
       "status": "decomposed",
       "folder": "08",
       "parent_id": null,
-      "children": [],
+      "children": [
+        "SkillNavigation",
+        "WorkflowOrchestration",
+        "SkillCreation",
+        "SkillRegistry",
+        "ProjectState"
+      ],
       "source_diagram": "collaboration.md",
       "decomposition_link": "08/collaboration.md",
       "box_boundary": "EDPS Skill Development",
@@ -1489,6 +1514,386 @@
       "decomposition_link": null,
       "box_boundary": "UI Prototyping",
       "complexity_metrics": null
+    },
+    "ChangeRecording": {
+      "id": "ChangeRecording",
+      "label": "Change Recording",
+      "type": "control",
+      "level": 1,
+      "status": "available",
+      "folder": null,
+      "parent_id": "ChangeIntegration",
+      "children": [],
+      "source_diagram": "06/collaboration.md",
+      "decomposition_link": null,
+      "box_boundary": "Process, Change and Model Integration",
+      "complexity_metrics": {
+        "interaction_count": 2,
+        "participant_count": 16,
+        "nesting_depth": 1,
+        "complexity_warning": "none",
+        "decomposition_candidates": []
+      }
+    },
+    "ImpactAnalysis": {
+      "id": "ImpactAnalysis",
+      "label": "Impact Analysis",
+      "type": "control",
+      "level": 1,
+      "status": "available",
+      "folder": null,
+      "parent_id": "ChangeIntegration",
+      "children": [],
+      "source_diagram": "06/collaboration.md",
+      "decomposition_link": null,
+      "box_boundary": "Process, Change and Model Integration",
+      "complexity_metrics": {
+        "interaction_count": 3,
+        "participant_count": 16,
+        "nesting_depth": 1,
+        "complexity_warning": "none",
+        "decomposition_candidates": []
+      }
+    },
+    "ProcessMergePlanning": {
+      "id": "ProcessMergePlanning",
+      "label": "Process Merge Planning",
+      "type": "control",
+      "level": 1,
+      "status": "available",
+      "folder": null,
+      "parent_id": "ChangeIntegration",
+      "children": [],
+      "source_diagram": "06/collaboration.md",
+      "decomposition_link": null,
+      "box_boundary": "Process, Change and Model Integration",
+      "complexity_metrics": {
+        "interaction_count": 3,
+        "participant_count": 16,
+        "nesting_depth": 1,
+        "complexity_warning": "none",
+        "decomposition_candidates": []
+      }
+    },
+    "TopRequirementsUpdate": {
+      "id": "TopRequirementsUpdate",
+      "label": "Top Requirements Update",
+      "type": "control",
+      "level": 1,
+      "status": "available",
+      "folder": null,
+      "parent_id": "ChangeIntegration",
+      "children": [],
+      "source_diagram": "06/collaboration.md",
+      "decomposition_link": null,
+      "box_boundary": "Process, Change and Model Integration",
+      "complexity_metrics": {
+        "interaction_count": 2,
+        "participant_count": 16,
+        "nesting_depth": 1,
+        "complexity_warning": "none",
+        "decomposition_candidates": []
+      }
+    },
+    "IntegrationPlanning": {
+      "id": "IntegrationPlanning",
+      "label": "Integration Planning",
+      "type": "control",
+      "level": 1,
+      "status": "available",
+      "folder": null,
+      "parent_id": "ChangeIntegration",
+      "children": [],
+      "source_diagram": "06/collaboration.md",
+      "decomposition_link": null,
+      "box_boundary": "Process, Change and Model Integration",
+      "complexity_metrics": {
+        "interaction_count": 3,
+        "participant_count": 16,
+        "nesting_depth": 1,
+        "complexity_warning": "none",
+        "decomposition_candidates": []
+      }
+    },
+    "OrgModelUpdate": {
+      "id": "OrgModelUpdate",
+      "label": "Org Model Update",
+      "type": "control",
+      "level": 1,
+      "status": "available",
+      "folder": null,
+      "parent_id": "ChangeIntegration",
+      "children": [],
+      "source_diagram": "06/collaboration.md",
+      "decomposition_link": null,
+      "box_boundary": "Process, Change and Model Integration",
+      "complexity_metrics": {
+        "interaction_count": 4,
+        "participant_count": 16,
+        "nesting_depth": 1,
+        "complexity_warning": "none",
+        "decomposition_candidates": []
+      }
+    },
+    "ChangeRecord": {
+      "id": "ChangeRecord",
+      "label": "Change Record",
+      "type": "entity",
+      "level": 1,
+      "status": "leaf",
+      "folder": null,
+      "parent_id": "ChangeIntegration",
+      "children": [],
+      "source_diagram": "06/collaboration.md",
+      "decomposition_link": null,
+      "box_boundary": "Process, Change and Model Integration",
+      "complexity_metrics": null
+    },
+    "ImpactReport": {
+      "id": "ImpactReport",
+      "label": "Impact Report",
+      "type": "entity",
+      "level": 1,
+      "status": "leaf",
+      "folder": null,
+      "parent_id": "ChangeIntegration",
+      "children": [],
+      "source_diagram": "06/collaboration.md",
+      "decomposition_link": null,
+      "box_boundary": "Process, Change and Model Integration",
+      "complexity_metrics": null
+    },
+    "ProcessMergePlan": {
+      "id": "ProcessMergePlan",
+      "label": "Process Merge Plan",
+      "type": "entity",
+      "level": 1,
+      "status": "leaf",
+      "folder": null,
+      "parent_id": "ChangeIntegration",
+      "children": [],
+      "source_diagram": "06/collaboration.md",
+      "decomposition_link": null,
+      "box_boundary": "Process, Change and Model Integration",
+      "complexity_metrics": null
+    },
+    "OrgModelUpdatePlan": {
+      "id": "OrgModelUpdatePlan",
+      "label": "Org Model Update Plan",
+      "type": "entity",
+      "level": 1,
+      "status": "leaf",
+      "folder": null,
+      "parent_id": "ChangeIntegration",
+      "children": [],
+      "source_diagram": "06/collaboration.md",
+      "decomposition_link": null,
+      "box_boundary": "Process, Change and Model Integration",
+      "complexity_metrics": null
+    },
+    "IntegrationPlan": {
+      "id": "IntegrationPlan",
+      "label": "Integration Plan",
+      "type": "entity",
+      "level": 1,
+      "status": "leaf",
+      "folder": null,
+      "parent_id": "ChangeIntegration",
+      "children": [],
+      "source_diagram": "06/collaboration.md",
+      "decomposition_link": null,
+      "box_boundary": "Process, Change and Model Integration",
+      "complexity_metrics": null
+    },
+    "HierarchyValidationCheck": {
+      "id": "HierarchyValidationCheck",
+      "label": "Hierarchy Validation Check",
+      "type": "control",
+      "level": 1,
+      "status": "available",
+      "folder": null,
+      "parent_id": "ComplianceValidation",
+      "children": [],
+      "source_diagram": "07/collaboration.md",
+      "decomposition_link": null,
+      "box_boundary": "Compliance and Validation",
+      "complexity_metrics": {
+        "interaction_count": 3,
+        "participant_count": 10,
+        "nesting_depth": 1,
+        "complexity_warning": "none",
+        "decomposition_candidates": []
+      }
+    },
+    "ComplianceCheck": {
+      "id": "ComplianceCheck",
+      "label": "Compliance Check",
+      "type": "control",
+      "level": 1,
+      "status": "available",
+      "folder": null,
+      "parent_id": "ComplianceValidation",
+      "children": [],
+      "source_diagram": "07/collaboration.md",
+      "decomposition_link": null,
+      "box_boundary": "Compliance and Validation",
+      "complexity_metrics": {
+        "interaction_count": 4,
+        "participant_count": 10,
+        "nesting_depth": 1,
+        "complexity_warning": "none",
+        "decomposition_candidates": []
+      }
+    },
+    "SuiteTesting": {
+      "id": "SuiteTesting",
+      "label": "Suite Testing",
+      "type": "control",
+      "level": 1,
+      "status": "available",
+      "folder": null,
+      "parent_id": "ComplianceValidation",
+      "children": [],
+      "source_diagram": "07/collaboration.md",
+      "decomposition_link": null,
+      "box_boundary": "Compliance and Validation",
+      "complexity_metrics": {
+        "interaction_count": 3,
+        "participant_count": 10,
+        "nesting_depth": 1,
+        "complexity_warning": "none",
+        "decomposition_candidates": []
+      }
+    },
+    "HierarchyValidationReport": {
+      "id": "HierarchyValidationReport",
+      "label": "Hierarchy Validation Report",
+      "type": "entity",
+      "level": 1,
+      "status": "leaf",
+      "folder": null,
+      "parent_id": "ComplianceValidation",
+      "children": [],
+      "source_diagram": "07/collaboration.md",
+      "decomposition_link": null,
+      "box_boundary": "Compliance and Validation",
+      "complexity_metrics": null
+    },
+    "ComplianceReport": {
+      "id": "ComplianceReport",
+      "label": "Compliance Report",
+      "type": "entity",
+      "level": 1,
+      "status": "leaf",
+      "folder": null,
+      "parent_id": "ComplianceValidation",
+      "children": [],
+      "source_diagram": "07/collaboration.md",
+      "decomposition_link": null,
+      "box_boundary": "Compliance and Validation",
+      "complexity_metrics": null
+    },
+    "IntegrationTestReport": {
+      "id": "IntegrationTestReport",
+      "label": "Integration Test Report",
+      "type": "entity",
+      "level": 1,
+      "status": "leaf",
+      "folder": null,
+      "parent_id": "ComplianceValidation",
+      "children": [],
+      "source_diagram": "07/collaboration.md",
+      "decomposition_link": null,
+      "box_boundary": "Compliance and Validation",
+      "complexity_metrics": null
+    },
+    "SkillNavigation": {
+      "id": "SkillNavigation",
+      "label": "Skill Navigation",
+      "type": "control",
+      "level": 1,
+      "status": "available",
+      "folder": null,
+      "parent_id": "OrchestrationMeta",
+      "children": [],
+      "source_diagram": "08/collaboration.md",
+      "decomposition_link": null,
+      "box_boundary": "Orchestration and Meta",
+      "complexity_metrics": {
+        "interaction_count": 3,
+        "participant_count": 9,
+        "nesting_depth": 1,
+        "complexity_warning": "none",
+        "decomposition_candidates": []
+      }
+    },
+    "WorkflowOrchestration": {
+      "id": "WorkflowOrchestration",
+      "label": "Workflow Orchestration",
+      "type": "control",
+      "level": 1,
+      "status": "available",
+      "folder": null,
+      "parent_id": "OrchestrationMeta",
+      "children": [],
+      "source_diagram": "08/collaboration.md",
+      "decomposition_link": null,
+      "box_boundary": "Orchestration and Meta",
+      "complexity_metrics": {
+        "interaction_count": 3,
+        "participant_count": 9,
+        "nesting_depth": 1,
+        "complexity_warning": "none",
+        "decomposition_candidates": []
+      }
+    },
+    "SkillCreation": {
+      "id": "SkillCreation",
+      "label": "Skill Creation",
+      "type": "control",
+      "level": 1,
+      "status": "available",
+      "folder": null,
+      "parent_id": "OrchestrationMeta",
+      "children": [],
+      "source_diagram": "08/collaboration.md",
+      "decomposition_link": null,
+      "box_boundary": "Orchestration and Meta",
+      "complexity_metrics": {
+        "interaction_count": 3,
+        "participant_count": 9,
+        "nesting_depth": 1,
+        "complexity_warning": "none",
+        "decomposition_candidates": []
+      }
+    },
+    "SkillRegistry": {
+      "id": "SkillRegistry",
+      "label": "Skill Registry",
+      "type": "entity",
+      "level": 1,
+      "status": "leaf",
+      "folder": null,
+      "parent_id": "OrchestrationMeta",
+      "children": [],
+      "source_diagram": "08/collaboration.md",
+      "decomposition_link": null,
+      "box_boundary": "Orchestration and Meta",
+      "complexity_metrics": null
+    },
+    "ProjectState": {
+      "id": "ProjectState",
+      "label": "Project State",
+      "type": "entity",
+      "level": 1,
+      "status": "leaf",
+      "folder": null,
+      "parent_id": "OrchestrationMeta",
+      "children": [],
+      "source_diagram": "08/collaboration.md",
+      "decomposition_link": null,
+      "box_boundary": "Orchestration and Meta",
+      "complexity_metrics": null
     }
   },
   "box_boundaries": {
@@ -1648,19 +2053,65 @@
           "FeedbackItem"
         ]
       }
+    ],
+    "06/collaboration.md": [
+      {
+        "label": "Process, Change and Model Integration",
+        "color": null,
+        "participants": [
+          "ChangeRecording",
+          "ImpactAnalysis",
+          "ProcessMergePlanning",
+          "TopRequirementsUpdate",
+          "IntegrationPlanning",
+          "OrgModelUpdate",
+          "ChangeRecord",
+          "ImpactReport",
+          "ProcessMergePlan",
+          "OrgModelUpdatePlan",
+          "IntegrationPlan"
+        ]
+      }
+    ],
+    "07/collaboration.md": [
+      {
+        "label": "Compliance and Validation",
+        "color": null,
+        "participants": [
+          "HierarchyValidationCheck",
+          "ComplianceCheck",
+          "SuiteTesting",
+          "HierarchyValidationReport",
+          "ComplianceReport",
+          "IntegrationTestReport"
+        ]
+      }
+    ],
+    "08/collaboration.md": [
+      {
+        "label": "Orchestration and Meta",
+        "color": null,
+        "participants": [
+          "SkillNavigation",
+          "WorkflowOrchestration",
+          "SkillCreation",
+          "SkillRegistry",
+          "ProjectState"
+        ]
+      }
     ]
   },
   "hierarchy_statistics": {
-    "total_nodes": 82,
+    "total_nodes": 104,
     "max_depth": 2,
-    "leaf_count": 74,
+    "leaf_count": 93,
     "decomposed_count": 11,
-    "available_count": 31,
+    "available_count": 43,
     "boundary_count": 2,
-    "box_boundary_count": 10,
+    "box_boundary_count": 13,
     "nodes_by_level": {
       "0": 18,
-      "1": 36,
+      "1": 58,
       "2": 28
     },
     "breadth_at_deepest_level": 28,
@@ -1673,7 +2124,7 @@
       ],
       "total_interactions_by_level": {
         "0": 27,
-        "1": 83,
+        "1": 132,
         "2": 53
       }
     }

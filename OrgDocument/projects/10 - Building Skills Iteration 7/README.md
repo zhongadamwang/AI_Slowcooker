@@ -7,7 +7,7 @@ Improve the organization's own process models in `OrgDocument/orgModel` (models 
 | Project ID | PRJ-10 |
 | Archetype | flat |
 | Collaboration mode | Solo |
-| Status | In Progress — 5 of 10 tasks done; T05 next |
+| Status | In Progress — 6 of 10 tasks done; T07 next |
 | Created | 2026-12-13 |
 | Process model | None of its own; revises orgModel/01, orgModel/02 and orgModel/03 |
 
