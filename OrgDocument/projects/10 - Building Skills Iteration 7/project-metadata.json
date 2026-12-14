@@ -6,8 +6,8 @@
   "collaboration_mode": "solo",
   "created": "2026-12-13",
   "last_updated": "2026-12-13",
-  "status": "Planned",
-  "version": "1.3.0",
+  "status": "In Progress",
+  "version": "1.3.1",
   "evolution_history": [
     {
       "version": "1.0.0",
@@ -34,6 +34,12 @@
       "date": "2026-12-13",
       "change": "Effort estimated (29.82 person-days), schedule built (milestones M1-M6), project plan written; status Planned",
       "changed_by": "project-planning-tracking"
+    },
+    {
+      "version": "1.3.1",
+      "date": "2026-12-13",
+      "change": "Started now, one person full time (owner); schedule dated, finish 2027-01-28 with buffer; T01 started",
+      "changed_by": "project-planning-tracking"
     }
   ],
   "linked_orgmodel": null,
@@ -49,5 +55,6 @@
     "plan-estimateeffort",
     "plan-buildschedule",
     "project-planning-tracking"
-  ]
+  ],
+  "implementation_start": "2026-12-13"
 }

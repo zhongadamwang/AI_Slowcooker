@@ -118,11 +118,12 @@
       "source_file": "well-developed-orgmodel.md",
       "location_hint": "Decisions, D-2, row D-2",
       "section": "Decisions, D-2",
-      "text": "Model 02 shall be left as a short pointer to the Design and Visualization child of model 01 until the links to model 02 are updated.",
+      "text": "Model 02 shall be left as a short pointer to the Design and Visualization child of model 01 for its process, collaboration and test cases, until the links to model 02 are updated; its domain-model.md and vocabulary.md stay as the home of the UI model classes (DD-001).",
       "tags": [
         "functional"
       ],
-      "confidence": 0.85
+      "confidence": 0.85,
+      "revision_note": "2026-12-13: clarified by DD-001 (owner decision on finding F-1)"
     },
     {
       "id": "R-012",

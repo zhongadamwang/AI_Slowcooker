@@ -7,7 +7,7 @@ Improve the organization's own process models in `OrgDocument/orgModel`. They ar
 
 **Archetype**: flat  
 **Collaboration Mode**: Solo  
-**Status**: Planned — 29.82 person-days estimated; 33.45 working days with buffer; start uncommitted  
+**Status**: In Progress — 2 of 10 tasks done; M1 reached 2026-12-13; T03 in progress; finish 2027-01-28 with buffer  
 **Created**: 2026-12-13  
 
 ## Structure
@@ -19,6 +19,8 @@ Improve the organization's own process models in `OrgDocument/orgModel`. They ar
 - [`README.md`](README.md) — Project summary and quick reference
 - [`tasks/README.md`](tasks/README.md) — Task overview and tracking
 - [`artifacts/Source Materials/main.md`](artifacts/Source%20Materials/main.md) — The owner's request, the gaps found so far, and the accepted definition of a well-developed orgModel
+- [`artifacts/Analysis/target-structure.md`](artifacts/Analysis/target-structure.md) — T02 target structure for the M1 review; decisions in [`design-decisions.md`](artifacts/Analysis/design-decisions.md)
+- [`artifacts/Analysis/model-inventory.md`](artifacts/Analysis/model-inventory.md) — T01 inventory of models 01 to 03 and findings F-1 to F-6
 - [`artifacts/Analysis/requirements.md`](artifacts/Analysis/requirements.md) — Requirements R-001 to R-046
 - [`artifacts/Analysis/task-breakdown.md`](artifacts/Analysis/task-breakdown.md) — 10 tasks in 4 phases; tracking in [`tasks/task-tracking.md`](tasks/task-tracking.md)
 - [`../../orgModel/hierarchy-index.md`](../../orgModel/hierarchy-index.md) — The organization model this project improves (models 01, 02 and 03)
@@ -30,9 +32,9 @@ Improve the organization's own process models in `OrgDocument/orgModel`. They ar
 See [goals.md](artifacts/Analysis/goals.md): 8 success criteria (SC-001 to SC-008), ending with the owner's walkthrough of the org model map.
 
 ## Timeline
-See [project-plan.md](project-plan.md): 29.82 working days of work plus a 3.63 day buffer for one person; the start date is not yet agreed. Milestones M1 to M6.
+See [project-plan.md](project-plan.md): started 2026-12-13, one person full time; M1 2026-12-17, M6 2027-01-22, finish 2027-01-28 with buffer (holidays not deducted).
 
 ---
-**Project Status**: Planned  
+**Project Status**: In Progress  
 **Last Updated**: 2026-12-13  
-**Next Steps**: agree a start date, then begin T01 (inventory of the current models)
+**Next Steps**: T03 rebuilds model 01's top level and creates its eight children

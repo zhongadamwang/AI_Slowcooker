@@ -1,16 +1,17 @@
 {
   "project_id": "PRJ-10",
   "generated_at": "2026-12-13T18:00:00Z",
-  "schedule_version": "1.0",
-  "calendar_status": "uncommitted: no start date agreed; times are working days from day 0, one person",
-  "staffing_assumption": "One person (R1) at 100%, matching the estimates",
+  "schedule_version": "1.1",
+  "calendar_status": "committed start 2026-12-13 (owner: 'Start now, one person full time'); working days Mon-Fri counted from Mon 2026-12-14; public holidays and leave not deducted",
+  "staffing_assumption": "One person (R1) at 100%, confirmed by the owner 2026-12-13",
   "project_duration": {
-    "start_date": null,
-    "end_date": null,
+    "start_date": "2026-12-13",
+    "end_date": "2027-01-28",
     "working_days": 29.82,
     "buffer_days": 3.63,
     "total_duration_days": 33.45,
-    "unlimited_people_duration": 18.15
+    "unlimited_people_duration": 18.15,
+    "end_date_without_buffer": "2027-01-22"
   },
   "critical_path": {
     "duration_days": 18.15,
@@ -71,7 +72,7 @@
       "milestone_id": "M1",
       "name": "Target structure agreed",
       "description": "Inventory done and the target structure reviewed by the owner",
-      "target_date": null,
+      "target_date": "2026-12-17",
       "target_working_day": 3.92,
       "target_working_day_unlimited": 3.92,
       "milestone_type": "review",
@@ -90,7 +91,7 @@
       "milestone_id": "M2",
       "name": "Model 01 top level rebuilt",
       "description": "Model 01 refocused with eight child folders; owner sees the map (early look)",
-      "target_date": null,
+      "target_date": "2026-12-22",
       "target_working_day": 6.75,
       "target_working_day_unlimited": 6.75,
       "milestone_type": "review",
@@ -108,7 +109,7 @@
       "milestone_id": "M3",
       "name": "Model 01 complete",
       "description": "All eight children of model 01 modeled to the definition of done",
-      "target_date": null,
+      "target_date": "2027-01-13",
       "target_working_day": 22.08,
       "target_working_day_unlimited": 13.08,
       "milestone_type": "phase-end",
@@ -128,7 +129,7 @@
       "milestone_id": "M4",
       "name": "Models 02 and 03 done",
       "description": "Model 02 is a pointer; model 03 renamed and modeled",
-      "target_date": null,
+      "target_date": "2027-01-18",
       "target_working_day": 25.87,
       "target_working_day_unlimited": 14.2,
       "milestone_type": "phase-end",
@@ -147,7 +148,7 @@
       "milestone_id": "M5",
       "name": "Tree validated",
       "description": "All checks pass on the whole tree and the map",
-      "target_date": null,
+      "target_date": "2027-01-21",
       "target_working_day": 28.7,
       "target_working_day_unlimited": 17.03,
       "milestone_type": "quality-gate",
@@ -165,7 +166,7 @@
       "milestone_id": "M6",
       "name": "Owner sign-off",
       "description": "Owner walks through the map and agrees it describes the organization",
-      "target_date": null,
+      "target_date": "2027-01-22",
       "target_working_day": 29.82,
       "target_working_day_unlimited": 18.15,
       "milestone_type": "sign-off",
@@ -190,7 +191,9 @@
       "latest_start": 0.0,
       "latest_finish": 1.67,
       "slack": 0.0,
-      "resource": "R1"
+      "resource": "R1",
+      "start_date": "2026-12-14",
+      "finish_date": "2026-12-15"
     },
     {
       "task_id": "T02",
@@ -201,7 +204,9 @@
       "latest_start": 1.67,
       "latest_finish": 3.92,
       "slack": 0.0,
-      "resource": "R1"
+      "resource": "R1",
+      "start_date": "2026-12-15",
+      "finish_date": "2026-12-17"
     },
     {
       "task_id": "T03",
@@ -212,7 +217,9 @@
       "latest_start": 3.92,
       "latest_finish": 6.75,
       "slack": 0.0,
-      "resource": "R1"
+      "resource": "R1",
+      "start_date": "2026-12-17",
+      "finish_date": "2026-12-22"
     },
     {
       "task_id": "T06",
@@ -223,7 +230,9 @@
       "latest_start": 6.75,
       "latest_finish": 13.08,
       "slack": 0.0,
-      "resource": "R1"
+      "resource": "R1",
+      "start_date": "2026-12-22",
+      "finish_date": "2026-12-31"
     },
     {
       "task_id": "T04",
@@ -234,7 +243,9 @@
       "latest_start": 8.87,
       "latest_finish": 14.2,
       "slack": 2.12,
-      "resource": "R1"
+      "resource": "R1",
+      "start_date": "2026-12-31",
+      "finish_date": "2027-01-07"
     },
     {
       "task_id": "T05",
@@ -245,7 +256,9 @@
       "latest_start": 10.53,
       "latest_finish": 14.2,
       "slack": 3.78,
-      "resource": "R1"
+      "resource": "R1",
+      "start_date": "2027-01-07",
+      "finish_date": "2027-01-13"
     },
     {
       "task_id": "T07",
@@ -256,7 +269,9 @@
       "latest_start": 13.08,
       "latest_finish": 14.2,
       "slack": 0.0,
-      "resource": "R1"
+      "resource": "R1",
+      "start_date": "2027-01-13",
+      "finish_date": "2027-01-14"
     },
     {
       "task_id": "T08",
@@ -267,7 +282,9 @@
       "latest_start": 11.53,
       "latest_finish": 14.2,
       "slack": 7.61,
-      "resource": "R1"
+      "resource": "R1",
+      "start_date": "2027-01-14",
+      "finish_date": "2027-01-18"
     },
     {
       "task_id": "T09",
@@ -278,7 +295,9 @@
       "latest_start": 14.2,
       "latest_finish": 17.03,
       "slack": 0.0,
-      "resource": "R1"
+      "resource": "R1",
+      "start_date": "2027-01-18",
+      "finish_date": "2027-01-21"
     },
     {
       "task_id": "T10",
@@ -289,7 +308,9 @@
       "latest_start": 17.03,
       "latest_finish": 18.15,
       "slack": 0.0,
-      "resource": "R1"
+      "resource": "R1",
+      "start_date": "2027-01-21",
+      "finish_date": "2027-01-22"
     }
   ],
   "what_if_scenarios": [

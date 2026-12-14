@@ -1,0 +1,12 @@
+# Design Decisions — PRJ-10
+
+Decisions made while carrying out the accepted definition ([well-developed-orgmodel.md](../Source%20Materials/well-developed-orgmodel.md), decisions D-1 to D-5).
+
+| ID | Date | Decision | Reason | Source |
+|---|---|---|---|---|
+| DD-001 | 2026-12-13 | Model 02 keeps its `domain-model.md` (and the `vocabulary.md` that defines its terms) as the home of the UI model classes. Model 02 becomes a pointer for its process, collaboration and test cases only. Model 01's Design and Visualization branch refers to these classes and does not redefine them. | Three skills (`ui-generatemodel`, `screen-generateinventory`, the `model-validatealignment` alignment contract) read the classes from `orgModel/02/domain-model.md`; changing them is out of scope (R-042). | Owner, 2026-12-13 ("Yes, keep it there"), on finding F-1 of the [model inventory](model-inventory.md) |
+| DD-002 | 2026-12-13 | Entity participants are the artifacts the skills produce or read, and each has a domain-model class with the same name as its participant id. Skills are control participants and get no class. | Today's classes describe skills, so 9 entities have no class (finding F-2). Matching ids and class names is what the org model map and DD-003 of PRJ-08 look for. | T02 |
+| DD-003 | 2026-12-13 | The AI assistant that runs the skills appears as a role, "AI Assistant": the boundary participant through which the Developer reaches each process. GitHub appears as an external-system boundary. No product names as actors. | D-5; replaces the "GitHub Copilot" actor and "Deploy to VS Code" (finding F-4). | T02 |
+| DD-004 | 2026-12-13 | Artifact classes used by more than one child of model 01 are defined once, in model 01's top-level domain model; each child defines only the classes it alone uses. | The map looks for a class in the entity's model or any ancestor model, so shared classes at the top serve every child without copies. | T02 |
+| DD-005 | 2026-12-13 | The depth rule "more than about 7 control steps" is applied as: a model whose main diagram has more than 7 control participants is decomposed. Only Design and Visualization (15 skills) passes it. | Open question on R-016; a fixed reading keeps the decision checkable. | T02 |
+| DD-006 | 2026-12-13 | The target structure is approved as drafted: the tree, `software` boundary type for all 11 decomposed models, summary classes with a pointer for classes defined outside a model's ancestors, and DD-002 to DD-005. | M1 review | Owner, 2026-12-13 ("Approve all four points") |

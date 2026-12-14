@@ -4,11 +4,13 @@
 **Phase**: Phase 1 - Inventory & Target Structure  
 **Priority**: P0  
 **Estimated Effort**: 1.67 person-days (PERT 1/1.5/3, confidence 75%)  
-**Status**: Not Started  
+**Status**: Completed  
 **Assigned**: Unassigned  
 **Category**: research  
 **Created**: 2026-12-13  
-**Last Updated**: 2026-12-13
+**Last Updated**: 2026-12-13  
+**Started**: 2026-12-13  
+**Completed**: 2026-12-13
 
 ## Description
 
@@ -21,10 +23,10 @@ Go through models 01, 02 and 03 and record, for every process step, collaboratio
 
 ## Acceptance Criteria
 
-- [ ] Every process step, diagram, participant and test case of models 01 to 03 is listed with its destination: a named child of 01, model 03, or removed — *Done when: model-inventory.md in artifacts/Analysis, with the search commands used*
-- [ ] The people-training content to remove is listed item by item — *Done when: A removal list in the inventory, covering learning paths, mentoring, assessments and HR / Learning Dept*
-- [ ] Every entity without a same-named class, and every participant that names a person, is listed — *Done when: Lists in the inventory, checked against the map build's no-class warnings*
-- [ ] Every link into models 02 and 03 from OrgDocument and the skills is listed — *Done when: A link list in the inventory, used by T07 and T08*
+- [x] Every process step, diagram, participant and test case of models 01 to 03 is listed with its destination: a named child of 01, model 03, or removed — *Done when: model-inventory.md in artifacts/Analysis, with the search commands used*
+- [x] The people-training content to remove is listed item by item — *Done when: A removal list in the inventory, covering learning paths, mentoring, assessments and HR / Learning Dept*
+- [x] Every entity without a same-named class, and every participant that names a person, is listed — *Done when: Lists in the inventory, checked against the map build's no-class warnings*
+- [x] Every link into models 02 and 03 from OrgDocument and the skills is listed — *Done when: A link list in the inventory, used by T07 and T08*
 
 ## Deliverables
 
@@ -37,3 +39,7 @@ Go through models 01, 02 and 03 and record, for every process step, collaboratio
 ## Risks
 
 - Content is lost because it fits no child — *Mitigation: Every item gets a destination or an explicit removal entry*
+
+## Result
+
+[model-inventory.md](../artifacts/Analysis/model-inventory.md): every step, diagram, participant, class, term and test case of models 01 to 03 has a destination; 17 test cases, 8 steps and 2 diagrams are people-training content to remove. Six findings for T02 and M1, the main one F-1: three skills read the UI model classes from `orgModel/02/domain-model.md`, which conflicts with making model 02 a pointer (D-2) unless the file stays.

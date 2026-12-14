@@ -19,7 +19,7 @@
 | R-008 | Decisions, D-1 | The people-training content (learning paths, mentoring, assessments, Team Member, Mentor, HR / Learning Dept) shall be removed from model 01. | functional | high |
 | R-009 | Decisions, D-1 | A people-training model (a new top-level model 04) is created only if the organization later finds it really trains people this way; it is not part of this work unless that is established. | out-of-scope | medium |
 | R-010 | Decisions, D-2 | UI prototype skill development shall be modeled as part of model 01's Design and Visualization child instead of as its own process. | functional | high |
-| R-011 | Decisions, D-2 | Model 02 shall be left as a short pointer to the Design and Visualization child of model 01 until the links to model 02 are updated. | functional | high |
+| R-011 | Decisions, D-2 | Model 02 shall be left as a short pointer to the Design and Visualization child of model 01 for its process, collaboration and test cases, until the links to model 02 are updated; its domain-model.md and vocabulary.md stay as the home of the UI model classes (DD-001). | functional | high |
 | R-012 | Decisions, D-3 | Model 03 shall be renamed from "Network Diagram Graph Process" to "Org Model Maintenance and Viewing". | functional | high |
 | R-013 | Decisions, D-3 | Model 03 shall model the update-then-map cycle: how the orgModel is updated after a project, how its hierarchy metadata is refreshed, and how it is viewed in the org model map. | functional | high |
 | R-014 | D-4 Applied | Model 01 shall have eight child models: Project Initialization and Tracking; Requirements Processing; Domain Analysis; Planning; Design and Visualization; Process, Change and Model Integration; Compliance and Validation; Orchestration and Meta. | functional | high |
@@ -57,6 +57,8 @@
 | R-046 | Decisions, D-5 | Model participants shall be roles, skills, and external systems modeled as boundaries; no named people. | constraint | high |
 
 ## Decisions Already Made
+
+R-011 was clarified on 2026-12-13 by [DD-001](design-decisions.md): model 02 keeps its domain model and vocabulary.
 
 The owner accepted D-1 to D-5 on 2026-12-13; see the source's Decisions table. They appear above as R-008 to R-014 and R-046.
 
