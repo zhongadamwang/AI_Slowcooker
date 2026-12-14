@@ -7,7 +7,7 @@ Improve the organization's own process models in `OrgDocument/orgModel`. They ar
 
 **Archetype**: flat  
 **Collaboration Mode**: Solo  
-**Status**: In Progress — 7 of 10 tasks done (T01 to T07); finish 2027-01-28 with buffer  
+**Status**: In Progress — 8 of 10 tasks done (T01 to T08); finish 2027-01-28 with buffer  
 **Created**: 2026-12-13  
 
 ## Structure
@@ -37,4 +37,4 @@ See [project-plan.md](project-plan.md): started 2026-12-13, one person full time
 ---
 **Project Status**: In Progress  
 **Last Updated**: 2026-12-13  
-**Next Steps**: T08 renames and rebuilds model 03
+**Next Steps**: T09 validates the whole tree; T10 is the owner walkthrough

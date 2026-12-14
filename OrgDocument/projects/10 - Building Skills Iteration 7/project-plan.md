@@ -60,7 +60,7 @@ Check the whole tree and the map, then the owner's walkthrough.
 | M1 Target structure agreed: Inventory done and the target structure reviewed by the owner | 2026-12-17 (day 3.92) | T01, T02 | ✅ Reached 2026-12-13 |
 | M2 Model 01 top level rebuilt: Model 01 refocused with eight child folders; owner sees the map (early look) | 2026-12-22 (day 6.75) | T03 | Work done 2026-12-13; owner's early look at the map pending |
 | M3 Model 01 complete: All eight children of model 01 modeled to the definition of done | 2027-01-13 (day 22.08) | T04, T05, T06 | ✅ Reached 2026-12-13 |
-| M4 Models 02 and 03 done: Model 02 is a pointer; model 03 renamed and modeled | 2027-01-18 (day 25.87) | T07, T08 | Not reached |
+| M4 Models 02 and 03 done: Model 02 is a pointer; model 03 renamed and modeled | 2027-01-18 (day 25.87) | T07, T08 | ✅ Reached 2026-12-13 |
 | M5 Tree validated: All checks pass on the whole tree and the map | 2027-01-21 (day 28.7) | T09 | Not reached |
 | M6 Owner sign-off: Owner walks through the map and agrees it describes the organization | 2027-01-22 (day 29.82) | T10 | Not reached |
 
@@ -101,3 +101,4 @@ Check the whole tree and the map, then the owner's walkthrough.
 - 2026-12-13: T05 completed: children 06 to 08 written in full; model 01 complete (M3 criteria met). Map: 45 entities all with a class, 0 warnings; suite 102/102. Next T07.
 - 2026-12-13: T07 work done: model 02 is a pointer (domain model and vocabulary kept, DD-001); PRJ-06 links reworded. One criterion open: 146 older broken links elsewhere in OrgDocument (none added, none in the orgModel); owner to decide.
 - 2026-12-13: T07 completed: owner narrowed its link check to the orgModel and links into model 02 (DD-007). Next T08.
+- 2026-12-13: T08 completed: model 03 renamed Org Model Maintenance and Viewing and modeled at one level. M4 reached. Next T09.

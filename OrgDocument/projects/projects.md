@@ -11,7 +11,7 @@ Format: Project Identifier, Project Description, Project folder path mapping, Re
 - PRJ-02, Integration with GitHub - Develop GitHub integration capabilities for enhanced collaboration workflows, projects/02 - Integration with GitHub, TBD
 - PRJ-06, Building UI Prototype skills - Build skills that generate UI prototypes from requirements and process models, projects/06 - Building UI Prototype skills, orgModel/02 - UI Prototype Skill Development Process
 - PRJ-07, Building Skills Iteration 5 - Integrate UI prototyping and use-case modeling into S5 with cross-model alignment, projects/07 - Building Skills Iteration 5, orgModel/01 - Skill Development Process
-- PRJ-08, Building Network diagram graph - Build standalone software that creates and displays network diagram graphs, projects/08 - Building Network diagram graph, orgModel/03 - Network Diagram Graph Process
+- PRJ-08, Building Network diagram graph - Build standalone software that creates and displays network diagram graphs, projects/08 - Building Network diagram graph, orgModel/03 - Org Model Maintenance and Viewing
 - PRJ-09, Building Skills Iteration 6 - Fix a critical model hierarchy naming issue in the EDPS skill system, projects/09 - Building Skills Iteration 6, None (flat project)
 - PRJ-10, Building Skills Iteration 7 - Improve the organization's own process models (orgModel 01, 02 and 03), projects/10 - Building Skills Iteration 7, None of its own (flat project; revises orgModel/01, 02, 03)
 
@@ -26,7 +26,7 @@ Format: Project Identifier, Project Description, Project folder path mapping, Re
 | 07 | Building Skills Iteration 5 | Integrate UI prototyping and use-case modeling into S5 with cross-model alignment | Completed (7/7 tasks, 100%) | 2026-11-07 | Released 2026-11-08 — see release-guide.md |
 | 08 | Building Network diagram graph | Build standalone software that creates and displays network diagram graphs | On Hold | 2026-12-09 | 13/16 done, M1–M5 reached; on hold 2026-12-13 until PRJ-10 improves the orgModel; T14–T16 wait on two owner checks |
 | 09 | Building Skills Iteration 6 | Fix a critical model hierarchy naming issue in the EDPS skill system | Complete | 2026-12-11 | 9/9 tasks done, M1–M5 reached; branch fix-model-hierarchy-naming |
-| 10 | Building Skills Iteration 7 | Improve the organization's own process models (orgModel 01, 02 and 03) | In Progress | 2026-12-13 | 7/10 done; model 02 is a pointer; T08 next; finish 2027-01-28 with buffer |
+| 10 | Building Skills Iteration 7 | Improve the organization's own process models (orgModel 01, 02 and 03) | In Progress | 2026-12-13 | 8/10 done; models 01 to 03 done; T09 next; finish 2027-01-28 with buffer |
 
 ## Completed Projects
 

@@ -19,4 +19,4 @@ Model folders are named by number only. This index gives the name of every model
 | [01/07](01/07/main.md) | 2 | Compliance and Validation Boundary |
 | [01/08](01/08/main.md) | 2 | Orchestration and Meta Boundary |
 | [02](02/main.md) | 1 | UI Prototype Skill Development Process |
-| [03](03/main.md) | 1 | Network Diagram Graph Process |
+| [03](03/main.md) | 1 | Org Model Maintenance and Viewing |
