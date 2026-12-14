@@ -6,7 +6,7 @@
 **Project Created**: 2026-12-09  
 **Implementation Start**: 2026-12-10  
 **Target Completion**: 2027-02-15 with buffer (2027-02-09 without); 47.47 working days for one person (43.38 + 4.09 buffer), holidays not deducted  
-**Status**: On Hold since 2026-12-13, waiting for PRJ-10 to improve the orgModel (13 of 16 tasks done)
+**Status**: In Progress — resumed 2026-12-14 (13 of 16 tasks done)
 
 ## Executive Summary
 
@@ -122,3 +122,4 @@ Review points for the project owner: **M1** (confirm answers to OQ-2 to OQ-5), *
 - 2026-12-13: T16 started: user and maintainer guide written (artifacts/Documentation/org-model-map-guide.md) and its maintainer steps followed in a fresh copy. Owner review open.
 - 2026-12-13: T15 started: validation report drafted (artifacts/Testing/validation-report.md). SC-001 to SC-007 pass; SC-008 waits for the owner's run of the update step. No failures.
 - 2026-12-13 (on hold): The owner found the real orgModel underdeveloped and put the project on hold while PRJ-10 improves it. Status In Progress → On Hold. T14–T16 still wait on the two owner checks; re-run plan-buildschedule before resuming.
+- 2026-12-14: Resumed at the owner's request after PRJ-10 completed. Status On Hold → In Progress. Schedule not re-run: the pause was one working day and the remaining work is two owner checks, so the forecast (2027-02-09, 2027-02-15 with buffer) is not at risk. Map re-checked on the improved orgModel (validation report); the guide's update step now builds the page at OrgDocument/orgModel/org-model-map.html.

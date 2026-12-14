@@ -84,13 +84,25 @@ When the owner has run the update step and reviewed the guide, record both below
 
 ## Observations
 
-These are gaps in the orgModel content, not in the map. The map reports them as designed. Neither blocks M6.
+These were gaps in the orgModel content, not in the map. The map reported them as designed. None blocks M6, and PRJ-10 has since resolved all three.
 
 | # | Seen | Why | Possible action |
 |---|---|---|---|
-| O-1 | 9 of the 12 entities in the real orgModel show "No properties recorded yet" (the build lists them as warnings) | Process 01's `domain-model.md` has no class named after those participants (DD-003) | Add the classes, or rename participants to match, when the process model is next revised |
-| O-2 | Process 03 (Network Diagram Graph Process) is an empty bubble | Its `collaboration.md` still holds only the template placeholder participant | Model the process with `orgmodel-update` when there is content for it |
-| O-3 | The real orgModel has only two levels and one relationship joining two entities | It is still small. Deeper nesting and more kinds of lines were validated on the test models and the sample data | None |
+| O-1 | 9 of the 12 entities in the real orgModel show "No properties recorded yet" (the build lists them as warnings) | Process 01's `domain-model.md` has no class named after those participants (DD-003) | **Resolved by PRJ-10** (2026-12-14): all 50 entities now have a class |
+| O-2 | Process 03 (Network Diagram Graph Process) is an empty bubble | Its `collaboration.md` still holds only the template placeholder participant | **Resolved by PRJ-10**: model 03 is now Org Model Maintenance and Viewing, with 5 entities |
+| O-3 | The real orgModel has only two levels and one relationship joining two entities | It is still small. Deeper nesting and more kinds of lines were validated on the test models and the sample data | **Resolved by PRJ-10**: 4 levels, 31 relationships join entities in different models |
+
+## Re-check on the Improved orgModel (2026-12-14)
+
+PRJ-10 rebuilt the real orgModel while this project was on hold. Checks B and D2 were repeated on it; the evidence above describes the model as it was on 2026-12-13.
+
+| Check | Result |
+|---|---|
+| **B** Map data from the real orgModel | Valid. 15 models on 4 levels, 14 boundaries, 50 entities (50 with a class), 82 relationships (31 across models), **0 warnings** |
+| **D2** on the new model | Clicking "EDPS Skill Development Process" in the tree springs it to the centre; the Organisation ring at the top, models 02 and 03 as rings at the sides; its 8 child models drawn inside its boundary with their entities and lines |
+| Automated checks | Integration suite 102/102, including `test_map_page.py` (its real-data tests were changed to find model 01 by folder in PRJ-10 SKILL-CHG-001) |
+
+The map page is now kept at [`OrgDocument/orgModel/org-model-map.html`](../../../../orgModel/org-model-map.html); the guide's update step builds it there.
 
 ## Owner Checks Still Open
 

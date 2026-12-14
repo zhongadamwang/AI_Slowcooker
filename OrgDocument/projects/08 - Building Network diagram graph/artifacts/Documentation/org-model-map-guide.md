@@ -77,7 +77,7 @@ Run this from the repository root after any orgModel edit:
 
 ```bash
 python3 .github/skills/org-model-map/scripts/build_map_page.py --refresh \
-    --out "OrgDocument/projects/08 - Building Network diagram graph/artifacts/Testing/org-model-map.html"
+    --out OrgDocument/orgModel/org-model-map.html
 ```
 
 It does two things, in order:
@@ -87,7 +87,7 @@ It does two things, in order:
 
 It ends with `WROTE <file>`. Open the file to check your change. Commit the refreshed metadata files together with your orgModel edit and the page.
 
-To build somewhere else, change `--out`. To build from another orgModel folder, add `--orgmodel <folder>`.
+The page lives beside the models it shows, at `OrgDocument/orgModel/org-model-map.html` (since 2026-12-14). The pages in this project's `artifacts/Testing` are dated test evidence and are not kept up to date. To build somewhere else, change `--out`. To build from another orgModel folder, add `--orgmodel <folder>`.
 
 ### What the map reads
 
