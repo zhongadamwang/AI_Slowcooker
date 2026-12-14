@@ -32,7 +32,7 @@
 | 03 Org Model Maintenance and Viewing | 5 |
 | 02 UI Prototype Skill Development Process | 0 — a pointer; its UI model classes stay in its domain model (DD-001) |
 
-The map page is rebuilt from the models and is not stored in this project.
+The map page is saved at [`OrgDocument/orgModel/org-model-map.html`](../../../../orgModel/org-model-map.html) (built 2026-12-14 with `--refresh`); rebuild it after any model change.
 
 ## Known Gaps Recorded for Later
 
@@ -42,7 +42,7 @@ The map page is rebuilt from the models and is not stored in this project.
 
 ## Owner Walkthrough (T10)
 
-**Status**: Waiting for the owner  
+**Status**: Signed off 2026-12-14  
 **Map**: rebuilt 2026-12-13 with `build_map_page.py --refresh` from the committed models
 
 Suggested route through the map:
@@ -52,5 +52,5 @@ Suggested route through the map:
 3. **Cross-model links.** Click a line between models (for example Domain Concepts or Org Model) and check its card.
 4. **Model 03.** The update-then-map cycle: is this how the org model is kept current?
 
-**Sign-off**: *(owner's words to be quoted here)*  
-**Changes asked for**: *(to be listed here, each made or recorded as a follow-up)*
+**Sign-off**: Owner, 2026-12-14: "I sign off on the map, close T10"  
+**Changes asked for**: None. The follow-ups already recorded stay as they are: use-case models for model 01's 11 software boundaries (DD-009), VR-1 and external-system boxes (SKILL-CHG-002), and the 146 older broken links (DD-007).

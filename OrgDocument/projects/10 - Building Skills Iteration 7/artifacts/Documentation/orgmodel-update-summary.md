@@ -45,6 +45,10 @@ Before PRJ-10, model 01 described the skills as a learning path in 17 steps, wit
 
 The learning-path framing (training steps, the "HR / Learning Dept" participant, related classes, terms and test cases) is gone from model 01, as listed in the [model inventory](../Analysis/model-inventory.md). Nothing about how the skills work was lost: every carried item is mapped to its new folder there.
 
+## The Map
+
+The map of the improved models is saved at [`OrgDocument/orgModel/org-model-map.html`](../../../../orgModel/org-model-map.html). Open it in a browser; no server is needed. [Model 03](../../../../orgModel/03/main.md) gives the command to rebuild it after a change.
+
 ## Decisions Behind the Changes
 
 [DD-001 to DD-009](../Analysis/design-decisions.md), the approved [target structure](../Analysis/target-structure.md), and two skill change records: [SKILL-CHG-001](../Changes/2026-12-13-SKILL-CHG-001-map-tests-tied-to-old-model-01.md) (map tests, implemented) and [SKILL-CHG-002](../Changes/2026-12-13-SKILL-CHG-002-vr1-external-system-box.md) (VR-1, deferred).

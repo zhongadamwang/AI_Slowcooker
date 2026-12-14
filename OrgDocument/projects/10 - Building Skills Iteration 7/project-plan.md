@@ -58,11 +58,11 @@ Check the whole tree and the map, then the owner's walkthrough.
 | Milestone | Target | Depends On | Status |
 |---|---|---|---|
 | M1 Target structure agreed: Inventory done and the target structure reviewed by the owner | 2026-12-17 (day 3.92) | T01, T02 | ✅ Reached 2026-12-13 |
-| M2 Model 01 top level rebuilt: Model 01 refocused with eight child folders; owner sees the map (early look) | 2026-12-22 (day 6.75) | T03 | Work done 2026-12-13; owner's early look at the map pending |
+| M2 Model 01 top level rebuilt: Model 01 refocused with eight child folders; owner sees the map (early look) | 2026-12-22 (day 6.75) | T03 | ✅ Reached 2026-12-14 (work done 2026-12-13; owner saw the map at sign-off) |
 | M3 Model 01 complete: All eight children of model 01 modeled to the definition of done | 2027-01-13 (day 22.08) | T04, T05, T06 | ✅ Reached 2026-12-13 |
 | M4 Models 02 and 03 done: Model 02 is a pointer; model 03 renamed and modeled | 2027-01-18 (day 25.87) | T07, T08 | ✅ Reached 2026-12-13 |
 | M5 Tree validated: All checks pass on the whole tree and the map | 2027-01-21 (day 28.7) | T09 | ✅ Reached 2026-12-13 |
-| M6 Owner sign-off: Owner walks through the map and agrees it describes the organization | 2027-01-22 (day 29.82) | T10 | Not reached |
+| M6 Owner sign-off: Owner walks through the map and agrees it describes the organization | 2027-01-22 (day 29.82) | T10 | ✅ Reached 2026-12-14 |
 
 ## Schedule and Capacity
 
@@ -105,3 +105,4 @@ Check the whole tree and the map, then the owner's walkthrough.
 - 2026-12-13: T09 checks run. HV-2 fixed in 11 children (DD-008); use-case models recorded for later (DD-009); one VR-1 finding recorded as SKILL-CHG-002, waiting for the owner.
 - 2026-12-13: T09 completed: owner accepted the VR-1 exception (SKILL-CHG-002, option A). M5 reached. Next T10.
 - 2026-12-13: T10 prepared: map rebuilt, walkthrough route and orgmodel-update-summary.md written; waiting for the owner's walkthrough and sign-off.
+- 2026-12-14: T10 completed: owner signed off on the map, no changes asked. M2 and M6 reached. All 10 tasks done; project status left for the owner to change.

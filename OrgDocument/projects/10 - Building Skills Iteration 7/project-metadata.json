@@ -5,9 +5,9 @@
   "archetype": "flat",
   "collaboration_mode": "solo",
   "created": "2026-12-13",
-  "last_updated": "2026-12-13",
+  "last_updated": "2026-12-14",
   "status": "In Progress",
-  "version": "1.3.12",
+  "version": "1.3.13",
   "evolution_history": [
     {
       "version": "1.0.0",
@@ -105,6 +105,12 @@
       "version": "1.3.12",
       "date": "2026-12-13",
       "change": "T10 prepared; waiting for the owner's walkthrough",
+      "changed_by": "project-planning-tracking"
+    },
+    {
+      "version": "1.3.13",
+      "date": "2026-12-14",
+      "change": "T10 completed; owner sign-off; M2 and M6 reached",
       "changed_by": "project-planning-tracking"
     }
   ],
