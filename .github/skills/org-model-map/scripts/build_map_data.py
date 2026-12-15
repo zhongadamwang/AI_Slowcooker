@@ -1,7 +1,7 @@
-"""Build Org Model Map data (format 2.0) from the orgModel.
+"""Build Org Model Map data (format 2.1) from the orgModel.
 
 Reads OrgDocument/orgModel/hierarchy-index.json (index 1.1: the name of every process and
-sub-model, from its main.md heading), each process's hierarchy-metadata.json (schema 1.3) and the domain-model.md class diagrams beside each model's collaboration.md,
+sub-model, from its main.md heading), each process's hierarchy-metadata.json (schema 1.3 or 1.4: dispositions and class owners) and the domain-model.md class diagrams beside each model's collaboration.md,
 and writes one JSON document in the format of references/map-data-format.md.
 
 Usage:
@@ -152,14 +152,14 @@ def build(orgmodel_dir, repo_root=None, now=None, root_name="Organisation"):
     org = Path(orgmodel_dir).resolve()
     root = Path(repo_root).resolve() if repo_root else org.parent.parent
     warnings = []
-    sources, models, boundaries, entities, rel_specs = [], [], [], [], []
+    sources, models, boundaries, entities, placeholders, rel_specs = [], [], [], [], [], []
     index_path = org / "hierarchy-index.json"
     index = json.loads(index_path.read_text(encoding="utf-8"))
     sources.append({"path": _rel(index_path, root), "kind": "index", "process": None, "last_updated": None})
     parsed_docs = {}
     organisation = {"id": ROOT_ID, "name": root_name, "process": None, "level": 0, "parent": None,
                     "children": [], "boundary": None, "diagram": None, "domain_model": None,
-                    "boundaries": [], "entities": [], "_classdoc": None}
+                    "boundaries": [], "entities": [], "placeholders": [], "_classdoc": None}
 
     def domain_model(model, process_key):
         """Classes of a model's domain-model.md, parsed once; None when the file is absent."""
@@ -228,12 +228,31 @@ def build(orgmodel_dir, repo_root=None, now=None, root_name="Organisation"):
             dm = m["_dir"] / "domain-model.md"
             m["diagram"] = _rel(proc_dir / m["_diagram"], root)
             m["domain_model"] = _rel(dm, root) if dm.is_file() else None
-            m["boundaries"], m["entities"], m["_classdoc"] = [], [], domain_model(m, pkey)
+            m["boundaries"], m["entities"], m["placeholders"], m["_classdoc"] = [], [], [], domain_model(m, pkey)
+            # class owners recorded in the model's domain-model.md (schema 1.4 domain_classes)
+            m["_owners"] = {c["name"]: c.get("owner") for c in
+                            meta.get("domain_classes", {}).get(Path(os.path.relpath(dm, proc_dir)).as_posix(), [])}
+
+        alias_to_key = {(n.get("source_diagram"), key.split(".")[-1]): key for key, n in nodes.items()}
+
+        # placeholders: controls whose decomposition is planned (schema 1.4 disposition)
+        for key, n in nodes.items():
+            if n.get("type") != "control" or n.get("status") == "decomposed" or n.get("disposition") != "planned":
+                continue
+            model = by_diagram.get(n.get("source_diagram"))
+            if model is None:
+                warnings.append(f"{pkey}/{key}: its diagram {n.get('source_diagram')} is not a model's diagram")
+                continue
+            box = n.get("box_boundary")
+            placeholders.append({"id": f"{pkey}/{key}", "model": model["id"],
+                                 "boundary": f"{model['id']}#{box}" if box else None,
+                                 "name": n.get("label") or key, "participant": key.split(".")[-1],
+                                 "rationale": n.get("disposition_rationale")})
+            model["placeholders"].append(f"{pkey}/{key}")
+        placeholder_ids = {p["id"] for p in placeholders}
 
         # entities, in node (diagram) order
-        alias_to_key = {}
         for key, n in nodes.items():
-            alias_to_key[(n.get("source_diagram"), key.split(".")[-1])] = key
             if n.get("type") != "entity":
                 continue
             model = by_diagram.get(n.get("source_diagram"))
@@ -243,7 +262,8 @@ def build(orgmodel_dir, repo_root=None, now=None, root_name="Organisation"):
             box = n.get("box_boundary")
             e = {"id": f"{pkey}/{key}", "model": model["id"], "boundary": f"{model['id']}#{box}" if box else None,
                  "name": n.get("label") or key, "participant": key.split(".")[-1],
-                 "class": None, "class_source": None, "properties": [], "operations": []}
+                 "class": None, "class_source": None, "properties": [], "operations": [],
+                 "owner": None, "placed_under": None}
             wanted = n.get("domain_class") or e["participant"]
             chain, cur = [], model
             while cur is not None:
@@ -259,6 +279,15 @@ def build(orgmodel_dir, repo_root=None, now=None, root_name="Organisation"):
             else:
                 via = f"domain_class '{wanted}'" if n.get("domain_class") else f"class named '{wanted}'"
                 warnings.append(f"{e['id']}: no domain-model {via} in its model or any ancestor model")
+            # owner: from the entity's own model's Owner column; an owner that is a decomposed
+            # control or a planned one places the entity under that sub-model or placeholder
+            owner = model["_owners"].get(e["class"] or wanted)
+            if owner:
+                e["owner"] = owner
+                okey = alias_to_key.get((n.get("source_diagram"), owner))
+                under = f"{pkey}/{okey}" if okey else None
+                if under and (under in model["children"] or under in placeholder_ids) and okey != key:
+                    e["placed_under"] = under
             m_entities = model["entities"]
             m_entities.append(e["id"])
             entities.append(e)
@@ -328,7 +357,7 @@ def build(orgmodel_dir, repo_root=None, now=None, root_name="Organisation"):
                            "parent": m["parent"], "children": m["children"], "boundary": m["boundary"],
                            "diagram": m["diagram"], "domain_model": m["domain_model"],
                            "boundaries": m["boundaries"], "entities": m["entities"],
-                           "linked_models": sorted(linked[m["id"]])})
+                           "placeholders": m["placeholders"], "linked_models": sorted(linked[m["id"]])})
     levels = {}
     for m in out_models:
         levels.setdefault(m["level"], []).append(m["id"])
@@ -340,6 +369,7 @@ def build(orgmodel_dir, repo_root=None, now=None, root_name="Organisation"):
            "boundaries": sorted(boundaries, key=lambda b: b["id"]),
            "entities": sorted(entities, key=lambda e: e["id"]),
            "relationships": sorted(relationships, key=lambda r: r["id"]),
+           "placeholders": sorted(placeholders, key=lambda p: p["id"]),
            "warnings": list(dict.fromkeys(warnings))}
     return doc, doc["warnings"]
 
@@ -353,7 +383,9 @@ def summary(doc):
     single = sum(not (r["source_entity"] and r["target_entity"]) for r in doc["relationships"])
     return (f"{len(doc['models'])} models on {len(doc['levels'])} level(s), {len(doc['boundaries'])} boundaries, "
             f"{len(doc['entities'])} entities ({sum(bool(e['class']) for e in doc['entities'])} with a class), "
-            f"{len(doc['relationships'])} relationships ({single} single-ended), {len(doc['warnings'])} warning(s)")
+            f"{len(doc['relationships'])} relationships ({single} single-ended), "
+            f"{len(doc['placeholders'])} planned placeholder(s), "
+            f"{sum(bool(e['owner']) for e in doc['entities'])} entities with an owner, {len(doc['warnings'])} warning(s)")
 
 
 def main(argv=None):

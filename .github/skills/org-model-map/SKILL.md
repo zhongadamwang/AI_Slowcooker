@@ -1,10 +1,10 @@
 ---
 name: org-model-map
-description: Build the Org Model Map data - one JSON document (map data format 2.0) listing the Organisation model and every process model, level, box boundary, business entity with its domain-model properties, and class-diagram relationship in OrgDocument/orgModel - by running the bundled build_map_data.py over hierarchy-index.json, each hierarchy-metadata.json and the domain-model.md class diagrams, check it with map_format.py, and write the self-contained map page with build_map_page.py. Lists entities with no matching class and unreadable class-diagram lines as warnings. Use when the user wants the org model map built or refreshed after orgModel edits, wants to know which entities lack a domain-model class, or needs map data checked against the format.
+description: Build the Org Model Map data - one JSON document (map data format 2.1) listing the Organisation model and every process model, level, box boundary, business entity with its domain-model properties and owner, planned decomposition (as a placeholder), and class-diagram relationship in OrgDocument/orgModel - by running the bundled build_map_data.py over hierarchy-index.json, each hierarchy-metadata.json and the domain-model.md class diagrams, check it with map_format.py, and write the self-contained map page with build_map_page.py. Lists entities with no matching class and unreadable class-diagram lines as warnings. Use when the user wants the org model map built or refreshed after orgModel edits, wants to know which entities lack a domain-model class, or needs map data checked against the format.
 license: MIT
 metadata:
-  version: 2.5.0
-  last-updated: "2026-12-13"
+  version: 2.6.0
+  last-updated: "2026-12-15"
 ---
 
 # Org Model Map
@@ -23,7 +23,7 @@ Turn the orgModel into the data the Org Model Map page reads: models and their l
 
 ## Outputs
 
-One JSON document in [map data format 2.0](references/map-data-format.md): `models`, `levels`, `boundaries`, `entities`, `relationships`, `sources` and `warnings`. Arrays are sorted, so rebuilding an unchanged orgModel gives the same content apart from `generated_at`.
+One JSON document in [map data format 2.1](references/map-data-format.md): `models`, `levels`, `boundaries`, `entities` (with their class owner), `relationships`, `placeholders` (planned decompositions), `sources` and `warnings`. Arrays are sorted, so rebuilding an unchanged orgModel gives the same content apart from `generated_at`.
 
 ## Workflow
 
@@ -70,7 +70,7 @@ python3 .github/skills/org-model-map/scripts/build_map_page.py --refresh --out "
 
 `--refresh` first runs `hierarchy-management`'s build/refresh over every process and the orgModel index (`build_metadata.py --index`), then builds the page from the refreshed files. Without it, an entity added to a `collaboration.md` does not reach the page until the metadata is refreshed. If the refresh fails (invalid metadata, old folder naming), nothing is written and the exit code is 1. `--refresh` cannot be combined with `--data`.
 
-The page is assembled from [assets/org-model-map.html](assets/org-model-map.html), [assets/map-scene.js](assets/map-scene.js) (level overview, focused-model view with rings per DD-011, model tree rows, entity, line and ghost-chip cards, cross-boundary highlighting, and class names and types in words; no DOM; tested with Node) and [assets/map-page.js](assets/map-page.js) (SVG rendering).
+The page is assembled from [assets/org-model-map.html](assets/org-model-map.html), [assets/map-scene.js](assets/map-scene.js) (level overview, focused-model view with rings per DD-011, model tree rows, planned placeholders drawn as dashed rings, owned entities drawn beneath their owner's icon, entity, line, ghost-chip and placeholder cards, cross-boundary highlighting, and class names and types in words; no DOM; tested with Node) and [assets/map-page.js](assets/map-page.js) (SVG rendering).
 
 ### 4. Check a file
 
@@ -78,7 +78,7 @@ The page is assembled from [assets/org-model-map.html](assets/org-model-map.html
 python3 .github/skills/org-model-map/scripts/map_format.py "<folder>/org-model-map-data.json"
 ```
 
-It checks shape, references, sorting and every derived field (levels, back-references, `cross_boundary`, `cross_model`, `linked_models`).
+It checks shape, references, sorting and every derived field (levels, back-references, `cross_boundary`, `cross_model`, `linked_models`, `placed_under`). It reads format 2.1 and 2.0.
 
 ### 5. Gate
 
@@ -98,6 +98,8 @@ The gate looks for an `org-model-map-data.json` under the project's `artifacts/`
 | Entity | A participant node with `type: "entity"`; actors, boundaries and controls are not drawn |
 | Property, operation | Attributes and methods of the entity's class: `domain_class`, else the participant alias. Looked up in the entity's model's `domain-model.md`, then each ancestor's |
 | Relationship | A class-diagram relationship with an entity's class at one or both ends, in the same process. Arrows are normalised so the source is the pointing, specialised or whole end |
+| Placeholder | A control node with `disposition: "planned"` (schema 1.4), drawn as a dashed ring where its sub-model will be. Leaf-by-decision, out-of-scope and unrecorded controls are not drawn |
+| Entity owner | The `Owner` column of the model's `domain-model.md` (`domain_classes`, schema 1.4). An entity owned by a decomposed control is drawn beneath that submodel's icon; one owned by a planned control, beneath its placeholder |
 
 Full field definitions, IDs and an example: [references/map-data-format.md](references/map-data-format.md).
 

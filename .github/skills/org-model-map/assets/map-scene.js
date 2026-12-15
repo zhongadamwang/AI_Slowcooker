@@ -1,7 +1,8 @@
 /* Org Model Map — scene layout (pure functions, no DOM).
  *
- * Turns map data (format 2.0, references/map-data-format.md) into a scene: positioned model
- * bubbles, box boundaries, entities, submodel icons and relationship lines. The page renders a
+ * Turns map data (format 2.1, references/map-data-format.md; 2.0 is read too) into a scene: positioned
+ * model bubbles, box boundaries, entities, submodel icons, planned placeholders and relationship lines.
+ * An entity placed under its owner (2.1 `placed_under`) is drawn beneath the owner's icon. The page renders a
  * scene to SVG; tests check scenes directly with Node.
  *
  * Coordinates are in pixels of a view of the given width and height.
@@ -34,6 +35,7 @@
       M: new Map(data.models.map(m => [m.id, m])),
       B: new Map(data.boundaries.map(b => [b.id, b])),
       E: new Map(data.entities.map(e => [e.id, e])),
+      P: new Map((data.placeholders || []).map(p => [p.id, p])),
       R: new Map(data.relationships.map(r => [r.id, r])),
       interiors: new Map(),
     };
@@ -47,8 +49,23 @@
     const regions = m.boundaries.map((bid, i) => ({ id: bid, label: ix.B.get(bid).label, color: PALETTE[i % PALETTE.length], items: [] }));
     const outside = { id: null, label: null, color: null, items: [] };
     const byId = new Map(regions.map(r => [r.id, r]));
-    for (const eid of m.entities) (byId.get(ix.E.get(eid).boundary) || outside).items.push({ kind: "entity", id: eid });
-    for (const cid of m.children) (byId.get(ix.M.get(cid).boundary) || outside).items.push({ kind: "model", id: cid });
+    const owners = new Map();  // submodel or placeholder id -> its item
+    for (const cid of m.children) {
+      const it = { kind: "model", id: cid, owned: [] };
+      owners.set(cid, it);
+      (byId.get(ix.M.get(cid).boundary) || outside).items.push(it);
+    }
+    for (const pid of m.placeholders || []) {
+      const it = { kind: "placeholder", id: pid, owned: [] };
+      owners.set(pid, it);
+      (byId.get(ix.P.get(pid).boundary) || outside).items.push(it);
+    }
+    for (const eid of m.entities) {
+      const e = ix.E.get(eid), region = byId.get(e.boundary) || outside, own = owners.get(e.placed_under);
+      // an owned entity sits beneath its owner's icon when both are in the same box
+      if (own && region.items.includes(own)) own.owned.push(eid);
+      else region.items.push({ kind: "entity", id: eid });
+    }
     if (outside.items.length) regions.push(outside);
     const n = Math.max(regions.length, 1), cols = Math.ceil(Math.sqrt(n)), rows = Math.ceil(n / cols);
     const side = 1.44, cw = side / cols, ch = (side * (rows === 1 ? 0.62 : 0.94)) / rows, top = -(ch * rows) / 2 + 0.11;
@@ -56,7 +73,7 @@
       const c = i % cols, row = Math.floor(i / cols);
       const inRow = row === rows - 1 ? n - cols * (rows - 1) : cols;
       r.x = -(cw * inRow) / 2 + c * cw + 0.03; r.y = top + row * ch + 0.03; r.w = cw - 0.06; r.h = ch - 0.06;
-      const k = Math.max(r.items.length, 1), pillish = r.items.some(x => x.kind === "entity") ? 3 : 1;
+      const k = Math.max(r.items.length, 1), pillish = r.items.some(x => x.kind === "entity" || (x.owned && x.owned.length)) ? 3 : 1;
       const ic = Math.min(k, Math.max(1, Math.round(Math.sqrt(k * r.w / r.h / pillish)))), ir = Math.ceil(k / ic);
       r.items.forEach((it, j) => {
         const a = j % ic, b = Math.floor(j / ic);
@@ -87,7 +104,8 @@
    * With `focus`, only the focused model's entities, its submodel icons and the rings end lines.
    * `view` ({w, h}, optional) keeps ghost chips inside the view. */
   function sceneFor(ix, bubbles, focus, view) {
-    const scene = { focus: focus || null, bubbles: [], boxes: [], entities: [], submodels: [], lines: [], ghosts: [] };
+    const scene = { focus: focus || null, bubbles: [], boxes: [], entities: [], submodels: [], placeholders: [], owned: [],
+                    lines: [], ghosts: [] };
     const shown = new Set(bubbles.map(b => b.model));
     const entityAt = new Map(), modelAt = new Map(), pillAt = new Map();
     for (const b of bubbles) {
@@ -99,22 +117,44 @@
         const box = reg.id ? { id: reg.id, model: b.model, label: reg.label, color: reg.color,
                                x: b.x + reg.x * b.r, y: b.y + reg.y * b.r, w: reg.w * b.r, h: reg.h * b.r, labelled: b.r >= 110 } : null;
         if (box) scene.boxes.push(box);
+        const addEntity = (eid, x, y, w, h, under) => {
+          const e = ix.E.get(eid);
+          scene.entities.push({ id: eid, name: e.name, model: b.model, boundary: reg.id, color: reg.color,
+                                x, y, w, h, dot: !big, dotR: Math.max(2.5, b.r / 30), under: under || null });
+          if (!focus || b.model === focus) entityAt.set(eid, { x, y });
+          if (focus && b.model === focus && big) pillAt.set(eid, { x, y, box, center: { x: b.x, y: b.y } });
+        };
         for (const it of reg.items) {
-          const x = b.x + it.u * b.r, y = b.y + it.v * b.r, cw = it.cw * b.r, ch = it.ch * b.r;
+          let x = b.x + it.u * b.r, y = b.y + it.v * b.r, cw = it.cw * b.r, ch = it.ch * b.r;
+          const owned = it.owned || [];
+          if (owned.length) {
+            // owner icon in the top part of the cell, its entities stacked beneath it
+            const top = y - ch / 2, iconH = ch * (big ? 0.42 : 0.5);
+            const rest = ch - iconH, n = owned.length;
+            const ph = big ? Math.min(24, rest / n - 4) : 0, pw = big ? Math.min(cw * 0.9, 140) : 0;
+            const ux = x, iy = top + iconH / 2 + (big ? 2 : 0);
+            owned.forEach((eid, j) => {
+              const ey = top + iconH + (j + 0.5) * rest / n;
+              const ex = big ? ux : ux + (j - (n - 1) / 2) * Math.max(6, b.r / 12);
+              addEntity(eid, ex, big ? ey : top + iconH + rest / 2, pw, Math.max(ph, 0), it.id);
+              scene.owned.push({ entity: eid, owner: it.id, from: { x: ux, y: iy }, to: { x: ex, y: big ? ey : top + iconH + rest / 2 } });
+            });
+            y = iy; ch = iconH + (big ? 16 : 0);
+          }
           if (it.kind === "entity") {
-            const e = ix.E.get(it.id);
-            const w = big ? Math.min(cw * 0.9, 150) : 0, h = big ? Math.min(28, ch * 0.66) : 0;
-            scene.entities.push({ id: it.id, name: e.name, model: b.model, boundary: reg.id, color: reg.color,
-                                  x, y, w, h, dot: !big, dotR: Math.max(2.5, b.r / 30) });
-            if (!focus || b.model === focus) entityAt.set(it.id, { x, y });
-            if (focus && b.model === focus && big) pillAt.set(it.id, { x, y, box, center: { x: b.x, y: b.y } });
+            addEntity(it.id, x, y, big ? Math.min(cw * 0.9, 150) : 0, big ? Math.min(28, ch * 0.66) : 0);
+          } else if (it.kind === "placeholder") {
+            const p = ix.P.get(it.id);
+            const r = big ? Math.max(5, Math.min(cw * 0.3, ch * 0.32, ch / 2 - 15)) : Math.max(3, Math.min(cw, ch) * 0.3);
+            const sy = big && !owned.length ? Math.min(y - Math.min(7, Math.max(0, ch / 2 - r - 19)), y + ch / 2 - r - 15.5) : y;
+            scene.placeholders.push({ id: it.id, name: p.name, model: b.model, rationale: p.rationale, x, y: sy, r, labelled: big, cw });
           } else if (!shown.has(it.id)) {
             // a labelled icon sits a little above the middle of its cell so that its name, drawn
             // underneath, stays inside the cell and off the boundary's bottom edge
             const r = big ? Math.max(5, Math.min(cw * 0.36, ch * 0.36, ch / 2 - 19)) : Math.max(3, Math.min(cw, ch) * 0.3);
             // in a short cell (a box holding many items) the minimum radius leaves no room, so the
             // icon moves up until its name ends inside the cell (SKILL-CHG-001)
-            const sy = big ? Math.min(y - Math.min(7, Math.max(0, ch / 2 - r - 19)), y + ch / 2 - r - 15.5) : y;
+            const sy = big && !owned.length ? Math.min(y - Math.min(7, Math.max(0, ch / 2 - r - 19)), y + ch / 2 - r - 15.5) : y;
             const sm = ix.M.get(it.id);
             scene.submodels.push({ model: it.id, name: sm.name, level: sm.level, parent: b.model, x, y: sy, r, labelled: big, cw });
             if (!focus || b.model === focus) modelAt.set(it.id, { x, y: sy });
@@ -145,6 +185,7 @@
     scene.lines = [...groups.values()];
     const obstacles = scene.boxes.map(x => ({ x: x.x, y: x.y, w: x.w, h: x.h }))
       .concat(scene.entities.filter(e => !e.dot).map(e => ({ x: e.x - e.w / 2, y: e.y - e.h / 2, w: e.w, h: e.h })))
+      .concat(scene.placeholders.map(p => ({ x: p.x - p.r, y: p.y - p.r, w: 2 * p.r, h: 2 * p.r })))
       .concat(scene.bubbles.filter(b => b.model !== focus).map(b => ({ x: b.x - b.r, y: b.y - b.r, w: 2 * b.r, h: 2 * b.r + 22 })))
       .concat(scene.bubbles.filter(b => b.big).map(b => {  // a large bubble's title and level
         const tw = b.name.length * 11 + 10;
@@ -328,6 +369,7 @@
       title: e.name,
       boundary: boxName(ix, e),
       model: ix.M.get(e.model).name,
+      owner: e.placed_under ? (ix.M.get(e.placed_under) || ix.P.get(e.placed_under)).name : e.owner || null,
       properties: e.properties.map(p => ({ name: p.name, type: p.type || "", typeLabel: typeWords(p.type) })),
       relationships: ix.data.relationships.filter(r => r.source_entity === eid || r.target_entity === eid).map(r => relText(ix, r)),
     };
@@ -359,7 +401,19 @@
     };
   }
 
-  const api = { PALETTE, words, typeWords, ghostCard, index, interior, levelBubbles, sceneFor, levelScene, treeRows, ancestors,
+  /* Contents of a planned placeholder's card: the control, where it is, and why it waits. */
+  function placeholderCard(ix, pid) {
+    const p = ix.P.get(pid);
+    return {
+      title: p.name,
+      boundary: p.boundary ? ix.B.get(p.boundary).label : null,
+      model: ix.M.get(p.model).name,
+      rationale: p.rationale,
+      owned: ix.data.entities.filter(e => e.placed_under === pid).map(e => e.name),
+    };
+  }
+
+  const api = { PALETTE, words, typeWords, ghostCard, placeholderCard, index, interior, levelBubbles, sceneFor, levelScene, treeRows, ancestors,
                 targetFor, ringsFor, focusBubbles, focusScene, highlightFor, entityCard, lineCard };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.MapScene = api;

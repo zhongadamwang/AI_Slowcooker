@@ -1,4 +1,4 @@
-"""Checker for Org Model Map data, format 2.0 (references/map-data-format.md).
+"""Checker for Org Model Map data, format 2.1 (references/map-data-format.md); 2.0 is still read.
 
 validate(doc) returns a list of problems; an empty list means the document is valid.
 It checks shape and types, that every reference resolves, that the derived fields
@@ -11,7 +11,8 @@ import json
 import sys
 
 FORMAT = "org-model-map"
-VERSION = "2.0"
+VERSION = "2.1"
+READS = ("2.0", "2.1")  # 2.0: no placeholders and no entity owners
 TOP = ["format", "format_version", "generated_at", "sources", "models", "levels",
        "boundaries", "entities", "relationships", "warnings"]
 SOURCE_KINDS = {"index", "hierarchy-metadata", "domain-model"}
@@ -33,6 +34,12 @@ FIELDS = {
                       "target_class": STR, "source_cardinality": OSTR, "target_cardinality": OSTR,
                       "source_entity": OSTR, "target_entity": OSTR, "cross_boundary": BOOL,
                       "cross_model": BOOL},
+}
+# added in 2.1
+FIELDS_21 = {
+    "models": {"placeholders": LIST},
+    "entities": {"owner": OSTR, "placed_under": OSTR},
+    "placeholders": {"id": STR, "model": STR, "boundary": OSTR, "name": STR, "participant": STR, "rationale": OSTR},
 }
 PROPERTY = {"name": STR, "type": OSTR, "visibility": STR, "description": OSTR}
 
@@ -75,15 +82,23 @@ def validate(doc):
         return errors
     if doc["format"] != FORMAT:
         errors.append(f"format must be '{FORMAT}'")
-    if doc["format_version"] != VERSION:
-        errors.append(f"format_version must be '{VERSION}'")
+    if doc["format_version"] not in READS:
+        errors.append(f"format_version must be '{VERSION}' (or '2.0')")
+        return errors
+    v21 = doc["format_version"] == "2.1"
+    if v21 and "placeholders" not in doc:
+        errors.append("missing top-level 'placeholders'")
+        return errors
     if not isinstance(doc["generated_at"], str):
         errors.append("generated_at must be a string")
     if not isinstance(doc["warnings"], list) or not all(isinstance(w, str) for w in doc["warnings"]):
         errors.append("warnings must be an array of strings")
 
     good = {}
-    for name, fields in FIELDS.items():
+    fields_for = {k: {**v, **(FIELDS_21.get(k, {}) if v21 else {})} for k, v in FIELDS.items()}
+    if v21:
+        fields_for["placeholders"] = FIELDS_21["placeholders"]
+    for name, fields in fields_for.items():
         arr = doc[name]
         if not isinstance(arr, list):
             errors.append(f"{name} must be an array")
@@ -107,10 +122,13 @@ def validate(doc):
     unique_sorted("boundaries", "id")
     unique_sorted("entities", "id")
     unique_sorted("relationships", "id")
+    if v21:
+        unique_sorted("placeholders", "id")
 
     M = {m["id"]: m for m in doc["models"]}
     B = {b["id"]: b for b in doc["boundaries"]}
     E = {e["id"]: e for e in doc["entities"]}
+    P = {p["id"]: p for p in doc["placeholders"]} if v21 else {}
 
     for s in doc["sources"]:
         if s["kind"] not in SOURCE_KINDS:
@@ -167,6 +185,22 @@ def validate(doc):
         expected = sorted(e["id"] for e in doc["entities"] if e["model"] == m["id"])
         if sorted(m["entities"]) != expected or len(set(m["entities"])) != len(m["entities"]):
             errors.append(f"{w}: entities must be exactly the entities whose model it is")
+        if v21:
+            refs(w, m["placeholders"], P, "placeholder")
+            if sorted(m["placeholders"]) != sorted(p["id"] for p in P.values() if p["model"] == m["id"]):
+                errors.append(f"{w}: placeholders must be exactly the placeholders whose model it is")
+
+    for p in P.values():
+        w = f"placeholder {p['id']}"
+        if p["model"] not in M:
+            errors.append(f"{w}: unknown model '{p['model']}'")
+            continue
+        if M[p["model"]]["process"] is None or not p["id"].startswith(M[p["model"]]["process"] + "/"):
+            errors.append(f"{w}: id must start with its process key")
+        if p["id"] in M or p["id"] in E:
+            errors.append(f"{w}: id is also a model or entity id")
+        if p["boundary"] is not None and (p["boundary"] not in B or B[p["boundary"]]["model"] != p["model"]):
+            errors.append(f"{w}: boundary must be a box of its model")
 
     by_level = {}
     for m in doc["models"]:
@@ -210,6 +244,12 @@ def validate(doc):
                 errors.append(f"{w}.properties[{i}]: unknown visibility '{p['visibility']}'")
         if not all(isinstance(o, str) for o in e["operations"]):
             errors.append(f"{w}: operations must be strings")
+        if v21 and e["placed_under"] is not None:
+            u = e["placed_under"]
+            if e["owner"] is None:
+                errors.append(f"{w}: placed_under needs an owner")
+            if not ((u in M and M[u]["parent"] == e["model"]) or (u in P and P[u]["model"] == e["model"])):
+                errors.append(f"{w}: placed_under must be a submodel or placeholder of its model")
 
     linked = {m: set() for m in M}
     for r in doc["relationships"]:

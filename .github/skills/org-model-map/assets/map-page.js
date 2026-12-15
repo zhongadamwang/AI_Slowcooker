@@ -7,7 +7,7 @@
   const svg = document.getElementById("svg");
   // One selection shared by the tree and the relationship view (DD-007). The selected model is the
   // focused one: it is drawn large in the centre with rings for its related models (DD-011).
-  const state = { level: 0, selected: null, entity: null, line: null, ghost: null };
+  const state = { level: 0, selected: null, entity: null, line: null, ghost: null, placeholder: null };
   const REDUCED = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   let current = [];   // bubbles last drawn: {model, x, y, r, role}
   let anim = null;
@@ -80,6 +80,11 @@
       el("title", {}, g, `${endName(ln.a)} ↔ ${endName(ln.b)}: ${n} relationship${n > 1 ? "s" : ""}, click for details`);
       g.addEventListener("click", ev => { ev.stopPropagation(); pickLine(ln); });
     }
+    for (const o of scene.owned || []) {  // thin tie from an owner's icon to each entity it owns
+      if (Math.hypot(o.from.x - o.to.x, o.from.y - o.to.y) < 1) continue;
+      el("line", { x1: o.from.x, y1: o.from.y, x2: o.to.x, y2: o.to.y, stroke: "#B9BEDD", "stroke-width": 1.2,
+                   "stroke-dasharray": "2 3", "data-owned": o.entity, "pointer-events": "none" }, gLines);
+    }
     for (const gh of scene.ghosts || []) {  // dashed line from the entity to its ghost chip (I-7)
       const sel = state.ghost === gh.key, d = pathD(gh.from, gh, 0);
       const g = el("g", { "data-ghost-line": gh.key, style: "cursor:pointer" }, gLines);
@@ -101,7 +106,8 @@
                      stroke: sel ? "#FF6B8B" : stroke, "stroke-width": sel ? 3.5 : 1.8 }, g);
         el("text", { x: e.x, y: e.y + 4, "text-anchor": "middle", "font-size": 12, "font-weight": 700, fill: "#2B2F4A" }, g, fit(e.name, e.w - 10));
       }
-      el("title", {}, g, pickable ? `${e.name}: click to see its properties` : e.name);
+      const ownerName = e.under ? (IX.M.get(e.under) || IX.P.get(e.under)).name : null;
+      el("title", {}, g, (pickable ? `${e.name}: click to see its properties` : e.name) + (ownerName ? ` (owned by ${ownerName})` : ""));
       if (pickable) g.addEventListener("click", ev => { ev.stopPropagation(); pickEntity(e.id); });
     }
     for (const gh of scene.ghosts || []) {
@@ -113,6 +119,21 @@
                    fill: "#8C91AE" }, g, gh.name);
       el("title", {}, g, `${gh.name}: related class with no entity on the map yet, click for details`);
       g.addEventListener("click", ev => { ev.stopPropagation(); pickGhost(gh); });
+    }
+    for (const p of scene.placeholders || []) {  // planned decomposition: dashed ring, no model behind it yet
+      const sel = state.placeholder === p.id;
+      const g = el("g", { "data-placeholder": p.id, "data-selected": sel ? "true" : null, style: "cursor:pointer" }, gItems);
+      g.addEventListener("click", ev => { ev.stopPropagation(); pickPlaceholder(p.id); });
+      el("circle", { cx: p.x, cy: p.y, r: p.r, fill: "#FFFDF5", stroke: sel ? "#FF6B8B" : "#D9A93A", "stroke-width": sel ? 3 : 1.8,
+                     "stroke-dasharray": "5 4" }, g);
+      if (p.labelled) {
+        el("text", { x: p.x, y: p.y + 3.5, "text-anchor": "middle", "font-size": Math.min(9, p.r * 0.36),  // stays inside the ring
+                     "font-weight": 800, fill: "#C08F1E" }, g,
+           p.r >= 18 ? "planned" : "…");
+        el("text", { x: p.x, y: p.y + p.r + 13, "text-anchor": "middle", "font-size": 11, "font-weight": 700, "font-style": "italic",
+                     fill: "#8C7A4A" }, g, fit(p.name, p.cw));
+      }
+      el("title", {}, g, `${p.name}: decomposition planned${p.rationale ? ` (${p.rationale})` : ""}, click for details`);
     }
     for (const s of scene.submodels) {
       const g = el("g", { "data-submodel": s.model, style: "cursor:pointer" }, gItems);
@@ -171,8 +192,10 @@
 
   function pickEntity(eid) {
     const c = MapScene.entityCard(IX, eid);
-    state.entity = eid; state.line = state.ghost = null;
-    let h = `<div class="title">${esc(c.title)}</div><div class="sub">${esc(c.boundary || "Outside any boundary")} · ${esc(c.model)}</div><h2>Properties</h2>`;
+    state.entity = eid; state.line = state.ghost = state.placeholder = null;
+    let h = `<div class="title">${esc(c.title)}</div><div class="sub">${esc(c.boundary || "Outside any boundary")} · ${esc(c.model)}</div>`;
+    if (c.owner) h += `<div class="rel">Owned by <b>${esc(c.owner)}</b></div>`;
+    h += "<h2>Properties</h2>";
     h += c.properties.length
       ? "<table>" + c.properties.map(p => `<tr><td>${esc(p.name)}</td><td class="t">${esc(p.typeLabel)}</td></tr>`).join("") + "</table>"
       : `<div class="empty">No properties recorded yet.</div>`;
@@ -183,7 +206,7 @@
 
   function pickLine(line) {
     const c = MapScene.lineCard(IX, line, state.selected);
-    state.line = line.key; state.entity = state.ghost = null;
+    state.line = line.key; state.entity = state.ghost = state.placeholder = null;
     const n = c.relationships.length;
     let h = `<div class="title">${esc(c.title)}</div><div class="sub">${n} relationship${n > 1 ? "s" : ""}</div>` + c.relationships.map(relRow).join("");
     h += c.crossing.length
@@ -197,7 +220,7 @@
    * on the map. Nothing is highlighted. */
   function pickGhost(gh) {
     const c = MapScene.ghostCard(IX, gh);
-    state.ghost = gh.key; state.entity = state.line = null;
+    state.ghost = gh.key; state.entity = state.line = state.placeholder = null;
     showCard(`<div class="title">${esc(c.title)}</div><div class="sub">Related class, not on the map yet</div>` +
       c.relationships.map(relRow).join("") +
       `<div class="empty" style="margin-top:8px">No business entity uses ${esc(c.title)} yet, so it has no place on the map. ` +
@@ -205,12 +228,25 @@
     redraw();
   }
 
-  function clearPick() { state.entity = state.line = state.ghost = null; hideCard(); }
+  /* A planned placeholder's card: the control, why its decomposition waits, and what it owns. */
+  function pickPlaceholder(pid) {
+    const c = MapScene.placeholderCard(IX, pid);
+    state.placeholder = pid; state.entity = state.line = state.ghost = null;
+    let h = `<div class="title">${esc(c.title)}</div><div class="sub">${esc(c.boundary || "Outside any boundary")} · ${esc(c.model)}</div>` +
+      `<div class="rel">Decomposition <b>planned</b>: it has no sub-model yet.</div>`;
+    if (c.rationale) h += `<div class="rel">${esc(c.rationale)}</div>`;
+    if (c.owned.length) h += "<h2>Owns</h2>" + c.owned.map(n => `<div class="rel">${esc(n)}</div>`).join("");
+    showCard(h);
+    redraw();
+  }
+
+  const picked = () => state.entity || state.line || state.ghost || state.placeholder;
+  function clearPick() { state.entity = state.line = state.ghost = state.placeholder = null; hideCard(); }
   function redraw() { if (!anim) draw(window.__orgModelMap.scene); updateHint(); }
   function updateHint() {
     const f = state.selected;
     document.getElementById("hint").textContent = !f ? `Level ${state.level} · click a model to explore, or a line for its details`
-      : state.entity || state.line || state.ghost ? "Esc or click empty space to clear the selection"
+      : picked() ? "Esc or click empty space to clear the selection"
       : `${IX.M.get(f).name} · click an entity, a line or a ring · Esc for the level overview`;
   }
 
@@ -274,14 +310,14 @@
     show();
   }
 
-  window.__orgModelMap = { data: DATA, state, select, goLevel, showLevel: goLevel, pickEntity, scene: null, drawn: null };
+  window.__orgModelMap = { data: DATA, state, select, goLevel, showLevel: goLevel, pickEntity, pickPlaceholder, scene: null, drawn: null };
   // entity, line and submodel clicks stop here; any other click clears the card
-  svg.addEventListener("click", () => { if (state.entity || state.line || state.ghost) { clearPick(); redraw(); } });
+  svg.addEventListener("click", () => { if (picked()) { clearPick(); redraw(); } });
   document.getElementById("cardClose").onclick = () => { clearPick(); redraw(); };
   window.addEventListener("resize", show);
   document.addEventListener("keydown", ev => {
     if (ev.key !== "Escape") return;
-    if (state.entity || state.line || state.ghost) { clearPick(); redraw(); }
+    if (picked()) { clearPick(); redraw(); }
     else if (state.selected) goLevel(IX.M.get(state.selected).level);
   });
   document.getElementById("treeRoot").setAttribute("role", "tree");

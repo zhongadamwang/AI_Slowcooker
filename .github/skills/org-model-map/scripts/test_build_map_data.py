@@ -316,6 +316,112 @@ class FixtureTest(unittest.TestCase):
             self.assertEqual(main(args + ["--check"]), 1)  # stale
 
 
+OWNED_ROOT = """
+## Entities
+
+| Class | What it is | Owner |
+|-------|------------|-------|
+| Catalog | Products on sale | Orders |
+| Invoice | A bill | Invoice |
+"""
+
+GRANDCHILD_CLASSES = """```mermaid
+classDiagram
+    class RuleSet {
+        +rule_id: String
+    }
+```
+
+## Entities
+
+| Class | What it is | Owner |
+|-------|------------|-------|
+| RuleSet | Pricing rules | Calc |
+"""
+
+
+def make_owned_orgmodel(tmp):
+    """The fixture with class owners (Owner columns) and a planned control (Calc)."""
+    org = make_orgmodel(tmp)
+    proc = org / "01"
+    with open(proc / "domain-model.md", "a", encoding="utf-8") as f:
+        f.write(OWNED_ROOT)
+    (proc / "01" / "01" / "domain-model.md").write_text(GRANDCHILD_CLASSES, encoding="utf-8")
+    gc = proc / "01" / "01" / "collaboration.md"
+    gc.write_text(gc.read_text(encoding="utf-8").replace(
+        "    OrderApi->>Calc", "    %% Disposition: Calc → planned — Pricing rules change next quarter\n    OrderApi->>Calc"),
+        encoding="utf-8")
+    with contextlib.redirect_stdout(io.StringIO()):
+        build_metadata.refresh(proc)
+    return org
+
+
+class OwnershipTest(unittest.TestCase):
+    """Format 2.1: planned controls as placeholders, entities placed under their owner (PRJ-11 T10)."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = tempfile.TemporaryDirectory()
+        cls.doc, cls.warnings = build(make_owned_orgmodel(cls.tmp.name), now="x")
+        cls.E = {e["id"]: e for e in cls.doc["entities"]}
+        cls.M = {m["id"]: m for m in cls.doc["models"]}
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.tmp.cleanup()
+
+    def test_valid(self):
+        self.assertEqual(self.doc["format_version"], "2.1")
+        self.assertEqual(validate(self.doc), [])
+
+    def test_planned_control_is_a_placeholder(self):
+        [ph] = self.doc["placeholders"]
+        self.assertEqual(ph["participant"], "Calc")
+        self.assertEqual(ph["name"], "Calculator")
+        self.assertEqual(ph["rationale"], "Pricing rules change next quarter")
+        self.assertEqual(self.M[ph["model"]]["placeholders"], [ph["id"]])
+        self.assertTrue(ph["boundary"].endswith("#Price Rules"))
+        # a control with no disposition, or a decomposed one, is not a placeholder
+        self.assertFalse(any(p["participant"] in ("Orders", "Pricing") for p in self.doc["placeholders"]))
+
+    def test_entity_owned_by_a_decomposed_control_is_under_its_submodel(self):
+        cat = self.E["order-process/Catalog"]
+        self.assertEqual(cat["owner"], "Orders")
+        self.assertEqual(cat["placed_under"], "order-process/Orders")
+
+    def test_entity_owned_by_a_planned_control_is_under_its_placeholder(self):
+        rules = next(e for e in self.doc["entities"] if e["participant"] == "RuleSet")
+        self.assertEqual(rules["owner"], "Calc")
+        self.assertEqual(rules["placed_under"], self.doc["placeholders"][0]["id"])
+
+    def test_entity_owning_itself_or_unowned_stays_in_its_model(self):
+        inv = self.E["order-process/Invoice"]
+        self.assertEqual((inv["owner"], inv["placed_under"]), ("Invoice", None))
+        self.assertEqual((self.E["order-process/AuditLog"]["owner"], self.E["order-process/AuditLog"]["placed_under"]),
+                         (None, None))
+
+    def test_checker_catches_bad_placement(self):
+        doc = copy.deepcopy(self.doc)
+        next(e for e in doc["entities"] if e["id"] == "order-process/Invoice")["placed_under"] = "billing-process"
+        doc["placeholders"][0]["boundary"] = "nope#x"
+        problems = validate(doc)
+        self.assertTrue(any("placed_under needs an owner" in p or "submodel or placeholder" in p for p in problems), problems)
+        self.assertTrue(any("boundary must be a box of its model" in p for p in problems), problems)
+        doc = copy.deepcopy(self.doc)
+        doc.pop("placeholders")
+        self.assertIn("missing top-level 'placeholders'", validate(doc))
+
+    def test_format_2_0_is_still_read(self):
+        doc = copy.deepcopy(self.doc)
+        doc["format_version"] = "2.0"
+        doc.pop("placeholders")
+        for m in doc["models"]:
+            m.pop("placeholders")
+        for e in doc["entities"]:
+            e.pop("owner"), e.pop("placed_under")
+        self.assertEqual(validate(doc), [])
+
+
 class ClassDiagramParserTest(unittest.TestCase):
     def test_arrows_normalise(self):
         text = "```mermaid\nclassDiagram\n" + "\n".join([

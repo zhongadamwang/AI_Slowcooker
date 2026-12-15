@@ -18,7 +18,7 @@ sys.path.insert(0, str(HERE))
 
 from build_map_data import build  # noqa: E402
 from build_map_page import main as page_main, render_page  # noqa: E402
-from test_build_map_data import make_orgmodel  # noqa: E402
+from test_build_map_data import make_orgmodel, make_owned_orgmodel  # noqa: E402
 
 NODE = shutil.which("node")
 SAMPLE = REPO_ROOT / "OrgDocument/projects/08 - Building Network diagram graph/artifacts/Sample Data/sample-map-data.json"
@@ -71,6 +71,79 @@ class SceneChecks:
                 self.assertTrue(box["x"] <= e["x"] <= box["x"] + box["w"] and box["y"] <= e["y"] <= box["y"] + box["h"],
                                 f"{e['id']} is drawn outside its boundary")
             self.assertEqual(e["boundary"], E[e["id"]]["boundary"])
+
+
+OWNED_FOCUS_JS = """
+const S = require(process.argv[1]);
+const [data, focus] = JSON.parse(require("fs").readFileSync(0, "utf8"));
+const ix = S.index(data);
+const sc = S.focusScene(ix, focus, 1000, 700);
+const cards = (data.placeholders || []).map(p => S.placeholderCard(ix, p.id));
+const ecards = data.entities.map(e => S.entityCard(ix, e.id));
+process.stdout.write(JSON.stringify({scene: sc, cards, ecards}));
+"""
+
+
+@unittest.skipUnless(NODE, "Node.js is not installed")
+class OwnershipSceneTest(SceneChecks, unittest.TestCase):
+    """PRJ-11 T10: a planned control is drawn as a placeholder, owned entities beneath their owner."""
+
+    @classmethod
+    def setUpClass(cls):
+        tmp = tempfile.TemporaryDirectory()
+        cls.addClassCleanup(tmp.cleanup)
+        cls.doc, _ = build(make_owned_orgmodel(tmp.name), now="x")
+        cls.E = {e["id"]: e for e in cls.doc["entities"]}
+
+    def focus(self, mid):
+        res = subprocess.run([NODE, "-e", OWNED_FOCUS_JS, str(ASSETS / "map-scene.js")], input=json.dumps([self.doc, mid]),
+                             capture_output=True, text=True, check=True)
+        return json.loads(res.stdout)
+
+    def test_levels_still_hold(self):
+        for level, scene in scenes(self.doc).items():
+            self.check_level(self.doc, level, scene)
+            self.assertEqual(sorted(p["id"] for p in scene["placeholders"]),
+                             sorted(p["id"] for p in self.doc["placeholders"]
+                                    if any(b["model"] == p["model"] for b in scene["bubbles"])))
+
+    def test_placeholder_with_its_owned_entity_beneath(self):
+        [ph] = self.doc["placeholders"]
+        out = self.focus(ph["model"])
+        [p] = out["scene"]["placeholders"]
+        self.assertEqual(p["id"], ph["id"])
+        rules = next(e for e in out["scene"]["entities"] if self.E[e["id"]]["placed_under"] == ph["id"])
+        self.assertEqual(rules["under"], ph["id"])
+        self.assertGreater(rules["y"] - rules["h"] / 2, p["y"] + p["r"], "the owned entity is not beneath its owner")
+        self.assertLess(abs(rules["x"] - p["x"]), 1)
+        self.assertIn({"entity": rules["id"], "owner": ph["id"]},
+                      [{"entity": o["entity"], "owner": o["owner"]} for o in out["scene"]["owned"]])
+        [card] = out["cards"]
+        self.assertEqual((card["title"], card["rationale"], card["owned"]),
+                         ("Calculator", "Pricing rules change next quarter", ["Rule Set"]))
+
+    def test_entity_under_its_submodel(self):
+        out = self.focus("order-process")
+        sub = next(s for s in out["scene"]["submodels"] if s["model"] == "order-process/Orders")
+        cat = next(e for e in out["scene"]["entities"] if e["id"] == "order-process/Catalog")
+        self.assertEqual(cat["under"], "order-process/Orders")
+        self.assertGreater(cat["y"] - cat["h"] / 2, sub["y"] + sub["r"])
+        inv = next(e for e in out["scene"]["entities"] if e["id"] == "order-process/Invoice")
+        self.assertIsNone(inv["under"])
+        card = next(c for c in out["ecards"] if c["title"] == "Product Catalog")
+        self.assertEqual(card["owner"], "Order Handling Boundary")
+
+    def test_format_2_0_data_draws(self):
+        doc = json.loads(json.dumps(self.doc))
+        doc["format_version"] = "2.0"
+        doc.pop("placeholders")
+        for m in doc["models"]:
+            m.pop("placeholders")
+        for e in doc["entities"]:
+            e.pop("owner"), e.pop("placed_under")
+        for level, scene in scenes(doc).items():
+            self.check_level(doc, level, scene)
+            self.assertEqual(scene["placeholders"], [])
 
 
 @unittest.skipUnless(NODE, "Node.js is not installed")
