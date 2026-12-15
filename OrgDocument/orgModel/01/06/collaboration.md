@@ -33,7 +33,6 @@
 ```mermaid
 sequenceDiagram
     %% Stereotypes: Developer=actor, ProjectOwner=actor, ChangeIntegration=actor | AIAssistant=boundary | ChangeRecording=control, ImpactAnalysis=control, ProcessMergePlanning=control, TopRequirementsUpdate=control, IntegrationPlanning=control, OrgModelUpdate=control | DomainConcepts=entity, ChangeRecord=entity, ImpactReport=entity, ProcessMergePlan=entity, OrgModelUpdatePlan=entity, IntegrationPlan=entity, OrgModel=entity
-    %% Not decomposed: ChangeRecording, ImpactAnalysis, ProcessMergePlanning, TopRequirementsUpdate, IntegrationPlanning, OrgModelUpdate (each is one skill; PRJ-10 DD-005)
     participant Developer@{ "type": "actor", "label": "Developer" }
     participant ProjectOwner@{ "type": "actor", "label": "Project Owner" }
     participant ChangeIntegration@{ "type": "actor", "label": "Process, Change and Model Integration" }
@@ -41,11 +40,17 @@ sequenceDiagram
     box Process, Change and Model Integration
         participant AIAssistant@{ "type": "boundary", "label": "AI Assistant" }
         participant ChangeRecording@{ "type": "control", "label": "Change Recording" }
+        %% Disposition: ChangeRecording → leaf-by-decision — one skill; not decomposed further (PRJ-10 DD-005)
         participant ImpactAnalysis@{ "type": "control", "label": "Impact Analysis" }
+        %% Disposition: ImpactAnalysis → leaf-by-decision — one skill; not decomposed further (PRJ-10 DD-005)
         participant ProcessMergePlanning@{ "type": "control", "label": "Process Merge Planning" }
+        %% Disposition: ProcessMergePlanning → leaf-by-decision — one skill; not decomposed further (PRJ-10 DD-005)
         participant TopRequirementsUpdate@{ "type": "control", "label": "Top Requirements Update" }
+        %% Disposition: TopRequirementsUpdate → leaf-by-decision — one skill; not decomposed further (PRJ-10 DD-005)
         participant IntegrationPlanning@{ "type": "control", "label": "Integration Planning" }
+        %% Disposition: IntegrationPlanning → leaf-by-decision — one skill; not decomposed further (PRJ-10 DD-005)
         participant OrgModelUpdate@{ "type": "control", "label": "Org Model Update" }
+        %% Disposition: OrgModelUpdate → leaf-by-decision — one skill; not decomposed further (PRJ-10 DD-005)
         participant DomainConcepts@{ "type": "entity", "label": "Domain Concepts" }
         participant ChangeRecord@{ "type": "entity", "label": "Change Record" }
         participant ImpactReport@{ "type": "entity", "label": "Impact Report" }

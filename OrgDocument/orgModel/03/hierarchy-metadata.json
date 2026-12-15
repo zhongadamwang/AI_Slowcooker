@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.3",
+  "schema_version": "1.4",
   "root_process": {
     "name": "Org Model Maintenance and Viewing",
     "id": "org-model-maintenance-and-viewing",
@@ -7,7 +7,7 @@
     "level": 0
   },
   "generated_at": "2026-12-14T05:37:27Z",
-  "last_updated": "2026-12-15T11:49:24Z",
+  "last_updated": "2026-12-15T15:43:59Z",
   "complexity_thresholds": {
     "level_0_max_interactions": 7,
     "level_n_max_interactions": 12,
@@ -47,7 +47,7 @@
       "label": "Org Model Update",
       "type": "control",
       "level": 0,
-      "status": "available",
+      "status": "leaf",
       "folder": null,
       "parent_id": null,
       "children": [],
@@ -60,14 +60,16 @@
         "nesting_depth": 1,
         "complexity_warning": "none",
         "decomposition_candidates": []
-      }
+      },
+      "disposition": "leaf-by-decision",
+      "disposition_rationale": "one skill, modeled in 01/06 and 01/05/01; not decomposed further (PRJ-10 DD-005)"
     },
     "MetadataRefresh": {
       "id": "MetadataRefresh",
       "label": "Metadata Refresh",
       "type": "control",
       "level": 0,
-      "status": "available",
+      "status": "leaf",
       "folder": null,
       "parent_id": null,
       "children": [],
@@ -80,14 +82,16 @@
         "nesting_depth": 1,
         "complexity_warning": "none",
         "decomposition_candidates": []
-      }
+      },
+      "disposition": "leaf-by-decision",
+      "disposition_rationale": "one skill, modeled in 01/06 and 01/05/01; not decomposed further (PRJ-10 DD-005)"
     },
     "MapBuild": {
       "id": "MapBuild",
       "label": "Map Build",
       "type": "control",
       "level": 0,
-      "status": "available",
+      "status": "leaf",
       "folder": null,
       "parent_id": null,
       "children": [],
@@ -100,7 +104,9 @@
         "nesting_depth": 1,
         "complexity_warning": "none",
         "decomposition_candidates": []
-      }
+      },
+      "disposition": "leaf-by-decision",
+      "disposition_rationale": "one skill, modeled in 01/06 and 01/05/01; not decomposed further (PRJ-10 DD-005)"
     },
     "ProjectAnalysis": {
       "id": "ProjectAnalysis",
@@ -192,14 +198,45 @@
       }
     ]
   },
+  "domain_classes": {
+    "domain-model.md": [
+      {
+        "name": "ProjectAnalysis",
+        "owner": "ProjectAnalysis"
+      },
+      {
+        "name": "OrgModel",
+        "owner": "ModelUpdate"
+      },
+      {
+        "name": "HierarchyMetadata",
+        "owner": "MetadataRefresh"
+      },
+      {
+        "name": "HierarchyIndex",
+        "owner": "MetadataRefresh"
+      },
+      {
+        "name": "OrgModelMapPage",
+        "owner": "MapBuild"
+      }
+    ]
+  },
   "hierarchy_statistics": {
     "total_nodes": 10,
     "max_depth": 0,
     "leaf_count": 10,
     "decomposed_count": 0,
-    "available_count": 3,
+    "available_count": 0,
     "boundary_count": 1,
     "box_boundary_count": 1,
+    "disposition_counts": {
+      "decomposed": 0,
+      "planned": 0,
+      "leaf-by-decision": 3,
+      "out-of-scope": 0,
+      "not-recorded": 0
+    },
     "nodes_by_level": {
       "0": 10
     },
@@ -207,11 +244,7 @@
     "scale_management": {
       "critical_warnings": [],
       "advisory_warnings": [],
-      "decomposition_candidates": [
-        "ModelUpdate",
-        "MetadataRefresh",
-        "MapBuild"
-      ],
+      "decomposition_candidates": [],
       "total_interactions_by_level": {
         "0": 14
       }

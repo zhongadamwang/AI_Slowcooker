@@ -61,14 +61,14 @@ classDiagram
 
 ## Entities
 
-| Class | What it is | Defined |
-|---|---|---|
-| SourceMaterial | An original document | here |
-| SanitizedRequirements | A cleaned source and its report | here |
-| RequirementsSet | Requirements and goals (summary) | [model 01](../domain-model.md) |
-| Requirement | One atomic requirement | here |
-| W5HAnalysis | The six-dimension analysis | here |
-| ScopeAnalysis | Features and the MVP | here |
+| Class | What it is | Defined | Owner |
+|---|---|---|---|
+| SourceMaterial | An original document | here | SourceMaterial |
+| SanitizedRequirements | A cleaned source and its report | here | Sanitize |
+| RequirementsSet | Requirements and goals (summary) | [model 01](../domain-model.md) | Ingest |
+| Requirement | One atomic requirement | here | Ingest |
+| W5HAnalysis | The six-dimension analysis | here | W5HAnalysisStep |
+| ScopeAnalysis | Features and the MVP | here | ScopeMinimization |
 
 ## Relationships to Other Models
 

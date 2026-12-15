@@ -27,15 +27,17 @@
 ```mermaid
 sequenceDiagram
     %% Stereotypes: Developer=actor, ComplianceValidation=actor | AIAssistant=boundary | HierarchyValidationCheck=control, ComplianceCheck=control, SuiteTesting=control | OrgModel=entity, AIAgentSkill=entity, HierarchyValidationReport=entity, ComplianceReport=entity, IntegrationTestReport=entity
-    %% Not decomposed: HierarchyValidationCheck, ComplianceCheck, SuiteTesting (each is one skill; PRJ-10 DD-005)
     participant Developer@{ "type": "actor", "label": "Developer" }
     participant ComplianceValidation@{ "type": "actor", "label": "Compliance and Validation" }
 
     box Compliance and Validation
         participant AIAssistant@{ "type": "boundary", "label": "AI Assistant" }
         participant HierarchyValidationCheck@{ "type": "control", "label": "Hierarchy Validation Check" }
+        %% Disposition: HierarchyValidationCheck → leaf-by-decision — one skill; not decomposed further (PRJ-10 DD-005)
         participant ComplianceCheck@{ "type": "control", "label": "Compliance Check" }
+        %% Disposition: ComplianceCheck → leaf-by-decision — one skill; not decomposed further (PRJ-10 DD-005)
         participant SuiteTesting@{ "type": "control", "label": "Suite Testing" }
+        %% Disposition: SuiteTesting → leaf-by-decision — one skill; not decomposed further (PRJ-10 DD-005)
         participant OrgModel@{ "type": "entity", "label": "Org Model" }
         participant AIAgentSkill@{ "type": "entity", "label": "AI Agent Skill" }
         participant HierarchyValidationReport@{ "type": "entity", "label": "Hierarchy Validation Report" }

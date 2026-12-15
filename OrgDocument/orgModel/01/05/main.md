@@ -60,11 +60,11 @@ See [domain-model.md](domain-model.md) for the artifacts this process works with
 
 The depth rule (PRJ-10 DD-005) applies: this stage has fifteen skills, more than seven, so it is split into three children by kind of work. Each child has seven or fewer skills and is not split again.
 
-| Sub-Process | Collaboration | Process Flow | Domain Model |
-|---|---|---|---|
-| [01 - Process Modeling and Hierarchy Boundary](01/main.md) | [diagram](01/collaboration.md) | [flow](01/process.md) | [model](01/domain-model.md) |
-| [02 - Use-Case and UI Models Boundary](02/main.md) | [diagram](02/collaboration.md) | [flow](02/process.md) | [model](02/domain-model.md) |
-| [03 - UI Prototyping Boundary](03/main.md) | [diagram](03/collaboration.md) | [flow](03/process.md) | [model](03/domain-model.md) |
+| Control | Sub-Process | Collaboration | Process Flow | Domain Model |
+|---|---|---|---|---|
+| `ProcessModeling` | [01 - Process Modeling and Hierarchy Boundary](01/main.md) | [diagram](01/collaboration.md) | [flow](01/process.md) | [model](01/domain-model.md) |
+| `UseCaseUIModeling` | [02 - Use-Case and UI Models Boundary](02/main.md) | [diagram](02/collaboration.md) | [flow](02/process.md) | [model](02/domain-model.md) |
+| `UIPrototyping` | [03 - UI Prototyping Boundary](03/main.md) | [diagram](03/collaboration.md) | [flow](03/process.md) | [model](03/domain-model.md) |
 
 ## Test Coverage
 See [test-case-list.md](test-case-list.md); the files are in [test-cases/](test-cases/main.md).

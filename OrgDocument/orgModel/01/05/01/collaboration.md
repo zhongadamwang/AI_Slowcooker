@@ -31,17 +31,21 @@
 ```mermaid
 sequenceDiagram
     %% Stereotypes: Developer=actor, ProcessModeling=actor | AIAssistant=boundary | DiagramGeneration=control, HierarchyManagement=control, DocumentationAutomation=control, MigrationTools=control, OrgModelMapBuild=control | DomainConcepts=entity, CollaborationDiagram=entity, BoundaryValidationReport=entity, ModelFolder=entity, HierarchyMetadata=entity, MigrationReport=entity, OrgModelMapPage=entity
-    %% Not decomposed: DiagramGeneration, HierarchyManagement, DocumentationAutomation, MigrationTools, OrgModelMapBuild (each is one skill; PRJ-10 DD-005)
     participant Developer@{ "type": "actor", "label": "Developer" }
     participant ProcessModeling@{ "type": "actor", "label": "Process Modeling and Hierarchy" }
 
     box Process Modeling
         participant AIAssistant@{ "type": "boundary", "label": "AI Assistant" }
         participant DiagramGeneration@{ "type": "control", "label": "Diagram Generation" }
+        %% Disposition: DiagramGeneration → leaf-by-decision — one skill; not decomposed further (PRJ-10 DD-005)
         participant HierarchyManagement@{ "type": "control", "label": "Hierarchy Management" }
+        %% Disposition: HierarchyManagement → leaf-by-decision — one skill; not decomposed further (PRJ-10 DD-005)
         participant DocumentationAutomation@{ "type": "control", "label": "Documentation Automation" }
+        %% Disposition: DocumentationAutomation → leaf-by-decision — one skill; not decomposed further (PRJ-10 DD-005)
         participant MigrationTools@{ "type": "control", "label": "Migration Tools" }
+        %% Disposition: MigrationTools → leaf-by-decision — one skill; not decomposed further (PRJ-10 DD-005)
         participant OrgModelMapBuild@{ "type": "control", "label": "Org Model Map Build" }
+        %% Disposition: OrgModelMapBuild → leaf-by-decision — one skill; not decomposed further (PRJ-10 DD-005)
         participant DomainConcepts@{ "type": "entity", "label": "Domain Concepts" }
         participant CollaborationDiagram@{ "type": "entity", "label": "Collaboration Diagram" }
         participant BoundaryValidationReport@{ "type": "entity", "label": "Boundary Validation Report" }

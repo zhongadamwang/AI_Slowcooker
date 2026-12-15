@@ -27,15 +27,17 @@
 ```mermaid
 sequenceDiagram
     %% Stereotypes: Developer=actor, DomainAnalysis=actor | AIAssistant=boundary | ConceptExtraction=control, EntityAlignment=control, ConceptProposal=control | RequirementsSet=entity, OrgModel=entity, DomainConcepts=entity, DomainAlignment=entity, NewConceptProposal=entity
-    %% Not decomposed: ConceptExtraction, EntityAlignment, ConceptProposal (each is one skill; PRJ-10 DD-005)
     participant Developer@{ "type": "actor", "label": "Developer" }
     participant DomainAnalysis@{ "type": "actor", "label": "Domain Analysis" }
 
     box Domain Analysis
         participant AIAssistant@{ "type": "boundary", "label": "AI Assistant" }
         participant ConceptExtraction@{ "type": "control", "label": "Concept Extraction" }
+        %% Disposition: ConceptExtraction → leaf-by-decision — one skill; not decomposed further (PRJ-10 DD-005)
         participant EntityAlignment@{ "type": "control", "label": "Entity Alignment" }
+        %% Disposition: EntityAlignment → leaf-by-decision — one skill; not decomposed further (PRJ-10 DD-005)
         participant ConceptProposal@{ "type": "control", "label": "Concept Proposal" }
+        %% Disposition: ConceptProposal → leaf-by-decision — one skill; not decomposed further (PRJ-10 DD-005)
         participant RequirementsSet@{ "type": "entity", "label": "Requirements Set" }
         participant OrgModel@{ "type": "entity", "label": "Org Model" }
         participant DomainConcepts@{ "type": "entity", "label": "Domain Concepts" }

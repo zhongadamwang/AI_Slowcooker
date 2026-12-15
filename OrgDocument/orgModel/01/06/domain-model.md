@@ -70,16 +70,16 @@ classDiagram
 
 ## Entities
 
-| Class | What it is | Defined |
-|---|---|---|
-| DomainConcepts | Concepts, alignment and proposals (summary) | [model 01](../domain-model.md) |
-| OrgModel | The organization's models (summary) | [model 01](../domain-model.md) |
-| ChangeRecord | A recorded change | here |
-| ImpactReport | A change's traced impact | here |
-| ProcessMergePlan | Where new processes fit | here |
-| OrgModelUpdatePlan | Model changes for top requirements | here |
-| IntegrationPlan | Where concepts go in the models | here |
-| RiskLevel | Impact severity (kept from model 01) | here |
+| Class | What it is | Defined | Owner |
+|---|---|---|---|
+| DomainConcepts | Concepts, alignment and proposals (summary) | [model 01](../domain-model.md) | ProcessMergePlanning |
+| OrgModel | The organization's models (summary) | [model 01](../domain-model.md) | OrgModelUpdate |
+| ChangeRecord | A recorded change | here | ChangeRecording |
+| ImpactReport | A change's traced impact | here | ImpactAnalysis |
+| ProcessMergePlan | Where new processes fit | here | ProcessMergePlanning |
+| OrgModelUpdatePlan | Model changes for top requirements | here | TopRequirementsUpdate |
+| IntegrationPlan | Where concepts go in the models | here | IntegrationPlanning |
+| RiskLevel | Impact severity (kept from model 01) | here | ImpactReport |
 
 ## Relationships to Other Models
 

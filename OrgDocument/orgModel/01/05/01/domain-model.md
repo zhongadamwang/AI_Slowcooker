@@ -84,17 +84,23 @@ classDiagram
 
 ## Entities
 
-| Class | What it is | Defined |
-|---|---|---|
-| DomainConcepts | The project's concepts (summary; full class in model 01) | [model 01](../../domain-model.md) |
-| CollaborationDiagram | A model folder's collaboration diagram | here |
-| BoundaryValidationReport | VR-1 to VR-4 results | here |
-| ModelFolder | A numbered model folder | here |
-| HierarchyMetadata | Per-process metadata and index (kept from model 01) | here |
-| ProcessNode | One participant in the metadata (kept from model 01) | here |
-| MigrationReport | Preview or report of a conversion | here |
-| OrgModelMapPage | The map page | here |
-| ParticipantStereotype | Actor, boundary, control or entity (kept from model 01) | here |
+| Class | What it is | Defined | Owner |
+|---|---|---|---|
+| DomainConcepts | The project's concepts (summary; full class in model 01) | [model 01](../../domain-model.md) | DiagramGeneration |
+| CollaborationDiagram | A model folder's collaboration diagram | here | DiagramGeneration |
+| BoundaryValidationReport | VR-1 to VR-4 results | here | DiagramGeneration |
+| ModelFolder | A numbered model folder | here | HierarchyManagement |
+| HierarchyMetadata | Per-process metadata and index (kept from model 01) | here | HierarchyManagement |
+| ProcessNode | One participant in the metadata (kept from model 01) | here | HierarchyMetadata |
+| MigrationReport | Preview or report of a conversion | here | MigrationTools |
+| OrgModelMapPage | The map page | here | OrgModelMapBuild |
+| ParticipantStereotype | Actor, boundary, control or entity (kept from model 01) | here | CollaborationDiagram |
+
+## Carry-Down Exclusions
+
+| Class | Reason |
+|---|---|
+| OrgModel | This model holds the tree's folders (ModelFolder) and metadata (HierarchyMetadata), not the whole OrgModel |
 
 ## Relationships to Other Models
 

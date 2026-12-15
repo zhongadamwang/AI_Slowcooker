@@ -24,14 +24,16 @@
 ```mermaid
 sequenceDiagram
     %% Stereotypes: Developer=actor | AIAssistant=boundary | ModelUpdate=control, MetadataRefresh=control, MapBuild=control | ProjectAnalysis=entity, OrgModel=entity, HierarchyMetadata=entity, HierarchyIndex=entity, OrgModelMapPage=entity
-    %% Not decomposed: ModelUpdate, MetadataRefresh, MapBuild (each is one skill, modeled in 01/06 and 01/05/01; PRJ-10 DD-005)
     participant Developer@{ "type": "actor", "label": "Developer" }
 
     box Org Model Maintenance
         participant AIAssistant@{ "type": "boundary", "label": "AI Assistant" }
         participant ModelUpdate@{ "type": "control", "label": "Org Model Update" }
+        %% Disposition: ModelUpdate → leaf-by-decision — one skill, modeled in 01/06 and 01/05/01; not decomposed further (PRJ-10 DD-005)
         participant MetadataRefresh@{ "type": "control", "label": "Metadata Refresh" }
+        %% Disposition: MetadataRefresh → leaf-by-decision — one skill, modeled in 01/06 and 01/05/01; not decomposed further (PRJ-10 DD-005)
         participant MapBuild@{ "type": "control", "label": "Map Build" }
+        %% Disposition: MapBuild → leaf-by-decision — one skill, modeled in 01/06 and 01/05/01; not decomposed further (PRJ-10 DD-005)
         participant ProjectAnalysis@{ "type": "entity", "label": "Project Analysis" }
         participant OrgModel@{ "type": "entity", "label": "Org Model" }
         participant HierarchyMetadata@{ "type": "entity", "label": "Hierarchy Metadata" }

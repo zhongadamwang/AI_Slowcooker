@@ -184,11 +184,50 @@ class HierarchyRulesTests(GateTestCase):
         gate = json.loads((run_gate.SKILLS_DIR / "hierarchy-management" / "gate.json").read_text(encoding="utf-8"))
         checks = [c for c in gate["checks"] if c["type"] == "hierarchy_rules"]
         self.assertEqual([(c["rules"], c["severity"]) for c in checks], [(["HC-1"], "hard")])
+        # With no metadata yet, the folder checks (conditional on decomposed_count, DD-009) cannot be evaluated.
+        result = evaluate_gate("hierarchy-management", {**self.ctx, "process": self.process}, "rapid")
+        self.assertEqual(result["status"], "incomplete")
+        from build_metadata import refresh
+        refresh(self.process)
         result = evaluate_gate("hierarchy-management", {**self.ctx, "process": self.process})
         failed = [c["id"] for c in result["checks"] if c["status"] == "failed"]
         self.assertIn("control_dispositions_recorded", failed)
         self.assertFalse(result["allowed"])
         self.assertTrue(evaluate_gate("hierarchy-management", {**self.ctx, "process": self.process}, "rapid")["allowed"])
+
+    FOLDER_CHECKS = ("boundary_folders_created", "boundary_files_complete", "parent_links_updated")
+
+    def test_s10_passes_with_no_decomposed_control(self):
+        """DD-009: every control leaf-by-decision and no sub-model folder passes S10; HC-1 still applies."""
+        from build_metadata import refresh
+        proc = Path(self.tmp) / "02"
+        proc.mkdir()
+        (proc / "main.md").write_text("# 02 - Billing\n", encoding="utf-8")
+        diagram = ('```mermaid\nsequenceDiagram\n'
+                   '    participant Clerk@{ "type": "actor", "label": "Clerk" }\n'
+                   '    participant Desk@{ "type": "boundary", "label": "Billing Desk" }\n'
+                   '    participant Invoicing@{ "type": "control", "label": "Invoicing" }\n'
+                   '{disposition}'
+                   '    Clerk->>Desk: Bill\n    Desk->>Invoicing: Issue\n```\n')
+        (proc / "collaboration.md").write_text(diagram.replace("{disposition}", ""), encoding="utf-8")
+        refresh(proc)
+        result = evaluate_gate("hierarchy-management", {**self.ctx, "process": proc})
+        status = {c["id"]: c["status"] for c in result["checks"]}
+        self.assertEqual({k: status[k] for k in self.FOLDER_CHECKS}, dict.fromkeys(self.FOLDER_CHECKS, "not_applicable"))
+        self.assertEqual(status["control_dispositions_recorded"], "failed")
+        self.assertFalse(result["allowed"])
+        (proc / "collaboration.md").write_text(diagram.replace(
+            "{disposition}", "    %% Disposition: Invoicing → leaf-by-decision — One skill\n"), encoding="utf-8")
+        refresh(proc)
+        self.assertTrue(evaluate_gate("hierarchy-management", {**self.ctx, "process": proc})["allowed"])
+
+    def test_s10_folder_checks_apply_once_a_control_is_decomposed(self):
+        from build_metadata import refresh
+        refresh(self.process)
+        result = evaluate_gate("hierarchy-management", {**self.ctx, "process": self.process})
+        status = {c["id"]: c["status"] for c in result["checks"]}
+        self.assertEqual(status["boundary_folders_created"], "passed")
+        self.assertNotEqual(status["boundary_files_complete"], "not_applicable")
 
 
 class ScopeAndConditionTests(GateTestCase):

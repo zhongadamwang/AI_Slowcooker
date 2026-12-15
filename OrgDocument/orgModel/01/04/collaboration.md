@@ -26,15 +26,17 @@
 ```mermaid
 sequenceDiagram
     %% Stereotypes: Developer=actor, Planning=actor | AIAssistant=boundary | TaskDerivation=control, EffortEstimation=control, ScheduleBuilding=control | RequirementsSet=entity, TaskBreakdown=entity, EffortEstimate=entity, ProjectSchedule=entity
-    %% Not decomposed: TaskDerivation, EffortEstimation, ScheduleBuilding (each is one skill; PRJ-10 DD-005)
     participant Developer@{ "type": "actor", "label": "Developer" }
     participant Planning@{ "type": "actor", "label": "Planning" }
 
     box Planning
         participant AIAssistant@{ "type": "boundary", "label": "AI Assistant" }
         participant TaskDerivation@{ "type": "control", "label": "Task Derivation" }
+        %% Disposition: TaskDerivation → leaf-by-decision — one skill; not decomposed further (PRJ-10 DD-005)
         participant EffortEstimation@{ "type": "control", "label": "Effort Estimation" }
+        %% Disposition: EffortEstimation → leaf-by-decision — one skill; not decomposed further (PRJ-10 DD-005)
         participant ScheduleBuilding@{ "type": "control", "label": "Schedule Building" }
+        %% Disposition: ScheduleBuilding → leaf-by-decision — one skill; not decomposed further (PRJ-10 DD-005)
         participant RequirementsSet@{ "type": "entity", "label": "Requirements Set" }
         participant TaskBreakdown@{ "type": "entity", "label": "Task Breakdown" }
         participant EffortEstimate@{ "type": "entity", "label": "Effort Estimate" }

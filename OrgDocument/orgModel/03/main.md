@@ -41,7 +41,13 @@ See [domain-model.md](domain-model.md) for the artifacts of the cycle.
 
 ## Sub-Processes
 
-None. The diagram has three control participants, each a single skill, so the model stays at one level (PRJ-10 R-020, DD-005).
+None of the 3 controls is decomposed: each is a single skill, modeled in 01/06 and 01/05/01 (PRJ-10 DD-005), recorded as `leaf-by-decision`.
+
+| Control | Sub-Process | Collaboration | Process Flow | Domain Model |
+|---|---|---|---|---|
+| `ModelUpdate` | leaf-by-decision — one skill, modeled in 01/06 and 01/05/01; not decomposed further (PRJ-10 DD-005) | | | |
+| `MetadataRefresh` | leaf-by-decision — one skill, modeled in 01/06 and 01/05/01; not decomposed further (PRJ-10 DD-005) | | | |
+| `MapBuild` | leaf-by-decision — one skill, modeled in 01/06 and 01/05/01; not decomposed further (PRJ-10 DD-005) | | | |
 
 ## Test Coverage
 See [test-case-list.md](test-case-list.md); the files are in [test-cases/](test-cases/main.md).

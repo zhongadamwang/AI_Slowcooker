@@ -60,14 +60,14 @@ classDiagram
 
 ## Entities
 
-| Class | What it is | Defined |
-|---|---|---|
-| ProjectRecord | A project's folder, plan, tracking and metadata (summary) | [model 01](../domain-model.md) |
-| TaskBreakdown | Tasks, estimates and schedule (summary) | [model 01](../domain-model.md) |
-| TaskFile | One task's file | here |
-| StatusReport | A status report | here |
-| GitHubIssue | An issue on GitHub | here |
-| SyncDirection | Which way a sync goes (kept from model 01) | here |
+| Class | What it is | Defined | Owner |
+|---|---|---|---|
+| ProjectRecord | A project's folder, plan, tracking and metadata (summary) | [model 01](../domain-model.md) | ProjectSetup |
+| TaskBreakdown | Tasks, estimates and schedule (summary) | [model 01](../domain-model.md) | PlanningTracking |
+| TaskFile | One task's file | here | PlanningTracking |
+| StatusReport | A status report | here | StatusReporting |
+| GitHubIssue | An issue on GitHub | here | GitHubIssue |
+| SyncDirection | Which way a sync goes (kept from model 01) | here | IssueSync |
 
 ## Relationships to Other Models
 

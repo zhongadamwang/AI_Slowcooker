@@ -4,7 +4,7 @@ description: Manage hierarchical process decomposition in EDPS collaboration dia
 license: MIT
 metadata:
   version: 2.0.0
-  last-updated: "2026-11-16"
+  last-updated: "2026-12-15"
 ---
 
 # Hierarchy Management
@@ -317,3 +317,5 @@ python3 .github/skills/edps-workflow-orchestrator/scripts/run_gate.py hierarchy-
     --project "OrgDocument/projects/[NN] - [Project Name]" \
     --process "OrgDocument/orgModel/[NN]"
 ```
+
+The gate needs every control decomposed or with a recorded disposition (HC-1). The sub-model folder, folder file and parent link checks apply only when the metadata's `hierarchy_statistics.decomposed_count` is above zero, so a process whose controls are all `leaf-by-decision`, `out-of-scope` or `planned` passes without a sub-model folder. Build the metadata first: without `hierarchy-metadata.json` those checks cannot be evaluated and the gate is incomplete.

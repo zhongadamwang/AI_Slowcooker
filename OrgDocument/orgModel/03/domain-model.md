@@ -48,13 +48,13 @@ classDiagram
 
 ## Entities
 
-| Class | What it is | Defined |
-|---|---|---|
-| ProjectAnalysis | A project's accepted changes | here |
-| OrgModel | The organization's models (summary) | [model 01](../01/domain-model.md) |
-| HierarchyMetadata | Per-process metadata (summary) | [01/05/01](../01/05/01/domain-model.md) |
-| HierarchyIndex | The tree's index | here |
-| OrgModelMapPage | The map page (summary) | [01/05/01](../01/05/01/domain-model.md) |
+| Class | What it is | Defined | Owner |
+|---|---|---|---|
+| ProjectAnalysis | A project's accepted changes | here | ProjectAnalysis |
+| OrgModel | The organization's models (summary) | [model 01](../01/domain-model.md) | ModelUpdate |
+| HierarchyMetadata | Per-process metadata (summary) | [01/05/01](../01/05/01/domain-model.md) | MetadataRefresh |
+| HierarchyIndex | The tree's index | here | MetadataRefresh |
+| OrgModelMapPage | The map page (summary) | [01/05/01](../01/05/01/domain-model.md) | MapBuild |
 
 ## Relationships to Other Models
 

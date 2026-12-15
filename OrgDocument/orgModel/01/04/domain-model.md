@@ -45,12 +45,12 @@ classDiagram
 
 ## Entities
 
-| Class | What it is | Defined |
-|---|---|---|
-| RequirementsSet | Requirements and goals (summary) | [model 01](../domain-model.md) |
-| TaskBreakdown | Tasks and dependencies (summary) | [model 01](../domain-model.md) |
-| EffortEstimate | Task and project estimates | here |
-| ProjectSchedule | Schedule, critical path and milestones | here |
+| Class | What it is | Defined | Owner |
+|---|---|---|---|
+| RequirementsSet | Requirements and goals (summary) | [model 01](../domain-model.md) | TaskDerivation |
+| TaskBreakdown | Tasks and dependencies (summary) | [model 01](../domain-model.md) | TaskDerivation |
+| EffortEstimate | Task and project estimates | here | EffortEstimation |
+| ProjectSchedule | Schedule, critical path and milestones | here | ScheduleBuilding |
 
 ## Relationships to Other Models
 

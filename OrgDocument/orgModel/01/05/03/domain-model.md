@@ -74,17 +74,23 @@ classDiagram
 
 ## Entities
 
-| Class | What it is | Defined |
-|---|---|---|
-| UIModel | A boundary's UI model | [model 02](../../../02/domain-model.md) |
-| UIModelEntry | One UI-facing concept | [model 02](../../../02/domain-model.md) |
-| ScreenInventory | The list of screens | [model 02](../../../02/domain-model.md) |
-| Screen | One page of the prototype | [model 02](../../../02/domain-model.md) |
-| LayoutSpec | A screen's layout with literal HTML and CSS | [model 02](../../../02/domain-model.md) |
-| InteractiveMockup | A screen's clickable page | [model 02](../../../02/domain-model.md) |
-| InteractionFlow | The navigation and dialog transitions | [model 02](../../../02/domain-model.md) |
-| DesignDocument | The consolidated design summary | [model 02](../../../02/domain-model.md) |
-| FeedbackItem | One piece of reviewer feedback | [model 02](../../../02/domain-model.md) |
+| Class | What it is | Defined | Owner |
+|---|---|---|---|
+| UIModel | A boundary's UI model | [model 02](../../../02/domain-model.md) | InventoryGeneration |
+| UIModelEntry | One UI-facing concept | [model 02](../../../02/domain-model.md) | InventoryGeneration |
+| ScreenInventory | The list of screens | [model 02](../../../02/domain-model.md) | InventoryGeneration |
+| Screen | One page of the prototype | [model 02](../../../02/domain-model.md) | ScreenInventory |
+| LayoutSpec | A screen's layout with literal HTML and CSS | [model 02](../../../02/domain-model.md) | LayoutGeneration |
+| InteractiveMockup | A screen's clickable page | [model 02](../../../02/domain-model.md) | MockupGeneration |
+| InteractionFlow | The navigation and dialog transitions | [model 02](../../../02/domain-model.md) | FlowGeneration |
+| DesignDocument | The consolidated design summary | [model 02](../../../02/domain-model.md) | DocumentAssembly |
+| FeedbackItem | One piece of reviewer feedback | [model 02](../../../02/domain-model.md) | FeedbackDiscussion |
+
+## Carry-Down Exclusions
+
+| Class | Reason |
+|---|---|
+| UIPrototype | Refined here into ScreenInventory, LayoutSpec, InteractiveMockup, InteractionFlow and DesignDocument |
 
 ## Relationships to Other Models
 

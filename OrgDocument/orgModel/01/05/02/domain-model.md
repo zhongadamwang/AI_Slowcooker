@@ -63,16 +63,16 @@ classDiagram
 
 ## Entities
 
-| Class | What it is | Defined |
-|---|---|---|
-| ModelFolder | A boundary's folder (summary) | [05/01](../01/domain-model.md) |
-| RequirementsSet | The project's requirements (summary) | [model 01](../../domain-model.md) |
-| UseCaseModel | A boundary's actors and use cases | here |
-| UseCaseScript | One use case's flows | here |
-| UIModel | A boundary's UI model (summary) | [model 02](../../../02/domain-model.md) (DD-001) |
-| UIModelEntry | One UI-facing concept (summary) | [model 02](../../../02/domain-model.md) |
-| Aggregation | Domain entities combined into one UI concept (summary) | [model 02](../../../02/domain-model.md) |
-| AlignmentReport | The alignment check's result | here |
+| Class | What it is | Defined | Owner |
+|---|---|---|---|
+| ModelFolder | A boundary's folder (summary) | [05/01](../01/domain-model.md) | UseCaseModeling |
+| RequirementsSet | The project's requirements (summary) | [model 01](../../domain-model.md) | UseCaseModeling |
+| UseCaseModel | A boundary's actors and use cases | here | UseCaseModeling |
+| UseCaseScript | One use case's flows | here | UseCaseModeling |
+| UIModel | A boundary's UI model (summary) | [model 02](../../../02/domain-model.md) (DD-001) | UIModeling |
+| UIModelEntry | One UI-facing concept (summary) | [model 02](../../../02/domain-model.md) | UIModeling |
+| Aggregation | Domain entities combined into one UI concept (summary) | [model 02](../../../02/domain-model.md) | UIModeling |
+| AlignmentReport | The alignment check's result | here | AlignmentValidation |
 
 ## Relationships to Other Models
 

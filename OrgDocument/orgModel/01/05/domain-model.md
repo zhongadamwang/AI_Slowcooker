@@ -50,14 +50,14 @@ classDiagram
 
 ## Entities
 
-| Class | What it is | Defined |
-|---|---|---|
-| RequirementsSet | The project's requirements (summary) | [model 01](../domain-model.md) |
-| DomainConcepts | The project's concepts (summary) | [model 01](../domain-model.md) |
-| OrgModel | The organization's models (summary) | [model 01](../domain-model.md) |
-| ModelFolder | A numbered model folder (summary) | [05/01](01/domain-model.md) |
-| UIModel | A boundary's UI model (summary) | [model 02](../../02/domain-model.md) (DD-001) |
-| UIPrototype | The project's prototype folder | here |
+| Class | What it is | Defined | Owner |
+|---|---|---|---|
+| RequirementsSet | The project's requirements (summary) | [model 01](../domain-model.md) | UseCaseUIModeling |
+| DomainConcepts | The project's concepts (summary) | [model 01](../domain-model.md) | ProcessModeling |
+| OrgModel | The organization's models (summary) | [model 01](../domain-model.md) | ProcessModeling |
+| ModelFolder | A numbered model folder (summary) | [05/01](01/domain-model.md) | ProcessModeling |
+| UIModel | A boundary's UI model (summary) | [model 02](../../02/domain-model.md) (DD-001) | UseCaseUIModeling |
+| UIPrototype | The project's prototype folder | here | UIPrototyping |
 
 ## Relationships to Other Models
 

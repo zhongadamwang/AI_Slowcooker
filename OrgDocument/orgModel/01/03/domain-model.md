@@ -46,13 +46,13 @@ classDiagram
 
 ## Entities
 
-| Class | What it is | Defined |
-|---|---|---|
-| RequirementsSet | Requirements and goals (summary) | [model 01](../domain-model.md) |
-| OrgModel | The organization's models (summary) | [model 01](../domain-model.md) |
-| DomainConcepts | Extracted concepts (summary) | [model 01](../domain-model.md) |
-| DomainAlignment | Matches and conflicts with the org model | here |
-| NewConceptProposal | Proposed missing concepts | here |
+| Class | What it is | Defined | Owner |
+|---|---|---|---|
+| RequirementsSet | Requirements and goals (summary) | [model 01](../domain-model.md) | ConceptExtraction |
+| OrgModel | The organization's models (summary) | [model 01](../domain-model.md) | EntityAlignment |
+| DomainConcepts | Extracted concepts (summary) | [model 01](../domain-model.md) | ConceptExtraction |
+| DomainAlignment | Matches and conflicts with the org model | here | EntityAlignment |
+| NewConceptProposal | Proposed missing concepts | here | ConceptProposal |
 
 ## Relationships to Other Models
 

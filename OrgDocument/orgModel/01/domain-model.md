@@ -110,16 +110,16 @@ classDiagram
 
 ## Entities
 
-| Class | What it is | Where it lives |
-|---|---|---|
-| AIAgentSkill | One skill: its `SKILL.md`, scripts, references and completion gate | `.github/skills/[name]/` |
-| ProjectRecord | One iteration project: folders, plan, task files, tracking, metadata | `OrgDocument/projects/[NN] - [Name]/` |
-| RequirementsSet | The project's requirements and goals | `artifacts/Analysis/requirements.*`, `goals.*` |
-| DomainConcepts | Extracted domain concepts and their alignment with the org model | `artifacts/Analysis/domain-concepts.*`, `domain-alignment.*` |
-| TaskBreakdown | Tasks, effort estimates, schedule and milestones | `artifacts/Analysis/task-breakdown.*` and the planning files |
-| OrgModel | The organization's process models | `OrgDocument/orgModel/` |
-| CheckReport | The result of a gate, test or model check | gate output, `integration-test-report.*`, validation reports |
-| SkillCategory | The stages of the skill catalogue | `.github/skills/README.md` |
+| Class | What it is | Where it lives | Owner |
+|---|---|---|---|
+| AIAgentSkill | One skill: its `SKILL.md`, scripts, references and completion gate | `.github/skills/[name]/` | OrchestrationMeta |
+| ProjectRecord | One iteration project: folders, plan, task files, tracking, metadata | `OrgDocument/projects/[NN] - [Name]/` | ProjectTracking |
+| RequirementsSet | The project's requirements and goals | `artifacts/Analysis/requirements.*`, `goals.*` | RequirementsProcessing |
+| DomainConcepts | Extracted domain concepts and their alignment with the org model | `artifacts/Analysis/domain-concepts.*`, `domain-alignment.*` | DomainAnalysis |
+| TaskBreakdown | Tasks, effort estimates, schedule and milestones | `artifacts/Analysis/task-breakdown.*` and the planning files | Planning |
+| OrgModel | The organization's process models | `OrgDocument/orgModel/` | DesignVisualization |
+| CheckReport | The result of a gate, test or model check | gate output, `integration-test-report.*`, validation reports | ComplianceValidation |
+| SkillCategory | The stages of the skill catalogue | `.github/skills/README.md` | AIAgentSkill |
 
 ## Business Rules
 

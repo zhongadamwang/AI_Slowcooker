@@ -57,7 +57,15 @@ See [domain-model.md](domain-model.md) for the artifacts this process works with
 
 ## Sub-Processes
 
-None. The diagram has five control participants, each a single skill, so none is decomposed (PRJ-10 DD-005).
+None of the 5 controls is decomposed: each is a single skill (PRJ-10 DD-005), recorded as `leaf-by-decision`.
+
+| Control | Sub-Process | Collaboration | Process Flow | Domain Model |
+|---|---|---|---|---|
+| `DiagramGeneration` | leaf-by-decision — one skill; not decomposed further (PRJ-10 DD-005) | | | |
+| `HierarchyManagement` | leaf-by-decision — one skill; not decomposed further (PRJ-10 DD-005) | | | |
+| `DocumentationAutomation` | leaf-by-decision — one skill; not decomposed further (PRJ-10 DD-005) | | | |
+| `MigrationTools` | leaf-by-decision — one skill; not decomposed further (PRJ-10 DD-005) | | | |
+| `OrgModelMapBuild` | leaf-by-decision — one skill; not decomposed further (PRJ-10 DD-005) | | | |
 
 ## Test Coverage
 See [test-case-list.md](test-case-list.md); the files are in [test-cases/](test-cases/main.md).

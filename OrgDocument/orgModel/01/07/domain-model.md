@@ -68,16 +68,16 @@ classDiagram
 
 ## Entities
 
-| Class | What it is | Defined |
-|---|---|---|
-| OrgModel | The organization's models (summary) | [model 01](../domain-model.md) |
-| AIAgentSkill | One skill (summary) | [model 01](../domain-model.md) |
-| CheckReport | Any check result (summary) | [model 01](../domain-model.md) |
-| HierarchyValidationReport | Hierarchy check results | here |
-| ComplianceReport | EDPS compliance score and failures | here |
-| IntegrationTestReport | Suite results | here |
-| ValidationGroup | HV, HX, HN (kept from model 01) | here |
-| ComplianceGroup | Groups A, B, C (kept from model 01) | here |
+| Class | What it is | Defined | Owner |
+|---|---|---|---|
+| OrgModel | The organization's models (summary) | [model 01](../domain-model.md) | HierarchyValidationCheck |
+| AIAgentSkill | One skill (summary) | [model 01](../domain-model.md) | SuiteTesting |
+| CheckReport | Any check result (summary) | [model 01](../domain-model.md) | ComplianceCheck |
+| HierarchyValidationReport | Hierarchy check results | here | HierarchyValidationCheck |
+| ComplianceReport | EDPS compliance score and failures | here | ComplianceCheck |
+| IntegrationTestReport | Suite results | here | SuiteTesting |
+| ValidationGroup | HV, HX, HN (kept from model 01) | here | HierarchyValidationReport |
+| ComplianceGroup | Groups A, B, C (kept from model 01) | here | ComplianceReport |
 
 ## Relationships to Other Models
 

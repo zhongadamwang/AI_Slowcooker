@@ -28,15 +28,17 @@
 ```mermaid
 sequenceDiagram
     %% Stereotypes: Developer=actor, UseCaseUIModeling=actor | AIAssistant=boundary | UseCaseModeling=control, UIModeling=control, AlignmentValidation=control | ModelFolder=entity, RequirementsSet=entity, UseCaseModel=entity, UseCaseScript=entity, UIModel=entity, AlignmentReport=entity
-    %% Not decomposed: UseCaseModeling, UIModeling, AlignmentValidation (each is one skill; PRJ-10 DD-005)
     participant Developer@{ "type": "actor", "label": "Developer" }
     participant UseCaseUIModeling@{ "type": "actor", "label": "Use-Case and UI Models" }
 
     box Use-Case and UI Modeling
         participant AIAssistant@{ "type": "boundary", "label": "AI Assistant" }
         participant UseCaseModeling@{ "type": "control", "label": "Use-Case Modeling" }
+        %% Disposition: UseCaseModeling → leaf-by-decision — one skill; not decomposed further (PRJ-10 DD-005)
         participant UIModeling@{ "type": "control", "label": "UI Modeling" }
+        %% Disposition: UIModeling → leaf-by-decision — one skill; not decomposed further (PRJ-10 DD-005)
         participant AlignmentValidation@{ "type": "control", "label": "Alignment Validation" }
+        %% Disposition: AlignmentValidation → leaf-by-decision — one skill; not decomposed further (PRJ-10 DD-005)
         participant ModelFolder@{ "type": "entity", "label": "Model Folder" }
         participant RequirementsSet@{ "type": "entity", "label": "Requirements Set" }
         participant UseCaseModel@{ "type": "entity", "label": "Use-Case Model" }

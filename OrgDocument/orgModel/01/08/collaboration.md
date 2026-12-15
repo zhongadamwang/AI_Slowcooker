@@ -26,15 +26,17 @@
 ```mermaid
 sequenceDiagram
     %% Stereotypes: Developer=actor, OrchestrationMeta=actor | AIAssistant=boundary | SkillNavigation=control, WorkflowOrchestration=control, SkillCreation=control | SkillRegistry=entity, ProjectRecord=entity, ProjectState=entity, AIAgentSkill=entity
-    %% Not decomposed: SkillNavigation, WorkflowOrchestration, SkillCreation (each is one skill; PRJ-10 DD-005)
     participant Developer@{ "type": "actor", "label": "Developer" }
     participant OrchestrationMeta@{ "type": "actor", "label": "Orchestration and Meta" }
 
     box Orchestration and Meta
         participant AIAssistant@{ "type": "boundary", "label": "AI Assistant" }
         participant SkillNavigation@{ "type": "control", "label": "Skill Navigation" }
+        %% Disposition: SkillNavigation → leaf-by-decision — one skill; not decomposed further (PRJ-10 DD-005)
         participant WorkflowOrchestration@{ "type": "control", "label": "Workflow Orchestration" }
+        %% Disposition: WorkflowOrchestration → leaf-by-decision — one skill; not decomposed further (PRJ-10 DD-005)
         participant SkillCreation@{ "type": "control", "label": "Skill Creation" }
+        %% Disposition: SkillCreation → leaf-by-decision — one skill; not decomposed further (PRJ-10 DD-005)
         participant SkillRegistry@{ "type": "entity", "label": "Skill Registry" }
         participant ProjectRecord@{ "type": "entity", "label": "Project Record" }
         participant ProjectState@{ "type": "entity", "label": "Project State" }

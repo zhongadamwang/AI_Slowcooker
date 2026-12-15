@@ -33,7 +33,6 @@
 ```mermaid
 sequenceDiagram
     %% Stereotypes: Developer=actor, ProjectOwner=actor, UIPrototyping=actor | AIAssistant=boundary | InventoryGeneration=control, LayoutGeneration=control, MockupGeneration=control, FlowGeneration=control, DocumentAssembly=control, FeedbackDiscussion=control | UIModel=entity, ScreenInventory=entity, LayoutSpec=entity, InteractiveMockup=entity, InteractionFlow=entity, DesignDocument=entity, FeedbackItem=entity
-    %% Not decomposed: InventoryGeneration, LayoutGeneration, MockupGeneration, FlowGeneration, DocumentAssembly, FeedbackDiscussion (each is one skill; PRJ-10 DD-005)
     participant Developer@{ "type": "actor", "label": "Developer" }
     participant ProjectOwner@{ "type": "actor", "label": "Project Owner" }
     participant UIPrototyping@{ "type": "actor", "label": "UI Prototyping" }
@@ -41,11 +40,17 @@ sequenceDiagram
     box UI Prototyping
         participant AIAssistant@{ "type": "boundary", "label": "AI Assistant" }
         participant InventoryGeneration@{ "type": "control", "label": "Inventory Generation" }
+        %% Disposition: InventoryGeneration → leaf-by-decision — one skill; not decomposed further (PRJ-10 DD-005)
         participant LayoutGeneration@{ "type": "control", "label": "Layout Generation" }
+        %% Disposition: LayoutGeneration → leaf-by-decision — one skill; not decomposed further (PRJ-10 DD-005)
         participant MockupGeneration@{ "type": "control", "label": "Mockup Generation" }
+        %% Disposition: MockupGeneration → leaf-by-decision — one skill; not decomposed further (PRJ-10 DD-005)
         participant FlowGeneration@{ "type": "control", "label": "Flow Generation" }
+        %% Disposition: FlowGeneration → leaf-by-decision — one skill; not decomposed further (PRJ-10 DD-005)
         participant DocumentAssembly@{ "type": "control", "label": "Document Assembly" }
+        %% Disposition: DocumentAssembly → leaf-by-decision — one skill; not decomposed further (PRJ-10 DD-005)
         participant FeedbackDiscussion@{ "type": "control", "label": "Feedback Discussion" }
+        %% Disposition: FeedbackDiscussion → leaf-by-decision — one skill; not decomposed further (PRJ-10 DD-005)
         participant UIModel@{ "type": "entity", "label": "UI Model" }
         participant ScreenInventory@{ "type": "entity", "label": "Screen Inventory" }
         participant LayoutSpec@{ "type": "entity", "label": "Layout Spec" }

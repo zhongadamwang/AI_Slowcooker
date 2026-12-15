@@ -31,7 +31,6 @@
 ```mermaid
 sequenceDiagram
     %% Stereotypes: Developer=actor, ProjectOwner=actor, ProjectTracking=actor | AIAssistant=boundary, GitHubAPI=boundary | ProjectSetup=control, PlanningTracking=control, StatusReporting=control, IssueCreateUpdate=control, IssueSync=control | ProjectRecord=entity, TaskBreakdown=entity, TaskFile=entity, StatusReport=entity, GitHubIssue=entity
-    %% Not decomposed: ProjectSetup, PlanningTracking, StatusReporting, IssueCreateUpdate, IssueSync (each is one skill; PRJ-10 DD-005)
     participant Developer@{ "type": "actor", "label": "Developer" }
     participant ProjectOwner@{ "type": "actor", "label": "Project Owner" }
     participant ProjectTracking@{ "type": "actor", "label": "Project Initialization and Tracking" }
@@ -39,10 +38,15 @@ sequenceDiagram
     box Project Initialization and Tracking
         participant AIAssistant@{ "type": "boundary", "label": "AI Assistant" }
         participant ProjectSetup@{ "type": "control", "label": "Project Setup" }
+        %% Disposition: ProjectSetup → leaf-by-decision — one skill; not decomposed further (PRJ-10 DD-005)
         participant PlanningTracking@{ "type": "control", "label": "Planning and Tracking" }
+        %% Disposition: PlanningTracking → leaf-by-decision — one skill; not decomposed further (PRJ-10 DD-005)
         participant StatusReporting@{ "type": "control", "label": "Status Reporting" }
+        %% Disposition: StatusReporting → leaf-by-decision — one skill; not decomposed further (PRJ-10 DD-005)
         participant IssueCreateUpdate@{ "type": "control", "label": "Issue Create and Update" }
+        %% Disposition: IssueCreateUpdate → leaf-by-decision — one skill; not decomposed further (PRJ-10 DD-005)
         participant IssueSync@{ "type": "control", "label": "Issue Sync" }
+        %% Disposition: IssueSync → leaf-by-decision — one skill; not decomposed further (PRJ-10 DD-005)
         participant ProjectRecord@{ "type": "entity", "label": "Project Record" }
         participant TaskBreakdown@{ "type": "entity", "label": "Task Breakdown" }
         participant TaskFile@{ "type": "entity", "label": "Task File" }

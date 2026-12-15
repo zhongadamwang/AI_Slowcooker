@@ -49,13 +49,13 @@ classDiagram
 
 ## Entities
 
-| Class | What it is | Defined |
-|---|---|---|
-| SkillRegistry | The skill catalogue | here |
-| ProjectRecord | A project (summary) | [model 01](../domain-model.md) |
-| ProjectState | A workflow's saved progress | here |
-| AIAgentSkill | One skill (summary) | [model 01](../domain-model.md) |
-| WorkflowArchetype | Standard, rapid or compliance workflow | here |
+| Class | What it is | Defined | Owner |
+|---|---|---|---|
+| SkillRegistry | The skill catalogue | here | SkillCreation |
+| ProjectRecord | A project (summary) | [model 01](../domain-model.md) | SkillNavigation |
+| ProjectState | A workflow's saved progress | here | WorkflowOrchestration |
+| AIAgentSkill | One skill (summary) | [model 01](../domain-model.md) | SkillCreation |
+| WorkflowArchetype | Standard, rapid or compliance workflow | here | WorkflowOrchestration |
 
 ## Relationships to Other Models
 
