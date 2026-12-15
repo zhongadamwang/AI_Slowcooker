@@ -43,6 +43,21 @@ The section's exact text is part of the `main.md` stub in [references/stub-files
 
 This section is additive to the existing stub specification below — it does not replace or change any other stub content, and it is **not** gated behind the `[TO BE GENERATED - invoke documentation-automation]` Content Guard marker, since `boundary_type` confirmation is a decision for the user/developer, not generated content `documentation-automation` can produce from the collaboration diagram.
 
+## Every Control Needs a Disposition
+
+Each `control` participant in every `collaboration.md` has exactly one **disposition**:
+
+| Disposition | Meaning | How it is recorded |
+|---|---|---|
+| `decomposed` | It has a sub-model | Its sub-model folder and `%% Decomposition: <Id> → [NN]/collaboration.md` |
+| `planned` | It will get a sub-model | `%% Disposition: <Id> → planned — <rationale>` |
+| `leaf-by-decision` | It stays a leaf, by choice | `%% Disposition: <Id> → leaf-by-decision — <rationale>` |
+| `out-of-scope` | It is outside what this model covers | `%% Disposition: <Id> → out-of-scope — <rationale>` |
+
+The comment goes on the line after the control's declaration, next to any `%% Decomposition:` comments. `build_metadata.py` reads it into `hierarchy-metadata.json` (schema 1.4); a control with neither a sub-model nor a comment is "not recorded" and fails `hierarchy-validation`'s HC-1 and the S10 gate.
+
+**Full decomposition is not the target.** A control may stay `leaf-by-decision` at any level. A control can stand for an organization or a system, which is decomposed only to the level that is useful: an ERP system, for example, only to its general functions. Record the decision and its reason rather than decomposing for completeness. Examples are in [references/decomposition-patterns.md](references/decomposition-patterns.md#recording-dispositions); for a model with none recorded yet, the [Backfill Operation](#backfill-operation---op-backfill) proposes them.
+
 ## Workflow
 
 ### 1. Validate Decomposition Eligibility
@@ -108,14 +123,15 @@ After all files are written, **append** a log entry to `folder-creation.log` in 
 
 Add a **Sub-Processes** section (or entry) to:
 
-1. Parent `main.md` — add a link to the new sub-folder's `main.md` (including process and domain-model links):
+1. Parent `main.md` — add a link to the new sub-folder's `main.md` (including process and domain-model links), and change the control's row from its disposition to the link. The table lists every control in the diagram ([references/navigation.md](references/navigation.md#7a-parent--child-links-fr-t72)):
 
 ```markdown
 ## Sub-Processes
 
-| Sub-Process | Collaboration | Process Flow | Domain Model |
-|-------------|--------------|--------------|-------------|
-| [[NN] - [Participant Label] Boundary]([NN]/main.md) | [diagram]([NN]/collaboration.md) | [flow]([NN]/process.md) | [model]([NN]/domain-model.md) |
+| Control | Sub-Process | Collaboration | Process Flow | Domain Model |
+|---------|-------------|--------------|--------------|-------------|
+| `[ParticipantId]` | [[NN] - [Participant Label] Boundary]([NN]/main.md) | [diagram]([NN]/collaboration.md) | [flow]([NN]/process.md) | [model]([NN]/domain-model.md) |
+| `[OtherControl]` | planned — [rationale] | | | |
 ```
 
 2. Parent `collaboration.md` — add a `decomposition` comment after the participant declaration. It is **required**: it is how the scripts know which participant a numbered folder decomposes (the folder name no longer says).
@@ -135,14 +151,27 @@ Key fields to set/update:
 - Update `hierarchy_statistics` (depth, breadth, leaf count, boundary count)
 - Run **Process Level Tracking and Scale Management** analysis on the newly created `collaboration.md` and populate `complexity_metrics` for all control-type nodes in the new diagram; recompute `hierarchy_statistics.scale_management`
 
+### 6a. Ask About Sibling Controls
+
+Do not finish silently. List every other control in the parent diagram that has no disposition (no sub-model and no `%% Disposition:` comment), for example:
+
+```
+Decomposed OrderService → 02/. Other controls in collaboration.md with no disposition:
+  - CartService ("Cart Service")
+  - PaymentService ("Payment Service")
+For each: decompose now, planned, leaf-by-decision or out-of-scope? (and why)
+```
+
+Ask the user to choose one for each, write the `%% Disposition:` comments they give, update the parent `main.md`'s `## Sub-Processes` table (Step 7a), and run `build_metadata.py`. If the user defers a choice, say that the control fails HC-1 until it has one.
+
 ### 7. Cross-Reference Navigation Maintenance
 
 After writing the files and updating the parent, make a pass over the navigation links:
 
-- **7a. Parent to child**: the parent `main.md` has one `## Sub-Processes` table row per sub-folder, sorted by number, with relative paths and the link text `[NN] - [Name]`.
+- **7a. Parent to child**: the parent `main.md`'s `## Sub-Processes` table lists every control in its diagram: one row per sub-folder, sorted by number, with relative paths and the link text `[NN] - [Name]`, then one row per other control with its disposition and rationale (or "not recorded").
 - **7b. Child to parent**: each child `main.md` has a resolving **Parent Process** link, a breadcrumb matching its real folder depth, and the correct level number.
 - **7c. Link integrity**: every link in `## Navigation` and `## Sub-Processes` across the tree resolves; report broken links and offer to repair those caused by a rename or move, logging each repair in `folder-creation.log`.
-- **7d. After a rollback**: the parent's table row for the removed sub-process is gone.
+- **7d. After a rollback**: the parent's link row for the removed sub-process is replaced by a disposition row for its control.
 
 The full procedures, the breadcrumb construction rules, rebuilding navigation for an existing tree, the root-level `hierarchy-index.md`, and the hierarchy tree visualization are in [references/navigation.md](references/navigation.md).
 
@@ -153,7 +182,7 @@ When the user requests a rollback of a decomposition:
 1. Remove the sub-folder and its contents (`collaboration.md`, `main.md`, `process.md`, `domain-model.md`, `hierarchy-metadata.json`) (ask for confirmation first)
 2. Revert parent participant's `status` in `hierarchy-metadata.json` to `"available"`
 3. Remove the `%% Decomposition:` comment from parent `collaboration.md`
-4. Remove the sub-process navigation link row from parent `main.md`'s Sub-Processes table
+4. Replace the sub-process link row in parent `main.md`'s Sub-Processes table with a disposition row, and ask the user for the control's disposition (it now has none; see Step 6a)
 5. Remove the node from `hierarchy-metadata.json`
 6. Append a `REMOVED` entry to `folder-creation.log`:
    ```
@@ -165,7 +194,7 @@ When the user requests a rollback of a decomposition:
 
 ## Process Level Tracking and Scale Management
 
-After every decomposition, and on request, measure each diagram's complexity (participant, message, and control counts against configurable thresholds), raise warnings for diagrams that have grown too large, identify which control participants are decomposition candidates, and keep `hierarchy_statistics` (depth, breadth, leaf and boundary counts) current in `hierarchy-metadata.json`.
+After every decomposition, and on request, measure each diagram's complexity (participant, message, and control counts against configurable thresholds), raise warnings for diagrams that have grown too large, identify which control participants are decomposition candidates (every undecided control at Level 0 and Level 1; from Level 2 down, those with enough messages), and keep `hierarchy_statistics` (depth, breadth, leaf and boundary counts) current in `hierarchy-metadata.json`.
 
 Thresholds, the metric calculations, warning levels, the candidate-identification rules, and the statistics report are in [references/scale-management.md](references/scale-management.md).
 

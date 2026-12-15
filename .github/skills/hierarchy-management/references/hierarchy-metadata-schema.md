@@ -71,7 +71,7 @@ The model that a participant node appears in is the decomposed node whose `child
 > **`complexity_thresholds`** (optional, defaults applied when absent):  
 > - `level_0_max_interactions` — interaction count above which a Level 0 diagram triggers a complexity warning (default: 7)  
 > - `level_n_max_interactions` — interaction count above which a Level N (N ≥ 1) diagram triggers a complexity warning (default: 12)  
-> - `decomposition_candidate_min_interactions` — minimum interactions for a control-type participant to be flagged as a decomposition candidate (default: 5)
+> - `decomposition_candidate_min_interactions` — minimum interactions for a control-type participant at Level 2 or deeper to be flagged as a decomposition candidate (default: 5); every undecided control at Level 0 and 1 is a candidate
 
 ---
 
@@ -101,7 +101,7 @@ Each key in `nodes` is the participant's identifier (PascalCase slug). Each valu
     "participant_count": "number — total participants in this node's source_diagram",
     "nesting_depth": "number — number of nested box levels in this node's source_diagram",
     "complexity_warning": "none | advisory | critical",
-    "decomposition_candidates": ["array of participant ids that exceed decomposition_candidate_min_interactions threshold"]
+    "decomposition_candidates": ["array of child control ids with no decision yet (status available): all of them at Level 0 and 1, and from Level 2 down those with at least decomposition_candidate_min_interactions messages"]
   }
 }
 ```
@@ -229,7 +229,7 @@ Rules:
     "scale_management": {
       "critical_warnings": ["array of node ids with complexity_warning='critical'"],
       "advisory_warnings": ["array of node ids with complexity_warning='advisory'"],
-      "decomposition_candidates": ["array of node ids flagged across all levels"],
+      "decomposition_candidates": ["array of node ids flagged across all levels, including Level 0 controls of the root diagram"],
       "total_interactions_by_level": {
         "0": "number",
         "1": "number"

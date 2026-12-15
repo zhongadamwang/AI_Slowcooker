@@ -7,7 +7,7 @@
     "level": 0
   },
   "generated_at": "2026-12-14T05:37:27Z",
-  "last_updated": "2026-12-14T05:37:27Z",
+  "last_updated": "2026-12-15T11:49:24Z",
   "complexity_thresholds": {
     "level_0_max_interactions": 7,
     "level_n_max_interactions": 12,
@@ -207,7 +207,11 @@
     "scale_management": {
       "critical_warnings": [],
       "advisory_warnings": [],
-      "decomposition_candidates": [],
+      "decomposition_candidates": [
+        "ModelUpdate",
+        "MetadataRefresh",
+        "MapBuild"
+      ],
       "total_interactions_by_level": {
         "0": 14
       }

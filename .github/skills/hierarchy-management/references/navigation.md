@@ -28,17 +28,23 @@ Verify and update the **Sub-Processes** section in the parent's `main.md`:
 
 1. Read the parent's `main.md`.
 2. Locate (or create) the `## Sub-Processes` section.
-3. Ensure a table row exists for every sub-folder under the parent that contains a `main.md`:
+3. Ensure the table lists **every control in the parent's `collaboration.md`**: a row with links for each decomposed control (every sub-folder under the parent that contains a `main.md`), and a row with the disposition and rationale for each other control:
 
 ```markdown
 ## Sub-Processes
 
-| Sub-Process | Collaboration | Process Flow | Domain Model |
-|-------------|--------------|--------------|-------------|
-| [[NN] - [Child Name]]([NN]/main.md) | [diagram]([NN]/collaboration.md) | [flow]([NN]/process.md) | [model]([NN]/domain-model.md) |
+| Control | Sub-Process | Collaboration | Process Flow | Domain Model |
+|---------|-------------|--------------|--------------|-------------|
+| `[ParticipantId]` | [[NN] - [Child Name]]([NN]/main.md) | [diagram]([NN]/collaboration.md) | [flow]([NN]/process.md) | [model]([NN]/domain-model.md) |
+| `[OtherControl]` | planned — [rationale] | | | |
+| `[LeafControl]` | leaf-by-decision — [rationale] | | | |
+| `[UndecidedControl]` | not recorded | | | |
 ```
 
 Rules:
+- Decomposed controls come first, sorted by folder number; the other controls follow in diagram order.
+- A control's disposition and rationale are copied from its `%% Disposition:` comment; "not recorded" means it has none yet (it fails `hierarchy-validation` HC-1).
+- When a control is decomposed, replace its disposition row with the link row; when a decomposition is rolled back, the link row goes back to a disposition row.
 - Use **relative paths** (e.g., `01/main.md`), never absolute paths.
 - The link text is `[NN] - [Child Name]`, the child's own `main.md` heading, so readers see the name even though the folder is a number.
 - Add one row per sub-process sorted by number.
@@ -83,8 +89,8 @@ When fixing a broken link caused by a **rename**:
 
 When rolling back a decomposition (see §Decomposition Rollback), also:
 
-1. Remove the sub-process row from the parent's `## Sub-Processes` table.
-2. Remove the breadcrumb reference and Navigation section from the (now deleted) child's `main.md` — this is handled implicitly by folder deletion, but confirm the parent `## Sub-Processes` table row is gone and the parent `## Navigation` breadcrumb is unchanged.
+1. Replace the sub-process link row in the parent's `## Sub-Processes` table with a disposition row for its control (`not recorded` until the user chooses one).
+2. Remove the breadcrumb reference and Navigation section from the (now deleted) child's `main.md` — this is handled implicitly by folder deletion, but confirm the parent `## Sub-Processes` table has no link to the removed folder and the parent `## Navigation` breadcrumb is unchanged.
 
 ## Rebuilding Navigation Independently of a Decomposition
 

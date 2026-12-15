@@ -8,7 +8,7 @@ Analyse a collaboration diagram at any hierarchy level to calculate complexity m
 |---------|---------|-------------|
 | `level_0_max_interactions` | 7 | Maximum interactions before Level 0 diagram is flagged |
 | `level_n_max_interactions` | 12 | Maximum interactions before Level N (N ≥ 1) diagram is flagged |
-| `decomposition_candidate_min_interactions` | 5 | Minimum interactions for a control-type participant to be listed as a candidate |
+| `decomposition_candidate_min_interactions` | 5 | Minimum interactions for a control-type participant at Level 2 or deeper to be listed as a candidate. Not applied at Level 0 and Level 1 |
 | Advisory trigger | 80 % of max | Interaction count ≥ 80 % of threshold triggers an advisory warning |
 
 Thresholds can be overridden per hierarchy by setting `complexity_thresholds` in `hierarchy-metadata.json` (see [references/hierarchy-metadata-schema.md](hierarchy-metadata-schema.md)).
@@ -53,9 +53,14 @@ For a given `collaboration.md`, count:
 
 After calculating `interaction_count` per participant:
 
-1. For each control-type participant in the diagram, count the number of message arrows **involving** that participant (as sender or receiver).
-2. If a participant's involvement count ≥ `decomposition_candidate_min_interactions`, add it to `decomposition_candidates`.
-3. Sort candidates by involvement count descending.
+Only controls with no decision yet are candidates: status `available`, that is no sub-model and a disposition of `planned` or not recorded. A `leaf-by-decision` or `out-of-scope` control is never a candidate.
+
+1. For each such control-type participant in the diagram, count the number of message arrows **involving** that participant (as sender or receiver).
+2. At **Level 0 and Level 1**, add every such control to `decomposition_candidates`, whatever its count: at the top of a hierarchy, a control with few messages can still hide a whole process.
+3. From **Level 2 down**, add it only if its involvement count ≥ `decomposition_candidate_min_interactions`.
+4. Sort candidates by involvement count descending.
+
+Being a candidate is a prompt for a decision, not a requirement to decompose: each candidate needs a disposition (see SKILL.md, Every Control Needs a Disposition), and `leaf-by-decision` is a valid answer.
 
 **Candidate report format:**
 

@@ -294,6 +294,43 @@ CHILD_DOMAIN = """# Child Domain Model
 """
 
 
+class CandidateTest(unittest.TestCase):
+    """Every undecided control at Level 0 and 1 is a candidate; the message threshold applies from Level 2 down."""
+
+    def test_level_0_and_1_controls_are_candidates_whatever_their_messages(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            proc = make_process(tmp)
+            doc, _ = build(proc)
+            # Payments (Level 1) has 1 message, below the threshold of 5; Calc (Level 2) has 2
+            self.assertEqual(doc["nodes"]["Orders"]["complexity_metrics"]["decomposition_candidates"], ["Payments"])
+            self.assertEqual(doc["nodes"]["Pricing"]["complexity_metrics"]["decomposition_candidates"], [])
+            self.assertEqual(doc["hierarchy_statistics"]["scale_management"]["decomposition_candidates"], ["Payments"])
+
+    def test_threshold_applies_from_level_2(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            proc = make_process(tmp)
+            doc, _ = build(proc, {"complexity_thresholds": {"decomposition_candidate_min_interactions": 2}})
+            self.assertEqual(doc["nodes"]["Pricing"]["complexity_metrics"]["decomposition_candidates"], ["Calc"])
+
+    def test_root_level_controls_are_candidates(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            proc = Path(tmp) / "01"
+            proc.mkdir()
+            (proc / "main.md").write_text("# 01 - Order Process\n", encoding="utf-8")
+            (proc / "collaboration.md").write_text(ROOT_DIAGRAM.replace("    %% Decomposition: Orders → 01/collaboration.md\n", ""),
+                                                   encoding="utf-8")
+            doc, _ = build(proc)
+            self.assertEqual(doc["hierarchy_statistics"]["scale_management"]["decomposition_candidates"], ["Orders"])
+
+    def test_leaf_by_decision_is_not_a_candidate(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            proc = make_process(tmp)
+            (proc / "01" / "collaboration.md").write_text(CHILD_DIAGRAM.replace(
+                "    Web->>OrderApi", "    %% Disposition: Payments → leaf-by-decision — Bank\n    Web->>OrderApi"), encoding="utf-8")
+            doc, _ = build(proc)
+            self.assertEqual(doc["hierarchy_statistics"]["scale_management"]["decomposition_candidates"], [])
+
+
 class DispositionTest(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()

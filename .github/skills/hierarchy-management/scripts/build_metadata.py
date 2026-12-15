@@ -465,6 +465,12 @@ def build(process_dir, existing=None, drift=None):
     thresholds = dict(DEFAULT_THRESHOLDS)
     thresholds.update({k: v for k, v in existing.get("complexity_thresholds", {}).items() if k in DEFAULT_THRESHOLDS})
     counts = {k: n.pop("_interactions") for k, n in nodes.items()}
+
+    def candidate(key):
+        """An undecided control: every one at Level 0 and 1, and from Level 2 down only with enough messages."""
+        n = nodes[key]
+        return n["type"] == "control" and n["status"] == "available" and \
+            (n["level"] <= 1 or counts[key] >= thresholds["decomposition_candidate_min_interactions"])
     for key, node in nodes.items():
         participants, nesting = node.pop("_participants"), node.pop("_nesting")
         if node["type"] != "control":
@@ -475,15 +481,14 @@ def build(process_dir, existing=None, drift=None):
         node["complexity_metrics"] = {
             "interaction_count": interactions, "participant_count": participants, "nesting_depth": nesting,
             "complexity_warning": warning,
-            "decomposition_candidates": [c for c in node["children"]
-                                         if nodes[c]["type"] == "control" and nodes[c]["status"] == "available"
-                                         and counts[c] >= thresholds["decomposition_candidate_min_interactions"]],
+            "decomposition_candidates": [c for c in node["children"] if candidate(c)],
         }
-    doc = assemble(process_dir, existing, nodes, box_map, level_messages, thresholds, class_map)
+    root_candidates = [k for k, n in nodes.items() if n["parent_id"] is None and candidate(k)]
+    doc = assemble(process_dir, existing, nodes, box_map, level_messages, thresholds, class_map, root_candidates)
     return doc, list(dict.fromkeys(warnings))
 
 
-def assemble(process_dir, existing, nodes, box_map, level_messages, thresholds, class_map=None):
+def assemble(process_dir, existing, nodes, box_map, level_messages, thresholds, class_map=None, root_candidates=()):
     values = list(nodes.values())
     by_level = {}
     for n in values:
@@ -502,7 +507,8 @@ def assemble(process_dir, existing, nodes, box_map, level_messages, thresholds, 
         "scale_management": {
             "critical_warnings": [n["id"] for n in values if (n["complexity_metrics"] or {}).get("complexity_warning") == "critical"],
             "advisory_warnings": [n["id"] for n in values if (n["complexity_metrics"] or {}).get("complexity_warning") == "advisory"],
-            "decomposition_candidates": [c for n in values for c in (n["complexity_metrics"] or {}).get("decomposition_candidates", [])],
+            "decomposition_candidates": list(root_candidates) +
+                [c for n in values for c in (n["complexity_metrics"] or {}).get("decomposition_candidates", [])],
             "total_interactions_by_level": {str(k): v for k, v in sorted(level_messages.items())},
         },
     }

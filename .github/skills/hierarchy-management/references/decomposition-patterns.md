@@ -6,7 +6,8 @@
 3. [Pattern B: Engine / Processor Decomposition](#pattern-b-engine--processor-decomposition)
 4. [Pattern C: Multi-Boundary Decomposition](#pattern-c-multi-boundary-decomposition)
 5. [Level-by-Level Worked Examples](#level-by-level-worked-examples)
-6. [Naming Conventions](#naming-conventions)
+6. [Recording Dispositions](#recording-dispositions)
+7. [Naming Conventions](#naming-conventions)
 
 ---
 
@@ -211,6 +212,45 @@ sequenceDiagram
 ```
 
 ---
+
+## Recording Dispositions
+
+Every control has one disposition: `decomposed`, `planned`, `leaf-by-decision` or `out-of-scope` (SKILL.md, Every Control Needs a Disposition). Decomposed controls are recorded by their `%% Decomposition:` comment and folder; the others by a `%% Disposition:` comment on the line after their declaration. The rationale after the dash is required.
+
+The Level 0 → Level 1 example above, after `Order` is decomposed and the user has answered Step 6a for the other control:
+
+```mermaid
+sequenceDiagram
+    %% Stereotypes: Customer=actor | Web=boundary, Cart=control, Order=control, CustomerDB=entity
+    participant Customer as "Customer"
+
+    box "E-commerce Platform Boundary"
+        participant Web as "Web Frontend"
+        participant Cart as "Shopping Cart Service"
+        %% Disposition: Cart → leaf-by-decision — A cart only holds items; its rules fit in one diagram
+        participant Order as "Order Management Service"
+        %% Decomposition: Order → 01/collaboration.md
+        participant CustomerDB as "Customer Database"
+    end
+```
+
+Other forms:
+
+```
+%% Disposition: Payments → planned — Card and invoice payment flows come in release 2
+%% Disposition: ERPSystem → leaf-by-decision — We model the ERP only to its general functions
+%% Disposition: TaxAuthority → out-of-scope — Filing is done by the external accountant
+```
+
+Choosing:
+
+| Choose | When |
+|---|---|
+| `planned` | The control hides a process the model needs, and someone will model it |
+| `leaf-by-decision` | One diagram says enough. Typical for a control standing for a system or organization (an ERP, a supplier) that is modelled only to the level that is useful |
+| `out-of-scope` | The control's internals belong to another team, process or model |
+
+Full decomposition is not the target: a tree where most controls are `leaf-by-decision` is complete once each has its reason.
 
 ## Naming Conventions
 

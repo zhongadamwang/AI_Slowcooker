@@ -7,7 +7,7 @@
     "level": 0
   },
   "generated_at": "2026-12-14T04:50:37Z",
-  "last_updated": "2026-12-14T05:43:11Z",
+  "last_updated": "2026-12-15T11:49:24Z",
   "complexity_thresholds": {
     "level_0_max_interactions": 7,
     "level_n_max_interactions": 12,
@@ -84,7 +84,11 @@
         "nesting_depth": 1,
         "complexity_warning": "none",
         "decomposition_candidates": [
-          "PlanningTracking"
+          "ProjectSetup",
+          "PlanningTracking",
+          "StatusReporting",
+          "IssueCreateUpdate",
+          "IssueSync"
         ]
       }
     },
@@ -117,7 +121,14 @@
         "participant_count": 18,
         "nesting_depth": 1,
         "complexity_warning": "none",
-        "decomposition_candidates": []
+        "decomposition_candidates": [
+          "Sanitize",
+          "Ingest",
+          "Merge",
+          "GoalsExtraction",
+          "W5HAnalysisStep",
+          "ScopeMinimization"
+        ]
       }
     },
     "DomainAnalysis": {
@@ -143,7 +154,11 @@
         "participant_count": 18,
         "nesting_depth": 1,
         "complexity_warning": "none",
-        "decomposition_candidates": []
+        "decomposition_candidates": [
+          "ConceptExtraction",
+          "EntityAlignment",
+          "ConceptProposal"
+        ]
       }
     },
     "Planning": {
@@ -169,7 +184,11 @@
         "participant_count": 18,
         "nesting_depth": 1,
         "complexity_warning": "none",
-        "decomposition_candidates": []
+        "decomposition_candidates": [
+          "TaskDerivation",
+          "EffortEstimation",
+          "ScheduleBuilding"
+        ]
       }
     },
     "DesignVisualization": {
@@ -228,7 +247,14 @@
         "participant_count": 18,
         "nesting_depth": 1,
         "complexity_warning": "none",
-        "decomposition_candidates": []
+        "decomposition_candidates": [
+          "ChangeRecording",
+          "ImpactAnalysis",
+          "ProcessMergePlanning",
+          "TopRequirementsUpdate",
+          "IntegrationPlanning",
+          "OrgModelUpdate"
+        ]
       }
     },
     "ComplianceValidation": {
@@ -255,7 +281,11 @@
         "participant_count": 18,
         "nesting_depth": 1,
         "complexity_warning": "none",
-        "decomposition_candidates": []
+        "decomposition_candidates": [
+          "HierarchyValidationCheck",
+          "ComplianceCheck",
+          "SuiteTesting"
+        ]
       }
     },
     "OrchestrationMeta": {
@@ -281,7 +311,11 @@
         "participant_count": 18,
         "nesting_depth": 1,
         "complexity_warning": "none",
-        "decomposition_candidates": []
+        "decomposition_candidates": [
+          "SkillNavigation",
+          "WorkflowOrchestration",
+          "SkillCreation"
+        ]
       }
     },
     "ProjectRecord": {
@@ -2119,7 +2153,35 @@
       "critical_warnings": [],
       "advisory_warnings": [],
       "decomposition_candidates": [
+        "ProjectSetup",
         "PlanningTracking",
+        "StatusReporting",
+        "IssueCreateUpdate",
+        "IssueSync",
+        "Sanitize",
+        "Ingest",
+        "Merge",
+        "GoalsExtraction",
+        "W5HAnalysisStep",
+        "ScopeMinimization",
+        "ConceptExtraction",
+        "EntityAlignment",
+        "ConceptProposal",
+        "TaskDerivation",
+        "EffortEstimation",
+        "ScheduleBuilding",
+        "ChangeRecording",
+        "ImpactAnalysis",
+        "ProcessMergePlanning",
+        "TopRequirementsUpdate",
+        "IntegrationPlanning",
+        "OrgModelUpdate",
+        "HierarchyValidationCheck",
+        "ComplianceCheck",
+        "SuiteTesting",
+        "SkillNavigation",
+        "WorkflowOrchestration",
+        "SkillCreation",
         "UseCaseModeling"
       ],
       "total_interactions_by_level": {
