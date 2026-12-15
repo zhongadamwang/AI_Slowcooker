@@ -1,10 +1,10 @@
 ---
 name: documentation-automation
-description: Automate generation of process documentation at each hierarchy level following organizational standards. Auto-generates main.md (with hierarchy navigation and breadcrumb), process.md (level-appropriate activity diagram and description), collaboration.md (EDPS-compliant sequencing with box boundaries and participant stereotypes), and domain-model.md (entities scoped to the boundary). Use when a new process folder has been created (e.g., after hierarchy-management decomposition), when existing docs need to be regenerated from collaboration.md, or when a user asks to "document a process", "generate docs", "regenerate documentation", or "fill in the templates" for a hierarchy level.
+description: Automate generation of process documentation at each hierarchy level following organizational standards. Auto-generates main.md (with hierarchy navigation and breadcrumb), process.md (level-appropriate activity diagram and description), collaboration.md (EDPS-compliant sequencing with box boundaries and participant stereotypes), and domain-model.md (a class diagram of the boundary's business entities, each with its owning participant, carried down from the decomposed control). Use when a new process folder has been created (e.g., after hierarchy-management decomposition), when existing docs need to be regenerated from collaboration.md, or when a user asks to "document a process", "generate docs", "regenerate documentation", or "fill in the templates" for a hierarchy level.
 license: MIT
 metadata:
-  version: 1.1.0
-  last-updated: "2026-11-16"
+  version: 1.2.0
+  last-updated: "2026-12-15"
 ---
 
 # Documentation Automation
@@ -51,7 +51,7 @@ Four files written or overwritten in `[process-folder]/`:
 | `main.md` | Business overview, navigation links, decomposition status |
 | `process.md` | Level-appropriate activity diagram + step descriptions |
 | `collaboration.md` | EDPS-compliant sequence diagram with box syntax and stereotypes |
-| `domain-model.md` | Class diagram scoped to this boundary's participants |
+| `domain-model.md` | Class diagram of this boundary's business entities, an entities table with each class's owner, and any carry-down exclusions |
 
 ## Workflow
 
@@ -122,7 +122,7 @@ Because `main.md` is also the directory index for this process folder, its Overv
 
 **Parent Process**: [[ParentProcessName]](../main.md)  <!-- omit for Level 0 -->
 
-**Sub-Processes**: [table per hierarchy-management §5 if sub-folders exist; else placeholder text]
+**Sub-Processes**: [table per hierarchy-management §5 listing every control in the diagram: a link row for each decomposed control, and its disposition and rationale (or "not recorded") for each other one]
 
 ## Overview
 
@@ -144,9 +144,10 @@ Because `main.md` is also the directory index for this process folder, its Overv
 
 ## Decomposition Status
 
-| Participant | Type | Decomposition Status |
-|-------------|------|---------------------|
-| [ControlLabel] | control | [Available / Decomposed → link] |
+| Control | Disposition | Detail |
+|---------|-------------|--------|
+| [ControlLabel] | decomposed | [[NN] - [Name]]([NN]/main.md) |
+| [ControlLabel] | [planned / leaf-by-decision / out-of-scope / not recorded] | [rationale from its `%% Disposition:` comment] |
 
 ## Key Documents
 
@@ -232,7 +233,9 @@ If `collaboration.md` already exists, validate and annotate:
    - Level 2: `rgb(235, 255, 240)` (light green)
    - Level 3: `rgb(255, 248, 225)` (light amber)
    - Level 4+: `rgb(243, 229, 245)` (light lavender)
-4. Write the annotated file back.
+4. Keep every `%% Decomposition:` and `%% Disposition:` comment exactly as written; they record each control's disposition (see `hierarchy-management`, Every Control Needs a Disposition). In a new diagram, add no `%% Disposition:` comment yourself: the user chooses dispositions in `hierarchy-management`'s Step 6a.
+5. **Individual entities.** Declare one `entity` participant per business class. A participant that stands for several classes (a list, set or aggregate such as "Order Data" for Order, OrderLine and Invoice) is not allowed: split it into one participant per class, each named like its class.
+6. Write the annotated file back.
 
 ### 6. Generate `domain-model.md`
 
@@ -248,14 +251,26 @@ If `collaboration.md` already exists, validate and annotate:
 
 ```mermaid
 classDiagram
-    [CLASS BLOCKS — one per participant, stereotype as CSS class]
-    [RELATIONSHIP lines inferred from message labels]
+    [CLASS BLOCKS — one per business class: the entity participants and the classes carried down, styled :::entity]
+    [RELATIONSHIP lines between business classes]
 ```
 
-## Key Domain Concepts
+## Entities
 
-| Term | Type | Description |
-|------|------|-------------|
+| Class | What it is | Owner |
+|-------|------------|-------|
+| [ClassName] | [one-line description] | [ParticipantId of the control or entity in this model's collaboration.md whose scope holds it] |
+
+## Carry-Down Exclusions  <!-- omit at Level 0, and when no owned class is left out -->
+
+| Class | Reason |
+|-------|--------|
+| [ClassName owned by the decomposed control in the parent] | [why this boundary leaves it out, e.g. "Out of scope for this boundary: billing keeps it"] |
+
+## Participant Summary
+
+| Participant | Type | Role |
+|-------------|------|------|
 | [Label] | [actor|boundary|control|entity] | [inferred from role in messages] |
 
 ## Relationships to Parent Domain  <!-- omit at Level 0 -->
@@ -264,10 +279,21 @@ classDiagram
 - `[DecomposedParticipantLabel]` maps to the decomposed participant in the parent diagram
 ```
 
-**Class diagram inference rules:**
-- Each participant record → one `class [PascalCaseAlias]:::[type]` block. Reuse that name in class diagram relationships without renaming the collaboration participant.
+**Two different things.** The **Domain Class Diagram** shows business entities and their relationships only. The **Participant Summary** lists the collaboration's participants by role (actor, boundary, control, entity). Do not put actors, boundaries or controls in the class diagram, and do not count one to check the other.
+
+**Class diagram rules:**
+- Each `entity` participant in `collaboration.md` resolves to one business class here, by the same name (`class [EntityId]:::entity`). If the class must have another name, set `domain_class` on the participant's node in `hierarchy-metadata.json` instead of renaming either.
+- Add every class carried down from the parent (below), even if no participant in this model's diagram touches it yet.
 - Apply the [shared class diagram naming conventions](../diagram-generatecollaboration/SKILL.md#naming-conventions-for-class-diagrams) when inferring properties and methods (e.g., "Submit Order" → `OrderId: String`, `SubmitOrder()`) and use the same names in the accompanying model text.
-- Infer relationships from directional message arrows: `->>` becomes `-->` association; `-->>` becomes `..>` dependency.
+- Infer relationships between business classes from the messages that pass them: a control reading one entity and writing another suggests an association; name it after the business relationship, not the message.
+
+**Ownership (the `Owner` column).** Every class in the entities table has exactly one owner: the control or entity participant of this model's `collaboration.md` whose scope holds the class. When several controls use a class, the owner is the one control whose scope holds it; the others only reference it. An entity participant usually owns its own class. `hierarchy-management`'s `build_metadata.py` reads the column into `domain_classes` (schema 1.4), and `hierarchy-validation` HE-2 reports a class without a valid owner. Ask the user when the owner is not clear from the diagram; do not guess.
+
+**Carry-down when a control is decomposed.** In the new sub-model, read the parent `domain-model.md`'s entities table and take every class whose Owner is the decomposed control:
+- Keep each such class **with its name and entity ID unchanged** (the class name, and the entity participant id that stands for it in the child diagram). You may refine its attributes and methods for this level.
+- Give it an owner in the child: a control or entity of the child's diagram.
+- A class may be left out only with a recorded reason: add a row to the child's `## Carry-Down Exclusions` table (`Class`, `Reason`). `build_metadata.py` records it on the parent control as `carry_down_exclusions`.
+- `hierarchy-validation` HE-3 fails a class owned by the decomposed control that is in neither the child's entities nor its exclusions. Classes owned by a `planned` control are pending until its sub-model exists.
 
 ### 7. Refresh `hierarchy-metadata.json`
 
@@ -326,7 +352,13 @@ After generating all files, confirm:
 - [ ] `main.md` breadcrumb depth matches actual folder nesting
 - [ ] `process.md` flowchart entry/terminal nodes match collaboration.md first/last messages
 - [ ] `collaboration.md` every participant has a stereotype listed in the `%% Stereotypes:` comment
-- [ ] `domain-model.md` class count equals participant count in collaboration.md
+- [ ] Every `entity` participant in `collaboration.md` resolves to one class in `domain-model.md`, by the same name or through `domain_class` (`hierarchy-validation` HE-1)
+- [ ] Every class in the entities table has an Owner that is a control or entity of this model (HE-2)
+- [ ] Every class the parent's decomposed control owns is in this `domain-model.md` with the same name and entity ID, or in its `## Carry-Down Exclusions` table with a reason (HE-3)
+- [ ] No entity participant stands for several business classes
+- [ ] The class diagram holds business entities only; roles are in the Participant Summary
+- [ ] `%% Decomposition:` and `%% Disposition:` comments in `collaboration.md` are unchanged, and `main.md`'s Sub-Processes and Decomposition Status list every control
+- [ ] `python3 .github/skills/hierarchy-validation/scripts/check_decomposition_coverage.py --relaxed [process-folder]` reports no HE-1 or HE-3 error
 - [ ] Class names, properties, and methods use PascalCase
 - [ ] VR-1 and VR-2 status in `main.md` correctly reflects collaboration.md structure
 - [ ] Every Mermaid block in `process.md`, `collaboration.md`, and `domain-model.md` parses and renders with the target renderer
