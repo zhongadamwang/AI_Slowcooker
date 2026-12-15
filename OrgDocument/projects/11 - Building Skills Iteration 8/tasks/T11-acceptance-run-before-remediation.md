@@ -4,11 +4,13 @@
 **Phase**: Phase 4 - Acceptance Before Remediation
 **Priority**: P0
 **Estimated Effort**: 1.13 person-days (PERT 0.75/1/2, confidence 80%)
-**Status**: Not Started
+**Status**: Completed
 **Assigned**: Unassigned
 **Category**: testing
 **Created**: 2026-12-14
-**Last Updated**: 2026-12-14
+**Last Updated**: 2026-12-15  
+**Started**: 2026-12-15  
+**Completed**: 2026-12-15
 
 ## Description
 
@@ -21,11 +23,20 @@ On this branch's unchanged orgModel, run hierarchy-validation and edps-complianc
 
 ## Acceptance Criteria
 
-- [ ] HC-1 reports the 46 controls with no disposition — *Done when: Report lists them by model*
-- [ ] HE-2 reports every business class with no owner; HE-1 reports none — *Done when: Report*
-- [ ] The compliance status is not COMPLIANT — *Done when: Report*
-- [ ] Schema 1.3 metadata validates; the backfill preview proposes 11 decomposed and 46 planned and writes nothing — *Done when: Command output and git status*
-- [ ] Lint and suite pass — *Done when: Output recorded*
+- [x] HC-1 reports the 46 controls with no disposition — *Done when: Report lists them by model*
+- [x] HE-2 reports every business class with no owner; HE-1 reports none — *Done when: Report*
+- [x] The compliance status is not COMPLIANT — *Done when: Report*
+- [x] Schema 1.3 metadata validates; the backfill preview proposes 11 decomposed and 46 planned and writes nothing — *Done when: Command output and git status*
+- [x] Lint and suite pass — *Done when: Output recorded*
+
+## Outcome
+
+Every result matches the baseline; see [acceptance-before-remediation.md](../artifacts/Testing/acceptance-before-remediation.md).
+
+- HC-1 fails for 46 controls (43 in 01, 3 in 03), listed by model; HE-1 passes for all 73 entity participants; HE-2 reports 87 business classes with no owner (82 in 01, 5 in 03); HC-2 and HE-3 pass.
+- edps-compliance 1.2.0: NON_COMPLIANT in strict mode (46 HC-1 errors), and not COMPLIANT in relaxed mode either. EP-5 disposition coverage 19 % (11/57).
+- Schema 1.3 metadata of 01, 02 and 03 validates. The backfill preview proposes 11 decomposed and 46 planned; `git status` was unchanged afterwards.
+- Gate lint 43/43; integration suite 104/104.
 
 ## Deliverables
 
