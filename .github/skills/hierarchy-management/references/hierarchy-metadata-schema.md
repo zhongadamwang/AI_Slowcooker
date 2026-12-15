@@ -5,10 +5,11 @@
 2. [Top-Level Fields](#top-level-fields)
 3. [Node Object](#node-object)
 4. [Box Boundaries](#box-boundaries)
-5. [Hierarchy Statistics](#hierarchy-statistics)
-6. [Example Document](#example-document)
-7. [Update Rules](#update-rules)
-8. [Version History and Compatibility](#version-history-and-compatibility)
+5. [Domain Classes and Ownership](#domain-classes-and-ownership)
+6. [Hierarchy Statistics](#hierarchy-statistics)
+7. [Example Document](#example-document)
+8. [Update Rules](#update-rules)
+9. [Version History and Compatibility](#version-history-and-compatibility)
 
 ---
 
@@ -16,7 +17,7 @@
 
 `hierarchy-metadata.json` tracks the full process decomposition tree rooted at a given process folder. One file lives at the root level; sub-folders may have their own scoped copies.
 
-The current version is **1.3**. It adds box boundaries, entity-to-class links and a documented root convention for readers that draw the model tree, such as the Org Model Map. Every 1.3 addition is optional, so a 1.2 file is still a valid 1.3 file (see [Version History and Compatibility](#version-history-and-compatibility)). `scripts/metadata_schema.py` checks a root file against these rules.
+The current version is **1.4**. It adds a decomposition **disposition** for every control, ownership of business classes, and carry-down exclusions (PRJ-11, SKILL-REQ-001). Version 1.3 added box boundaries, entity-to-class links and a documented root convention for readers that draw the model tree, such as the Org Model Map. Every 1.3 and 1.4 addition is optional, so a 1.2 or 1.3 file is still a valid 1.4 file (see [Version History and Compatibility](#version-history-and-compatibility)). `scripts/metadata_schema.py` checks a root file against these rules.
 
 ### Models and the root (1.3)
 
@@ -34,7 +35,7 @@ The model that a participant node appears in is the decomposed node whose `child
 
 ```json
 {
-  "schema_version": "1.3",
+  "schema_version": "1.4",
   "root_process": {
     "id": "string — unique process identifier (slug, e.g. 'customer-order-journey')",
     "name": "string — human-readable process name",
@@ -51,6 +52,7 @@ The model that a participant node appears in is the decomposed node whose `child
   },
   "nodes": { },
   "box_boundaries": { },
+  "domain_classes": { },
   "hierarchy_statistics": { },
   "performance_baseline": {
     "last_benchmarked": "ISO8601 date — date of most recent T16 benchmark run",
@@ -91,6 +93,9 @@ Each key in `nodes` is the participant's identifier (PascalCase slug). Each valu
   "decomposition_link": "string | null — relative path to child collaboration.md (set when status=decomposed)",
   "box_boundary": "string | null — (1.3, optional) label of the box ... end block that holds this participant in source_diagram; null when it is outside every box",
   "domain_class": "string | null — (1.3, optional, entity nodes only) name of the domain-model.md class this business entity maps to",
+  "disposition": "decomposed | planned | leaf-by-decision | out-of-scope — (1.4, optional, control nodes only) the decision recorded for decomposing this control",
+  "disposition_rationale": "string — (1.4) why; required when disposition is not decomposed",
+  "carry_down_exclusions": [{"class": "string — a business class this control owns", "reason": "string — why it is not in the child domain-model.md"}],
   "complexity_metrics": {
     "interaction_count": "number — total message sends/receives in this node's source_diagram",
     "participant_count": "number — total participants in this node's source_diagram",
@@ -102,7 +107,7 @@ Each key in `nodes` is the participant's identifier (PascalCase slug). Each valu
 ```
 
 **Status values:**
-- `available` — control-type, not yet decomposed; eligible for decomposition
+- `available` — control-type, not yet decomposed; eligible for decomposition. With no `disposition`, it means **no disposition recorded** (1.4)
 - `decomposed` — decomposed into a child sub-process
 - `leaf` — non-control type (actor, boundary, entity) or a control that will not be further decomposed
 
@@ -122,6 +127,25 @@ Each key in `nodes` is the participant's identifier (PascalCase slug). Each valu
 - This is the name of the class in the model's `domain-model.md` class diagram that holds this entity's properties and relationships. When it is absent or null, readers match on the node `id`.
 - Set it only when the class name differs from the participant id.
 - Example: `"domain_class": "Order"` on a participant with id `OrderRepository`.
+- It names **one** class. A participant that stands for several classes is not allowed: the diagram lists each business entity as its own participant (PRJ-11 decision 4).
+
+**`disposition`** (1.4, optional, control nodes only):
+- Every control needs one decision about decomposition. The four values:
+
+| Disposition | Meaning | Goes with `status` | Rationale |
+|---|---|---|---|
+| `decomposed` | Has a sub-model folder | `decomposed` | Optional |
+| `planned` | To be decomposed; no sub-model yet | `available` | Required |
+| `leaf-by-decision` | Deliberately not decomposed: the diagram says enough | `leaf` | Required |
+| `out-of-scope` | Not modeled further by this organization (for example an external system) | `leaf` | Required |
+
+- Full decomposition is not the target: a control may be `leaf-by-decision` at any level. A control can stand for an organization or a system that is decomposed only as far as is useful, such as an ERP system to its general functions (PRJ-11 decision 1).
+- A missing `disposition` means "not recorded". Readers derive it from `status`: `decomposed` reads as decomposed, and `available` as not recorded. hierarchy-validation's HC-1 reports controls with no disposition.
+- The disposition is written in the diagram too, as a comment beside the `%% Decomposition:` comments: `%% Disposition: CartService → planned — checkout is next quarter's work`. `scripts/build_metadata.py` reads it, and its `--check` reports the two as stale when they disagree.
+
+**`disposition_rationale`** (1.4): a non-empty string, required when `disposition` is not `decomposed`. Not allowed without a `disposition`.
+
+**`carry_down_exclusions`** (1.4, optional, decomposed nodes only): business classes this control owns that are deliberately left out of its child `domain-model.md`, each with a reason. Every other class it owns must appear in the child (hierarchy-validation HE-3). Example: `[{"class": "Payment", "reason": "Handled by the external payment gateway"}]`.
 
 ---
 
@@ -152,6 +176,31 @@ Rules:
 
 ---
 
+## Domain Classes and Ownership
+
+`domain_classes` (1.4, optional) lists the business classes of each model's `domain-model.md` and the participant that owns each one. Each key is a `domain-model.md` path, in the same form as `source_diagram` (`domain-model.md`, `01/domain-model.md`). Each value is an array in the order the classes appear in the entities table:
+
+```json
+{
+  "domain_classes": {
+    "01/domain-model.md": [
+      {
+        "name": "string — class name in the domain class diagram",
+        "owner": "string | null — id of the control or entity participant of the same model whose scope holds the class; null when not recorded"
+      }
+    ]
+  }
+}
+```
+
+Rules:
+- The `Owner` column of the domain-model.md entities table is the source; the metadata is generated from it (PRJ-11 decision 3).
+- `owner` must be a node of type `control` or `entity` whose `source_diagram` is the `collaboration.md` beside that `domain-model.md`.
+- Class names are unique within one model. The same name in two models is the same class carried down, or a reference to it.
+- Only business classes are listed: actors, boundaries and controls belong to the participant summary, not the domain class diagram.
+
+---
+
 ## Hierarchy Statistics
 
 ```json
@@ -164,6 +213,13 @@ Rules:
     "available_count": "number — control nodes with status='available'",
     "boundary_count": "number — nodes with type='boundary' (boundary-stereotype participants, NOT box boundaries)",
     "box_boundary_count": "number — (1.3, optional) total box boundaries across all diagrams in box_boundaries",
+    "disposition_counts": {
+      "decomposed": "number — (1.4, optional) control nodes by disposition; a control with no disposition counts as decomposed when its status is decomposed",
+      "planned": "number",
+      "leaf-by-decision": "number",
+      "out-of-scope": "number",
+      "not-recorded": "number"
+    },
     "nodes_by_level": {
       "0": "number",
       "1": "number",
@@ -187,11 +243,11 @@ Rules:
 
 ## Example Document
 
-A complete 1.3 document. The root diagram has one box, "Online Store", and `Customer` sits outside it. `OrderRepository` is a business entity whose properties come from the `Order` class. `performance_baseline.schema_version` stays at 1.2 because it records the schema in force when the benchmark ran.
+A complete 1.4 document. The root diagram has one box, "Online Store", and `Customer` sits outside it. `OrderRepository` is a business entity whose properties come from the `Order` class. Every control has a disposition: `CartService` is planned and `OrderEngine` is a leaf by decision. `OrderService` owns `Order` and `Payment`; `Order` is carried down into `01/01`, and `Payment` is excluded with a reason. `performance_baseline.schema_version` stays at 1.2 because it records the schema in force when the benchmark ran.
 
 ```json
 {
-  "schema_version": "1.3",
+  "schema_version": "1.4",
   "root_process": {
     "id": "customer-order-journey",
     "name": "Customer Order Journey",
@@ -236,6 +292,7 @@ A complete 1.3 document. The root diagram has one box, "Online Store", and `Cust
       "source_diagram": "collaboration.md",
       "decomposition_link": "01/collaboration.md",
       "box_boundary": "Online Store",
+      "disposition": "decomposed",
       "complexity_metrics": {
         "interaction_count": 6,
         "participant_count": 2,
@@ -270,6 +327,8 @@ A complete 1.3 document. The root diagram has one box, "Online Store", and `Cust
       "source_diagram": "01/collaboration.md",
       "decomposition_link": null,
       "box_boundary": "Order Handling",
+      "disposition": "planned",
+      "disposition_rationale": "Checkout rules change next quarter; decompose then",
       "complexity_metrics": {
         "interaction_count": 8,
         "participant_count": 3,
@@ -294,6 +353,13 @@ A complete 1.3 document. The root diagram has one box, "Online Store", and `Cust
       "source_diagram": "01/collaboration.md",
       "decomposition_link": "01/01/collaboration.md",
       "box_boundary": "Order Handling",
+      "disposition": "decomposed",
+      "carry_down_exclusions": [
+        {
+          "class": "Payment",
+          "reason": "Handled by the external payment gateway, not by the order engine"
+        }
+      ],
       "complexity_metrics": {
         "interaction_count": 14,
         "participant_count": 3,
@@ -323,13 +389,15 @@ A complete 1.3 document. The root diagram has one box, "Online Store", and `Cust
       "label": "Order Processing Engine",
       "type": "control",
       "level": 2,
-      "status": "available",
+      "status": "leaf",
       "folder": null,
       "parent_id": "OrderService",
       "children": [],
       "source_diagram": "01/01/collaboration.md",
       "decomposition_link": null,
       "box_boundary": "Order Management",
+      "disposition": "leaf-by-decision",
+      "disposition_rationale": "One rule set; the diagram already shows each step",
       "complexity_metrics": {
         "interaction_count": 9,
         "participant_count": 3,
@@ -399,14 +467,43 @@ A complete 1.3 document. The root diagram has one box, "Online Store", and `Cust
       }
     ]
   },
+  "domain_classes": {
+    "01/domain-model.md": [
+      {
+        "name": "Cart",
+        "owner": "CartService"
+      },
+      {
+        "name": "Order",
+        "owner": "OrderService"
+      },
+      {
+        "name": "Payment",
+        "owner": "OrderService"
+      }
+    ],
+    "01/01/domain-model.md": [
+      {
+        "name": "Order",
+        "owner": "OrderRepository"
+      }
+    ]
+  },
   "hierarchy_statistics": {
     "total_nodes": 8,
     "max_depth": 2,
     "leaf_count": 6,
     "decomposed_count": 2,
-    "available_count": 2,
+    "available_count": 1,
     "boundary_count": 2,
     "box_boundary_count": 5,
+    "disposition_counts": {
+      "decomposed": 2,
+      "planned": 1,
+      "leaf-by-decision": 1,
+      "out-of-scope": 0,
+      "not-recorded": 0
+    },
     "nodes_by_level": {
       "0": 2,
       "1": 3,
@@ -454,14 +551,15 @@ When a decomposition is performed, update `hierarchy-metadata.json` as follows:
 3. **Statistics**: recompute all `hierarchy_statistics` fields from the updated `nodes` map, including `scale_management` aggregates
 4. **`complexity_metrics`**: calculate for all new control-type nodes; set `null` for actor/boundary/entity leaf nodes
 5. **Box boundaries (1.3)**: set `box_boundary` on every new child node from the `box ... end` blocks of the new diagram, and add that diagram's entry to `box_boundaries`. Set `domain_class` on a new entity node only when its domain-model class name differs from its id
-6. **`last_updated`**: set to current ISO8601 timestamp
-7. **`schema_version`**: set to `"1.3"` when any 1.3 field is written
+6. **Dispositions and ownership (1.4)**: set the parent's `disposition` to `"decomposed"` (dropping any rationale it no longer needs), record each sibling control's disposition when the user chooses one, add the child model's classes to `domain_classes` from its Owner column, and record any `carry_down_exclusions` on the parent
+7. **`last_updated`**: set to current ISO8601 timestamp
+8. **`schema_version`**: set to `"1.4"` when any 1.4 field is written, otherwise `"1.3"` when any 1.3 field is written
 
 When a rollback is performed:
 1. Remove all child node entries that were added by the decomposition
-2. Reset parent node: `status` → `"available"`, `folder` → `null`, `decomposition_link` → `null`, `children` → `[]`
-3. Remove the child diagram's entry from `box_boundaries` (1.3)
-4. Recompute `hierarchy_statistics` (including `scale_management` and, in 1.3, `box_boundary_count`)
+2. Reset parent node: `status` → `"available"`, `folder` → `null`, `decomposition_link` → `null`, `children` → `[]`, `disposition` → `"planned"` with a rationale, or removed (1.4), and `carry_down_exclusions` removed
+3. Remove the child diagram's entry from `box_boundaries` (1.3) and the child model's entry from `domain_classes` (1.4)
+4. Recompute `hierarchy_statistics` (including `scale_management` and, in 1.3 and 1.4, `box_boundary_count` and `disposition_counts`)
 5. Update `last_updated`
 
 ---
@@ -472,10 +570,11 @@ When a rollback is performed:
 |---|---|
 | 1.2 | `complexity_thresholds`, `complexity_metrics`, `scale_management`, `performance_baseline` |
 | 1.3 | Node `box_boundary` and `domain_class`; top-level `box_boundaries`; `hierarchy_statistics.box_boundary_count`; documented root convention ([Models and the root](#models-and-the-root-13)). Added for PRJ-08 (Org Model Map) |
+| 1.4 | Node `disposition`, `disposition_rationale` and `carry_down_exclusions`; top-level `domain_classes` (class ownership); `hierarchy_statistics.disposition_counts`. `domain_class` stays a single class name. Added for PRJ-11 (SKILL-REQ-001) |
 
 **Compatibility rules:**
-- Every 1.3 addition is optional. A file that is valid at 1.2 is valid at 1.3 without changes, whatever its `schema_version` says.
-- Readers must accept both `"1.2"` and `"1.3"`, and must treat a missing 1.3 field as "not recorded", not as empty. For example, a missing `box_boundary` does not mean "outside every box".
-- Writers that set any 1.3 field set `schema_version` to `"1.3"`. A writer that does not know 1.3 must keep 1.3 fields it does not understand when it rewrites a file, never drop them.
-- `scripts/metadata_schema.py` (`validate(doc)`) applies these rules to a root file; `scripts/test_metadata_schema.py` checks the example above and a 1.2 document.
+- Every 1.3 and 1.4 addition is optional. A file that is valid at 1.2 or 1.3 is valid at 1.4 without changes, whatever its `schema_version` says.
+- Readers must accept `"1.2"`, `"1.3"` and `"1.4"`, and must treat a missing field as "not recorded", not as empty. For example, a missing `box_boundary` does not mean "outside every box", and a missing `disposition` on an `available` control means no decision is recorded, not `planned`.
+- Writers that set any 1.4 field set `schema_version` to `"1.4"`. A writer that does not know a version's fields must keep them when it rewrites a file, never drop them.
+- `scripts/metadata_schema.py` (`validate(doc)`) applies these rules to a root file; `scripts/test_metadata_schema.py` checks the example above and 1.2 and 1.3 documents.
 - Scoped copies in sub-folders (with `process_name`, `parent_process` and `decomposed_from`, and no `nodes`) are outside these rules and the validator.

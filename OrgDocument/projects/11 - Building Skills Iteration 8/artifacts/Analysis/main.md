@@ -15,3 +15,4 @@ Generated analysis outputs for this project, such as requirements, goals and the
 - [`project-schedule.md`](project-schedule.md) / [`.json`](project-schedule.json) — One-person schedule in working days (calendar uncommitted)
 - [`critical-path-analysis.md`](critical-path-analysis.md) — Critical path, slack and compression options
 - [`milestone-plan.md`](milestone-plan.md) — Milestones M1 to M6
+- [`design-decisions.md`](design-decisions.md) — Design decisions DD-001 onwards

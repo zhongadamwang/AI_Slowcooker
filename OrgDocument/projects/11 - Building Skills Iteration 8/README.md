@@ -7,7 +7,7 @@ Fix decomposition allocation in the EDPS skill system.
 | Project ID | PRJ-11 |
 | Archetype | flat |
 | Collaboration mode | Solo |
-| Status | Initialized — awaiting the issue description |
+| Status | In Progress (started 2026-12-14) |
 | Created | 2026-12-14 |
 | Branch | `fix-decomposition-allocation` |
 | Process model | None (flat project) |

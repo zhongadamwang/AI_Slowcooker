@@ -7,7 +7,7 @@ Fix decomposition allocation in the EDPS skill system: every control gets a reco
 
 **Archetype**: flat  
 **Collaboration Mode**: Solo  
-**Status**: Initialized — Awaiting Requirements  
+**Status**: In Progress  
 **Created**: 2026-12-14  
 **Branch**: `fix-decomposition-allocation` (started from `fix-model-hierarchy-naming`)  
 
@@ -31,6 +31,6 @@ SC-001 to SC-010 in [goals.md](artifacts/Analysis/goals.md): every control has a
 26.58 working days with one person plus a 2.9-day buffer; start date uncommitted. See [project-plan.md](project-plan.md).
 
 ---
-**Project Status**: Initialized — Awaiting Requirements  
+**Project Status**: In Progress  
 **Last Updated**: 2026-12-14  
-**Next Steps**: Planned: [15 tasks](artifacts/Analysis/task-breakdown.md), 26.58 person-days, [schedule](artifacts/Analysis/project-schedule.md) in working days; next, agree the start date and staffing, then start T01
+**Next Steps**: Planned: [15 tasks](artifacts/Analysis/task-breakdown.md), 26.58 person-days, [schedule](artifacts/Analysis/project-schedule.md) in working days; T01 (schema 1.4) completed 2026-12-14; next, T02 (build_metadata.py) or the T04/T05 instructions

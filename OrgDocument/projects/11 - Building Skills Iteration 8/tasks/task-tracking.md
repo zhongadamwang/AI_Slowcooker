@@ -3,16 +3,16 @@
 **Project**: 11 - Building Skills Iteration 8
 **Last Updated**: 2026-12-14
 **Total Tasks**: 15
-**Completed**: 0
+**Completed**: 1
 **In Progress**: 0
-**Not Started**: 15
+**Not Started**: 14
 **Blocked**: 0
 
 ## Task List
 
 | Task | Title | Phase | Priority | Status | Depends On |
 |---|---|---|---|---|---|
-| [T01](T01-extend-the-metadata-schema-to-1-4.md) | Extend the Metadata Schema to 1.4 | P1 | P0 | ⬜ Not Started | None |
+| [T01](T01-extend-the-metadata-schema-to-1-4.md) | Extend the Metadata Schema to 1.4 | P1 | P0 | ✅ Completed | None |
 | [T02](T02-read-dispositions-and-owners-in-build-metadata-py.md) | Read Dispositions and Owners in build_metadata.py | P1 | P0 | ⬜ Not Started | T01 |
 | [T03](T03-add-the-backfill-preview.md) | Add the Backfill Preview | P1 | P0 | ⬜ Not Started | T02 |
 | [T04](T04-update-hierarchy-management-s-instructions.md) | Update hierarchy-management's Instructions | P2 | P0 | ⬜ Not Started | T01 |
@@ -29,7 +29,7 @@
 | [T15](T15-owner-review-and-close.md) | Owner Review and Close | P5 | P1 | ⬜ Not Started | T14 |
 
 ## Progress Against Schedule
-Not started. Planned: 26.58 working days with one person, plus a 2.9-day buffer; calendar uncommitted. Critical path T01 → T02 → T07 → T09 → T11 → T12 → T13 → T14 → T15 (17.56 days with unlimited people). See [project-schedule.md](../artifacts/Analysis/project-schedule.md).
+Started 2026-12-14; T01 completed 2026-12-14 (1.13 days planned). Planned: 26.58 working days with one person, plus a 2.9-day buffer; calendar uncommitted. Critical path T01 → T02 → T07 → T09 → T11 → T12 → T13 → T14 → T15 (17.56 days with unlimited people). See [project-schedule.md](../artifacts/Analysis/project-schedule.md).
 
 ## Blockers
 - None

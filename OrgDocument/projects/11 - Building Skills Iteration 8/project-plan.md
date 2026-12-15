@@ -3,9 +3,9 @@
 **Project ID**: PRJ-11  
 **Archetype**: flat  
 **Project Created**: 2026-12-14  
-**Implementation Start**: Uncommitted  
+**Implementation Start**: 2026-12-14 (owner asked to start; staffing and working calendar still unconfirmed)  
 **Target Completion**: 29.48 working days after the start, including a 2.9-day buffer (26.58 without); dates uncommitted  
-**Status**: Initialized — plan written, work not started  
+**Status**: In Progress  
 
 ## Executive Summary
 
@@ -93,3 +93,4 @@ Record the owner's decisions in this branch's orgModel, recheck it, and close.
 ## Changelog
 
 - 2026-12-14: Plan written from the task breakdown, effort estimates and schedule; project status left at Initialized.
+- 2026-12-14: Owner marked the project In Progress and started T01. The schedule is not re-dated: staffing and working calendar are still unconfirmed, so targets stay in working days from 2026-12-14.
