@@ -3,9 +3,9 @@
 **Project**: 11 - Building Skills Iteration 8
 **Last Updated**: 2026-12-15
 **Total Tasks**: 15
-**Completed**: 3
+**Completed**: 4
 **In Progress**: 0
-**Not Started**: 12
+**Not Started**: 11
 **Blocked**: 0
 
 ## Task List
@@ -20,7 +20,7 @@
 | [T06](T06-update-orgmodel-update-and-diagram-generatecollaboration.md) | Update orgmodel-update and diagram-generatecollaboration | P2 | P1 | ⬜ Not Started | T05 |
 | [T07](T07-add-the-hc-and-he-rules-to-hierarchy-validation.md) | Add the HC and HE Rules to hierarchy-validation | P3 | P0 | ✅ Completed | T01, T02 |
 | [T08](T08-update-edps-compliance-scoring.md) | Update edps-compliance Scoring | P3 | P0 | ⬜ Not Started | T07 |
-| [T09](T09-gate-s10-on-hc-1-navigator-suggestion-and-lint.md) | Gate S10 on HC-1, Navigator Suggestion and Lint | P3 | P0 | ⬜ Not Started | T07 |
+| [T09](T09-gate-s10-on-hc-1-navigator-suggestion-and-lint.md) | Gate S10 on HC-1, Navigator Suggestion and Lint | P3 | P0 | ✅ Completed | T07 |
 | [T10](T10-show-dispositions-and-owners-in-the-org-model-map.md) | Show Dispositions and Owners in the Org Model Map | P3 | P1 | ⬜ Not Started | T02 |
 | [T11](T11-acceptance-run-before-remediation.md) | Acceptance Run Before Remediation | P4 | P0 | ⬜ Not Started | T03, T04, T05, T06, T08, T09, T10 |
 | [T12](T12-owner-decisions-on-dispositions-and-ownership.md) | Owner Decisions on Dispositions and Ownership | P5 | P0 | ⬜ Not Started | T03, T11 |
@@ -29,7 +29,7 @@
 | [T15](T15-owner-review-and-close.md) | Owner Review and Close | P5 | P1 | ⬜ Not Started | T14 |
 
 ## Progress Against Schedule
-Started 2026-12-14; T01 and T02 completed 2026-12-14, T07 2026-12-15; the critical path is on track. Planned: 26.58 working days with one person, plus a 2.9-day buffer; calendar uncommitted. Critical path T01 → T02 → T07 → T09 → T11 → T12 → T13 → T14 → T15 (17.56 days with unlimited people). See [project-schedule.md](../artifacts/Analysis/project-schedule.md).
+Started 2026-12-14; T01 and T02 completed 2026-12-14, T07 and T09 2026-12-15; the critical path is on track. T11 (acceptance run) also needs T03–T06, T08 and T10. Planned: 26.58 working days with one person, plus a 2.9-day buffer; calendar uncommitted. Critical path T01 → T02 → T07 → T09 → T11 → T12 → T13 → T14 → T15 (17.56 days with unlimited people). See [project-schedule.md](../artifacts/Analysis/project-schedule.md).
 
 ## Blockers
 - None

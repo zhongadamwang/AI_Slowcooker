@@ -79,6 +79,7 @@ With a `json_path`, the first selected value is compared using `equals` or `not_
 | `json_query` / `threshold` | `file`, `json_path` | `expected_value`, `min_value`, `max_value` | Every selected value satisfies the stated comparisons; selecting nothing fails |
 | `field_completeness` | `file`, `json_path` ending in `[*].field`, `min_percent_complete` | | At least that percentage of items have a non-empty `field` |
 | `stakeholder_confirmation` | `role`, `confirmation_statement` | | A confirmation for `role` is recorded in `project-state.json` (see below) |
+| `hierarchy_rules` | `base_path` (an orgModel process folder, usually `{process}`), `rules` (list of `HC-1`, `HC-2`, `HE-1`, `HE-2`, `HE-3`) | | `hierarchy-validation`'s `check_decomposition_coverage.py` reports no ERROR or WARNING for any listed rule in each folder (HC-1 in strict mode; INFO notes such as pending allocation never fail). Lint rejects an empty list or an unknown rule |
 
 A missing file fails the check. A `json_path` that selects an empty array under `[*]` passes `json_schema`, `content_pattern`, and `field_completeness` vacuously: there is nothing to be wrong.
 

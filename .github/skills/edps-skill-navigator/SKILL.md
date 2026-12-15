@@ -3,8 +3,8 @@ name: edps-skill-navigator
 description: Recommend which EDPS skill or sequence of skills fits a request, and what to run next on a project, by matching the request against the skill catalogue and checking which artifacts the project already has - then run the chosen skill if the user agrees. Use when the user asks which skill to use, what to do next, how to get from what they have to what they want (for example "turn these notes into a schedule"), or describes a goal in general terms without naming a skill. For running and tracking a whole multi-skill workflow with saved state, use edps-workflow-orchestrator.
 license: MIT
 metadata:
-  version: 3.0.0
-  last-updated: "2026-11-17"
+  version: 3.1.0
+  last-updated: "2026-12-15"
 ---
 
 # EDPS Skill Navigator
@@ -56,6 +56,15 @@ python3 .github/skills/edps-workflow-orchestrator/scripts/run_gate.py <skill-nam
 ```
 
 A failed or incomplete gate means the step should be re-run or fixed before the steps after it.
+
+## Pending decompositions
+
+When the request concerns an orgModel process (what to do next on a model, or on a project linked to one), also read the process's `hierarchy-index.md`, which `hierarchy-management`'s build/refresh writes:
+
+- For each control under **Pending Sub-Models** (disposition `planned`), suggest **"decompose [control label]"** with `hierarchy-management`, then `documentation-automation` for the new sub-model. Give the control's id, its model and the rationale shown.
+- If the **Decomposition Dispositions** table shows controls under **Not recorded**, suggest recording a disposition for each first: they fail `hierarchy-validation`'s HC-1, and so the S10 gate. `python3 .github/skills/hierarchy-validation/scripts/check_decomposition_coverage.py <process-folder>` lists them.
+
+Leaf-by-decision and out-of-scope controls are finished; suggest nothing for them.
 
 ## Example
 

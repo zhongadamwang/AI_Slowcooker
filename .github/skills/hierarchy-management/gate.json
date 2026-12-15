@@ -2,7 +2,7 @@
   "$schema": "https://edps.dev/schemas/gate/v1.0.0",
   "skill_id": "S10",
   "skill_name": "hierarchy-management",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "gate_type": "completion",
   "severity": "hard",
   "description": "Validates hierarchical decomposition has been completed correctly",
@@ -53,6 +53,15 @@
         "hierarchy_statistics"
       ],
       "remediation": "Check hierarchy-management completed successfully"
+    },
+    {
+      "id": "control_dispositions_recorded",
+      "type": "hierarchy_rules",
+      "severity": "hard",
+      "description": "Every control participant at every level is decomposed or has a recorded disposition (hierarchy-validation HC-1); one decomposition is not enough",
+      "base_path": "{process}",
+      "rules": ["HC-1"],
+      "remediation": "Add '%% Disposition: <Id> → planned | leaf-by-decision | out-of-scope — <rationale>' for each control the check lists, or decompose it; then run scripts/build_metadata.py. See hierarchy-validation's HC-1"
     },
     {
       "id": "parent_links_updated",

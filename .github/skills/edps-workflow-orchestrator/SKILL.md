@@ -480,7 +480,7 @@ python3 .github/skills/edps-workflow-orchestrator/scripts/run_gate.py <skill-nam
     [--archetype standard|rapid|compliance] [--json]
 ```
 
-Pass `--process` for skills that write into an orgModel process folder (S09, S10, S11) and `--boundary` for skills that work on one boundary (S32, S40); run those gates once per folder. The collaboration mode is read from `project-metadata.json`.
+Pass `--process` for skills that write into an orgModel process folder (S09, S10, S11) and `--boundary` for skills that work on one boundary (S32, S40); run those gates once per folder. The collaboration mode is read from `project-metadata.json`. S10's gate needs every control in the process to be decomposed or to have a recorded disposition (`hierarchy-validation` HC-1, check type `hierarchy_rules`); one decomposition is not enough. Under `rapid`, where S10's gate is soft, a missing disposition is a warning.
 
 | Runner status | Exit code | What the orchestrator does |
 |---|---|---|
