@@ -76,6 +76,30 @@ flowchart TD
     style M11 fill:#e8f5e8
 ```
 
+## Decomposition Dispositions
+
+Every control needs a disposition: decomposed, planned, leaf-by-decision or out-of-scope (hierarchy-validation HC-1).
+
+| Model | Controls | Decomposed | Planned | Leaf by decision | Out of scope | Not recorded |
+|-------|----------|------------|---------|------------------|--------------|--------------|
+| 01 - EDPS Skill Development Process | 8 | 8 | 0 | 0 | 0 | 0 |
+| 01 - Project Initialization and Tracking Boundary | 5 | 0 | 0 | 0 | 0 | 5 |
+| 02 - Requirements Processing Boundary | 6 | 0 | 0 | 0 | 0 | 6 |
+| 03 - Domain Analysis Boundary | 3 | 0 | 0 | 0 | 0 | 3 |
+| 04 - Planning Boundary | 3 | 0 | 0 | 0 | 0 | 3 |
+| 05 - Design and Visualization Boundary | 3 | 3 | 0 | 0 | 0 | 0 |
+| 05/01 - Process Modeling and Hierarchy Boundary | 5 | 0 | 0 | 0 | 0 | 5 |
+| 05/02 - Use-Case and UI Models Boundary | 3 | 0 | 0 | 0 | 0 | 3 |
+| 05/03 - UI Prototyping Boundary | 6 | 0 | 0 | 0 | 0 | 6 |
+| 06 - Process, Change and Model Integration Boundary | 6 | 0 | 0 | 0 | 0 | 6 |
+| 07 - Compliance and Validation Boundary | 3 | 0 | 0 | 0 | 0 | 3 |
+| 08 - Orchestration and Meta Boundary | 3 | 0 | 0 | 0 | 0 | 3 |
+| **All models** | 54 | 11 | 0 | 0 | 0 | 43 |
+
+### Pending Sub-Models
+
+None: no control is planned for decomposition.
+
 ## Statistics
 
 | Metric | Value |

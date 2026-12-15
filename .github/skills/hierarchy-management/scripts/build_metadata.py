@@ -1,8 +1,10 @@
-"""Build or refresh hierarchy-metadata.json (schema 1.3) for an orgModel process folder.
+"""Build or refresh hierarchy-metadata.json (schema 1.3 or 1.4) for an orgModel process folder.
 
 Reads the sequence diagrams in the process's collaboration.md and in every sub-model
 folder (named by its two-digit number only, e.g. 01/02), and writes
 [process-folder]/hierarchy-metadata.json and [process-folder]/hierarchy-index.md.
+Also reads each control's '%% Disposition:' comment, the Owner column of each
+domain-model.md entities table and its Carry-Down Exclusions table (schema 1.4).
 Safe to rerun: when nothing in the orgModel changed, the files are left byte-for-byte
 unchanged. Folders that still use the old names ([NN] - [Name], [NN]-[Name]Boundary)
 are reported and not built; convert them with migration-tools first.
@@ -20,9 +22,11 @@ import re
 import sys
 from pathlib import Path
 
-from metadata_schema import validate
+from metadata_schema import DISPOSITION_STATUS, DISPOSITIONS, disposition_counts, disposition_of, validate
 
 SCHEMA_VERSION = "1.3"
+SCHEMA_VERSION_1_4 = "1.4"  # written when any 1.4 field (disposition, domain_classes, exclusions) is present
+FIELDS_1_4 = ("disposition", "disposition_rationale", "carry_down_exclusions")
 METADATA_FILE = "hierarchy-metadata.json"
 INDEX_MD = "hierarchy-index.md"
 MODEL_FOLDER = re.compile(r"^\d{2}$")  # process and sub-model folders: the two-digit number only
@@ -56,6 +60,8 @@ BLOCK_START = re.compile(r"^\s*(loop|alt|opt|par|critical|break|rect|else|and|op
 DECL = re.compile(r"^\s*(participant|actor)\s+([^\s@]+?)(?:@(\{.*\}))?(?:\s+as\s+(.+?))?\s*$")
 STEREOTYPES = re.compile(r"^\s*%%\s*Stereotypes\s*:\s*(.*)$", re.I)
 DECOMPOSITION = re.compile(r"%%\s*Decomposition\s*:\s*(\S+)\s*(?:→|->)\s*(\S+?)/collaboration\.md", re.I)
+DISPOSITION = re.compile(r"^\s*%%\s*Disposition\s*:\s*(\S+)\s*(?:→|->)\s*([A-Za-z-]+)\s*(?:(?:—|–|--|-)\s*(.*?))?\s*$", re.I | re.M)
+TABLE_ROW = re.compile(r"^\s*\|(.*)\|\s*$")
 MESSAGE = re.compile(r"^\s*([^\s:>-]+?)\s*(?:-->>|->>|-->|->|--x|-x|--\)|-\))\s*[+-]?\s*([^\s:]+?)\s*:")
 
 
@@ -183,6 +189,80 @@ def parse_collaboration(path):
     return [merged[k] for k in order], list(boxes.values()), messages, decompositions, warnings
 
 
+def parse_dispositions(path):
+    """{participant: (disposition, rationale)} from '%% Disposition: Id → value — rationale' comments, and warnings."""
+    found, warnings = {}, []
+    for pid, value, rationale in DISPOSITION.findall(path.read_text(encoding="utf-8")):
+        value = value.lower()
+        if value not in DISPOSITIONS or value == "decomposed":
+            warnings.append(f"{path}: disposition {value!r} for {pid!r} is not one of planned, leaf-by-decision, "
+                            "out-of-scope (a decomposed control has a '%% Decomposition:' comment instead); ignored")
+            continue
+        if pid in found:
+            warnings.append(f"{path}: {pid!r} has more than one '%% Disposition:' comment; kept the first")
+            continue
+        found[pid] = (value, (rationale or "").strip())
+    return found, warnings
+
+
+def _plain(cell):
+    """Table cell text without Markdown links, code ticks or emphasis; None when empty or a dash."""
+    text = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", cell)
+    text = re.sub(r"[`*_]", "", text).strip()
+    return None if text in ("", "-", "—", "–") else text
+
+
+def markdown_tables(text):
+    """Yield (heading, header cells, rows) for every Markdown table outside code fences."""
+    heading, lines, in_fence = "", text.splitlines(), False
+    i = 0
+    while i < len(lines):
+        line = lines[i]
+        if line.lstrip().startswith("```"):
+            in_fence = not in_fence
+        elif not in_fence:
+            m = re.match(r"^#{1,6}\s+(.*?)\s*$", line)
+            if m:
+                heading = m.group(1)
+            elif TABLE_ROW.match(line) and i + 1 < len(lines) and re.match(r"^\s*\|[\s:|-]+\|\s*$", lines[i + 1]):
+                header = [c.strip() for c in TABLE_ROW.match(line).group(1).split("|")]
+                rows, i = [], i + 2
+                while i < len(lines) and TABLE_ROW.match(lines[i]):
+                    rows.append([c.strip() for c in TABLE_ROW.match(lines[i]).group(1).replace("\\|", "\x00").split("|")])
+                    i += 1
+                yield heading, [_plain(h) or "" for h in header], [[(c or "").replace("\x00", "|") for c in r] for r in rows]
+                continue
+        i += 1
+
+
+def parse_domain_model(path):
+    """(classes, exclusions) from a domain-model.md.
+
+    classes: [(name, owner or None)] from the entities table when it has an Owner column, else None.
+    exclusions: [{"class", "reason"}] from a 'Carry-Down Exclusions' table (classes the parent's
+    control owns that this model leaves out)."""
+    if not path.is_file():
+        return None, []
+    classes, exclusions = None, []
+    for heading, header, rows in markdown_tables(path.read_text(encoding="utf-8")):
+        cols = [h.lower() for h in header]
+        if re.search(r"carry.?down exclusions", heading, re.I) and "class" in cols and "reason" in cols:
+            for r in rows:
+                name, reason = _plain(r[cols.index("class")]) if len(r) > cols.index("class") else None, \
+                    (r[cols.index("reason")].strip() if len(r) > cols.index("reason") else "")
+                if name:
+                    exclusions.append({"class": name, "reason": reason})
+        elif classes is None and re.search(r"entit|business class", heading, re.I) and cols and cols[0] == "class" \
+                and "owner" in cols:
+            classes = []
+            for r in rows:
+                name = _plain(r[0]) if r else None
+                owner = _plain(r[cols.index("owner")]) if len(r) > cols.index("owner") else None
+                if name:
+                    classes.append((name, owner))
+    return classes, exclusions
+
+
 class OldNamingError(Exception):
     """The tree still has folders named with the old convention; nothing is built."""
 
@@ -220,12 +300,16 @@ def log_decompositions(folder):
     return found
 
 
-def build(process_dir, existing=None):
-    """Return (document, warnings) for a process folder. `existing` is the current file's content, if any."""
+def build(process_dir, existing=None, drift=None):
+    """Return (document, warnings) for a process folder. `existing` is the current file's content, if any.
+
+    `drift`, when given, is a list that receives one message per control whose disposition is
+    recorded in the metadata but not in its diagram's '%% Disposition:' comment."""
     process_dir = Path(process_dir)
     existing = existing or {}
+    drift = drift if drift is not None else []
     old_nodes = existing.get("nodes", {})
-    warnings, nodes, box_map, level_messages = [], {}, {}, {}
+    warnings, nodes, box_map, level_messages, class_map = [], {}, {}, {}, {}
     root_collab = process_dir / "collaboration.md"
     if not root_collab.exists():
         raise FileNotFoundError(f"{root_collab} does not exist")
@@ -238,6 +322,8 @@ def build(process_dir, existing=None):
         """Add the participants of the model in `folder`; return their node keys."""
         source = f"{rel}/collaboration.md" if rel else "collaboration.md"
         parts, boxes, messages, decomps, warns = parse_collaboration(folder / "collaboration.md")
+        warnings.extend(warns)
+        comments, warns = parse_dispositions(folder / "collaboration.md")
         warnings.extend(warns)
         level_messages[level] = level_messages.get(level, 0) + len(messages)
         keys, renamed = [], {}
@@ -257,6 +343,9 @@ def build(process_dir, existing=None):
                          "decomposition_link": None, "box_boundary": p["box"]})
             if p["type"] != "entity":
                 node.pop("domain_class", None)
+            if p["type"] != "control":
+                for field in FIELDS_1_4:
+                    node.pop(field, None)
             node["complexity_metrics"] = None
             node["_interactions"] = sum(1 for a, b in messages if p["id"] in (a, b))
             node["_participants"] = len(parts)
@@ -293,7 +382,83 @@ def build(process_dir, existing=None):
             parent.update({"status": "decomposed", "folder": sub_rel,
                            "decomposition_link": f"{sub_rel}/collaboration.md"})
             parent["children"] = add_model(sub, sub_rel, target, level + 1, inherited | set(keys) | {target})
+            _, exclusions = parse_domain_model(sub / "domain-model.md")
+            for item in exclusions:
+                if not item["reason"]:
+                    warnings.append(f"{sub / 'domain-model.md'}: carry-down exclusion of {item['class']!r} has no reason; ignored")
+            exclusions = [x for x in exclusions if x["reason"]]
+            if exclusions and parent["type"] == "control":
+                parent["carry_down_exclusions"] = exclusions
+            else:
+                parent.pop("carry_down_exclusions", None)
+        apply_dispositions(source, keys, renamed, comments)
+        record_classes(folder, rel, keys, renamed)
         return keys
+
+    def apply_dispositions(source, keys, renamed, comments):
+        """Set each control's 1.4 disposition from its diagram comment, keeping one recorded only in the metadata."""
+        for pid in comments:
+            key = renamed.get(pid)
+            if key is None:
+                warnings.append(f"{source}: '%% Disposition:' names {pid!r}, which is not a participant of this diagram; ignored")
+            elif nodes[key]["type"] != "control":
+                warnings.append(f"{source}: '%% Disposition:' names {pid!r}, which is a {nodes[key]['type']}; "
+                                "only controls have a disposition; ignored")
+        for key in keys:
+            node = nodes[key]
+            if node["type"] != "control":
+                continue
+            pid = next((p for p, k in renamed.items() if k == key), key)
+            comment = comments.get(pid)
+            old = old_nodes.get(key, {})
+            if node["status"] == "decomposed":
+                node.pop("disposition_rationale", None)
+                if comment:
+                    warnings.append(f"{source}: {pid!r} has a sub-model folder, so it is decomposed; "
+                                    f"its '%% Disposition: … {comment[0]}' comment is out of date")
+                if "disposition" in old or comment:
+                    node["disposition"] = "decomposed"
+                continue
+            node.pop("carry_down_exclusions", None)
+            if comment and not comment[1]:
+                warnings.append(f"{source}: '%% Disposition:' for {pid!r} has no rationale (write "
+                                f"'%% Disposition: {pid} → {comment[0]} — <why>'); ignored")
+                comment = None
+            if comment:
+                node["disposition"], node["disposition_rationale"] = comment
+            elif old.get("disposition") in DISPOSITION_STATUS and old["disposition"] != "decomposed" \
+                    and old.get("disposition_rationale"):
+                node["disposition"], node["disposition_rationale"] = old["disposition"], old["disposition_rationale"]
+                drift.append(f"{source}: {pid!r} has disposition {old['disposition']!r} in {METADATA_FILE} but no "
+                             f"'%% Disposition:' comment in the diagram; add "
+                             f"'%% Disposition: {pid} → {old['disposition']} — {old['disposition_rationale']}'")
+            else:
+                node.pop("disposition", None)
+                node.pop("disposition_rationale", None)
+                continue
+            node["status"] = DISPOSITION_STATUS[node["disposition"]]
+
+    def record_classes(folder, rel, keys, renamed):
+        """Add this model's business classes and their owners (Owner column) to domain_classes."""
+        path = folder / "domain-model.md"
+        classes, _ = parse_domain_model(path)
+        if classes is None:
+            return
+        entries = []
+        for name, owner in classes:
+            if owner is not None:
+                key = renamed.get(owner, owner if owner in keys else None)
+                if key is None or nodes[key]["type"] not in ("control", "entity"):
+                    what = "not a participant of this model" if key is None else f"a {nodes[key]['type']}"
+                    warnings.append(f"{path}: owner {owner!r} of {name!r} is {what}; recorded as not known")
+                    owner = None
+                else:
+                    owner = key
+            if any(e["name"] == name for e in entries):
+                warnings.append(f"{path}: class {name!r} is listed twice in the entities table; kept the first")
+                continue
+            entries.append({"name": name, "owner": owner})
+        class_map[f"{rel}/domain-model.md" if rel else "domain-model.md"] = entries
 
     add_model(process_dir, "", None, 0, set())
 
@@ -314,11 +479,11 @@ def build(process_dir, existing=None):
                                          if nodes[c]["type"] == "control" and nodes[c]["status"] == "available"
                                          and counts[c] >= thresholds["decomposition_candidate_min_interactions"]],
         }
-    doc = assemble(process_dir, existing, nodes, box_map, level_messages, thresholds)
+    doc = assemble(process_dir, existing, nodes, box_map, level_messages, thresholds, class_map)
     return doc, list(dict.fromkeys(warnings))
 
 
-def assemble(process_dir, existing, nodes, box_map, level_messages, thresholds):
+def assemble(process_dir, existing, nodes, box_map, level_messages, thresholds, class_map=None):
     values = list(nodes.values())
     by_level = {}
     for n in values:
@@ -351,14 +516,22 @@ def assemble(process_dir, existing, nodes, box_map, level_messages, thresholds):
     root.setdefault("id", re.sub(r"[^a-z0-9]+", "-", root["name"].lower()).strip("-"))
     root["folder"] = process_dir.name
     root["level"] = 0
-    doc = {"schema_version": SCHEMA_VERSION, "root_process": root,
+    is_1_4 = bool(class_map) or any(f in n for n in values for f in FIELDS_1_4)
+    if is_1_4:
+        stats["disposition_counts"] = disposition_counts(nodes)
+        stats = {k: stats[k] for k in ("total_nodes", "max_depth", "leaf_count", "decomposed_count", "available_count",
+                                       "boundary_count", "box_boundary_count", "disposition_counts", "nodes_by_level",
+                                       "breadth_at_deepest_level", "scale_management")}
+    doc = {"schema_version": SCHEMA_VERSION_1_4 if is_1_4 else SCHEMA_VERSION, "root_process": root,
            "generated_at": existing.get("generated_at"), "last_updated": existing.get("last_updated"),
            "complexity_thresholds": thresholds, "nodes": nodes}
     if box_map:
         doc["box_boundaries"] = box_map
+    if class_map:
+        doc["domain_classes"] = class_map
     doc["hierarchy_statistics"] = stats
     for key, value in existing.items():  # keep top-level fields this builder does not own
-        if key not in doc and key not in ("box_boundaries",):
+        if key not in doc and key not in ("box_boundaries", "domain_classes"):
             doc[key] = value
     return doc
 
@@ -426,13 +599,41 @@ def process_index(process_dir, doc):
     colours = ["#e1f5fe", "#e8f5e8", "#fff3e0", "#f3e5f5"]
     for rel, level, _ in models:
         lines.append(f"    style {ids[rel]} fill:{colours[min(level, len(colours) - 1)]}")
+    lines += ["```", ""] + disposition_section(process_dir, doc, models)
     stats = doc["hierarchy_statistics"]
-    lines += ["```", "", "## Statistics", "", "| Metric | Value |", "|--------|-------|",
+    lines += ["## Statistics", "", "| Metric | Value |", "|--------|-------|",
               f"| Model Levels | {max(level for _, level, _ in models) + 1} |",
               f"| Models | {len(models)} |",
               f"| Participants | {stats['total_nodes']} |",
               f"| Decomposed Participants | {stats['decomposed_count']} |"]
     return "\n".join(lines) + "\n"
+
+
+def disposition_section(process_dir, doc, models):
+    """Index lines: each model's control dispositions, and the planned controls waiting for a sub-model."""
+    number = Path(process_dir).name
+    lines = ["## Decomposition Dispositions", "",
+             "Every control needs a disposition: decomposed, planned, leaf-by-decision or out-of-scope "
+             "(hierarchy-validation HC-1).", "",
+             "| Model | Controls | Decomposed | Planned | Leaf by decision | Out of scope | Not recorded |",
+             "|-------|----------|------------|---------|------------------|--------------|--------------|"]
+    planned, total = [], {d: 0 for d in DISPOSITIONS + ("not-recorded",)}
+    for rel, _, name in models:
+        source = f"{rel}/collaboration.md" if rel else "collaboration.md"
+        controls = {k: n for k, n in doc["nodes"].items() if n.get("source_diagram") == source}
+        counts = disposition_counts(controls)
+        for k, v in counts.items():
+            total[k] += v
+        label = f"{number} - {name}" if not rel else f"{rel} - {name}"
+        lines.append(f"| {_cell(label)} | {sum(counts.values())} | " + " | ".join(str(counts[d]) for d in DISPOSITIONS) +
+                     f" | {counts['not-recorded']} |")
+        planned += [(label, n) for n in controls.values() if disposition_of(n) == "planned"]
+    lines.append(f"| **All models** | {sum(total.values())} | " + " | ".join(str(total[d]) for d in DISPOSITIONS) +
+                 f" | {total['not-recorded']} |")
+    lines += ["", "### Pending Sub-Models", ""]
+    lines += [f"- {_cell(n['label'])} (`{n['id']}`) in {_cell(label)}: {_cell(n.get('disposition_rationale', ''))}"
+              for label, n in planned] or ["None: no control is planned for decomposition."]
+    return lines + [""]
 
 
 def refresh(process_dir, check=False, now=None):
@@ -443,8 +644,9 @@ def refresh(process_dir, check=False, now=None):
     process_dir = Path(process_dir)
     path = process_dir / METADATA_FILE
     existing = json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
+    drift = []
     try:
-        doc, warnings = build(process_dir, existing)
+        doc, warnings = build(process_dir, existing, drift)
     except OldNamingError as exc:
         return "old-naming", [], [f"{f}: {CONVERT_HINT}" for f in exc.folders]
     except ValueError as exc:
@@ -452,6 +654,7 @@ def refresh(process_dir, check=False, now=None):
     errors = validate(doc)
     if errors:
         return "invalid", warnings, errors
+    warnings = warnings + drift
     meta_same = existing is not None and comparable(existing) == comparable(doc)
     if meta_same:
         doc = existing
@@ -462,8 +665,10 @@ def refresh(process_dir, check=False, now=None):
     index_path = process_dir / INDEX_MD
     index_text = process_index(process_dir, doc)
     index_same = index_path.exists() and index_path.read_text(encoding="utf-8") == index_text
-    if meta_same and index_same:
+    if meta_same and index_same and not (check and drift):
         return "unchanged", warnings, []
+    if check and meta_same and index_same:
+        return "stale", warnings, []  # a disposition is recorded in the metadata but not in its diagram
     if check:
         return ("missing" if existing is None else "stale"), warnings, []
     if not meta_same:

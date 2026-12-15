@@ -21,6 +21,19 @@ flowchart TD
     style M0 fill:#e1f5fe
 ```
 
+## Decomposition Dispositions
+
+Every control needs a disposition: decomposed, planned, leaf-by-decision or out-of-scope (hierarchy-validation HC-1).
+
+| Model | Controls | Decomposed | Planned | Leaf by decision | Out of scope | Not recorded |
+|-------|----------|------------|---------|------------------|--------------|--------------|
+| 02 - UI Prototype Skill Development Process | 0 | 0 | 0 | 0 | 0 | 0 |
+| **All models** | 0 | 0 | 0 | 0 | 0 | 0 |
+
+### Pending Sub-Models
+
+None: no control is planned for decomposition.
+
 ## Statistics
 
 | Metric | Value |

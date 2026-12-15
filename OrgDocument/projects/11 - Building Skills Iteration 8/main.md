@@ -33,4 +33,4 @@ SC-001 to SC-010 in [goals.md](artifacts/Analysis/goals.md): every control has a
 ---
 **Project Status**: In Progress  
 **Last Updated**: 2026-12-14  
-**Next Steps**: Planned: [15 tasks](artifacts/Analysis/task-breakdown.md), 26.58 person-days, [schedule](artifacts/Analysis/project-schedule.md) in working days; T01 (schema 1.4) completed 2026-12-14; next, T02 (build_metadata.py) or the T04/T05 instructions
+**Next Steps**: Planned: [15 tasks](artifacts/Analysis/task-breakdown.md), 26.58 person-days, [schedule](artifacts/Analysis/project-schedule.md) in working days; T01 (schema 1.4) and T02 (build_metadata.py) completed 2026-12-14; next, T03 (backfill preview) or the T04/T05 instructions

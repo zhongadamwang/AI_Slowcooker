@@ -261,7 +261,205 @@ class BuildTest(unittest.TestCase):
         self.assertFalse(any("depth" in w.lower() for w in warnings))
 
 
+ROOT_DOMAIN = """# Domain Model
+
+```mermaid
+classDiagram
+    class Order
+```
+
+## Entities
+
+| Class | What it is | Owner |
+|---|---|---|
+| Order | A customer order | `Orders` |
+| `Product` | An item for sale | [Catalog](collaboration.md) |
+| Coupon | A discount | — |
+"""
+
+CHILD_DOMAIN = """# Child Domain Model
+
+## Entities
+
+| Class | Owner |
+|---|---|
+| Order | OrderRecord |
+| Price | Pricing |
+
+## Carry-Down Exclusions
+
+| Class | Reason |
+|---|---|
+| Coupon | Applied at checkout, outside order handling |
+"""
+
+
+class DispositionTest(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.proc = make_process(self.tmp.name)
+        self.child = self.proc / "01" / "collaboration.md"
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def read(self):
+        return json.loads((self.proc / "hierarchy-metadata.json").read_text(encoding="utf-8"))
+
+    def comment(self, text):
+        self.child.write_text(CHILD_DIAGRAM.replace("    Web->>OrderApi: Submit", text + "\n    Web->>OrderApi: Submit"),
+                              encoding="utf-8")
+
+    def test_each_comment_form_sets_disposition_and_status(self):
+        for value, sep, status in (("planned", "—", "available"), ("leaf-by-decision", "-", "leaf"),
+                                   ("out-of-scope", "--", "leaf")):
+            self.comment(f"    %% Disposition: Payments -> {value} {sep} Handled by the bank")
+            doc, warnings = build(self.proc)
+            node = doc["nodes"]["Payments"]
+            self.assertEqual((node["disposition"], node["disposition_rationale"], node["status"]),
+                             (value, "Handled by the bank", status), value)
+            self.assertEqual(doc["schema_version"], "1.4")
+            self.assertEqual(validate(doc), [])
+
+    def test_decomposed_controls_need_no_comment(self):
+        doc, _ = build(self.proc)
+        self.assertEqual(doc["schema_version"], "1.3")  # nothing 1.4 in the sources: file stays 1.3
+        self.assertNotIn("disposition", doc["nodes"]["Orders"])
+        self.assertNotIn("disposition_counts", doc["hierarchy_statistics"])
+
+    def test_disposition_counts(self):
+        self.comment("    %% Disposition: Payments → planned — Next release")
+        doc, _ = build(self.proc)
+        self.assertEqual(doc["hierarchy_statistics"]["disposition_counts"],
+                         {"decomposed": 2, "planned": 1, "leaf-by-decision": 0, "out-of-scope": 0, "not-recorded": 1})
+
+    def test_comment_without_rationale_is_ignored_with_a_warning(self):
+        self.comment("    %% Disposition: Payments → planned")
+        doc, warnings = build(self.proc)
+        self.assertNotIn("disposition", doc["nodes"]["Payments"])
+        self.assertTrue(any("has no rationale" in w for w in warnings))
+
+    def test_bad_comments_are_reported(self):
+        self.comment("    %% Disposition: Payments → someday — x\n    %% Disposition: OrderRecord → planned — x\n"
+                     "    %% Disposition: Ghost → planned — x")
+        doc, warnings = build(self.proc)
+        self.assertTrue(any("'someday'" in w for w in warnings))
+        self.assertTrue(any("'OrderRecord', which is a entity" in w for w in warnings))
+        self.assertTrue(any("'Ghost', which is not a participant" in w for w in warnings))
+        self.assertEqual(validate(doc), [])
+
+    def test_comment_on_a_decomposed_control_is_reported(self):
+        text = ROOT_DIAGRAM.replace("    %% Decomposition: Orders", "    %% Disposition: Orders → planned — later\n    %% Decomposition: Orders")
+        (self.proc / "collaboration.md").write_text(text, encoding="utf-8")
+        doc, warnings = build(self.proc)
+        self.assertEqual((doc["nodes"]["Orders"]["status"], doc["nodes"]["Orders"]["disposition"]), ("decomposed", "decomposed"))
+        self.assertNotIn("disposition_rationale", doc["nodes"]["Orders"])
+        self.assertTrue(any("out of date" in w for w in warnings))
+
+    def test_disposition_survives_refresh_and_comment_change(self):
+        self.comment("    %% Disposition: Payments → planned — Next release")
+        refresh(self.proc, now="2026-12-10T00:00:00Z")
+        self.assertEqual(refresh(self.proc, now="2026-12-11T00:00:00Z")[0], "unchanged")
+        self.comment("    %% Disposition: Payments → leaf-by-decision — Bank does it")
+        self.assertEqual(main(["--check", str(self.proc)]), 1)
+        refresh(self.proc, now="2026-12-12T00:00:00Z")
+        node = self.read()["nodes"]["Payments"]
+        self.assertEqual((node["disposition"], node["status"]), ("leaf-by-decision", "leaf"))
+
+    def test_metadata_only_disposition_is_kept_and_reported_stale(self):
+        self.comment("    %% Disposition: Payments → planned — Next release")
+        refresh(self.proc, now="2026-12-10T00:00:00Z")
+        self.child.write_text(CHILD_DIAGRAM, encoding="utf-8")  # comment removed from the diagram
+        status, warnings, _ = refresh(self.proc, check=True)
+        self.assertEqual(status, "stale")
+        self.assertTrue(any("no '%% Disposition:' comment" in w for w in warnings))
+        self.assertEqual(main(["--check", str(self.proc)]), 1)
+        refresh(self.proc, now="2026-12-11T00:00:00Z")
+        self.assertEqual(self.read()["nodes"]["Payments"]["disposition"], "planned")  # kept, not dropped
+
+    def test_decomposing_a_planned_control_makes_it_decomposed(self):
+        self.comment("    %% Disposition: Payments → planned — Next release\n    %% Decomposition: Payments → 02/collaboration.md")
+        sub = self.proc / "01" / "02"
+        sub.mkdir()
+        (sub / "collaboration.md").write_text(GRANDCHILD_DIAGRAM.replace("OrderApi", "Payments"), encoding="utf-8")
+        doc, warnings = build(self.proc)
+        node = doc["nodes"]["Payments"]
+        self.assertEqual((node["status"], node["disposition"]), ("decomposed", "decomposed"))
+        self.assertNotIn("disposition_rationale", node)
+
+
+class OwnershipTest(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.proc = make_process(self.tmp.name)
+        (self.proc / "domain-model.md").write_text(ROOT_DOMAIN, encoding="utf-8")
+        (self.proc / "01" / "domain-model.md").write_text(CHILD_DOMAIN, encoding="utf-8")
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def test_owner_column_becomes_domain_classes(self):
+        doc, warnings = build(self.proc)
+        self.assertEqual(doc["schema_version"], "1.4")
+        self.assertEqual(doc["domain_classes"]["domain-model.md"],
+                         [{"name": "Order", "owner": "Orders"}, {"name": "Product", "owner": "Catalog"},
+                          {"name": "Coupon", "owner": None}])
+        self.assertEqual(doc["domain_classes"]["01/domain-model.md"],
+                         [{"name": "Order", "owner": "OrderRecord"}, {"name": "Price", "owner": "Pricing"}])
+        self.assertEqual(validate(doc), [])
+
+    def test_exclusions_go_on_the_decomposed_parent(self):
+        doc, _ = build(self.proc)
+        self.assertEqual(doc["nodes"]["Orders"]["carry_down_exclusions"],
+                         [{"class": "Coupon", "reason": "Applied at checkout, outside order handling"}])
+        self.assertNotIn("carry_down_exclusions", doc["nodes"]["Pricing"])
+
+    def test_owner_from_another_model_or_of_wrong_type_is_reported(self):
+        (self.proc / "domain-model.md").write_text(ROOT_DOMAIN.replace("`Orders`", "Pricing").replace(
+            "[Catalog](collaboration.md)", "Web"), encoding="utf-8")
+        doc, warnings = build(self.proc)
+        owners = {e["name"]: e["owner"] for e in doc["domain_classes"]["domain-model.md"]}
+        self.assertEqual((owners["Order"], owners["Product"]), (None, None))
+        self.assertTrue(any("'Pricing' of 'Order' is not a participant of this model" in w for w in warnings))
+        self.assertTrue(any("'Web' of 'Product' is a boundary" in w for w in warnings))
+        self.assertEqual(validate(doc), [])
+
+    def test_table_without_owner_column_is_not_recorded(self):
+        (self.proc / "domain-model.md").write_text("## Entities\n\n| Class | What it is |\n|---|---|\n| Order | x |\n",
+                                                   encoding="utf-8")
+        doc, _ = build(self.proc)
+        self.assertNotIn("domain-model.md", doc["domain_classes"])
+
+    def test_exclusion_without_reason_is_ignored(self):
+        (self.proc / "01" / "domain-model.md").write_text(CHILD_DOMAIN.replace("Applied at checkout, outside order handling", " "),
+                                                         encoding="utf-8")
+        doc, warnings = build(self.proc)
+        self.assertNotIn("carry_down_exclusions", doc["nodes"]["Orders"])
+        self.assertTrue(any("has no reason" in w for w in warnings))
+
+    def test_refresh_is_stable(self):
+        refresh(self.proc, now="2026-12-10T00:00:00Z")
+        self.assertEqual(refresh(self.proc, now="2026-12-11T00:00:00Z")[0], "unchanged")
+        self.assertEqual(main(["--check", str(self.proc)]), 0)
+
+
 class IndexTest(unittest.TestCase):
+    def test_process_index_shows_dispositions_and_pending_sub_models(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            proc = make_process(tmp)
+            child = proc / "01" / "collaboration.md"
+            child.write_text(CHILD_DIAGRAM.replace("    Web->>OrderApi: Submit",
+                                                   "    %% Disposition: Payments → planned — Next release\n    Web->>OrderApi: Submit"),
+                             encoding="utf-8")
+            refresh(proc, now="2026-12-10T00:00:00Z")
+            text = (proc / "hierarchy-index.md").read_text(encoding="utf-8")
+            self.assertIn("## Decomposition Dispositions", text)
+            self.assertIn("| 01 - Order Process | 1 | 1 | 0 | 0 | 0 | 0 |", text)
+            self.assertIn("| 01 - Order Handling Boundary | 2 | 1 | 1 | 0 | 0 | 0 |", text)
+            self.assertIn("| 01/01 - Pricing Engine | 1 | 0 | 0 | 0 | 0 | 1 |", text)
+            self.assertIn("| **All models** | 4 | 2 | 1 | 0 | 0 | 1 |", text)
+            self.assertIn("- Payment Service (`Payments`) in 01 - Order Handling Boundary: Next release", text)
+
     def test_index_lists_processes_and_skips_folders_without_diagram(self):
         with tempfile.TemporaryDirectory() as tmp:
             make_process(tmp)
@@ -350,6 +548,23 @@ class RealOrgModelTest(unittest.TestCase):
             doc, _ = build(proc, existing)
             self.assertEqual(validate(doc), [], proc.name)
         self.assertGreater(seen, 0)
+
+    def test_orgmodel_disposition_baseline(self):
+        """PRJ-11 baseline: model 01 has 11 decomposed controls; 01 and 03 have 46 controls with no disposition
+        until the remediation (T13) records them."""
+        org = REPO_ROOT / "OrgDocument" / "orgModel"
+        if not (org / "01" / "collaboration.md").exists():
+            self.skipTest("orgModel not present")
+        from metadata_schema import disposition_counts
+        total = {}
+        for proc in ("01", "02", "03"):
+            existing = json.loads((org / proc / "hierarchy-metadata.json").read_text(encoding="utf-8"))
+            doc, _ = build(org / proc, existing)
+            for k, v in disposition_counts(doc["nodes"]).items():
+                total[k] = total.get(k, 0) + v
+        if total["not-recorded"] != 46:
+            self.skipTest("orgModel dispositions have been recorded since the baseline")
+        self.assertEqual((total["decomposed"], total["not-recorded"]), (11, 46))
 
 
 if __name__ == "__main__":
