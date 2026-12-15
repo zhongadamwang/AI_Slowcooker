@@ -9,7 +9,7 @@ Every participant in a hierarchical collaboration diagram must be classified int
 | Actor | `actor` | External entity that initiates interactions | No |
 | Boundary | `boundary` | Interface mediator between actors and internal components | No |
 | Control | `control` | Business logic / orchestration component | **Yes** |
-| Entity | `entity` | Data store or passive resource | No |
+| Entity | `entity` | One business entity (a passive record the process reads or writes, such as Order or Invoice) | No |
 
 ### Automatic Type Inference Rules
 
@@ -29,7 +29,7 @@ When a participant does not have an explicit stereotype, the skill infers its ty
 
 3. **Entity inference** — A participant is classified as `entity` when:
    - It primarily **receives** data operation messages (CRUD: store, retrieve, query, update, delete)
-   - Its name matches data patterns: *DB*, *Database*, *Repository*, *Store*, *Cache*, *Registry*, *Storage*, *Table*, *Queue*
+   - Its name matches data patterns: *DB*, *Database*, *Repository*, *Store*, *Cache*, *Registry*, *Storage*, *Table*, *Queue*. A participant named after where data is kept usually stands for several business classes: name it after the one business class it holds instead (see Rule 5)
    - It **does not initiate** complex orchestration sequences
    - It has a `<<Entity>>` stereotype tag in domain concepts
 
@@ -161,6 +161,16 @@ Customer (actor) ->> Service (control)   ❌ skips boundary
 #### Rule 4: Entity Stability
 - `entity`-type participants **should not** be decomposed
 - Entities represent stable data/resource concerns; if internal detail is needed, model it as a separate entity-relationship diagram rather than a process decomposition
+
+#### Rule 5: Individual Entities
+- Each `entity` participant stands for **one** business entity: one class of the model's `domain-model.md`, with the same name (or mapped through `domain_class` in `hierarchy-metadata.json`).
+- A participant that stands for several business classes is not allowed: a list, set or aggregate such as "Order Data" (Order, OrderLine, Invoice) or "Customer DB". Split it into one participant per class, each named like its class, and draw each message to the class it actually reads or writes.
+- There is no aggregate or list mapping from one participant to several classes. `hierarchy-validation` HE-1 checks that each entity participant resolves to a class.
+
+#### Advisory: Device or System Typed as Entity
+- A participant typed `entity` whose id or label names a device or a system raises an **advisory** (not an error) asking the user to confirm the classification. Patterns: *PLC*, *HMI*, *SCADA*, *Sensor*, *Device*, *Terminal*, *Printer*, *Scanner*, *Machine*, *Robot*, *Server*, *System*, *ERP*, *CRM*, *MES*.
+- A device or system usually acts: it is a `control` (it runs logic the process depends on), or an `actor` (it is outside the boundary and starts interactions). It is an `entity` only when the diagram uses it as a passive record.
+- Message: `Advisory: [Id] ("[Label]") is typed entity but its name suggests a device or system. Confirm entity, or change it to control or actor.` Keep the type the user confirms; record a confirmed `entity` with a `%% Stereotypes:` entry as usual.
 
 ### Type Consistency Across Hierarchy Levels
 

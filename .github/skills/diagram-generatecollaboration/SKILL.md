@@ -229,7 +229,7 @@ sequenceDiagram
     OrderSvc->>OrderDB: Store Order
 ```
 
-Read [references/stereotype-classification.md](references/stereotype-classification.md) for the full inference rules, manual overrides, the validation error formats, and type consistency across hierarchy levels.
+Read [references/stereotype-classification.md](references/stereotype-classification.md) for the full inference rules, manual overrides, the validation error formats, the individual-entity rule (one entity participant per business class), the advisory for a device or system typed `entity`, and type consistency across hierarchy levels.
 
 ## Box Syntax
 

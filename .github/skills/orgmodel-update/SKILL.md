@@ -3,8 +3,8 @@ name: orgmodel-update
 description: Apply accepted changes to the organization's model documents in OrgDocument/orgModel - process overviews, domain models with class diagrams, process flows, collaboration diagrams, vocabulary, and test case lists - from a project's domain analysis and the accepted plans of process-merge, model-integration, and process-findtopandupdate, without overwriting files documentation-automation owns, and record what changed in orgmodel-update-summary.md. The only skill that writes the orgModel from project analysis. Use when analysis or an accepted integration plan should now be reflected in the organizational model, or when the user asks to update the orgModel, vocabulary, or test case list.
 license: MIT
 metadata:
-  version: 1.1.0
-  last-updated: "2026-11-17"
+  version: 1.2.0
+  last-updated: "2026-12-15"
 ---
 
 # OrgModel Update
@@ -97,10 +97,20 @@ domain-alignentities   ├─→ orgmodel-update ─→ vocabulary.md, test-case
 - [ ] **test-case-list.md**: Added [N] test cases, updated [N] existing
 
 ### Validation Results
+- [ ] Entity references: [N] HE-1 errors, [N] HE-2 warnings (details below)
 - [ ] Cross-reference integrity maintained
 - [ ] Terminology consistency verified
 - [ ] Process flow completeness validated
 - [ ] Test coverage assessment completed
+
+### Entity References
+
+| Process | Rule | Severity | Location | Finding | Fix |
+|---------|------|----------|----------|---------|-----|
+| [NN] | HE-1 | ERROR | [model]/collaboration.md: [EntityId] | [entity has no class in domain-model.md] | [add the class, or set domain_class] |
+| [NN] | HE-2 | WARNING | [model]/domain-model.md: [Class] | [class has no owner] | [name its owner in the Owner column] |
+
+[Or: "Entity references: no findings."]
 
 ## Next Steps
 - Review updated orgModel for completeness
@@ -185,6 +195,18 @@ classDiagram
     classDef ai fill:#e8f5e8
 ```
 
+## Entities
+
+| Class | What it is | Owner |
+|-------|------------|-------|
+| [ClassName] | [one-line description] | [ParticipantId of the control or entity in this model's collaboration.md whose scope holds it] |
+
+## Carry-Down Exclusions  <!-- only in a sub-model that leaves out a class its parent's decomposed control owns -->
+
+| Class | Reason |
+|-------|--------|
+| [ClassName] | [why this boundary leaves it out] |
+
 ## Actors
 [Textual descriptions of actors shown in diagram]
 
@@ -194,6 +216,8 @@ classDiagram
 ## Key Relationships
 [Textual descriptions of relationships shown in diagram]
 ```
+
+When adding a class, add its row to the `## Entities` table with its owner. When updating a `domain-model.md`, keep the `Owner` column and the `## Carry-Down Exclusions` table as they are unless the accepted change is about them; `hierarchy-management`'s `build_metadata.py` reads both (schema 1.4). The ownership and carry-down rules are those of `documentation-automation` Step 6. When editing a `collaboration.md` this skill may write, keep every `%% Decomposition:` and `%% Disposition:` comment, and add one `entity` participant per business class (no participant standing for several classes).
 
 #### Diagram-Text Synchronization
 - **Entity alignment**: Ensure diagram entities match textual descriptions
@@ -216,8 +240,17 @@ classDiagram
 **Cross-Reference Validation**:
 - Verify all internal links to process documents remain valid
 - Ensure terminology consistency across all orgModel files
-- Validate entity references between domain model and collaborations
+- Validate entity references between domain model and collaborations (see Entity References below)
 - Check test case traceability to source requirements
+
+**Entity References (HE-1, HE-2)**:
+
+The checks are `hierarchy-validation`'s HE-1 (Entity Participant Resolves) and HE-2 (Entity Ownership); this skill runs them, it does not redefine them.
+
+1. After writing, for each orgModel process folder whose `collaboration.md` or `domain-model.md` this run changed, refresh the metadata (`python3 .github/skills/hierarchy-management/scripts/build_metadata.py [process-folder]`), then run `python3 .github/skills/hierarchy-validation/scripts/check_decomposition_coverage.py --json --relaxed [process-folder]`.
+2. **HE-1 — ERROR.** An `entity` participant in a `collaboration.md` names no class in its own model's `domain-model.md`, by its id or through the node's `domain_class`. When the participant comes from this run, fix it before finishing: add the class to the domain model (or set `domain_class` to the class it stands for). Otherwise report it.
+3. **HE-2 — WARNING.** A business class has no owner, or its owner is not a control or entity participant of the same model. Add the owner when this run added the class and the owner is clear from the accepted change; otherwise report it for the model's owner to decide.
+4. Write every finding (process, rule, severity, location, message, fix) to the `### Entity References` section of `orgmodel-update-summary.md`, and list unresolved HE-1 errors under Next Steps. HC and HE-3 findings in the same output are left to `hierarchy-management` and `documentation-automation`; mention their counts only.
 
 **Structure Integrity**:
 - Confirm file naming conventions compliance
