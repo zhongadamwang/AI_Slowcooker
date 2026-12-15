@@ -28,9 +28,9 @@ Fix decomposition allocation in the EDPS skill system: every control gets a reco
 SC-001 to SC-010 in [goals.md](artifacts/Analysis/goals.md): every control has a recorded disposition, every business class has an owner and is carried down, the HC and HE checks and the compliance score report missing work, and this branch's orgModel is brought to full coverage.
 
 ## Timeline
-To be defined in [project-plan.md](project-plan.md).
+26.58 working days with one person plus a 2.9-day buffer; start date uncommitted. See [project-plan.md](project-plan.md).
 
 ---
 **Project Status**: Initialized — Awaiting Requirements  
 **Last Updated**: 2026-12-14  
-**Next Steps**: Goals extracted and [15 tasks](artifacts/Analysis/task-breakdown.md) derived in 5 phases; next, estimate effort and build the schedule
+**Next Steps**: Planned: [15 tasks](artifacts/Analysis/task-breakdown.md), 26.58 person-days, [schedule](artifacts/Analysis/project-schedule.md) in working days; next, agree the start date and staffing, then start T01

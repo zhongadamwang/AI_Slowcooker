@@ -10,3 +10,8 @@ Generated analysis outputs for this project, such as requirements, goals and the
 - [`goals.json`](goals.json) — The same goals for downstream skills
 - [`task-breakdown.md`](task-breakdown.md) — 15 tasks in 5 phases, dependencies and coverage
 - [`task-breakdown.json`](task-breakdown.json) — The same breakdown for downstream skills
+- [`effort-estimates.md`](effort-estimates.md) / [`.json`](effort-estimates.json) — PERT estimates: 26.58 person-days expected
+- [`estimation-confidence.md`](estimation-confidence.md) — Confidence by task and the calibration note
+- [`project-schedule.md`](project-schedule.md) / [`.json`](project-schedule.json) — One-person schedule in working days (calendar uncommitted)
+- [`critical-path-analysis.md`](critical-path-analysis.md) — Critical path, slack and compression options
+- [`milestone-plan.md`](milestone-plan.md) — Milestones M1 to M6

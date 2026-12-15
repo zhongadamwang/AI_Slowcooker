@@ -3,7 +3,7 @@
 **Task ID**: T15
 **Phase**: Phase 5 - Model Remediation and Close
 **Priority**: P1
-**Estimated Effort**: TBD
+**Estimated Effort**: 0.83 person-days (PERT 0.5/0.75/1.5, confidence 80%)
 **Status**: Not Started
 **Assigned**: Unassigned
 **Category**: documentation

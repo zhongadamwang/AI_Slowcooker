@@ -3,7 +3,7 @@
 **Task ID**: T13
 **Phase**: Phase 5 - Model Remediation and Close
 **Priority**: P0
-**Estimated Effort**: TBD
+**Estimated Effort**: 4.0 person-days (PERT 2.5/3.5/7.5, confidence 55%)
 **Status**: Not Started
 **Assigned**: Unassigned
 **Category**: integration

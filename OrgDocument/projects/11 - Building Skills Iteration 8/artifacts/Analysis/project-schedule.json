@@ -1,0 +1,413 @@
+{
+  "project_id": "PRJ-11",
+  "generated_at": "2026-12-14T20:00:00Z",
+  "schedule_version": "1.0",
+  "calendar_status": "uncommitted: no start date agreed; schedule in working days from day 0",
+  "staffing_assumption": "One person at 100% (assumed, not confirmed), with the owner available for T12 decisions and T15 sign-off",
+  "project_duration": {
+    "start_date": "Uncommitted",
+    "end_date": "Uncommitted",
+    "working_days": 26.58,
+    "buffer_days": 2.9,
+    "total_duration_days": 29.48,
+    "unlimited_people_duration": 17.56
+  },
+  "critical_path": {
+    "duration_days": 17.56,
+    "tasks": [
+      "T01",
+      "T02",
+      "T07",
+      "T09",
+      "T11",
+      "T12",
+      "T13",
+      "T14",
+      "T15"
+    ],
+    "slack_analysis": {
+      "T01": 0.0,
+      "T02": 0.0,
+      "T03": 2.87,
+      "T04": 6.54,
+      "T05": 5.17,
+      "T06": 5.17,
+      "T07": 0.0,
+      "T08": 0.54,
+      "T09": 0.0,
+      "T10": 2.87,
+      "T11": 0.0,
+      "T12": 0.0,
+      "T13": 0.0,
+      "T14": 0.0,
+      "T15": 0.0
+    },
+    "near_critical": [
+      "T08"
+    ],
+    "note": "From the unlimited-people network; with one person every task is on one chain"
+  },
+  "resource_allocation": {
+    "total_effort_days": 26.58,
+    "peak_resource_demand": 3,
+    "resource_leveling_applied": true,
+    "team_assignments": [
+      {
+        "resource_id": "R1",
+        "resource_type": "developer",
+        "allocation_percentage": 100.0,
+        "assigned_tasks": [
+          "T01",
+          "T02",
+          "T07",
+          "T05",
+          "T03",
+          "T10",
+          "T09",
+          "T04",
+          "T08",
+          "T06",
+          "T11",
+          "T12",
+          "T13",
+          "T14",
+          "T15"
+        ]
+      }
+    ]
+  },
+  "buffer": {
+    "days": 2.9,
+    "method": "1.28 x project standard deviation x 1.5 widening (about 90% one-sided), because with one person the whole project is one chain"
+  },
+  "milestones": [
+    {
+      "milestone_id": "M1",
+      "name": "Metadata and scripts ready",
+      "description": "Schema 1.4 validates, build_metadata.py reads dispositions and owners, and the backfill preview writes nothing until confirmed",
+      "target_working_day": 10.93,
+      "target_working_day_unlimited": 5.93,
+      "target_date": "Uncommitted",
+      "milestone_type": "phase-end",
+      "tasks": [
+        "T01",
+        "T02",
+        "T03"
+      ],
+      "success_criteria": [
+        "Schema 1.4 validates, build_metadata.py reads dispositions and owners, and the backfill preview writes nothing until confirmed"
+      ],
+      "stakeholders": [
+        "Project owner"
+      ]
+    },
+    {
+      "milestone_id": "M2",
+      "name": "Skills and checks ready",
+      "description": "Skill instructions updated; HC/HE rules, compliance scoring, S10 gate, map and lint in place with tests passing",
+      "target_working_day": 17.82,
+      "target_working_day_unlimited": 8.8,
+      "target_date": "Uncommitted",
+      "milestone_type": "phase-end",
+      "tasks": [
+        "T04",
+        "T05",
+        "T06",
+        "T07",
+        "T08",
+        "T09",
+        "T10"
+      ],
+      "success_criteria": [
+        "Skill instructions updated; HC/HE rules, compliance scoring, S10 gate, map and lint in place with tests passing"
+      ],
+      "stakeholders": [
+        "Project owner"
+      ]
+    },
+    {
+      "milestone_id": "M3",
+      "name": "Acceptance before remediation",
+      "description": "On the unchanged orgModel, HC-1 reports the 46 controls, HE-2 the unowned classes, and the status is not COMPLIANT (SC-009)",
+      "target_working_day": 18.95,
+      "target_working_day_unlimited": 9.93,
+      "target_date": "Uncommitted",
+      "milestone_type": "quality-gate",
+      "tasks": [
+        "T11"
+      ],
+      "success_criteria": [
+        "On the unchanged orgModel, HC-1 reports the 46 controls, HE-2 the unowned classes, and the status is not COMPLIANT (SC-009)"
+      ],
+      "stakeholders": [
+        "Project owner"
+      ]
+    },
+    {
+      "milestone_id": "M4",
+      "name": "Owner decisions recorded",
+      "description": "Every control has an owner-chosen disposition and every business class an owner",
+      "target_working_day": 20.62,
+      "target_working_day_unlimited": 11.6,
+      "target_date": "Uncommitted",
+      "milestone_type": "decision",
+      "tasks": [
+        "T12"
+      ],
+      "success_criteria": [
+        "Every control has an owner-chosen disposition and every business class an owner"
+      ],
+      "stakeholders": [
+        "Project owner"
+      ]
+    },
+    {
+      "milestone_id": "M5",
+      "name": "orgModel remediated and rechecked",
+      "description": "HC-1, HE-1 and HE-3 report nothing, EP-5 coverage is 100%, and the new compliance report is written (SC-010)",
+      "target_working_day": 25.75,
+      "target_working_day_unlimited": 16.73,
+      "target_date": "Uncommitted",
+      "milestone_type": "quality-gate",
+      "tasks": [
+        "T13",
+        "T14"
+      ],
+      "success_criteria": [
+        "HC-1, HE-1 and HE-3 report nothing, EP-5 coverage is 100%, and the new compliance report is written (SC-010)"
+      ],
+      "stakeholders": [
+        "Project owner"
+      ]
+    },
+    {
+      "milestone_id": "M6",
+      "name": "Owner sign-off",
+      "description": "The owner reviews the change summary and signs off",
+      "target_working_day": 26.58,
+      "target_working_day_unlimited": 17.56,
+      "target_date": "Uncommitted",
+      "milestone_type": "sign-off",
+      "tasks": [
+        "T15"
+      ],
+      "success_criteria": [
+        "The owner reviews the change summary and signs off"
+      ],
+      "stakeholders": [
+        "Project owner"
+      ]
+    }
+  ],
+  "schedule_tasks": [
+    {
+      "task_id": "T01",
+      "duration_days": 1.13,
+      "earliest_start": 0,
+      "earliest_finish": 1.13,
+      "latest_start": 0.0,
+      "latest_finish": 1.13,
+      "slack": 0.0,
+      "one_person_start": 0.0,
+      "one_person_finish": 1.13,
+      "assigned_resource": "R1",
+      "is_critical": true
+    },
+    {
+      "task_id": "T02",
+      "duration_days": 2.67,
+      "earliest_start": 1.13,
+      "earliest_finish": 3.8,
+      "latest_start": 1.13,
+      "latest_finish": 3.8,
+      "slack": 0.0,
+      "one_person_start": 1.13,
+      "one_person_finish": 3.8,
+      "assigned_resource": "R1",
+      "is_critical": true
+    },
+    {
+      "task_id": "T03",
+      "duration_days": 2.13,
+      "earliest_start": 3.8,
+      "earliest_finish": 5.93,
+      "latest_start": 6.67,
+      "latest_finish": 8.8,
+      "slack": 2.87,
+      "one_person_start": 8.8,
+      "one_person_finish": 10.93,
+      "assigned_resource": "R1",
+      "is_critical": false
+    },
+    {
+      "task_id": "T04",
+      "duration_days": 1.13,
+      "earliest_start": 1.13,
+      "earliest_finish": 2.26,
+      "latest_start": 7.67,
+      "latest_finish": 8.8,
+      "slack": 6.54,
+      "one_person_start": 14.73,
+      "one_person_finish": 15.86,
+      "assigned_resource": "R1",
+      "is_critical": false
+    },
+    {
+      "task_id": "T05",
+      "duration_days": 1.67,
+      "earliest_start": 1.13,
+      "earliest_finish": 2.8,
+      "latest_start": 6.3,
+      "latest_finish": 7.97,
+      "slack": 5.17,
+      "one_person_start": 7.13,
+      "one_person_finish": 8.8,
+      "assigned_resource": "R1",
+      "is_critical": false
+    },
+    {
+      "task_id": "T06",
+      "duration_days": 0.83,
+      "earliest_start": 2.8,
+      "earliest_finish": 3.63,
+      "latest_start": 7.97,
+      "latest_finish": 8.8,
+      "slack": 5.17,
+      "one_person_start": 16.99,
+      "one_person_finish": 17.82,
+      "assigned_resource": "R1",
+      "is_critical": false
+    },
+    {
+      "task_id": "T07",
+      "duration_days": 3.33,
+      "earliest_start": 3.8,
+      "earliest_finish": 7.13,
+      "latest_start": 3.8,
+      "latest_finish": 7.13,
+      "slack": 0.0,
+      "one_person_start": 3.8,
+      "one_person_finish": 7.13,
+      "assigned_resource": "R1",
+      "is_critical": true
+    },
+    {
+      "task_id": "T08",
+      "duration_days": 1.13,
+      "earliest_start": 7.13,
+      "earliest_finish": 8.26,
+      "latest_start": 7.67,
+      "latest_finish": 8.8,
+      "slack": 0.54,
+      "one_person_start": 15.86,
+      "one_person_finish": 16.99,
+      "assigned_resource": "R1",
+      "is_critical": false
+    },
+    {
+      "task_id": "T09",
+      "duration_days": 1.67,
+      "earliest_start": 7.13,
+      "earliest_finish": 8.8,
+      "latest_start": 7.13,
+      "latest_finish": 8.8,
+      "slack": 0.0,
+      "one_person_start": 13.06,
+      "one_person_finish": 14.73,
+      "assigned_resource": "R1",
+      "is_critical": true
+    },
+    {
+      "task_id": "T10",
+      "duration_days": 2.13,
+      "earliest_start": 3.8,
+      "earliest_finish": 5.93,
+      "latest_start": 6.67,
+      "latest_finish": 8.8,
+      "slack": 2.87,
+      "one_person_start": 10.93,
+      "one_person_finish": 13.06,
+      "assigned_resource": "R1",
+      "is_critical": false
+    },
+    {
+      "task_id": "T11",
+      "duration_days": 1.13,
+      "earliest_start": 8.8,
+      "earliest_finish": 9.93,
+      "latest_start": 8.8,
+      "latest_finish": 9.93,
+      "slack": 0.0,
+      "one_person_start": 17.82,
+      "one_person_finish": 18.95,
+      "assigned_resource": "R1",
+      "is_critical": true
+    },
+    {
+      "task_id": "T12",
+      "duration_days": 1.67,
+      "earliest_start": 9.93,
+      "earliest_finish": 11.6,
+      "latest_start": 9.93,
+      "latest_finish": 11.6,
+      "slack": 0.0,
+      "one_person_start": 18.95,
+      "one_person_finish": 20.62,
+      "assigned_resource": "R1",
+      "is_critical": true
+    },
+    {
+      "task_id": "T13",
+      "duration_days": 4.0,
+      "earliest_start": 11.6,
+      "earliest_finish": 15.6,
+      "latest_start": 11.6,
+      "latest_finish": 15.6,
+      "slack": 0.0,
+      "one_person_start": 20.62,
+      "one_person_finish": 24.62,
+      "assigned_resource": "R1",
+      "is_critical": true
+    },
+    {
+      "task_id": "T14",
+      "duration_days": 1.13,
+      "earliest_start": 15.6,
+      "earliest_finish": 16.73,
+      "latest_start": 15.6,
+      "latest_finish": 16.73,
+      "slack": 0.0,
+      "one_person_start": 24.62,
+      "one_person_finish": 25.75,
+      "assigned_resource": "R1",
+      "is_critical": true
+    },
+    {
+      "task_id": "T15",
+      "duration_days": 0.83,
+      "earliest_start": 16.73,
+      "earliest_finish": 17.56,
+      "latest_start": 16.73,
+      "latest_finish": 17.56,
+      "slack": 0.0,
+      "one_person_start": 25.75,
+      "one_person_finish": 26.58,
+      "assigned_resource": "R1",
+      "is_critical": true
+    }
+  ],
+  "what_if_scenarios": [
+    {
+      "scenario": "Two people from M1",
+      "effect": "Duration approaches the critical path, 17.56 days, plus coordination; T04–T06 and T09–T10 run beside T07–T08"
+    },
+    {
+      "scenario": "Owner decomposes several controls in T13",
+      "effect": "About 1–3 person-days per child model added on the critical path"
+    },
+    {
+      "scenario": "Could items dropped",
+      "effect": "Under half a day saved in T06 and T09"
+    }
+  ]
+}

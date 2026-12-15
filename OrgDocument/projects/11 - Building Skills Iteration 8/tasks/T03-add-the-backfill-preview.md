@@ -3,7 +3,7 @@
 **Task ID**: T03
 **Phase**: Phase 1 - Metadata and Scripts
 **Priority**: P0
-**Estimated Effort**: TBD
+**Estimated Effort**: 2.13 person-days (PERT 1.25/2/3.5, confidence 70%)
 **Status**: Not Started
 **Assigned**: Unassigned
 **Category**: development

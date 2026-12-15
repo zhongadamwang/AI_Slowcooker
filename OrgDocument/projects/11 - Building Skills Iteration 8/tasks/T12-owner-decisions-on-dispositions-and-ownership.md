@@ -3,7 +3,7 @@
 **Task ID**: T12
 **Phase**: Phase 5 - Model Remediation and Close
 **Priority**: P0
-**Estimated Effort**: TBD
+**Estimated Effort**: 1.67 person-days (PERT 1/1.5/3, confidence 60%)
 **Status**: Not Started
 **Assigned**: Unassigned
 **Category**: research

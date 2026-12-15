@@ -29,7 +29,7 @@
 | [T15](T15-owner-review-and-close.md) | Owner Review and Close | P5 | P1 | ⬜ Not Started | T14 |
 
 ## Progress Against Schedule
-No schedule yet (plan-estimateeffort and plan-buildschedule not yet run).
+Not started. Planned: 26.58 working days with one person, plus a 2.9-day buffer; calendar uncommitted. Critical path T01 → T02 → T07 → T09 → T11 → T12 → T13 → T14 → T15 (17.56 days with unlimited people). See [project-schedule.md](../artifacts/Analysis/project-schedule.md).
 
 ## Blockers
 - None

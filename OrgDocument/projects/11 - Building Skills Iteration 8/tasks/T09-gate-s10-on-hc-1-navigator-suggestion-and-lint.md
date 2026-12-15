@@ -3,7 +3,7 @@
 **Task ID**: T09
 **Phase**: Phase 3 - Checks, Gates and Consumers
 **Priority**: P0
-**Estimated Effort**: TBD
+**Estimated Effort**: 1.67 person-days (PERT 1/1.5/3, confidence 70%)
 **Status**: Not Started
 **Assigned**: Unassigned
 **Category**: integration

@@ -3,7 +3,7 @@
 **Task ID**: T07
 **Phase**: Phase 3 - Checks, Gates and Consumers
 **Priority**: P0
-**Estimated Effort**: TBD
+**Estimated Effort**: 3.33 person-days (PERT 2/3/6, confidence 65%)
 **Status**: Not Started
 **Assigned**: Unassigned
 **Category**: development

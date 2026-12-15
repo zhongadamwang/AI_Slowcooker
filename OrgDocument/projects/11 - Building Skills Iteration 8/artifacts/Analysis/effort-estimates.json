@@ -1,0 +1,613 @@
+{
+  "project_id": "PRJ-11",
+  "generated_at": "2026-12-14T20:00:00Z",
+  "estimation_methods": [
+    "PERT",
+    "complexity-points"
+  ],
+  "historical_data_used": false,
+  "total_project_estimate": {
+    "optimistic_days": 16.25,
+    "most_likely_days": 24.0,
+    "pessimistic_days": 47.0,
+    "expected_days": 26.58,
+    "standard_deviation": 1.51,
+    "interval_widening_factor": 1.5,
+    "confidence_interval_80": {
+      "min": 23.68,
+      "max": 29.48
+    },
+    "confidence_interval_95": {
+      "min": 22.15,
+      "max": 31.01
+    }
+  },
+  "estimation_factors": {
+    "team_experience": "experienced with these skills and scripts (PRJ-09, PRJ-10)",
+    "technology_familiarity": "familiar (Python scripts, Markdown skills)",
+    "project_complexity": "moderate",
+    "requirements_clarity": "good: decisions 1-4 answered; open questions on shared-class owners and the 46 dispositions",
+    "integration_complexity": "moderate (six skills, two scripts, one gate runner, the map)"
+  },
+  "task_estimates": [
+    {
+      "task_id": "T01",
+      "title": "Extend the Metadata Schema to 1.4",
+      "category": "development",
+      "pert_estimate": {
+        "optimistic_days": 0.75,
+        "most_likely_days": 1,
+        "pessimistic_days": 2,
+        "expected_days": 1.13,
+        "variance": 0.043
+      },
+      "risk_adjusted_days": 1.13,
+      "risk_multiplier": 1.0,
+      "complexity_factors": {
+        "technical_complexity": 2,
+        "business_logic_complexity": 2,
+        "integration_complexity": 2,
+        "uncertainty_factor": 2,
+        "total_story_points": 2.0
+      },
+      "risk_factors": [
+        {
+          "risk": "Validator change ripples into build_metadata tests",
+          "impact": "low",
+          "probability": "medium",
+          "effort_multiplier": 1.0
+        }
+      ],
+      "historical_analogies": [],
+      "confidence_level": 80,
+      "rationale": "Three new fields and their rules in metadata_schema.py (about 60 lines today), tests, and the schema reference. Small and well bounded.",
+      "estimation_notes": [
+        "Recorded effort from earlier projects is in calendar days, not person-days, so it is not used as an analogy (see estimation-confidence.md)",
+        "Risk is reflected in the pessimistic point, so no separate multiplier is applied"
+      ]
+    },
+    {
+      "task_id": "T02",
+      "title": "Read Dispositions and Owners in build_metadata.py",
+      "category": "development",
+      "pert_estimate": {
+        "optimistic_days": 1.5,
+        "most_likely_days": 2.5,
+        "pessimistic_days": 4.5,
+        "expected_days": 2.67,
+        "variance": 0.25
+      },
+      "risk_adjusted_days": 2.67,
+      "risk_multiplier": 1.0,
+      "complexity_factors": {
+        "technical_complexity": 3,
+        "business_logic_complexity": 2,
+        "integration_complexity": 3,
+        "uncertainty_factor": 3,
+        "total_story_points": 2.75
+      },
+      "risk_factors": [
+        {
+          "risk": "Parsing comments and the Owner column misses real-world variants",
+          "impact": "medium",
+          "probability": "medium",
+          "effort_multiplier": 1.0
+        }
+      ],
+      "historical_analogies": [],
+      "confidence_level": 70,
+      "rationale": "build_metadata.py is about 560 lines; adds parsing of two new sources, refresh preservation, a --check comparison and index counts, each with tests.",
+      "estimation_notes": [
+        "Recorded effort from earlier projects is in calendar days, not person-days, so it is not used as an analogy (see estimation-confidence.md)",
+        "Risk is reflected in the pessimistic point, so no separate multiplier is applied"
+      ]
+    },
+    {
+      "task_id": "T03",
+      "title": "Add the Backfill Preview",
+      "category": "development",
+      "pert_estimate": {
+        "optimistic_days": 1.25,
+        "most_likely_days": 2,
+        "pessimistic_days": 3.5,
+        "expected_days": 2.13,
+        "variance": 0.141
+      },
+      "risk_adjusted_days": 2.13,
+      "risk_multiplier": 1.0,
+      "complexity_factors": {
+        "technical_complexity": 3,
+        "business_logic_complexity": 2,
+        "integration_complexity": 2,
+        "uncertainty_factor": 3,
+        "total_story_points": 2.5
+      },
+      "risk_factors": [
+        {
+          "risk": "Applying a confirmed preview edits diagrams in the wrong place",
+          "impact": "medium",
+          "probability": "low",
+          "effort_multiplier": 1.0
+        }
+      ],
+      "historical_analogies": [],
+      "confidence_level": 70,
+      "rationale": "A new --op with a preview, a confirm step and a writer for diagram comments and metadata, with tests on fixtures.",
+      "estimation_notes": [
+        "Recorded effort from earlier projects is in calendar days, not person-days, so it is not used as an analogy (see estimation-confidence.md)",
+        "Risk is reflected in the pessimistic point, so no separate multiplier is applied"
+      ]
+    },
+    {
+      "task_id": "T04",
+      "title": "Update hierarchy-management's Instructions",
+      "category": "documentation",
+      "pert_estimate": {
+        "optimistic_days": 0.75,
+        "most_likely_days": 1,
+        "pessimistic_days": 2,
+        "expected_days": 1.13,
+        "variance": 0.043
+      },
+      "risk_adjusted_days": 1.13,
+      "risk_multiplier": 1.0,
+      "complexity_factors": {
+        "technical_complexity": 1,
+        "business_logic_complexity": 3,
+        "integration_complexity": 1,
+        "uncertainty_factor": 2,
+        "total_story_points": 1.75
+      },
+      "risk_factors": [
+        {
+          "risk": "Instructions grow hard to follow",
+          "impact": "low",
+          "probability": "medium",
+          "effort_multiplier": 1.0
+        }
+      ],
+      "historical_analogies": [],
+      "confidence_level": 80,
+      "rationale": "Text changes to SKILL.md and three references; the rules are already decided in the source.",
+      "estimation_notes": [
+        "Recorded effort from earlier projects is in calendar days, not person-days, so it is not used as an analogy (see estimation-confidence.md)",
+        "Risk is reflected in the pessimistic point, so no separate multiplier is applied"
+      ]
+    },
+    {
+      "task_id": "T05",
+      "title": "Update documentation-automation for Ownership and Carry-Down",
+      "category": "documentation",
+      "pert_estimate": {
+        "optimistic_days": 1,
+        "most_likely_days": 1.5,
+        "pessimistic_days": 3,
+        "expected_days": 1.67,
+        "variance": 0.111
+      },
+      "risk_adjusted_days": 1.67,
+      "risk_multiplier": 1.0,
+      "complexity_factors": {
+        "technical_complexity": 1,
+        "business_logic_complexity": 3,
+        "integration_complexity": 2,
+        "uncertainty_factor": 3,
+        "total_story_points": 2.25
+      },
+      "risk_factors": [
+        {
+          "risk": "The ownership rule for shared classes is unsettled",
+          "impact": "medium",
+          "probability": "medium",
+          "effort_multiplier": 1.0
+        }
+      ],
+      "historical_analogies": [],
+      "confidence_level": 70,
+      "rationale": "Rewrite of Step 6, the domain-model template and the checklist; depends on the shared-class question.",
+      "estimation_notes": [
+        "Recorded effort from earlier projects is in calendar days, not person-days, so it is not used as an analogy (see estimation-confidence.md)",
+        "Risk is reflected in the pessimistic point, so no separate multiplier is applied"
+      ]
+    },
+    {
+      "task_id": "T06",
+      "title": "Update orgmodel-update and diagram-generatecollaboration",
+      "category": "documentation",
+      "pert_estimate": {
+        "optimistic_days": 0.5,
+        "most_likely_days": 0.75,
+        "pessimistic_days": 1.5,
+        "expected_days": 0.83,
+        "variance": 0.028
+      },
+      "risk_adjusted_days": 0.83,
+      "risk_multiplier": 1.0,
+      "complexity_factors": {
+        "technical_complexity": 1,
+        "business_logic_complexity": 2,
+        "integration_complexity": 1,
+        "uncertainty_factor": 2,
+        "total_story_points": 1.5
+      },
+      "risk_factors": [
+        {
+          "risk": "Could items are ruled out late",
+          "impact": "low",
+          "probability": "low",
+          "effort_multiplier": 1.0
+        }
+      ],
+      "historical_analogies": [],
+      "confidence_level": 80,
+      "rationale": "Define one section of orgmodel-update and one rule and advisory in diagram-generatecollaboration.",
+      "estimation_notes": [
+        "Recorded effort from earlier projects is in calendar days, not person-days, so it is not used as an analogy (see estimation-confidence.md)",
+        "Risk is reflected in the pessimistic point, so no separate multiplier is applied"
+      ]
+    },
+    {
+      "task_id": "T07",
+      "title": "Add the HC and HE Rules to hierarchy-validation",
+      "category": "development",
+      "pert_estimate": {
+        "optimistic_days": 2,
+        "most_likely_days": 3,
+        "pessimistic_days": 6,
+        "expected_days": 3.33,
+        "variance": 0.444
+      },
+      "risk_adjusted_days": 3.33,
+      "risk_multiplier": 1.0,
+      "complexity_factors": {
+        "technical_complexity": 3,
+        "business_logic_complexity": 3,
+        "integration_complexity": 3,
+        "uncertainty_factor": 3,
+        "total_story_points": 3.0
+      },
+      "risk_factors": [
+        {
+          "risk": "Parser disagreements with build_metadata.py cause false findings",
+          "impact": "medium",
+          "probability": "medium",
+          "effort_multiplier": 1.0
+        }
+      ],
+      "historical_analogies": [],
+      "confidence_level": 65,
+      "rationale": "A new script applying five rules with strict and relaxed modes, pending allocation, fixtures (a) to (c), tests and the SKILL.md rules. The largest development task.",
+      "estimation_notes": [
+        "Recorded effort from earlier projects is in calendar days, not person-days, so it is not used as an analogy (see estimation-confidence.md)",
+        "Risk is reflected in the pessimistic point, so no separate multiplier is applied"
+      ]
+    },
+    {
+      "task_id": "T08",
+      "title": "Update edps-compliance Scoring",
+      "category": "development",
+      "pert_estimate": {
+        "optimistic_days": 0.75,
+        "most_likely_days": 1,
+        "pessimistic_days": 2,
+        "expected_days": 1.13,
+        "variance": 0.043
+      },
+      "risk_adjusted_days": 1.13,
+      "risk_multiplier": 1.0,
+      "complexity_factors": {
+        "technical_complexity": 1,
+        "business_logic_complexity": 3,
+        "integration_complexity": 2,
+        "uncertainty_factor": 2,
+        "total_story_points": 2.0
+      },
+      "risk_factors": [
+        {
+          "risk": "The scoring change is hard to explain against older reports",
+          "impact": "low",
+          "probability": "medium",
+          "effort_multiplier": 1.0
+        }
+      ],
+      "historical_analogies": [],
+      "confidence_level": 75,
+      "rationale": "edps-compliance is instructions only; EP-5, the status rule and a worked example.",
+      "estimation_notes": [
+        "Recorded effort from earlier projects is in calendar days, not person-days, so it is not used as an analogy (see estimation-confidence.md)",
+        "Risk is reflected in the pessimistic point, so no separate multiplier is applied"
+      ]
+    },
+    {
+      "task_id": "T09",
+      "title": "Gate S10 on HC-1, Navigator Suggestion and Lint",
+      "category": "integration",
+      "pert_estimate": {
+        "optimistic_days": 1,
+        "most_likely_days": 1.5,
+        "pessimistic_days": 3,
+        "expected_days": 1.67,
+        "variance": 0.111
+      },
+      "risk_adjusted_days": 1.67,
+      "risk_multiplier": 1.0,
+      "complexity_factors": {
+        "technical_complexity": 3,
+        "business_logic_complexity": 2,
+        "integration_complexity": 3,
+        "uncertainty_factor": 2,
+        "total_story_points": 2.5
+      },
+      "risk_factors": [
+        {
+          "risk": "run_gate.py has no check type that runs a script",
+          "impact": "medium",
+          "probability": "medium",
+          "effort_multiplier": 1.0
+        }
+      ],
+      "historical_analogies": [],
+      "confidence_level": 70,
+      "rationale": "A new gate check in hierarchy-management/gate.json, likely a new check type in run_gate.py with a test, the navigator text and the lint.",
+      "estimation_notes": [
+        "Recorded effort from earlier projects is in calendar days, not person-days, so it is not used as an analogy (see estimation-confidence.md)",
+        "Risk is reflected in the pessimistic point, so no separate multiplier is applied"
+      ]
+    },
+    {
+      "task_id": "T10",
+      "title": "Show Dispositions and Owners in the Org Model Map",
+      "category": "development",
+      "pert_estimate": {
+        "optimistic_days": 1.25,
+        "most_likely_days": 2,
+        "pessimistic_days": 3.5,
+        "expected_days": 2.13,
+        "variance": 0.141
+      },
+      "risk_adjusted_days": 2.13,
+      "risk_multiplier": 1.0,
+      "complexity_factors": {
+        "technical_complexity": 3,
+        "business_logic_complexity": 2,
+        "integration_complexity": 3,
+        "uncertainty_factor": 2,
+        "total_story_points": 2.5
+      },
+      "risk_factors": [
+        {
+          "risk": "Layout of placeholder and owned entities clutters the map",
+          "impact": "medium",
+          "probability": "medium",
+          "effort_multiplier": 1.0
+        }
+      ],
+      "historical_analogies": [],
+      "confidence_level": 70,
+      "rationale": "Map data and format changes, scene drawing, tests and a browser check.",
+      "estimation_notes": [
+        "Recorded effort from earlier projects is in calendar days, not person-days, so it is not used as an analogy (see estimation-confidence.md)",
+        "Risk is reflected in the pessimistic point, so no separate multiplier is applied"
+      ]
+    },
+    {
+      "task_id": "T11",
+      "title": "Acceptance Run Before Remediation",
+      "category": "testing",
+      "pert_estimate": {
+        "optimistic_days": 0.75,
+        "most_likely_days": 1,
+        "pessimistic_days": 2,
+        "expected_days": 1.13,
+        "variance": 0.043
+      },
+      "risk_adjusted_days": 1.13,
+      "risk_multiplier": 1.0,
+      "complexity_factors": {
+        "technical_complexity": 1,
+        "business_logic_complexity": 1,
+        "integration_complexity": 2,
+        "uncertainty_factor": 2,
+        "total_story_points": 1.5
+      },
+      "risk_factors": [
+        {
+          "risk": "Counts differ from the baseline and need explaining",
+          "impact": "low",
+          "probability": "medium",
+          "effort_multiplier": 1.0
+        }
+      ],
+      "historical_analogies": [],
+      "confidence_level": 80,
+      "rationale": "Run the checks, compare with the baseline and write the report.",
+      "estimation_notes": [
+        "Recorded effort from earlier projects is in calendar days, not person-days, so it is not used as an analogy (see estimation-confidence.md)",
+        "Risk is reflected in the pessimistic point, so no separate multiplier is applied"
+      ]
+    },
+    {
+      "task_id": "T12",
+      "title": "Owner Decisions on Dispositions and Ownership",
+      "category": "research",
+      "pert_estimate": {
+        "optimistic_days": 1,
+        "most_likely_days": 1.5,
+        "pessimistic_days": 3,
+        "expected_days": 1.67,
+        "variance": 0.111
+      },
+      "risk_adjusted_days": 1.67,
+      "risk_multiplier": 1.0,
+      "complexity_factors": {
+        "technical_complexity": 1,
+        "business_logic_complexity": 3,
+        "integration_complexity": 1,
+        "uncertainty_factor": 4,
+        "total_story_points": 2.25
+      },
+      "risk_factors": [
+        {
+          "risk": "Owner decisions on 46 controls and the shared classes take several rounds",
+          "impact": "medium",
+          "probability": "high",
+          "effort_multiplier": 1.0
+        }
+      ],
+      "historical_analogies": [],
+      "confidence_level": 60,
+      "rationale": "Prepare the preview and a decision list, then the owner's review. Effort depends on the owner's availability.",
+      "estimation_notes": [
+        "Recorded effort from earlier projects is in calendar days, not person-days, so it is not used as an analogy (see estimation-confidence.md)",
+        "Risk is reflected in the pessimistic point, so no separate multiplier is applied"
+      ]
+    },
+    {
+      "task_id": "T13",
+      "title": "Apply the Remediation to the orgModel",
+      "category": "integration",
+      "pert_estimate": {
+        "optimistic_days": 2.5,
+        "most_likely_days": 3.5,
+        "pessimistic_days": 7.5,
+        "expected_days": 4.0,
+        "variance": 0.694
+      },
+      "risk_adjusted_days": 4.0,
+      "risk_multiplier": 1.0,
+      "complexity_factors": {
+        "technical_complexity": 2,
+        "business_logic_complexity": 3,
+        "integration_complexity": 3,
+        "uncertainty_factor": 4,
+        "total_story_points": 3.0
+      },
+      "risk_factors": [
+        {
+          "risk": "The owner chooses to decompose several controls now",
+          "impact": "high",
+          "probability": "medium",
+          "effort_multiplier": 1.0
+        }
+      ],
+      "historical_analogies": [],
+      "confidence_level": 55,
+      "rationale": "Write dispositions, Sub-Processes rows, Owner columns and carry-down across 13 models; each agreed decomposition adds a full child model. Widest range in the project.",
+      "estimation_notes": [
+        "Recorded effort from earlier projects is in calendar days, not person-days, so it is not used as an analogy (see estimation-confidence.md)",
+        "Risk is reflected in the pessimistic point, so no separate multiplier is applied"
+      ]
+    },
+    {
+      "task_id": "T14",
+      "title": "Recheck the orgModel and Replace the Compliance Report",
+      "category": "testing",
+      "pert_estimate": {
+        "optimistic_days": 0.75,
+        "most_likely_days": 1,
+        "pessimistic_days": 2,
+        "expected_days": 1.13,
+        "variance": 0.043
+      },
+      "risk_adjusted_days": 1.13,
+      "risk_multiplier": 1.0,
+      "complexity_factors": {
+        "technical_complexity": 1,
+        "business_logic_complexity": 1,
+        "integration_complexity": 2,
+        "uncertainty_factor": 2,
+        "total_story_points": 1.5
+      },
+      "risk_factors": [
+        {
+          "risk": "Late findings send work back to T13",
+          "impact": "medium",
+          "probability": "low",
+          "effort_multiplier": 1.0
+        }
+      ],
+      "historical_analogies": [],
+      "confidence_level": 80,
+      "rationale": "Rerun validation, compliance, the map, lint and suite, and write the reports.",
+      "estimation_notes": [
+        "Recorded effort from earlier projects is in calendar days, not person-days, so it is not used as an analogy (see estimation-confidence.md)",
+        "Risk is reflected in the pessimistic point, so no separate multiplier is applied"
+      ]
+    },
+    {
+      "task_id": "T15",
+      "title": "Owner Review and Close",
+      "category": "documentation",
+      "pert_estimate": {
+        "optimistic_days": 0.5,
+        "most_likely_days": 0.75,
+        "pessimistic_days": 1.5,
+        "expected_days": 0.83,
+        "variance": 0.028
+      },
+      "risk_adjusted_days": 0.83,
+      "risk_multiplier": 1.0,
+      "complexity_factors": {
+        "technical_complexity": 1,
+        "business_logic_complexity": 1,
+        "integration_complexity": 1,
+        "uncertainty_factor": 2,
+        "total_story_points": 1.25
+      },
+      "risk_factors": [
+        {
+          "risk": "Sign-off waits on the owner",
+          "impact": "low",
+          "probability": "medium",
+          "effort_multiplier": 1.0
+        }
+      ],
+      "historical_analogies": [],
+      "confidence_level": 80,
+      "rationale": "Change summary and walkthrough.",
+      "estimation_notes": [
+        "Recorded effort from earlier projects is in calendar days, not person-days, so it is not used as an analogy (see estimation-confidence.md)",
+        "Risk is reflected in the pessimistic point, so no separate multiplier is applied"
+      ]
+    }
+  ],
+  "summary_statistics": {
+    "total_tasks": 15,
+    "tasks_by_category": {
+      "development": {
+        "count": 6,
+        "total_effort": 12.52
+      },
+      "documentation": {
+        "count": 4,
+        "total_effort": 4.46
+      },
+      "integration": {
+        "count": 2,
+        "total_effort": 5.67
+      },
+      "testing": {
+        "count": 2,
+        "total_effort": 2.26
+      },
+      "research": {
+        "count": 1,
+        "total_effort": 1.67
+      }
+    },
+    "critical_path": [
+      "T01",
+      "T02",
+      "T07",
+      "T09",
+      "T11",
+      "T12",
+      "T13",
+      "T14",
+      "T15"
+    ],
+    "critical_path_effort": 17.56,
+    "critical_path_sd": 1.33,
+    "parallel_work_potential": 9.02
+  }
+}
