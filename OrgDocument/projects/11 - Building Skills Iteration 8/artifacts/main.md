@@ -9,5 +9,3 @@ Supporting materials and analysis outputs for project 11 - Building Skills Itera
 - [`Changes/`](Changes/main.md) — Numbered change documents
 - [`Sample Data/`](Sample%20Data/main.md) — Example models that show the issue and its fix
 - [`Testing/`](Testing/main.md) — Test plans and results
-
-No content has been added yet.

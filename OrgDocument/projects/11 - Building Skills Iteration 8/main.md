@@ -3,7 +3,7 @@
 # 11 - Building Skills Iteration 8
 
 ## Overview
-Fix decomposition allocation in the EDPS skill system. The details of the issue are to be added as source material.
+Fix decomposition allocation in the EDPS skill system: every control gets a recorded decomposition decision, every entity resolves to a domain class with an owner, and owned classes are carried down into sub-models. The issue is described in [SKILL-REQ-001](artifacts/Source%20Materials/SKILL-REQ-001-decomposition-coverage-and-entity-allocation.md).
 
 **Archetype**: flat  
 **Collaboration Mode**: Solo  
@@ -33,4 +33,4 @@ To be defined in [project-plan.md](project-plan.md).
 ---
 **Project Status**: Initialized — Awaiting Requirements  
 **Last Updated**: 2026-12-14  
-**Next Steps**: Describe the decomposition allocation issue (add it to Source Materials), then analyse it and plan the fix
+**Next Steps**: Requirements ingested ([53 requirements](artifacts/Analysis/requirements.md), accepted against this branch's orgModel); next, extract goals and derive tasks

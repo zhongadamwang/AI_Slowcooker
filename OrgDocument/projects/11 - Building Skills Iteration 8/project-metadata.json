@@ -7,7 +7,7 @@
   "created": "2026-12-14",
   "last_updated": "2026-12-14",
   "status": "Initialized",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "evolution_history": [
     {
       "version": "1.0.0",
@@ -16,8 +16,17 @@
       "archetype": "flat",
       "collaboration_mode": "solo",
       "changed_by": "project-document-management"
+    },
+    {
+      "version": "1.1.0",
+      "date": "2026-12-14",
+      "change": "SKILL-REQ-001 added to Source Materials; requirements R-001 to R-053 ingested, with acceptance on this branch's orgModel (the source's evidence tree is not in the repository)",
+      "changed_by": "requirements-ingest"
     }
   ],
   "linked_orgmodel": null,
-  "skills_used": []
+  "skills_used": [
+    "project-document-management",
+    "requirements-ingest"
+  ]
 }
