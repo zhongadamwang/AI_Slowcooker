@@ -7,7 +7,7 @@
   "created": "2026-12-14",
   "last_updated": "2026-12-14",
   "status": "Initialized",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "evolution_history": [
     {
       "version": "1.0.0",
@@ -22,11 +22,19 @@
       "date": "2026-12-14",
       "change": "SKILL-REQ-001 added to Source Materials; requirements R-001 to R-053 ingested, with acceptance on this branch's orgModel (the source's evidence tree is not in the repository)",
       "changed_by": "requirements-ingest"
+    },
+    {
+      "version": "1.2.0",
+      "date": "2026-12-14",
+      "change": "Goals SC-001 to SC-010 extracted; 15 tasks derived in 5 phases (51 of 53 requirements covered; R-043 and R-048 out of scope by decision 4)",
+      "changed_by": "plan-derivetasks"
     }
   ],
   "linked_orgmodel": null,
   "skills_used": [
     "project-document-management",
-    "requirements-ingest"
+    "requirements-ingest",
+    "goals-extract",
+    "plan-derivetasks"
   ]
 }

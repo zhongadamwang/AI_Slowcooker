@@ -25,7 +25,7 @@ Fix decomposition allocation in the EDPS skill system: every control gets a reco
 - This branch includes the unmerged work of PR #6 (`fix-model-hierarchy-naming`): [PRJ-09](../09%20-%20Building%20Skills%20Iteration%206/main.md), [PRJ-08](../08%20-%20Building%20Network%20diagram%20graph/main.md) and [PRJ-10](../10%20-%20Building%20Skills%20Iteration%207/main.md)
 
 ## Success Criteria
-To be defined from the issue description.
+SC-001 to SC-010 in [goals.md](artifacts/Analysis/goals.md): every control has a recorded disposition, every business class has an owner and is carried down, the HC and HE checks and the compliance score report missing work, and this branch's orgModel is brought to full coverage.
 
 ## Timeline
 To be defined in [project-plan.md](project-plan.md).
@@ -33,4 +33,4 @@ To be defined in [project-plan.md](project-plan.md).
 ---
 **Project Status**: Initialized — Awaiting Requirements  
 **Last Updated**: 2026-12-14  
-**Next Steps**: Requirements ingested ([53 requirements](artifacts/Analysis/requirements.md), accepted against this branch's orgModel); next, extract goals and derive tasks
+**Next Steps**: Goals extracted and [15 tasks](artifacts/Analysis/task-breakdown.md) derived in 5 phases; next, estimate effort and build the schedule
