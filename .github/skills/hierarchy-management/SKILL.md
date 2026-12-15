@@ -252,13 +252,30 @@ Original `collaboration-diagrams.md` and `collaboration-diagrams.json` are **nev
 
 Once migration is complete, run `diagram-generatecollaboration` boundary validation on the enhanced files, then proceed with `hierarchy-management --op decompose` to start creating Level N+1 sub-processes from the upgraded diagrams.
 
+## Backfill Operation (`--op backfill`)
+
+Use this operation on a process whose controls have no recorded disposition (metadata from before schema 1.4), so that `hierarchy-validation`'s HC-1 and the S10 gate can pass. It has two steps, and the first writes nothing in the orgModel.
+
+```bash
+# 1. Preview: print proposals and save them as an editable plan (the plan file is the only thing written)
+python3 .github/skills/hierarchy-management/scripts/backfill.py "[process-folder]" [...] --plan backfill-plan.json
+# 2. Apply the entries the owner confirmed
+python3 .github/skills/hierarchy-management/scripts/backfill.py --apply backfill-plan.json
+```
+
+- **Preview.** For every control it proposes `decomposed` when the control has a sub-model folder and `planned` otherwise. For every entity participant, in every diagram, it proposes a `domain_class` matched by the participant id, then by its label without spaces, then case-insensitively, against the classes of that model's `domain-model.md` (entities table and class diagrams). An entity re-declared from a model above is listed but recorded on its node in that model. The output is marked **UNCONFIRMED PROPOSALS**.
+- **A proposal is not a decision.** `planned` is only the default. Show the preview to the model's owner; for each control they choose `planned`, `leaf-by-decision` or `out-of-scope` and write a one-line rationale. Full decomposition is not the target.
+- **Apply.** Only entries with `"confirmed": true` are written. For a control, a `%% Disposition: <Id> → <value> — <rationale>` comment goes on the line after its declaration in its `collaboration.md` (an existing comment for it is replaced); for an entity, the `domain_class` goes on its node in `hierarchy-metadata.json`. Then the build/refresh operation runs. Every confirmed entry is checked first (a known undecomposed control, a valid value, a rationale; an entity with a node and a class); if any is invalid, nothing is written. Decomposed controls need nothing.
+- Preview again after any model change: applying a stale plan is refused for controls that no longer match.
+
 ## References
 
 - **[Hierarchy Metadata Schema](references/hierarchy-metadata-schema.md)** — JSON schema (v1.3) for `hierarchy-metadata.json`, field definitions, example document, and compatibility rules
 - [references/folder-naming.md](references/folder-naming.md) — index-only folder names, where model names live, sub-model links, boundary ids, old names
 - [references/build-refresh.md](references/build-refresh.md) — rules of the build/refresh operation
 - [scripts/build_metadata.py](scripts/build_metadata.py) — builds or refreshes `hierarchy-metadata.json` from a process folder (tests: `scripts/test_build_metadata.py`)
-- [scripts/metadata_schema.py](scripts/metadata_schema.py) — validates a root `hierarchy-metadata.json` against schema 1.2/1.3 (tests: `scripts/test_metadata_schema.py`)
+- [scripts/metadata_schema.py](scripts/metadata_schema.py) — validates a root `hierarchy-metadata.json` against schema 1.2/1.3/1.4 (tests: `scripts/test_metadata_schema.py`)
+- [scripts/backfill.py](scripts/backfill.py) — backfill preview and apply for dispositions and domain classes (tests: `scripts/test_backfill.py`)
 - **[Decomposition Patterns](references/decomposition-patterns.md)** — Participant inference heuristics, multi-boundary patterns, and worked examples at each hierarchy level
 - [references/stub-files.md](references/stub-files.md) — the four stub file templates
 - [references/navigation.md](references/navigation.md) — breadcrumbs, link maintenance, hierarchy index, tree visualization
