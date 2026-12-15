@@ -16,3 +16,4 @@ Generated analysis outputs for this project, such as requirements, goals and the
 - [`critical-path-analysis.md`](critical-path-analysis.md) — Critical path, slack and compression options
 - [`milestone-plan.md`](milestone-plan.md) — Milestones M1 to M6
 - [`design-decisions.md`](design-decisions.md) — Design decisions DD-001 onwards
+- [`disposition-decisions.md`](disposition-decisions.md) — T12: the owner's dispositions for the 46 controls, owners of the 87 business classes, carry-down exclusions, and the S10 gate decision

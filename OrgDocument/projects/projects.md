@@ -28,7 +28,7 @@ Format: Project Identifier, Project Description, Project folder path mapping, Re
 | 08 | Building Network diagram graph | Build standalone software that creates and displays network diagram graphs | Complete | 2026-12-09 | 16/16 done, M1–M6 reached 2026-12-14 |
 | 09 | Building Skills Iteration 6 | Fix a critical model hierarchy naming issue in the EDPS skill system | Complete | 2026-12-11 | 9/9 tasks done, M1–M5 reached; branch fix-model-hierarchy-naming |
 | 10 | Building Skills Iteration 7 | Improve the organization's own process models (orgModel 01, 02 and 03) | Complete | 2026-12-13 | 10/10 done; owner signed off and completed 2026-12-14 |
-| 11 | Building Skills Iteration 8 | Fix decomposition allocation in the EDPS skill system | In Progress | 2026-12-14 | 11/15 done (T01–T11); branch fix-decomposition-allocation |
+| 11 | Building Skills Iteration 8 | Fix decomposition allocation in the EDPS skill system | In Progress | 2026-12-14 | 12/15 done (T01–T12); branch fix-decomposition-allocation |
 
 ## Completed Projects
 
