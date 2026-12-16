@@ -1,0 +1,25 @@
+{
+  "project_id": "PRJ-12",
+  "project_name": "Building Process Navigator",
+  "project_number": "12",
+  "archetype": "flat",
+  "collaboration_mode": "solo",
+  "created": "2026-12-16",
+  "last_updated": "2026-12-16",
+  "status": "Initialized",
+  "version": "1.0.0",
+  "evolution_history": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-16",
+      "change": "Initial project structure created",
+      "archetype": "flat",
+      "collaboration_mode": "solo",
+      "changed_by": "project-document-management"
+    }
+  ],
+  "linked_orgmodel": null,
+  "skills_used": [
+    "project-document-management"
+  ]
+}
