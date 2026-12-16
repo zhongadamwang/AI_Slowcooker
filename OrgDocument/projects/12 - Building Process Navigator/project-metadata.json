@@ -7,7 +7,7 @@
   "created": "2026-12-16",
   "last_updated": "2026-12-16",
   "status": "Initialized",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "evolution_history": [
     {
       "version": "1.0.0",
@@ -16,10 +16,17 @@
       "archetype": "flat",
       "collaboration_mode": "solo",
       "changed_by": "project-document-management"
+    },
+    {
+      "version": "1.1.0",
+      "date": "2026-12-16",
+      "change": "Owner's description added to Source Materials; requirements R-001 to R-014 ingested, with open questions OQ-1 to OQ-7",
+      "changed_by": "requirements-ingest"
     }
   ],
   "linked_orgmodel": null,
   "skills_used": [
-    "project-document-management"
+    "project-document-management",
+    "requirements-ingest"
   ]
 }

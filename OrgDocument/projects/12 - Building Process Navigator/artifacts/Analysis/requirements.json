@@ -1,0 +1,230 @@
+{
+  "project_id": "PRJ-12",
+  "generated_at": "2026-12-16T00:00:00Z",
+  "source_files": [
+    "process-navigator-description.md"
+  ],
+  "total_requirements": 14,
+  "requirements": [
+    {
+      "id": "R-001",
+      "source_file": "process-navigator-description.md",
+      "location_hint": "1. Description, sentence 1",
+      "section": "Collaboration view",
+      "text": "The navigator shall show the collaborations among the participants of a process: people, software and business entities.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.9
+    },
+    {
+      "id": "R-002",
+      "source_file": "process-navigator-description.md",
+      "location_hint": "1. Description, sentence 1",
+      "section": "Collaboration view",
+      "text": "The navigator shall present the collaborations in a vivid way, rather than as a plain diagram.",
+      "tags": [
+        "nonfunctional"
+      ],
+      "confidence": 0.6
+    },
+    {
+      "id": "R-003",
+      "source_file": "process-navigator-description.md",
+      "location_hint": "1. Description, sentence 2",
+      "section": "Visual style",
+      "text": "The navigator's user interface shall have a game-like style.",
+      "tags": [
+        "nonfunctional"
+      ],
+      "confidence": 0.65
+    },
+    {
+      "id": "R-004",
+      "source_file": "process-navigator-description.md",
+      "location_hint": "1. Description, sentence 2",
+      "section": "Participants",
+      "text": "Each participant shall be presented as a figure.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.9
+    },
+    {
+      "id": "R-005",
+      "source_file": "process-navigator-description.md",
+      "location_hint": "1. Description, sentence 2",
+      "section": "Participants",
+      "text": "The figure used for a participant shall be chosen according to the participant's stereotype.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.85
+    },
+    {
+      "id": "R-006",
+      "source_file": "process-navigator-description.md",
+      "location_hint": "1. Description, sentence 3",
+      "section": "Inputs and deliverables",
+      "text": "The inputs passed between participants shall be presented as a figure or icon instead of text.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.85
+    },
+    {
+      "id": "R-007",
+      "source_file": "process-navigator-description.md",
+      "location_hint": "1. Description, sentence 3",
+      "section": "Inputs and deliverables",
+      "text": "The deliverables returned between participants shall be presented as a figure or icon instead of text.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.85
+    },
+    {
+      "id": "R-008",
+      "source_file": "process-navigator-description.md",
+      "location_hint": "1. Description, sentence 4",
+      "section": "Audience experience",
+      "text": "The presentation shall give the audience a real-life feel of the process as it runs.",
+      "tags": [
+        "nonfunctional"
+      ],
+      "confidence": 0.55
+    },
+    {
+      "id": "R-009",
+      "source_file": "process-navigator-description.md",
+      "location_hint": "1. Description, sentence 5",
+      "section": "Showing the process running",
+      "text": "For certain scenarios, the navigator may use animation to show how the process runs.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.55
+    },
+    {
+      "id": "R-010",
+      "source_file": "process-navigator-description.md",
+      "location_hint": "1. Description, sentence 6",
+      "section": "Showing the process running",
+      "text": "Ways other than animation of showing how the process runs may be proposed.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.5
+    },
+    {
+      "id": "R-011",
+      "source_file": "process-navigator-description.md",
+      "location_hint": "2. Intake decisions, first item",
+      "section": "Process source",
+      "text": "The navigator shall show the organization's process models in OrgDocument/orgModel (processes 01, 02 and 03).",
+      "tags": [
+        "functional",
+        "constraint"
+      ],
+      "confidence": 0.75
+    },
+    {
+      "id": "R-012",
+      "source_file": "process-navigator-description.md",
+      "location_hint": "2. Intake decisions, first item",
+      "section": "Navigation",
+      "text": "The navigator shall let the user explore the processes level by level, moving from a process to its sub-processes.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.75
+    },
+    {
+      "id": "R-013",
+      "source_file": "process-navigator-description.md",
+      "location_hint": "2. Intake decisions, first item",
+      "section": "Navigation",
+      "text": "For each process, the navigator shall give access to its flow, collaborations, sub-processes and domain model, with links between them.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.7
+    },
+    {
+      "id": "R-014",
+      "source_file": "process-navigator-description.md",
+      "location_hint": "2. Intake decisions, first item",
+      "section": "Relation to the org model map",
+      "text": "The navigator shall complement the org model map built in PRJ-08 rather than replace it.",
+      "tags": [
+        "constraint"
+      ],
+      "confidence": 0.7
+    }
+  ],
+  "glossary_suspects": [
+    "orgModel",
+    "Participant",
+    "Stereotype (actor, boundary, control, entity)",
+    "Collaboration",
+    "Deliverable",
+    "Sub-process",
+    "Domain model",
+    "Org model map (PRJ-08)",
+    "Game-style UI"
+  ],
+  "open_questions": [
+    {
+      "id": "OQ-1",
+      "source_refs": [
+        "R-004",
+        "R-005"
+      ],
+      "question": "The orgModel stereotypes are actor, boundary, control and entity; the description speaks of people, software and business entities. How do the two map? An actor can be a person or a parent skill group, a boundary can be the AI Assistant or an external API, and a control is a skill."
+    },
+    {
+      "id": "OQ-2",
+      "source_refs": [
+        "R-009"
+      ],
+      "question": "Which scenarios should be animated, and what does one scenario consist of (one collaboration diagram, one flow, one test case)?"
+    },
+    {
+      "id": "OQ-3",
+      "source_refs": [
+        "R-010"
+      ],
+      "question": "Which alternatives to animation should be proposed, and who decides between them?"
+    },
+    {
+      "id": "OQ-4",
+      "source_refs": [
+        "R-003",
+        "R-004"
+      ],
+      "question": "Where do the figures and icons come from (drawn for the project, an icon set, generated), and how detailed should they be?"
+    },
+    {
+      "id": "OQ-5",
+      "source_refs": [
+        "R-011"
+      ],
+      "question": "Where does the navigator run (a single HTML page like the org model map, or something else), and who is the audience?"
+    },
+    {
+      "id": "OQ-6",
+      "source_refs": [
+        "R-014"
+      ],
+      "question": "What exactly divides the navigator from the org model map, and should they link to each other?"
+    },
+    {
+      "id": "OQ-7",
+      "source_refs": [
+        "R-006",
+        "R-007"
+      ],
+      "question": "The collaboration diagrams label messages with text; how is an input or deliverable recognised in them so it can be drawn as an icon?"
+    }
+  ]
+}

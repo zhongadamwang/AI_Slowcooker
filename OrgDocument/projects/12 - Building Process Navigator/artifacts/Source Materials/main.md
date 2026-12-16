@@ -3,4 +3,5 @@
 ## Purpose
 Original project inputs (notes, requirement documents, references), kept unchanged.
 
-No content has been added yet.
+## Contents
+- [`process-navigator-description.md`](process-navigator-description.md) — The owner's description of the process navigator and the initialization choices (2026-12-16)

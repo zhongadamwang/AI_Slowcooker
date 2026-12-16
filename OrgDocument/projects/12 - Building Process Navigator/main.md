@@ -3,11 +3,11 @@
 # 12 - Building Process Navigator
 
 ## Overview
-Build software for exploring the organization's process models (orgModel 01, 02 and 03) level by level: each process's flow, collaborations, sub-processes and domain model, with links between them. It complements the [org model map](../../orgModel/org-model-map.html) built in [PRJ-08](../08%20-%20Building%20Network%20diagram%20graph/main.md). Requirements are to be added as source material.
+Build software for exploring the organization's process models (orgModel 01, 02 and 03) level by level: each process's flow, collaborations, sub-processes and domain model, with links between them. It complements the [org model map](../../orgModel/org-model-map.html) built in [PRJ-08](../08%20-%20Building%20Network%20diagram%20graph/main.md). Requirements: [requirements.md](artifacts/Analysis/requirements.md).
 
 **Archetype**: flat  
 **Collaboration Mode**: Solo  
-**Status**: Initialized — Awaiting Requirements  
+**Status**: Initialized — Requirements Ingested  
 **Created**: 2026-12-16  
 **Branch**: `process-navigator` (started from `fix-decomposition-allocation`)  
 
@@ -32,6 +32,6 @@ To be defined from the requirements.
 To be defined in [project-plan.md](project-plan.md).
 
 ---
-**Project Status**: Initialized — Awaiting Requirements  
+**Project Status**: Initialized — Requirements Ingested  
 **Last Updated**: 2026-12-16  
-**Next Steps**: Describe what the navigator must do (add notes or a requirements document to Source Materials), then analyse the requirements and plan the work
+**Next Steps**: [14 requirements](artifacts/Analysis/requirements.md) ingested from the [owner's description](artifacts/Source%20Materials/process-navigator-description.md), with 7 open questions; next, answer the open questions, then extract goals and plan the work

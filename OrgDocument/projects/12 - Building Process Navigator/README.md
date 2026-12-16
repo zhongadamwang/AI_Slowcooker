@@ -7,7 +7,7 @@ Build software for exploring the orgModel processes level by level.
 | Project ID | PRJ-12 |
 | Archetype | flat |
 | Collaboration mode | Solo |
-| Status | Initialized — awaiting requirements |
+| Status | Initialized — requirements ingested |
 | Created | 2026-12-16 |
 | Branch | `process-navigator` |
 | Process model | None of its own (flat project; reads orgModel/01, 02, 03) |
