@@ -5,7 +5,7 @@
 **Project Created**: 2026-12-14  
 **Implementation Start**: 2026-12-14 (owner asked to start; staffing and working calendar still unconfirmed)  
 **Target Completion**: 29.48 working days after the start, including a 2.9-day buffer (26.58 without); dates uncommitted  
-**Status**: In Progress  
+**Status**: Complete  
 
 ## Executive Summary
 
@@ -66,12 +66,12 @@ Record the owner's decisions in this branch's orgModel, recheck it, and close.
 
 | Milestone | Target | Depends On | Status |
 |---|---|---|---|
-| M1 Metadata and scripts ready | Working day 10.93 | T01, T02, T03 | Not reached |
-| M2 Skills and checks ready | Working day 17.82 | T04, T05, T06, T07, T08, T09, T10 | Not reached |
-| M3 Acceptance before remediation | Working day 18.95 | T11 | Not reached |
-| M4 Owner decisions recorded | Working day 20.62 | T12 | Not reached |
-| M5 orgModel remediated and rechecked | Working day 25.75 | T13, T14 | Not reached |
-| M6 Owner sign-off | Working day 26.58 | T15 | Not reached |
+| M1 Metadata and scripts ready | Working day 10.93 | T01, T02, T03 | Reached 2026-12-15 |
+| M2 Skills and checks ready | Working day 17.82 | T04, T05, T06, T07, T08, T09, T10 | Reached 2026-12-15 |
+| M3 Acceptance before remediation | Working day 18.95 | T11 | Reached 2026-12-15 |
+| M4 Owner decisions recorded | Working day 20.62 | T12 | Reached 2026-12-15 |
+| M5 orgModel remediated and rechecked | Working day 25.75 | T13, T14 | Reached 2026-12-15 |
+| M6 Owner sign-off | Working day 26.58 | T15 | Reached 2026-12-15 |
 
 ## Schedule and Capacity
 
@@ -94,3 +94,4 @@ Record the owner's decisions in this branch's orgModel, recheck it, and close.
 
 - 2026-12-14: Plan written from the task breakdown, effort estimates and schedule; project status left at Initialized.
 - 2026-12-14: Owner marked the project In Progress and started T01. The schedule is not re-dated: staffing and working calendar are still unconfirmed, so targets stay in working days from 2026-12-14.
+- 2026-12-15: All 15 tasks completed and M1–M6 reached; the owner signed off on the change summary (T15). Owner: "Yes, mark PRJ-11 Complete". Status In Progress → Complete, ahead of the planned 26.58 working days.

@@ -7,7 +7,7 @@ Fix decomposition allocation in the EDPS skill system: every control gets a reco
 
 **Archetype**: flat  
 **Collaboration Mode**: Solo  
-**Status**: In Progress  
+**Status**: Complete — 2026-12-15; all 15 tasks done, owner signed off  
 **Created**: 2026-12-14  
 **Branch**: `fix-decomposition-allocation` (started from `fix-model-hierarchy-naming`)  
 
@@ -31,6 +31,6 @@ SC-001 to SC-010 in [goals.md](artifacts/Analysis/goals.md): every control has a
 26.58 working days with one person plus a 2.9-day buffer; start date uncommitted. See [project-plan.md](project-plan.md).
 
 ---
-**Project Status**: In Progress  
+**Project Status**: Complete  
 **Last Updated**: 2026-12-15  
 **Next Steps**: Planned: [15 tasks](artifacts/Analysis/task-breakdown.md), 26.58 person-days, [schedule](artifacts/Analysis/project-schedule.md) in working days; T01–T15 completed (schema 1.4, build_metadata.py, backfill preview, skill instructions, HC/HE rules, compliance scoring, S10 gate, org-model-map placeholders and owners, [acceptance run](artifacts/Testing/acceptance-before-remediation.md), [owner decisions](artifacts/Analysis/disposition-decisions.md), orgModel remediation, [compliance report](artifacts/Testing/compliance-report.md), [change summary](artifacts/Documentation/change-summary.md) signed off by the owner); all tasks done
