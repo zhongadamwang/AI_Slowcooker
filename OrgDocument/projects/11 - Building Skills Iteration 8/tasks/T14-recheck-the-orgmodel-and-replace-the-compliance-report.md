@@ -4,11 +4,13 @@
 **Phase**: Phase 5 - Model Remediation and Close
 **Priority**: P0
 **Estimated Effort**: 1.13 person-days (PERT 0.75/1/2, confidence 80%)
-**Status**: Not Started
+**Status**: Completed
 **Assigned**: Unassigned
 **Category**: testing
 **Created**: 2026-12-14
-**Last Updated**: 2026-12-14
+**Last Updated**: 2026-12-15  
+**Started**: 2026-12-15  
+**Completed**: 2026-12-15
 
 ## Description
 
@@ -21,9 +23,16 @@ Rerun hierarchy-validation and edps-compliance, rebuild the org model map, run t
 
 ## Acceptance Criteria
 
-- [ ] HC-1, HE-1 and HE-3 report nothing; EP-5 coverage is 100% — *Done when: Compliance report*
-- [ ] The report is marked as replacing PRJ-10 artifacts/Testing/compliance-report.md — *Done when: Report header and a note in PRJ-10's report*
-- [ ] The map is rebuilt and renders with no console errors — *Done when: OrgDocument/orgModel/org-model-map.html*
+- [x] HC-1, HE-1 and HE-3 report nothing; EP-5 coverage is 100% — *Done when: Compliance report*
+- [x] The report is marked as replacing PRJ-10 artifacts/Testing/compliance-report.md — *Done when: Report header and a note in PRJ-10's report*
+- [x] The map is rebuilt and renders with no console errors — *Done when: OrgDocument/orgModel/org-model-map.html*
+
+## Outcome
+
+- [Hierarchy validation](../artifacts/Testing/hierarchy-validation-report.md): every HV/HX/HN/HC/HE rule passes, 0 errors and 0 warnings; HC-1, HE-1 and HE-3 report nothing.
+- [Compliance](../artifacts/Testing/compliance-report.md): **COMPLIANT**, 15 of 15 with the PRJ-10 VR-1 exception (GitHub box in 01/01) carried forward by owner decision ([DD-010](../artifacts/Analysis/design-decisions.md)); 14 of 15 (NEEDS_ATTENTION) without it. EP-5 disposition coverage 100% (57/57).
+- Both reports are marked as replacing PRJ-10's, and PRJ-10's reports carry a superseded note linking here.
+- The org model map was rebuilt (format 2.1) and checked in the browser: 50 entities, all owned, 0 placeholders, sub-models drawn inside their parent, no console errors; its 46 tests pass.
 
 ## Deliverables
 

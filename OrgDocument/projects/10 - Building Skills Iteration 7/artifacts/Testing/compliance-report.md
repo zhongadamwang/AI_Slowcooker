@@ -1,5 +1,7 @@
 # EDPS Compliance Report — Whole orgModel Tree
 
+> **Superseded.** PRJ-11 replaced this as the latest report on 2026-12-15: see [PRJ-11 compliance-report.md](../../../11%20-%20Building%20Skills%20Iteration%208/artifacts/Testing/compliance-report.md). This report is kept as the PRJ-10 record.
+
 **Date**: 2026-12-13  
 **Scope**: `OrgDocument/orgModel`, after the hierarchy validation passed (the skill's pre-condition)  
 **Skill**: `edps-compliance`  

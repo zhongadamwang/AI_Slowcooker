@@ -3,9 +3,9 @@
 **Project**: 11 - Building Skills Iteration 8
 **Last Updated**: 2026-12-15
 **Total Tasks**: 15
-**Completed**: 13
+**Completed**: 14
 **In Progress**: 0
-**Not Started**: 2
+**Not Started**: 1
 **Blocked**: 0
 
 ## Task List
@@ -25,11 +25,11 @@
 | [T11](T11-acceptance-run-before-remediation.md) | Acceptance Run Before Remediation | P4 | P0 | ✅ Completed | T03, T04, T05, T06, T08, T09, T10 |
 | [T12](T12-owner-decisions-on-dispositions-and-ownership.md) | Owner Decisions on Dispositions and Ownership | P5 | P0 | ✅ Completed | T03, T11 |
 | [T13](T13-apply-the-remediation-to-the-orgmodel.md) | Apply the Remediation to the orgModel | P5 | P0 | ✅ Completed | T12 |
-| [T14](T14-recheck-the-orgmodel-and-replace-the-compliance-report.md) | Recheck the orgModel and Replace the Compliance Report | P5 | P0 | ⬜ Not Started | T13 |
+| [T14](T14-recheck-the-orgmodel-and-replace-the-compliance-report.md) | Recheck the orgModel and Replace the Compliance Report | P5 | P0 | ✅ Completed | T13 |
 | [T15](T15-owner-review-and-close.md) | Owner Review and Close | P5 | P1 | ⬜ Not Started | T14 |
 
 ## Progress Against Schedule
-Started 2026-12-14; T01 and T02 completed 2026-12-14, T03–T13 2026-12-15; the critical path is on track. The T11 acceptance run matched the baseline; with the T12 decisions applied in T13, every HC/HE rule and the S10 gate pass on the orgModel. T14 (recheck and compliance report) is ready to start. Planned: 26.58 working days with one person, plus a 2.9-day buffer; calendar uncommitted. Critical path T01 → T02 → T07 → T09 → T11 → T12 → T13 → T14 → T15 (17.56 days with unlimited people). See [project-schedule.md](../artifacts/Analysis/project-schedule.md).
+Started 2026-12-14; T01 and T02 completed 2026-12-14, T03–T14 2026-12-15; the critical path is on track. The T11 acceptance run matched the baseline; with the T12 decisions applied in T13, every HC/HE rule and the S10 gate pass on the orgModel. The T14 recheck reports COMPLIANT (with the PRJ-10 VR-1 exception carried forward) and replaces PRJ-10's reports. T15 (owner review and close) is ready to start. Planned: 26.58 working days with one person, plus a 2.9-day buffer; calendar uncommitted. Critical path T01 → T02 → T07 → T09 → T11 → T12 → T13 → T14 → T15 (17.56 days with unlimited people). See [project-schedule.md](../artifacts/Analysis/project-schedule.md).
 
 ## Blockers
 - None
