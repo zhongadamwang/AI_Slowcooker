@@ -4,11 +4,13 @@
 **Phase**: Phase 5 - Model Remediation and Close
 **Priority**: P1
 **Estimated Effort**: 0.83 person-days (PERT 0.5/0.75/1.5, confidence 80%)
-**Status**: Not Started
+**Status**: Completed
 **Assigned**: Unassigned
 **Category**: documentation
 **Created**: 2026-12-14
-**Last Updated**: 2026-12-14
+**Last Updated**: 2026-12-15  
+**Started**: 2026-12-15  
+**Completed**: 2026-12-15
 
 ## Description
 
@@ -21,8 +23,15 @@ Summarise what changed in the skills and the orgModel, walk the owner through it
 
 ## Acceptance Criteria
 
-- [ ] A change summary lists every skill change and the model changes — *Done when: artifacts/Documentation/change-summary.md*
-- [ ] The owner's sign-off is quoted in the task — *Done when: Task file*
+- [x] A change summary lists every skill change and the model changes — *Done when: artifacts/Documentation/change-summary.md*
+- [x] The owner's sign-off is quoted in the task — *Done when: Task file*
+
+## Outcome
+
+- [change-summary.md](../artifacts/Documentation/change-summary.md) lists every skill change and orgModel change, with results before and after remediation.
+- Owner sign-off, 2026-12-15:
+
+  > "Yes, I sign off on PRJ-11"
 
 ## Deliverables
 
