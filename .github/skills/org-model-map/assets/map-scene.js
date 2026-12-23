@@ -101,6 +101,8 @@
   /* Draw the given bubbles: boxes, entities and submodel icons inside each, then the lines.
    * Lines follow DD-011: one line per pair of drawn ends, listing every relationship it stands for.
    * An entity that is not drawn is represented by the nearest drawn model that contains it.
+   * A line is `inside` when both its ends are drawn in the same bubble (the focused model and the
+   * submodels under it); a line to another bubble is not.
    * With `focus`, only the focused model's entities, its submodel icons and the rings end lines.
    * `view` ({w, h}, optional) keeps ghost chips inside the view. */
   function sceneFor(ix, bubbles, focus, view) {
@@ -168,6 +170,9 @@
       while (mid && !modelAt.has(mid)) mid = ix.M.get(mid).parent;
       return mid ? { kind: "model", key: mid } : null;
     };
+    // the bubble an end is drawn in: an entity's own model, a bubble itself, or a submodel icon's parent
+    const bubbleOf = end => (end.kind === "entity" ? ix.E.get(end.key).model
+      : shown.has(end.key) ? end.key : ix.M.get(end.key).parent);
     const groups = new Map();
     for (const r of ix.data.relationships) {
       if (!r.source_entity || !r.target_entity) continue;
@@ -178,7 +183,8 @@
       const key = ends.map(e => e.kind + ":" + e.key).join("|");
       if (!groups.has(key)) {
         const pos = e => (e.kind === "entity" ? entityAt : modelAt).get(e.key);
-        groups.set(key, { key, a: ends[0], b: ends[1], from: pos(ends[0]), to: pos(ends[1]), relationships: [] });
+        groups.set(key, { key, a: ends[0], b: ends[1], from: pos(ends[0]), to: pos(ends[1]),
+                          inside: bubbleOf(ends[0]) === bubbleOf(ends[1]), relationships: [] });
       }
       groups.get(key).relationships.push(r.id);
     }
@@ -362,6 +368,16 @@
     target: r.target_entity ? ix.E.get(r.target_entity).name : words(r.target_class),
   });
 
+  /* Relationships in words, each said once: the same relationship stated in several domain models
+   * (a parent's and a child's) reads the same and is listed only once. */
+  function relTexts(ix, rels) {
+    const seen = new Set();
+    return rels.map(r => relText(ix, r)).filter(t => {
+      const k = `${t.source}\u0000${t.label}\u0000${t.target}`;
+      return !seen.has(k) && seen.add(k);
+    });
+  }
+
   /* Contents of an entity's card (R-013): its domain-model class attributes and its relationships. */
   function entityCard(ix, eid) {
     const e = ix.E.get(eid);
@@ -371,7 +387,7 @@
       model: ix.M.get(e.model).name,
       owner: e.placed_under ? (ix.M.get(e.placed_under) || ix.P.get(e.placed_under)).name : e.owner || null,
       properties: e.properties.map(p => ({ name: p.name, type: p.type || "", typeLabel: typeWords(p.type) })),
-      relationships: ix.data.relationships.filter(r => r.source_entity === eid || r.target_entity === eid).map(r => relText(ix, r)),
+      relationships: relTexts(ix, ix.data.relationships.filter(r => r.source_entity === eid || r.target_entity === eid)),
     };
   }
 
@@ -386,7 +402,7 @@
     const first = ix.E.get(rels[0].source_entity);
     return {
       title: `${name(line.a)} ↔ ${name(line.b)}`,
-      relationships: rels.map(r => relText(ix, r)),
+      relationships: relTexts(ix, rels),
       crossing: [...crossing],
       sameBoundary: crossing.size ? null : boxName(ix, first) || "no boundary",
     };
@@ -397,7 +413,7 @@
     return {
       title: ghost.name,
       entity: ix.E.get(ghost.entity).name,
-      relationships: ghost.relationships.map(id => relText(ix, ix.R.get(id))),
+      relationships: relTexts(ix, ghost.relationships.map(id => ix.R.get(id))),
     };
   }
 
@@ -414,7 +430,7 @@
   }
 
   const api = { PALETTE, words, typeWords, ghostCard, placeholderCard, index, interior, levelBubbles, sceneFor, levelScene, treeRows, ancestors,
-                targetFor, ringsFor, focusBubbles, focusScene, highlightFor, entityCard, lineCard };
+                targetFor, ringsFor, focusBubbles, focusScene, highlightFor, relTexts, entityCard, lineCard };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.MapScene = api;
 })(typeof window !== "undefined" ? window : globalThis);

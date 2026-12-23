@@ -72,9 +72,11 @@
     }
     for (const ln of scene.lines) {
       if (Math.hypot(ln.from.x - ln.to.x, ln.from.y - ln.to.y) < 1) continue;
-      const n = ln.relationships.length, d = pathD(ln.from, ln.to, 40), sel = state.line === ln.key;
+      const n = MapScene.relTexts(IX, ln.relationships.map(id => IX.R.get(id))).length;
+      const d = pathD(ln.from, ln.to, 40), sel = state.line === ln.key;
       const g = el("g", { "data-line": ln.key, "data-selected": sel ? "true" : null, style: "cursor:pointer" }, gLines);
-      el("path", { d, fill: "none", stroke: sel ? "#FF6B8B" : "#7A85B8", "stroke-width": sel ? 4 : 2.2 + Math.min(2, (n - 1) * 0.8),
+      // green inside the current model and its submodels, blue-grey towards other models
+      el("path", { d, fill: "none", stroke: sel ? "#FF6B8B" : ln.inside ? "#3BA776" : "#7A85B8", "stroke-width": sel ? 4 : 2.2 + Math.min(2, (n - 1) * 0.8),
                    "stroke-linecap": "round", opacity: scene.focus || sel ? 1 : 0.6 }, g);
       el("path", { d, fill: "none", stroke: "transparent", "stroke-width": 14 }, g);  // easier to hit
       el("title", {}, g, `${endName(ln.a)} ↔ ${endName(ln.b)}: ${n} relationship${n > 1 ? "s" : ""}, click for details`);

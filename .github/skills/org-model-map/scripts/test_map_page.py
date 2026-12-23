@@ -491,7 +491,7 @@ const scenes = data.models.map(m => S.focusScene(ix, m.id, 1000, 700))
   .concat(data.levels.map(l => S.levelScene(ix, l.level, 1000, 700)));
 for (const sc of scenes) for (const ln of sc.lines)
   lines.push({ focus: sc.focus, line: ln, hl: S.highlightFor(ix, ln), card: S.lineCard(ix, ln, sc.focus),
-               boxes: sc.boxes.map(b => b.id) });
+               boxes: sc.boxes.map(b => b.id), bubbles: sc.bubbles.map(b => b.model) });
 process.stdout.write(JSON.stringify({ cards, lines }));
 """
 
@@ -510,6 +510,7 @@ class PickChecks:
         out = picks(doc)
         E = {e["id"]: e for e in doc["entities"]}
         R = {r["id"]: r for r in doc["relationships"]}
+        M = {m["id"]: m for m in doc["models"]}
         from_file = 0
         for eid, card in out["cards"].items():
             e = E[eid]
@@ -537,7 +538,14 @@ class PickChecks:
                 self.assertEqual(set(hl["models"]), ends)
                 for b in hl["boxes"]:  # a highlighted box is drawn, or the ring holding it is highlighted
                     self.assertTrue(b in item["boxes"] or hl["models"], b)
-            self.assertEqual(len(item["card"]["relationships"]), len(rels))
+            # the card says each relationship once, even when several domain models state it
+            texts = {json.dumps(t, sort_keys=True) for t in item["card"]["relationships"]}
+            self.assertEqual(len(texts), len(item["card"]["relationships"]))
+            self.assertLessEqual(len(texts), len(rels))
+            # green (inside) exactly when both ends are drawn in the same bubble
+            bubble = lambda end: (E[end["key"]]["model"] if end["kind"] == "entity"
+                                  else end["key"] if end["key"] in item["bubbles"] else M[end["key"]]["parent"])
+            self.assertEqual(ln["inside"], bubble(ln["a"]) == bubble(ln["b"]), ln["key"])
         return out, from_file
 
 

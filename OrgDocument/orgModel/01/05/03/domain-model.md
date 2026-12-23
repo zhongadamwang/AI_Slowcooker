@@ -55,7 +55,6 @@ classDiagram
         +source_mode: String
         +change_management_ref: String
     }
-    UIModel "1" *-- "1..*" UIModelEntry : entries
     ScreenInventory "1" --> "1..*" Screen : contains
     ScreenInventory --> UIModel : derived from
     Screen "many" --> "1" UIModelEntry : traces to
@@ -94,6 +93,7 @@ classDiagram
 
 ## Relationships to Other Models
 
+- UIModel **holds** its UIModelEntry entries ([05/02](../02/domain-model.md)).
 - ScreenInventory **is derived from** UIModel ([05/02](../02/domain-model.md)).
 - FeedbackItem **routes to** a change record of the Process, Change and Model Integration stage ([06](../../06/main.md)).
 - Model 02 also defines Changelog, DesignSpecification, ComponentInventory, Aggregation and GateCheck, used by these skills but not participants here.

@@ -32,7 +32,6 @@ classDiagram
         +milestones: list
         +calendarCommitted: bool
     }
-    TaskBreakdown --> RequirementsSet : traces to
     EffortEstimate --> TaskBreakdown : estimates
     ProjectSchedule --> TaskBreakdown : schedules
     ProjectSchedule --> EffortEstimate : uses
@@ -54,6 +53,7 @@ classDiagram
 
 ## Relationships to Other Models
 
+- TaskBreakdown **traces to** RequirementsSet ([model 01](../domain-model.md)).
 - EffortEstimate **estimates** TaskBreakdown ([model 01](../domain-model.md)).
 - [01](../01/main.md)'s task files are generated from TaskBreakdown, and its project plan is written from all three.
 

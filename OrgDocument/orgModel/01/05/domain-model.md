@@ -36,7 +36,6 @@ classDiagram
         +designDocument: path
         +feedbackLog: path
     }
-    DomainConcepts --> RequirementsSet : extracted from
     OrgModel --> DomainConcepts : models
     OrgModel "1" *-- "1..*" ModelFolder : folders
     ModelFolder "1" *-- "0..1" UIModel : holds, software only
@@ -61,6 +60,7 @@ classDiagram
 
 ## Relationships to Other Models
 
+- DomainConcepts **is extracted from** RequirementsSet ([model 01](../domain-model.md)).
 - The children's artifacts (CollaborationDiagram, UseCaseModel, UIModel, ScreenInventory and others) are parts of OrgModel or UIPrototype.
 - The UI model classes are defined in [model 02](../../02/domain-model.md) (DD-001).
 

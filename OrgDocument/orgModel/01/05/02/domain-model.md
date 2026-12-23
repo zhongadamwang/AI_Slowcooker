@@ -48,7 +48,6 @@ classDiagram
         +mismatches: list
     }
     ModelFolder "1" *-- "0..1" UseCaseModel : holds
-    ModelFolder "1" *-- "0..1" UIModel : holds, software only
     UseCaseModel "1" *-- "1..*" UseCaseScript : one per use case
     UseCaseModel --> RequirementsSet : traces to
     UIModel "1" *-- "1..*" UIModelEntry : entries
@@ -76,6 +75,7 @@ classDiagram
 
 ## Relationships to Other Models
 
+- ModelFolder **holds** UIModel, for a software boundary only ([05](../domain-model.md)).
 - UIModel **aggregates** DomainConcepts ([model 01](../../domain-model.md)) through its entries.
 - ScreenInventory in [05/03](../03/domain-model.md) **is derived from** UIModel.
 - UseCaseModel **traces to** RequirementsSet ([model 01](../../domain-model.md)).

@@ -33,7 +33,6 @@ classDiagram
         +coveredRequirements: list
         +placement: string
     }
-    DomainConcepts --> RequirementsSet : extracted from
     DomainAlignment --> DomainConcepts : aligns
     DomainAlignment --> OrgModel : compares with
     NewConceptProposal --> DomainAlignment : fills gaps of
@@ -56,6 +55,7 @@ classDiagram
 
 ## Relationships to Other Models
 
+- DomainConcepts **is extracted from** RequirementsSet ([model 01](../domain-model.md)).
 - DomainAlignment **compares with** OrgModel ([model 01](../domain-model.md)).
 - [06](../06/main.md)'s integration plan reads DomainAlignment and NewConceptProposal.
 
