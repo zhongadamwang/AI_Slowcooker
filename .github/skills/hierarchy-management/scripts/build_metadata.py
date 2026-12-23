@@ -235,6 +235,9 @@ def markdown_tables(text):
         i += 1
 
 
+MASTER_OWNER = "Organization"  # Owner cell of organization master data (entity-placement.md)
+
+
 def parse_domain_model(path):
     """(classes, exclusions) from a domain-model.md.
 
@@ -446,6 +449,15 @@ def build(process_dir, existing=None, drift=None):
             return
         entries = []
         for name, owner in classes:
+            if owner is not None and owner.lower() == MASTER_OWNER.lower():
+                # organization master data: owned by the organization, defined only at the process root
+                if rel:
+                    warnings.append(f"{path}: {name!r} is owned by the {MASTER_OWNER}, but master data is "
+                                    "defined only at the process root; recorded as not known")
+                    owner = None
+                elif not any(e["name"] == name for e in entries):
+                    entries.append({"name": name, "owner": None, "master_data": True})
+                    continue
             if owner is not None:
                 key = renamed.get(owner, owner if owner in keys else None)
                 if key is None or nodes[key]["type"] not in ("control", "entity"):

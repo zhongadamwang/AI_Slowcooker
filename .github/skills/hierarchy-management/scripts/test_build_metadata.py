@@ -461,6 +461,16 @@ class OwnershipTest(unittest.TestCase):
         self.assertTrue(any("'Web' of 'Product' is a boundary" in w for w in warnings))
         self.assertEqual(validate(doc), [])
 
+    def test_organization_owns_master_data_at_the_root_only(self):
+        (self.proc / "domain-model.md").write_text(ROOT_DOMAIN.replace("| — |", "| Organization |"), encoding="utf-8")
+        (self.proc / "01" / "domain-model.md").write_text(CHILD_DOMAIN.replace("| Pricing |", "| organization |"),
+                                                         encoding="utf-8")
+        doc, warnings = build(self.proc)
+        self.assertEqual(doc["domain_classes"]["domain-model.md"][2], {"name": "Coupon", "owner": None, "master_data": True})
+        self.assertEqual(doc["domain_classes"]["01/domain-model.md"][1], {"name": "Price", "owner": None})
+        self.assertTrue(any("master data is defined only at the process root" in w for w in warnings))
+        self.assertEqual(validate(doc), [])
+
     def test_table_without_owner_column_is_not_recorded(self):
         (self.proc / "domain-model.md").write_text("## Entities\n\n| Class | What it is |\n|---|---|\n| Order | x |\n",
                                                    encoding="utf-8")

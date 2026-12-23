@@ -10,6 +10,16 @@ Where a business class is defined in a process hierarchy, and when another model
 
 Class names are unique within one process. Different processes are separate: the same name in two processes is not checked.
 
+## Organization Master Data
+
+Some classes set up the fundamental concepts that the whole process works with, such as a project record or the requirements. These are **organization master data**:
+
+- They are defined in the process root's `domain-model.md`, in its entities table, with `Organization` in the `Owner` column. The organization owns them, not a participant, so they need no owning control or entity.
+- Any model at any level references them directly: draw the class by name only (`class RequirementsSet:::entity`), and use it as an entity participant when the model's collaboration reads or writes it.
+- A relationship between master data and another class is stated in the other class's home, the model that uses it, not in the root. Only a relationship between two master data classes is stated in the root.
+- A relationship to master data never justifies showing a sub-domain's class in a model above its home (rule 2).
+- `Organization` as an owner anywhere but the process root is not recorded, and HE-2 reports it.
+
 ## Finding the Home
 
 Start at the highest model that uses the class and step down while only one sub-domain uses it:
@@ -20,7 +30,7 @@ Start at the highest model that uses the class and step down while only one sub-
 | Used by two or more controls, by a leaf control, or by the entry boundary | This model is the home |
 | Owned by a control with a `planned` disposition | This model is the home until the sub-model exists, then ask again |
 
-The home's owner is a leaf control or an entity participant of that model, never a decomposed control. If a class belongs in a model whose controls are decomposed, because several of them use it, give it an entity participant there.
+The home's owner is a leaf control or an entity participant of that model, never a decomposed control; organization master data is owned by the organization. If a class belongs in a model whose controls are decomposed, because several of them use it, give it an entity participant there.
 
 ## Showing a Class from a Sub-Domain
 
@@ -58,4 +68,4 @@ python3 .github/skills/hierarchy-validation/scripts/check_decomposition_coverage
 python3 .github/skills/hierarchy-validation/scripts/check_decomposition_coverage.py --homes [process-folder]
 ```
 
-`--homes` lists every class under its home. A `*` marks a home that is only suggested, because the class is defined more than once or sits above its home. Suggestions come from owners and from the messages in the collaboration diagrams, so a missing or wrong message gives a wrong suggestion: the model's owner decides.
+`--homes` lists every class under its home. A `^` marks organization master data. A `*` marks a home that is only suggested, because the class is defined more than once or sits above its home. Suggestions come from owners and from the messages in the collaboration diagrams, so a missing or wrong message gives a wrong suggestion: the model's owner decides.

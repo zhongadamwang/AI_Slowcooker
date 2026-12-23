@@ -394,6 +394,19 @@ class OwnershipTest(unittest.TestCase):
         self.assertEqual(rules["owner"], "Calc")
         self.assertEqual(rules["placed_under"], self.doc["placeholders"][0]["id"])
 
+    def test_master_data_is_owned_by_the_organization(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            org = make_owned_orgmodel(tmp)
+            dm = org / "01" / "domain-model.md"
+            dm.write_text(dm.read_text(encoding="utf-8").replace("| A bill | Invoice |", "| A bill | Organization |"),
+                          encoding="utf-8")
+            with contextlib.redirect_stdout(io.StringIO()):
+                build_metadata.refresh(org / "01")
+            doc, _ = build(org, now="x")
+        inv = next(e for e in doc["entities"] if e["id"] == "order-process/Invoice")
+        self.assertEqual((inv["owner"], inv["placed_under"]), ("Organization", None))
+        self.assertEqual(validate(doc), [])
+
     def test_entity_owning_itself_or_unowned_stays_in_its_model(self):
         inv = self.E["order-process/Invoice"]
         self.assertEqual((inv["owner"], inv["placed_under"]), ("Invoice", None))

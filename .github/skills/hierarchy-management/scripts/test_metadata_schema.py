@@ -218,6 +218,14 @@ class DomainClassesTest(unittest.TestCase):
         self.classes["01/domain-model.md"][0]["owner"] = None
         self.assertEqual(validate(self.doc), [])
 
+    def test_master_data_is_at_the_root_with_no_owner(self):
+        self.classes["domain-model.md"] = [{"name": "Catalog", "owner": None, "master_data": True}]
+        self.assertEqual(validate(self.doc), [])
+        self.classes["domain-model.md"][0]["owner"] = "WebFrontend"
+        self.assertTrue(any("owner must be null" in e for e in validate(self.doc)))
+        self.classes["01/domain-model.md"].append({"name": "Price", "owner": None, "master_data": True})
+        self.assertTrue(any("defined only at the process root" in e for e in validate(self.doc)))
+
     def test_duplicate_class_names_are_rejected(self):
         self.classes["01/domain-model.md"].append({"name": "Cart", "owner": "CartService"})
         self.assertTrue(any("duplicate class names" in e for e in validate(self.doc)))

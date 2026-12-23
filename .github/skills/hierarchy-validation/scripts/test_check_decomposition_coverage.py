@@ -298,6 +298,38 @@ class CoverageTest(unittest.TestCase):
                 self.edit(self.child, CHILD_DOMAIN, ("Price --> Order", f"Price {arrow} Order"))
                 self.assertEqual(check(self.proc), [])
 
+    # organization master data
+    def make_catalog_master_data(self):
+        self.edit(self.proc, ROOT_DOMAIN, ("| Catalog | Products for sale | Catalog |", "| Catalog | Products for sale | Organization |"),
+                  ("    class Order:::entity\n    Order \"*\" --> \"1..*\" Catalog : reserves\n", ""),
+                  (ROOT_DOMAIN[ROOT_DOMAIN.index("\n## Exposed"):], "\n"))
+        self.edit(self.child, CHILD_DOMAIN, ("    Price --> Order : is charged for\n",
+                                             "    Price --> Order : is charged for\n    class Catalog:::entity\n"
+                                             "    Order \"*\" --> \"1..*\" Catalog : reserves\n"))
+
+    def test_master_data_is_owned_by_the_organization_and_referenced_where_used(self):
+        self.make_catalog_master_data()
+        self.assertEqual(check(self.proc), [])
+        out = io.StringIO()
+        with redirect_stdout(out):
+            main(["--homes", str(self.proc)])
+        self.assertIn("  root (1): Catalog^\n", out.getvalue())
+
+    def test_master_data_relationship_is_stated_in_the_other_class_home(self):
+        # Catalog becomes master data, but Order → Catalog stays at the root with Order exposed there
+        self.edit(self.proc, ROOT_DOMAIN, ("| Catalog | Products for sale | Catalog |", "| Catalog | Products for sale | Organization |"))
+        findings = check(self.proc)
+        self.assertEqual(rules(findings), [("HE-4", "ERROR"), ("HE-5", "ERROR")])
+        self.assertIn("internal to 01", findings[0]["message"])  # master data does not justify showing Order at the root
+        self.assertEqual((findings[1]["location"], findings[1]["model"]), ("01/domain-model.md: Order → Catalog", "01"))
+        self.assertIn("Catalog is master data", findings[1]["message"])
+
+    def test_master_data_outside_the_root_is_not_owned(self):
+        self.edit(self.child, CHILD_DOMAIN, ("| Order | OrderRecord |", "| Order | Organization |"))
+        found = [f for f in check(self.proc) if f["rule"] == "HE-2"]
+        self.assertEqual([(f["severity"], f["location"]) for f in found], [("WARNING", "01/domain-model.md: Order")])
+        self.assertIn("only in the process root", found[0]["message"])
+
     def test_homes_lists_each_class_once(self):
         out = io.StringIO()
         with redirect_stdout(out):

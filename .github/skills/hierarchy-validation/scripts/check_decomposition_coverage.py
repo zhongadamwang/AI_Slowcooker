@@ -18,6 +18,10 @@
   HE-5 Cross-Boundary Relationship   a relationship between classes with different homes is stated in the lowest
                                      model containing both (ERROR)
 
+Organization master data (classes owned by the Organization in the process root's entities table) has the root
+as its home and no participant owner; any model references it directly, so a relationship between master data
+and another class is stated in that class's home.
+
 HE-3 to HE-5 implement hierarchy-management/references/entity-placement.md. Where a class is defined
 more than once, its home is a suggestion derived from owners and collaboration messages.
 
@@ -36,8 +40,8 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "hierarchy-management" / "scripts"))
-from build_metadata import (DISPOSITION, FENCE, build, markdown_tables, parse_collaboration,  # noqa: E402  (shared parsers)
-                            parse_domain_model)
+from build_metadata import (DISPOSITION, FENCE, MASTER_OWNER, build, markdown_tables,  # noqa: E402  (shared parsers)
+                            parse_collaboration, parse_domain_model)
 from metadata_schema import disposition_of  # noqa: E402
 
 RULES = {
@@ -111,8 +115,8 @@ def exposed_rows(text, rel):
 class Placement:
     """Where each business class of a process is defined, drawn, related and used."""
 
-    def __init__(self, process_dir, nodes, models, owners):
-        self.nodes, self.models, self.owners = nodes, sorted(models), owners
+    def __init__(self, process_dir, nodes, models, owners, master=()):
+        self.nodes, self.models, self.owners, self.master = nodes, sorted(models), owners, set(master)
         self.rows, self.drawn, self.detailed, self.exposed = {}, {}, {}, {}
         self.edges = {}  # frozenset of two classes -> {model: line}
         self.children = {}  # (model, control id) -> sub-model folder
@@ -182,6 +186,8 @@ class Placement:
 
     def step_down(self, rel, name):
         """The sub-model that alone uses the class in this model, or None when the class belongs here."""
+        if name in self.master:
+            return None
         if (rel, name) in self.participants:
             users = self.users.get((rel, name), set())
             return self.children.get((rel, next(iter(users)))) if len(users) == 1 else None
@@ -190,6 +196,8 @@ class Placement:
 
     def _home(self, name, where):
         """The one model that defines the class; when several do, or its owner is decomposed, the suggested one."""
+        if name in self.master:
+            return ""
         rel = min(where, key=lambda r: (len(r), r))
         if len(where) == 1 and (rel, name) in self.participants:
             return rel
@@ -198,6 +206,11 @@ class Placement:
             if below is None:
                 return rel
             rel = below
+
+    def meeting(self, pair):
+        """The model that states a relationship: the lowest containing both homes; master data needs no meeting."""
+        homes = [self.homes[c] for c in pair if c not in self.master] or [""]
+        return max((m for m in self.models if all(inside(h, m) for h in homes)), key=len)
 
     def outward(self, name, model):
         """Classes that justify showing `name` in `model`: related classes homed outside the sub-domain holding it."""
@@ -208,6 +221,8 @@ class Placement:
         for pair in self.edges:
             if name in pair:
                 other = next(iter(pair - {name}))
+                if other in self.master:  # master data is referenced directly, wherever it is used
+                    continue
                 if other in self.homes:
                     if not inside(self.homes[other], branch):
                         out.add(other)
@@ -275,11 +290,15 @@ def placement_findings(p, nodes, add):
         if not all(c in p.homes for c in pair):
             continue
         a, b = sorted(pair)
-        meet = max((m for m in p.models if inside(p.homes[a], m) and inside(p.homes[b], m)), key=len)
+        meet = p.meeting(pair)
         if meet not in stated:
+            master = sorted(pair & p.master)
+            where = (f"{' and '.join(master)} {'is' if len(master) == 1 else 'are'} master data, referenced where it is "
+                     f"used, so this is the home of {next(iter(sorted(pair - p.master)))}"
+                     if master and len(master) < 2 else
+                     f"this is the lowest model that contains both homes ({p.homes[a] or 'root'}, {p.homes[b] or 'root'})")
             add("HE-5", "ERROR", f"{model_path(meet, 'domain-model.md')}: {next(iter(stated.values()))}",
-                f"stated only in {', '.join(r or 'root' for r in sorted(stated))}; this is the lowest model that contains "
-                f"both homes ({p.homes[a] or 'root'}, {p.homes[b] or 'root'}), so state it here", meet)
+                f"stated only in {', '.join(r or 'root' for r in sorted(stated))}; {where}, so state it here", meet)
 
 
 def check(process_dir, relaxed=False):
@@ -338,7 +357,8 @@ def analyse(process_dir, relaxed=False):
             add("HE-1", "ERROR", where, f"entity {node['label']!r}{via} has no class in {model_path(rel, 'domain-model.md')}; "
                 "add the class, or set domain_class to the class it maps to")
 
-    # HE-2: every business class has an owner
+    # HE-2: every business class has an owner; organization master data is owned by the organization
+    master = {e["name"] for e in owned_map.get("domain-model.md", []) if e.get("master_data")}
     owners = {}  # (rel, class) -> owner node key
     for rel in sorted(models):
         path = model_path(rel, "domain-model.md")
@@ -352,10 +372,14 @@ def analyse(process_dir, relaxed=False):
         recorded = {e["name"]: e.get("owner") for e in owned_map.get(path, [])}
         written = dict(parse_domain_model(process_dir / path)[0] or [])  # Owner cells as typed
         for name in business:
+            if name in master:
+                continue  # owned by the organization
             owner = recorded.get(name)
             if owner is None:
                 if path not in owned_map:
                     why = "class has no owner; add an Owner column to the entities table naming the control or entity that holds it"
+                elif (written.get(name) or "").lower() == MASTER_OWNER.lower():
+                    why = f"owned by the {MASTER_OWNER}, but master data is defined only in the process root's domain-model.md"
                 elif written.get(name):
                     why = f"owner {written[name]!r} is not a control or entity participant of this model"
                 else:
@@ -365,7 +389,7 @@ def analyse(process_dir, relaxed=False):
                 owners[(rel, name)] = owner
 
     # HE-3 to HE-5: placement of classes across the models
-    placement = Placement(process_dir, nodes, models, owners)
+    placement = Placement(process_dir, nodes, models, owners, master)
     placement_findings(placement, nodes, add)
     return findings, placement
 
@@ -396,8 +420,9 @@ def main(argv=None):
             for rel in placement.models:
                 names = sorted(c for c, home in placement.homes.items() if home == rel)
                 print(f"  {rel or 'root'} ({len(names)}): "
-                      + ", ".join(c if placement.defined_in[c] == [rel] else c + "*" for c in names))
-        print("* suggested: defined more than once, or not yet in this model")
+                      + ", ".join((c if placement.defined_in[c] == [rel] else c + "*")
+                                  + ("^" if c in placement.master else "") for c in names))
+        print("* suggested: defined more than once, or not yet in this model; ^ organization master data")
         return 0
     report, failed = {}, False
     for folder in args.folders:

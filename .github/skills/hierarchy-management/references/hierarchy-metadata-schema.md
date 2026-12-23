@@ -186,7 +186,8 @@ Rules:
     "01/domain-model.md": [
       {
         "name": "string — class name in the domain class diagram",
-        "owner": "string | null — id of the control or entity participant of the same model whose scope holds the class; null when not recorded"
+        "owner": "string | null — id of the control or entity participant of the same model whose scope holds the class; null when not recorded",
+        "master_data": "true, optional — organization master data: Owner 'Organization' in the process root's entities table; owner is then null"
       }
     ]
   }
@@ -196,6 +197,7 @@ Rules:
 Rules:
 - The `Owner` column of the domain-model.md entities table is the source; the metadata is generated from it (PRJ-11 decision 3).
 - `owner` must be a node of type `control` or `entity` whose `source_diagram` is the `collaboration.md` beside that `domain-model.md`.
+- `master_data: true` appears only under `domain-model.md` (the process root), with `owner` null: the organization owns the class ([entity placement](entity-placement.md)).
 - Class names are unique within one model. The same name in two models is the same class carried down, or a reference to it.
 - Only business classes are listed: actors, boundaries and controls belong to the participant summary, not the domain class diagram.
 

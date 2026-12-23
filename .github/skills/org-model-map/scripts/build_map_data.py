@@ -229,8 +229,9 @@ def build(orgmodel_dir, repo_root=None, now=None, root_name="Organisation"):
             m["diagram"] = _rel(proc_dir / m["_diagram"], root)
             m["domain_model"] = _rel(dm, root) if dm.is_file() else None
             m["boundaries"], m["entities"], m["placeholders"], m["_classdoc"] = [], [], [], domain_model(m, pkey)
-            # class owners recorded in the model's domain-model.md (schema 1.4 domain_classes)
-            m["_owners"] = {c["name"]: c.get("owner") for c in
+            # class owners recorded in the model's domain-model.md (schema 1.4 domain_classes); the
+            # organization owns master data
+            m["_owners"] = {c["name"]: c.get("owner") or ("Organization" if c.get("master_data") else None) for c in
                             meta.get("domain_classes", {}).get(Path(os.path.relpath(dm, proc_dir)).as_posix(), [])}
 
         alias_to_key = {(n.get("source_diagram"), key.split(".")[-1]): key for key, n in nodes.items()}

@@ -179,6 +179,14 @@ def _check_domain_classes(classes, nodes):
                 errors.append(f"{where}: each entry needs a name")
                 continue
             owner = entry.get("owner")
+            if "master_data" in entry and entry["master_data"] is not True:
+                errors.append(f"{where} {entry['name']!r}: master_data must be true when present")
+            elif entry.get("master_data"):
+                if model != "domain-model.md":
+                    errors.append(f"{where} {entry['name']!r}: master data is defined only at the process root")
+                elif owner is not None:
+                    errors.append(f"{where} {entry['name']!r}: master data is owned by the organization, so owner must be null")
+                continue
             if owner is None:
                 continue  # not recorded; hierarchy-validation HE-2 reports it
             node = nodes.get(owner)

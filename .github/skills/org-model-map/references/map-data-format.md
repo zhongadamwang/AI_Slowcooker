@@ -120,7 +120,7 @@ Entity, submodel and placeholder IDs share one namespace per process. This is sa
 | `class_source` | string \| null | Path of the `domain-model.md` where `class` was found | file system |
 | `properties` | array of Property | The class's attributes, in class order; empty when `class` is null | class attributes in `domain-model.md` |
 | `operations` | array of string | The class's methods as written, for example `conduct()` (optional display) | class methods in `domain-model.md` |
-| `owner` | string \| null | Participant alias that owns the entity's class, as written in the `Owner` column of the entity's own model's `domain-model.md`; null when none is recorded | `domain_classes[<model's domain-model.md>]` |
+| `owner` | string \| null | Participant alias that owns the entity's class, as written in the `Owner` column of the entity's own model's `domain-model.md`; `"Organization"` for organization master data (`master_data` in `domain_classes`); null when none is recorded | `domain_classes[<model's domain-model.md>]` |
 | `placed_under` | model id \| placeholder id \| null | When the owner is a decomposed control of the same model, its submodel; when it is a planned control, its placeholder. The page draws the entity beneath that icon. Null otherwise, including an entity that owns its own class | derived from `owner` |
 
 **Class resolution.** The class name is looked up first in the entity's own model's `domain-model.md`, then in each ancestor model's, up to the process root. The first match wins. When no class is found, `class` is null, the entity is listed in `warnings`, and the page shows it with its name and boundary but no properties (T05 decision; recorded in PRJ-08's `artifacts/Analysis/entity-class-mismatch.md`).
