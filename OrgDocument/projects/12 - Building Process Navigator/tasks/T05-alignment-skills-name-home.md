@@ -1,0 +1,32 @@
+# T05: domain-alignentities and model-integration name a class's home
+
+**Task ID**: T05  
+**Phase**: Phase 0 - Entity Placement Fixes  
+**Priority**: P2-Medium  
+**Estimated Effort**: 0.5 day  
+**Status**: Not Started  
+**Assigned**: Developer  
+**Created**: 2026-12-23  
+**Last Updated**: 2026-12-23
+
+## Description
+
+Neither skill says which model a new class belongs to ([entity placement feedback](../artifacts/Source%20Materials/EDPS%20skills%20feedback%20entity%20placement.md), open point 3).
+
+## Objectives
+
+- Every proposed class carries a home model, or is marked as organization master data
+
+## Detailed Requirements
+
+- **FR-05.1**: `domain-alignentities` proposals and `model-integration` integration points get a home field with its reason (which controls use it)
+- **FR-05.2**: Their hand-off to `orgmodel-update` passes the home on
+
+## Acceptance Criteria
+
+- [ ] Each skill's output example shows a home or master data mark for a new class
+- [ ] No skill file (`.github/skills/`) mentions this project, its tasks or its change records
+
+## Dependencies
+
+- T01

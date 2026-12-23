@@ -32,4 +32,4 @@
 
 ## Open for the Owner
 
-- The feedback's open points (documentation-automation Step 6, orgmodel-update, model-integration, hierarchy-management moving classes on decomposition) are not addressed.
+- The feedback's open points and other issues are planned as Phase 0 tasks [T01 to T11](../../tasks/task-tracking.md), to be done before the navigator build. The owner confirmed decisions D1, D3 and D4 in the [project plan](../../project-plan.md) on 2026-12-23.

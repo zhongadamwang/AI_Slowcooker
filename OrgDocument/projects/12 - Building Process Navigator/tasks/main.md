@@ -7,5 +7,4 @@ Individual task files (T##-*.md) and tracking documents for project 12.
 - [`README.md`](README.md) — Task overview
 - [`task-tracking.md`](task-tracking.md) — Progress dashboard and task list
 - [`task-template.md`](task-template.md) — Template for new task files
-
-No tasks have been created yet.
+- `T01`–`T11` — Phase 0, entity placement fixes to the skills and orgModel (2026-12-23)
