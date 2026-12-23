@@ -4,7 +4,7 @@
 
 **Hierarchy Level**: 1
 
-DomainConcepts and OrgModel are drawn here by name only; they are defined in [model 01](../domain-model.md). ChangeRecord replaces model 01's ChangeManagementProcess and ImpactReport its ChangeImpactAnalyzer skill class (DD-002); RiskLevel is kept.
+DomainConcepts and OrgModel are organization master data, defined in [model 01](../domain-model.md) and referenced here by name. ChangeRecord replaces model 01's ChangeManagementProcess and ImpactReport its ChangeImpactAnalyzer skill class (DD-002); RiskLevel is kept.
 
 ## Domain Class Diagram
 
@@ -48,6 +48,11 @@ classDiagram
         HIGH
         CRITICAL
     }
+    ImpactReport --> OrgModel : traces through
+    ProcessMergePlan --> DomainConcepts : places
+    IntegrationPlan --> DomainConcepts : integrates
+    IntegrationPlan --> OrgModel : targets
+    OrgModelUpdatePlan --> OrgModel : changes
     ImpactReport --> ChangeRecord : assesses
     ImpactReport --> RiskLevel : rated
 
@@ -73,8 +78,6 @@ classDiagram
 - IntegrationPlan **integrates** DomainConcepts ([model 01](../domain-model.md)), which [03 Domain Analysis](../03/main.md) writes.
 - ImpactReport and IntegrationPlan **target** OrgModel ([model 01](../domain-model.md)).
 - Feedback items from [05/03](../05/03/main.md) become ChangeRecords here.
-- ProcessMergePlan **places** DomainConcepts (stated in [model 01](../domain-model.md)).
-- OrgModelUpdatePlan **changes** OrgModel (stated in [model 01](../domain-model.md)).
 
 ## Business Rules
 

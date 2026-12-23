@@ -4,7 +4,7 @@
 
 **Hierarchy Level**: 1
 
-The artifacts this stage reads and writes. RequirementsSet, DomainConcepts and OrgModel are drawn here by name only; they are defined in [model 01](../domain-model.md). ModelFolder and UIModel are defined here because more than one child uses them. The other artifacts are defined in the children.
+The artifacts this stage reads and writes. RequirementsSet, DomainConcepts and OrgModel are organization master data, defined in [model 01](../domain-model.md) and referenced here by name. ModelFolder and UIModel are defined here because more than one child uses them. The other artifacts are defined in the children.
 
 ## Domain Class Diagram
 
@@ -34,6 +34,7 @@ classDiagram
     class AlignmentReport:::entity
     class ScreenInventory:::entity
     class Screen:::entity
+    OrgModel "1" *-- "1..*" ModelFolder : folders
     ModelFolder "1" *-- "0..1" UIModel : holds, software only
     UIPrototype --> UIModel : prototypes
     ModelFolder "1" *-- "1" CollaborationDiagram : holds
@@ -80,8 +81,6 @@ Classes defined in a sub-domain, shown here because a relationship crosses that 
 - DomainConcepts **is extracted from** RequirementsSet ([model 01](../domain-model.md)).
 - The children's artifacts (CollaborationDiagram, UseCaseModel, UIModel, ScreenInventory and others) are parts of OrgModel or UIPrototype.
 - The UI model classes are defined in [model 02](../../02/domain-model.md) (DD-001).
-- OrgModel **models** DomainConcepts (stated in [model 01](../domain-model.md)).
-- OrgModel **folders** ModelFolder (stated in [model 01](../domain-model.md)).
 
 ## Business Rules
 

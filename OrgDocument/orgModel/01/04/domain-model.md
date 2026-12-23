@@ -4,7 +4,7 @@
 
 **Hierarchy Level**: 1
 
-RequirementsSet and TaskBreakdown are drawn here by name only; they are defined in [model 01](../domain-model.md). Model 01 had no content for this stage before PRJ-10.
+RequirementsSet and TaskBreakdown are organization master data, defined in [model 01](../domain-model.md) and referenced here by name. Model 01 had no content for this stage before PRJ-10.
 
 ## Domain Class Diagram
 
@@ -25,6 +25,8 @@ classDiagram
         +milestones: list
         +calendarCommitted: bool
     }
+    EffortEstimate --> TaskBreakdown : estimates
+    ProjectSchedule --> TaskBreakdown : schedules
     ProjectSchedule --> EffortEstimate : uses
 
     classDef actor fill:#e1f5fe
@@ -45,7 +47,6 @@ classDiagram
 - TaskBreakdown **traces to** RequirementsSet ([model 01](../domain-model.md)).
 - EffortEstimate **estimates** TaskBreakdown ([model 01](../domain-model.md)).
 - [01](../01/main.md)'s task files are generated from TaskBreakdown, and its project plan is written from all three.
-- ProjectSchedule **schedules** TaskBreakdown (stated in [model 01](../domain-model.md)).
 
 ## Business Rules
 

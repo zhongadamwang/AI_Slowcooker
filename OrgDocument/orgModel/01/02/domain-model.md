@@ -4,7 +4,7 @@
 
 **Hierarchy Level**: 1
 
-RequirementsSet is drawn here by name only; it is defined in [model 01](../domain-model.md), which also states that it holds the Requirements. The other classes are this stage's artifacts; they replace model 01's RequirementsMerger class and its unnamed Analysis Artifacts participant (PRJ-10 DD-002).
+RequirementsSet is organization master data, defined in [model 01](../domain-model.md) and referenced here by name. The other classes are this stage's artifacts; they replace model 01's RequirementsMerger class and its unnamed Analysis Artifacts participant (PRJ-10 DD-002).
 
 ## Domain Class Diagram
 
@@ -43,6 +43,9 @@ classDiagram
         +mvpFeatures: list
         +deferred: list
     }
+    RequirementsSet "1" *-- "1..*" Requirement : holds
+    W5HAnalysis --> RequirementsSet : analyses
+    ScopeAnalysis --> RequirementsSet : analyses
     SanitizedRequirements --> SourceMaterial : cleaned from
     Requirement --> SourceMaterial : traced to
 

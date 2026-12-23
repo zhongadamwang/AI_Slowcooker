@@ -4,7 +4,7 @@
 
 **Hierarchy Level**: 1
 
-RequirementsSet, OrgModel and DomainConcepts are drawn here by name only; they are defined in [model 01](../domain-model.md). Model 01 had no content for this stage before PRJ-10.
+RequirementsSet, OrgModel and DomainConcepts are organization master data, defined in [model 01](../domain-model.md) and referenced here by name. Model 01 had no content for this stage before PRJ-10.
 
 ## Domain Class Diagram
 
@@ -24,6 +24,8 @@ classDiagram
         +coveredRequirements: list
         +placement: string
     }
+    DomainAlignment --> DomainConcepts : aligns
+    DomainAlignment --> OrgModel : compares with
     NewConceptProposal --> DomainAlignment : fills gaps of
 
     classDef actor fill:#e1f5fe
@@ -44,7 +46,6 @@ classDiagram
 - DomainConcepts **is extracted from** RequirementsSet ([model 01](../domain-model.md)).
 - DomainAlignment **compares with** OrgModel ([model 01](../domain-model.md)).
 - [06](../06/main.md)'s integration plan reads DomainAlignment and NewConceptProposal.
-- DomainAlignment **aligns** DomainConcepts (stated in [model 01](../domain-model.md)).
 
 ## Business Rules
 

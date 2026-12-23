@@ -4,7 +4,7 @@
 
 **Hierarchy Level**: 1
 
-ProjectRecord and AIAgentSkill are drawn here by name only; they are defined in [model 01](../domain-model.md). SkillRegistry and ProjectState replace model 01's Skill Registry and Project Context participants, which had no class; model 01's SkillNavigator and SkillCreator skill classes are dropped (DD-002).
+ProjectRecord and AIAgentSkill are organization master data, defined in [model 01](../domain-model.md) and referenced here by name. SkillRegistry and ProjectState replace model 01's Skill Registry and Project Context participants, which had no class; model 01's SkillNavigator and SkillCreator skill classes are dropped (DD-002).
 
 ## Domain Class Diagram
 
@@ -29,6 +29,9 @@ classDiagram
         RAPID
         COMPLIANCE
     }
+    SkillRegistry "1" --> "1..*" AIAgentSkill : lists
+    ProjectState --> ProjectRecord : progress of
+    ProjectState --> AIAgentSkill : next to run
     ProjectState --> WorkflowArchetype : follows
 
     classDef actor fill:#e1f5fe
@@ -49,7 +52,6 @@ classDiagram
 
 - SkillRegistry **lists** AIAgentSkill ([model 01](../domain-model.md)).
 - ProjectState **records the progress of** ProjectRecord ([model 01](../domain-model.md)).
-- ProjectState **names the next** AIAgentSkill **to run** (stated in [model 01](../domain-model.md)).
 
 ## Business Rules
 

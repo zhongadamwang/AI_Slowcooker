@@ -7,7 +7,7 @@
     "level": 0
   },
   "generated_at": "2026-12-14T04:50:37Z",
-  "last_updated": "2026-12-23T19:11:40Z",
+  "last_updated": "2026-12-23T19:22:32Z",
   "complexity_thresholds": {
     "level_0_max_interactions": 7,
     "level_n_max_interactions": 12,
@@ -2378,31 +2378,38 @@
     "domain-model.md": [
       {
         "name": "AIAgentSkill",
-        "owner": "OrchestrationMeta"
+        "owner": null,
+        "master_data": true
       },
       {
         "name": "ProjectRecord",
-        "owner": "ProjectTracking"
+        "owner": null,
+        "master_data": true
       },
       {
         "name": "RequirementsSet",
-        "owner": "RequirementsProcessing"
+        "owner": null,
+        "master_data": true
       },
       {
         "name": "DomainConcepts",
-        "owner": "DomainAnalysis"
+        "owner": null,
+        "master_data": true
       },
       {
         "name": "TaskBreakdown",
-        "owner": "Planning"
+        "owner": null,
+        "master_data": true
       },
       {
         "name": "OrgModel",
-        "owner": "DesignVisualization"
+        "owner": null,
+        "master_data": true
       },
       {
         "name": "SkillCategory",
-        "owner": "AIAgentSkill"
+        "owner": null,
+        "master_data": true
       }
     ]
   },

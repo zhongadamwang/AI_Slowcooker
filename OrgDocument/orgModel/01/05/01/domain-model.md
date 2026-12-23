@@ -57,6 +57,7 @@ classDiagram
         CONTROL
         ENTITY
     }
+    CollaborationDiagram --> DomainConcepts : drawn from
     BoundaryValidationReport --> CollaborationDiagram : checks
     HierarchyMetadata "1" *-- "1..*" ProcessNode : nodes
     ProcessNode --> ParticipantStereotype : typed as

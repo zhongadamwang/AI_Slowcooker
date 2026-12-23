@@ -4,7 +4,7 @@
 
 **Hierarchy Level**: 2
 
-UseCaseModel, UseCaseScript and AlignmentReport are defined here. **UIModel, UIModelEntry and Aggregation are defined in [model 02's domain model](../../../02/domain-model.md)**, which the skills read (DD-001); the entries below are summaries with that model as the authority. ModelFolder and UIModel are drawn here by name only; they are defined in [05](../domain-model.md). RequirementsSet is defined in [model 01](../../domain-model.md).
+UseCaseModel, UseCaseScript and AlignmentReport are defined here. **UIModel, UIModelEntry and Aggregation are defined in [model 02's domain model](../../../02/domain-model.md)**, which the skills read (DD-001); the entries below are summaries with that model as the authority. ModelFolder and UIModel are drawn here by name only; they are defined in [05](../domain-model.md). RequirementsSet is organization master data, defined in [model 01](../../domain-model.md).
 
 ## Domain Class Diagram
 
@@ -38,6 +38,7 @@ classDiagram
         +passed: bool
         +mismatches: list
     }
+    UseCaseModel --> RequirementsSet : traces to
     UseCaseModel "1" *-- "1..*" UseCaseScript : one per use case
     UIModelEntry "1" --> "1" Aggregation : produced by
 
