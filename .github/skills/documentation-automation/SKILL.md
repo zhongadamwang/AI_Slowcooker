@@ -239,6 +239,8 @@ If `collaboration.md` already exists, validate and annotate:
 
 ### 6. Generate `domain-model.md`
 
+> **Superseded, 2026-12-23.** The carry-down rule in this step is replaced by the self-contained rule in [entity placement](../hierarchy-management/references/entity-placement.md): move a class into its home model instead of copying it, and show it above its home only in an `Exposed from Sub-Domains` table. Follow that rule wherever this skill still says *carry down* or `Carry-Down Exclusions`; `hierarchy-validation` HE-3 to HE-5 fail copied classes.
+
 ```markdown
 <!-- Identifier: D-[NN] -->
 

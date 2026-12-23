@@ -1,6 +1,6 @@
 ---
 name: hierarchy-validation
-description: Authoritative structural integrity checker for EDPS process hierarchies. Checks cross-level participant type consistency (control-type participants at Level N must appear as external actors at Level N+1), boundary rule compliance at every level, cross-reference link integrity through the full tree, participant label/type propagation, decomposition coverage (every control has a recorded disposition) and entity allocation (every business class resolves, has an owner and is carried down when its owner is decomposed). Owns all file/link integrity and structural naming rules; other skills (e.g., edps-compliance) delegate to it via a pre-condition gate instead of re-implementing them. Supports full-tree and incremental single-branch validation, with per-level, per-rule reports, severity classification, and auto-fix suggestions. Use when a user wants to validate hierarchy structural integrity, check cross-level type consistency, verify navigation links, or validate a specific branch of the hierarchy.
+description: Authoritative structural integrity checker for EDPS process hierarchies. Checks cross-level participant type consistency (control-type participants at Level N must appear as external actors at Level N+1), boundary rule compliance at every level, cross-reference link integrity through the full tree, participant label/type propagation, decomposition coverage (every control has a recorded disposition) and entity allocation (every business class resolves and has an owner and one home, shown above it only when a relationship crosses its boundary). Owns all file/link integrity and structural naming rules; other skills (e.g., edps-compliance) delegate to it via a pre-condition gate instead of re-implementing them. Supports full-tree and incremental single-branch validation, with per-level, per-rule reports, severity classification, and auto-fix suggestions. Use to validate hierarchy structural integrity, check cross-level type consistency, verify navigation links, or validate a specific branch of the hierarchy.
 license: MIT
 ---
 
@@ -65,13 +65,15 @@ A control is never left undecided. Each one is decomposed (it has a sub-model fo
 
 ### Group HE — Entity Allocation Rules
 
-The business classes of a model are the rows of the entities table in its `domain-model.md` (the first table whose first column is `Class` under a heading containing "Entities" or "Business Classes"); a model without such a table uses its class-diagram classes not styled `actor`, `boundary` or `control`. Owners come from that table's `Owner` column, and recorded exclusions from a `Carry-Down Exclusions` table (`Class`, `Reason`) in the child model's `domain-model.md`. Diagrams list individual entities; there is no aggregate or list mapping.
+The business classes of a model are the rows of the entities table in its `domain-model.md` (the first table whose first column is `Class` under a heading containing "Entities" or "Business Classes"); a model without such a table uses its class-diagram classes not styled `actor`, `boundary` or `control`. Owners come from that table's `Owner` column. Classes shown from a sub-domain come from the `Exposed from Sub-Domains` table (`Class`, `Home`, `Exposed because`). HE-3 to HE-5 check the self-contained rule, defined in `hierarchy-management`'s [entity placement](../hierarchy-management/references/entity-placement.md). Diagrams list individual entities; there is no aggregate or list mapping.
 
 | Rule ID | Rule Name | Severity | Description |
 |---------|-----------|----------|-------------|
 | HE-1 | Entity Participant Resolves | ERROR | Every `entity` participant names a class of its own model's `domain-model.md` (entities table or class diagram), by its id or through the node's `domain_class`. A model with entity participants and no `domain-model.md` fails for each of them. |
 | HE-2 | Entity Ownership | WARNING | Every business class has an owner that is a `control` or `entity` participant of the same model. A class with no Owner column, an empty cell, or an owner from another model is reported. A model whose diagram has no participants (a pointer model) is skipped with an INFO note. |
-| HE-3 | Entity Carry-Down | ERROR | Every class owned by a decomposed control is in the child model's `domain-model.md` or listed with a reason in its `Carry-Down Exclusions` table. A class owned by a `planned` control is reported as **pending allocation** (INFO, not a failure) until its sub-model exists. |
+| HE-3 | Single Home | ERROR / WARNING | Every business class is defined in exactly one model of the process, and its owner there is not a decomposed control. Other models show it without attributes. WARNING when a class is drawn but defined in no model, or when only the collaboration messages suggest a lower home. A class owned by a `planned` control is reported as **pending allocation** (INFO, not a failure) until its sub-model exists. |
+| HE-4 | Justified Exposure | ERROR | A model shows a class from one of its sub-domains only when the class relates to a class outside that sub-domain, and lists it in its `Exposed from Sub-Domains` table with a link to its home and the reason. |
+| HE-5 | Cross-Boundary Relationship | ERROR | A relationship between classes with different homes is stated in the class diagram of the lowest model that contains both homes. |
 
 ### Group HN — Naming and Structure Rules
 
@@ -189,9 +191,10 @@ For each parent `collaboration.md` that has one or more child sub-folders:
 ### Step 4b — Apply Groups HC and HE (per process folder)
 
 - Run `python3 .github/skills/hierarchy-validation/scripts/check_decomposition_coverage.py [--relaxed] [process-folder ...]` (add `--json` for machine-readable output). It reads the tree with `hierarchy-management`'s build/refresh parser (diagrams, `domain-model.md` files and the existing `hierarchy-metadata.json`), so the result is current even when the metadata has not been refreshed.
-- It prints PASS or FAIL for each of HC-1, HC-2, HE-1, HE-2 and HE-3 with the counts, then each finding with its location (`01/02/collaboration.md: OrderService`, `01/domain-model.md: Order`). INFO findings never fail a rule. The exit status is 1 when any ERROR is found.
-- **FAIL** HC-1 (ERROR, or WARNING with `--relaxed`), HE-1 and HE-3 for each reported finding; **WARN** for HC-2 and HE-2.
-- No auto-fix: a disposition, an owner and an exclusion are decisions for the model's owner. `hierarchy-management`'s backfill preview proposes dispositions for review.
+- It prints PASS or FAIL for each of HC-1, HC-2 and HE-1 to HE-5 with the counts, then each finding with its location (`01/02/collaboration.md: OrderService`, `01/domain-model.md: Order`). INFO findings never fail a rule. The exit status is 1 when any ERROR is found.
+- **FAIL** HC-1 (ERROR, or WARNING with `--relaxed`), HE-1, HE-3, HE-4 and HE-5 for each reported ERROR; **WARN** for HC-2, HE-2 and an HE-3 warning.
+- `--homes` lists each class under its home instead of checking. A `*` marks a suggested home, for the model's owner to confirm.
+- No auto-fix: a disposition, an owner and a class's home are decisions for the model's owner. `hierarchy-management`'s backfill preview proposes dispositions for review.
 
 ### Step 5 — Score and Aggregate
 
@@ -365,7 +368,9 @@ Hierarchy Validation — [scope path]
 |------|------|--------|------------|
 | HE-1 | Entity Participant Resolves | ✅/❌ | [n] |
 | HE-2 | Entity Ownership | ✅/⚠️ | [n] |
-| HE-3 | Entity Carry-Down | ✅/❌ | [n] (+ [n] pending allocation) |
+| HE-3 | Single Home | ✅/⚠️/❌ | [n] (+ [n] pending allocation) |
+| HE-4 | Justified Exposure | ✅/❌ | [n] |
+| HE-5 | Cross-Boundary Relationship | ✅/❌ | [n] |
 
 ## Violations Detail
 
@@ -423,7 +428,9 @@ This enables fast validation after making changes to a single sub-tree without r
 | HC-2 | Write the rationale after the dash in the `%% Disposition:` comment |
 | HE-1 | Add the class to the model's `domain-model.md`, or set the entity node's `domain_class` to the class it stands for |
 | HE-2 | Add an `Owner` column to the entities table and name the control or entity of the same model that holds each class |
-| HE-3 | Add the class to the child model's `domain-model.md`, or list it in that file's `Carry-Down Exclusions` table with the reason it is left out |
+| HE-3 | Keep the class's row, attributes and owner in its home model only; delete the other definitions, or reduce them to references |
+| HE-4 | Remove the class from the model when it is internal to a sub-domain; otherwise move it from the entities table to `Exposed from Sub-Domains` |
+| HE-5 | Draw the relationship in the class diagram of the model the finding names |
 | HN-1 | Convert the tree with `migration-tools` (old-form names), or rename the folder to its two-digit number and update all references |
 | HN-2 | Create the missing `collaboration.md` or `main.md` using `hierarchy-management` templates |
 | HN-3 | Renumber sub-folders to eliminate ordinal conflicts (assign unique two-digit prefixes in order) and update all references |

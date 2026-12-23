@@ -9,15 +9,24 @@
   HE-2 Entity Ownership              every business class has an owner that is a control or
                                      entity participant of the same model (WARNING); a model whose
                                      diagram has no participants is skipped (INFO)
-  HE-3 Entity Carry-Down             every class a decomposed control owns is in the child
-                                     domain-model.md or has a recorded exclusion (ERROR); a class
-                                     owned by a planned control is pending allocation (INFO)
+  HE-3 Single Home                   every class is defined in exactly one model of the process, the lowest
+                                     one that contains everything using it (ERROR; WARNING when it is drawn but
+                                     defined nowhere, or only the messages suggest it sits too high; INFO while its owner
+                                     is a planned control)
+  HE-4 Justified Exposure            a model shows a sub-domain's class only when the class relates to a class
+                                     outside that sub-domain, and lists it under Exposed from Sub-Domains (ERROR)
+  HE-5 Cross-Boundary Relationship   a relationship between classes with different homes is stated in the lowest
+                                     model containing both (ERROR)
+
+HE-3 to HE-5 implement hierarchy-management/references/entity-placement.md. Where a class is defined
+more than once, its home is a suggestion derived from owners and collaboration messages.
 
 The model is read the way hierarchy-management's build_metadata.py reads it, from the diagrams,
 the domain-model.md files and the existing hierarchy-metadata.json, so the check is current even
 when the metadata has not been refreshed.
 
 Usage: python3 check_decomposition_coverage.py [--relaxed] [--json] PROCESS_FOLDER [PROCESS_FOLDER ...]
+       python3 check_decomposition_coverage.py --homes PROCESS_FOLDER ...   list each class with its home
 Exit status 1 when any ERROR is found.
 """
 import argparse
@@ -27,7 +36,8 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "hierarchy-management" / "scripts"))
-from build_metadata import DISPOSITION, FENCE, build, markdown_tables, parse_domain_model  # noqa: E402  (shared parsers)
+from build_metadata import (DISPOSITION, FENCE, build, markdown_tables, parse_collaboration,  # noqa: E402  (shared parsers)
+                            parse_domain_model)
 from metadata_schema import disposition_of  # noqa: E402
 
 RULES = {
@@ -35,10 +45,15 @@ RULES = {
     "HC-2": "Disposition Rationale",
     "HE-1": "Entity Participant Resolves",
     "HE-2": "Entity Ownership",
-    "HE-3": "Entity Carry-Down",
+    "HE-3": "Single Home",
+    "HE-4": "Justified Exposure",
+    "HE-5": "Cross-Boundary Relationship",
 }
 CLASS_LINE = re.compile(r"^\s*class\s+([A-Za-z_][\w]*)(?:\s*:::\s*(\w+))?", re.M)
 ROLE_STYLES = {"actor", "boundary", "control"}
+EXPOSED_HEADING = re.compile(r"exposed from sub-?domains", re.I)
+RELATION = re.compile(r'^\s*(\w+)\s*(?:"[^"]*")?\s*(?:<\|--|<\|\.\.|\*--|o--|<--|<\.\.|--|\.\.)'
+                      r'(?:\|>|>|\*|o(?=[\s"]))?\s*(?:"[^"]*")?\s*(\w+)\s*(?::.*)?$')
 
 
 def model_path(rel, name):
@@ -67,8 +82,214 @@ def domain_classes(path):
     return set(n for n, _ in diagram) | set(table or []), list(dict.fromkeys(business))
 
 
+def inside(folder, model):
+    """True when folder is model or below it ("" is the process root)."""
+    return model == "" or folder == model or folder.startswith(model + "/")
+
+
+def show_model(rel):
+    return rel or "the process root"
+
+
+def exposed_rows(text, rel):
+    """{class: (home folder or None, reason)} from the 'Exposed from Sub-Domains' table of a domain-model.md."""
+    rows = {}
+    for heading, header, body in markdown_tables(text):
+        cols = [h.lower() for h in header]
+        if not EXPOSED_HEADING.search(heading) or not cols or cols[0] != "class":
+            continue
+        for r in body:
+            cell = dict(zip(cols, r))
+            name = re.sub(r"[`*_]", "", cell.get("class", "")).strip()
+            link = re.search(r"\]\(([^)#]+?)/domain-model\.md[^)]*\)", cell.get("home", ""))
+            if name:
+                rows[name] = (model_path(rel, link.group(1).strip()) if link else None,
+                              cell.get("exposed because", "").strip(" -—–"))
+    return rows
+
+
+class Placement:
+    """Where each business class of a process is defined, drawn, related and used."""
+
+    def __init__(self, process_dir, nodes, models, owners):
+        self.nodes, self.models, self.owners = nodes, sorted(models), owners
+        self.rows, self.drawn, self.detailed, self.exposed = {}, {}, {}, {}
+        self.edges = {}  # frozenset of two classes -> {model: line}
+        self.children = {}  # (model, control id) -> sub-model folder
+        self.users = {}  # (model, class) -> participants that exchange messages with its entity participant
+        tableless = []
+        for rel in self.models:
+            path = process_dir / model_path(rel, "domain-model.md")
+            text = path.read_text(encoding="utf-8") if path.is_file() else ""
+            self.rows[rel] = domain_classes(path)[1] or []
+            self.exposed[rel] = exposed_rows(text, rel)
+            self.drawn[rel], self.detailed[rel] = set(), set()
+            for block in FENCE.findall(text):
+                if block.lstrip().startswith("classDiagram"):
+                    self._read_diagram(rel, block)
+            if not any(re.search(r"entit|business class", h, re.I) and c and c[0].lower() == "class"
+                       for h, c, _ in markdown_tables(text)):
+                tableless.append(rel)
+        # without an entities table a drawn class is a definition only when no other model defines it
+        defined = {c for rel in self.models if rel not in tableless for c in self.rows[rel]}
+        for rel in tableless:
+            self.rows[rel] = [c for c in self.rows[rel] if c not in defined]
+        for key, n in nodes.items():
+            if n.get("status") == "decomposed" and n.get("folder"):
+                self.children[(self._model_of(n), key.split(".")[-1])] = n["folder"]
+        self._read_messages(process_dir)
+        self.defined_in = {}
+        for rel in self.models:
+            for c in self.rows[rel]:
+                self.defined_in.setdefault(c, []).append(rel)
+        self.homes = {c: self._home(c, where) for c, where in self.defined_in.items()}
+
+    @staticmethod
+    def _model_of(node):
+        return node["source_diagram"][: -len("collaboration.md")].rstrip("/")
+
+    def _read_diagram(self, rel, block):
+        styles, current = {}, None
+        for line in block.splitlines():
+            if line.lstrip().startswith("%%"):
+                continue
+            m = CLASS_LINE.match(line)
+            if m:
+                styles[m.group(1)] = (m.group(2) or "").lower()
+                current = m.group(1) if "{" in line and "}" not in line else None
+                continue
+            if current:
+                if "}" in line:
+                    current = None
+                elif line.strip() and "<<" not in line:
+                    self.detailed[rel].add(current)
+                continue
+            m = RELATION.match(line)
+            if m and m.group(1) != m.group(2):
+                self.edges.setdefault(frozenset(m.groups()), {}).setdefault(rel, f"{m.group(1)} → {m.group(2)}")
+        self.drawn[rel] |= {c for c, style in styles.items() if style not in ROLE_STYLES | {"enum"}}
+
+    def _read_messages(self, process_dir):
+        classes = {(self._model_of(n), k.split(".")[-1]): n.get("domain_class") or k.split(".")[-1]
+                   for k, n in self.nodes.items() if n["type"] == "entity"}
+        self.participants = {(rel, c) for (rel, _), c in classes.items()}
+        for rel in self.models:
+            types = {k.split(".")[-1]: n["type"] for k, n in self.nodes.items() if self._model_of(n) == rel}
+            for ends in parse_collaboration(process_dir / model_path(rel, "collaboration.md"))[2]:
+                for entity, other in (ends, ends[::-1]):
+                    if (rel, entity) in classes and types.get(other) in ("control", "boundary"):
+                        self.users.setdefault((rel, classes[(rel, entity)]), set()).add(other)
+
+    def step_down(self, rel, name):
+        """The sub-model that alone uses the class in this model, or None when the class belongs here."""
+        if (rel, name) in self.participants:
+            users = self.users.get((rel, name), set())
+            return self.children.get((rel, next(iter(users)))) if len(users) == 1 else None
+        owner = self.owners.get((rel, name))
+        return self.children.get((rel, owner.split(".")[-1])) if owner else None
+
+    def _home(self, name, where):
+        """The one model that defines the class; when several do, or its owner is decomposed, the suggested one."""
+        rel = min(where, key=lambda r: (len(r), r))
+        if len(where) == 1 and (rel, name) in self.participants:
+            return rel
+        while True:
+            below = self.step_down(rel, name)
+            if below is None:
+                return rel
+            rel = below
+
+    def outward(self, name, model):
+        """Classes that justify showing `name` in `model`: related classes homed outside the sub-domain holding it."""
+        home = self.homes[name]
+        branch = next(f for f in self.children.values() if inside(home, f) and f != model and inside(f, model)
+                      and "/" not in f[len(model):].strip("/"))
+        out = set()
+        for pair in self.edges:
+            if name in pair:
+                other = next(iter(pair - {name}))
+                if other in self.homes:
+                    if not inside(self.homes[other], branch):
+                        out.add(other)
+                elif any(other in names for names in self.drawn.values()):  # undefined: HE-3 reports it
+                    out.add(other)
+        return sorted(out)
+
+
+def placement_findings(p, nodes, add):
+    """HE-3, HE-4 and HE-5."""
+    for name, where in sorted(p.defined_in.items()):
+        home = p.homes[name]
+        if len(where) > 1:
+            add("HE-3", "ERROR", f"{model_path(home, 'domain-model.md')}: {name}",
+                f"defined in {len(where)} models ({', '.join(r or 'root' for r in where)}); keep one definition, "
+                f"suggested home {show_model(home)}", home)
+            continue
+        rel = where[0]
+        owner = nodes.get(p.owners.get((rel, name)), {})
+        location = f"{model_path(rel, 'domain-model.md')}: {name}"
+        if home != rel:
+            add("HE-3", "ERROR", location, f"its owner {owner.get('label')!r} is decomposed, so the class belongs in a "
+                f"sub-model; suggested home {show_model(home)}", home)
+        elif owner.get("type") == "control" and disposition_of(owner) == "planned":
+            add("HE-3", "INFO", location, f"pending allocation: owner {owner['label']!r} is planned for decomposition", home)
+        elif (rel, name) in p.participants and p.step_down(rel, name):
+            below = p.step_down(rel, name)
+            add("HE-3", "WARNING", location, f"only the control decomposed into {below} uses it in the collaboration "
+                f"diagram; move the class and its participant to {below}, or show who else uses it here", below)
+    for rel in p.models:
+        for name in sorted(set(p.rows[rel]) | p.drawn[rel] | set(p.exposed[rel])):
+            location = f"{model_path(rel, 'domain-model.md')}: {name}"
+            listed = name in p.exposed[rel]
+            if name not in p.homes:
+                add("HE-3", "WARNING", location, "drawn here but defined in no entities table of this process; define it in its home", None)
+                continue
+            home = p.homes[name]
+            if home == rel or not inside(home, rel):
+                if listed:
+                    add("HE-4", "ERROR", location, f"listed as exposed from a sub-domain, but its home is {show_model(home)}", home)
+                if home != rel and name in p.detailed[rel] and name not in p.rows[rel]:
+                    add("HE-3", "ERROR", location, f"drawn with attributes, but its home is {show_model(home)}; "
+                        "a reference shows the name only", home)
+                continue
+            reasons = p.outward(name, rel)
+            if not reasons:
+                add("HE-4", "ERROR", location, f"internal to {home}: nothing outside that sub-domain relates to it; "
+                    "remove it from this model", home)
+            elif name in p.rows[rel]:
+                add("HE-4", "ERROR", location, f"home is {home}; it may be shown here because it relates to "
+                    f"{', '.join(reasons)}, but as a reference in the Exposed from Sub-Domains table", home)
+            elif not listed:
+                add("HE-4", "ERROR", location, f"drawn here but not listed in the Exposed from Sub-Domains table "
+                    f"(home {home}; relates to {', '.join(reasons)})", home)
+            else:
+                stated, reason = p.exposed[rel][name]
+                if stated != home:
+                    add("HE-4", "ERROR", location, f"its Home cell links to {stated or 'no domain-model.md'}; the home is {home}", home)
+                if not reason:
+                    add("HE-4", "ERROR", location, "its Exposed because cell names no relationship", home)
+                if name in p.detailed[rel]:
+                    add("HE-3", "ERROR", location, f"drawn with attributes, but its home is {home}; "
+                        "a reference shows the name only", home)
+    for pair, stated in sorted(p.edges.items(), key=lambda e: sorted(e[0])):
+        if not all(c in p.homes for c in pair):
+            continue
+        a, b = sorted(pair)
+        meet = max((m for m in p.models if inside(p.homes[a], m) and inside(p.homes[b], m)), key=len)
+        if meet not in stated:
+            add("HE-5", "ERROR", f"{model_path(meet, 'domain-model.md')}: {next(iter(stated.values()))}",
+                f"stated only in {', '.join(r or 'root' for r in sorted(stated))}; this is the lowest model that contains "
+                f"both homes ({p.homes[a] or 'root'}, {p.homes[b] or 'root'}), so state it here", meet)
+
+
 def check(process_dir, relaxed=False):
-    """Return findings for one process folder: dicts with rule, severity, location, message."""
+    """Return findings for one process folder: dicts with rule, severity, location, message; HE-3 to HE-5
+    findings also have model, the folder ("" is the root) that is the class's home or should state the relationship."""
+    return analyse(process_dir, relaxed)[0]
+
+
+def analyse(process_dir, relaxed=False):
+    """(findings, Placement) for one process folder."""
     process_dir = Path(process_dir)
     meta = process_dir / "hierarchy-metadata.json"
     existing = json.loads(meta.read_text(encoding="utf-8")) if meta.exists() else None
@@ -76,8 +297,9 @@ def check(process_dir, relaxed=False):
     nodes, owned_map = doc["nodes"], doc.get("domain_classes", {})
     findings = []
 
-    def add(rule, severity, location, message):
-        findings.append({"rule": rule, "severity": severity, "location": location, "message": message})
+    def add(rule, severity, location, message, model=None):
+        findings.append({"rule": rule, "severity": severity, "location": location, "message": message,
+                         **({"model": model} if model is not None else {})})
 
     models = {""} | {n["folder"] for n in nodes.values() if n.get("status") == "decomposed" and n.get("folder")}
     classes = {rel: domain_classes(process_dir / model_path(rel, "domain-model.md")) for rel in models}
@@ -142,25 +364,10 @@ def check(process_dir, relaxed=False):
             else:
                 owners[(rel, name)] = owner
 
-    # HE-3: classes owned by a decomposed control are carried down, or excluded with a reason
-    for (rel, name), owner in sorted(owners.items()):
-        node = nodes.get(owner, {})
-        path = model_path(rel, "domain-model.md")
-        state = disposition_of(node) if node.get("type") == "control" else None
-        if state == "planned":
-            add("HE-3", "INFO", f"{path}: {name}", f"pending allocation: owner {owner!r} is planned for decomposition")
-        if state != "decomposed":
-            continue
-        excluded = {x["class"] for x in node.get("carry_down_exclusions", [])}
-        child_classes, _ = classes.get(node["folder"], (None, None))
-        if name in excluded:
-            continue
-        if child_classes is None or name not in child_classes:
-            child = model_path(node["folder"], "domain-model.md")
-            add("HE-3", "ERROR", f"{path}: {name}",
-                f"owned by decomposed control {owner!r} but not in {child}; carry it down, or list it in that file's "
-                "Carry-Down Exclusions table with a reason")
-    return findings
+    # HE-3 to HE-5: placement of classes across the models
+    placement = Placement(process_dir, nodes, models, owners)
+    placement_findings(placement, nodes, add)
+    return findings, placement
 
 
 def summary(findings):
@@ -180,7 +387,18 @@ def main(argv=None):
     parser.add_argument("folders", nargs="+", help="orgModel process folders")
     parser.add_argument("--relaxed", action="store_true", help="report HC-1 as a WARNING instead of an ERROR")
     parser.add_argument("--json", action="store_true", help="print findings and per-rule results as JSON")
+    parser.add_argument("--homes", action="store_true", help="list each class with its home instead of checking")
     args = parser.parse_args(argv)
+    if args.homes:
+        for folder in args.folders:
+            placement = analyse(folder)[1]
+            print(folder)
+            for rel in placement.models:
+                names = sorted(c for c, home in placement.homes.items() if home == rel)
+                print(f"  {rel or 'root'} ({len(names)}): "
+                      + ", ".join(c if placement.defined_in[c] == [rel] else c + "*" for c in names))
+        print("* suggested: defined more than once, or not yet in this model")
+        return 0
     report, failed = {}, False
     for folder in args.folders:
         findings = check(folder, relaxed=args.relaxed)

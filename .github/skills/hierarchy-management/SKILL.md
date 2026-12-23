@@ -305,6 +305,7 @@ python3 .github/skills/hierarchy-management/scripts/backfill.py --apply backfill
 - [scripts/build_metadata.py](scripts/build_metadata.py) — builds or refreshes `hierarchy-metadata.json` from a process folder (tests: `scripts/test_build_metadata.py`)
 - [scripts/metadata_schema.py](scripts/metadata_schema.py) — validates a root `hierarchy-metadata.json` against schema 1.2/1.3/1.4 (tests: `scripts/test_metadata_schema.py`)
 - [scripts/backfill.py](scripts/backfill.py) — backfill preview and apply for dispositions and domain classes (tests: `scripts/test_backfill.py`)
+- **[Entity Placement](references/entity-placement.md)** — the self-contained rule: each class has one home, and is shown above it only when a relationship crosses its boundary
 - **[Decomposition Patterns](references/decomposition-patterns.md)** — Participant inference heuristics, multi-boundary patterns, and worked examples at each hierarchy level
 - [references/stub-files.md](references/stub-files.md) — the four stub file templates
 - [references/navigation.md](references/navigation.md) — breadcrumbs, link maintenance, hierarchy index, tree visualization

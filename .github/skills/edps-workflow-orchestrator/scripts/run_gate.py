@@ -60,7 +60,7 @@ CHECK_TYPES = {
 PATH_KEYS = ("file", "artifacts", "pattern", "base_path")
 # hierarchy_rules runs hierarchy-validation's rule scripts in-process (read-only).
 VALIDATION_SCRIPTS = Path(__file__).resolve().parents[2] / "hierarchy-validation" / "scripts"
-HIERARCHY_RULES = ("HC-1", "HC-2", "HE-1", "HE-2", "HE-3")  # check_decomposition_coverage.py
+HIERARCHY_RULES = ("HC-1", "HC-2", "HE-1", "HE-2", "HE-3", "HE-4", "HE-5")  # check_decomposition_coverage.py
 
 
 class ScopeMissing(Exception):

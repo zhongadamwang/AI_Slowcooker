@@ -10,7 +10,7 @@ from pathlib import Path
 from check_decomposition_coverage import check, main, summary
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "hierarchy-management" / "scripts"))
-from test_build_metadata import CHILD_DIAGRAM, GRANDCHILD_DIAGRAM, make_process  # noqa: E402
+from test_build_metadata import CHILD_DIAGRAM, GRANDCHILD_DIAGRAM, ROOT_DIAGRAM, make_process  # noqa: E402
 
 REPO_ROOT = Path(__file__).resolve().parents[4]
 
@@ -18,13 +18,18 @@ REPO_ROOT = Path(__file__).resolve().parents[4]
 #   01        Orders (control, decomposed → 01), Catalog (entity)
 #   01/01     Pricing (control, decomposed → 01/01), Payments (control), OrderRecord (entity)
 #   01/01/01  Calc (control), RuleSet (entity)
+# Homes: Catalog 01; Order, OrderRecord 01/01; Price, RuleSet 01/01/01.
+# Order relates to Catalog and Price to Order, so each is exposed one level above its home. RuleSet is internal.
 ROOT_DOMAIN = """# Domain Model
 
 ```mermaid
 classDiagram
     class Customer:::actor
-    class Catalog:::entity
+    class Catalog:::entity {
+        +Name: String
+    }
     class Order:::entity
+    Order "*" --> "1..*" Catalog : reserves
 ```
 
 ## Entities
@@ -32,10 +37,25 @@ classDiagram
 | Class | What it is | Owner |
 |---|---|---|
 | Catalog | Products for sale | Catalog |
-| Order | A customer order | Orders |
+
+## Exposed from Sub-Domains
+
+| Class | Home | Exposed because |
+|---|---|---|
+| Order | [01 - Order Handling](01/domain-model.md) | Relates to Catalog |
 """
 
 CHILD_DOMAIN = """# Domain Model
+
+```mermaid
+classDiagram
+    class Order:::entity {
+        +Number: String
+    }
+    class OrderRecord:::entity
+    class Price:::entity
+    Price --> Order : is charged for
+```
 
 ## Entities
 
@@ -43,10 +63,24 @@ CHILD_DOMAIN = """# Domain Model
 |---|---|
 | OrderRecord | OrderRecord |
 | Order | OrderRecord |
-| Price | Pricing |
+
+## Exposed from Sub-Domains
+
+| Class | Home | Exposed because |
+|---|---|---|
+| Price | [01 - Pricing Engine](01/domain-model.md) | Relates to Order |
 """
 
 GRANDCHILD_DOMAIN = """# Domain Model
+
+```mermaid
+classDiagram
+    class Price:::entity {
+        +Amount: Decimal
+    }
+    class RuleSet:::entity
+    RuleSet --> Price : sets
+```
 
 ## Entities
 
@@ -69,6 +103,9 @@ class CoverageTest(unittest.TestCase):
         self.tmp = tempfile.TemporaryDirectory()
         self.proc = make_process(self.tmp.name)
         self.child, self.grandchild = self.proc / "01", self.proc / "01" / "01"
+        # a second user keeps Catalog and OrderRecord at home in their own models
+        self.write(self.proc, "collaboration.md",
+                   ROOT_DIAGRAM.replace("    Web->>Orders: Place", "    Web->>Catalog: Search\n    Web->>Orders: Place"))
         self.write(self.proc, "domain-model.md", ROOT_DOMAIN)
         self.write(self.child, "domain-model.md", CHILD_DOMAIN)
         self.write(self.grandchild, "domain-model.md", GRANDCHILD_DOMAIN)
@@ -84,7 +121,7 @@ class CoverageTest(unittest.TestCase):
 
     def set_child(self, comments):
         self.write(self.child, "collaboration.md",
-                   CHILD_DIAGRAM.replace("    Web->>OrderApi: Submit", comments + "    Web->>OrderApi: Submit"))
+                   CHILD_DIAGRAM.replace("    Web->>OrderApi: Submit", comments + "    Web->>OrderApi: Submit\n    OrderApi->>OrderRecord: Read"))
 
     def set_grandchild(self, comments):
         self.write(self.grandchild, "collaboration.md",
@@ -123,13 +160,15 @@ class CoverageTest(unittest.TestCase):
 
     # HE-1
     def test_entity_with_no_class_is_an_error(self):
-        self.write(self.child, "domain-model.md", CHILD_DOMAIN.replace("| OrderRecord | OrderRecord |\n", ""))
+        self.write(self.child, "domain-model.md", CHILD_DOMAIN.replace("| OrderRecord | OrderRecord |\n", "")
+                   .replace("    class OrderRecord:::entity\n", ""))
         findings = check(self.proc)
         self.assertEqual(rules(findings), [("HE-1", "ERROR")])
         self.assertIn("OrderRecord", findings[0]["location"])
 
     def test_domain_class_maps_an_entity_to_its_class(self):
-        self.write(self.child, "domain-model.md", CHILD_DOMAIN.replace("| OrderRecord | OrderRecord |\n", ""))
+        self.write(self.child, "domain-model.md", CHILD_DOMAIN.replace("| OrderRecord | OrderRecord |\n", "")
+                   .replace("    class OrderRecord:::entity\n", ""))
         meta = self.proc / "hierarchy-metadata.json"
         from build_metadata import refresh
         refresh(self.proc, now="2026-12-15T00:00:00Z")
@@ -147,14 +186,14 @@ class CoverageTest(unittest.TestCase):
     def test_class_diagram_class_resolves_an_entity(self):
         text = ROOT_DOMAIN.replace("| Catalog | Products for sale | Catalog |\n", "")
         self.write(self.proc, "domain-model.md", text)
-        self.assertEqual(rules(check(self.proc), "ERROR"), [])  # Catalog is still in the class diagram
+        self.assertNotIn(("HE-1", "ERROR"), rules(check(self.proc)))  # Catalog is still in the class diagram
 
     # HE-2
     def test_table_without_owner_column_warns_per_class(self):
-        self.write(self.proc, "domain-model.md", ROOT_DOMAIN.replace(" Owner |", "").replace("|---|---|---|", "|---|---|")
-                   .replace(" Catalog |\n", "\n").replace(" Orders |\n", "\n"))
+        self.write(self.proc, "domain-model.md", ROOT_DOMAIN.replace("| Class | What it is | Owner |\n|---|---|---|", "| Class | What it is |\n|---|---|")
+                   .replace("sale | Catalog |", "sale |"))
         findings = check(self.proc)
-        self.assertEqual(rules(findings), [("HE-2", "WARNING"), ("HE-2", "WARNING")])
+        self.assertEqual(rules(findings), [("HE-2", "WARNING")])
         self.assertIn("add an Owner column", findings[0]["message"])
 
     def test_empty_owner_warns(self):
@@ -178,26 +217,92 @@ class CoverageTest(unittest.TestCase):
         self.assertEqual(rules(findings), [("HE-2", "INFO")])
         self.assertEqual(summary(findings)["HE-2"]["status"], "PASS")
 
+    def only(self, rule, severity, location):
+        """The single finding, with this rule, severity and location."""
+        findings = check(self.proc)
+        self.assertEqual([(f["rule"], f["severity"], f["location"]) for f in findings], [(rule, severity, location)])
+        return findings[0]
+
+    def edit(self, folder, text, *pairs):
+        for old, new in pairs:
+            self.assertIn(old, text)
+            text = text.replace(old, new)
+        self.write(folder, "domain-model.md", text)
+
     # HE-3
-    def test_class_not_carried_down_is_an_error(self):
-        self.write(self.grandchild, "domain-model.md", GRANDCHILD_DOMAIN.replace("| Price | Calc |\n", ""))
+    def test_class_defined_in_two_models_is_an_error(self):
+        self.edit(self.child, CHILD_DOMAIN, ("| Order | OrderRecord |\n", "| Order | OrderRecord |\n| Price | Pricing |\n"))
+        findings = check(self.proc)
+        he3 = [f for f in findings if f["rule"] == "HE-3"]
+        self.assertEqual([(f["location"], f["model"]) for f in he3], [("01/01/domain-model.md: Price", "01/01")])
+        self.assertIn("defined in 2 models (01, 01/01)", he3[0]["message"])
+
+    def test_class_owned_by_a_decomposed_control_belongs_below(self):
+        self.edit(self.proc, ROOT_DOMAIN, ("| Catalog | Products for sale | Catalog |\n",
+                                          "| Catalog | Products for sale | Catalog |\n| Coupon | A discount | Orders |\n"))
+        found = [f for f in check(self.proc) if f["rule"] == "HE-3"]
+        self.assertEqual([(f["severity"], f["location"], f["model"]) for f in found],
+                         [("ERROR", "domain-model.md: Coupon", "01")])
+
+    def test_entity_used_only_by_a_decomposed_control_warns(self):
+        self.write(self.proc, "collaboration.md", ROOT_DIAGRAM)
+        self.assertEqual(self.only("HE-3", "WARNING", "domain-model.md: Catalog")["model"], "01")
+
+    def test_reference_with_attributes_is_a_second_definition(self):
+        self.edit(self.proc, ROOT_DOMAIN, ("class Order:::entity\n", "class Order:::entity {\n        +Number: String\n    }\n"))
+        self.assertIn("drawn with attributes", self.only("HE-3", "ERROR", "domain-model.md: Order")["message"])
+
+    def test_undefined_class_is_reported_once_per_model_without_side_effects(self):
+        self.edit(self.child, CHILD_DOMAIN, ("| Order | OrderRecord |\n", ""))
+        self.edit(self.proc, ROOT_DOMAIN, ("| Order | [01 - Order Handling](01/domain-model.md) | Relates to Catalog |\n", ""))
         findings = check(self.proc)
         self.assertEqual([(f["rule"], f["severity"], f["location"]) for f in findings],
-                         [("HE-3", "ERROR", "01/domain-model.md: Price")])
-        self.assertIn("Carry-Down Exclusions", findings[0]["message"])
-
-    def test_recorded_exclusion_satisfies_carry_down(self):
-        self.write(self.grandchild, "domain-model.md", GRANDCHILD_DOMAIN.replace("| Price | Calc |\n", "") +
-                   "\n## Carry-Down Exclusions\n\n| Class | Reason |\n|---|---|\n| Price | Stored by the order record |\n")
-        self.assertEqual(check(self.proc), [])
+                         [("HE-3", "WARNING", "domain-model.md: Order"), ("HE-3", "WARNING", "01/domain-model.md: Order")])
 
     def test_class_owned_by_a_planned_control_is_pending(self):
         self.set_child("    %% Disposition: Payments → planned — Card payments next release\n")
-        self.write(self.child, "domain-model.md", CHILD_DOMAIN + "| Charge | Payments |\n")
-        findings = check(self.proc)
-        self.assertEqual(rules(findings), [("HE-3", "INFO")])
-        self.assertIn("pending allocation", findings[0]["message"])
-        self.assertEqual(summary(findings)["HE-3"]["status"], "PASS")
+        self.edit(self.child, CHILD_DOMAIN, ("| Order | OrderRecord |\n", "| Order | OrderRecord |\n| Charge | Payments |\n"))
+        self.assertIn("pending allocation", self.only("HE-3", "INFO", "01/domain-model.md: Charge")["message"])
+        self.assertEqual(summary(check(self.proc))["HE-3"]["status"], "PASS")
+
+    # HE-4
+    def test_internal_class_shown_in_a_parent_is_an_error(self):
+        self.edit(self.child, CHILD_DOMAIN, ("    class Price:::entity\n", "    class Price:::entity\n    class RuleSet:::entity\n"))
+        self.assertIn("internal to 01/01", self.only("HE-4", "ERROR", "01/domain-model.md: RuleSet")["message"])
+
+    def test_justified_class_not_in_the_exposed_table_is_an_error(self):
+        self.write(self.child, "domain-model.md", CHILD_DOMAIN[:CHILD_DOMAIN.index("## Exposed")])
+        self.assertIn("relates to Order", self.only("HE-4", "ERROR", "01/domain-model.md: Price")["message"])
+
+    def test_exposed_row_needs_the_right_home_and_a_reason(self):
+        self.edit(self.child, CHILD_DOMAIN, ("(01/domain-model.md)", "(../domain-model.md)"), ("| Relates to Order |", "| — |"))
+        self.assertEqual(rules(check(self.proc)), [("HE-4", "ERROR"), ("HE-4", "ERROR")])
+
+    def test_class_of_this_model_cannot_be_listed_as_exposed(self):
+        self.write(self.grandchild, "domain-model.md", GRANDCHILD_DOMAIN +
+                   "\n## Exposed from Sub-Domains\n\n| Class | Home | Exposed because |\n|---|---|---|\n| Order | [x](../domain-model.md) | Price |\n")
+        self.only("HE-4", "ERROR", "01/01/domain-model.md: Order")
+
+    def test_context_class_from_above_needs_no_row(self):
+        self.edit(self.grandchild, GRANDCHILD_DOMAIN, ("    class RuleSet:::entity\n", "    class RuleSet:::entity\n    class Order:::entity\n    Price --> Order : is charged for\n"))
+        self.assertEqual(check(self.proc), [])
+
+    # HE-5
+    def test_crossing_relationship_must_be_stated_where_it_crosses(self):
+        self.edit(self.grandchild, GRANDCHILD_DOMAIN, ("    RuleSet --> Price : sets\n", "    RuleSet --> Price : sets\n    class Catalog:::entity\n    Price --> Catalog : applies to\n"))
+        self.assertEqual(self.only("HE-5", "ERROR", "domain-model.md: Price → Catalog")["model"], "")
+
+    def test_relationship_arrows_are_all_read(self):
+        for arrow in ("-->", "..>", "--|>", "<|--", "*--", "o--", "--", '"1" *-- "0..1"', "--*"):
+            with self.subTest(arrow=arrow):
+                self.edit(self.child, CHILD_DOMAIN, ("Price --> Order", f"Price {arrow} Order"))
+                self.assertEqual(check(self.proc), [])
+
+    def test_homes_lists_each_class_once(self):
+        out = io.StringIO()
+        with redirect_stdout(out):
+            self.assertEqual(main(["--homes", str(self.proc)]), 0)
+        self.assertIn("  root (1): Catalog\n  01 (2): Order, OrderRecord\n  01/01 (2): Price, RuleSet\n", out.getvalue())
 
     def test_json_output(self):
         self.set_child("")

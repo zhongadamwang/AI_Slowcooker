@@ -3,8 +3,8 @@ name: edps-compliance
 description: Validate EDPS (Evolutionary Development Process System) methodology compliance across process hierarchies. Checks evolutionary decomposition patterns, boundary validation rules (VR-1 through VR-4), requirements traceability at each hierarchy level, change history metadata, incremental model refinement adherence, and decomposition coverage and entity allocation (hierarchy-validation's HC and HE rules, scored here, with EP-5 coverage metrics per model and level). Generates item-level pass/fail compliance reports in both JSON and Markdown formats. Use when a user wants to validate EDPS compliance, check hierarchy conformance, generate a compliance report, or get remediation suggestions for violations.
 license: MIT
 metadata:
-  version: 1.2.0
-  last-updated: "2026-12-15"
+  version: 1.3.0
+  last-updated: "2026-12-23"
 ---
 
 # EDPS Compliance Checking
@@ -13,9 +13,11 @@ Validate that process hierarchy artifacts conform to EDPS methodology principles
 
 ## Intent
 
-Validate that process hierarchy artifacts conform to EDPS methodology principles. Delegates structural checks to `hierarchy-validation` (via mandatory pre-condition gate) and boundary validation to `diagram-generatecollaboration`, then applies evolutionary principle rules (EP-1 through EP-4), imports `hierarchy-validation`'s decomposition coverage and entity allocation rules (HC-1, HC-2, HE-1 to HE-3) into the score, and reports EP-5 coverage metrics, to produce a scored compliance report with per-rule remediation guidance.
+Validate that process hierarchy artifacts conform to EDPS methodology principles. Delegates structural checks to `hierarchy-validation` (via mandatory pre-condition gate) and boundary validation to `diagram-generatecollaboration`, then applies evolutionary principle rules (EP-1 through EP-4), imports `hierarchy-validation`'s decomposition coverage and entity allocation rules (HC-1, HC-2, HE-1 to HE-5) into the score, and reports EP-5 coverage metrics, to produce a scored compliance report with per-rule remediation guidance.
 
-> **Scoring change, 2026-12-15 (version 1.2.0).** Group D (HC and HE) is now part of the score's denominator, and `COMPLIANT` needs HC-1, HE-1 and HE-3 to pass. A tree with undecided controls that scored `COMPLIANT` in an earlier report can now score lower without any change to the tree. Compare scores across this date with care; the report's `schema_version` 1.1 marks the new scoring.
+> **Scoring change, 2026-12-15 (version 1.2.0).** Group D (HC and HE) is now part of the score's denominator, and `COMPLIANT` needed HC-1, HE-1 and HE-3 to pass. A tree with undecided controls that scored `COMPLIANT` in an earlier report can now score lower without any change to the tree. Compare scores across this date with care; the report's `schema_version` 1.1 marks the new scoring.
+
+> **Scoring change, 2026-12-23 (version 1.3.0).** HE-3 changed from Entity Carry-Down to Single Home, and HE-4 and HE-5 were added, following the self-contained rule in `hierarchy-management`'s [entity placement](../hierarchy-management/references/entity-placement.md). A tree that copied classes into its sub-models passed before and fails now. The report's `schema_version` 1.2 marks the new scoring.
 
 ## Inputs
 
@@ -78,7 +80,9 @@ These rules are defined and implemented in `hierarchy-validation` (Groups HC and
 | HC-2 | Disposition Rationale | WARNING | Every disposition other than decomposed has a rationale |
 | HE-1 | Entity Participant Resolves | ERROR | Every entity participant names a class of its model's `domain-model.md` |
 | HE-2 | Entity Ownership | WARNING | Every business class has an owner in the same model |
-| HE-3 | Entity Carry-Down | ERROR | Every class a decomposed control owns is in the child model or excluded with a reason; classes of a planned owner are pending allocation, not failures |
+| HE-3 | Single Home | ERROR | Every business class is defined in exactly one model; classes of a planned owner are pending allocation, not failures |
+| HE-4 | Justified Exposure | ERROR | A model shows a sub-domain's class only when a relationship crosses that sub-domain's boundary |
+| HE-5 | Cross-Boundary Relationship | ERROR | A relationship between classes with different homes is stated in the lowest model containing both |
 
 ---
 
@@ -198,7 +202,7 @@ For each `collaboration.md` in scope:
 - Per model and per level, compute disposition coverage = (decomposed + planned + leaf-by-decision + out-of-scope) ÷ controls, and depth coverage = decomposed ÷ (decomposed + planned), or `n/a` when that is 0. Also give the totals for the scope.
 - Report them under `metrics.ep5`. They do not change `total_checks`, the score or the status; HC-1 is the check that fails on a control with no disposition.
 
-### Step 4b — Import Group D Rules (HC-1, HC-2, HE-1 to HE-3)
+### Step 4b — Import Group D Rules (HC-1, HC-2, HE-1 to HE-5)
 - Run `python3 .github/skills/hierarchy-validation/scripts/check_decomposition_coverage.py --json [--relaxed] [process-folder ...]`, passing `--relaxed` when this run is in relaxed mode, so HC-1 is an ERROR in strict mode and a WARNING in relaxed mode.
 - Map each rule in `rules` to a rule result: `group` `"D"`; `status` `PASS` or `FAIL` from the script; `severity` from the findings (HC-1 by mode); `violations` from `findings` (location, message, and the rule's fix from `hierarchy-validation`'s Remediation Reference). INFO findings (pending allocation, skipped pointer models) are listed under the rule but never make it fail.
 - Every Group D rule counts in `total_checks` (one check per rule per scope, like the other groups), so missing work lowers the score.
@@ -218,7 +222,7 @@ severity_counts:
 overall_status (evaluated top-to-bottom; first match wins):
   BLOCKED          → pre-condition-not-met (hierarchy-validation has not been run or did not achieve VALID/MOSTLY_VALID on the same target scope)
   COMPLIANT        → errors = 0 AND compliance_score ≥ 90
-                     AND HC-1, HE-1 and HE-3 all PASS (in either mode; a relaxed-mode HC-1 warning still prevents COMPLIANT)
+                     AND HC-1, HE-1, HE-3, HE-4 and HE-5 all PASS (in either mode; a relaxed-mode HC-1 warning still prevents COMPLIANT)
   MOSTLY_COMPLIANT → errors = 0 AND compliance_score ≥ 70
   NON_COMPLIANT    → errors > 3
   NEEDS_ATTENTION  → all other cases
@@ -230,20 +234,20 @@ EP-5 metrics are reported beside the score, never in it.
 
 #### Worked example: one of four controls decomposed
 
-A process with two controls at the root: `Orders` is decomposed into `01/`, `Billing` has no disposition. The sub-model `01/` has two controls, `Pricing` and `Stock`, with no disposition either. Entities resolve and classes have owners; every Group A, B and C rule passes.
+A process with two controls at the root: `Orders` is decomposed into `01/`, `Billing` has no disposition. The sub-model `01/` has two controls, `Pricing` and `Stock`, with no disposition either. Entities resolve, and classes have owners and one home each; every Group A, B and C rule passes.
 
 | Group | Rules | Passed |
 |---|---|---|
 | A (VR-1 to VR-4) | 4 | 4 |
 | B (HR-2, HR-6) | 2 | 2 |
 | C (EP-1 to EP-4) | 4 | 4 |
-| D (HC-1, HC-2, HE-1 to HE-3) | 5 | 4 (HC-1 fails: `Billing`, `Pricing`, `Stock`) |
-| **Total** | **15** | **14** |
+| D (HC-1, HC-2, HE-1 to HE-5) | 7 | 6 (HC-1 fails: `Billing`, `Pricing`, `Stock`) |
+| **Total** | **17** | **16** |
 
-- Relaxed mode: HC-1 is a warning, so errors = 0 and the score is 14 ÷ 15 = 93.3 %. Before 1.2.0 this tree scored 10 ÷ 10 = 100 % `COMPLIANT`; now HC-1 fails, so it is **`MOSTLY_COMPLIANT`**.
+- Relaxed mode: HC-1 is a warning, so errors = 0 and the score is 16 ÷ 17 = 94.1 %. Before 1.2.0 this tree scored 10 ÷ 10 = 100 % `COMPLIANT`; now HC-1 fails, so it is **`MOSTLY_COMPLIANT`**.
 - Strict mode: HC-1 is an error, so errors = 1 and the status is **`NEEDS_ATTENTION`**.
 - EP-5: disposition coverage is 1 ÷ 4 = 25 % (root 1 ÷ 2 = 50 %, level 1 0 ÷ 2 = 0 %). Depth coverage is 1 ÷ (1 + 0) = 100 % at the root and `n/a` at level 1: nothing is planned, so depth coverage alone looks complete, which is why disposition coverage is reported beside it.
-- Recording `Billing`, `Pricing` and `Stock` as `planned` makes HC-1 pass (15 ÷ 15, `COMPLIANT`), disposition coverage 100 %, and depth coverage 1 ÷ 4 = 25 %: the work still to do shows in the metric instead of the status.
+- Recording `Billing`, `Pricing` and `Stock` as `planned` makes HC-1 pass (17 ÷ 17, `COMPLIANT`), disposition coverage 100 %, and depth coverage 1 ÷ 4 = 25 %: the work still to do shows in the metric instead of the status.
 
 ### Step 6 — Generate Reports
 
@@ -255,7 +259,7 @@ A process with two controls at the root: `Orders` is decomposed into `01/`, `Bil
     "generated": "ISO8601 timestamp",
     "scope": "path to target folder or file",
     "mode": "strict | relaxed",
-    "schema_version": "1.1"
+    "schema_version": "1.2"
   },
   "summary": {
     "overall_status": "COMPLIANT | MOSTLY_COMPLIANT | NEEDS_ATTENTION | NON_COMPLIANT | BLOCKED",
@@ -401,7 +405,7 @@ A process with two controls at the root: `Orders` is decomposed into `01/`, `Bil
 | EP-3 | Add `**Status**: Active` and `<!-- Last Updated: YYYY-MM-DD -->` to the `main.md` header |
 | EP-4 | Add `%% Decomposition: [ParticipantId] → [NN]/collaboration.md` after the participant declaration in the parent `collaboration.md` |
 | EP-5 | A metric: raise disposition coverage by recording a disposition for each control (HC-1); depth coverage rises as planned controls are decomposed |
-| HC-1, HC-2, HE-1, HE-2, HE-3 | See `hierarchy-validation`'s Remediation Reference; record dispositions with `%% Disposition:` comments, owners in the `Owner` column, exclusions in the `Carry-Down Exclusions` table |
+| HC-1, HC-2, HE-1 to HE-5 | See `hierarchy-validation`'s Remediation Reference; record dispositions with `%% Disposition:` comments, owners in the `Owner` column, and classes shown from a sub-domain in the `Exposed from Sub-Domains` table |
 
 ---
 

@@ -172,6 +172,8 @@ When updating `domain-model.md`, this skill now integrates with diagram generati
 5. **Sync diagram with textual descriptions** to ensure consistency
 
 #### domain-model.md Enhanced Structure
+
+> **Superseded, 2026-12-23.** The carry-down rule below is replaced by the self-contained rule in [entity placement](../hierarchy-management/references/entity-placement.md): move a class into its home model instead of copying it, and show it above its home only in an `Exposed from Sub-Domains` table. Follow that rule wherever this skill still says *carry down* or `Carry-Down Exclusions`; `hierarchy-validation` HE-3 to HE-5 fail copied classes.
 ```markdown
 <!-- Identifier: D-[NN] -->
 
@@ -250,7 +252,7 @@ The checks are `hierarchy-validation`'s HE-1 (Entity Participant Resolves) and H
 1. After writing, for each orgModel process folder whose `collaboration.md` or `domain-model.md` this run changed, refresh the metadata (`python3 .github/skills/hierarchy-management/scripts/build_metadata.py [process-folder]`), then run `python3 .github/skills/hierarchy-validation/scripts/check_decomposition_coverage.py --json --relaxed [process-folder]`.
 2. **HE-1 — ERROR.** An `entity` participant in a `collaboration.md` names no class in its own model's `domain-model.md`, by its id or through the node's `domain_class`. When the participant comes from this run, fix it before finishing: add the class to the domain model (or set `domain_class` to the class it stands for). Otherwise report it.
 3. **HE-2 — WARNING.** A business class has no owner, or its owner is not a control or entity participant of the same model. Add the owner when this run added the class and the owner is clear from the accepted change; otherwise report it for the model's owner to decide.
-4. Write every finding (process, rule, severity, location, message, fix) to the `### Entity References` section of `orgmodel-update-summary.md`, and list unresolved HE-1 errors under Next Steps. HC and HE-3 findings in the same output are left to `hierarchy-management` and `documentation-automation`; mention their counts only.
+4. Write every finding (process, rule, severity, location, message, fix) to the `### Entity References` section of `orgmodel-update-summary.md`, and list unresolved HE-1 errors under Next Steps. HC and HE-3 to HE-5 findings in the same output are left to `hierarchy-management` and `documentation-automation`; mention their counts only.
 
 **Structure Integrity**:
 - Confirm file naming conventions compliance
