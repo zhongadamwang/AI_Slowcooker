@@ -4,20 +4,14 @@
 
 **Hierarchy Level**: 1
 
-DomainConcepts and OrgModel are summaries of the classes in [model 01](../domain-model.md). ChangeRecord replaces model 01's ChangeManagementProcess and ImpactReport its ChangeImpactAnalyzer skill class (DD-002); RiskLevel is kept.
+DomainConcepts and OrgModel are drawn here by name only; they are defined in [model 01](../domain-model.md). ChangeRecord replaces model 01's ChangeManagementProcess and ImpactReport its ChangeImpactAnalyzer skill class (DD-002); RiskLevel is kept.
 
 ## Domain Class Diagram
 
 ```mermaid
 classDiagram
-    class DomainConcepts:::entity {
-        +entities: list
-        +alignment: path
-    }
-    class OrgModel:::entity {
-        +rootPath: path
-        +processes: list
-    }
+    class DomainConcepts:::entity
+    class OrgModel:::entity
     class ChangeRecord:::entity {
         +changeId: string
         +changeType: string
@@ -56,11 +50,6 @@ classDiagram
     }
     ImpactReport --> ChangeRecord : assesses
     ImpactReport --> RiskLevel : rated
-    ImpactReport --> OrgModel : traces through
-    ProcessMergePlan --> DomainConcepts : places
-    IntegrationPlan --> DomainConcepts : integrates
-    IntegrationPlan --> OrgModel : targets
-    OrgModelUpdatePlan --> OrgModel : changes
 
     classDef actor fill:#e1f5fe
     classDef entity fill:#f3e5f5
@@ -72,8 +61,6 @@ classDiagram
 
 | Class | What it is | Defined | Owner |
 |---|---|---|---|
-| DomainConcepts | Concepts, alignment and proposals (summary) | [model 01](../domain-model.md) | ProcessMergePlanning |
-| OrgModel | The organization's models (summary) | [model 01](../domain-model.md) | OrgModelUpdate |
 | ChangeRecord | A recorded change | here | ChangeRecording |
 | ImpactReport | A change's traced impact | here | ImpactAnalysis |
 | ProcessMergePlan | Where new processes fit | here | ProcessMergePlanning |
@@ -86,6 +73,8 @@ classDiagram
 - IntegrationPlan **integrates** DomainConcepts ([model 01](../domain-model.md)), which [03 Domain Analysis](../03/main.md) writes.
 - ImpactReport and IntegrationPlan **target** OrgModel ([model 01](../domain-model.md)).
 - Feedback items from [05/03](../05/03/main.md) become ChangeRecords here.
+- ProcessMergePlan **places** DomainConcepts (stated in [model 01](../domain-model.md)).
+- OrgModelUpdatePlan **changes** OrgModel (stated in [model 01](../domain-model.md)).
 
 ## Business Rules
 

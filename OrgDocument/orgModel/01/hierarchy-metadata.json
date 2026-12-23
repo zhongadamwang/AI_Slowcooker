@@ -7,7 +7,7 @@
     "level": 0
   },
   "generated_at": "2026-12-14T04:50:37Z",
-  "last_updated": "2026-12-15T15:43:59Z",
+  "last_updated": "2026-12-23T19:11:40Z",
   "complexity_thresholds": {
     "level_0_max_interactions": 7,
     "level_n_max_interactions": 12,
@@ -79,10 +79,10 @@
       "decomposition_link": "01/collaboration.md",
       "box_boundary": "EDPS Skill Development",
       "complexity_metrics": {
-        "interaction_count": 3,
-        "participant_count": 18,
+        "interaction_count": 6,
+        "participant_count": 17,
         "nesting_depth": 1,
-        "complexity_warning": "none",
+        "complexity_warning": "advisory",
         "decomposition_candidates": []
       }
     },
@@ -112,7 +112,7 @@
       "box_boundary": "EDPS Skill Development",
       "complexity_metrics": {
         "interaction_count": 2,
-        "participant_count": 18,
+        "participant_count": 17,
         "nesting_depth": 1,
         "complexity_warning": "none",
         "decomposition_candidates": []
@@ -137,8 +137,8 @@
       "decomposition_link": "03/collaboration.md",
       "box_boundary": "EDPS Skill Development",
       "complexity_metrics": {
-        "interaction_count": 3,
-        "participant_count": 18,
+        "interaction_count": 4,
+        "participant_count": 17,
         "nesting_depth": 1,
         "complexity_warning": "none",
         "decomposition_candidates": []
@@ -163,8 +163,8 @@
       "decomposition_link": "04/collaboration.md",
       "box_boundary": "EDPS Skill Development",
       "complexity_metrics": {
-        "interaction_count": 2,
-        "participant_count": 18,
+        "interaction_count": 3,
+        "participant_count": 17,
         "nesting_depth": 1,
         "complexity_warning": "none",
         "decomposition_candidates": []
@@ -183,15 +183,14 @@
         "UseCaseUIModeling",
         "UIPrototyping",
         "ModelFolder",
-        "UIModel",
-        "UIPrototype"
+        "UIModel"
       ],
       "source_diagram": "collaboration.md",
       "decomposition_link": "05/collaboration.md",
       "box_boundary": "EDPS Skill Development",
       "complexity_metrics": {
-        "interaction_count": 2,
-        "participant_count": 18,
+        "interaction_count": 4,
+        "participant_count": 17,
         "nesting_depth": 1,
         "complexity_warning": "none",
         "decomposition_candidates": []
@@ -222,8 +221,8 @@
       "decomposition_link": "06/collaboration.md",
       "box_boundary": "EDPS Skill Development",
       "complexity_metrics": {
-        "interaction_count": 2,
-        "participant_count": 18,
+        "interaction_count": 3,
+        "participant_count": 17,
         "nesting_depth": 1,
         "complexity_warning": "none",
         "decomposition_candidates": []
@@ -249,8 +248,8 @@
       "decomposition_link": "07/collaboration.md",
       "box_boundary": "EDPS Skill Development",
       "complexity_metrics": {
-        "interaction_count": 2,
-        "participant_count": 18,
+        "interaction_count": 3,
+        "participant_count": 17,
         "nesting_depth": 1,
         "complexity_warning": "none",
         "decomposition_candidates": []
@@ -275,8 +274,8 @@
       "decomposition_link": "08/collaboration.md",
       "box_boundary": "EDPS Skill Development",
       "complexity_metrics": {
-        "interaction_count": 3,
-        "participant_count": 18,
+        "interaction_count": 4,
+        "participant_count": 17,
         "nesting_depth": 1,
         "complexity_warning": "none",
         "decomposition_candidates": []
@@ -355,20 +354,6 @@
     "AIAgentSkill": {
       "id": "AIAgentSkill",
       "label": "AI Agent Skill",
-      "type": "entity",
-      "level": 0,
-      "status": "leaf",
-      "folder": null,
-      "parent_id": null,
-      "children": [],
-      "source_diagram": "collaboration.md",
-      "decomposition_link": null,
-      "box_boundary": "EDPS Skill Development",
-      "complexity_metrics": null
-    },
-    "CheckReport": {
-      "id": "CheckReport",
-      "label": "Check Report",
       "type": "entity",
       "level": 0,
       "status": "leaf",
@@ -961,17 +946,11 @@
       "box_boundary": "Design and Visualization",
       "complexity_metrics": {
         "interaction_count": 4,
-        "participant_count": 13,
+        "participant_count": 12,
         "nesting_depth": 1,
         "complexity_warning": "none",
         "decomposition_candidates": []
-      },
-      "carry_down_exclusions": [
-        {
-          "class": "OrgModel",
-          "reason": "This model holds the tree's folders (ModelFolder) and metadata (HierarchyMetadata), not the whole OrgModel"
-        }
-      ]
+      }
     },
     "UseCaseUIModeling": {
       "id": "UseCaseUIModeling",
@@ -994,7 +973,7 @@
       "box_boundary": "Design and Visualization",
       "complexity_metrics": {
         "interaction_count": 4,
-        "participant_count": 13,
+        "participant_count": 12,
         "nesting_depth": 1,
         "complexity_warning": "none",
         "decomposition_candidates": []
@@ -1026,18 +1005,12 @@
       "decomposition_link": "05/03/collaboration.md",
       "box_boundary": "Design and Visualization",
       "complexity_metrics": {
-        "interaction_count": 4,
-        "participant_count": 13,
+        "interaction_count": 3,
+        "participant_count": 12,
         "nesting_depth": 1,
         "complexity_warning": "none",
         "decomposition_candidates": []
-      },
-      "carry_down_exclusions": [
-        {
-          "class": "UIPrototype",
-          "reason": "Refined here into ScreenInventory, LayoutSpec, InteractiveMockup, InteractionFlow and DesignDocument"
-        }
-      ]
+      }
     },
     "ModelFolder": {
       "id": "ModelFolder",
@@ -1056,20 +1029,6 @@
     "UIModel": {
       "id": "UIModel",
       "label": "UI Model",
-      "type": "entity",
-      "level": 1,
-      "status": "leaf",
-      "folder": null,
-      "parent_id": "DesignVisualization",
-      "children": [],
-      "source_diagram": "05/collaboration.md",
-      "decomposition_link": null,
-      "box_boundary": "Design and Visualization",
-      "complexity_metrics": null
-    },
-    "UIPrototype": {
-      "id": "UIPrototype",
-      "label": "UI Prototype",
       "type": "entity",
       "level": 1,
       "status": "leaf",
@@ -2010,8 +1969,7 @@
           "DomainConcepts",
           "TaskBreakdown",
           "OrgModel",
-          "AIAgentSkill",
-          "CheckReport"
+          "AIAgentSkill"
         ]
       }
     ],
@@ -2091,8 +2049,7 @@
           "UseCaseUIModeling",
           "UIPrototyping",
           "ModelFolder",
-          "UIModel",
-          "UIPrototype"
+          "UIModel"
         ]
       }
     ],
@@ -2198,14 +2155,6 @@
   "domain_classes": {
     "01/domain-model.md": [
       {
-        "name": "ProjectRecord",
-        "owner": "ProjectSetup"
-      },
-      {
-        "name": "TaskBreakdown",
-        "owner": "PlanningTracking"
-      },
-      {
         "name": "TaskFile",
         "owner": "PlanningTracking"
       },
@@ -2232,10 +2181,6 @@
         "owner": "Sanitize"
       },
       {
-        "name": "RequirementsSet",
-        "owner": "Ingest"
-      },
-      {
         "name": "Requirement",
         "owner": "Ingest"
       },
@@ -2250,18 +2195,6 @@
     ],
     "03/domain-model.md": [
       {
-        "name": "RequirementsSet",
-        "owner": "ConceptExtraction"
-      },
-      {
-        "name": "OrgModel",
-        "owner": "EntityAlignment"
-      },
-      {
-        "name": "DomainConcepts",
-        "owner": "ConceptExtraction"
-      },
-      {
         "name": "DomainAlignment",
         "owner": "EntityAlignment"
       },
@@ -2271,14 +2204,6 @@
       }
     ],
     "04/domain-model.md": [
-      {
-        "name": "RequirementsSet",
-        "owner": "TaskDerivation"
-      },
-      {
-        "name": "TaskBreakdown",
-        "owner": "TaskDerivation"
-      },
       {
         "name": "EffortEstimate",
         "owner": "EffortEstimation"
@@ -2290,20 +2215,12 @@
     ],
     "05/01/domain-model.md": [
       {
-        "name": "DomainConcepts",
-        "owner": "DiagramGeneration"
-      },
-      {
         "name": "CollaborationDiagram",
         "owner": "DiagramGeneration"
       },
       {
         "name": "BoundaryValidationReport",
         "owner": "DiagramGeneration"
-      },
-      {
-        "name": "ModelFolder",
-        "owner": "HierarchyManagement"
       },
       {
         "name": "HierarchyMetadata",
@@ -2328,24 +2245,12 @@
     ],
     "05/02/domain-model.md": [
       {
-        "name": "ModelFolder",
-        "owner": "UseCaseModeling"
-      },
-      {
-        "name": "RequirementsSet",
-        "owner": "UseCaseModeling"
-      },
-      {
         "name": "UseCaseModel",
         "owner": "UseCaseModeling"
       },
       {
         "name": "UseCaseScript",
         "owner": "UseCaseModeling"
-      },
-      {
-        "name": "UIModel",
-        "owner": "UIModeling"
       },
       {
         "name": "UIModelEntry",
@@ -2362,11 +2267,7 @@
     ],
     "05/03/domain-model.md": [
       {
-        "name": "UIModel",
-        "owner": "InventoryGeneration"
-      },
-      {
-        "name": "UIModelEntry",
+        "name": "UIPrototype",
         "owner": "InventoryGeneration"
       },
       {
@@ -2400,39 +2301,15 @@
     ],
     "05/domain-model.md": [
       {
-        "name": "RequirementsSet",
-        "owner": "UseCaseUIModeling"
-      },
-      {
-        "name": "DomainConcepts",
-        "owner": "ProcessModeling"
-      },
-      {
-        "name": "OrgModel",
-        "owner": "ProcessModeling"
-      },
-      {
         "name": "ModelFolder",
         "owner": "ProcessModeling"
       },
       {
         "name": "UIModel",
         "owner": "UseCaseUIModeling"
-      },
-      {
-        "name": "UIPrototype",
-        "owner": "UIPrototyping"
       }
     ],
     "06/domain-model.md": [
-      {
-        "name": "DomainConcepts",
-        "owner": "ProcessMergePlanning"
-      },
-      {
-        "name": "OrgModel",
-        "owner": "OrgModelUpdate"
-      },
       {
         "name": "ChangeRecord",
         "owner": "ChangeRecording"
@@ -2459,14 +2336,6 @@
       }
     ],
     "07/domain-model.md": [
-      {
-        "name": "OrgModel",
-        "owner": "HierarchyValidationCheck"
-      },
-      {
-        "name": "AIAgentSkill",
-        "owner": "SuiteTesting"
-      },
       {
         "name": "CheckReport",
         "owner": "ComplianceCheck"
@@ -2498,16 +2367,8 @@
         "owner": "SkillCreation"
       },
       {
-        "name": "ProjectRecord",
-        "owner": "SkillNavigation"
-      },
-      {
         "name": "ProjectState",
         "owner": "WorkflowOrchestration"
-      },
-      {
-        "name": "AIAgentSkill",
-        "owner": "SkillCreation"
       },
       {
         "name": "WorkflowArchetype",
@@ -2540,19 +2401,15 @@
         "owner": "DesignVisualization"
       },
       {
-        "name": "CheckReport",
-        "owner": "ComplianceValidation"
-      },
-      {
         "name": "SkillCategory",
         "owner": "AIAgentSkill"
       }
     ]
   },
   "hierarchy_statistics": {
-    "total_nodes": 104,
+    "total_nodes": 102,
     "max_depth": 2,
-    "leaf_count": 93,
+    "leaf_count": 91,
     "decomposed_count": 11,
     "available_count": 0,
     "boundary_count": 2,
@@ -2565,18 +2422,20 @@
       "not-recorded": 0
     },
     "nodes_by_level": {
-      "0": 18,
-      "1": 58,
+      "0": 17,
+      "1": 57,
       "2": 28
     },
     "breadth_at_deepest_level": 28,
     "scale_management": {
       "critical_warnings": [],
-      "advisory_warnings": [],
+      "advisory_warnings": [
+        "ProjectTracking"
+      ],
       "decomposition_candidates": [],
       "total_interactions_by_level": {
-        "0": 27,
-        "1": 156,
+        "0": 38,
+        "1": 155,
         "2": 61
       }
     }

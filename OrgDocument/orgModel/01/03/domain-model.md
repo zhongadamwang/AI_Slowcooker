@@ -4,24 +4,15 @@
 
 **Hierarchy Level**: 1
 
-RequirementsSet, OrgModel and DomainConcepts are summaries of the classes in [model 01](../domain-model.md). Model 01 had no content for this stage before PRJ-10.
+RequirementsSet, OrgModel and DomainConcepts are drawn here by name only; they are defined in [model 01](../domain-model.md). Model 01 had no content for this stage before PRJ-10.
 
 ## Domain Class Diagram
 
 ```mermaid
 classDiagram
-    class RequirementsSet:::entity {
-        +requirements: list
-    }
-    class OrgModel:::entity {
-        +rootPath: path
-    }
-    class DomainConcepts:::entity {
-        +entities: list
-        +concepts: list
-        +terminology: list
-        +relationships: list
-    }
+    class RequirementsSet:::entity
+    class OrgModel:::entity
+    class DomainConcepts:::entity
     class DomainAlignment:::entity {
         +entityAlignments: list
         +terminologyAlignments: list
@@ -33,8 +24,6 @@ classDiagram
         +coveredRequirements: list
         +placement: string
     }
-    DomainAlignment --> DomainConcepts : aligns
-    DomainAlignment --> OrgModel : compares with
     NewConceptProposal --> DomainAlignment : fills gaps of
 
     classDef actor fill:#e1f5fe
@@ -47,9 +36,6 @@ classDiagram
 
 | Class | What it is | Defined | Owner |
 |---|---|---|---|
-| RequirementsSet | Requirements and goals (summary) | [model 01](../domain-model.md) | ConceptExtraction |
-| OrgModel | The organization's models (summary) | [model 01](../domain-model.md) | EntityAlignment |
-| DomainConcepts | Extracted concepts (summary) | [model 01](../domain-model.md) | ConceptExtraction |
 | DomainAlignment | Matches and conflicts with the org model | here | EntityAlignment |
 | NewConceptProposal | Proposed missing concepts | here | ConceptProposal |
 
@@ -58,6 +44,7 @@ classDiagram
 - DomainConcepts **is extracted from** RequirementsSet ([model 01](../domain-model.md)).
 - DomainAlignment **compares with** OrgModel ([model 01](../domain-model.md)).
 - [06](../06/main.md)'s integration plan reads DomainAlignment and NewConceptProposal.
+- DomainAlignment **aligns** DomainConcepts (stated in [model 01](../domain-model.md)).
 
 ## Business Rules
 

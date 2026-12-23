@@ -5,3 +5,5 @@ Original project inputs (notes, requirement documents, references), kept unchang
 
 ## Contents
 - [`process-navigator-description.md`](process-navigator-description.md) — The owner's description of the process navigator and the initialization choices (2026-12-16)
+- [`EDPS skills feedback entity placement.md`](EDPS%20skills%20feedback%20entity%20placement.md) — Feedback proposing the self-contained entity placement rule (2026-12-23)
+- [`edps-entity-placement.patch`](edps-entity-placement.patch) — The feedback's skill changes, applied in [CHG-001](../Changes/CHG-001-entity-placement.md)

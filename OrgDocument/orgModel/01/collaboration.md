@@ -16,13 +16,13 @@ Inside the EDPS Skill Development boundary:
 
 - **AI Assistant** (boundary): the role through which the Developer reaches the skills (DD-003).
 - **Eight stage controls**, each decomposed into a child model: [Project Initialization and Tracking](01/collaboration.md), [Requirements Processing](02/collaboration.md), [Domain Analysis](03/collaboration.md), [Planning](04/collaboration.md), [Design and Visualization](05/collaboration.md), [Process, Change and Model Integration](06/collaboration.md), [Compliance and Validation](07/collaboration.md), [Orchestration and Meta](08/collaboration.md).
-- **Artifacts** (entities): Project Record, Requirements Set, Domain Concepts, Task Breakdown, Org Model, AI Agent Skill and Check Report. Their classes are in [domain-model.md](domain-model.md).
+- **Artifacts** (entities): Project Record, Requirements Set, Domain Concepts, Task Breakdown, Org Model and AI Agent Skill. More than one stage uses each of them, so their classes are defined in [domain-model.md](domain-model.md); each stage's own artifacts are defined in its child model.
 
 ## Interaction Diagram
 
 ```mermaid
 sequenceDiagram
-    %% Stereotypes: Developer=actor, ProjectOwner=actor | AIAssistant=boundary | ProjectTracking=control, RequirementsProcessing=control, DomainAnalysis=control, Planning=control, DesignVisualization=control, ChangeIntegration=control, ComplianceValidation=control, OrchestrationMeta=control | ProjectRecord=entity, RequirementsSet=entity, DomainConcepts=entity, TaskBreakdown=entity, OrgModel=entity, AIAgentSkill=entity, CheckReport=entity
+    %% Stereotypes: Developer=actor, ProjectOwner=actor | AIAssistant=boundary | ProjectTracking=control, RequirementsProcessing=control, DomainAnalysis=control, Planning=control, DesignVisualization=control, ChangeIntegration=control, ComplianceValidation=control, OrchestrationMeta=control | ProjectRecord=entity, RequirementsSet=entity, DomainConcepts=entity, TaskBreakdown=entity, OrgModel=entity, AIAgentSkill=entity
     participant Developer@{ "type": "actor", "label": "Developer" }
     participant ProjectOwner@{ "type": "actor", "label": "Project Owner" }
 
@@ -50,7 +50,6 @@ sequenceDiagram
         participant TaskBreakdown@{ "type": "entity", "label": "Task Breakdown" }
         participant OrgModel@{ "type": "entity", "label": "Org Model" }
         participant AIAgentSkill@{ "type": "entity", "label": "AI Agent Skill" }
-        participant CheckReport@{ "type": "entity", "label": "Check Report" }
     end
 
     ProjectOwner->>Developer: Request a skill improvement
@@ -61,24 +60,35 @@ sequenceDiagram
     AIAssistant->>RequirementsProcessing: Ingest the source material
     RequirementsProcessing->>RequirementsSet: Write requirements and goals
     AIAssistant->>DomainAnalysis: Extract and align domain concepts
+    DomainAnalysis->>RequirementsSet: Read requirements and goals
     DomainAnalysis->>OrgModel: Read existing models
     DomainAnalysis->>DomainConcepts: Write concepts and alignment
     AIAssistant->>Planning: Derive, estimate and schedule tasks
+    Planning->>RequirementsSet: Read requirements, goals and scope
     Planning->>TaskBreakdown: Write tasks, estimates and schedule
     AIAssistant-->>Developer: Plan ready
     Developer->>ProjectOwner: Ask for plan approval
     ProjectOwner-->>Developer: Plan approved
+    Developer->>AIAssistant: Record the approved plan
+    AIAssistant->>ProjectTracking: Write the plan and tracking
+    ProjectTracking->>TaskBreakdown: Read tasks, estimates and schedule
+    ProjectTracking->>ProjectRecord: Write project plan and task tracking
     loop Each task
         Developer->>AIAssistant: Work on the next task
         AIAssistant->>DesignVisualization: Model processes, use cases and UI
+        DesignVisualization->>DomainConcepts: Read the concepts
+        DesignVisualization->>RequirementsSet: Read the requirements
         DesignVisualization->>OrgModel: Draft diagrams and model folders
         AIAssistant->>OrchestrationMeta: Build or change the skill
+        OrchestrationMeta->>ProjectRecord: Read the project's outputs
         OrchestrationMeta->>AIAgentSkill: Write SKILL.md, scripts and gate
         AIAssistant->>ComplianceValidation: Run gates, tests and model checks
-        ComplianceValidation->>CheckReport: Write results
+        ComplianceValidation->>OrgModel: Check the models
+        ComplianceValidation->>AIAgentSkill: Run each skill's checks
         AIAssistant->>ProjectTracking: Record task progress
     end
     AIAssistant->>ChangeIntegration: Apply accepted changes
+    ChangeIntegration->>DomainConcepts: Read alignment and proposals
     ChangeIntegration->>OrgModel: Update model documents
     AIAssistant-->>Developer: Iteration ready for review
     Developer->>ProjectOwner: Ask for sign-off
@@ -88,4 +98,4 @@ sequenceDiagram
 
 - **Developer and AI Assistant**: every request enters through the AI Assistant, which chooses the stage and its skills.
 - **Developer and Project Owner**: two approvals per iteration, the plan and the sign-off.
-- **Stages and artifacts**: each stage writes its own artifacts and reads those of earlier stages; for example Planning reads the Requirements Set, and Domain Analysis reads the Org Model.
+- **Stages and artifacts**: each stage writes its own artifacts and reads those of earlier stages; for example Planning reads the Requirements Set, and Domain Analysis reads the Org Model. The diagram shows these reads, which is why the shared artifacts are defined at this level (entity placement, 2026-12-23).

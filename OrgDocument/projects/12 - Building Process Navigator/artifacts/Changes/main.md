@@ -3,4 +3,5 @@
 ## Purpose
 Numbered change documents recording requirement or scope changes.
 
-No content has been added yet.
+## Contents
+- [`CHG-001-entity-placement.md`](CHG-001-entity-placement.md) — The entity placement rule applied to the skills and to model 01 (2026-12-23)

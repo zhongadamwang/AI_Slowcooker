@@ -4,19 +4,19 @@
 
 **Hierarchy Level**: 2
 
-**All classes here are defined in [model 02's domain model](../../../02/domain-model.md)** (PRJ-10 DD-001), which the UI prototyping skills read. The diagram below repeats their key properties so this folder can be read on its own; model 02 is the authority, including its business rules.
+UIPrototype is this stage's folder; its parts are the classes below. **The other classes here are defined in [model 02's domain model](../../../02/domain-model.md)** (PRJ-10 DD-001), which the UI prototyping skills read. The diagram below repeats their key properties so this folder can be read on its own; model 02 is the authority, including its business rules. UIModel is defined in [05](../domain-model.md) and UIModelEntry in [05/02](../02/domain-model.md); they are drawn here by name only.
 
 ## Domain Class Diagram
 
 ```mermaid
 classDiagram
-    class UIModel:::entity {
-        +model_id: String
-        +entries: UIModelEntry[]
-    }
-    class UIModelEntry:::entity {
-        +entry_id: String
-        +ui_concept_name: String
+    class UIModel:::entity
+    class UIModelEntry:::entity
+    class UIPrototype:::entity {
+        +folder: path
+        +screens: list
+        +designDocument: path
+        +feedbackLog: path
     }
     class ScreenInventory:::entity {
         +inventory_id: String
@@ -55,9 +55,11 @@ classDiagram
         +source_mode: String
         +change_management_ref: String
     }
+    UIPrototype "1" *-- "1" ScreenInventory : screens
+    UIPrototype "1" *-- "1" InteractionFlow : flows
+    UIPrototype "1" *-- "1" DesignDocument : design document
+    UIPrototype "1" *-- "0..*" FeedbackItem : feedback log
     ScreenInventory "1" --> "1..*" Screen : contains
-    ScreenInventory --> UIModel : derived from
-    Screen "many" --> "1" UIModelEntry : traces to
     Screen "1" --> "1" LayoutSpec : has
     Screen "1" --> "1" InteractiveMockup : has
     InteractionFlow --> InteractiveMockup : checked against
@@ -75,8 +77,7 @@ classDiagram
 
 | Class | What it is | Defined | Owner |
 |---|---|---|---|
-| UIModel | A boundary's UI model | [model 02](../../../02/domain-model.md) | InventoryGeneration |
-| UIModelEntry | One UI-facing concept | [model 02](../../../02/domain-model.md) | InventoryGeneration |
+| UIPrototype | The project's `artifacts/UI Prototype/` folder, holding the screens, flows, design document and feedback | here | InventoryGeneration |
 | ScreenInventory | The list of screens | [model 02](../../../02/domain-model.md) | InventoryGeneration |
 | Screen | One page of the prototype | [model 02](../../../02/domain-model.md) | ScreenInventory |
 | LayoutSpec | A screen's layout with literal HTML and CSS | [model 02](../../../02/domain-model.md) | LayoutGeneration |
@@ -85,18 +86,14 @@ classDiagram
 | DesignDocument | The consolidated design summary | [model 02](../../../02/domain-model.md) | DocumentAssembly |
 | FeedbackItem | One piece of reviewer feedback | [model 02](../../../02/domain-model.md) | FeedbackDiscussion |
 
-## Carry-Down Exclusions
-
-| Class | Reason |
-|---|---|
-| UIPrototype | Refined here into ScreenInventory, LayoutSpec, InteractiveMockup, InteractionFlow and DesignDocument |
-
 ## Relationships to Other Models
 
-- UIModel **holds** its UIModelEntry entries ([05/02](../02/domain-model.md)).
-- ScreenInventory **is derived from** UIModel ([05/02](../02/domain-model.md)).
+- UIModel **holds** its UIModelEntry entries ([05](../domain-model.md)).
+- UIPrototype **prototypes** UIModel ([05](../domain-model.md)).
+- ScreenInventory **is derived from** UIModel ([05](../domain-model.md)).
 - FeedbackItem **routes to** a change record of the Process, Change and Model Integration stage ([06](../../06/main.md)).
 - Model 02 also defines Changelog, DesignSpecification, ComponentInventory, Aggregation and GateCheck, used by these skills but not participants here.
+- Screen **traces to** UIModelEntry (stated in [05](../domain-model.md)).
 
 ## Business Rules
 

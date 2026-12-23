@@ -10,10 +10,7 @@ The artifacts this process writes and reads. HierarchyMetadata and ProcessNode k
 
 ```mermaid
 classDiagram
-    class DomainConcepts:::entity {
-        +entities: list
-        +relationships: list
-    }
+    class DomainConcepts:::entity
     class CollaborationDiagram:::entity {
         +path: path
         +participants: list
@@ -26,13 +23,7 @@ classDiagram
         +mode: string
         +ruleResults: list
     }
-    class ModelFolder:::entity {
-        +number: string
-        +level: int
-        +name: string
-        +boundaryType: string
-        +documents: list
-    }
+    class ModelFolder:::entity
     class HierarchyMetadata:::entity {
         +rootProcess: string
         +schemaVersion: string
@@ -66,14 +57,9 @@ classDiagram
         CONTROL
         ENTITY
     }
-    CollaborationDiagram --> DomainConcepts : drawn from
     BoundaryValidationReport --> CollaborationDiagram : checks
-    ModelFolder "1" *-- "1" CollaborationDiagram : holds
-    ModelFolder "1" *-- "0..*" ModelFolder : sub-models
     HierarchyMetadata "1" *-- "1..*" ProcessNode : nodes
-    ProcessNode --> ModelFolder : decomposed into
     ProcessNode --> ParticipantStereotype : typed as
-    MigrationReport --> ModelFolder : renames
     OrgModelMapPage --> HierarchyMetadata : built from
 
     classDef actor fill:#e1f5fe
@@ -86,27 +72,22 @@ classDiagram
 
 | Class | What it is | Defined | Owner |
 |---|---|---|---|
-| DomainConcepts | The project's concepts (summary; full class in model 01) | [model 01](../../domain-model.md) | DiagramGeneration |
 | CollaborationDiagram | A model folder's collaboration diagram | here | DiagramGeneration |
 | BoundaryValidationReport | VR-1 to VR-4 results | here | DiagramGeneration |
-| ModelFolder | A numbered model folder | here | HierarchyManagement |
 | HierarchyMetadata | Per-process metadata and index (kept from model 01) | here | HierarchyManagement |
 | ProcessNode | One participant in the metadata (kept from model 01) | here | HierarchyMetadata |
 | MigrationReport | Preview or report of a conversion | here | MigrationTools |
 | OrgModelMapPage | The map page | here | OrgModelMapBuild |
 | ParticipantStereotype | Actor, boundary, control or entity (kept from model 01) | here | CollaborationDiagram |
 
-## Carry-Down Exclusions
-
-| Class | Reason |
-|---|---|
-| OrgModel | This model holds the tree's folders (ModelFolder) and metadata (HierarchyMetadata), not the whole OrgModel |
-
 ## Relationships to Other Models
 
 - HierarchyMetadata **describes** OrgModel ([model 01](../../domain-model.md)).
 - CollaborationDiagram **is drawn from** DomainConcepts ([model 01](../../domain-model.md)).
 - The Compliance and Validation stage ([07](../../07/main.md)) reads BoundaryValidationReport.
+- ModelFolder **holds** CollaborationDiagram (stated in [05](../domain-model.md)).
+- ProcessNode **is decomposed into** a ModelFolder (stated in [05](../domain-model.md)).
+- MigrationReport **renames** ModelFolder (stated in [05](../domain-model.md)).
 
 ## Business Rules
 

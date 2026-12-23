@@ -4,21 +4,14 @@
 
 **Hierarchy Level**: 1
 
-ProjectRecord and TaskBreakdown are summaries of the classes in [model 01](../domain-model.md). TaskFile replaces model 01's GitHubIntegration and ProjectManagementSkill classes, which described skills rather than artifacts (PRJ-10 DD-002). SyncDirection is kept from model 01.
+ProjectRecord and TaskBreakdown are drawn here by name only; they are defined in [model 01](../domain-model.md). TaskFile replaces model 01's GitHubIntegration and ProjectManagementSkill classes, which described skills rather than artifacts (PRJ-10 DD-002). SyncDirection is kept from model 01.
 
 ## Domain Class Diagram
 
 ```mermaid
 classDiagram
-    class ProjectRecord:::entity {
-        +projectId: string
-        +status: string
-        +collaborationMode: string
-    }
-    class TaskBreakdown:::entity {
-        +tasks: list
-        +schedule: path
-    }
+    class ProjectRecord:::entity
+    class TaskBreakdown:::entity
     class TaskFile:::entity {
         +taskId: string
         +title: string
@@ -46,11 +39,8 @@ classDiagram
         GITHUB_TO_LOCAL
         BIDIRECTIONAL
     }
-    ProjectRecord "1" *-- "1..*" TaskFile : tasks
-    TaskFile --> TaskBreakdown : generated from
     TaskFile "1" --> "0..1" GitHubIssue : published as
     TaskFile --> SyncDirection : synced
-    StatusReport --> ProjectRecord : reports on
 
     classDef actor fill:#e1f5fe
     classDef entity fill:#f3e5f5
@@ -62,8 +52,6 @@ classDiagram
 
 | Class | What it is | Defined | Owner |
 |---|---|---|---|
-| ProjectRecord | A project's folder, plan, tracking and metadata (summary) | [model 01](../domain-model.md) | ProjectSetup |
-| TaskBreakdown | Tasks, estimates and schedule (summary) | [model 01](../domain-model.md) | PlanningTracking |
 | TaskFile | One task's file | here | PlanningTracking |
 | StatusReport | A status report | here | StatusReporting |
 | GitHubIssue | An issue on GitHub | here | GitHubIssue |
@@ -73,6 +61,7 @@ classDiagram
 
 - TaskFile **is generated from** TaskBreakdown ([model 01](../domain-model.md)), which [04 Planning](../04/main.md) writes.
 - StatusReport **reports on** ProjectRecord ([model 01](../domain-model.md)).
+- ProjectRecord **holds the** TaskFiles (stated in [model 01](../domain-model.md)).
 
 ## Business Rules
 
