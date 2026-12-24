@@ -2,9 +2,10 @@
   "project_id": "PRJ-12",
   "generated_at": "2026-12-16T00:00:00Z",
   "source_files": [
-    "process-navigator-description.md"
+    "process-navigator-description.md",
+    "open-question-answers.md"
   ],
-  "total_requirements": 14,
+  "total_requirements": 21,
   "requirements": [
     {
       "id": "R-001",
@@ -121,12 +122,15 @@
       "source_file": "process-navigator-description.md",
       "location_hint": "2. Intake decisions, first item",
       "section": "Process source",
-      "text": "The navigator shall show the organization's process models in OrgDocument/orgModel (processes 01, 02 and 03).",
+      "text": "The navigator shall show every process listed in OrgDocument/orgModel/hierarchy-index.json, so a new process appears without changes to the navigator, and the organization's domain model (OrgDocument/orgModel/domain-model.md) as the shared items every process uses.",
       "tags": [
         "functional",
         "constraint"
       ],
-      "confidence": 0.75
+      "confidence": 0.95,
+      "revised_on": "2026-12-24",
+      "revision_source": "open-question-answers.md",
+      "original_text": "The navigator shall show the organization's process models in OrgDocument/orgModel (processes 01, 02 and 03)."
     },
     {
       "id": "R-012",
@@ -160,6 +164,87 @@
         "constraint"
       ],
       "confidence": 0.7
+    },
+    {
+      "id": "R-015",
+      "source_file": "open-question-answers.md",
+      "location_hint": "answer to OQ-1",
+      "section": "Participants",
+      "text": "Each participant's figure shall follow its stereotype: a person actor as a person, an actor that is the parent process calling down as a team or office, a boundary as a front desk or device, a control as a worker, and an entity as an object or document.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.95
+    },
+    {
+      "id": "R-016",
+      "source_file": "open-question-answers.md",
+      "location_hint": "answer to OQ-5",
+      "section": "Delivery",
+      "text": "The navigator shall be one self-contained HTML page that opens in a browser with no server, written for stakeholders, newcomers and reviewers who do not read sequence diagrams.",
+      "tags": [
+        "nonfunctional",
+        "constraint"
+      ],
+      "confidence": 0.95
+    },
+    {
+      "id": "R-017",
+      "source_file": "open-question-answers.md",
+      "location_hint": "answer to OQ-6",
+      "section": "Relation to the org model map",
+      "text": "The org model map shall remain the structural overview of every model and the navigator shall play one process level as a scene; each shall link to the other for the same model.",
+      "tags": [
+        "functional",
+        "constraint"
+      ],
+      "confidence": 0.95
+    },
+    {
+      "id": "R-018",
+      "source_file": "open-question-answers.md",
+      "location_hint": "answer to OQ-7",
+      "section": "Inputs and deliverables",
+      "text": "The items shown moving shall be derived from the collaboration diagrams as they are: a message from a control to an entity that reads it is an input from that entity, one that writes it is a deliverable into it, and a reply carries what the steps before it wrote; each item is drawn with its entity's icon, and the models are not changed for the navigator.",
+      "tags": [
+        "functional",
+        "constraint"
+      ],
+      "confidence": 0.95
+    },
+    {
+      "id": "R-019",
+      "source_file": "open-question-answers.md",
+      "location_hint": "answer to OQ-2",
+      "section": "Showing the process running",
+      "text": "A scene shall be one model's collaboration diagram, played message by message; stepping into a decomposed control shall play its sub-model's scene, and stepping back shall return to the parent scene.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.95
+    },
+    {
+      "id": "R-020",
+      "source_file": "open-question-answers.md",
+      "location_hint": "answer to OQ-3",
+      "section": "Showing the process running",
+      "text": "Besides animation, the navigator shall offer step-through playback: next and back controls, one message per step, with the moving item and a caption.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.95
+    },
+    {
+      "id": "R-021",
+      "source_file": "open-question-answers.md",
+      "location_hint": "answer to OQ-4",
+      "section": "Visual style",
+      "text": "Figures and item icons shall be a small set of flat, game-style SVG drawings made for the project and built into the page.",
+      "tags": [
+        "nonfunctional",
+        "constraint"
+      ],
+      "confidence": 0.95
     }
   ],
   "glossary_suspects": [
@@ -180,21 +265,42 @@
         "R-004",
         "R-005"
       ],
-      "question": "The orgModel stereotypes are actor, boundary, control and entity; the description speaks of people, software and business entities. How do the two map? An actor can be a person or a parent skill group, a boundary can be the AI Assistant or an external API, and a control is a skill."
+      "question": "The orgModel stereotypes are actor, boundary, control and entity; the description speaks of people, software and business entities. How do the two map? An actor can be a person or a parent skill group, a boundary can be the AI Assistant or an external API, and a control is a skill.",
+      "status": "answered",
+      "answered_on": "2026-12-24",
+      "answer": "Stereotype plus role: a figure per stereotype; actors split into a person and the parent process calling down.",
+      "resolved_by": [
+        "R-015"
+      ],
+      "answer_source": "open-question-answers.md"
     },
     {
       "id": "OQ-2",
       "source_refs": [
         "R-009"
       ],
-      "question": "Which scenarios should be animated, and what does one scenario consist of (one collaboration diagram, one flow, one test case)?"
+      "question": "Which scenarios should be animated, and what does one scenario consist of (one collaboration diagram, one flow, one test case)?",
+      "status": "answered",
+      "answered_on": "2026-12-24",
+      "answer": "One collaboration diagram is one scene, played message by message; a decomposed control opens its sub-model's scene.",
+      "resolved_by": [
+        "R-019"
+      ],
+      "answer_source": "open-question-answers.md"
     },
     {
       "id": "OQ-3",
       "source_refs": [
         "R-010"
       ],
-      "question": "Which alternatives to animation should be proposed, and who decides between them?"
+      "question": "Which alternatives to animation should be proposed, and who decides between them?",
+      "status": "answered",
+      "answered_on": "2026-12-24",
+      "answer": "Step-through playback (next/back) alongside animation; storyboard, item tracing and timeline lanes not chosen.",
+      "resolved_by": [
+        "R-020"
+      ],
+      "answer_source": "open-question-answers.md"
     },
     {
       "id": "OQ-4",
@@ -202,21 +308,42 @@
         "R-003",
         "R-004"
       ],
-      "question": "Where do the figures and icons come from (drawn for the project, an icon set, generated), and how detailed should they be?"
+      "question": "Where do the figures and icons come from (drawn for the project, an icon set, generated), and how detailed should they be?",
+      "status": "answered",
+      "answered_on": "2026-12-24",
+      "answer": "Flat, game-style SVG figures and icons drawn for the project and built into the page.",
+      "resolved_by": [
+        "R-021"
+      ],
+      "answer_source": "open-question-answers.md"
     },
     {
       "id": "OQ-5",
       "source_refs": [
         "R-011"
       ],
-      "question": "Where does the navigator run (a single HTML page like the org model map, or something else), and who is the audience?"
+      "question": "Where does the navigator run (a single HTML page like the org model map, or something else), and who is the audience?",
+      "status": "answered",
+      "answered_on": "2026-12-24",
+      "answer": "One self-contained HTML page, no server, for stakeholders, newcomers and reviewers.",
+      "resolved_by": [
+        "R-016"
+      ],
+      "answer_source": "open-question-answers.md"
     },
     {
       "id": "OQ-6",
       "source_refs": [
         "R-014"
       ],
-      "question": "What exactly divides the navigator from the org model map, and should they link to each other?"
+      "question": "What exactly divides the navigator from the org model map, and should they link to each other?",
+      "status": "answered",
+      "answered_on": "2026-12-24",
+      "answer": "The map is the structural overview, the navigator plays one level as a scene; they link both ways.",
+      "resolved_by": [
+        "R-017"
+      ],
+      "answer_source": "open-question-answers.md"
     },
     {
       "id": "OQ-7",
@@ -224,7 +351,15 @@
         "R-006",
         "R-007"
       ],
-      "question": "The collaboration diagrams label messages with text; how is an input or deliverable recognised in them so it can be drawn as an icon?"
+      "question": "The collaboration diagrams label messages with text; how is an input or deliverable recognised in them so it can be drawn as an icon?",
+      "status": "answered",
+      "answered_on": "2026-12-24",
+      "answer": "Messages to entity participants are the items: Read = input, Write = deliverable; replies carry what earlier steps wrote; models unchanged.",
+      "resolved_by": [
+        "R-018"
+      ],
+      "answer_source": "open-question-answers.md"
     }
-  ]
+  ],
+  "updated_at": "2026-12-24T00:00:00Z"
 }
