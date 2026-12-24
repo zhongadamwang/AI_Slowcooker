@@ -4,7 +4,7 @@
 **Phase**: Phase 0 - Entity Placement Fixes  
 **Priority**: P1-High  
 **Estimated Effort**: 1-2 days  
-**Status**: Not Started  
+**Status**: Complete  
 **Assigned**: Developer  
 **Created**: 2026-12-23  
 **Last Updated**: 2026-12-23
@@ -25,10 +25,14 @@
 
 ## Acceptance Criteria
 
-- [ ] A walkthrough on a fixture adds a stage class to a sub-model and a shared class as master data, both passing HE-3 to HE-5
-- [ ] No skill file (`.github/skills/`) mentions this project, its tasks or its change records
+- [x] A walkthrough on a fixture adds a stage class to a sub-model and a shared class as master data, both passing HE-3 to HE-5
+- [x] No skill file (`.github/skills/`) mentions this project, its tasks or its change records
 
 ## Dependencies
 
 - T01
 - T02
+
+## Result
+
+orgmodel-update 1.3.0: Class Placement section, a guard exception for targeted class placement in hierarchy-managed folders, a Home column in pending-orgmodel-updates.md, and HE-3 to HE-5 in its checks. Walkthrough on a copy of orgModel 01: a stage class in 05/02 and a master data class at the root both pass HE-3 to HE-5 in strict mode.

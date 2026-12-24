@@ -4,7 +4,7 @@
 
 **Hierarchy Level**: 2
 
-UseCaseModel, UseCaseScript and AlignmentReport are defined here. **UIModel, UIModelEntry and Aggregation are defined in [model 02's domain model](../../../02/domain-model.md)**, which the skills read (DD-001); the entries below are summaries with that model as the authority. ModelFolder and UIModel are drawn here by name only; they are defined in [05](../domain-model.md). RequirementsSet is organization master data, defined in [model 01](../../domain-model.md).
+UseCaseModel, UseCaseScript and AlignmentReport are defined here. ModelFolder and UIModel are drawn here by name only; they are defined in [05](../domain-model.md). The UI model's entries and aggregations (UIModelEntry, Aggregation) are defined only in [process 02's domain model](../../../02/domain-model.md), which the skills read (DD-001), and are not drawn here. RequirementsSet is organization master data, defined in [the organization's domain model](../../../domain-model.md).
 
 ## Domain Class Diagram
 
@@ -24,15 +24,6 @@ classDiagram
         +requirementRefs: list
     }
     class UIModel:::entity
-    class UIModelEntry:::entity {
-        +entry_id: String
-        +ui_concept_name: String
-        +domain_entity_refs: String[]
-    }
-    class Aggregation:::entity {
-        +aggregation_id: String
-        +member_entities: String[]
-    }
     class AlignmentReport:::entity {
         +scope: string
         +passed: bool
@@ -40,7 +31,6 @@ classDiagram
     }
     UseCaseModel --> RequirementsSet : traces to
     UseCaseModel "1" *-- "1..*" UseCaseScript : one per use case
-    UIModelEntry "1" --> "1" Aggregation : produced by
 
     classDef actor fill:#e1f5fe
     classDef entity fill:#f3e5f5
@@ -54,18 +44,15 @@ classDiagram
 |---|---|---|---|
 | UseCaseModel | A boundary's actors and use cases | here | UseCaseModeling |
 | UseCaseScript | One use case's flows | here | UseCaseModeling |
-| UIModelEntry | One UI-facing concept (summary) | [model 02](../../../02/domain-model.md) | UIModeling |
-| Aggregation | Domain entities combined into one UI concept (summary) | [model 02](../../../02/domain-model.md) | UIModeling |
 | AlignmentReport | The alignment check's result | here | AlignmentValidation |
 
 ## Relationships to Other Models
 
 - ModelFolder **holds** UIModel, for a software boundary only ([05](../domain-model.md)).
-- UIModel **aggregates** DomainConcepts ([model 01](../../domain-model.md)) through its entries.
+- UIModel **aggregates** DomainConcepts ([the organization's domain model](../../../domain-model.md)) through its entries.
 - ScreenInventory in [05/03](../03/domain-model.md) **is derived from** UIModel.
-- UseCaseModel **traces to** RequirementsSet ([model 01](../../domain-model.md)).
+- UseCaseModel **traces to** RequirementsSet ([the organization's domain model](../../../domain-model.md)).
 - ModelFolder **holds** UseCaseModel (stated in [05](../domain-model.md)).
-- UIModel **holds its** UIModelEntry entries (stated in [05](../domain-model.md)).
 - AlignmentReport **checks** ModelFolder (stated in [05](../domain-model.md)).
 
 ## Business Rules

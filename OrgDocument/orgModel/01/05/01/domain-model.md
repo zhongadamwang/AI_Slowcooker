@@ -4,7 +4,7 @@
 
 **Hierarchy Level**: 2
 
-The artifacts this process writes and reads. HierarchyMetadata and ProcessNode keep the properties they had in model 01 before PRJ-10.
+The artifacts this process writes and reads. HierarchyMetadata and OrgModelMapPage are organization master data, defined in the [organization's domain model](../../../domain-model.md) and referenced here by name, since process 03 uses them too. ProcessNode keeps the properties it had in model 01 before PRJ-10.
 
 ## Domain Class Diagram
 
@@ -24,13 +24,7 @@ classDiagram
         +ruleResults: list
     }
     class ModelFolder:::entity
-    class HierarchyMetadata:::entity {
-        +rootProcess: string
-        +schemaVersion: string
-        +nodes: ProcessNode[]
-        +hierarchyStatistics: object
-        +lastUpdated: date
-    }
+    class HierarchyMetadata:::entity
     class ProcessNode:::entity {
         +nodeId: string
         +label: string
@@ -44,12 +38,7 @@ classDiagram
         +renames: list
         +rewrittenLinks: list
     }
-    class OrgModelMapPage:::entity {
-        +path: path
-        +models: list
-        +entities: list
-        +warnings: list
-    }
+    class OrgModelMapPage:::entity
     class ParticipantStereotype:::enum {
         <<enumeration>>
         ACTOR
@@ -61,7 +50,6 @@ classDiagram
     BoundaryValidationReport --> CollaborationDiagram : checks
     HierarchyMetadata "1" *-- "1..*" ProcessNode : nodes
     ProcessNode --> ParticipantStereotype : typed as
-    OrgModelMapPage --> HierarchyMetadata : built from
 
     classDef actor fill:#e1f5fe
     classDef entity fill:#f3e5f5
@@ -75,16 +63,14 @@ classDiagram
 |---|---|---|---|
 | CollaborationDiagram | A model folder's collaboration diagram | here | DiagramGeneration |
 | BoundaryValidationReport | VR-1 to VR-4 results | here | DiagramGeneration |
-| HierarchyMetadata | Per-process metadata and index (kept from model 01) | here | HierarchyManagement |
 | ProcessNode | One participant in the metadata (kept from model 01) | here | HierarchyMetadata |
 | MigrationReport | Preview or report of a conversion | here | MigrationTools |
-| OrgModelMapPage | The map page | here | OrgModelMapBuild |
 | ParticipantStereotype | Actor, boundary, control or entity (kept from model 01) | here | CollaborationDiagram |
 
 ## Relationships to Other Models
 
-- HierarchyMetadata **describes** OrgModel ([model 01](../../domain-model.md)).
-- CollaborationDiagram **is drawn from** DomainConcepts ([model 01](../../domain-model.md)).
+- HierarchyMetadata **describes** OrgModel ([the organization's domain model](../../../domain-model.md)).
+- CollaborationDiagram **is drawn from** DomainConcepts ([the organization's domain model](../../../domain-model.md)).
 - The Compliance and Validation stage ([07](../../07/main.md)) reads BoundaryValidationReport.
 - ModelFolder **holds** CollaborationDiagram (stated in [05](../domain-model.md)).
 - ProcessNode **is decomposed into** a ModelFolder (stated in [05](../domain-model.md)).

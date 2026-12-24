@@ -4,7 +4,7 @@
 **Phase**: Phase 0 - Entity Placement Fixes  
 **Priority**: P2-Medium  
 **Estimated Effort**: 1 day  
-**Status**: Not Started  
+**Status**: Complete  
 **Assigned**: Developer  
 **Created**: 2026-12-23  
 **Last Updated**: 2026-12-23
@@ -25,10 +25,14 @@
 
 ## Acceptance Criteria
 
-- [ ] Refreshing orgModel 01, 02 and 03 writes valid 1.5 metadata
-- [ ] A 1.4 file with exclusions still validates
-- [ ] No skill file (`.github/skills/`) mentions this project, its tasks or its change records
+- [x] Refreshing orgModel 01, 02 and 03 writes valid 1.5 metadata
+- [x] A 1.4 file with exclusions still validates
+- [x] No skill file (`.github/skills/`) mentions this project, its tasks or its change records
 
 ## Dependencies
 
 - T02
+
+## Result
+
+Schema 1.5: `domain_exposed` from the Exposed from Sub-Domains table, `master_data` on domain_classes; carry-down exclusions are no longer written and are rejected in a 1.5 file, while 1.4 files still validate. orgModel 01 and 03 refreshed to 1.5 (02 stays 1.3: nothing to record). The exposed-table parser is shared with the checker.

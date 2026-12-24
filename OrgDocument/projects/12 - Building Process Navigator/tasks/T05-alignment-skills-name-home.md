@@ -4,7 +4,7 @@
 **Phase**: Phase 0 - Entity Placement Fixes  
 **Priority**: P2-Medium  
 **Estimated Effort**: 0.5 day  
-**Status**: Not Started  
+**Status**: Complete  
 **Assigned**: Developer  
 **Created**: 2026-12-23  
 **Last Updated**: 2026-12-23
@@ -24,9 +24,13 @@ Neither skill says which model a new class belongs to ([entity placement feedbac
 
 ## Acceptance Criteria
 
-- [ ] Each skill's output example shows a home or master data mark for a new class
-- [ ] No skill file (`.github/skills/`) mentions this project, its tasks or its change records
+- [x] Each skill's output example shows a home or master data mark for a new class
+- [x] No skill file (`.github/skills/`) mentions this project, its tasks or its change records
 
 ## Dependencies
 
 - T01
+
+## Result
+
+domain-alignentities 1.2.0 (`placement` on new entities: home, master data, used by, rationale) and model-integration 1.2.0 (`target.home`, `master_data`, `used_by` on entity integration points), with the output templates.

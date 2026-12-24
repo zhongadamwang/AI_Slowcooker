@@ -4,7 +4,7 @@
 
 **Hierarchy Level**: 1
 
-OrgModel and AIAgentSkill are organization master data, defined in [model 01](../domain-model.md) and referenced here by name. CheckReport is defined here, since only this stage writes it; the three reports here are kinds of CheckReport. They replace model 01's EDPSComplianceChecker and HierarchyValidator skill classes (DD-002); ComplianceGroup and ValidationGroup are kept.
+OrgModel and AIAgentSkill are organization master data, defined in [the organization's domain model](../../domain-model.md) and referenced here by name. CheckReport is defined here, since only this stage writes it; the three reports here are kinds of CheckReport. They replace model 01's EDPSComplianceChecker and HierarchyValidator skill classes (DD-002); ComplianceGroup and ValidationGroup are kept.
 
 ## Domain Class Diagram
 
@@ -78,7 +78,7 @@ classDiagram
 
 ## Relationships to Other Models
 
-- ComplianceReport and HierarchyValidationReport **check** OrgModel ([model 01](../domain-model.md)).
+- ComplianceReport and HierarchyValidationReport **check** OrgModel ([the organization's domain model](../../domain-model.md)).
 - Group A reads the boundary validation results written by [05/01](../05/01/main.md).
 
 ## Business Rules

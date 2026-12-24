@@ -4,7 +4,7 @@
 
 **Hierarchy Level**: 1
 
-RequirementsSet is organization master data, defined in [model 01](../domain-model.md) and referenced here by name. The other classes are this stage's artifacts; they replace model 01's RequirementsMerger class and its unnamed Analysis Artifacts participant (PRJ-10 DD-002).
+RequirementsSet is organization master data, defined in [the organization's domain model](../../domain-model.md) and referenced here by name. The other classes are this stage's artifacts; they replace model 01's RequirementsMerger class and its unnamed Analysis Artifacts participant (PRJ-10 DD-002).
 
 ## Domain Class Diagram
 
@@ -67,7 +67,7 @@ classDiagram
 
 ## Relationships to Other Models
 
-- W5HAnalysis and ScopeAnalysis **analyse** RequirementsSet ([model 01](../domain-model.md)).
+- W5HAnalysis and ScopeAnalysis **analyse** RequirementsSet ([the organization's domain model](../../domain-model.md)).
 - [03 Domain Analysis](../03/main.md) and [04 Planning](../04/main.md) read RequirementsSet.
 
 ## Business Rules

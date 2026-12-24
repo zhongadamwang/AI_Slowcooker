@@ -4,7 +4,7 @@
 **Phase**: Phase 0 - Entity Placement Fixes  
 **Priority**: P2-Medium  
 **Estimated Effort**: 0.5 day  
-**Status**: Not Started  
+**Status**: Complete  
 **Assigned**: Developer  
 **Created**: 2026-12-23  
 **Last Updated**: 2026-12-23
@@ -24,9 +24,13 @@
 
 ## Acceptance Criteria
 
-- [ ] Suites pass with `OrgDocument/orgModel` moved aside
-- [ ] No skill file (`.github/skills/`) mentions this project, its tasks or its change records
+- [x] Suites pass with `OrgDocument/orgModel` moved aside
+- [x] No skill file (`.github/skills/`) mentions this project, its tasks or its change records
 
 ## Dependencies
 
 - None
+
+## Result
+
+UpdateStepTest builds its tree from fixtures; the baseline test is replaced by one that checks every orgModel process has no HC or HE error; org-model-map tests that read the orgModel skip when it is absent. All suites pass with `OrgDocument/orgModel` moved aside, and with it present.

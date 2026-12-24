@@ -4,7 +4,7 @@
 
 **Hierarchy Level**: 1
 
-ProjectRecord and TaskBreakdown are organization master data, defined in [model 01](../domain-model.md) and referenced here by name. TaskFile replaces model 01's GitHubIntegration and ProjectManagementSkill classes, which described skills rather than artifacts (PRJ-10 DD-002). SyncDirection is kept from model 01.
+ProjectRecord and TaskBreakdown are organization master data, defined in [the organization's domain model](../../domain-model.md) and referenced here by name. TaskFile replaces model 01's GitHubIntegration and ProjectManagementSkill classes, which described skills rather than artifacts (PRJ-10 DD-002). SyncDirection is kept from model 01.
 
 ## Domain Class Diagram
 
@@ -62,8 +62,8 @@ classDiagram
 
 ## Relationships to Other Models
 
-- TaskFile **is generated from** TaskBreakdown ([model 01](../domain-model.md)), which [04 Planning](../04/main.md) writes.
-- StatusReport **reports on** ProjectRecord ([model 01](../domain-model.md)).
+- TaskFile **is generated from** TaskBreakdown ([the organization's domain model](../../domain-model.md)), which [04 Planning](../04/main.md) writes.
+- StatusReport **reports on** ProjectRecord ([the organization's domain model](../../domain-model.md)).
 
 ## Business Rules
 

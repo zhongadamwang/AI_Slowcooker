@@ -4,7 +4,7 @@
 
 **Hierarchy Level**: 1
 
-ProjectRecord and AIAgentSkill are organization master data, defined in [model 01](../domain-model.md) and referenced here by name. SkillRegistry and ProjectState replace model 01's Skill Registry and Project Context participants, which had no class; model 01's SkillNavigator and SkillCreator skill classes are dropped (DD-002).
+ProjectRecord and AIAgentSkill are organization master data, defined in [the organization's domain model](../../domain-model.md) and referenced here by name. SkillRegistry and ProjectState replace model 01's Skill Registry and Project Context participants, which had no class; model 01's SkillNavigator and SkillCreator skill classes are dropped (DD-002).
 
 ## Domain Class Diagram
 
@@ -50,8 +50,8 @@ classDiagram
 
 ## Relationships to Other Models
 
-- SkillRegistry **lists** AIAgentSkill ([model 01](../domain-model.md)).
-- ProjectState **records the progress of** ProjectRecord ([model 01](../domain-model.md)).
+- SkillRegistry **lists** AIAgentSkill ([the organization's domain model](../../domain-model.md)).
+- ProjectState **records the progress of** ProjectRecord ([the organization's domain model](../../domain-model.md)).
 
 ## Business Rules
 

@@ -4,7 +4,7 @@
 **Phase**: Phase 0 - Entity Placement Fixes  
 **Priority**: P2-Medium  
 **Estimated Effort**: 1 day  
-**Status**: Not Started  
+**Status**: Complete  
 **Assigned**: Developer  
 **Created**: 2026-12-23  
 **Last Updated**: 2026-12-23
@@ -28,10 +28,14 @@ The map looks up a class only in the entity's own model and its ancestors ([enti
 
 ## Acceptance Criteria
 
-- [ ] The real map shows CheckReport's chip as defined in 07
-- [ ] All map tests pass
-- [ ] No skill file (`.github/skills/`) mentions this project, its tasks or its change records
+- [x] The real map shows CheckReport's chip as defined in 07
+- [x] All map tests pass
+- [x] No skill file (`.github/skills/`) mentions this project, its tasks or its change records
 
 ## Dependencies
 
 - None
+
+## Result
+
+Map format 2.2 with `class_homes`; class lookup prefers a definition with members anywhere in the process; a related-class chip names where its class is defined; entities owned by the Organization show as organization master data. On the real map, CheckReport's chip says it is defined in Compliance and Validation. org-model-map 2.7.0; 3 new tests.

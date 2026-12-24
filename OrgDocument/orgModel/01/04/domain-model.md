@@ -4,7 +4,7 @@
 
 **Hierarchy Level**: 1
 
-RequirementsSet and TaskBreakdown are organization master data, defined in [model 01](../domain-model.md) and referenced here by name. Model 01 had no content for this stage before PRJ-10.
+RequirementsSet and TaskBreakdown are organization master data, defined in [the organization's domain model](../../domain-model.md) and referenced here by name. Model 01 had no content for this stage before PRJ-10.
 
 ## Domain Class Diagram
 
@@ -44,8 +44,8 @@ classDiagram
 
 ## Relationships to Other Models
 
-- TaskBreakdown **traces to** RequirementsSet ([model 01](../domain-model.md)).
-- EffortEstimate **estimates** TaskBreakdown ([model 01](../domain-model.md)).
+- TaskBreakdown **traces to** RequirementsSet ([the organization's domain model](../../domain-model.md)).
+- EffortEstimate **estimates** TaskBreakdown ([the organization's domain model](../../domain-model.md)).
 - [01](../01/main.md)'s task files are generated from TaskBreakdown, and its project plan is written from all three.
 
 ## Business Rules

@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.4",
+  "schema_version": "1.5",
   "root_process": {
     "name": "Org Model Maintenance and Viewing",
     "id": "org-model-maintenance-and-viewing",
@@ -7,7 +7,7 @@
     "level": 0
   },
   "generated_at": "2026-12-14T05:37:27Z",
-  "last_updated": "2026-12-15T15:43:59Z",
+  "last_updated": "2026-12-23T20:06:32Z",
   "complexity_thresholds": {
     "level_0_max_interactions": 7,
     "level_n_max_interactions": 12,
@@ -205,20 +205,8 @@
         "owner": "ProjectAnalysis"
       },
       {
-        "name": "OrgModel",
-        "owner": "ModelUpdate"
-      },
-      {
-        "name": "HierarchyMetadata",
-        "owner": "MetadataRefresh"
-      },
-      {
         "name": "HierarchyIndex",
         "owner": "MetadataRefresh"
-      },
-      {
-        "name": "OrgModelMapPage",
-        "owner": "MapBuild"
       }
     ]
   },

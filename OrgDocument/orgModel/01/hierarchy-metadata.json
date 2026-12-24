@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.4",
+  "schema_version": "1.5",
   "root_process": {
     "name": "EDPS Skill Development Process",
     "id": "edps-skill-development-process",
@@ -7,7 +7,7 @@
     "level": 0
   },
   "generated_at": "2026-12-14T04:50:37Z",
-  "last_updated": "2026-12-23T19:22:32Z",
+  "last_updated": "2026-12-23T20:19:14Z",
   "complexity_thresholds": {
     "level_0_max_interactions": 7,
     "level_n_max_interactions": 12,
@@ -2223,20 +2223,12 @@
         "owner": "DiagramGeneration"
       },
       {
-        "name": "HierarchyMetadata",
-        "owner": "HierarchyManagement"
-      },
-      {
         "name": "ProcessNode",
         "owner": "HierarchyMetadata"
       },
       {
         "name": "MigrationReport",
         "owner": "MigrationTools"
-      },
-      {
-        "name": "OrgModelMapPage",
-        "owner": "OrgModelMapBuild"
       },
       {
         "name": "ParticipantStereotype",
@@ -2253,14 +2245,6 @@
         "owner": "UseCaseModeling"
       },
       {
-        "name": "UIModelEntry",
-        "owner": "UIModeling"
-      },
-      {
-        "name": "Aggregation",
-        "owner": "UIModeling"
-      },
-      {
         "name": "AlignmentReport",
         "owner": "AlignmentValidation"
       }
@@ -2269,34 +2253,6 @@
       {
         "name": "UIPrototype",
         "owner": "InventoryGeneration"
-      },
-      {
-        "name": "ScreenInventory",
-        "owner": "InventoryGeneration"
-      },
-      {
-        "name": "Screen",
-        "owner": "ScreenInventory"
-      },
-      {
-        "name": "LayoutSpec",
-        "owner": "LayoutGeneration"
-      },
-      {
-        "name": "InteractiveMockup",
-        "owner": "MockupGeneration"
-      },
-      {
-        "name": "InteractionFlow",
-        "owner": "FlowGeneration"
-      },
-      {
-        "name": "DesignDocument",
-        "owner": "DocumentAssembly"
-      },
-      {
-        "name": "FeedbackItem",
-        "owner": "FeedbackDiscussion"
       }
     ],
     "05/domain-model.md": [
@@ -2375,41 +2331,39 @@
         "owner": "WorkflowOrchestration"
       }
     ],
-    "domain-model.md": [
+    "domain-model.md": []
+  },
+  "domain_exposed": {
+    "05/domain-model.md": [
       {
-        "name": "AIAgentSkill",
-        "owner": null,
-        "master_data": true
+        "name": "AlignmentReport",
+        "home": "05/02",
+        "reason": "Relates to ModelFolder"
       },
       {
-        "name": "ProjectRecord",
-        "owner": null,
-        "master_data": true
+        "name": "CollaborationDiagram",
+        "home": "05/01",
+        "reason": "Relates to ModelFolder"
       },
       {
-        "name": "RequirementsSet",
-        "owner": null,
-        "master_data": true
+        "name": "MigrationReport",
+        "home": "05/01",
+        "reason": "Relates to ModelFolder"
       },
       {
-        "name": "DomainConcepts",
-        "owner": null,
-        "master_data": true
+        "name": "ProcessNode",
+        "home": "05/01",
+        "reason": "Relates to ModelFolder"
       },
       {
-        "name": "TaskBreakdown",
-        "owner": null,
-        "master_data": true
+        "name": "UIPrototype",
+        "home": "05/03",
+        "reason": "Relates to UIModel"
       },
       {
-        "name": "OrgModel",
-        "owner": null,
-        "master_data": true
-      },
-      {
-        "name": "SkillCategory",
-        "owner": null,
-        "master_data": true
+        "name": "UseCaseModel",
+        "home": "05/02",
+        "reason": "Relates to ModelFolder"
       }
     ]
   },

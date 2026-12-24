@@ -4,7 +4,7 @@
 **Phase**: Phase 0 - Entity Placement Fixes  
 **Priority**: P1-High  
 **Estimated Effort**: 1 day  
-**Status**: Not Started  
+**Status**: Complete  
 **Assigned**: Developer  
 **Created**: 2026-12-23  
 **Last Updated**: 2026-12-23
@@ -27,10 +27,14 @@ Step 6 still tells the writer to copy a decomposed control's classes into the ch
 
 ## Acceptance Criteria
 
-- [ ] No text in the skill tells the writer to copy a class or add a Carry-Down Exclusions table
-- [ ] A model written from the template for a fixture decomposition passes `check_decomposition_coverage.py` HE-3 to HE-5
-- [ ] No skill file (`.github/skills/`) mentions this project, its tasks or its change records
+- [x] No text in the skill tells the writer to copy a class or add a Carry-Down Exclusions table
+- [x] A model written from the template for a fixture decomposition passes `check_decomposition_coverage.py` HE-3 to HE-5
+- [x] No skill file (`.github/skills/`) mentions this project, its tasks or its change records
 
 ## Dependencies
 
 - None
+
+## Result
+
+Step 6, its template, the output table, the description and the checklist follow the entity placement rule, with organization master data and the move-not-copy rule; the superseded note is gone. A walkthrough on a copy of orgModel 01 following the rule passed HE-3 to HE-5. documentation-automation 1.3.0.

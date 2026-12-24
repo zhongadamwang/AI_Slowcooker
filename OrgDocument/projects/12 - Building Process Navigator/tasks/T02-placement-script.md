@@ -4,7 +4,7 @@
 **Phase**: Phase 0 - Entity Placement Fixes  
 **Priority**: P1-High  
 **Estimated Effort**: 2-3 days  
-**Status**: Not Started  
+**Status**: Complete  
 **Assigned**: Developer  
 **Created**: 2026-12-23  
 **Last Updated**: 2026-12-23
@@ -27,10 +27,14 @@ Nothing moves classes when a control is decomposed, and fixing an existing tree 
 
 ## Acceptance Criteria
 
-- [ ] On a copy of model 01 as it was before the migration, `--apply` gives a tree that passes HC and HE in strict mode
-- [ ] Re-running on the current orgModel changes nothing
-- [ ] No skill file (`.github/skills/`) mentions this project, its tasks or its change records
+- [x] On a copy of model 01 as it was before the migration, `--apply` gives a tree that passes HC and HE in strict mode
+- [x] Re-running on the current orgModel changes nothing
+- [x] No skill file (`.github/skills/`) mentions this project, its tasks or its change records
 
 ## Dependencies
 
 - None
+
+## Result
+
+`place_classes.py` (preview, `--apply`, `--home`, `--master`, `--accept-suggested`, `--diff`) with 5 tests. On orgModel 01 as it was before the migration it reproduced a tree passing HC and HE in strict mode once the two collaboration edits it reports as MANUAL were made; a second run changes nothing, and it changes nothing on orgModel 01, 02 and 03. hierarchy-management 2.1.0.

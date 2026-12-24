@@ -4,7 +4,7 @@
 
 **Hierarchy Level**: 1
 
-The artifacts this stage reads and writes. RequirementsSet, DomainConcepts and OrgModel are organization master data, defined in [model 01](../domain-model.md) and referenced here by name. ModelFolder and UIModel are defined here because more than one child uses them. The other artifacts are defined in the children.
+The artifacts this stage reads and writes. RequirementsSet, DomainConcepts and OrgModel are organization master data, defined in [the organization's domain model](../../domain-model.md) and referenced here by name. ModelFolder and UIModel are defined here because more than one child uses them. The other artifacts are defined in the children.
 
 ## Domain Class Diagram
 
@@ -33,7 +33,6 @@ classDiagram
     class UIModelEntry:::entity
     class AlignmentReport:::entity
     class ScreenInventory:::entity
-    class Screen:::entity
     OrgModel "1" *-- "1..*" ModelFolder : folders
     ModelFolder "1" *-- "0..1" UIModel : holds, software only
     UIPrototype --> UIModel : prototypes
@@ -45,7 +44,6 @@ classDiagram
     UIModel "1" *-- "1..*" UIModelEntry : entries
     AlignmentReport --> ModelFolder : checks
     ScreenInventory --> UIModel : derived from
-    Screen "many" --> "1" UIModelEntry : traces to
 
     classDef actor fill:#e1f5fe
     classDef entity fill:#f3e5f5
@@ -70,15 +68,12 @@ Classes defined in a sub-domain, shown here because a relationship crosses that 
 | CollaborationDiagram | [01 - Process Modeling and Hierarchy Boundary](01/domain-model.md) | Relates to ModelFolder |
 | MigrationReport | [01 - Process Modeling and Hierarchy Boundary](01/domain-model.md) | Relates to ModelFolder |
 | ProcessNode | [01 - Process Modeling and Hierarchy Boundary](01/domain-model.md) | Relates to ModelFolder |
-| Screen | [03 - UI Prototyping Boundary](03/domain-model.md) | Relates to UIModelEntry |
-| ScreenInventory | [03 - UI Prototyping Boundary](03/domain-model.md) | Relates to UIModel |
-| UIModelEntry | [02 - Use-Case and UI Models Boundary](02/domain-model.md) | Relates to Screen and UIModel |
 | UIPrototype | [03 - UI Prototyping Boundary](03/domain-model.md) | Relates to UIModel |
 | UseCaseModel | [02 - Use-Case and UI Models Boundary](02/domain-model.md) | Relates to ModelFolder |
 
 ## Relationships to Other Models
 
-- DomainConcepts **is extracted from** RequirementsSet ([model 01](../domain-model.md)).
+- DomainConcepts **is extracted from** RequirementsSet ([the organization's domain model](../../domain-model.md)).
 - The children's artifacts (CollaborationDiagram, UseCaseModel, UIModel, ScreenInventory and others) are parts of OrgModel or UIPrototype.
 - The UI model classes are defined in [model 02](../../02/domain-model.md) (DD-001).
 

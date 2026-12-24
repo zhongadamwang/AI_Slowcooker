@@ -4,7 +4,7 @@
 
 **Hierarchy Level**: 0
 
-The artifacts of the maintenance cycle. OrgModel and HierarchyMetadata are also defined in [model 01](../01/domain-model.md) and [01/05/01](../01/05/01/domain-model.md), and OrgModelMapPage in [01/05/01](../01/05/01/domain-model.md); model 01 is not an ancestor of model 03, so they are summarized here with those models as the authority (DD-006, point 3).
+The artifacts of the maintenance cycle. OrgModel, HierarchyMetadata and OrgModelMapPage are organization master data, used by this process and by process 01: they are defined in the [organization's domain model](../domain-model.md) and referenced here by name.
 
 ## Domain Class Diagram
 
@@ -16,27 +16,15 @@ classDiagram
         +integrationPlan: path
         +acceptedChanges: list
     }
-    class OrgModel:::entity {
-        +rootPath: path
-        +processes: list
-    }
-    class HierarchyMetadata:::entity {
-        +rootProcess: string
-        +schemaVersion: string
-        +nodes: list
-    }
+    class OrgModel:::entity
+    class HierarchyMetadata:::entity
     class HierarchyIndex:::entity {
         +processes: list
         +models: list
         +generatedAt: datetime
     }
-    class OrgModelMapPage:::entity {
-        +path: path
-        +models: list
-        +warnings: list
-    }
+    class OrgModelMapPage:::entity
     ProjectAnalysis --> OrgModel : changes
-    HierarchyMetadata --> OrgModel : describes
     HierarchyIndex "1" --> "1..*" HierarchyMetadata : indexes
     OrgModelMapPage --> HierarchyIndex : built from
 
@@ -51,15 +39,12 @@ classDiagram
 | Class | What it is | Defined | Owner |
 |---|---|---|---|
 | ProjectAnalysis | A project's accepted changes | here | ProjectAnalysis |
-| OrgModel | The organization's models (summary) | [model 01](../01/domain-model.md) | ModelUpdate |
-| HierarchyMetadata | Per-process metadata (summary) | [01/05/01](../01/05/01/domain-model.md) | MetadataRefresh |
 | HierarchyIndex | The tree's index | here | MetadataRefresh |
-| OrgModelMapPage | The map page (summary) | [01/05/01](../01/05/01/domain-model.md) | MapBuild |
 
 ## Relationships to Other Models
 
 - ProjectAnalysis is made of the IntegrationPlan and related plans of [01/06](../01/06/domain-model.md).
-- HierarchyMetadata **describes** OrgModel, as in [01/05/01](../01/05/01/domain-model.md).
+- HierarchyMetadata **describes** OrgModel ([the organization's domain model](../domain-model.md)).
 
 ## Business Rules
 

@@ -4,7 +4,7 @@
 **Phase**: Phase 0 - Entity Placement Fixes  
 **Priority**: P3-Low  
 **Estimated Effort**: 0.5 day  
-**Status**: Not Started  
+**Status**: Complete  
 **Assigned**: Developer  
 **Created**: 2026-12-23  
 **Last Updated**: 2026-12-23
@@ -24,9 +24,13 @@
 
 ## Acceptance Criteria
 
-- [ ] A packaged skill contains no `.pyc`
-- [ ] No skill file (`.github/skills/`) mentions this project, its tasks or its change records
+- [x] A packaged skill contains no `.pyc`
+- [x] No skill file (`.github/skills/`) mentions this project, its tasks or its change records
 
 ## Dependencies
 
 - None
+
+## Result
+
+INDEX.md links to skill-creator relatively; `package_skill.py` skips `__pycache__` and `.pyc` (checked on hierarchy-validation: 14 files, 8 packed, none compiled; the packager itself needs PyYAML, not installed here).

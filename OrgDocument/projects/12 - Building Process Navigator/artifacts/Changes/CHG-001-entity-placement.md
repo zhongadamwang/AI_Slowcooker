@@ -30,6 +30,34 @@
 - The root domain model holds only the seven master data classes and their relationships to each other.
 - The org model map has no duplicate relationships. CheckReport and UIPrototype are no longer collaboration participants, so the map shows them as related-class chips rather than entities. Master data entities show the Organization as owner and are drawn in the root's boundary rather than beneath a stage's icon.
 
+## Phase 0 Fixes (2026-12-23)
+
+| Task | Skill or model | Change |
+|---|---|---|
+| T01 | documentation-automation 1.3.0 | Step 6 writes self-contained domain models: move classes, never copy; master data referenced by name |
+| T02 | hierarchy-management 2.1.0 | `place_classes.py` places a process's classes by the rule (preview and apply) |
+| T03 | hierarchy-management schema 1.5 | `domain_exposed`, `master_data`; carry-down exclusions dropped (D4) |
+| T04 | orgmodel-update 1.3.0 | New classes go into their home model, at any level |
+| T05 | domain-alignentities, model-integration 1.2.0 | Proposed classes carry their home |
+| T06 | org-model-map 2.7.0, format 2.2 | `class_homes`; attributes from a class's definition; chip and master data labels |
+| T07 | model-validatealignment 1.1.0 | Master data and `<model folder>:<Class>` references resolve (D3) |
+| T09 | hierarchy-validation, org-model-map tests | Pass without this repository's orgModel |
+| T10 | INDEX.md, skill-creator | Relative link; packages skip compiled files |
+
+Model changes in this phase: orgModel 01's 05/02 domain model gained one `stated in` line, and the metadata of 01 and 03 moved to schema 1.5.
+
 ## Open for the Owner
 
-- The feedback's open points and other issues are planned as Phase 0 tasks [T01 to T11](../../tasks/task-tracking.md), to be done before the navigator build. The owner confirmed decisions D1, D3 and D4 in the [project plan](../../project-plan.md) on 2026-12-23.
+- Process 01 has eight HE-3 warnings: 01/05 draws by name eight classes that only process 02 defines. Making them organization master data would clear them; the owner chose to keep them in process 02.
+
+## Organization Master Data Across Processes (2026-12-23)
+
+Owner decision: organization master data spans all processes regardless of level, and the classes a process root defines span all its sub-processes regardless of level. Choices: a new organization domain model, `OrgDocument/orgModel/domain-model.md`, holds organization master data; the classes shared by processes 01 and 03 are organization master data; a class defined in two processes is an HE-3 error.
+
+- Nine classes moved to the organization's domain model: AIAgentSkill, DomainConcepts, HierarchyMetadata, OrgModel, OrgModelMapPage, ProjectRecord, RequirementsSet, SkillCategory, TaskBreakdown. Process 01's root now defines no classes; processes 01 and 03 reference them by name, and the organization's domain model states the relationships among them.
+- Skills: the rule (Shared Classes), the checker (organization master data, process root classes, cross-process HE-3), metadata (no `Organization` owners inside a process), `place_classes.py --master` (moves classes to the organization's domain model), the map (the Organisation model shows the organization's domain model; master data owned by the Organization), the alignment validator (shared classes resolve from any boundary), and the text of the writing skills.
+- UI prototype classes: process 02 keeps the nine classes it shares with 01/05; 01/05's copies were retired (owner decision). 01/05 draws by name only the ones its participants and its relationships to UIModel need.
+
+## Sign-Off
+
+The owner signed off Phase 0 on 2026-12-24 (T11).

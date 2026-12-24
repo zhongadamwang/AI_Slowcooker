@@ -4,7 +4,7 @@
 **Archetype**: flat  
 **Start Date**: 2026-12-16  
 **Target Completion**: TBD  
-**Status**: Phase 0 — Entity Placement Fixes  
+**Status**: Phase 0 complete (signed off 2026-12-24); navigator requirements next  
 
 ## Executive Summary
 Build software for exploring the orgModel processes level by level: flow, collaborations, sub-processes and domain model, with links between them. To be refined once the requirements are described.
