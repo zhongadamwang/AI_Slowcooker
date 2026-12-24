@@ -7,7 +7,7 @@
 |---|---|
 | Category | Process |
 | Process step | [1. Model the processes](../process.md) |
-| Skill | diagram-generatecollaboration, hierarchy-management, documentation-automation |
+| Skill | edps-diagram-generatecollaboration, edps-hierarchy-management, edps-documentation-automation |
 | Status | Planned |
 | Origin | Written by PRJ-10 T06 |
 

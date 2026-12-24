@@ -1,4 +1,4 @@
-# T06: org-model-map reads a class from its home and labels it correctly
+# T06: edps-org-model-map reads a class from its home and labels it correctly
 
 **Task ID**: T06  
 **Phase**: Phase 0 - Entity Placement Fixes  
@@ -38,4 +38,4 @@ The map looks up a class only in the entity's own model and its ancestors ([enti
 
 ## Result
 
-Map format 2.2 with `class_homes`; class lookup prefers a definition with members anywhere in the process; a related-class chip names where its class is defined; entities owned by the Organization show as organization master data. On the real map, CheckReport's chip says it is defined in Compliance and Validation. org-model-map 2.7.0; 3 new tests.
+Map format 2.2 with `class_homes`; class lookup prefers a definition with members anywhere in the process; a related-class chip names where its class is defined; entities owned by the Organization show as organization master data. On the real map, CheckReport's chip says it is defined in Compliance and Validation. edps-org-model-map 2.7.0; 3 new tests.

@@ -33,4 +33,4 @@
 
 ## Result
 
-INDEX.md links to skill-creator relatively; `package_skill.py` skips `__pycache__` and `.pyc` (checked on hierarchy-validation: 14 files, 8 packed, none compiled; the packager itself needs PyYAML, not installed here).
+INDEX.md links to skill-creator relatively; `package_skill.py` skips `__pycache__` and `.pyc` (checked on edps-hierarchy-validation: 14 files, 8 packed, none compiled; the packager itself needs PyYAML, not installed here).

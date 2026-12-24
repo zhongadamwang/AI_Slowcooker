@@ -42,13 +42,13 @@ No legend: the owner kept the T08 design (2026-12-12).
 
 **Completed 2026-12-14: [T15 - End-to-end validation](tasks/T15-end-to-end-validation.md)**: [validation report](artifacts/Testing/validation-report.md) final; SC-001 to SC-008 pass.
 
-**Code** (in the [`org-model-map`](../../../.github/skills/org-model-map/SKILL.md) skill):
+**Code** (in the [`org-model-map`](../../../.github/skills/edps-org-model-map/SKILL.md) skill):
 - `scripts/build_map_data.py` builds the map data; `scripts/build_map_page.py` writes the single-file page
 - `assets/map-scene.js` (layout and card logic, no DOM) and `assets/map-page.js` (SVG rendering and interaction)
 - Tests: `scripts/test_build_map_data.py` and `scripts/test_map_page.py` (scene tests need Node.js)
 
 **Rebuild the pages**:
-- Real orgModel: `python3 .github/skills/org-model-map/scripts/build_map_page.py --refresh --out OrgDocument/orgModel/org-model-map.html` (the [saved map](../../orgModel/org-model-map.html); the copy in `artifacts/Testing` is dated test evidence)
+- Real orgModel: `python3 .github/skills/edps-org-model-map/scripts/build_map_page.py --refresh --out OrgDocument/orgModel/org-model-map.html` (the [saved map](../../orgModel/org-model-map.html); the copy in `artifacts/Testing` is dated test evidence)
 - Test outputs below go to [artifacts/Testing](artifacts/Testing/main.md)
 - Sample data: add `--data "OrgDocument/projects/08 - Building Network diagram graph/artifacts/Sample Data/sample-map-data.json"` and write `org-model-map-sample.html`
 - Test models: `--refresh --orgmodel "OrgDocument/projects/08 - Building Network diagram graph/artifacts/Sample Data/test-orgModel"` and write `org-model-map-test.html`

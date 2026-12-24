@@ -41,9 +41,9 @@ Teach build_metadata.py to read %% Disposition: comments and the domain-model.md
 
 ## Deliverables
 
-- `.github/skills/hierarchy-management/scripts/build_metadata.py`
-- `.github/skills/hierarchy-management/scripts/test_build_metadata.py`
-- `.github/skills/hierarchy-management/references/build-refresh.md`
+- `.github/skills/edps-hierarchy-management/scripts/build_metadata.py`
+- `.github/skills/edps-hierarchy-management/scripts/test_build_metadata.py`
+- `.github/skills/edps-hierarchy-management/references/build-refresh.md`
 
 ## Dependencies
 

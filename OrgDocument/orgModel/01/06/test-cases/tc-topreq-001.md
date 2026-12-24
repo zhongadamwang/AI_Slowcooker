@@ -7,7 +7,7 @@
 |---|---|
 | Category | Functional |
 | Process step | [4. Find top requirements and plan updates](../process.md) |
-| Skill | process-findtopandupdate |
+| Skill | edps-process-findtopandupdate |
 | Status | Planned |
 | Origin | Written by PRJ-10 T05 |
 
@@ -18,4 +18,4 @@ A project with a requirement hierarchy.
 
 | # | Action | Expected result |
 |---|---|---|
-| 1 | Run `process-findtopandupdate`. | `orgmodel-update-plan.md` lists the top-level requirements and the model documents each would change. |
+| 1 | Run `edps-process-findtopandupdate`. | `orgmodel-update-plan.md` lists the top-level requirements and the model documents each would change. |

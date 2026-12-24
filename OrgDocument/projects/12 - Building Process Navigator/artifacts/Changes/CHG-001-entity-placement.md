@@ -6,7 +6,7 @@
 
 ## What Changed
 
-1. **Skills.** The feedback's patch was applied unchanged. `hierarchy-management` gains [entity placement](../../../../../.github/skills/hierarchy-management/references/entity-placement.md), the rule's authority. `hierarchy-validation` replaces HE-3 Entity Carry-Down with HE-3 Single Home and adds HE-4 Justified Exposure and HE-5 Cross-Boundary Relationship. `edps-compliance` 1.3.0 and the gate accept the new rules.
+1. **Skills.** The feedback's patch was applied unchanged. `edps-hierarchy-management` gains [entity placement](../../../../../.github/skills/edps-hierarchy-management/references/entity-placement.md), the rule's authority. `edps-hierarchy-validation` replaces HE-3 Entity Carry-Down with HE-3 Single Home and adds HE-4 Justified Exposure and HE-5 Cross-Boundary Relationship. `edps-compliance` 1.3.0 and the gate accept the new rules.
 2. **Model 01** (EDPS Skill Development Process) was moved to the rule. Models 02 and 03 already passed.
 3. **Organization master data** (owner decision, 2026-12-23). The root's shared classes are organization master data: they set up the fundamental concepts, the organization owns them, and any model at any level references them directly. The rule, `build_metadata.py` (`master_data` in `domain_classes`), `metadata_schema.py`, the HE checks and the map builder support this: `Organization` in the process root's Owner column marks master data, and a relationship to it is stated in the model of the class that uses it.
 
@@ -34,14 +34,14 @@
 
 | Task | Skill or model | Change |
 |---|---|---|
-| T01 | documentation-automation 1.3.0 | Step 6 writes self-contained domain models: move classes, never copy; master data referenced by name |
-| T02 | hierarchy-management 2.1.0 | `place_classes.py` places a process's classes by the rule (preview and apply) |
-| T03 | hierarchy-management schema 1.5 | `domain_exposed`, `master_data`; carry-down exclusions dropped (D4) |
-| T04 | orgmodel-update 1.3.0 | New classes go into their home model, at any level |
-| T05 | domain-alignentities, model-integration 1.2.0 | Proposed classes carry their home |
-| T06 | org-model-map 2.7.0, format 2.2 | `class_homes`; attributes from a class's definition; chip and master data labels |
-| T07 | model-validatealignment 1.1.0 | Master data and `<model folder>:<Class>` references resolve (D3) |
-| T09 | hierarchy-validation, org-model-map tests | Pass without this repository's orgModel |
+| T01 | edps-documentation-automation 1.3.0 | Step 6 writes self-contained domain models: move classes, never copy; master data referenced by name |
+| T02 | edps-hierarchy-management 2.1.0 | `place_classes.py` places a process's classes by the rule (preview and apply) |
+| T03 | edps-hierarchy-management schema 1.5 | `domain_exposed`, `master_data`; carry-down exclusions dropped (D4) |
+| T04 | edps-orgmodel-update 1.3.0 | New classes go into their home model, at any level |
+| T05 | edps-domain-alignentities, edps-model-integration 1.2.0 | Proposed classes carry their home |
+| T06 | edps-org-model-map 2.7.0, format 2.2 | `class_homes`; attributes from a class's definition; chip and master data labels |
+| T07 | edps-model-validatealignment 1.1.0 | Master data and `<model folder>:<Class>` references resolve (D3) |
+| T09 | edps-hierarchy-validation, edps-org-model-map tests | Pass without this repository's orgModel |
 | T10 | INDEX.md, skill-creator | Relative link; packages skip compiled files |
 
 Model changes in this phase: orgModel 01's 05/02 domain model gained one `stated in` line, and the metadata of 01 and 03 moved to schema 1.5.
@@ -98,7 +98,7 @@ Source: [EDPS skills feedback, round 5](../Source%20Materials/EDPS%20skills%20fe
 | # | Feedback | Fix |
 |---|---|---|
 | 1 | A merged reference cell can mix references with and without a project | In the reference column, `place_classes.py` gives a reference that names no project the project of its model's `**Source Requirements**:` lines, so `PRJ-02 R-005` and an `R-005` from a PRJ-02 model are one reference. When the merged cell cites more than one project, each reference is written with its project (the first of a list is enough); one whose model names no project, or several, is reported as `MANUAL`. A cell of one project is left as written. |
-| 2 | Suggested rule: when a process draws on more than one project, every reference names its project | New `hierarchy-validation` rule HT-1 Project-Named References (WARNING), in a new group HT (Traceability). It reads Source Requirements lines and entities-table reference columns; a reference names its project directly or through an earlier reference in the same list. orgmodel-update runs it on what it writes; `run_gate.py` knows the rule. Not yet scored by edps-compliance. orgModel 01, 02 and 03 pass. |
+| 2 | Suggested rule: when a process draws on more than one project, every reference names its project | New `edps-hierarchy-validation` rule HT-1 Project-Named References (WARNING), in a new group HT (Traceability). It reads Source Requirements lines and entities-table reference columns; a reference names its project directly or through an earlier reference in the same list. edps-orgmodel-update runs it on what it writes; `run_gate.py` knows the rule. Not yet scored by edps-compliance. orgModel 01, 02 and 03 pass. |
 
 The reference helpers (`REF`, `ref_parts`, `ref_projects`, `model_project`, `table_column`) moved to `build_metadata.py`, shared by the placement tool and the checker.
 
@@ -117,5 +117,5 @@ Source: [EDPS skills feedback, round 6](../Source%20Materials/EDPS%20skills%20fe
 
 | # | Feedback | Fix |
 |---|---|---|
-| 1 | HT-1 misreads bracketed references (`PRJ-01 [R-001]`, `[R-001]–[R-007]`) | `REF` in `build_metadata.py` accepts a bracketed id at either end of a range and after a project id; a bracketed and a bare id are the same reference. Tests for the placement merge and for HT-1. `diagram-generatecollaboration`'s templates write `PRJ-01 [R-001], [R-003]`, with a note on why. |
-| 2 | The `hierarchy-validation` description is 1,115 characters (limit 1,024) | Shortened to 758 characters. The cause was the HT-1 wording added in round 5, checked with the unit tests but not with `integration-testing`'s `run_suite.py`, whose structure check sets the limit. The full suite now passes, 105 of 105, and it is run before a round is reported as done. |
+| 1 | HT-1 misreads bracketed references (`PRJ-01 [R-001]`, `[R-001]–[R-007]`) | `REF` in `build_metadata.py` accepts a bracketed id at either end of a range and after a project id; a bracketed and a bare id are the same reference. Tests for the placement merge and for HT-1. `edps-diagram-generatecollaboration`'s templates write `PRJ-01 [R-001], [R-003]`, with a note on why. |
+| 2 | The `edps-hierarchy-validation` description is 1,115 characters (limit 1,024) | Shortened to 758 characters. The cause was the HT-1 wording added in round 5, checked with the unit tests but not with `edps-integration-testing`'s `run_suite.py`, whose structure check sets the limit. The full suite now passes, 105 of 105, and it is run before a round is reported as done. |

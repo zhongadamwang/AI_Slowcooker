@@ -30,8 +30,8 @@ Develop the Domain.ExtractConcepts skill that identifies and extracts domain-spe
 
 ## Implementation Summary
 **Deliverables Created:**
-- `/.github/skills/domain-extractconcepts/SKILL.md` - Complete skill definition with extraction patterns and output schemas
-- `/.github/skills/domain-extractconcepts/references/extraction-patterns.md` - Advanced extraction techniques and pattern recognition guidelines
+- `/.github/skills/edps-domain-extractconcepts/SKILL.md` - Complete skill definition with extraction patterns and output schemas
+- `/.github/skills/edps-domain-extractconcepts/references/extraction-patterns.md` - Advanced extraction techniques and pattern recognition guidelines
 
 **Key Features Implemented:**
 - Entity and attribute identification using pattern recognition

@@ -27,7 +27,7 @@
 
 Turns a project's domain concepts into the organization's process models: it draws the collaboration diagrams and checks their boundaries, decomposes control participants into sub-model folders, writes each level's documents, converts trees made with earlier skill versions, and builds the org model map that shows the result.
 
-**Skills**: diagram-generatecollaboration, hierarchy-management, documentation-automation, migration-tools, org-model-map.
+**Skills**: edps-diagram-generatecollaboration, edps-hierarchy-management, edps-documentation-automation, edps-migration-tools, edps-org-model-map.
 
 ## Requirements Source
 

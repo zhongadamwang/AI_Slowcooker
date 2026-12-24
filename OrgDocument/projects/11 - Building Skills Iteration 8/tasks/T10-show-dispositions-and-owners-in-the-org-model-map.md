@@ -37,9 +37,9 @@ Show a planned control as a placeholder node, and draw business entities under t
 
 ## Deliverables
 
-- `.github/skills/org-model-map/scripts/build_map_data.py`
-- `.github/skills/org-model-map/references/map-data-format.md`
-- `.github/skills/org-model-map/assets/map-scene.js`
+- `.github/skills/edps-org-model-map/scripts/build_map_data.py`
+- `.github/skills/edps-org-model-map/references/map-data-format.md`
+- `.github/skills/edps-org-model-map/assets/map-scene.js`
 
 ## Dependencies
 

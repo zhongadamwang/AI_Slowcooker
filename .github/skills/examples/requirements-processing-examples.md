@@ -2,14 +2,14 @@
 
 Complete examples and prompt patterns for the core requirements processing pipeline.
 
-## 📋 requirements-ingest
+## 📋 edps-requirements-ingest
 
 Transform any format (PDF, Word, Markdown, emails) into structured, atomic requirements.
 
 ### Basic Usage
 
 ```markdown
-@workspace Use the requirements-ingest skill to process this requirements document:
+@workspace Use the edps-requirements-ingest skill to process this requirements document:
 
 # Mobile Banking App Requirements
 
@@ -29,7 +29,7 @@ Project ID: MBA-2024
 ### Advanced Usage with Multiple Documents
 
 ```markdown
-@workspace Use requirements-ingest skill to merge and process these multiple requirement sources:
+@workspace Use edps-requirements-ingest skill to merge and process these multiple requirement sources:
 
 Document 1: [Business Requirements Document]
 Document 2: [Technical Specifications] 
@@ -49,14 +49,14 @@ Project ID: MBA-2024
 
 ---
 
-## 🎯 goals-extract
+## 🎯 edps-goals-extract
 
 Extract business goals, success criteria, KPIs, and constraints from processed requirements.
 
 ### Basic Goal Extraction
 
 ```markdown
-@workspace Use the goals-extract skill to analyze the requirements from project MBA-2024:
+@workspace Use the edps-goals-extract skill to analyze the requirements from project MBA-2024:
 
 Focus on:
 - Primary business objectives
@@ -71,7 +71,7 @@ Input: projects/MBA-2024/artifacts/Analysis/requirements.json
 ### Context-Enhanced Extraction
 
 ```markdown
-@workspace Use goals-extract skill with this business context:
+@workspace Use edps-goals-extract skill with this business context:
 
 Business Context:
 - Company: Regional Bank serving 100K customers
@@ -94,14 +94,14 @@ Project ID: MBA-2024
 
 ---
 
-## 🔍 process-w5h
+## 🔍 edps-process-w5h
 
 Comprehensive WHO/What/When/Where/Why/How analysis of requirements.
 
 ### Standard W5H Analysis
 
 ```markdown
-@workspace Use the process-w5h skill to analyze requirements for comprehensive stakeholder and implementation understanding:
+@workspace Use the edps-process-w5h skill to analyze requirements for comprehensive stakeholder and implementation understanding:
 
 Input: projects/MBA-2024/artifacts/Analysis/requirements.json
 
@@ -119,7 +119,7 @@ Project ID: MBA-2024
 ### Stakeholder-Focused Analysis
 
 ```markdown
-@workspace Use process-w5h skill with emphasis on stakeholder analysis:
+@workspace Use edps-process-w5h skill with emphasis on stakeholder analysis:
 
 Stakeholder Context:
 - Primary Users: Bank customers (age 25-65)
@@ -148,9 +148,9 @@ Input: requirements.json for MBA-2024
 ```markdown
 @workspace Execute the complete requirements processing pipeline:
 
-Step 1: Use requirements-ingest skill to process attached requirements document
-Step 2: Use goals-extract skill on resulting requirements.json
-Step 3: Use process-w5h skill for comprehensive stakeholder analysis
+Step 1: Use edps-requirements-ingest skill to process attached requirements document
+Step 2: Use edps-goals-extract skill on resulting requirements.json
+Step 3: Use edps-process-w5h skill for comprehensive stakeholder analysis
 Step 4: Generate glossary of domain terms
 
 Project ID: MBA-2024
@@ -167,7 +167,7 @@ Provide summary of key findings from each step.
 
 Current State: Have requirements.json for MBA-2024 
 Next Steps:
-1. Re-run goals-extract with refined business context
+1. Re-run edps-goals-extract with refined business context
 2. Update w5h-analysis focusing on implementation timeline
 3. Identify any gaps or inconsistencies
 
@@ -211,16 +211,16 @@ Suggest improvements and missing elements.
 ### Common Issues and Fixes
 - **Vague requirements**: Ask for more atomic, testable statements
 - **Missing business context**: Provide stakeholder and business goal information
-- **Unclear scope**: Use process-scopemin skill to define MVP boundaries
+- **Unclear scope**: Use edps-process-scopemin skill to define MVP boundaries
 - **Inconsistent terminology**: Request glossary generation and term standardization
 
 ## Next Steps
 
 After completing requirements processing:
 
-1. **Domain Analysis**: Use `domain-extractconcepts` to identify key entities
-2. **Scope Definition**: Use `process-scopemin` for MVP planning
-3. **Change Management**: Set up `change-management` for requirement evolution
-4. **Project Planning**: Use `project-planning-tracking` for timeline creation
+1. **Domain Analysis**: Use `edps-domain-extractconcepts` to identify key entities
+2. **Scope Definition**: Use `edps-process-scopemin` for MVP planning
+3. **Change Management**: Set up `edps-change-management` for requirement evolution
+4. **Project Planning**: Use `edps-project-planning-tracking` for timeline creation
 
 See `domain-modeling-examples.md` for the next phase of the EDPS workflow.

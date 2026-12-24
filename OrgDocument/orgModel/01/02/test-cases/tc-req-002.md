@@ -7,7 +7,7 @@
 |---|---|
 | Category | Functional |
 | Process step | [2. Ingest the requirements](../process.md) |
-| Skill | requirements-ingest |
+| Skill | edps-requirements-ingest |
 | Status | Planned |
 | Origin | Written by PRJ-10 T04 |
 
@@ -18,4 +18,4 @@ A project with source documents in `artifacts/Source Materials/`.
 
 | # | Action | Expected result |
 |---|---|---|
-| 1 | Run `requirements-ingest`, then its gate. | `requirements.json/.md` agree; every entry has an R- id, source file, location, tags and confidence; the gate passes. |
+| 1 | Run `edps-requirements-ingest`, then its gate. | `requirements.json/.md` agree; every entry has an R- id, source file, location, tags and confidence; the gate passes. |

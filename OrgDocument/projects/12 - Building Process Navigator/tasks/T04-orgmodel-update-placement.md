@@ -1,4 +1,4 @@
-# T04: orgmodel-update puts new classes in their home
+# T04: edps-orgmodel-update puts new classes in their home
 
 **Task ID**: T04  
 **Phase**: Phase 0 - Entity Placement Fixes  
@@ -11,7 +11,7 @@
 
 ## Description
 
-`orgmodel-update` edits only the process root, so a new class enters at the top instead of in its home ([entity placement feedback](../artifacts/Source%20Materials/EDPS%20skills%20feedback%20entity%20placement.md), open point 2).
+`edps-orgmodel-update` edits only the process root, so a new class enters at the top instead of in its home ([entity placement feedback](../artifacts/Source%20Materials/EDPS%20skills%20feedback%20entity%20placement.md), open point 2).
 
 ## Objectives
 
@@ -35,4 +35,4 @@
 
 ## Result
 
-orgmodel-update 1.3.0: Class Placement section, a guard exception for targeted class placement in hierarchy-managed folders, a Home column in pending-orgmodel-updates.md, and HE-3 to HE-5 in its checks. Walkthrough on a copy of orgModel 01: a stage class in 05/02 and a master data class at the root both pass HE-3 to HE-5 in strict mode.
+edps-orgmodel-update 1.3.0: Class Placement section, a guard exception for targeted class placement in hierarchy-managed folders, a Home column in pending-orgmodel-updates.md, and HE-3 to HE-5 in its checks. Walkthrough on a copy of orgModel 01: a stage class in 05/02 and a master data class at the root both pass HE-3 to HE-5 in strict mode.

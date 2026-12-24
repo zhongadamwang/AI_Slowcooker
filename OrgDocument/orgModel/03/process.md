@@ -23,19 +23,19 @@ flowchart TD
 ### 1. Update the model documents
 Apply the project's accepted changes to the affected models.
 
-**Skill**: orgmodel-update. **Test cases**: [tc-maint-001](test-cases/tc-maint-001.md)
+**Skill**: edps-orgmodel-update. **Test cases**: [tc-maint-001](test-cases/tc-maint-001.md)
 
 ### 2. Refresh the metadata and index
 Rebuild each process's metadata and the tree's index from the folders.
 
-**Skill**: hierarchy-management (build_metadata.py). **Test cases**: [tc-maint-002](test-cases/tc-maint-002.md)
+**Skill**: edps-hierarchy-management (build_metadata.py). **Test cases**: [tc-maint-002](test-cases/tc-maint-002.md)
 
 ### 3. Build the map
 Build the single-file map page from the refreshed metadata, and fix any warnings it reports.
 
-**Skill**: org-model-map. **Test cases**: [tc-maint-003](test-cases/tc-maint-003.md)
+**Skill**: edps-org-model-map. **Test cases**: [tc-maint-003](test-cases/tc-maint-003.md)
 
 ### 4. Explore the map
 Open the page and check the changed models, entities and relationships.
 
-**Skill**: org-model-map (the page). **Test cases**: [tc-maint-004](test-cases/tc-maint-004.md)
+**Skill**: edps-org-model-map (the page). **Test cases**: [tc-maint-004](test-cases/tc-maint-004.md)

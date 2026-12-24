@@ -7,7 +7,7 @@
 |---|---|
 | Category | Functional |
 | Process step | [6. Find the minimum viable scope](../process.md) |
-| Skill | process-scopemin |
+| Skill | edps-process-scopemin |
 | Status | Planned |
 | Origin | Written by PRJ-10 T04 |
 
@@ -18,4 +18,4 @@ A project with requirements, goals and W5H analysis.
 
 | # | Action | Expected result |
 |---|---|---|
-| 1 | Run `process-scopemin`. | `scope-analysis.json/.md` group the requirements into features and name the MVP set with its reasons; deferred features are listed. |
+| 1 | Run `edps-process-scopemin`. | `scope-analysis.json/.md` group the requirements into features and name the MVP set with its reasons; deferred features are listed. |

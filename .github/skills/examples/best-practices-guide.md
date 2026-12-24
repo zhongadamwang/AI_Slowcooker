@@ -30,10 +30,10 @@ OrgDocument/projects/[NN] - [Project Name]/
 #### File Naming Conventions
 ```markdown
 # Skill outputs (auto-generated)
-requirements.json/md       # requirements-ingest output
-goals.json/md             # goals-extract output
-w5h-analysis.json/md      # process-w5h output
-domain-concepts.json/md   # domain-extractconcepts output
+requirements.json/md       # edps-requirements-ingest output
+goals.json/md             # edps-goals-extract output
+w5h-analysis.json/md      # edps-process-w5h output
+domain-concepts.json/md   # edps-domain-extractconcepts output
 
 # Change documents (manual naming)
 2024-02-17-SCOPE-CHG-001-add-mobile-features.md
@@ -83,9 +83,9 @@ Project ID: [PROJECT-ID]
 #### Skill Chaining Strategy
 ```markdown
 # Chain compatible skills in logical sequence
-requirements-ingest → goals-extract → process-w5h
-domain-extractconcepts → domain-alignentities → domain-proposenewconcepts  
-process-scopemin → project-planning-tracking → project-status-reporting
+edps-requirements-ingest → edps-goals-extract → edps-process-w5h
+edps-domain-extractconcepts → edps-domain-alignentities → edps-domain-proposenewconcepts  
+edps-process-scopemin → edps-project-planning-tracking → edps-project-status-reporting
 ```
 
 ---
@@ -145,7 +145,7 @@ Check for:
 **Solutions:**
 ```markdown
 # Enhanced requirements processing
-@workspace Use requirements-ingest skill with enhanced context:
+@workspace Use edps-requirements-ingest skill with enhanced context:
 
 Document structure guidance:
 - Functional requirements: "The system shall..."
@@ -183,7 +183,7 @@ Project ID: [PROJECT-ID]
 **Solutions:**
 ```markdown
 # Enhanced domain analysis
-@workspace Use domain-extractconcepts skill with industry expertise:
+@workspace Use edps-domain-extractconcepts skill with industry expertise:
 
 Industry Context: [Specific industry domain]
 Business Model: [How the business operates]
@@ -218,7 +218,7 @@ Enhanced extraction from: OrgDocument/projects/[NN] - [Project Name]/artifacts/A
 **Solutions:**
 ```markdown
 # Strict MVP scope definition
-@workspace Use process-scopemin skill with aggressive constraints:
+@workspace Use edps-process-scopemin skill with aggressive constraints:
 
 Hard Constraints (Non-negotiable):
 - Timeline: [Hard deadline]
@@ -260,7 +260,7 @@ Input: OrgDocument/projects/[NN] - [Project Name]/artifacts/Analysis/requirement
 **Solutions:**
 ```markdown
 # Structured change management
-@workspace Use change-management skill with governance framework:
+@workspace Use edps-change-management skill with governance framework:
 
 Change Request Details:
 - Type: [SCOPE/PROC/TECH]-CHG
@@ -307,7 +307,7 @@ Project ID: [PROJECT-ID]
 **Solutions:**
 ```markdown
 # Audience-specific status reporting  
-@workspace Use project-status-reporting skill with audience customization:
+@workspace Use edps-project-status-reporting skill with audience customization:
 
 Report Configuration:
 - Audience: [Specific stakeholder group]
@@ -387,13 +387,13 @@ Document Structure:
 Template: [Financial Services Mobile App / E-commerce Platform / Healthcare Portal]
 
 Auto-execute skill sequence:
-1. project-document-management → Initialize structure
-2. requirements-ingest → Process requirements  
-3. goals-extract → Business objectives
-4. process-w5h → Stakeholder analysis
-5. domain-extractconcepts → Domain modeling
-6. process-scopemin → MVP definition
-7. project-planning-tracking → Delivery planning
+1. edps-project-document-management → Initialize structure
+2. edps-requirements-ingest → Process requirements  
+3. edps-goals-extract → Business objectives
+4. edps-process-w5h → Stakeholder analysis
+5. edps-domain-extractconcepts → Domain modeling
+6. edps-process-scopemin → MVP definition
+7. edps-project-planning-tracking → Delivery planning
 
 Context Template:
 - Industry: [Auto-fill based on project type]
@@ -408,13 +408,13 @@ Input: [Requirements document]
 ```markdown
 # Build from basic to comprehensive analysis
 Phase 1: Foundation (15 minutes)
-- requirements-ingest + goals-extract + process-scopemin
+- edps-requirements-ingest + edps-goals-extract + edps-process-scopemin
 
 Phase 2: Analysis (20 minutes)  
-- process-w5h + domain-extractconcepts + domain-alignentities
+- edps-process-w5h + edps-domain-extractconcepts + edps-domain-alignentities
 
 Phase 3: Planning (15 minutes)
-- project-planning-tracking + change-management + project-status-reporting
+- edps-project-planning-tracking + edps-change-management + edps-project-status-reporting
 
 Each phase validates previous work and builds incrementally.
 ```
@@ -548,17 +548,17 @@ Generate enterprise skill orchestration plan.
 
 Exercise 1: Basic Requirements Processing (30 minutes)
 - Take simple requirement document
-- Execute: requirements-ingest → goals-extract → process-w5h
+- Execute: edps-requirements-ingest → edps-goals-extract → edps-process-w5h
 - Focus on understanding skill output structure
 
 Exercise 2: Complete Domain Analysis (45 minutes)  
 - Use Exercise 1 outputs
-- Execute: domain-extractconcepts → domain-alignentities → diagram-generatecollaboration
+- Execute: edps-domain-extractconcepts → edps-domain-alignentities → edps-diagram-generatecollaboration
 - Practice domain modeling concepts
 
 Exercise 3: Project Planning Integration (60 minutes)
 - Use previous exercises
-- Execute: process-scopemin → project-planning-tracking 
+- Execute: edps-process-scopemin → edps-project-planning-tracking 
 - Practice connecting analysis to planning
 
 Exercise 4: Full Project Simulation (90 minutes)

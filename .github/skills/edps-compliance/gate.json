@@ -36,7 +36,7 @@
       "file": "artifacts/Testing/edps-compliance-report.json",
       "json_path": "$.summary.overall_status",
       "must_contain_pattern": "^(COMPLIANT|MOSTLY_COMPLIANT)$",
-      "remediation": "Resolve violations; a BLOCKED status means hierarchy-validation must pass first"
+      "remediation": "Resolve violations; a BLOCKED status means edps-hierarchy-validation must pass first"
     },
     {
       "id": "rule_results_recorded",

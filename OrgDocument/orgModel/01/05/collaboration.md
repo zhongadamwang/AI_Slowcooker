@@ -11,7 +11,7 @@
 ## Participants
 
 - **Developer** (actor): Runs the iteration project and asks for this work through Design and Visualization.
-- **Design and Visualization** (actor): The parent skill group in [01](../collaboration.md). It passes the Developer's requests to the AI Assistant and the results back (hierarchy-validation HV-2; PRJ-10 DD-008).
+- **Design and Visualization** (actor): The parent skill group in [01](../collaboration.md). It passes the Developer's requests to the AI Assistant and the results back (edps-hierarchy-validation HV-2; PRJ-10 DD-008).
 - **Project Owner** (actor): Reviews the prototype through the Developer.
 - **AI Assistant** (boundary): The role that runs the skills for the Developer (DD-003).
 - **Process Modeling and Hierarchy** (control): Draws diagrams, decomposes and documents models, builds the map.

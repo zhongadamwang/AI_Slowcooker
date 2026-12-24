@@ -27,7 +27,7 @@
 
 Keeps the organization's models in step with its projects: records each change and traces its impact through the model hierarchy, plans how new processes and concepts fit the existing models, and applies the accepted changes to the org model. It is the only stage that writes to `OrgDocument/orgModel`.
 
-**Skills**: change-management, change-impact-analysis, process-merge, process-findtopandupdate, model-integration, orgmodel-update.
+**Skills**: edps-change-management, edps-change-impact-analysis, edps-process-merge, edps-process-findtopandupdate, edps-model-integration, edps-orgmodel-update.
 
 ## Requirements Source
 
@@ -39,7 +39,7 @@ In scope: from a described change or a project's analysis to updated model docum
 
 ## Business Context
 
-Changes arrive during a project (scope, requirements, feedback from prototypes) and at its end (new processes and concepts). Planning skills never edit the org model; `orgmodel-update` applies only what the Project Owner has accepted. Incremental requirements from [02](../02/main.md) enter here as change records.
+Changes arrive during a project (scope, requirements, feedback from prototypes) and at its end (new processes and concepts). Planning skills never edit the org model; `edps-orgmodel-update` applies only what the Project Owner has accepted. Incremental requirements from [02](../02/main.md) enter here as change records.
 
 ## Key Stakeholders
 

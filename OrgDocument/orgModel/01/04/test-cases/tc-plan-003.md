@@ -7,7 +7,7 @@
 |---|---|
 | Category | Functional |
 | Process step | [3. Build the schedule](../process.md) |
-| Skill | plan-buildschedule |
+| Skill | edps-plan-buildschedule |
 | Status | Planned |
 | Origin | Written by PRJ-10 T04 |
 
@@ -18,4 +18,4 @@ A task breakdown and effort estimates, with or without a start date.
 
 | # | Action | Expected result |
 |---|---|---|
-| 1 | Run `plan-buildschedule`, then its gate. | `project-schedule.json/.md`, `critical-path-analysis.md` and `milestone-plan.md`; with no start date the calendar is marked uncommitted. |
+| 1 | Run `edps-plan-buildschedule`, then its gate. | `project-schedule.json/.md`, `critical-path-analysis.md` and `milestone-plan.md`; with no start date the calendar is marked uncommitted. |

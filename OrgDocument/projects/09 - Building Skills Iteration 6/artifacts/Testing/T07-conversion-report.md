@@ -106,7 +106,7 @@
 - `OrgDocument/projects/03 - Building Skills Iteration 2/tasks/T15-orgmodel-enhancement.md`: ../../../orgModel/01%20-%20Skill%20Development%20Process/process.md → ../../../orgModel/01/process.md
 - `OrgDocument/projects/03 - Building Skills Iteration 2/tasks/T15-orgmodel-enhancement.md`: ../../../orgModel/01%20-%20Skill%20Development%20Process/main.md → ../../../orgModel/01/main.md
 - `OrgDocument/projects/03 - Building Skills Iteration 2/tasks/T12-documentation-automation.md`: ../../../orgModel/01%20-%20Skill%20Development%20Process/main.md → ../../../orgModel/01/main.md
-- `.github/skills/ui-generatemodel/SKILL.md`: ../../../OrgDocument/orgModel/02%20-%20UI%20Prototype%20Skill%20Development%20Process/domain-model.md → ../../../OrgDocument/orgModel/02/domain-model.md
+- `.github/skills/edps-ui-generatemodel/SKILL.md`: ../../../OrgDocument/orgModel/02%20-%20UI%20Prototype%20Skill%20Development%20Process/domain-model.md → ../../../OrgDocument/orgModel/02/domain-model.md
 
 ### Rebuilt
 

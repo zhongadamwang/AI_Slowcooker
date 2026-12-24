@@ -11,15 +11,15 @@
 ## Participants
 
 - **Developer** (actor): Runs the iteration project and asks for this work through Requirements Processing.
-- **Requirements Processing** (actor): The parent skill group in [01](../collaboration.md). It passes the Developer's requests to the AI Assistant and the results back (hierarchy-validation HV-2; PRJ-10 DD-008).
+- **Requirements Processing** (actor): The parent skill group in [01](../collaboration.md). It passes the Developer's requests to the AI Assistant and the results back (edps-hierarchy-validation HV-2; PRJ-10 DD-008).
 - **Requirement Source** (actor): A stakeholder or document that supplies requirements, through the Developer.
 - **AI Assistant** (boundary): The role that runs the skills for the Developer (DD-003).
-- **Requirements Sanitize** (control): `requirements-sanitize`.
-- **Requirements Ingest** (control): `requirements-ingest`.
-- **Requirements Merge** (control): `requirements-merge`.
-- **Goals Extraction** (control): `goals-extract`.
-- **W5H Analysis Step** (control): `process-w5h`.
-- **Scope Minimization** (control): `process-scopemin`.
+- **Requirements Sanitize** (control): `edps-requirements-sanitize`.
+- **Requirements Ingest** (control): `edps-requirements-ingest`.
+- **Requirements Merge** (control): `edps-requirements-merge`.
+- **Goals Extraction** (control): `edps-goals-extract`.
+- **W5H Analysis Step** (control): `edps-process-w5h`.
+- **Scope Minimization** (control): `edps-process-scopemin`.
 - **Source Material** (entity): The original documents in `artifacts/Source Materials/`.
 - **Sanitized Requirements** (entity): `sanitized-requirements.md` and its report.
 - **Requirements Set** (entity): `requirements.json/.md` and `goals.json/.md`.

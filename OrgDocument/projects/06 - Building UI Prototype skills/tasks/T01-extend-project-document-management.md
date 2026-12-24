@@ -33,7 +33,7 @@ This is a small, explicit cross-skill change — not something this project can 
 
 ## Acceptance Criteria
 
-- [x] `.github/skills/project-document-management/SKILL.md` updated with the new artifact category
+- [x] `.github/skills/edps-project-document-management/SKILL.md` updated with the new artifact category
 - [x] New projects initialized via `project-document-management` get an `artifacts/UI Prototype/main.md` folder when the UI Prototyping skill set is in use
 - [x] Existing projects without this category are unaffected (additive change only)
 
@@ -53,12 +53,12 @@ This is a small, explicit cross-skill change — not something this project can 
 
 ### Changes Made
 
-- **`.github/skills/project-document-management/SKILL.md`** (v2.2.0 → v2.3.0):
+- **`.github/skills/edps-project-document-management/SKILL.md`** (v2.2.0 → v2.3.0):
   - `standard` archetype folder tree now shows `UI Prototype/` as an opt-in category, explicitly commented as conditional ("Only when the project uses UI prototyping skills")
   - Step 2 (Create Project Folder Tree) updated with the same conditional annotation, consistent with how `Documentation/` is already annotated as archetype-conditional
   - New **Integration Points** subsection: "UI Prototyping skill set (`screen-generateinventory` and related skills, planned — Project 06)" documenting the folder dependency, ordering rule (this skill creates the folder → UI Prototyping skills fill it), and an explicit note that this category is opt-in by actual skill usage, not tied to archetype the way `Documentation/` is
 
-- **`.github/skills/project-document-management/gate.json`**:
+- **`.github/skills/edps-project-document-management/gate.json`**:
   - New soft check `ui_prototype_category_consistent` — does not require the folder for every project (only flags if UI Prototyping outputs exist without the folder); kept soft and non-blocking since this is an opt-in category, not a universal requirement
 
 ### Key Decisions

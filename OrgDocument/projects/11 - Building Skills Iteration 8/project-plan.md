@@ -28,7 +28,7 @@ Add dispositions and ownership to the metadata schema and build_metadata.py, wit
 
 **Tasks**: T01, T02, T03  
 **Expected effort**: 5.93 person-days  
-**Deliverables**: `.github/skills/hierarchy-management/references/build-refresh.md`; `.github/skills/hierarchy-management/references/hierarchy-metadata-schema.md`; `.github/skills/hierarchy-management/scripts/build_metadata.py`; `.github/skills/hierarchy-management/scripts/metadata_schema.py`; `.github/skills/hierarchy-management/scripts/test_build_metadata.py`; `.github/skills/hierarchy-management/scripts/test_metadata_schema.py`
+**Deliverables**: `.github/skills/edps-hierarchy-management/references/build-refresh.md`; `.github/skills/edps-hierarchy-management/references/hierarchy-metadata-schema.md`; `.github/skills/edps-hierarchy-management/scripts/build_metadata.py`; `.github/skills/edps-hierarchy-management/scripts/metadata_schema.py`; `.github/skills/edps-hierarchy-management/scripts/test_build_metadata.py`; `.github/skills/edps-hierarchy-management/scripts/test_metadata_schema.py`
 
 ### Phase 2: Skill Instructions
 
@@ -36,7 +36,7 @@ Change what hierarchy-management, documentation-automation, orgmodel-update and 
 
 **Tasks**: T04, T05, T06  
 **Expected effort**: 3.63 person-days  
-**Deliverables**: `.github/skills/diagram-generatecollaboration/references/stereotype-classification.md`; `.github/skills/documentation-automation/SKILL.md`; `.github/skills/hierarchy-management/SKILL.md`; `.github/skills/hierarchy-management/references/decomposition-patterns.md`; `.github/skills/hierarchy-management/references/navigation.md`; `.github/skills/hierarchy-management/references/scale-management.md`; `.github/skills/orgmodel-update/SKILL.md`
+**Deliverables**: `.github/skills/edps-diagram-generatecollaboration/references/stereotype-classification.md`; `.github/skills/edps-documentation-automation/SKILL.md`; `.github/skills/edps-hierarchy-management/SKILL.md`; `.github/skills/edps-hierarchy-management/references/decomposition-patterns.md`; `.github/skills/edps-hierarchy-management/references/navigation.md`; `.github/skills/edps-hierarchy-management/references/scale-management.md`; `.github/skills/edps-orgmodel-update/SKILL.md`
 
 ### Phase 3: Checks, Gates and Consumers
 
@@ -44,7 +44,7 @@ Add the HC and HE rules, the compliance changes, the S10 gate, the navigator, th
 
 **Tasks**: T07, T08, T09, T10  
 **Expected effort**: 8.26 person-days  
-**Deliverables**: `.github/skills/edps-compliance/SKILL.md`; `.github/skills/edps-skill-navigator/SKILL.md`; `.github/skills/edps-workflow-orchestrator/scripts/run_gate.py`; `.github/skills/hierarchy-management/gate.json`; `.github/skills/hierarchy-validation/SKILL.md`; `.github/skills/hierarchy-validation/scripts/check_decomposition_coverage.py`; `.github/skills/hierarchy-validation/scripts/test_check_decomposition_coverage.py`; `.github/skills/integration-testing/scripts/run_suite.py`; `.github/skills/org-model-map/assets/map-scene.js`; `.github/skills/org-model-map/references/map-data-format.md`; `.github/skills/org-model-map/scripts/build_map_data.py`
+**Deliverables**: `.github/skills/edps-compliance/SKILL.md`; `.github/skills/edps-skill-navigator/SKILL.md`; `.github/skills/edps-workflow-orchestrator/scripts/run_gate.py`; `.github/skills/edps-hierarchy-management/gate.json`; `.github/skills/edps-hierarchy-validation/SKILL.md`; `.github/skills/edps-hierarchy-validation/scripts/check_decomposition_coverage.py`; `.github/skills/edps-hierarchy-validation/scripts/test_check_decomposition_coverage.py`; `.github/skills/edps-integration-testing/scripts/run_suite.py`; `.github/skills/edps-org-model-map/assets/map-scene.js`; `.github/skills/edps-org-model-map/references/map-data-format.md`; `.github/skills/edps-org-model-map/scripts/build_map_data.py`
 
 ### Phase 4: Acceptance Before Remediation
 

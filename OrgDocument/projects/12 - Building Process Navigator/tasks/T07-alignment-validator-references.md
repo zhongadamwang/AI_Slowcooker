@@ -1,4 +1,4 @@
-# T07: model-validatealignment resolves master data and other homes
+# T07: edps-model-validatealignment resolves master data and other homes
 
 **Task ID**: T07  
 **Phase**: Phase 0 - Entity Placement Fixes  
@@ -34,4 +34,4 @@ A UI model entry resolves its domain entities only in its own boundary, so a scr
 
 ## Result
 
-References resolve in the own domain model, as organization master data of the process, or qualified as `<model folder>:<Class>` (`root` for the root), per decision D3. Contract 1.2.0 section 1.1, model-validatealignment 1.1.0; 3 new loader tests.
+References resolve in the own domain model, as organization master data of the process, or qualified as `<model folder>:<Class>` (`root` for the root), per decision D3. Contract 1.2.0 section 1.1, edps-model-validatealignment 1.1.0; 3 new loader tests.

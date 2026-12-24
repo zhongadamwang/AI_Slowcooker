@@ -58,8 +58,8 @@ CHECK_TYPES = {
     "hierarchy_rules": ({"base_path", "rules"}, set()),
 }
 PATH_KEYS = ("file", "artifacts", "pattern", "base_path")
-# hierarchy_rules runs hierarchy-validation's rule scripts in-process (read-only).
-VALIDATION_SCRIPTS = Path(__file__).resolve().parents[2] / "hierarchy-validation" / "scripts"
+# hierarchy_rules runs edps-hierarchy-validation's rule scripts in-process (read-only).
+VALIDATION_SCRIPTS = Path(__file__).resolve().parents[2] / "edps-hierarchy-validation" / "scripts"
 HIERARCHY_RULES = ("HC-1", "HC-2", "HE-1", "HE-2", "HE-3", "HE-4", "HE-5", "HT-1")  # check_decomposition_coverage.py
 
 
@@ -308,12 +308,12 @@ def check_stakeholder_confirmation(check, ctx):
 def _coverage_check():
     if str(VALIDATION_SCRIPTS) not in sys.path:
         sys.path.insert(0, str(VALIDATION_SCRIPTS))
-    from check_decomposition_coverage import check  # noqa: E402  (hierarchy-validation)
+    from check_decomposition_coverage import check  # noqa: E402  (edps-hierarchy-validation)
     return check
 
 
 def check_hierarchy_rules(check, ctx):
-    """Pass when hierarchy-validation reports no ERROR or WARNING for the listed rules in each folder.
+    """Pass when edps-hierarchy-validation reports no ERROR or WARNING for the listed rules in each folder.
 
     HC-1 is evaluated in strict mode; an archetype whose gate entry is soft reports the failure as a warning."""
     folders = [p for p in resolve(check["base_path"], ctx) if p.is_dir()]

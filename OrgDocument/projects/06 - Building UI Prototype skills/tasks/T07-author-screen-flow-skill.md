@@ -50,7 +50,7 @@ Implements R-603 (Interaction Flow Modeling) — gives the screen set a connecti
 
 ### Changes Made
 
-- **`.github/skills/screen-generateflow/SKILL.md`** (new, v1.0.0, skill_id S36): the pipeline's consistency-anchoring skill — its entire design centers on "the mockup is ground truth," not the diagram. Key design points:
+- **`.github/skills/edps-screen-generateflow/SKILL.md`** (new, v1.0.0, skill_id S36): the pipeline's consistency-anchoring skill — its entire design centers on "the mockup is ground truth," not the diagram. Key design points:
   - **Edges extracted only from real `<a href>` links in generated mockups**, never from the screen inventory's purposes or the original requirements' implied flow — this is the literal mechanism satisfying FR-07.1, not just a stated intention
   - **`flowchart LR` chosen over `sequenceDiagram`**, a deliberate divergence from `diagram-generatecollaboration`'s primary style — justified because screen-to-screen navigation isn't a time-ordered message exchange between system components (actors/boundaries/controls/entities), it's a node-and-edge navigation graph, which flowchart models more naturally. Reuses `diagram-generatecollaboration`'s general Mermaid styling conventions while choosing the appropriate diagram *type* for this skill's actual content, rather than forcing sequence-diagram syntax onto content it doesn't fit.
   - **Output is consolidated at the project level** (`interaction-flows.md`), explicitly *not* per-screen — correctly distinguishing this from `layout-spec.md`/`mockup.html` (genuinely per-screen entities) since a flow inherently spans multiple screens
@@ -58,7 +58,7 @@ Implements R-603 (Interaction Flow Modeling) — gives the screen set a connecti
   - **Step 5 explicitly handles divergence resolution**: if the mockup and an assumed/planned edge disagree, the mockup wins (fix the diagram) unless the mockup itself has a bug (fix the mockup) — either way, never publish a known-divergent diagram
   - Explicitly previews the **Phase 2 relationship to R-603a**: automating this skill's manual verification is exactly what R-603a should do, not a redesign from scratch — pointing future Phase 2 work at reusing this skill's own verification logic
 
-- **`.github/skills/screen-generateflow/gate.json`** (new, skill_id S36, confirmed unique): 5 checks — 3 hard (`interaction_flows_exists`, `mermaid_diagram_present` checking for `flowchart` syntax specifically, `verification_log_present` enforcing TR-07.1's non-skippable step at the gate level too), 2 soft (`no_sequence_diagram_misuse`, `id_format_valid`)
+- **`.github/skills/edps-screen-generateflow/gate.json`** (new, skill_id S36, confirmed unique): 5 checks — 3 hard (`interaction_flows_exists`, `mermaid_diagram_present` checking for `flowchart` syntax specifically, `verification_log_present` enforcing TR-07.1's non-skippable step at the gate level too), 2 soft (`no_sequence_diagram_misuse`, `id_format_valid`)
 
 - **`.github/skills/README.md`**: S11 section extended with `screen-generateflow`'s row
 - **`.github/skills/INDEX.md`**: skill count 35→36, version 2.4.0→2.5.0, new changelog entry explaining the flowchart-vs-sequenceDiagram choice and the manual-verification-now/automated-later (R-603a) relationship

@@ -36,8 +36,8 @@ Define orgmodel-update §4 "Validate entity references" as the entity-resolution
 
 ## Deliverables
 
-- `.github/skills/orgmodel-update/SKILL.md`
-- `.github/skills/diagram-generatecollaboration/references/stereotype-classification.md`
+- `.github/skills/edps-orgmodel-update/SKILL.md`
+- `.github/skills/edps-diagram-generatecollaboration/references/stereotype-classification.md`
 
 ## Dependencies
 

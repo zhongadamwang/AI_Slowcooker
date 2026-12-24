@@ -11,11 +11,11 @@
 ## Participants
 
 - **Developer** (actor): Runs the iteration project and asks for this work through Domain Analysis.
-- **Domain Analysis** (actor): The parent skill group in [01](../collaboration.md). It passes the Developer's requests to the AI Assistant and the results back (hierarchy-validation HV-2; PRJ-10 DD-008).
+- **Domain Analysis** (actor): The parent skill group in [01](../collaboration.md). It passes the Developer's requests to the AI Assistant and the results back (edps-hierarchy-validation HV-2; PRJ-10 DD-008).
 - **AI Assistant** (boundary): The role that runs the skills for the Developer (DD-003).
-- **Concept Extraction** (control): `domain-extractconcepts`.
-- **Entity Alignment** (control): `domain-alignentities`.
-- **Concept Proposal** (control): `domain-proposenewconcepts`.
+- **Concept Extraction** (control): `edps-domain-extractconcepts`.
+- **Entity Alignment** (control): `edps-domain-alignentities`.
+- **Concept Proposal** (control): `edps-domain-proposenewconcepts`.
 - **Requirements Set** (entity): The project's requirements and goals.
 - **Org Model** (entity): The organization's models, read for comparison.
 - **Domain Concepts** (entity): `domain-concepts.json/.md`.

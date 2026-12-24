@@ -1,7 +1,7 @@
-diff --git a/.github/skills/documentation-automation/SKILL.md b/.github/skills/documentation-automation/SKILL.md
+diff --git a/.github/skills/edps-documentation-automation/SKILL.md b/.github/skills/edps-documentation-automation/SKILL.md
 index 3eaf00b..3bd8b99 100644
---- a/.github/skills/documentation-automation/SKILL.md
-+++ b/.github/skills/documentation-automation/SKILL.md
+--- a/.github/skills/edps-documentation-automation/SKILL.md
++++ b/.github/skills/edps-documentation-automation/SKILL.md
 @@ -239,6 +239,8 @@ If `collaboration.md` already exists, validate and annotate:
  
  ### 6. Generate `domain-model.md`
@@ -57,7 +57,7 @@ index 7a90ea2..be7a7f4 100644
  
 -### Step 4b — Import Group D Rules (HC-1, HC-2, HE-1 to HE-3)
 +### Step 4b — Import Group D Rules (HC-1, HC-2, HE-1 to HE-5)
- - Run `python3 .github/skills/hierarchy-validation/scripts/check_decomposition_coverage.py --json [--relaxed] [process-folder ...]`, passing `--relaxed` when this run is in relaxed mode, so HC-1 is an ERROR in strict mode and a WARNING in relaxed mode.
+ - Run `python3 .github/skills/edps-hierarchy-validation/scripts/check_decomposition_coverage.py --json [--relaxed] [process-folder ...]`, passing `--relaxed` when this run is in relaxed mode, so HC-1 is an ERROR in strict mode and a WARNING in relaxed mode.
  - Map each rule in `rules` to a rule result: `group` `"D"`; `status` `PASS` or `FAIL` from the script; `severity` from the findings (HC-1 by mode); `violations` from `findings` (location, message, and the rule's fix from `hierarchy-validation`'s Remediation Reference). INFO findings (pending allocation, skipped pointer models) are listed under the rule but never make it fail.
  - Every Group D rule counts in `total_checks` (one check per rule per scope, like the other groups), so missing work lowers the score.
 @@ -218,7 +222,7 @@ severity_counts:
@@ -139,11 +139,11 @@ index 18fade5..642cbc7 100644
  
  
  class ScopeMissing(Exception):
-diff --git a/.github/skills/hierarchy-management/SKILL.md b/.github/skills/hierarchy-management/SKILL.md
+diff --git a/.github/skills/edps-hierarchy-management/SKILL.md b/.github/skills/edps-hierarchy-management/SKILL.md
 index 344dc22..cb3beeb 100644
---- a/.github/skills/hierarchy-management/SKILL.md
-+++ b/.github/skills/hierarchy-management/SKILL.md
-@@ -305,6 +305,7 @@ python3 .github/skills/hierarchy-management/scripts/backfill.py --apply backfill
+--- a/.github/skills/edps-hierarchy-management/SKILL.md
++++ b/.github/skills/edps-hierarchy-management/SKILL.md
+@@ -305,6 +305,7 @@ python3 .github/skills/edps-hierarchy-management/scripts/backfill.py --apply backfill
  - [scripts/build_metadata.py](scripts/build_metadata.py) — builds or refreshes `hierarchy-metadata.json` from a process folder (tests: `scripts/test_build_metadata.py`)
  - [scripts/metadata_schema.py](scripts/metadata_schema.py) — validates a root `hierarchy-metadata.json` against schema 1.2/1.3/1.4 (tests: `scripts/test_metadata_schema.py`)
  - [scripts/backfill.py](scripts/backfill.py) — backfill preview and apply for dispositions and domain classes (tests: `scripts/test_backfill.py`)
@@ -151,11 +151,11 @@ index 344dc22..cb3beeb 100644
  - **[Decomposition Patterns](references/decomposition-patterns.md)** — Participant inference heuristics, multi-boundary patterns, and worked examples at each hierarchy level
  - [references/stub-files.md](references/stub-files.md) — the four stub file templates
  - [references/navigation.md](references/navigation.md) — breadcrumbs, link maintenance, hierarchy index, tree visualization
-diff --git a/.github/skills/hierarchy-management/references/entity-placement.md b/.github/skills/hierarchy-management/references/entity-placement.md
+diff --git a/.github/skills/edps-hierarchy-management/references/entity-placement.md b/.github/skills/edps-hierarchy-management/references/entity-placement.md
 new file mode 100644
 index 0000000..365f0b3
 --- /dev/null
-+++ b/.github/skills/hierarchy-management/references/entity-placement.md
++++ b/.github/skills/edps-hierarchy-management/references/entity-placement.md
 @@ -0,0 +1,61 @@
 +# Entity Placement: the Self-Contained Rule
 +
@@ -213,15 +213,15 @@ index 0000000..365f0b3
 +## Checking
 +
 +```bash
-+python3 .github/skills/hierarchy-validation/scripts/check_decomposition_coverage.py --relaxed [process-folder]
-+python3 .github/skills/hierarchy-validation/scripts/check_decomposition_coverage.py --homes [process-folder]
++python3 .github/skills/edps-hierarchy-validation/scripts/check_decomposition_coverage.py --relaxed [process-folder]
++python3 .github/skills/edps-hierarchy-validation/scripts/check_decomposition_coverage.py --homes [process-folder]
 +```
 +
 +`--homes` lists every class under its home. A `*` marks a home that is only suggested, because the class is defined more than once or sits above its home. Suggestions come from owners and from the messages in the collaboration diagrams, so a missing or wrong message gives a wrong suggestion: the model's owner decides.
-diff --git a/.github/skills/hierarchy-validation/SKILL.md b/.github/skills/hierarchy-validation/SKILL.md
+diff --git a/.github/skills/edps-hierarchy-validation/SKILL.md b/.github/skills/edps-hierarchy-validation/SKILL.md
 index d4d0893..94669a8 100644
---- a/.github/skills/hierarchy-validation/SKILL.md
-+++ b/.github/skills/hierarchy-validation/SKILL.md
+--- a/.github/skills/edps-hierarchy-validation/SKILL.md
++++ b/.github/skills/edps-hierarchy-validation/SKILL.md
 @@ -1,6 +1,6 @@
  ---
  name: hierarchy-validation
@@ -251,7 +251,7 @@ index d4d0893..94669a8 100644
 @@ -189,9 +191,10 @@ For each parent `collaboration.md` that has one or more child sub-folders:
  ### Step 4b — Apply Groups HC and HE (per process folder)
  
- - Run `python3 .github/skills/hierarchy-validation/scripts/check_decomposition_coverage.py [--relaxed] [process-folder ...]` (add `--json` for machine-readable output). It reads the tree with `hierarchy-management`'s build/refresh parser (diagrams, `domain-model.md` files and the existing `hierarchy-metadata.json`), so the result is current even when the metadata has not been refreshed.
+ - Run `python3 .github/skills/edps-hierarchy-validation/scripts/check_decomposition_coverage.py [--relaxed] [process-folder ...]` (add `--json` for machine-readable output). It reads the tree with `hierarchy-management`'s build/refresh parser (diagrams, `domain-model.md` files and the existing `hierarchy-metadata.json`), so the result is current even when the metadata has not been refreshed.
 -- It prints PASS or FAIL for each of HC-1, HC-2, HE-1, HE-2 and HE-3 with the counts, then each finding with its location (`01/02/collaboration.md: OrderService`, `01/domain-model.md: Order`). INFO findings never fail a rule. The exit status is 1 when any ERROR is found.
 -- **FAIL** HC-1 (ERROR, or WARNING with `--relaxed`), HE-1 and HE-3 for each reported finding; **WARN** for HC-2 and HE-2.
 -- No auto-fix: a disposition, an owner and an exclusion are decisions for the model's owner. `hierarchy-management`'s backfill preview proposes dispositions for review.
@@ -284,10 +284,10 @@ index d4d0893..94669a8 100644
  | HN-1 | Convert the tree with `migration-tools` (old-form names), or rename the folder to its two-digit number and update all references |
  | HN-2 | Create the missing `collaboration.md` or `main.md` using `hierarchy-management` templates |
  | HN-3 | Renumber sub-folders to eliminate ordinal conflicts (assign unique two-digit prefixes in order) and update all references |
-diff --git a/.github/skills/hierarchy-validation/scripts/check_decomposition_coverage.py b/.github/skills/hierarchy-validation/scripts/check_decomposition_coverage.py
+diff --git a/.github/skills/edps-hierarchy-validation/scripts/check_decomposition_coverage.py b/.github/skills/edps-hierarchy-validation/scripts/check_decomposition_coverage.py
 index d5be639..790ae89 100644
---- a/.github/skills/hierarchy-validation/scripts/check_decomposition_coverage.py
-+++ b/.github/skills/hierarchy-validation/scripts/check_decomposition_coverage.py
+--- a/.github/skills/edps-hierarchy-validation/scripts/check_decomposition_coverage.py
++++ b/.github/skills/edps-hierarchy-validation/scripts/check_decomposition_coverage.py
 @@ -9,15 +9,24 @@
    HE-2 Entity Ownership              every business class has an owner that is a control or
                                       entity participant of the same model (WARNING); a model whose
@@ -620,10 +620,10 @@ index d5be639..790ae89 100644
      report, failed = {}, False
      for folder in args.folders:
          findings = check(folder, relaxed=args.relaxed)
-diff --git a/.github/skills/hierarchy-validation/scripts/test_check_decomposition_coverage.py b/.github/skills/hierarchy-validation/scripts/test_check_decomposition_coverage.py
+diff --git a/.github/skills/edps-hierarchy-validation/scripts/test_check_decomposition_coverage.py b/.github/skills/edps-hierarchy-validation/scripts/test_check_decomposition_coverage.py
 index 3d169d6..62c9cf5 100644
---- a/.github/skills/hierarchy-validation/scripts/test_check_decomposition_coverage.py
-+++ b/.github/skills/hierarchy-validation/scripts/test_check_decomposition_coverage.py
+--- a/.github/skills/edps-hierarchy-validation/scripts/test_check_decomposition_coverage.py
++++ b/.github/skills/edps-hierarchy-validation/scripts/test_check_decomposition_coverage.py
 @@ -10,7 +10,7 @@ from pathlib import Path
  from check_decomposition_coverage import check, main, summary
  
@@ -870,10 +870,10 @@ index 3d169d6..62c9cf5 100644
  
      def test_json_output(self):
          self.set_child("")
-diff --git a/.github/skills/orgmodel-update/SKILL.md b/.github/skills/orgmodel-update/SKILL.md
+diff --git a/.github/skills/edps-orgmodel-update/SKILL.md b/.github/skills/edps-orgmodel-update/SKILL.md
 index 787cb15..2ae6931 100644
---- a/.github/skills/orgmodel-update/SKILL.md
-+++ b/.github/skills/orgmodel-update/SKILL.md
+--- a/.github/skills/edps-orgmodel-update/SKILL.md
++++ b/.github/skills/edps-orgmodel-update/SKILL.md
 @@ -172,6 +172,8 @@ When updating `domain-model.md`, this skill now integrates with diagram generati
  5. **Sync diagram with textual descriptions** to ensure consistency
  
@@ -884,7 +884,7 @@ index 787cb15..2ae6931 100644
  <!-- Identifier: D-[NN] -->
  
 @@ -250,7 +252,7 @@ The checks are `hierarchy-validation`'s HE-1 (Entity Participant Resolves) and H
- 1. After writing, for each orgModel process folder whose `collaboration.md` or `domain-model.md` this run changed, refresh the metadata (`python3 .github/skills/hierarchy-management/scripts/build_metadata.py [process-folder]`), then run `python3 .github/skills/hierarchy-validation/scripts/check_decomposition_coverage.py --json --relaxed [process-folder]`.
+ 1. After writing, for each orgModel process folder whose `collaboration.md` or `domain-model.md` this run changed, refresh the metadata (`python3 .github/skills/edps-hierarchy-management/scripts/build_metadata.py [process-folder]`), then run `python3 .github/skills/edps-hierarchy-validation/scripts/check_decomposition_coverage.py --json --relaxed [process-folder]`.
  2. **HE-1 — ERROR.** An `entity` participant in a `collaboration.md` names no class in its own model's `domain-model.md`, by its id or through the node's `domain_class`. When the participant comes from this run, fix it before finishing: add the class to the domain model (or set `domain_class` to the class it stands for). Otherwise report it.
  3. **HE-2 — WARNING.** A business class has no owner, or its owner is not a control or entity participant of the same model. Add the owner when this run added the class and the owner is clear from the accepted change; otherwise report it for the model's owner to decide.
 -4. Write every finding (process, rule, severity, location, message, fix) to the `### Entity References` section of `orgmodel-update-summary.md`, and list unresolved HE-1 errors under Next Steps. HC and HE-3 findings in the same output are left to `hierarchy-management` and `documentation-automation`; mention their counts only.

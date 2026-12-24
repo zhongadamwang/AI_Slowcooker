@@ -1,4 +1,4 @@
-# T01: documentation-automation writes self-contained domain models
+# T01: edps-documentation-automation writes self-contained domain models
 
 **Task ID**: T01  
 **Phase**: Phase 0 - Entity Placement Fixes  
@@ -37,4 +37,4 @@ Step 6 still tells the writer to copy a decomposed control's classes into the ch
 
 ## Result
 
-Step 6, its template, the output table, the description and the checklist follow the entity placement rule, with organization master data and the move-not-copy rule; the superseded note is gone. A walkthrough on a copy of orgModel 01 following the rule passed HE-3 to HE-5. documentation-automation 1.3.0.
+Step 6, its template, the output table, the description and the checklist follow the entity placement rule, with organization master data and the move-not-copy rule; the superseded note is gone. A walkthrough on a copy of orgModel 01 following the rule passed HE-3 to HE-5. edps-documentation-automation 1.3.0.

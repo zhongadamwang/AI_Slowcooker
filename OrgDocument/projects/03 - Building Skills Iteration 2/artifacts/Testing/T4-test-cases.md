@@ -3,7 +3,7 @@
 **Task ID**: T4  
 **Test Case Author**: GitHub Copilot  
 **Test Date**: March 14, 2026  
-**References**: [T4 Task](../../tasks/T4-boundary-validation.md), [SKILL.md – Boundary Validation](../../../../../.github/skills/diagram-generatecollaboration/SKILL.md)
+**References**: [T4 Task](../../tasks/T4-boundary-validation.md), [SKILL.md – Boundary Validation](../../../../../.github/skills/edps-diagram-generatecollaboration/SKILL.md)
 
 ---
 

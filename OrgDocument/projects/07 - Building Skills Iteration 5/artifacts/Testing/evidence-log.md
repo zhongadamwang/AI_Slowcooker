@@ -32,7 +32,7 @@ All 5 fixtures: generated status matches expected-report.json status.
 ## 3. Pre-Existing Prototype Contract Regression Suite (unmodified by PRJ-07)
 
 ```
-$ python3 .github/skills/screen-generatemockup/scripts/test_prototype_contract.py
+$ python3 .github/skills/edps-screen-generatemockup/scripts/test_prototype_contract.py
 .......
 ----------------------------------------------------------------------
 Ran 7 tests in 0.006s

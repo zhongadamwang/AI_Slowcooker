@@ -10,9 +10,9 @@
 
 - **Developer** (actor): Runs the iteration project and asks the AI Assistant for this work.
 - **AI Assistant** (boundary): The role that runs the skills for the Developer (DD-003).
-- **Org Model Update** (control): `orgmodel-update`: applies accepted changes to the model documents.
-- **Metadata Refresh** (control): `hierarchy-management`'s `build_metadata.py --index`: rebuilds each process's metadata and the index.
-- **Map Build** (control): `org-model-map`: builds the single-file map page.
+- **Org Model Update** (control): `edps-orgmodel-update`: applies accepted changes to the model documents.
+- **Metadata Refresh** (control): `edps-hierarchy-management`'s `build_metadata.py --index`: rebuilds each process's metadata and the index.
+- **Map Build** (control): `edps-org-model-map`: builds the single-file map page.
 - **Project Analysis** (entity): A finished project's alignment and integration plans.
 - **Org Model** (entity): The model documents in `OrgDocument/orgModel`.
 - **Hierarchy Metadata** (entity): Each process's `hierarchy-metadata.json`.
@@ -61,4 +61,4 @@ sequenceDiagram
 
 - The cycle runs in a fixed order: update, refresh, build. The map reads only the metadata, so it shows nothing new until the refresh has run.
 - A renamed model keeps its old name until its `hierarchy-metadata.json` is removed and rebuilt (PRJ-10 target structure).
-- The detail of each step is modeled where the skill lives: [01/06](../01/06/main.md) for `orgmodel-update` and [01/05/01](../01/05/01/main.md) for the metadata and the map. This model shows only the cycle.
+- The detail of each step is modeled where the skill lives: [01/06](../01/06/main.md) for `edps-orgmodel-update` and [01/05/01](../01/05/01/main.md) for the metadata and the map. This model shows only the cycle.

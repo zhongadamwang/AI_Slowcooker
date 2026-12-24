@@ -26,27 +26,27 @@ Business Context:
 Workflow Execution:
 
 🏗️ Phase 1: Project Foundation (15 minutes)
-1. Use project-document-management skill to initialize project structure
-2. Use project-planning-tracking skill for high-level project plan
+1. Use edps-project-document-management skill to initialize project structure
+2. Use edps-project-planning-tracking skill for high-level project plan
 
 📋 Phase 2: Requirements Analysis (30 minutes)  
-3. Use requirements-ingest skill to process business requirements document
-4. Use goals-extract skill to identify business objectives and KPIs
-5. Use process-w5h skill for comprehensive stakeholder analysis
+3. Use edps-requirements-ingest skill to process business requirements document
+4. Use edps-goals-extract skill to identify business objectives and KPIs
+5. Use edps-process-w5h skill for comprehensive stakeholder analysis
 
 🎯 Phase 3: Domain Modeling (25 minutes)
-6. Use domain-extractconcepts skill to identify core banking entities
-7. Use domain-alignentities skill to align with existing banking systems 
-8. Use domain-proposenewconcepts skill for mobile-specific concepts
-9. Use diagram-generatecollaboration skill for system interaction models
+6. Use edps-domain-extractconcepts skill to identify core banking entities
+7. Use edps-domain-alignentities skill to align with existing banking systems 
+8. Use edps-domain-proposenewconcepts skill for mobile-specific concepts
+9. Use edps-diagram-generatecollaboration skill for system interaction models
 
 📊 Phase 4: Scope & Planning (20 minutes)
-10. Use process-scopemin skill to define MVP and feature prioritization
-11. Update project-planning-tracking with detailed development roadmap
-12. Use change-management skill to establish change control process
+10. Use edps-process-scopemin skill to define MVP and feature prioritization
+11. Update edps-project-planning-tracking with detailed development roadmap
+12. Use edps-change-management skill to establish change control process
 
 📈 Phase 5: Project Execution Setup (10 minutes)  
-13. Use project-status-reporting skill to create stakeholder communication plan
+13. Use edps-project-status-reporting skill to create stakeholder communication plan
 14. Generate initial project status baseline
 
 [Attach business requirements document]
@@ -70,19 +70,19 @@ Current State: Project kickoff, initial requirements gathering complete
 Agile Integration Workflow:
 
 🎯 Sprint 0: Foundation Sprint (20 minutes)
-1. Use requirements-ingest skill to process user stories backlog
-2. Use goals-extract skill to align user stories with business objectives  
-3. Use process-w5h skill to identify all stakeholder touchpoints
-4. Use process-scopemin skill to prioritize backlog for first 3 sprints
+1. Use edps-requirements-ingest skill to process user stories backlog
+2. Use edps-goals-extract skill to align user stories with business objectives  
+3. Use edps-process-w5h skill to identify all stakeholder touchpoints
+4. Use edps-process-scopemin skill to prioritize backlog for first 3 sprints
 
 📋 Sprint Planning Enhancement (15 minutes)
-5. Use domain-extractconcepts skill to identify entities for each epic
-6. Use diagram-generatecollaboration skill to create user journey diagrams
-7. Use project-planning-tracking skill to estimate and allocate sprint tasks
+5. Use edps-domain-extractconcepts skill to identify entities for each epic
+6. Use edps-diagram-generatecollaboration skill to create user journey diagrams
+7. Use edps-project-planning-tracking skill to estimate and allocate sprint tasks
 
 🔄 Sprint Execution Support (15 minutes)
-8. Use change-management skill to handle mid-sprint requirement changes
-9. Use project-status-reporting skill to generate sprint review reports
+8. Use edps-change-management skill to handle mid-sprint requirement changes
+9. Use edps-project-status-reporting skill to generate sprint review reports
 10. Update domain models and collaboration diagrams based on development learnings
 
 Sprint Backlog Context:
@@ -117,24 +117,24 @@ Market Context: Competing with 3 major fintech mobile apps
 MVP Workflow:
 
 📊 Market Analysis Integration (10 minutes)
-1. Use process-w5h skill with competitive analysis context:
+1. Use edps-process-w5h skill with competitive analysis context:
    - WHO: Target user segments vs. competitor user base
    - WHAT: Core features vs. competitor feature sets  
    - WHY: Unique value proposition and differentiation
 
 🎯 Scope Optimization (15 minutes)
-2. Use process-scopemin skill with aggressive constraints:
+2. Use edps-process-scopemin skill with aggressive constraints:
    - Timeline: 6 months instead of 9 (33% reduction)
    - Budget: $800K instead of $1.2M (33% reduction)  
    - Team: 8 people instead of 12 (33% reduction)
 
-3. Use goals-extract skill to align reduced scope with core business objectives
-4. Use domain-extractconcepts skill to identify minimal entity set for MVP
+3. Use edps-goals-extract skill to align reduced scope with core business objectives
+4. Use edps-domain-extractconcepts skill to identify minimal entity set for MVP
 
 📋 Validation Planning (15 minutes)
-5. Use project-planning-tracking skill for MVP delivery timeline
-6. Use diagram-generatecollaboration skill for MVP user journey validation
-7. Use change-management skill to establish scope protection processes
+5. Use edps-project-planning-tracking skill for MVP delivery timeline
+6. Use edps-diagram-generatecollaboration skill for MVP user journey validation
+7. Use edps-change-management skill to establish scope protection processes
 
 Competitive Context:
 - App A: Strong in payments, weak in account management
@@ -176,23 +176,23 @@ Major Change Request:
 Change Impact Workflow:
 
 🔍 Requirement Analysis (10 minutes)
-1. Use requirements-ingest skill to process regulatory compliance requirements
-2. Use process-w5h skill to analyze:
+1. Use edps-requirements-ingest skill to process regulatory compliance requirements
+2. Use edps-process-w5h skill to analyze:
    - WHO: Affected user types, compliance officers, auditors
    - WHAT: New verification workflows and data requirements
    - WHEN: Implementation timeline and compliance deadlines
    - HOW: Technical integration with identity verification services
 
 🎯 Domain Impact Assessment (10 minutes)  
-3. Use domain-extractconcepts skill to identify new compliance entities
-4. Use domain-alignentities skill to integrate with existing user/account model
-5. Use domain-proposenewconcepts skill for verification workflow concepts
+3. Use edps-domain-extractconcepts skill to identify new compliance entities
+4. Use edps-domain-alignentities skill to integrate with existing user/account model
+5. Use edps-domain-proposenewconcepts skill for verification workflow concepts
 
 📊 Project Impact Analysis (10 minutes)
-6. Use process-scopemin skill to assess MVP impact and scope changes
-7. Use project-planning-tracking skill to revise timeline and resource allocation
-8. Use change-management skill to document change impact and approvals
-9. Use project-status-reporting skill to communicate impacts to stakeholders
+6. Use edps-process-scopemin skill to assess MVP impact and scope changes
+7. Use edps-project-planning-tracking skill to revise timeline and resource allocation
+8. Use edps-change-management skill to document change impact and approvals
+9. Use edps-project-status-reporting skill to communicate impacts to stakeholders
 
 Current Project Metrics:
 - Development: 55% complete (authentication, accounts, basic transactions done)
@@ -234,26 +234,26 @@ Portfolio Projects:
 Enterprise Integration Workflow:
 
 🏗️ Portfolio Architecture Planning (25 minutes)
-1. Use project-document-management skill to create portfolio structure
-2. Use domain-extractconcepts skill across all 4 projects to identify shared entities
-3. Use domain-alignentities skill for enterprise data model alignment
-4. Use diagram-generatecollaboration skill for cross-project integration mapping
+1. Use edps-project-document-management skill to create portfolio structure
+2. Use edps-domain-extractconcepts skill across all 4 projects to identify shared entities
+3. Use edps-domain-alignentities skill for enterprise data model alignment
+4. Use edps-diagram-generatecollaboration skill for cross-project integration mapping
 
 📋 Shared Requirements Analysis (20 minutes)
-5. Use requirements-ingest skill to process shared functional requirements
-6. Use goals-extract skill to identify portfolio-level business objectives
-7. Use process-w5h skill for enterprise stakeholder analysis including:
+5. Use edps-requirements-ingest skill to process shared functional requirements
+6. Use edps-goals-extract skill to identify portfolio-level business objectives
+7. Use edps-process-w5h skill for enterprise stakeholder analysis including:
    - Shared stakeholders across projects
    - Cross-project dependencies and touchpoints  
    - Enterprise governance and oversight requirements
 
 🎯 Portfolio Scope Management (15 minutes)
-8. Use process-scopemin skill to optimize portfolio scope and project interdependencies
-9. Use project-planning-tracking skill for portfolio-level timeline and milestone coordination
-10. Use change-management skill to establish enterprise change control process
+8. Use edps-process-scopemin skill to optimize portfolio scope and project interdependencies
+9. Use edps-project-planning-tracking skill for portfolio-level timeline and milestone coordination
+10. Use edps-change-management skill to establish enterprise change control process
 
 📊 Portfolio Governance Setup (20 minutes)  
-11. Use project-status-reporting skill to create portfolio dashboard and reporting structure
+11. Use edps-project-status-reporting skill to create portfolio dashboard and reporting structure
 12. Create enterprise risk management and issue escalation procedures
 13. Establish shared services and reusable component strategies
 
@@ -296,24 +296,24 @@ Launch Status: Successfully launched, 45K active users in first 3 months
 Continuous Improvement Framework:
 
 📊 Performance Baseline Establishment (15 minutes)
-1. Use project-status-reporting skill to establish post-launch baseline metrics:
+1. Use edps-project-status-reporting skill to establish post-launch baseline metrics:
    - User adoption and engagement metrics
    - Technical performance indicators  
    - Customer satisfaction scores
    - Business objective achievement status
 
-2. Use goals-extract skill to validate achieved goals against original objectives
-3. Use process-w5h skill to identify ongoing stakeholder feedback and requirements
+2. Use edps-goals-extract skill to validate achieved goals against original objectives
+3. Use edps-process-w5h skill to identify ongoing stakeholder feedback and requirements
 
 🔄 Iterative Enhancement Process (15 minutes)
-4. Use requirements-ingest skill to process user feedback and feature requests
-5. Use process-scopemin skill for ongoing feature prioritization and roadmap planning
-6. Use domain-proposenewconcepts skill to identify innovative enhancement opportunities
+4. Use edps-requirements-ingest skill to process user feedback and feature requests
+5. Use edps-process-scopemin skill for ongoing feature prioritization and roadmap planning
+6. Use edps-domain-proposenewconcepts skill to identify innovative enhancement opportunities
 
 📈 Change Management Integration (15 minutes)
-7. Use change-management skill to establish ongoing enhancement change control
-8. Use project-planning-tracking skill for continuous delivery planning and sprint integration
-9. Use diagram-generatecollaboration skill to update system models based on usage patterns
+7. Use edps-change-management skill to establish ongoing enhancement change control
+8. Use edps-project-planning-tracking skill for continuous delivery planning and sprint integration
+9. Use edps-diagram-generatecollaboration skill to update system models based on usage patterns
 
 Post-Launch Metrics (current):
 - User Adoption: 45K active users (target: 100K in 12 months)
@@ -360,7 +360,7 @@ Current Phase: Month 6 of 9, development 75% complete
 Risk Assessment Integration:
 
 🔍 Risk Identification (15 minutes)
-1. Use process-w5h skill for comprehensive risk stakeholder analysis:
+1. Use edps-process-w5h skill for comprehensive risk stakeholder analysis:
    - WHO: Risk owners, impact stakeholders, mitigation teams
    - WHAT: Technical, business, regulatory, market risks
    - WHEN: Risk timing, probability windows, impact timelines
@@ -368,17 +368,17 @@ Risk Assessment Integration:
    - WHY: Business justification for risk tolerance levels
    - HOW: Risk mitigation strategies and contingency plans
 
-2. Use requirements-ingest skill to process regulatory compliance checklist
-3. Use domain-alignentities skill to identify integration risk points with existing systems
+2. Use edps-requirements-ingest skill to process regulatory compliance checklist
+3. Use edps-domain-alignentities skill to identify integration risk points with existing systems
 
 🎯 Risk Prioritization and Planning (10 minutes)  
-4. Use process-scopemin skill to evaluate scope reduction options for high-risk features
-5. Use project-planning-tracking skill to create risk mitigation timeline and resource allocation
-6. Use change-management skill to establish risk-driven change approval processes
+4. Use edps-process-scopemin skill to evaluate scope reduction options for high-risk features
+5. Use edps-project-planning-tracking skill to create risk mitigation timeline and resource allocation
+6. Use edps-change-management skill to establish risk-driven change approval processes
 
 📊 Risk Monitoring and Communication (10 minutes)
-7. Use project-status-reporting skill to create risk dashboard and stakeholder communication
-8. Use diagram-generatecollaboration skill to model risk escalation and response workflows
+7. Use edps-project-status-reporting skill to create risk dashboard and stakeholder communication
+8. Use edps-diagram-generatecollaboration skill to model risk escalation and response workflows
 
 Identified Risk Categories:
 
@@ -429,16 +429,16 @@ Generate comprehensive risk mitigation plan with monitoring and response procedu
 ### Common Integration Patterns
 ```markdown
 # Requirements to Planning Pipeline  
-requirements-ingest → goals-extract → process-w5h → process-scopemin → project-planning-tracking
+edps-requirements-ingest → edps-goals-extract → edps-process-w5h → edps-process-scopemin → edps-project-planning-tracking
 
 # Domain Modeling Pipeline
-requirements-ingest → domain-extractconcepts → domain-alignentities → domain-proposenewconcepts → diagram-generatecollaboration
+edps-requirements-ingest → edps-domain-extractconcepts → edps-domain-alignentities → edps-domain-proposenewconcepts → edps-diagram-generatecollaboration
 
 # Change Management Pipeline
-change-management → process-scopemin → project-planning-tracking → project-status-reporting → stakeholder communication
+edps-change-management → edps-process-scopemin → edps-project-planning-tracking → edps-project-status-reporting → stakeholder communication
 
 # Continuous Improvement Pipeline  
-project-status-reporting → requirements-ingest → goals-extract → process-scopemin → project-planning-tracking
+edps-project-status-reporting → edps-requirements-ingest → edps-goals-extract → edps-process-scopemin → edps-project-planning-tracking
 ```
 
 ### Workflow Quality Gates

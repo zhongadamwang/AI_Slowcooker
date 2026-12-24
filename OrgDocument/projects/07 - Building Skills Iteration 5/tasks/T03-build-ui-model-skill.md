@@ -44,7 +44,7 @@ Prerequisite: T01. Blocks T05. T02 is a runtime input responsibility, not a prer
 
 Skill instructions, gate, extended UI-model contract/example, focused tests, and migration notes for current model consumers.
 
-**Delivered** under `.github/skills/ui-generatemodel/`:
+**Delivered** under `.github/skills/edps-ui-generatemodel/`:
 
 - `SKILL.md` — full skill definition: shared-contract reference (reusing D-02's existing `UIModel`/`UIModelEntry`/`Aggregation` schema unchanged, per T01 contract Section 6), two new strictly-additive fields (`boundary_ref`, `source_use_case_refs` per entry; `generation_note` model-level) documented with exact semantics and exemption rules for legacy files, a 6-step workflow (Step 0 mirrors `usecase-generatemodel`'s own boundary-readiness refusal; Step 2 explicitly distinguishes human vs. internal-role/system actors as the UI-worthiness signal), quality checks, and **Migration Notes for Existing Model Consumers** — explicitly confirming `screen-generateinventory` (S33) needs zero changes and legacy manually-authored `ui-model.json` files remain valid as-is
 - `gate.json` (skill ID **S40**, per T01's Skill ID Ledger) — 8 checks (6 hard, 2 soft), all manually verified passing against the worked example
@@ -59,4 +59,4 @@ Skill instructions, gate, extended UI-model contract/example, focused tests, and
 ## References
 
 - [Implementation analysis](../artifacts/Analysis/implementation-analysis.md)
-- [UI inventory contract](../../../../.github/skills/screen-generateinventory/SKILL.md)
+- [UI inventory contract](../../../../.github/skills/edps-screen-generateinventory/SKILL.md)

@@ -68,7 +68,7 @@ Implement bi-directional navigation between hierarchy levels. Each process level
 
 ## Implementation Notes
 
-- Extended `.github/skills/hierarchy-management/SKILL.md` with:
+- Extended `.github/skills/edps-hierarchy-management/SKILL.md` with:
   - **§4 `main.md` template**: Added `## Navigation` section containing breadcrumb trail, **Parent Process** link, and a **Sub-Processes** notice (FR-T7.1). Breadcrumb construction rules specify how to walk the folder hierarchy and build relative `../` paths to all ancestor levels.
   - **§7 Cross-Reference Navigation Maintenance** (new workflow step): 
     - §7a — parent → child links: ensures `## Sub-Processes` table in parent `main.md` is complete and de-duplicated (FR-T7.2)

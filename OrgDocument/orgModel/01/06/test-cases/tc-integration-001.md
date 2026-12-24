@@ -7,7 +7,7 @@
 |---|---|
 | Category | Functional |
 | Process step | [5. Plan concept integration](../process.md) |
-| Skill | model-integration |
+| Skill | edps-model-integration |
 | Status | Planned |
 | Origin | Written by PRJ-10 T05 |
 
@@ -18,4 +18,4 @@ Domain concepts, alignment and new-concept proposals.
 
 | # | Action | Expected result |
 |---|---|---|
-| 1 | Run `model-integration`. | `model-integration.json/.md` give each concept a target model and action, with conflicts and their resolution. |
+| 1 | Run `edps-model-integration`. | `model-integration.json/.md` give each concept a target model and action, with conflicts and their resolution. |

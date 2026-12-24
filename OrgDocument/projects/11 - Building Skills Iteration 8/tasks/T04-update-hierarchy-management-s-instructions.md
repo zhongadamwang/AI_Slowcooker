@@ -40,10 +40,10 @@ Make every control need a disposition: add the %% Disposition: syntax, the step 
 
 ## Deliverables
 
-- `.github/skills/hierarchy-management/SKILL.md`
-- `.github/skills/hierarchy-management/references/scale-management.md`
-- `.github/skills/hierarchy-management/references/navigation.md`
-- `.github/skills/hierarchy-management/references/decomposition-patterns.md`
+- `.github/skills/edps-hierarchy-management/SKILL.md`
+- `.github/skills/edps-hierarchy-management/references/scale-management.md`
+- `.github/skills/edps-hierarchy-management/references/navigation.md`
+- `.github/skills/edps-hierarchy-management/references/decomposition-patterns.md`
 
 ## Dependencies
 

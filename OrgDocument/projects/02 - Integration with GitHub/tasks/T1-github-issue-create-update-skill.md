@@ -97,7 +97,7 @@ github-issue-create-update/
 - [x] Skill output format provides clear operation status and issue URLs
 
 ## Implementation Summary
-Successfully implemented the GitHub Issue Create/Update skill at [.github/skills/github-issue-create-update/SKILL.md](.github/skills/github-issue-create-update/SKILL.md). The skill provides:
+Successfully implemented the GitHub Issue Create/Update skill at [.github/skills/edps-github-issue-create-update/SKILL.md](.github/skills/edps-github-issue-create-update/SKILL.md). The skill provides:
 
 - **Task File Parsing**: Extracts title, state, labels, assignees, and priority from markdown task files
 - **GitHub API Integration**: Complete REST API v3 integration with authentication and error handling

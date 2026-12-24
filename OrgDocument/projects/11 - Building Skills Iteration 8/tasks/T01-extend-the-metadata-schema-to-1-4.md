@@ -39,9 +39,9 @@ Add nodes.[id].disposition (decomposed, planned, leaf-by-decision, out-of-scope)
 
 ## Deliverables
 
-- `.github/skills/hierarchy-management/scripts/metadata_schema.py`
-- `.github/skills/hierarchy-management/scripts/test_metadata_schema.py`
-- `.github/skills/hierarchy-management/references/hierarchy-metadata-schema.md`
+- `.github/skills/edps-hierarchy-management/scripts/metadata_schema.py`
+- `.github/skills/edps-hierarchy-management/scripts/test_metadata_schema.py`
+- `.github/skills/edps-hierarchy-management/references/hierarchy-metadata-schema.md`
 
 ## Dependencies
 

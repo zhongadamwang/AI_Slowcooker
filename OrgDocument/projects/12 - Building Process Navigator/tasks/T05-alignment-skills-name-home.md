@@ -1,4 +1,4 @@
-# T05: domain-alignentities and model-integration name a class's home
+# T05: edps-domain-alignentities and edps-model-integration name a class's home
 
 **Task ID**: T05  
 **Phase**: Phase 0 - Entity Placement Fixes  
@@ -19,8 +19,8 @@ Neither skill says which model a new class belongs to ([entity placement feedbac
 
 ## Detailed Requirements
 
-- **FR-05.1**: `domain-alignentities` proposals and `model-integration` integration points get a home field with its reason (which controls use it)
-- **FR-05.2**: Their hand-off to `orgmodel-update` passes the home on
+- **FR-05.1**: `edps-domain-alignentities` proposals and `edps-model-integration` integration points get a home field with its reason (which controls use it)
+- **FR-05.2**: Their hand-off to `edps-orgmodel-update` passes the home on
 
 ## Acceptance Criteria
 
@@ -33,4 +33,4 @@ Neither skill says which model a new class belongs to ([entity placement feedbac
 
 ## Result
 
-domain-alignentities 1.2.0 (`placement` on new entities: home, master data, used by, rationale) and model-integration 1.2.0 (`target.home`, `master_data`, `used_by` on entity integration points), with the output templates.
+edps-domain-alignentities 1.2.0 (`placement` on new entities: home, master data, used by, rationale) and edps-model-integration 1.2.0 (`target.home`, `master_data`, `used_by` on entity integration points), with the output templates.

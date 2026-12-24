@@ -73,7 +73,7 @@ The current gate system (`skill-completion-gates`, T08 from Iteration 3) only ha
   - New **Check Type 4: Stakeholder Confirmation** — documents `role`, `confirmation_statement` fields, and the rule that this check type never declares a static `severity` (it is resolved from `collaboration_mode` at evaluation time)
   - Authoring Best Practices updated with a note not to add a `severity` field to this check type
 
-- **`.github/skills/process-w5h/gate.json`** (v1.0.0 → v1.1.0) — retrofitted as the worked example (FR-03.2/TR-03.2):
+- **`.github/skills/edps-process-w5h/gate.json`** (v1.0.0 → v1.1.0) — retrofitted as the worked example (FR-03.2/TR-03.2):
   - New `stakeholder_roles_confirmed` check (`stakeholder_confirmation` type, role: "Primary Stakeholder") requiring confirmation that identified stakeholder roles/responsibilities are accurate before downstream domain modeling/planning treats them as settled
   - Chosen over `requirements-sanitize` because `requirements-sanitize` currently has no `gate.json` at all (would have required authoring one from scratch, a larger change than a focused retrofit)
 

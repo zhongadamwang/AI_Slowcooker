@@ -7,7 +7,7 @@
 |---|---|
 | Category | Functional |
 | Process step | [5. Report status](../process.md) |
-| Skill | project-status-reporting |
+| Skill | edps-project-status-reporting |
 | Status | Planned |
 | Origin | Written by PRJ-10 T04 |
 

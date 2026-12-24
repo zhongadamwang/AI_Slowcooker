@@ -26,14 +26,14 @@ This guide is for anyone with a document tree made with earlier versions of the 
 
 ## Before You Start
 
-1. **Get the new skills.** Merge the branch or release that contains them, so that `.github/skills/migration-tools/scripts/convert_naming.py` exists.
+1. **Get the new skills.** Merge the branch or release that contains them, so that `.github/skills/edps-migration-tools/scripts/convert_naming.py` exists.
 2. **Commit or back up your work.** With a clean working tree, a failed or unwanted conversion can be undone with `git restore` and `git clean`.
 3. **Run the commands from the repository root.** That is the folder that holds `.github` and `OrgDocument`.
 
 ## Step 1 — Preview
 
 ```bash
-python3 .github/skills/migration-tools/scripts/convert_naming.py OrgDocument/orgModel \
+python3 .github/skills/edps-migration-tools/scripts/convert_naming.py OrgDocument/orgModel \
     --fix-links-in OrgDocument --report conversion-preview.md
 ```
 
@@ -64,7 +64,7 @@ Open `conversion-preview.md`. It lists:
 ## Step 2 — Apply
 
 ```bash
-python3 .github/skills/migration-tools/scripts/convert_naming.py OrgDocument/orgModel \
+python3 .github/skills/edps-migration-tools/scripts/convert_naming.py OrgDocument/orgModel \
     --fix-links-in OrgDocument --apply --report conversion-report.md
 ```
 
@@ -93,11 +93,11 @@ git restore . && git clean -fd OrgDocument
 1. **Repeat for other model trees**, for example a sample `orgModel` kept inside a project's artifacts: run steps 1 and 2 with that folder as the tree.
 2. **Check path lengths:**
    ```bash
-   python3 .github/skills/hierarchy-validation/scripts/check_path_length.py OrgDocument/orgModel
+   python3 .github/skills/edps-hierarchy-validation/scripts/check_path_length.py OrgDocument/orgModel
    ```
 3. **Rebuild generated pages.** `.html` files, such as the Org Model Map, are not rewritten:
    ```bash
-   python3 .github/skills/org-model-map/scripts/build_map_page.py --out "<your map page>.html"
+   python3 .github/skills/edps-org-model-map/scripts/build_map_page.py --out "<your map page>.html"
    ```
 4. **Update text by hand** where an old folder name is written as plain text rather than a link, for example example paths in instructions. Find it with:
    ```bash
@@ -115,6 +115,6 @@ A branch made before the conversion still uses the old names. Either merge the c
 
 ## Reference
 
-- Rules for each change: [`migration-tools/references/folder-naming-conversion.md`](../../../../../.github/skills/migration-tools/references/folder-naming-conversion.md)
-- The naming convention: [`hierarchy-management/references/folder-naming.md`](../../../../../.github/skills/hierarchy-management/references/folder-naming.md)
-- Path-length rule HN-5: [`hierarchy-validation/SKILL.md`](../../../../../.github/skills/hierarchy-validation/SKILL.md)
+- Rules for each change: [`migration-tools/references/folder-naming-conversion.md`](../../../../../.github/skills/edps-migration-tools/references/folder-naming-conversion.md)
+- The naming convention: [`hierarchy-management/references/folder-naming.md`](../../../../../.github/skills/edps-hierarchy-management/references/folder-naming.md)
+- Path-length rule HN-5: [`hierarchy-validation/SKILL.md`](../../../../../.github/skills/edps-hierarchy-validation/SKILL.md)

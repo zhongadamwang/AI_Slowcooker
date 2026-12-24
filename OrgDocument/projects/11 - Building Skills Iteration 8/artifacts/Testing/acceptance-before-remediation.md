@@ -24,11 +24,11 @@ The new rules and tools from T01–T10 were run on this branch's orgModel before
 ## Commands
 
 ```bash
-python3 .github/skills/hierarchy-validation/scripts/check_decomposition_coverage.py OrgDocument/orgModel/01 OrgDocument/orgModel/02 OrgDocument/orgModel/03
-python3 .github/skills/hierarchy-management/scripts/metadata_schema.py OrgDocument/orgModel/<NN>/hierarchy-metadata.json
-python3 .github/skills/hierarchy-management/scripts/backfill.py --plan <scratch>/plan.json OrgDocument/orgModel/01 OrgDocument/orgModel/03
+python3 .github/skills/edps-hierarchy-validation/scripts/check_decomposition_coverage.py OrgDocument/orgModel/01 OrgDocument/orgModel/02 OrgDocument/orgModel/03
+python3 .github/skills/edps-hierarchy-management/scripts/metadata_schema.py OrgDocument/orgModel/<NN>/hierarchy-metadata.json
+python3 .github/skills/edps-hierarchy-management/scripts/backfill.py --plan <scratch>/plan.json OrgDocument/orgModel/01 OrgDocument/orgModel/03
 python3 .github/skills/edps-workflow-orchestrator/scripts/run_gate.py --lint
-python3 .github/skills/integration-testing/scripts/run_suite.py
+python3 .github/skills/edps-integration-testing/scripts/run_suite.py
 ```
 
 The backfill plan was saved to a scratch folder outside the repository; `git status --porcelain` was the same before and after the preview.

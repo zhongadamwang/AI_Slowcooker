@@ -7,7 +7,7 @@
 |---|---|
 | Category | Functional |
 | Process step | [2. Ingest the requirements](../process.md) |
-| Skill | requirements-ingest |
+| Skill | edps-requirements-ingest |
 | Status | Planned |
 | Origin | Written by PRJ-10 T04 |
 
@@ -18,4 +18,4 @@ A project with `requirements.json` and one new source document.
 
 | # | Action | Expected result |
 |---|---|---|
-| 1 | Re-run `requirements-ingest` with the new source. | Existing ids are unchanged; new requirements get the next unused numbers. |
+| 1 | Re-run `edps-requirements-ingest` with the new source. | Existing ids are unchanged; new requirements get the next unused numbers. |

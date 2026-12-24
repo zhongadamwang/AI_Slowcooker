@@ -4,7 +4,7 @@
 **Executed By**: GitHub Copilot  
 **Execution Date**: March 14, 2026  
 **Execution Method**: Static analysis of SKILL.md, references, and schema against each test criterion  
-**References**: [T5-test-cases.md](T5-test-cases.md), [SKILL.md](../../../../../.github/skills/hierarchy-management/SKILL.md)
+**References**: [T5-test-cases.md](T5-test-cases.md), [SKILL.md](../../../../../.github/skills/edps-hierarchy-management/SKILL.md)
 
 ---
 

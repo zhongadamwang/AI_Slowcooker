@@ -81,8 +81,8 @@ classDiagram
 
 ## Business Rules
 
-1. Only `orgmodel-update` writes to `OrgDocument/orgModel`; the other skills plan.
+1. Only `edps-orgmodel-update` writes to `OrgDocument/orgModel`; the other skills plan.
 2. No change is applied before the Project Owner accepts it.
 3. Impact analysis runs in what-if mode before any repair.
-4. A CRITICAL risk sets the critical flag and is reported as HIGH for change-management.
+4. A CRITICAL risk sets the critical flag and is reported as HIGH for edps-change-management.
 5. Every change record keeps its id; a rejected change stays recorded.

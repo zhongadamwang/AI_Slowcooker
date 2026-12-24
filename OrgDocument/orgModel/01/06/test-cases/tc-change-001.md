@@ -7,7 +7,7 @@
 |---|---|
 | Category | Process |
 | Process step | [1. Record the change](../process.md) |
-| Skill | change-management |
+| Skill | edps-change-management |
 | Status | Planned |
 | Origin | Written by PRJ-10 T05 |
 

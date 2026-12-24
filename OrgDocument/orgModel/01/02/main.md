@@ -27,7 +27,7 @@
 
 Turns the project's source material into numbered, traceable requirements and goals: cleans sources of implementation detail, ingests them into atomic requirements, merges overlapping sources, extracts goals, analyses the requirements along six dimensions, and finds the minimum viable scope.
 
-**Skills**: requirements-sanitize, requirements-ingest, requirements-merge, goals-extract, process-w5h, process-scopemin.
+**Skills**: edps-requirements-sanitize, edps-requirements-ingest, edps-requirements-merge, edps-goals-extract, edps-process-w5h, edps-process-scopemin.
 
 ## Requirements Source
 

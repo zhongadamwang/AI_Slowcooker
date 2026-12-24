@@ -7,7 +7,7 @@
 |---|---|
 | Category | Functional |
 | Process step | [2. Generate the use-case model](../process.md) |
-| Skill | usecase-generatemodel |
+| Skill | edps-usecase-generatemodel |
 | Status | Planned |
 | Origin | Written by PRJ-10 T06 |
 
@@ -18,4 +18,4 @@ A software or non-software boundary with domain model, process and collaboration
 
 | # | Action | Expected result |
 |---|---|---|
-| 1 | Run `usecase-generatemodel` on the boundary. | `use-case-model.md/.json` and one script per use case in `use-case-scripts/`; every use case cites a requirement; every actor is outside the boundary. |
+| 1 | Run `edps-usecase-generatemodel` on the boundary. | `use-case-model.md/.json` and one script per use case in `use-case-scripts/`; every use case cites a requirement; every actor is outside the boundary. |

@@ -27,7 +27,7 @@
 
 For each system boundary in a model, writes its use-case model and, for software boundaries, its UI model, then checks that the domain, use-case and UI models agree. The UI model is what the UI prototyping skills ([05/03](../03/main.md)) start from.
 
-**Skills**: usecase-generatemodel, ui-generatemodel, model-validatealignment.
+**Skills**: edps-usecase-generatemodel, edps-ui-generatemodel, edps-model-validatealignment.
 
 ## Requirements Source
 
@@ -39,7 +39,7 @@ In scope: one boundary at a time, from its declared boundary type to aligned use
 
 ## Business Context
 
-The cross-model alignment contract in `model-validatealignment` defines how these models refer to each other. The UI model classes (UIModel, UIModelEntry, Aggregation) are defined in [model 02's domain model](../../../02/domain-model.md), which the skills read; this folder refers to them (PRJ-10 DD-001).
+The cross-model alignment contract in `edps-model-validatealignment` defines how these models refer to each other. The UI model classes (UIModel, UIModelEntry, Aggregation) are defined in [model 02's domain model](../../../02/domain-model.md), which the skills read; this folder refers to them (PRJ-10 DD-001).
 
 ## Key Stakeholders
 

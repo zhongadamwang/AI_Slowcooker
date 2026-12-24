@@ -19,14 +19,14 @@ flowchart TD
 ### 1. Derive the tasks
 Break the requirements into tasks with testable acceptance criteria, dependencies and requirement ids.
 
-**Skill**: plan-derivetasks. **Test cases**: [tc-plan-001](test-cases/tc-plan-001.md)
+**Skill**: edps-plan-derivetasks. **Test cases**: [tc-plan-001](test-cases/tc-plan-001.md)
 
 ### 2. Estimate the effort
 Give each task a three-point estimate with its risks and confidence, and total them with an interval.
 
-**Skill**: plan-estimateeffort. **Test cases**: [tc-plan-002](test-cases/tc-plan-002.md)
+**Skill**: edps-plan-estimateeffort. **Test cases**: [tc-plan-002](test-cases/tc-plan-002.md)
 
 ### 3. Build the schedule
 Compute starts, finishes, slack and the critical path, fit to the people available, and set buffer and milestones.
 
-**Skill**: plan-buildschedule. **Test cases**: [tc-plan-003](test-cases/tc-plan-003.md)
+**Skill**: edps-plan-buildschedule. **Test cases**: [tc-plan-003](test-cases/tc-plan-003.md)

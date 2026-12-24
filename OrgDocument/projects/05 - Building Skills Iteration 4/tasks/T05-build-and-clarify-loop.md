@@ -53,13 +53,13 @@
 
 ### Changes Made
 
-- **`.github/skills/change-management/SKILL.md`**:
+- **`.github/skills/edps-change-management/SKILL.md`**:
   - "Project Phase Context" — Deployment Phase's "require stakeholder approval" annotated: in solo mode, deployment-phase changes always require a real external check-in regardless of role flag, since deployment risk is too high for self-attestation alone
   - New **Mode-Conditional Stakeholder Communication** section (after Processing Rules): defines the three-way behavior (traditional: formal communication; solo + developer-played role: self-perspective note; solo + real external role: genuine check-in, same as traditional)
   - New **Real External Stakeholder Flag** subsection with the role/flag/rationale table (FR-05.3) — also mirrored into `collaboration-mode-reference.md` as the canonical source, with this skill cross-referencing it
   - Quality Checks — "Critical changes require immediate stakeholder notification" made mode-conditional
 
-- **`.github/skills/project-planning-tracking/SKILL.md`**:
+- **`.github/skills/edps-project-planning-tracking/SKILL.md`**:
   - "Estimation Update Process" Step 5 ("Communicate Changes") made mode-conditional, cross-referencing `change-management`'s flag table rather than duplicating it
   - "Change Management Integration" → Step 4 Implementation Planning's "Stakeholder Communication: Notify affected parties" made mode-conditional, same cross-reference pattern
 

@@ -34,35 +34,35 @@ git --no-pager status --short; git --no-pager diff --stat
 **Result:**
 
 ```text
-M .github/skills/screen-assembledocument/SKILL.md
- M .github/skills/screen-assembledocument/gate.json
- M .github/skills/screen-discussfeedback/SKILL.md
- M .github/skills/screen-discussfeedback/gate.json
- M .github/skills/screen-generateflow/SKILL.md
- M .github/skills/screen-generateflow/gate.json
- M .github/skills/screen-generateinventory/SKILL.md
- M .github/skills/screen-generateinventory/gate.json
- M .github/skills/screen-generatelayout/SKILL.md
- M .github/skills/screen-generatelayout/gate.json
- M .github/skills/screen-generatemockup/SKILL.md
- M .github/skills/screen-generatemockup/gate.json
+M .github/skills/edps-screen-assembledocument/SKILL.md
+ M .github/skills/edps-screen-assembledocument/gate.json
+ M .github/skills/edps-screen-discussfeedback/SKILL.md
+ M .github/skills/edps-screen-discussfeedback/gate.json
+ M .github/skills/edps-screen-generateflow/SKILL.md
+ M .github/skills/edps-screen-generateflow/gate.json
+ M .github/skills/edps-screen-generateinventory/SKILL.md
+ M .github/skills/edps-screen-generateinventory/gate.json
+ M .github/skills/edps-screen-generatelayout/SKILL.md
+ M .github/skills/edps-screen-generatelayout/gate.json
+ M .github/skills/edps-screen-generatemockup/SKILL.md
+ M .github/skills/edps-screen-generatemockup/gate.json
  M "OrgDocument/orgModel/02 - UI Prototype Skill Development Process/domain-model.md"
  M "OrgDocument/projects/06 - Building UI Prototype skills/artifacts/Documentation/ui-prototyping-conventions.md"
-?? .github/skills/screen-generatelayout/references/
-?? .github/skills/screen-generatemockup/assets/
-?? .github/skills/screen-generatemockup/scripts/
- .github/skills/screen-assembledocument/SKILL.md    | 33 +++++++++---
- .github/skills/screen-assembledocument/gate.json   | 21 +++++++-
- .github/skills/screen-discussfeedback/SKILL.md     | 22 ++++++--
- .github/skills/screen-discussfeedback/gate.json    |  2 +-
- .github/skills/screen-generateflow/SKILL.md        | 47 +++++++++++++----
- .github/skills/screen-generateflow/gate.json       | 15 ++++--
- .github/skills/screen-generateinventory/SKILL.md   | 17 +++++--
- .github/skills/screen-generateinventory/gate.json  | 11 +++-
- .github/skills/screen-generatelayout/SKILL.md      | 34 ++++++++++---
- .github/skills/screen-generatelayout/gate.json     | 24 +++++++--
- .github/skills/screen-generatemockup/SKILL.md      | 59 ++++++++++++++--------
- .github/skills/screen-generatemockup/gate.json     | 47 +++++++++++++----
+?? .github/skills/edps-screen-generatelayout/references/
+?? .github/skills/edps-screen-generatemockup/assets/
+?? .github/skills/edps-screen-generatemockup/scripts/
+ .github/skills/edps-screen-assembledocument/SKILL.md    | 33 +++++++++---
+ .github/skills/edps-screen-assembledocument/gate.json   | 21 +++++++-
+ .github/skills/edps-screen-discussfeedback/SKILL.md     | 22 ++++++--
+ .github/skills/edps-screen-discussfeedback/gate.json    |  2 +-
+ .github/skills/edps-screen-generateflow/SKILL.md        | 47 +++++++++++++----
+ .github/skills/edps-screen-generateflow/gate.json       | 15 ++++--
+ .github/skills/edps-screen-generateinventory/SKILL.md   | 17 +++++--
+ .github/skills/edps-screen-generateinventory/gate.json  | 11 +++-
+ .github/skills/edps-screen-generatelayout/SKILL.md      | 34 ++++++++++---
+ .github/skills/edps-screen-generatelayout/gate.json     | 24 +++++++--
+ .github/skills/edps-screen-generatemockup/SKILL.md      | 59 ++++++++++++++--------
+ .github/skills/edps-screen-generatemockup/gate.json     | 47 +++++++++++++----
  .../domain-model.md                                |  8 +--
  .../Documentation/ui-prototyping-conventions.md    | 26 +++++++++-
  14 files changed, 288 insertions(+), 78 deletions(-)
@@ -82,7 +82,7 @@ _**Agent (claude-opus-5.5 2026-11-01 19:27:11Z)**_
 Review mockup/layout diffs and new files
 
 ```powershell
-git --no-pager diff -- .github/skills/screen-generatemockup .github/skills/screen-generatelayout; Get-ChildItem -Recurse .github/skills/screen-generatelayout/references, .github/skills/screen-generatemockup/assets, .github/skills/screen-generatemockup/scripts | Select-Object FullName, Length
+git --no-pager diff -- .github/skills/edps-screen-generatemockup .github/skills/screen-generatelayout; Get-ChildItem -Recurse .github/skills/edps-screen-generatelayout/references, .github/skills/edps-screen-generatemockup/assets, .github/skills/edps-screen-generatemockup/scripts | Select-Object FullName, Length
 ```
 
 **Result:**
@@ -92,10 +92,10 @@ Output too large to read at once (26.2 KB). Saved to: C:\Users\ADAM~1.WAN\AppDat
 Consider using tools like grep (for searching), head/tail (for viewing start/end), view with view_range (for specific sections), or jq (for JSON) to examine portions of the output.
 
 Preview (first 500 chars):
-diff --git a/.github/skills/screen-generatelayout/SKILL.md b/.github/skills/screen-generatelayout/SKILL.md
+diff --git a/.github/skills/edps-screen-generatelayout/SKILL.md b/.github/skills/edps-screen-generatelayout/SKILL.md
 index 3b1917e..7a3ec48 100644
---- a/.github/skills/screen-generatelayout/SKILL.md
-+++ b/.github/skills/screen-generatelayout/SKILL.md
+--- a/.github/skills/edps-screen-generatelayout/SKILL.md
++++ b/.github/skills/edps-screen-generatelayout/SKILL.md
 @@ -1,9 +1,6 @@
  ---
  name: screen-generatelayout
@@ -119,10 +119,10 @@ view the file at C:\Users\ADAM~1.WAN\AppData\Local\Temp\1793561130658-copilot-to
 **Result:**
 
 ```
-diff --git a/.github/skills/screen-generatelayout/SKILL.md b/.github/skills/screen-generatelayout/SKILL.md
+diff --git a/.github/skills/edps-screen-generatelayout/SKILL.md b/.github/skills/edps-screen-generatelayout/SKILL.md
 index 3b1917e..7a3ec48 100644
---- a/.github/skills/screen-generatelayout/SKILL.md
-+++ b/.github/skills/screen-generatelayout/SKILL.md
+--- a/.github/skills/edps-screen-generatelayout/SKILL.md
++++ b/.github/skills/edps-screen-generatelayout/SKILL.md
 @@ -1,9 +1,6 @@
  ---
  name: screen-generatelayout
@@ -398,7 +398,7 @@ _**Agent (claude-opus-5.5 2026-11-01 19:27:11Z)**_
 Run regression tests
 
 ```powershell
-python .github/skills/screen-generatemockup/scripts/test_prototype_contract.py -v 2>&1 | Select-Object -Last 15; git --no-pager diff --stat -- .github/skills/screen-generatemockup/SKILL.md
+python .github/skills/edps-screen-generatemockup/scripts/test_prototype_contract.py -v 2>&1 | Select-Object -Last 15; git --no-pager diff --stat -- .github/skills/edps-screen-generatemockup/SKILL.md
 ```
 
 **Result:**
@@ -406,7 +406,7 @@ python .github/skills/screen-generatemockup/scripts/test_prototype_contract.py -
 ```text
 python : test_contract_reference_links (__main__.PrototypeContractTests.test_contract_reference_links) ... ok
 At line:2 char:1
-+ python .github/skills/screen-generatemockup/scripts/test_prototype_co ...
++ python .github/skills/edps-screen-generatemockup/scripts/test_prototype_co ...
 + ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
     + CategoryInfo          : NotSpecified: (test_contract_r...e_links) ... ok:String) [], RemoteException
     + FullyQualifiedErrorId : NativeCommandError
@@ -424,7 +424,7 @@ test_starter_resource_and_navigation_contract
 ----------------------------------------------------------------------
 Ran 7 tests in 0.011s
 OK
- .github/skills/screen-generatemockup/SKILL.md | 60 ++++++++++++++++++---------
+ .github/skills/edps-screen-generatemockup/SKILL.md | 60 ++++++++++++++++++---------
  1 file changed, 41 insertions(+), 19 deletions(-)
 <shellId: 125 completed with exit code 0>
 ```
@@ -521,12 +521,12 @@ _**Agent (claude-opus-5.5 2026-11-01 19:27:11Z)**_
 <tool-use data-tool-type="generic" data-tool-name="openBrowserPage"><details>
 <summary>Tool use: **openBrowserPage**</summary>
 
-file:///E:/GitHub_zhongadamwang/AI_Slowcooker/.github/skills/screen-generatemockup/assets/professional-starter/SCR-001/mockup.html
+file:///E:/GitHub_zhongadamwang/AI_Slowcooker/.github/skills/edps-screen-generatemockup/assets/professional-starter/SCR-001/mockup.html
 
 **Input:**
 
 - forceNew: `true`
-- url: `file:///E:/GitHub_zhongadamwang/AI_Slowcooker/.github/skills/screen-generatemockup/assets/professional-starter/SCR-001/mockup.html`
+- url: `file:///E:/GitHub_zhongadamwang/AI_Slowcooker/.github/skills/edps-screen-generatemockup/assets/professional-starter/SCR-001/mockup.html`
 
 **Result:**
 
@@ -536,7 +536,7 @@ Page ID: 1a39beb5-ffba-48de-bfc5-f579bf63cbdb
 Summary:
 
 Page Title: Order #10234 | Northstar prototype
-URL: file:///E:/GitHub_zhongadamwang/AI_Slowcooker/.github/skills/screen-generatemockup/assets/professional-starter/SCR-001/mockup.html
+URL: file:///E:/GitHub_zhongadamwang/AI_Slowcooker/.github/skills/edps-screen-generatemockup/assets/professional-starter/SCR-001/mockup.html
 Snapshot: 
 - generic [active] [ref=e1]:
   - banner [ref=e2]:
@@ -619,9 +619,9 @@ r.errs = errs; return r;
 **Result:**
 
 ```
-Result: {"open":true,"focus1":"email-input","afterInvalid":{"open":true,"inv":"true","focus":"email-input"},"afterEsc":{"open":false,"focus":"edit-contact","email":true},"reopenVal":"morgan@example.test","afterSave":{"open":false,"focus":"edit-contact","updated":true,"status":"Contact email updated in this prototype."},"details":true,"url2":"file:///E:/GitHub_zhongadamwang/AI_Slowcooker/.github/skills/screen-generatemockup/assets/professional-starter/SCR-002/mockup.html","title2":"Order history | Northstar prototype","errs":[]}
+Result: {"open":true,"focus1":"email-input","afterInvalid":{"open":true,"inv":"true","focus":"email-input"},"afterEsc":{"open":false,"focus":"edit-contact","email":true},"reopenVal":"morgan@example.test","afterSave":{"open":false,"focus":"edit-contact","updated":true,"status":"Contact email updated in this prototype."},"details":true,"url2":"file:///E:/GitHub_zhongadamwang/AI_Slowcooker/.github/skills/edps-screen-generatemockup/assets/professional-starter/SCR-002/mockup.html","title2":"Order history | Northstar prototype","errs":[]}
 Page Title: Order history | Northstar prototype
-URL: file:///E:/GitHub_zhongadamwang/AI_Slowcooker/.github/skills/screen-generatemockup/assets/professional-starter/SCR-002/mockup.html
+URL: file:///E:/GitHub_zhongadamwang/AI_Slowcooker/.github/skills/edps-screen-generatemockup/assets/professional-starter/SCR-002/mockup.html
 Snapshot: 
 - generic [active] [ref=e1]:
   - banner [ref=e2]:
@@ -771,7 +771,7 @@ return r;
 ```
 Result: {"opts":["all","shipped","delivered","processing"],"search":"1 order shown","reset":"3 orders shown","overflow375_p2":false,"onP1":true,"overflow375_p1":false,"trapped":true,"dialogFits":true}
 Page Title: Order #10234 | Northstar prototype
-URL: file:///E:/GitHub_zhongadamwang/AI_Slowcooker/.github/skills/screen-generatemockup/assets/professional-starter/SCR-001/mockup.html
+URL: file:///E:/GitHub_zhongadamwang/AI_Slowcooker/.github/skills/edps-screen-generatemockup/assets/professional-starter/SCR-001/mockup.html
 Snapshot: 
 - generic [ref=e1]:
   - banner [ref=e2]:
@@ -851,7 +851,7 @@ _**Agent (claude-opus-5.5 2026-11-01 19:27:11Z)**_
 ```
 Result: "ok"
 Page Title: Order #10234 | Northstar prototype
-URL: file:///E:/GitHub_zhongadamwang/AI_Slowcooker/.github/skills/screen-generatemockup/assets/professional-starter/SCR-001/mockup.html
+URL: file:///E:/GitHub_zhongadamwang/AI_Slowcooker/.github/skills/edps-screen-generatemockup/assets/professional-starter/SCR-001/mockup.html
 Snapshot: 
 - <changed> generic [ref=e1]:
   - ref=e2 [unchanged]
@@ -922,7 +922,7 @@ index 850684b..ea984ed 100644
  - **Embedded HTML/CSS**: Literal markup/styling, implementation-ready, not placeholder text
  - **Changelog**: In-document version history (see Changelog entity)
  - **Design Rationale**: Captured reasoning behind design decisions
-+- **Prototype Design Metadata**: Visual Design (shared tokens and responsive/component styling), Interaction Specification (control IDs and outcomes), Open Issues, and observed Prototype Verification are sections of the existing Markdown spec, not new standalone domain entities. See the [Prototype Quality Contract](../../../.github/skills/screen-generatelayout/references/prototype-quality.md).
++- **Prototype Design Metadata**: Visual Design (shared tokens and responsive/component styling), Interaction Specification (control IDs and outcomes), Open Issues, and observed Prototype Verification are sections of the existing Markdown spec, not new standalone domain entities. See the [Prototype Quality Contract](../../../.github/skills/edps-screen-generatelayout/references/prototype-quality.md).
  
  ### InteractiveMockup
  - **Mockup ID**: Unique identifier
@@ -949,7 +949,7 @@ _**Agent (claude-opus-5.5 2026-11-01 19:27:11Z)**_
 Validate skills and doc links
 
 ```powershell
-$env:PYTHONUTF8=1; foreach($s in Get-ChildItem .github/skills -Directory -Filter 'screen-*'){ python .github/skills/skill-creator/scripts/quick_validate.py $s.FullName 2>&1 | ForEach-Object { "$($s.Name): $_" } }; foreach($p in '.github/skills/skill-creator/scripts/../../screen-generatelayout/references/prototype-quality.md'){}; Test-Path "OrgDocument/projects/06 - Building UI Prototype skills/artifacts/Documentation/../../../../../.github/skills/screen-generatelayout/references/prototype-quality.md"; Test-Path "OrgDocument/orgModel/02 - UI Prototype Skill Development Process/../../../.github/skills/screen-generatelayout/references/prototype-quality.md"
+$env:PYTHONUTF8=1; foreach($s in Get-ChildItem .github/skills -Directory -Filter 'screen-*'){ python .github/skills/skill-creator/scripts/quick_validate.py $s.FullName 2>&1 | ForEach-Object { "$($s.Name): $_" } }; foreach($p in '.github/skills/skill-creator/scripts/../../screen-generatelayout/references/prototype-quality.md'){}; Test-Path "OrgDocument/projects/06 - Building UI Prototype skills/artifacts/Documentation/../../../../../.github/skills/edps-screen-generatelayout/references/prototype-quality.md"; Test-Path "OrgDocument/orgModel/02 - UI Prototype Skill Development Process/../../../.github/skills/edps-screen-generatelayout/references/prototype-quality.md"
 ```
 
 **Result:**
@@ -1059,8 +1059,8 @@ Nest metadata, validate, rerun tests
 foreach($s in Get-ChildItem .github/skills -Directory -Filter 'screen-*'){ $p="$($s.FullName)\SKILL.md"; $t=[IO.File]::ReadAllText($p); $t=[regex]::Replace($t,'(?m)^version: 1\.1\.0(\r?\n)last-updated: 2026-11-01', 'metadata:$1  version: 1.1.0$1  last-updated: "2026-11-01"',1); [IO.File]::WriteAllText($p,$t,(New-Object Text.UTF8Encoding $false)) }
 $tmp="$env:TEMP\pyyaml_tmp"; python -m pip install -q --target $tmp pyyaml 2>&1 | Select-Object -Last 2; $env:PYTHONPATH=$tmp; $env:PYTHONUTF8=1
 foreach($s in Get-ChildItem .github/skills -Directory -Filter 'screen-*'){ "$($s.Name): " + (python .github/skills/skill-creator/scripts/quick_validate.py $s.FullName 2>&1) }
-Get-Content .github/skills/screen-generatemockup/SKILL.md -TotalCount 8
-python .github/skills/screen-generatemockup/scripts/test_prototype_contract.py 2>&1 | Select-Object -Last 2
+Get-Content .github/skills/edps-screen-generatemockup/SKILL.md -TotalCount 8
+python .github/skills/edps-screen-generatemockup/scripts/test_prototype_contract.py 2>&1 | Select-Object -Last 2
 Remove-Item -Recurse -Force $tmp
 ```
 
@@ -1097,14 +1097,14 @@ The "Skill metadata" row checks out fine with six updated skills validated, so t
 I checked the draft against the actual files, fixed the one real problem I found, and ran the tests and browser checks myself. All six UI prototype skills now require professional-looking, interactive prototypes.
 
 **What the skills now require**
-- **Look and feel:** The layout and mockup skills must use one shared set of colours, fonts and spacing across all screens. Each design must also include hover, focus and error states, work at phone (375 px) and desktop (1440 px) widths, and meet standard contrast ratios. Polish is no longer left for later. The shared rules live in [prototype-quality.md](E:/GitHub_zhongadamwang/AI_Slowcooker/.github/skills/screen-generatelayout/references/prototype-quality.md).
+- **Look and feel:** The layout and mockup skills must use one shared set of colours, fonts and spacing across all screens. Each design must also include hover, focus and error states, work at phone (375 px) and desktop (1440 px) widths, and meet standard contrast ratios. Polish is no longer left for later. The shared rules live in [prototype-quality.md](E:/GitHub_zhongadamwang/AI_Slowcooker/.github/skills/edps-screen-generatelayout/references/prototype-quality.md).
 - **Interaction:**
   - Every button and link needs an entry in an interaction table.
   - Page-to-page links must point to mockup files that actually exist.
   - Popups must use real dialogs (not browser alert boxes) with keyboard support, input checking, Save/Cancel, and Escape to close.
   - Dead links like `href="#"` are rejected.
 - **The other skills:** The inventory, flow, handoff-document and feedback skills were updated to plan, document and review this page navigation and dialog behaviour.
-- **Working example:** There's a two-page starter you can open directly by double-clicking: [SCR-001/mockup.html](E:/GitHub_zhongadamwang/AI_Slowcooker/.github/skills/screen-generatemockup/assets/professional-starter/SCR-001/mockup.html).
+- **Working example:** There's a two-page starter you can open directly by double-clicking: [SCR-001/mockup.html](E:/GitHub_zhongadamwang/AI_Slowcooker/.github/skills/edps-screen-generatemockup/assets/professional-starter/SCR-001/mockup.html).
 
 **What I fixed:** The draft had deleted `license`, `version` and `last-updated` from the header of all six skill files. Every other skill in the repo keeps these. The draft removed them because the repo's skill checker rejects `version` and `last-updated` as top-level fields. I put `license: MIT` back and moved the other two under `metadata:` (now version 1.1.0, dated 2026-11-01), so the information is kept and the checker still passes.
 

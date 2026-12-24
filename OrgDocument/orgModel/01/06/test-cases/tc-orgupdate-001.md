@@ -7,7 +7,7 @@
 |---|---|
 | Category | Process |
 | Process step | [6. Apply to the org model](../process.md) |
-| Skill | orgmodel-update |
+| Skill | edps-orgmodel-update |
 | Status | Planned |
 | Origin | Written by PRJ-10 T05 |
 
@@ -18,4 +18,4 @@ An accepted integration plan and one rejected item.
 
 | # | Action | Expected result |
 |---|---|---|
-| 1 | Run `orgmodel-update`, then `build_metadata.py --index`. | The accepted changes appear in process, collaboration, domain model, vocabulary and test cases; the rejected item does not; the metadata reports no invalid models. |
+| 1 | Run `edps-orgmodel-update`, then `build_metadata.py --index`. | The accepted changes appear in process, collaboration, domain model, vocabulary and test cases; the rejected item does not; the metadata reports no invalid models. |

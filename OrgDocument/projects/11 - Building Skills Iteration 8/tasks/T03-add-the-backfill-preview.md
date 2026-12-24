@@ -37,8 +37,8 @@ Add build_metadata.py --op backfill (or the migration-tools equivalent): a previ
 
 ## Deliverables
 
-- `.github/skills/hierarchy-management/scripts/build_metadata.py`
-- `.github/skills/hierarchy-management/scripts/test_build_metadata.py`
+- `.github/skills/edps-hierarchy-management/scripts/build_metadata.py`
+- `.github/skills/edps-hierarchy-management/scripts/test_build_metadata.py`
 
 ## Dependencies
 

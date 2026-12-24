@@ -19,7 +19,7 @@ Answer "which skill, in what order, starting from here?" for a single request. T
 
 ### 1. Identify the goal
 
-Restate what the user wants as an outcome ("a schedule", "use cases for the dispatch boundary", "validated alignment"). If the request could mean two different outcomes, ask one short question with the options instead of guessing; for example "clean up requirements" could mean `requirements-sanitize` (remove technical noise) or `requirements-merge` (reconcile several sources).
+Restate what the user wants as an outcome ("a schedule", "use cases for the dispatch boundary", "validated alignment"). If the request could mean two different outcomes, ask one short question with the options instead of guessing; for example "clean up requirements" could mean `edps-requirements-sanitize` (remove technical noise) or `edps-requirements-merge` (reconcile several sources).
 
 ### 2. Find the target skill
 
@@ -27,9 +27,9 @@ Pick the skill whose description matches the outcome. If several skills each pro
 
 ### 3. Work back to what exists
 
-Walk the target's prerequisites in the catalogue. For each, check whether its output already exists in the project (for example `artifacts/Analysis/requirements.json` for `requirements-ingest`). Stop at the first prerequisites whose outputs are present. The path is the skills between there and the target, in catalogue order.
+Walk the target's prerequisites in the catalogue. For each, check whether its output already exists in the project (for example `artifacts/Analysis/requirements.json` for `edps-requirements-ingest`). Stop at the first prerequisites whose outputs are present. The path is the skills between there and the target, in catalogue order.
 
-Note conditions the catalogue states: `usecase-generatemodel` needs a declared `boundary_type`; `ui-generatemodel` and the `screen-*` skills apply only to software boundaries; `requirements-sanitize` applies only to mixed-perspective sources.
+Note conditions the catalogue states: `edps-usecase-generatemodel` needs a declared `boundary_type`; `edps-ui-generatemodel` and the `screen-*` skills apply only to software boundaries; `edps-requirements-sanitize` applies only to mixed-perspective sources.
 
 ### 4. Recommend
 
@@ -59,10 +59,10 @@ A failed or incomplete gate means the step should be re-run or fixed before the 
 
 ## Pending decompositions
 
-When the request concerns an orgModel process (what to do next on a model, or on a project linked to one), also read the process's `hierarchy-index.md`, which `hierarchy-management`'s build/refresh writes:
+When the request concerns an orgModel process (what to do next on a model, or on a project linked to one), also read the process's `hierarchy-index.md`, which `edps-hierarchy-management`'s build/refresh writes:
 
-- For each control under **Pending Sub-Models** (disposition `planned`), suggest **"decompose [control label]"** with `hierarchy-management`, then `documentation-automation` for the new sub-model. Give the control's id, its model and the rationale shown.
-- If the **Decomposition Dispositions** table shows controls under **Not recorded**, suggest recording a disposition for each first: they fail `hierarchy-validation`'s HC-1, and so the S10 gate. `python3 .github/skills/hierarchy-validation/scripts/check_decomposition_coverage.py <process-folder>` lists them.
+- For each control under **Pending Sub-Models** (disposition `planned`), suggest **"decompose [control label]"** with `edps-hierarchy-management`, then `edps-documentation-automation` for the new sub-model. Give the control's id, its model and the rationale shown.
+- If the **Decomposition Dispositions** table shows controls under **Not recorded**, suggest recording a disposition for each first: they fail `edps-hierarchy-validation`'s HC-1, and so the S10 gate. `python3 .github/skills/edps-hierarchy-validation/scripts/check_decomposition_coverage.py <process-folder>` lists them.
 
 Leaf-by-decision and out-of-scope controls are finished; suggest nothing for them.
 
@@ -70,10 +70,10 @@ Leaf-by-decision and out-of-scope controls are finished; suggest nothing for the
 
 > "We have meeting notes about a new returns process. I need a delivery schedule."
 
-- Target: `plan-buildschedule`.
+- Target: `edps-plan-buildschedule`.
 - Project has no `artifacts/Analysis/` outputs yet, and the notes mix business and IT detail.
-- Path: `requirements-sanitize` → `requirements-ingest` → `goals-extract` → (`process-scopemin`, if an MVP cut is wanted) → `plan-derivetasks` → `plan-estimateeffort` → `plan-buildschedule`.
-- Seven steps: suggest `edps-workflow-orchestrator` with the `standard` archetype, or start with `requirements-sanitize` on the notes.
+- Path: `edps-requirements-sanitize` → `edps-requirements-ingest` → `edps-goals-extract` → (`edps-process-scopemin`, if an MVP cut is wanted) → `edps-plan-derivetasks` → `edps-plan-estimateeffort` → `edps-plan-buildschedule`.
+- Seven steps: suggest `edps-workflow-orchestrator` with the `standard` archetype, or start with `edps-requirements-sanitize` on the notes.
 
 ## Integration
 

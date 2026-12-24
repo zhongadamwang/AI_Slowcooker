@@ -76,7 +76,7 @@ The page is a snapshot of `OrgDocument/orgModel` at the moment it was built. Aft
 Run this from the repository root after any orgModel edit:
 
 ```bash
-python3 .github/skills/org-model-map/scripts/build_map_page.py --refresh \
+python3 .github/skills/edps-org-model-map/scripts/build_map_page.py --refresh \
     --out OrgDocument/orgModel/org-model-map.html
 ```
 
@@ -121,7 +121,7 @@ Warnings do not stop the build; the page is still written.
 ### Checking the code
 
 ```bash
-python3 -m unittest discover -s .github/skills/org-model-map/scripts -p "test_*.py"
+python3 -m unittest discover -s .github/skills/edps-org-model-map/scripts -p "test_*.py"
 ```
 
-The page's layout code is in `.github/skills/org-model-map/assets/` (`map-scene.js` for layout, `map-page.js` for drawing). The map data format is described in the skill's [map-data-format reference](../../../../../.github/skills/org-model-map/references/map-data-format.md), and the design in [map-design.md](map-design.md).
+The page's layout code is in `.github/skills/edps-org-model-map/assets/` (`map-scene.js` for layout, `map-page.js` for drawing). The map data format is described in the skill's [map-data-format reference](../../../../../.github/skills/edps-org-model-map/references/map-data-format.md), and the design in [map-design.md](map-design.md).

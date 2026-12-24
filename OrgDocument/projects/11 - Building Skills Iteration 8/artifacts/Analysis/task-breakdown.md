@@ -24,7 +24,7 @@
     - [ ] The schema reference documents the new fields, their meaning and the status "available" mapping
   - **Dependencies**: None
   - **Requirements**: R-002, R-003, R-004, R-011, R-013, R-037, R-044
-  - **Deliverables**: `.github/skills/hierarchy-management/scripts/metadata_schema.py`, `.github/skills/hierarchy-management/scripts/test_metadata_schema.py`, `.github/skills/hierarchy-management/references/hierarchy-metadata-schema.md`
+  - **Deliverables**: `.github/skills/edps-hierarchy-management/scripts/metadata_schema.py`, `.github/skills/edps-hierarchy-management/scripts/test_metadata_schema.py`, `.github/skills/edps-hierarchy-management/references/hierarchy-metadata-schema.md`
 - **T02** - Read Dispositions and Owners in build_metadata.py (*development*, *P0*)
   - **Description**: Teach build_metadata.py to read %% Disposition: comments and the domain-model.md Owner column, write disposition, rationale and owner into the metadata, keep them across refreshes like domain_class, report STALE in --check when a disposition comment and the metadata disagree, and show per-model disposition counts and pending planned sub-models in hierarchy-index.md.
   - **Acceptance Criteria**:
@@ -34,7 +34,7 @@
     - [ ] hierarchy-index.md shows decomposed / planned / leaf / out-of-scope counts per model and lists planned controls
   - **Dependencies**: T01
   - **Requirements**: R-005, R-006, R-013, R-030, R-032, R-033, R-044
-  - **Deliverables**: `.github/skills/hierarchy-management/scripts/build_metadata.py`, `.github/skills/hierarchy-management/scripts/test_build_metadata.py`, `.github/skills/hierarchy-management/references/build-refresh.md`
+  - **Deliverables**: `.github/skills/edps-hierarchy-management/scripts/build_metadata.py`, `.github/skills/edps-hierarchy-management/scripts/test_build_metadata.py`, `.github/skills/edps-hierarchy-management/references/build-refresh.md`
 - **T03** - Add the Backfill Preview (*development*, *P0*)
   - **Description**: Add build_metadata.py --op backfill (or the migration-tools equivalent): a preview that proposes, for each control, decomposed where a sub-model folder exists and planned otherwise, and, for each entity participant, a domain_class matched by name or label. It writes nothing until the user confirms.
   - **Acceptance Criteria**:
@@ -43,7 +43,7 @@
     - [ ] Confirmed proposals are written as diagram comments and metadata
   - **Dependencies**: T02
   - **Requirements**: R-039, R-040, R-041
-  - **Deliverables**: `.github/skills/hierarchy-management/scripts/build_metadata.py`, `.github/skills/hierarchy-management/scripts/test_build_metadata.py`
+  - **Deliverables**: `.github/skills/edps-hierarchy-management/scripts/build_metadata.py`, `.github/skills/edps-hierarchy-management/scripts/test_build_metadata.py`
 
 ### Phase 2 - Skill Instructions
 **Description**: Change what hierarchy-management, documentation-automation, orgmodel-update and diagram-generatecollaboration tell the user and agent to do.  
@@ -60,7 +60,7 @@
     - [ ] navigation.md's Sub-Processes table lists every control, with links or disposition and rationale
   - **Dependencies**: T01
   - **Requirements**: R-001, R-006, R-007, R-008, R-009, R-010, R-046
-  - **Deliverables**: `.github/skills/hierarchy-management/SKILL.md`, `.github/skills/hierarchy-management/references/scale-management.md`, `.github/skills/hierarchy-management/references/navigation.md`, `.github/skills/hierarchy-management/references/decomposition-patterns.md`
+  - **Deliverables**: `.github/skills/edps-hierarchy-management/SKILL.md`, `.github/skills/edps-hierarchy-management/references/scale-management.md`, `.github/skills/edps-hierarchy-management/references/navigation.md`, `.github/skills/edps-hierarchy-management/references/decomposition-patterns.md`
 - **T05** - Update documentation-automation for Ownership and Carry-Down (*documentation*, *P0*)
   - **Description**: Change Step 6 so domain-model.md has a domain class diagram of business entities, kept apart from the participant summary, and an entities table with an Owner column. When a control is decomposed, carry down every class it owns with its name and entity ID, or record why a class is left out. List every control in Sub-Processes, list individual entities in diagrams, and replace the checklist item "class count equals participant count" with the resolution and carry-down checks.
   - **Acceptance Criteria**:
@@ -70,7 +70,7 @@
     - [ ] The old checklist item is gone and the new checks are listed
   - **Dependencies**: T01
   - **Requirements**: R-010, R-011, R-012, R-014, R-015, R-016, R-017, R-047
-  - **Deliverables**: `.github/skills/documentation-automation/SKILL.md`
+  - **Deliverables**: `.github/skills/edps-documentation-automation/SKILL.md`
 - **T06** - Update orgmodel-update and diagram-generatecollaboration (*documentation*, *P1*)
   - **Description**: Define orgmodel-update §4 "Validate entity references" as the entity-resolution and ownership checks, with findings in the update report. Add the diagram rule that entity participants are individual entities, and the advisory for a device or system typed entity (could priority).
   - **Acceptance Criteria**:
@@ -79,7 +79,7 @@
     - [ ] The device/system advisory is described, or recorded as deferred if the owner rules could items out
   - **Dependencies**: T05
   - **Requirements**: R-019, R-020, R-047
-  - **Deliverables**: `.github/skills/orgmodel-update/SKILL.md`, `.github/skills/diagram-generatecollaboration/references/stereotype-classification.md`
+  - **Deliverables**: `.github/skills/edps-orgmodel-update/SKILL.md`, `.github/skills/edps-diagram-generatecollaboration/references/stereotype-classification.md`
 
 ### Phase 3 - Checks, Gates and Consumers
 **Description**: Add the HC and HE rules, the compliance changes, the S10 gate, the navigator, the map and the lint.  
@@ -97,7 +97,7 @@
     - [ ] A class owned by a planned control is reported as pending allocation, not missing
   - **Dependencies**: T01, T02
   - **Requirements**: R-018, R-021, R-022, R-023, R-024, R-025, R-038, R-042
-  - **Deliverables**: `.github/skills/hierarchy-validation/SKILL.md`, `.github/skills/hierarchy-validation/scripts/check_decomposition_coverage.py`, `.github/skills/hierarchy-validation/scripts/test_check_decomposition_coverage.py`
+  - **Deliverables**: `.github/skills/edps-hierarchy-validation/SKILL.md`, `.github/skills/edps-hierarchy-validation/scripts/check_decomposition_coverage.py`, `.github/skills/edps-hierarchy-validation/scripts/test_check_decomposition_coverage.py`
 - **T08** - Update edps-compliance Scoring (*development*, *P0*)
   - **Description**: Add EP-5: disposition coverage and decomposition depth coverage per model and level, as metrics. Include the HC and HE rules in the score's denominator, and never report COMPLIANT while HC-1, HE-1 or HE-3 fails.
   - **Acceptance Criteria**:
@@ -116,7 +116,7 @@
     - [ ] run_gate.py --lint and the integration suite pass
   - **Dependencies**: T07
   - **Requirements**: R-031, R-036, R-045
-  - **Deliverables**: `.github/skills/hierarchy-management/gate.json`, `.github/skills/edps-workflow-orchestrator/scripts/run_gate.py`, `.github/skills/edps-skill-navigator/SKILL.md`, `.github/skills/integration-testing/scripts/run_suite.py`
+  - **Deliverables**: `.github/skills/edps-hierarchy-management/gate.json`, `.github/skills/edps-workflow-orchestrator/scripts/run_gate.py`, `.github/skills/edps-skill-navigator/SKILL.md`, `.github/skills/edps-integration-testing/scripts/run_suite.py`
 - **T10** - Show Dispositions and Owners in the Org Model Map (*development*, *P1*)
   - **Description**: Show a planned control as a placeholder node, and draw business entities under their owning sub-model, in the map data and the page.
   - **Acceptance Criteria**:
@@ -125,7 +125,7 @@
     - [ ] The page shows placeholder nodes distinctly
   - **Dependencies**: T02
   - **Requirements**: R-034, R-035
-  - **Deliverables**: `.github/skills/org-model-map/scripts/build_map_data.py`, `.github/skills/org-model-map/references/map-data-format.md`, `.github/skills/org-model-map/assets/map-scene.js`
+  - **Deliverables**: `.github/skills/edps-org-model-map/scripts/build_map_data.py`, `.github/skills/edps-org-model-map/references/map-data-format.md`, `.github/skills/edps-org-model-map/assets/map-scene.js`
 
 ### Phase 4 - Acceptance Before Remediation
 **Description**: Show on this branch's unchanged orgModel that the new checks report the missing work.  

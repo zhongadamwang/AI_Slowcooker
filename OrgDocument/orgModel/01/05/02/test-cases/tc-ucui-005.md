@@ -7,7 +7,7 @@
 |---|---|
 | Category | Functional |
 | Process step | [4. Validate alignment](../process.md) |
-| Skill | model-validatealignment |
+| Skill | edps-model-validatealignment |
 | Status | Planned |
 | Origin | Written by PRJ-10 T06 |
 
@@ -18,4 +18,4 @@ Two boundaries: one consistent, one with a use case citing an entity that does n
 
 | # | Action | Expected result |
 |---|---|---|
-| 1 | Run the `model-validatealignment` validator with `--root` over both. | The first passes; the second fails with the missing entity named in the report. |
+| 1 | Run the `edps-model-validatealignment` validator with `--root` over both. | The first passes; the second fails with the missing entity named in the report. |

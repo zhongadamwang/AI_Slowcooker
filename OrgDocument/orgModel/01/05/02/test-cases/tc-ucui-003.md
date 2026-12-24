@@ -7,7 +7,7 @@
 |---|---|
 | Category | Functional |
 | Process step | [3. Generate the UI model](../process.md) |
-| Skill | ui-generatemodel |
+| Skill | edps-ui-generatemodel |
 | Status | Planned |
 | Origin | Written by PRJ-10 T06 |
 
@@ -18,4 +18,4 @@ One software and one non-software boundary, each with a use-case model.
 
 | # | Action | Expected result |
 |---|---|---|
-| 1 | Run `ui-generatemodel` on both. | The software boundary gets `ui-model.md/.json`; the non-software boundary is refused. |
+| 1 | Run `edps-ui-generatemodel` on both. | The software boundary gets `ui-model.md/.json`; the non-software boundary is refused. |

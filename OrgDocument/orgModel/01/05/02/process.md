@@ -25,19 +25,19 @@ flowchart TD
 ### 1. Check the boundary type
 Read the `## System Boundary` section; a boundary marked `unknown` is refused until the Developer declares it.
 
-**Skill**: usecase-generatemodel. **Test cases**: [tc-ucui-001](test-cases/tc-ucui-001.md)
+**Skill**: edps-usecase-generatemodel. **Test cases**: [tc-ucui-001](test-cases/tc-ucui-001.md)
 
 ### 2. Generate the use-case model
 Write the boundary's actors, use cases traced to requirements, and one script per use case.
 
-**Skill**: usecase-generatemodel. **Test cases**: [tc-ucui-002](test-cases/tc-ucui-002.md)
+**Skill**: edps-usecase-generatemodel. **Test cases**: [tc-ucui-002](test-cases/tc-ucui-002.md)
 
 ### 3. Generate the UI model
 For a software boundary only: aggregate domain entities into UI model entries.
 
-**Skill**: ui-generatemodel. **Test cases**: [tc-ucui-003](test-cases/tc-ucui-003.md), [tc-ucui-004](test-cases/tc-ucui-004.md)
+**Skill**: edps-ui-generatemodel. **Test cases**: [tc-ucui-003](test-cases/tc-ucui-003.md), [tc-ucui-004](test-cases/tc-ucui-004.md)
 
 ### 4. Validate alignment
 Check that the domain, use-case and UI models refer to the same entities and boundaries, and write the report.
 
-**Skill**: model-validatealignment. **Test cases**: [tc-ucui-005](test-cases/tc-ucui-005.md)
+**Skill**: edps-model-validatealignment. **Test cases**: [tc-ucui-005](test-cases/tc-ucui-005.md)

@@ -12,7 +12,7 @@
 | **Screen Inventory** | The standalone artifact listing all identified screens for a project | Screen List, Prototype Index | Stored in `artifacts/UI Prototype/`, not embedded in the consolidated design document |
 | **Layout Specification** | A Markdown document with embedded HTML/CSS code for a single screen, literal enough to guide implementation | Layout Spec | Distinct from a descriptive wireframe — must contain real, usable markup/styling |
 | **Interactive Mockup** | A standalone, clickable HTML/JS file a stakeholder can open directly in a browser | Clickable Mockup, Prototype File | Must run via `file://` with zero build step, package manager, or server |
-| **Interaction Flow** | A Mermaid-diagrammed model of navigation between screens | Flow Diagram, Navigation Flow | Follows `diagram-generatecollaboration`'s existing Mermaid conventions |
+| **Interaction Flow** | A Mermaid-diagrammed model of navigation between screens | Flow Diagram, Navigation Flow | Follows `edps-diagram-generatecollaboration`'s existing Mermaid conventions |
 | **Flow/Mockup Consistency Check** | Automated verification that a flow diagram's edges match the mockup's actual clickable transitions | Consistency Gate, Flow Validation | Implemented as a gate check, not a manual review step |
 
 ### Domain-UI Alignment Concepts
@@ -24,7 +24,7 @@
 | **Derived UI Model** | A role/context-scoped UI Model (e.g., Admin, Customer) adapted from the base | Role-Based UI Model | Filtered/adapted view, never independently authored |
 | **UI Model Entry** | A single aggregation record within a UI Model — one UI-facing concept and the domain entities it combines | Model Entry | The direct traceability target for Screens |
 | **Aggregation** | The conceptual operation by which multiple domain entities combine into one UI-facing concept | Domain Aggregation | Core mechanism the UI Model exists to capture |
-| **Co-Evolution** | The requirement that UI Model changes and domain model changes stay synchronized through coordination with `domain-alignentities`/`model-integration` | Synchronized Evolution | Prevents the UI Model from silently diverging from the domain model |
+| **Co-Evolution** | The requirement that UI Model changes and domain model changes stay synchronized through coordination with `edps-domain-alignentities`/`edps-model-integration` | Synchronized Evolution | Prevents the UI Model from silently diverging from the domain model |
 | **Regenerate-on-Change** | The policy that dependent Screens/derived models are regenerated (not merely flagged stale) when their upstream UI Model or base model changes | Auto-Regeneration Policy | Each regeneration appends a Changelog entry |
 
 ### Design Document Concepts
@@ -40,8 +40,8 @@
 | Term | Definition | Synonyms | Notes |
 |------|------------|----------|--------|
 | **Mockup-Driven Discussion** | Using the literal clickable mockup as the basis for stakeholder conversation, including following observed navigation | Prototype Walkthrough | Observed clicks/paths can surface where the flow diagram needs correction |
-| **Feedback Item** | A single piece of structured stakeholder feedback captured during a mockup discussion | Structured Feedback | Routed into `change-management`'s existing structured change-document workflow, not a separate ad-hoc mechanism |
-| **Solo-Mode Role-Play** | The developer assuming a stakeholder role perspective during discussion when no real stakeholder is available | Role-Played Review | Assumptions documented inline; applies the existing `process-w5h` solo-mode pattern (Iteration 4) |
+| **Feedback Item** | A single piece of structured stakeholder feedback captured during a mockup discussion | Structured Feedback | Routed into `edps-change-management`'s existing structured change-document workflow, not a separate ad-hoc mechanism |
+| **Solo-Mode Role-Play** | The developer assuming a stakeholder role perspective during discussion when no real stakeholder is available | Role-Played Review | Assumptions documented inline; applies the existing `edps-process-w5h` solo-mode pattern (Iteration 4) |
 
 ### Import & Conformance Concepts
 

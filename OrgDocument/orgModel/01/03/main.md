@@ -27,7 +27,7 @@
 
 Finds the domain concepts in a project's requirements and compares them with the organization's existing models: extracts entities, concepts, terms and relationships, aligns them with the org model, and proposes the concepts it is missing.
 
-**Skills**: domain-extractconcepts, domain-alignentities, domain-proposenewconcepts.
+**Skills**: edps-domain-extractconcepts, edps-domain-alignentities, edps-domain-proposenewconcepts.
 
 ## Requirements Source
 

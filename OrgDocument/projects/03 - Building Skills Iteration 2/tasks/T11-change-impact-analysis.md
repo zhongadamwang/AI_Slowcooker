@@ -48,7 +48,7 @@ Implement change impact analysis that traces how changes at one hierarchy level 
 
 ## Implementation Summary
 
-- Created new `change-impact-analysis` skill at `.github/skills/change-impact-analysis/SKILL.md`
+- Created new `change-impact-analysis` skill at `.github/skills/edps-change-impact-analysis/SKILL.md`
 - Implements 8 impact rules across 2 groups:
   - **Group CI** (CI-1 through CI-5): Artifact-level impact tracing — parent reference impact (CI-1), child navigation cascade (CI-2), participant propagation (CI-3), hierarchy index impact (CI-4), and side-document impact (CI-5)
   - **Group CR** (CR-1 through CR-3): Requirement change tracing — artifact mapping (CR-1), boundary impact identification (CR-2), downstream propagation (CR-3)

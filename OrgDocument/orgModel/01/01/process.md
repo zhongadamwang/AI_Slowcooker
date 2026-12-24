@@ -23,24 +23,24 @@ flowchart TD
 ### 1. Create the project
 Create the project folders with a main.md in each, the metadata and the registry row, after the Developer confirms the preview.
 
-**Skill**: project-document-management. **Test cases**: [tc-project-001](test-cases/tc-project-001.md)
+**Skill**: edps-project-document-management. **Test cases**: [tc-project-001](test-cases/tc-project-001.md)
 
 ### 2. Write the plan and track the tasks
 Write the project plan from the plan-* outputs and keep each task's status, dates and criteria current.
 
-**Skill**: project-planning-tracking. **Test cases**: [tc-tracking-001](test-cases/tc-tracking-001.md)
+**Skill**: edps-project-planning-tracking. **Test cases**: [tc-tracking-001](test-cases/tc-tracking-001.md)
 
 ### 3. Publish tasks as issues
 Create a GitHub issue for each task file, or update the one it links to.
 
-**Skill**: github-issue-create-update. **Test cases**: [tc-github-001](test-cases/tc-github-001.md), [tc-github-002](test-cases/tc-github-002.md), [tc-github-006](test-cases/tc-github-006.md)
+**Skill**: edps-github-issue-create-update. **Test cases**: [tc-github-001](test-cases/tc-github-001.md), [tc-github-002](test-cases/tc-github-002.md), [tc-github-006](test-cases/tc-github-006.md)
 
 ### 4. Sync status from GitHub
 Update local task files from the state of their issues.
 
-**Skill**: github-issue-sync-status. **Test cases**: [tc-github-003](test-cases/tc-github-003.md), [tc-github-004](test-cases/tc-github-004.md), [tc-github-005](test-cases/tc-github-005.md)
+**Skill**: edps-github-issue-sync-status. **Test cases**: [tc-github-003](test-cases/tc-github-003.md), [tc-github-004](test-cases/tc-github-004.md), [tc-github-005](test-cases/tc-github-005.md)
 
 ### 5. Report status
 Write a status report for the chosen audience from the plan and tracking.
 
-**Skill**: project-status-reporting. **Test cases**: [tc-status-001](test-cases/tc-status-001.md)
+**Skill**: edps-project-status-reporting. **Test cases**: [tc-status-001](test-cases/tc-status-001.md)

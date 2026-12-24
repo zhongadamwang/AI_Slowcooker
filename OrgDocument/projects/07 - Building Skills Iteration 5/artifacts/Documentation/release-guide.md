@@ -12,7 +12,7 @@ S5 — Design & Visualization now includes three new skills alongside the existi
 - **`ui-generatemodel` (S40)** — generates a software boundary's UI Model from its use-case model, closing the previous manual-authoring gap
 - **`model-validatealignment` (S39)** — validates cross-model (domain/process/use-case/UI) entity and boundary alignment at the end of every modeling round
 
-All three skills share one contract: [`cross-model-alignment-contract.md`](../../../../.github/skills/model-validatealignment/references/cross-model-alignment-contract.md). Read that document for the authoritative schema; this guide explains **how to actually use these skills day-to-day**.
+All three skills share one contract: [`cross-model-alignment-contract.md`](../../../../.github/skills/edps-model-validatealignment/references/cross-model-alignment-contract.md). Read that document for the authoritative schema; this guide explains **how to actually use these skills day-to-day**.
 
 ## Applicability — What Runs Where
 
@@ -65,7 +65,7 @@ If you're working in a project whose boundaries were decomposed **before** PRJ-0
 
 ## Where to Look for Working Examples
 
-- **Three-level worked example** (non-software root → software child → software grandchild), reused consistently across T01–T05: [`model-validatealignment/fixtures/three-level-valid/`](../../../../.github/skills/model-validatealignment/fixtures/three-level-valid/), [`usecase-generatemodel/examples/three-level-worked-example/`](../../../../.github/skills/usecase-generatemodel/examples/three-level-worked-example/), [`ui-generatemodel/examples/three-level-worked-example/`](../../../../.github/skills/ui-generatemodel/examples/three-level-worked-example/)
+- **Three-level worked example** (non-software root → software child → software grandchild), reused consistently across T01–T05: [`model-validatealignment/fixtures/three-level-valid/`](../../../../.github/skills/edps-model-validatealignment/fixtures/three-level-valid/), [`usecase-generatemodel/examples/three-level-worked-example/`](../../../../.github/skills/edps-usecase-generatemodel/examples/three-level-worked-example/), [`ui-generatemodel/examples/three-level-worked-example/`](../../../../.github/skills/edps-ui-generatemodel/examples/three-level-worked-example/)
 - **Full screen pipeline run** against a real generated UI model (T07, this release): [`Testing/worked-example/child-software-boundary/UI Prototype/`](Testing/worked-example/child-software-boundary/UI%20Prototype/)
 - **Negative examples** (all six required failure/clarification categories): [`Testing/worked-example/negative-examples/`](Testing/worked-example/negative-examples/)
 - **Requirement coverage**: [`Testing/requirement-coverage-matrix.md`](Testing/requirement-coverage-matrix.md)

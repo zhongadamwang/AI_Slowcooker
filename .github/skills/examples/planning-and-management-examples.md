@@ -2,14 +2,14 @@
 
 Complete examples for project planning, tracking, scope management, and change control.
 
-## 📁 project-document-management
+## 📁 edps-project-document-management
 
 Initialize and structure project documentation following hierarchical folder guidelines.
 
 ### New Project Initialization
 
 ```markdown
-@workspace Use project-document-management skill to initialize a new project:
+@workspace Use edps-project-document-management skill to initialize a new project:
 
 Project Details:
 - Name: Customer Portal Redesign
@@ -33,7 +33,7 @@ Create complete project structure with folders, templates, and initial documenta
 ### Enterprise Project Setup
 
 ```markdown
-@workspace Use project-document-management skill for enterprise project setup:
+@workspace Use edps-project-document-management skill for enterprise project setup:
 
 Enterprise Context:
 - Program: Digital Transformation Initiative
@@ -53,7 +53,7 @@ Create enterprise-grade project structure with compliance templates.
 ### Multi-Phase Project Structure
 
 ```markdown
-@workspace Use project-document-management skill for phased project setup:
+@workspace Use edps-project-document-management skill for phased project setup:
 
 Project: Customer Portal Redesign (CPR-2024)
 
@@ -80,14 +80,14 @@ Create phase-based project structure.
 
 ---
 
-## 📋 project-planning-tracking
+## 📋 edps-project-planning-tracking
 
 Create project plans, track milestones, and monitor progress with structured templates.
 
 ### Comprehensive Project Planning
 
 ```markdown
-@workspace Use project-planning-tracking skill to create detailed project plan:
+@workspace Use edps-project-planning-tracking skill to create detailed project plan:
 
 Project: Customer Portal Redesign (CPR-2024)
 Current State: Project initialized, requirements gathering started
@@ -113,7 +113,7 @@ Create detailed project plan with task breakdown, resource allocation, and timel
 ### Agile/Sprint Planning Integration
 
 ```markdown
-@workspace Use project-planning-tracking skill with Agile methodology:
+@workspace Use edps-project-planning-tracking skill with Agile methodology:
 
 Project: Customer Portal Redesign (CPR-2024)
 Methodology: Scrum with 2-week sprints
@@ -138,7 +138,7 @@ Generate sprint-based project plan with backlog prioritization.
 ### Resource and Dependency Planning
 
 ```markdown
-@workspace Use project-planning-tracking skill with focus on resource management:
+@workspace Use edps-project-planning-tracking skill with focus on resource management:
 
 Project: Customer Portal Redesign (CPR-2024)
 
@@ -166,14 +166,14 @@ Create resource allocation plan with dependency management and risk mitigation.
 
 ---
 
-## 🎯 process-scopemin
+## 🎯 edps-process-scopemin
 
 Identify minimal viable scope, prioritize features, and define MVP boundaries.
 
 ### MVP Scope Definition
 
 ```markdown
-@workspace Use process-scopemin skill to define MVP scope:
+@workspace Use edps-process-scopemin skill to define MVP scope:
 
 Project: Customer Portal Redesign (CPR-2024)
 Current State: Requirements processed, domain model complete
@@ -198,7 +198,7 @@ Analyze and prioritize features for MVP definition.
 ### Feature Prioritization Analysis
 
 ```markdown
-@workspace Use process-scopemin skill for detailed feature prioritization:
+@workspace Use edps-process-scopemin skill for detailed feature prioritization:
 
 Project: Customer Portal Redesign (CPR-2024)
 
@@ -225,7 +225,7 @@ Create prioritization matrix with MVP boundary recommendations.
 ### Risk-Based Scope Management
 
 ```markdown
-@workspace Use process-scopemin skill with risk assessment:
+@workspace Use edps-process-scopemin skill with risk assessment:
 
 Project: Customer Portal Redesign (CPR-2024)
 
@@ -254,14 +254,14 @@ Input: requirements.json and project constraints for CPR-2024
 
 ---
 
-## 🔄 change-management
+## 🔄 edps-change-management
 
 Track and document requirement changes with automated referencing and impact analysis.
 
 ### Change Request Processing
 
 ```markdown
-@workspace Use change-management skill to process this change request:
+@workspace Use edps-change-management skill to process this change request:
 
 Project: Customer Portal Redesign (CPR-2024)
 Change Type: SCOPE-CHG
@@ -291,7 +291,7 @@ Process change request with full impact analysis.
 ### Regulatory Change Management
 
 ```markdown
-@workspace Use change-management skill for regulatory compliance change:
+@workspace Use edps-change-management skill for regulatory compliance change:
 
 Project: Customer Portal Redesign (CPR-2024)
 Change Type: PROC-CHG
@@ -320,7 +320,7 @@ Project Status:
 ### Scope Reduction Change
 
 ```markdown
-@workspace Use change-management skill for scope reduction:
+@workspace Use edps-change-management skill for scope reduction:
 
 Project: Customer Portal Redesign (CPR-2024)
 Change Type: SCOPE-CHG
@@ -350,14 +350,14 @@ New Target: Launch in 4 months instead of 6
 
 ---
 
-## 📊 project-status-reporting
+## 📊 edps-project-status-reporting
 
 Generate status reports, executive dashboards, and stakeholder communications.
 
 ### Executive Status Dashboard
 
 ```markdown
-@workspace Use project-status-reporting skill to generate executive status report:
+@workspace Use edps-project-status-reporting skill to generate executive status report:
 
 Project: Customer Portal Redesign (CPR-2024)
 Report Type: Executive Monthly Dashboard
@@ -386,7 +386,7 @@ Generate executive summary with key achievements, risks, and next steps.
 ### Stakeholder Communication Report
 
 ```markdown
-@workspace Use project-status-reporting skill for stakeholder communication:
+@workspace Use edps-project-status-reporting skill for stakeholder communication:
 
 Project: Customer Portal Redesign (CPR-2024)
 Report Type: Stakeholder Update
@@ -410,7 +410,7 @@ Generate detailed stakeholder communication with actionable next steps.
 ### Project Health Assessment
 
 ```markdown
-@workspace Use project-status-reporting skill for comprehensive project health check:
+@workspace Use edps-project-status-reporting skill for comprehensive project health check:
 
 Project: Customer Portal Redesign (CPR-2024)
 Assessment Type: Project Health Review
@@ -450,13 +450,13 @@ Generate comprehensive health assessment with recommendations for steering commi
 Project: Customer Portal Redesign (CPR-2024)
 
 Phase 1 - Project Initialization:
-1. Use project-document-management skill to set up project structure
-2. Use project-planning-tracking skill to create detailed project plan
-3. Use process-scopemin skill to define MVP and feature prioritization
+1. Use edps-project-document-management skill to set up project structure
+2. Use edps-project-planning-tracking skill to create detailed project plan
+3. Use edps-process-scopemin skill to define MVP and feature prioritization
 
 Phase 2 - Execution Management:
-4. Set up change-management system for requirement changes
-5. Use project-status-reporting skill for monthly status reports
+4. Set up edps-change-management system for requirement changes
+5. Use edps-project-status-reporting skill for monthly status reports
 6. Monitor scope, timeline, and budget throughout execution
 
 Phase 3 - Delivery & Closure:
@@ -481,16 +481,16 @@ Project: Customer Portal Redesign (CPR-2024)
 Current State: Month 3, multiple change requests pending
 
 Change Management Workflow:
-1. Use change-management skill to assess pending changes:
+1. Use edps-change-management skill to assess pending changes:
    - Crypto wallet integration request
    - Early launch requirement (2 months acceleration)
    - Budget reduction (15% cut)
 
-2. Use process-scopemin skill to re-evaluate MVP scope with new constraints
+2. Use edps-process-scopemin skill to re-evaluate MVP scope with new constraints
 
-3. Use project-planning-tracking skill to revise timeline and resource allocation
+3. Use edps-project-planning-tracking skill to revise timeline and resource allocation
 
-4. Use project-status-reporting skill to communicate impacts to stakeholders
+4. Use edps-project-status-reporting skill to communicate impacts to stakeholders
 
 Generate revised project plan with change impact assessment and stakeholder communication.
 ```
@@ -498,7 +498,7 @@ Generate revised project plan with change impact assessment and stakeholder comm
 ## Pro Tips 💡
 
 ### Effective Project Management
-- **Start with structure**: Always use project-document-management first
+- **Start with structure**: Always use edps-project-document-management first
 - **Plan iteratively**: Update plans as requirements and constraints evolve
 - **Track consistently**: Regular status reporting prevents small issues from becoming big problems
 - **Manage scope actively**: Use scope-min tools to make informed trade-off decisions

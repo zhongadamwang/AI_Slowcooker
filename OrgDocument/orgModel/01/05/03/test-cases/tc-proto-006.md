@@ -7,7 +7,7 @@
 |---|---|
 | Category | Process |
 | Process step | [6. Walk through and capture feedback](../process.md) |
-| Skill | screen-discussfeedback |
+| Skill | edps-screen-discussfeedback |
 | Status | Planned |
 | Origin | Written by PRJ-10 T06 |
 
@@ -18,4 +18,4 @@ A mockup and a reviewer (or, in solo mode, a role-played one).
 
 | # | Action | Expected result |
 |---|---|---|
-| 1 | Walk through the mockup with `screen-discussfeedback` and give two pieces of feedback. | Both appear in `feedback-log.md`, each with a screen reference and a `change-management` record. |
+| 1 | Walk through the mockup with `edps-screen-discussfeedback` and give two pieces of feedback. | Both appear in `feedback-log.md`, each with a screen reference and a `edps-change-management` record. |

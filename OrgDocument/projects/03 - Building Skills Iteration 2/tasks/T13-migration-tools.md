@@ -70,7 +70,7 @@ Build migration utilities to convert existing flat Project 1 collaboration diagr
 
 ## Completion Notes
 
-- Created new `migration-tools` skill at `.github/skills/migration-tools/SKILL.md`
+- Created new `migration-tools` skill at `.github/skills/edps-migration-tools/SKILL.md`
 - Implements 7-step workflow: source loading, stereotype inference (6 priority rules), boundary detection (4 grouping rules), enhanced diagram block generation, requirement traceability preservation, enhanced JSON generation, and migration log generation
 - Stereotype inference delegates keyword heuristics from `diagram-generatecollaboration` §Participant Stereotype Classification
 - Boundary box color palette aligned with `diagram-generatecollaboration` §Box Syntax Generation

@@ -2,14 +2,14 @@
 
 Complete examples for extracting, aligning, and evolving domain concepts from requirements.
 
-## 🎯 domain-extractconcepts
+## 🎯 edps-domain-extractconcepts
 
 Identify business domain entities, concepts, and relationships from processed requirements.
 
 ### Basic Entity Extraction
 
 ```markdown
-@workspace Use the domain-extractconcepts skill to identify key business entities:
+@workspace Use the edps-domain-extractconcepts skill to identify key business entities:
 
 Input: projects/MBA-2024/artifacts/Analysis/requirements.json
 
@@ -26,7 +26,7 @@ Project ID: MBA-2024
 ### Industry-Specific Domain Analysis
 
 ```markdown
-@workspace Use domain-extractconcepts skill with banking domain context:
+@workspace Use edps-domain-extractconcepts skill with banking domain context:
 
 Industry Context: 
 - Banking/Financial Services
@@ -42,7 +42,7 @@ Input: projects/MBA-2024/artifacts/Analysis/requirements.json
 ### Hierarchical Concept Mapping
 
 ```markdown
-@workspace Use domain-extractconcepts skill to create hierarchical domain model:
+@workspace Use edps-domain-extractconcepts skill to create hierarchical domain model:
 
 Requirements Context: Multi-level banking system
 - Corporate level: Bank, Branch, RegionalOffice
@@ -65,14 +65,14 @@ Input: requirements.json for MBA-2024
 
 ---
 
-## 🔄 domain-alignentities
+## 🔄 edps-domain-alignentities
 
 Align extracted concepts with existing organizational domain models.
 
 ### Alignment with Existing Systems
 
 ```markdown
-@workspace Use domain-alignentities skill to align concepts with our existing banking system:
+@workspace Use edps-domain-alignentities skill to align concepts with our existing banking system:
 
 Existing Domain Model:
 - Core Banking System entities: Customer, Account, Product, Transaction
@@ -93,7 +93,7 @@ Project ID: MBA-2024
 ### Cross-System Integration Analysis
 
 ```markdown
-@workspace Use domain-alignentities skill for enterprise architecture alignment:
+@workspace Use edps-domain-alignentities skill for enterprise architecture alignment:
 
 Enterprise Systems Context:
 - Core Banking Platform (IBM)
@@ -110,7 +110,7 @@ Input: domain-concepts.json for MBA-2024
 ### Standards Compliance Alignment
 
 ```markdown
-@workspace Use domain-alignentities skill with industry standard alignment:
+@workspace Use edps-domain-alignentities skill with industry standard alignment:
 
 Industry Standards:
 - ISO 20022 Payment Message Standards
@@ -132,14 +132,14 @@ Input: projects/MBA-2024/artifacts/Analysis/domain-concepts.json
 
 ---
 
-## 🚀 domain-proposenewconcepts
+## 🚀 edps-domain-proposenewconcepts
 
 Propose new domain concepts to fill gaps in coverage and functionality.
 
 ### Gap Analysis and Proposals
 
 ```markdown
-@workspace Use domain-proposenewconcepts skill to identify and propose missing concepts:
+@workspace Use edps-domain-proposenewconcepts skill to identify and propose missing concepts:
 
 Current State: domain-alignment.json for MBA-2024 shows some gaps
 
@@ -158,7 +158,7 @@ Input: projects/MBA-2024/artifacts/Analysis/domain-alignment.json
 ### Future-State Domain Planning
 
 ```markdown
-@workspace Use domain-proposenewconcepts skill for strategic domain evolution:
+@workspace Use edps-domain-proposenewconcepts skill for strategic domain evolution:
 
 Strategic Direction:
 - Move to Open Banking APIs
@@ -175,7 +175,7 @@ Input: domain-alignment.json for MBA-2024
 ### Innovation-Driven Concept proposals
 
 ```markdown
-@workspace Use domain-proposenewconcepts skill with innovation focus:
+@workspace Use edps-domain-proposenewconcepts skill with innovation focus:
 
 Innovation Areas:
 - Blockchain/DLT integration concepts
@@ -198,14 +198,14 @@ Input: projects/MBA-2024/artifacts/Analysis/domain-alignment.json
 
 ---
 
-## 📊 diagram-generatecollaboration
+## 📊 edps-diagram-generatecollaboration
 
 Generate system interaction diagrams from domain concepts.
 
 ### System Interaction Diagrams
 
 ```markdown
-@workspace Use diagram-generatecollaboration skill to create system interaction models:
+@workspace Use edps-diagram-generatecollaboration skill to create system interaction models:
 
 Input Sources:
 - projects/MBA-2024/artifacts/Analysis/domain-concepts.json
@@ -226,7 +226,7 @@ Project ID: MBA-2024
 ### Stakeholder Collaboration Mapping
 
 ```markdown
-@workspace Use diagram-generatecollaboration skill for stakeholder interaction analysis:
+@workspace Use edps-diagram-generatecollaboration skill for stakeholder interaction analysis:
 
 Stakeholder Context (from W5H analysis):
 - Bank Customers (primary users)
@@ -247,7 +247,7 @@ Input: All analysis artifacts for MBA-2024
 ### Technical Architecture Visualization
 
 ```markdown
-@workspace Use diagram-generatecollaboration skill for technical architecture diagrams:
+@workspace Use edps-diagram-generatecollaboration skill for technical architecture diagrams:
 
 Technical Context:
 - Mobile App (iOS/Android)
@@ -284,10 +284,10 @@ Input: Domain and system analysis for MBA-2024
 Prerequisites: Completed requirements processing for MBA-2024
 
 Pipeline Steps:
-1. Use domain-extractconcepts skill on requirements.json
-2. Use domain-alignentities skill with our existing banking system context
-3. Use domain-proposenewconcepts skill for gap filling and innovation
-4. Use diagram-generatecollaboration skill for visualization
+1. Use edps-domain-extractconcepts skill on requirements.json
+2. Use edps-domain-alignentities skill with our existing banking system context
+3. Use edps-domain-proposenewconcepts skill for gap filling and innovation
+4. Use edps-diagram-generatecollaboration skill for visualization
 
 Output: Complete domain model with visualizations for MBA-2024
 
@@ -313,7 +313,7 @@ Stakeholder Feedback:
 4. "Need integration concepts for third-party financial services"
 
 Refine:
-1. Update domain-extractconcepts with additional detail
+1. Update edps-domain-extractconcepts with additional detail
 2. Re-align with enhanced entity requirements
 3. Propose additional concepts for gaps
 4. Update collaboration diagrams
@@ -331,7 +331,7 @@ Projects to Align:
 - CPC-2024 (Customer Portal Redesign)  
 - API-2024 (Open Banking API Platform)
 
-Use domain-alignentities skill to:
+Use edps-domain-alignentities skill to:
 1. Identify shared domain concepts across projects
 2. Resolve naming and definition conflicts
 3. Create unified enterprise domain vocabulary
@@ -370,9 +370,9 @@ Generate enterprise domain alignment recommendations.
 
 After completing domain modeling:
 
-1. **Scope Definition**: Use `process-scopemin` to prioritize domain concepts for MVP
-2. **Project Planning**: Use `project-planning-tracking` to plan domain implementation
-3. **Change Management**: Set up `change-management` for domain evolution
-4. **Status Reporting**: Use `project-status-reporting` for stakeholder communication
+1. **Scope Definition**: Use `edps-process-scopemin` to prioritize domain concepts for MVP
+2. **Project Planning**: Use `edps-project-planning-tracking` to plan domain implementation
+3. **Change Management**: Set up `edps-change-management` for domain evolution
+4. **Status Reporting**: Use `edps-project-status-reporting` for stakeholder communication
 
 See `planning-and-management-examples.md` for project execution guidance.

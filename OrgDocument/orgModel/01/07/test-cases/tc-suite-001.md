@@ -7,7 +7,7 @@
 |---|---|
 | Category | Functional |
 | Process step | [3. Run the suite](../process.md) |
-| Skill | integration-testing |
+| Skill | edps-integration-testing |
 | Status | Planned |
 | Origin | Written by PRJ-10 T05 |
 
@@ -18,4 +18,4 @@ The skill suite in `.github/skills`.
 
 | # | Action | Expected result |
 |---|---|---|
-| 1 | Run `python3 .github/skills/integration-testing/scripts/run_suite.py`. | Every check runs; the summary gives passed and total; each failing check names its skill and test. |
+| 1 | Run `python3 .github/skills/edps-integration-testing/scripts/run_suite.py`. | Every check runs; the summary gives passed and total; each failing check names its skill and test. |

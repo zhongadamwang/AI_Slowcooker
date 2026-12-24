@@ -11,19 +11,19 @@
 ## Participants
 
 - **Developer** (actor): Runs the iteration project and asks for this work through Process, Change and Model Integration.
-- **Process, Change and Model Integration** (actor): The parent skill group in [01](../collaboration.md). It passes the Developer's requests to the AI Assistant and the results back (hierarchy-validation HV-2; PRJ-10 DD-008).
+- **Process, Change and Model Integration** (actor): The parent skill group in [01](../collaboration.md). It passes the Developer's requests to the AI Assistant and the results back (edps-hierarchy-validation HV-2; PRJ-10 DD-008).
 - **Project Owner** (actor): Approves or rejects changes, through the Developer.
 - **AI Assistant** (boundary): The role that runs the skills for the Developer (DD-003).
-- **Change Recording** (control): `change-management`: records and classifies a change.
-- **Impact Analysis** (control): `change-impact-analysis`: traces a change through the hierarchy.
-- **Process Merge Planning** (control): `process-merge`: plans where new processes fit.
-- **Top Requirements Update** (control): `process-findtopandupdate`: finds top-level requirements and proposes model updates.
-- **Integration Planning** (control): `model-integration`: plans how concepts integrate into the models.
-- **Org Model Update** (control): `orgmodel-update`: applies accepted changes to the model documents.
+- **Change Recording** (control): `edps-change-management`: records and classifies a change.
+- **Impact Analysis** (control): `edps-change-impact-analysis`: traces a change through the hierarchy.
+- **Process Merge Planning** (control): `edps-process-merge`: plans where new processes fit.
+- **Top Requirements Update** (control): `edps-process-findtopandupdate`: finds top-level requirements and proposes model updates.
+- **Integration Planning** (control): `edps-model-integration`: plans how concepts integrate into the models.
+- **Org Model Update** (control): `edps-orgmodel-update`: applies accepted changes to the model documents.
 - **Domain Concepts** (entity): The project's concepts, alignment and proposals.
 - **Change Record** (entity): A change document in `artifacts/Changes/`.
 - **Impact Report** (entity): `change-impact-report.json/.md`.
-- **Process Merge Plan** (entity): The process-merge output.
+- **Process Merge Plan** (entity): The edps-process-merge output.
 - **Org Model Update Plan** (entity): `orgmodel-update-plan.md`.
 - **Integration Plan** (entity): `model-integration.json/.md`.
 - **Org Model** (entity): The organization's model documents.

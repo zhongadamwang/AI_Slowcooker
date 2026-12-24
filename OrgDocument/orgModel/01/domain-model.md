@@ -4,7 +4,7 @@
 
 **Hierarchy Level**: 0
 
-This process root defines no classes of its own. The artifacts that more than one stage uses (PRJ-10 DD-004) are **organization master data**, defined in the [organization's domain model](../domain-model.md) and referenced here by name; every stage references them the same way. Each stage's own artifacts are defined in its child model ([entity placement](../../../.github/skills/hierarchy-management/references/entity-placement.md)).
+This process root defines no classes of its own. The artifacts that more than one stage uses (PRJ-10 DD-004) are **organization master data**, defined in the [organization's domain model](../domain-model.md) and referenced here by name; every stage references them the same way. Each stage's own artifacts are defined in its child model ([entity placement](../../../.github/skills/edps-hierarchy-management/references/entity-placement.md)).
 
 ## Domain Class Diagram
 

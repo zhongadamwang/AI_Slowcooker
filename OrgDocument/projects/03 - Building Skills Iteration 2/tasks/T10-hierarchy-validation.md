@@ -49,7 +49,7 @@ Create validation tools that ensure hierarchy consistency across all levels. Val
 
 ## Implementation Summary
 
-- Created new `hierarchy-validation` skill at `.github/skills/hierarchy-validation/SKILL.md`
+- Created new `hierarchy-validation` skill at `.github/skills/edps-hierarchy-validation/SKILL.md`
 - Implements 14 validation rules across 3 groups:
   - **Group HV** (HV-1 through HV-5): Hierarchy structure — participant type consistency across decomposition levels
   - **Group HX** (HX-1 through HX-5): Cross-reference integrity — parent navigation, child sub-process links, and relative path correctness

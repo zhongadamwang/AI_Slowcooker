@@ -7,7 +7,7 @@
 |---|---|
 | Category | Functional |
 | Process step | [5. Assemble the design document](../process.md) |
-| Skill | screen-assembledocument |
+| Skill | edps-screen-assembledocument |
 | Status | Planned |
 | Origin | Written by PRJ-10 T06 |
 
@@ -18,4 +18,4 @@ Inventory, layout specs, mockup and flows.
 
 | # | Action | Expected result |
 |---|---|---|
-| 1 | Run `screen-assembledocument`. | `design-document.md/.json` link every screen and flow and include the prototype guide. |
+| 1 | Run `edps-screen-assembledocument`. | `design-document.md/.json` link every screen and flow and include the prototype guide. |

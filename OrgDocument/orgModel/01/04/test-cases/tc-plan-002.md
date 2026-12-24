@@ -7,7 +7,7 @@
 |---|---|
 | Category | Functional |
 | Process step | [2. Estimate the effort](../process.md) |
-| Skill | plan-estimateeffort |
+| Skill | edps-plan-estimateeffort |
 | Status | Planned |
 | Origin | Written by PRJ-10 T04 |
 
@@ -18,4 +18,4 @@ A task breakdown.
 
 | # | Action | Expected result |
 |---|---|---|
-| 1 | Run `plan-estimateeffort`, then its gate. | `effort-estimates.json/.md` give O, M, P and E for each task and an interval for the total; each task file's Estimated Effort is filled; estimates made without history say so. |
+| 1 | Run `edps-plan-estimateeffort`, then its gate. | `effort-estimates.json/.md` give O, M, P and E for each task and an interval for the total; each task file's Estimated Effort is filled; estimates made without history say so. |

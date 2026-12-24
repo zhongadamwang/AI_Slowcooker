@@ -4,7 +4,7 @@
 **Executed By**: GitHub Copilot  
 **Execution Date**: March 14, 2026  
 **Execution Method**: Static analysis of `hierarchy-management` SKILL.md and `references/hierarchy-metadata-schema.md` against each test criterion  
-**References**: [T8-test-cases.md](T8-test-cases.md), [SKILL.md](../../../../../.github/skills/hierarchy-management/SKILL.md), [hierarchy-metadata-schema.md](../../../../../.github/skills/hierarchy-management/references/hierarchy-metadata-schema.md)
+**References**: [T8-test-cases.md](T8-test-cases.md), [SKILL.md](../../../../../.github/skills/edps-hierarchy-management/SKILL.md), [hierarchy-metadata-schema.md](../../../../../.github/skills/edps-hierarchy-management/references/hierarchy-metadata-schema.md)
 
 ---
 

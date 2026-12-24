@@ -33,7 +33,7 @@ Per `project-document-management/SKILL.md` Step 3 (as updated in T02), a new pro
 ```
 **Result**: ✅ PASS — `collaboration_mode` defaults to `"solo"` per FR-02.1, recorded in both the top-level field and the first `evolution_history` entry, matching the template in `project-document-management/SKILL.md`.
 
-The gate for `project-document-management` itself (`.github/skills/project-document-management/gate.json`) includes the soft `collaboration_mode_present` check added in T02 — since the field is present, this check passes cleanly (and would not have blocked completion even if absent, since it's soft).
+The gate for `project-document-management` itself (`.github/skills/edps-project-document-management/gate.json`) includes the soft `collaboration_mode_present` check added in T02 — since the field is present, this check passes cleanly (and would not have blocked completion even if absent, since it's soft).
 
 ### Step 2 — `process-w5h` Identifies Stakeholders
 
@@ -137,4 +137,4 @@ This validation exercises both the **gate behavior** (T03: `stakeholder_confirma
 - [`../Documentation/solo-mode-guide.md`](../Documentation/solo-mode-guide.md)
 - [`../Documentation/migration-guide-collaboration-mode.md`](../Documentation/migration-guide-collaboration-mode.md)
 - `.github/skills/edps-workflow-orchestrator/SKILL.md` — gate evaluation implementation traced above
-- `.github/skills/process-w5h/gate.json` — retrofitted gate schema traced above
+- `.github/skills/edps-process-w5h/gate.json` — retrofitted gate schema traced above

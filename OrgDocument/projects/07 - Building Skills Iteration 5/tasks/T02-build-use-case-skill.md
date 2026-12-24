@@ -44,7 +44,7 @@ Prerequisite: T01. Blocks T05.
 
 Skill instructions, gate, model/script templates, examples, and focused contract tests; meaningful indexes in generated script directories.
 
-**Delivered** under `.github/skills/usecase-generatemodel/`:
+**Delivered** under `.github/skills/edps-usecase-generatemodel/`:
 
 - `SKILL.md` — full skill definition: shared-contract reference, inputs/outputs/JSON+Markdown schemas (reproducing contract Section 3 for convenience, contract remains authoritative), a 6-step workflow (Step 0's boundary-readiness gate is the load-bearing step: this skill refuses to run against an undeclared `boundary_type` rather than guessing), quality checks, and integration points
 - `gate.json` (skill ID **S32**, filling the one real gap in the orchestrator's prior S00–S38 range, per T01's Skill ID Ledger) — 8 checks (6 hard, 2 soft), all manually verified passing against the worked example

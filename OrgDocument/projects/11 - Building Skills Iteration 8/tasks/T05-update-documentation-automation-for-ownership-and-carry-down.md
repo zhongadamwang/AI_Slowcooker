@@ -40,7 +40,7 @@ Change Step 6 so domain-model.md has a domain class diagram of business entities
 
 ## Deliverables
 
-- `.github/skills/documentation-automation/SKILL.md`
+- `.github/skills/edps-documentation-automation/SKILL.md`
 
 ## Dependencies
 

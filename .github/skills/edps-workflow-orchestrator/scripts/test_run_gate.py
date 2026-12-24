@@ -142,11 +142,11 @@ class CheckTypeTests(GateTestCase):
 
 
 class HierarchyRulesTests(GateTestCase):
-    """hierarchy_rules runs hierarchy-validation's coverage rules on a process folder."""
+    """hierarchy_rules runs edps-hierarchy-validation's coverage rules on a process folder."""
 
     def setUp(self):
         super().setUp()
-        sys.path.insert(0, str(run_gate.VALIDATION_SCRIPTS.parents[1] / "hierarchy-management" / "scripts"))
+        sys.path.insert(0, str(run_gate.VALIDATION_SCRIPTS.parents[1] / "edps-hierarchy-management" / "scripts"))
         from test_build_metadata import CHILD_DIAGRAM, GRANDCHILD_DIAGRAM, make_process
         self.process = make_process(self.tmp)  # controls Orders, Pricing (decomposed), Payments, Calc (no disposition)
         self.child_diagram, self.grandchild_diagram = CHILD_DIAGRAM, GRANDCHILD_DIAGRAM
@@ -181,19 +181,19 @@ class HierarchyRulesTests(GateTestCase):
         self.assertEqual(self.status({**self.check, "rules": ["HZ-9"]}, process=self.process), "failed")
 
     def test_s10_gate_requires_hc1(self):
-        gate = json.loads((run_gate.SKILLS_DIR / "hierarchy-management" / "gate.json").read_text(encoding="utf-8"))
+        gate = json.loads((run_gate.SKILLS_DIR / "edps-hierarchy-management" / "gate.json").read_text(encoding="utf-8"))
         checks = [c for c in gate["checks"] if c["type"] == "hierarchy_rules"]
         self.assertEqual([(c["rules"], c["severity"]) for c in checks], [(["HC-1"], "hard")])
         # With no metadata yet, the folder checks (conditional on decomposed_count, DD-009) cannot be evaluated.
-        result = evaluate_gate("hierarchy-management", {**self.ctx, "process": self.process}, "rapid")
+        result = evaluate_gate("edps-hierarchy-management", {**self.ctx, "process": self.process}, "rapid")
         self.assertEqual(result["status"], "incomplete")
         from build_metadata import refresh
         refresh(self.process)
-        result = evaluate_gate("hierarchy-management", {**self.ctx, "process": self.process})
+        result = evaluate_gate("edps-hierarchy-management", {**self.ctx, "process": self.process})
         failed = [c["id"] for c in result["checks"] if c["status"] == "failed"]
         self.assertIn("control_dispositions_recorded", failed)
         self.assertFalse(result["allowed"])
-        self.assertTrue(evaluate_gate("hierarchy-management", {**self.ctx, "process": self.process}, "rapid")["allowed"])
+        self.assertTrue(evaluate_gate("edps-hierarchy-management", {**self.ctx, "process": self.process}, "rapid")["allowed"])
 
     FOLDER_CHECKS = ("boundary_folders_created", "boundary_files_complete", "parent_links_updated")
 
@@ -211,7 +211,7 @@ class HierarchyRulesTests(GateTestCase):
                    '    Clerk->>Desk: Bill\n    Desk->>Invoicing: Issue\n```\n')
         (proc / "collaboration.md").write_text(diagram.replace("{disposition}", ""), encoding="utf-8")
         refresh(proc)
-        result = evaluate_gate("hierarchy-management", {**self.ctx, "process": proc})
+        result = evaluate_gate("edps-hierarchy-management", {**self.ctx, "process": proc})
         status = {c["id"]: c["status"] for c in result["checks"]}
         self.assertEqual({k: status[k] for k in self.FOLDER_CHECKS}, dict.fromkeys(self.FOLDER_CHECKS, "not_applicable"))
         self.assertEqual(status["control_dispositions_recorded"], "failed")
@@ -219,12 +219,12 @@ class HierarchyRulesTests(GateTestCase):
         (proc / "collaboration.md").write_text(diagram.replace(
             "{disposition}", "    %% Disposition: Invoicing → leaf-by-decision — One skill\n"), encoding="utf-8")
         refresh(proc)
-        self.assertTrue(evaluate_gate("hierarchy-management", {**self.ctx, "process": proc})["allowed"])
+        self.assertTrue(evaluate_gate("edps-hierarchy-management", {**self.ctx, "process": proc})["allowed"])
 
     def test_s10_folder_checks_apply_once_a_control_is_decomposed(self):
         from build_metadata import refresh
         refresh(self.process)
-        result = evaluate_gate("hierarchy-management", {**self.ctx, "process": self.process})
+        result = evaluate_gate("edps-hierarchy-management", {**self.ctx, "process": self.process})
         status = {c["id"]: c["status"] for c in result["checks"]}
         self.assertEqual(status["boundary_folders_created"], "passed")
         self.assertNotEqual(status["boundary_files_complete"], "not_applicable")

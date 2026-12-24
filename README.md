@@ -12,7 +12,7 @@ Start with a rough idea. You do not need to choose a project number, folder layo
 @workspace Help me start a project. I want to make it easier for customers to use our portal on their phones.
 ```
 
-The [project-document-management](.github/skills/project-document-management/SKILL.md) skill can ask a few focused questions, recommend a structure, show a short preview, and confirm before creating project files. You can also ask it to proceed with sensible defaults.
+The [edps-project-document-management](.github/skills/edps-project-document-management/SKILL.md) skill can ask a few focused questions, recommend a structure, show a short preview, and confirm before creating project files. You can also ask it to proceed with sensible defaults.
 
 ### Work with an existing project
 
@@ -36,7 +36,7 @@ The [edps-skill-navigator](.github/skills/edps-skill-navigator/SKILL.md) can rec
 Use a skill by name when you know what you want:
 
 ```text
-@workspace Use requirements-ingest to turn the attached product brief into traceable, atomic requirements for OrgDocument/projects/01 - Building Skills.
+@workspace Use edps-requirements-ingest to turn the attached product brief into traceable, atomic requirements for OrgDocument/projects/01 - Building Skills.
 ```
 
 For broad requests, describe the goal instead:
@@ -53,7 +53,7 @@ Each skill name links to its detailed guide. Skills can be used individually; th
 
 | Skill | Use it to… |
 |---|---|
-| [project-document-management](.github/skills/project-document-management/SKILL.md) | Start or update a project structure, initialize process documentation, change a project archetype or collaboration mode, or validate project folders. |
+| [edps-project-document-management](.github/skills/edps-project-document-management/SKILL.md) | Start or update a project structure, initialize process documentation, change a project archetype or collaboration mode, or validate project folders. |
 | [edps-skill-navigator](.github/skills/edps-skill-navigator/SKILL.md) | Describe a goal in everyday language and get a recommended skill or sequence. |
 | [edps-workflow-orchestrator](.github/skills/edps-workflow-orchestrator/SKILL.md) | Start, track, resume, or manage a multi-skill workflow with prerequisites and project state. |
 
@@ -61,56 +61,56 @@ Each skill name links to its detailed guide. Skills can be used individually; th
 
 | Skill | Use it to… |
 |---|---|
-| [requirements-sanitize](.github/skills/requirements-sanitize/SKILL.md) | Separate business needs from implementation, infrastructure, or operational detail in a mixed source document. Use before ingestion when that noise would obscure the business requirements. |
-| [requirements-ingest](.github/skills/requirements-ingest/SKILL.md) | Convert source documents, notes, or email into classified, traceable requirements. |
-| [requirements-merge](.github/skills/requirements-merge/SKILL.md) | Combine multiple requirement sources, identify duplicates or conflicts, and preserve where requirements came from. |
-| [goals-extract](.github/skills/goals-extract/SKILL.md) | Identify goals, success measures, constraints, assumptions, and open questions from requirements. |
-| [process-w5h](.github/skills/process-w5h/SKILL.md) | Analyze requirements from Who, What, When, Where, Why, and How perspectives. |
-| [process-scopemin](.github/skills/process-scopemin/SKILL.md) | Separate essential first-release scope from optional or later work. |
+| [edps-requirements-sanitize](.github/skills/edps-requirements-sanitize/SKILL.md) | Separate business needs from implementation, infrastructure, or operational detail in a mixed source document. Use before ingestion when that noise would obscure the business requirements. |
+| [edps-requirements-ingest](.github/skills/edps-requirements-ingest/SKILL.md) | Convert source documents, notes, or email into classified, traceable requirements. |
+| [edps-requirements-merge](.github/skills/edps-requirements-merge/SKILL.md) | Combine multiple requirement sources, identify duplicates or conflicts, and preserve where requirements came from. |
+| [edps-goals-extract](.github/skills/edps-goals-extract/SKILL.md) | Identify goals, success measures, constraints, assumptions, and open questions from requirements. |
+| [edps-process-w5h](.github/skills/edps-process-w5h/SKILL.md) | Analyze requirements from Who, What, When, Where, Why, and How perspectives. |
+| [edps-process-scopemin](.github/skills/edps-process-scopemin/SKILL.md) | Separate essential first-release scope from optional or later work. |
 
 ### Domain and process modeling
 
 | Skill | Use it to… |
 |---|---|
-| [domain-extractconcepts](.github/skills/domain-extractconcepts/SKILL.md) | Find business entities, terminology, and relationships in requirements. |
-| [domain-alignentities](.github/skills/domain-alignentities/SKILL.md) | Compare extracted concepts with existing organizational models and terminology. |
-| [domain-proposenewconcepts](.github/skills/domain-proposenewconcepts/SKILL.md) | Identify domain-model gaps and propose concepts supported by the requirements. |
-| [diagram-generatecollaboration](.github/skills/diagram-generatecollaboration/SKILL.md) | Create collaboration and related Mermaid diagrams with requirement traceability. |
-| [process-merge](.github/skills/process-merge/SKILL.md) | Integrate a new process model with existing organizational processes while minimizing overlap and disruption. |
-| [model-integration](.github/skills/model-integration/SKILL.md) | Integrate domain models and processes into the organizational model and resolve conflicts. |
-| [process-findtopandupdate](.github/skills/process-findtopandupdate/SKILL.md) | Carry detailed analysis or process changes back to top-level requirements and documents. |
-| [hierarchy-management](.github/skills/hierarchy-management/SKILL.md) | Decompose a control participant into a child process, navigate the process tree, or manage hierarchy metadata. |
-| [documentation-automation](.github/skills/documentation-automation/SKILL.md) | Generate or regenerate process, collaboration, domain-model, and navigation documents from a process model. |
-| [org-model-map](.github/skills/org-model-map/SKILL.md) | Build the data for the Org Model Map: every model, boundary, business entity with its properties, and relationship, with warnings for entities that have no class. |
-| [orgmodel-update](.github/skills/orgmodel-update/SKILL.md) | Update organizational model documents and folders based on requirements and domain analysis. |
+| [edps-domain-extractconcepts](.github/skills/edps-domain-extractconcepts/SKILL.md) | Find business entities, terminology, and relationships in requirements. |
+| [edps-domain-alignentities](.github/skills/edps-domain-alignentities/SKILL.md) | Compare extracted concepts with existing organizational models and terminology. |
+| [edps-domain-proposenewconcepts](.github/skills/edps-domain-proposenewconcepts/SKILL.md) | Identify domain-model gaps and propose concepts supported by the requirements. |
+| [edps-diagram-generatecollaboration](.github/skills/edps-diagram-generatecollaboration/SKILL.md) | Create collaboration and related Mermaid diagrams with requirement traceability. |
+| [edps-process-merge](.github/skills/edps-process-merge/SKILL.md) | Integrate a new process model with existing organizational processes while minimizing overlap and disruption. |
+| [edps-model-integration](.github/skills/edps-model-integration/SKILL.md) | Integrate domain models and processes into the organizational model and resolve conflicts. |
+| [edps-process-findtopandupdate](.github/skills/edps-process-findtopandupdate/SKILL.md) | Carry detailed analysis or process changes back to top-level requirements and documents. |
+| [edps-hierarchy-management](.github/skills/edps-hierarchy-management/SKILL.md) | Decompose a control participant into a child process, navigate the process tree, or manage hierarchy metadata. |
+| [edps-documentation-automation](.github/skills/edps-documentation-automation/SKILL.md) | Generate or regenerate process, collaboration, domain-model, and navigation documents from a process model. |
+| [edps-org-model-map](.github/skills/edps-org-model-map/SKILL.md) | Build the data for the Org Model Map: every model, boundary, business entity with its properties, and relationship, with warnings for entities that have no class. |
+| [edps-orgmodel-update](.github/skills/edps-orgmodel-update/SKILL.md) | Update organizational model documents and folders based on requirements and domain analysis. |
 
 ### Planning, tracking, and change
 
 | Skill | Use it to… |
 |---|---|
-| [plan-derivetasks](.github/skills/plan-derivetasks/SKILL.md) | Turn requirements and goals into tasks with deliverables, acceptance criteria, and dependencies. |
-| [plan-estimateeffort](.github/skills/plan-estimateeffort/SKILL.md) | Estimate task effort with rationale and uncertainty. |
-| [plan-buildschedule](.github/skills/plan-buildschedule/SKILL.md) | Build a schedule from tasks, estimates, dependencies, and constraints. |
-| [project-planning-tracking](.github/skills/project-planning-tracking/SKILL.md) | Set up project phases, milestones, task tracking, and progress updates. |
-| [project-status-reporting](.github/skills/project-status-reporting/SKILL.md) | Summarize project status for teams, stakeholders, or executives using project documentation. |
-| [change-management](.github/skills/change-management/SKILL.md) | Record a requirement, process, or specification change and its rationale and traceability. |
-| [change-impact-analysis](.github/skills/change-impact-analysis/SKILL.md) | Trace a proposed or completed change across hierarchy levels and identify affected artifacts; supports what-if analysis. |
+| [edps-plan-derivetasks](.github/skills/edps-plan-derivetasks/SKILL.md) | Turn requirements and goals into tasks with deliverables, acceptance criteria, and dependencies. |
+| [edps-plan-estimateeffort](.github/skills/edps-plan-estimateeffort/SKILL.md) | Estimate task effort with rationale and uncertainty. |
+| [edps-plan-buildschedule](.github/skills/edps-plan-buildschedule/SKILL.md) | Build a schedule from tasks, estimates, dependencies, and constraints. |
+| [edps-project-planning-tracking](.github/skills/edps-project-planning-tracking/SKILL.md) | Set up project phases, milestones, task tracking, and progress updates. |
+| [edps-project-status-reporting](.github/skills/edps-project-status-reporting/SKILL.md) | Summarize project status for teams, stakeholders, or executives using project documentation. |
+| [edps-change-management](.github/skills/edps-change-management/SKILL.md) | Record a requirement, process, or specification change and its rationale and traceability. |
+| [edps-change-impact-analysis](.github/skills/edps-change-impact-analysis/SKILL.md) | Trace a proposed or completed change across hierarchy levels and identify affected artifacts; supports what-if analysis. |
 
 ### Migration, validation, and quality
 
 | Skill | Use it to… |
 |---|---|
-| [migration-tools](.github/skills/migration-tools/SKILL.md) | Convert legacy flat collaboration diagrams to the hierarchical format while preserving traceability. |
-| [hierarchy-validation](.github/skills/hierarchy-validation/SKILL.md) | Check structural consistency, participant types, naming, and links across a process hierarchy or branch. |
+| [edps-migration-tools](.github/skills/edps-migration-tools/SKILL.md) | Convert legacy flat collaboration diagrams to the hierarchical format while preserving traceability. |
+| [edps-hierarchy-validation](.github/skills/edps-hierarchy-validation/SKILL.md) | Check structural consistency, participant types, naming, and links across a process hierarchy or branch. |
 | [edps-compliance](.github/skills/edps-compliance/SKILL.md) | Check EDPS methodology, boundaries, requirements traceability, and evolution history; get findings and remediation guidance. |
-| [integration-testing](.github/skills/integration-testing/SKILL.md) | Run the EDPS skill-suite integration and workflow validation process. |
+| [edps-integration-testing](.github/skills/edps-integration-testing/SKILL.md) | Run the EDPS skill-suite integration and workflow validation process. |
 
 ### GitHub task synchronization and skill development
 
 | Skill | Use it to… |
 |---|---|
-| [github-issue-create-update](.github/skills/github-issue-create-update/SKILL.md) | Create or update GitHub Issues from local Markdown task files and record issue references in those files. |
-| [github-issue-sync-status](.github/skills/github-issue-sync-status/SKILL.md) | Check or synchronize local task status from linked GitHub Issues and report conflicts. |
+| [edps-github-issue-create-update](.github/skills/edps-github-issue-create-update/SKILL.md) | Create or update GitHub Issues from local Markdown task files and record issue references in those files. |
+| [edps-github-issue-sync-status](.github/skills/edps-github-issue-sync-status/SKILL.md) | Check or synchronize local task status from linked GitHub Issues and report conflicts. |
 | [skill-creator](.github/skills/skill-creator/SKILL.md) | Create, improve, or package a skill for a specialized workflow. |
 
 ## Common Workflows
@@ -123,7 +123,7 @@ If the documents mix business needs with technical or operational details, clean
 Then create traceable requirements and identify goals, success measures, assumptions, and open questions.
 ```
 
-Common sequence: `requirements-sanitize` when useful → `requirements-ingest` → optionally `requirements-merge` → `goals-extract` and/or `process-w5h` → `process-scopemin`.
+Common sequence: `edps-requirements-sanitize` when useful → `edps-requirements-ingest` → optionally `edps-requirements-merge` → `edps-goals-extract` and/or `edps-process-w5h` → `edps-process-scopemin`.
 
 ### Requirements to domain model and process diagrams
 
@@ -133,7 +133,7 @@ compare them with our existing orgModel, identify any gaps, and create traceable
 Show me important assumptions before updating existing models.
 ```
 
-Common sequence: `domain-extractconcepts` → `domain-alignentities` → `domain-proposenewconcepts` as needed; use `diagram-generatecollaboration` to create diagrams. Use `process-merge` or `model-integration` when incorporating new work into an existing organizational model.
+Common sequence: `edps-domain-extractconcepts` → `edps-domain-alignentities` → `edps-domain-proposenewconcepts` as needed; use `edps-diagram-generatecollaboration` to create diagrams. Use `edps-process-merge` or `edps-model-integration` when incorporating new work into an existing organizational model.
 
 ### Plan delivery
 
@@ -143,7 +143,7 @@ derive tasks with acceptance criteria and dependencies, estimate the effort, and
 Call out unknowns instead of inventing dates or team capacity.
 ```
 
-Common sequence: `process-scopemin` → `plan-derivetasks` → `plan-estimateeffort` → `plan-buildschedule`. Use `project-planning-tracking` to manage milestones and `project-status-reporting` to communicate progress.
+Common sequence: `edps-process-scopemin` → `edps-plan-derivetasks` → `edps-plan-estimateeffort` → `edps-plan-buildschedule`. Use `edps-project-planning-tracking` to manage milestones and `edps-project-status-reporting` to communicate progress.
 
 ### Create or update a process hierarchy
 
@@ -152,7 +152,7 @@ Common sequence: `process-scopemin` → `plan-derivetasks` → `plan-estimateeff
 Keep the hierarchy links consistent, generate the child process documentation, and validate the result.
 ```
 
-Common sequence: `diagram-generatecollaboration` → `hierarchy-management` → `documentation-automation` → `hierarchy-validation` → `edps-compliance`. For changes to an existing hierarchy, use `change-impact-analysis` first to review the impact; use `change-management` to record the change.
+Common sequence: `edps-diagram-generatecollaboration` → `edps-hierarchy-management` → `edps-documentation-automation` → `edps-hierarchy-validation` → `edps-compliance`. For changes to an existing hierarchy, use `edps-change-impact-analysis` first to review the impact; use `edps-change-management` to record the change.
 
 ### Track work with GitHub Issues
 
@@ -161,7 +161,7 @@ Common sequence: `diagram-generatecollaboration` → `hierarchy-management` → 
 Show me the proposed changes and report any task files that cannot be synchronized.
 ```
 
-Use `github-issue-create-update` to publish local task files and `github-issue-sync-status` to bring issue status back into local files. GitHub access is required; provide repository access through the configured environment or approved authentication flow. Do not put access tokens in project files or commit them.
+Use `edps-github-issue-create-update` to publish local task files and `edps-github-issue-sync-status` to bring issue status back into local files. GitHub access is required; provide repository access through the configured environment or approved authentication flow. Do not put access tokens in project files or commit them.
 
 ## Project and File Structure Convention
 

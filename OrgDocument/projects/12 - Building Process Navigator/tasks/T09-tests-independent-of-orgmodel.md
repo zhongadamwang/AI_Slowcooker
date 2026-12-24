@@ -11,7 +11,7 @@
 
 ## Description
 
-`UpdateStepTest` copies the real orgModel and expects folder `01`; the hierarchy-validation baseline test now always skips ([entity placement feedback](../artifacts/Source%20Materials/EDPS%20skills%20feedback%20entity%20placement.md), other issues).
+`UpdateStepTest` copies the real orgModel and expects folder `01`; the edps-hierarchy-validation baseline test now always skips ([entity placement feedback](../artifacts/Source%20Materials/EDPS%20skills%20feedback%20entity%20placement.md), other issues).
 
 ## Objectives
 
@@ -33,4 +33,4 @@
 
 ## Result
 
-UpdateStepTest builds its tree from fixtures; the baseline test is replaced by one that checks every orgModel process has no HC or HE error; org-model-map tests that read the orgModel skip when it is absent. All suites pass with `OrgDocument/orgModel` moved aside, and with it present.
+UpdateStepTest builds its tree from fixtures; the baseline test is replaced by one that checks every orgModel process has no HC or HE error; edps-org-model-map tests that read the orgModel skip when it is absent. All suites pass with `OrgDocument/orgModel` moved aside, and with it present.

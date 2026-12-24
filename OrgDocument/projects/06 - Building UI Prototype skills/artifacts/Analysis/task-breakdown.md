@@ -60,7 +60,7 @@ Skill names below (`screen-generateinventory`, etc.) follow this framework's exi
 ### T01: Extend project-document-management with UI Prototype Artifact Category
 **Maps to**: Scope-analysis.md Core feature "Screen Inventory & UI Prototype Artifact Category" (R-601, R-601a)
 **Why first**: Every generation output needs somewhere to go; this is a small, explicit cross-skill change rather than something this project can assume into existence
-**Deliverable**: `.github/skills/project-document-management/SKILL.md` updated — new `UI Prototype` artifact category added alongside existing ones (`Analysis`, `Changes`, `Documentation`, `Sample Data`, `Source Materials`, `Testing`), including the folder-scaffolding template and `main.md` generation rule for the new folder
+**Deliverable**: `.github/skills/edps-project-document-management/SKILL.md` updated — new `UI Prototype` artifact category added alongside existing ones (`Analysis`, `Changes`, `Documentation`, `Sample Data`, `Source Materials`, `Testing`), including the folder-scaffolding template and `main.md` generation rule for the new folder
 **Acceptance Criteria**:
 - [ ] New projects initialized via `project-document-management` get an `artifacts/UI Prototype/main.md` folder when the UI Prototyping skill set is in use
 - [ ] Existing projects without this category are unaffected (additive change only)
@@ -94,7 +94,7 @@ Skill names below (`screen-generateinventory`, etc.) follow this framework's exi
 
 ### T04: Author screen-generateinventory Skill
 **Maps to**: R-601 (Screen Inventory, standalone artifact)
-**Deliverable**: New `.github/skills/screen-generateinventory/SKILL.md` (or confirmed final name per the Naming Note above) — generates `screen-inventory.md`/`.json` in `artifacts/UI Prototype/` from requirements + the UI Model (T03) input
+**Deliverable**: New `.github/skills/edps-screen-generateinventory/SKILL.md` (or confirmed final name per the Naming Note above) — generates `screen-inventory.md`/`.json` in `artifacts/UI Prototype/` from requirements + the UI Model (T03) input
 **Acceptance Criteria**:
 - [ ] Given a requirements.json + ui-model.json input, produces a screen inventory listing each screen's purpose, UI Model reference, and requirement traceability
 - [ ] Output is a standalone artifact, never embedded in a larger document (per D-6)

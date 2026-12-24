@@ -19,4 +19,4 @@ An iteration project is under way (any earlier steps are done).
 | # | Action | Expected result |
 |---|---|---|
 | 1 | Carry out step 2: the source material is turned into numbered requirements and goals (02). | The stage's skills run without errors. |
-| 2 | Check the step's outputs. | requirements.json and goals.json exist and the requirements-ingest and goals-extract gates pass. |
+| 2 | Check the step's outputs. | requirements.json and goals.json exist and the edps-requirements-ingest and edps-goals-extract gates pass. |

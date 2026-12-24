@@ -27,7 +27,7 @@
 
 Checks the work before it is released: validates the structure of the model hierarchy, scores the models' compliance with the EDPS method, and runs the skill suite's own tests and gates.
 
-**Skills**: hierarchy-validation, edps-compliance, integration-testing.
+**Skills**: edps-hierarchy-validation, edps-compliance, edps-integration-testing.
 
 ## Requirements Source
 
@@ -39,7 +39,7 @@ In scope: checking the model tree and the skill suite and reporting the results.
 
 ## Business Context
 
-A release needs the suite to pass and the models to be valid. EDPS compliance has three groups: A (boundaries, delegated to `diagram-generatecollaboration`), B (hierarchy, using `hierarchy-validation`) and C (evolutionary practice).
+A release needs the suite to pass and the models to be valid. EDPS compliance has three groups: A (boundaries, delegated to `edps-diagram-generatecollaboration`), B (hierarchy, using `edps-hierarchy-validation`) and C (evolutionary practice).
 
 ## Key Stakeholders
 

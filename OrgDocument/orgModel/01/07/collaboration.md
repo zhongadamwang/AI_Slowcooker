@@ -11,11 +11,11 @@
 ## Participants
 
 - **Developer** (actor): Runs the iteration project and asks for this work through Compliance and Validation.
-- **Compliance and Validation** (actor): The parent skill group in [01](../collaboration.md). It passes the Developer's requests to the AI Assistant and the results back (hierarchy-validation HV-2; PRJ-10 DD-008).
+- **Compliance and Validation** (actor): The parent skill group in [01](../collaboration.md). It passes the Developer's requests to the AI Assistant and the results back (edps-hierarchy-validation HV-2; PRJ-10 DD-008).
 - **AI Assistant** (boundary): The role that runs the skills for the Developer (DD-003).
-- **Hierarchy Validation Check** (control): `hierarchy-validation`: checks types, cross-references and naming across levels.
+- **Hierarchy Validation Check** (control): `edps-hierarchy-validation`: checks types, cross-references and naming across levels.
 - **Compliance Check** (control): `edps-compliance`: scores compliance in groups A, B and C.
-- **Suite Testing** (control): `integration-testing`: runs the suite's executable checks.
+- **Suite Testing** (control): `edps-integration-testing`: runs the suite's executable checks.
 - **Org Model** (entity): The model tree being checked.
 - **AI Agent Skill** (entity): The skills whose checks are run.
 - **Hierarchy Validation Report** (entity): The HV, HX and HN results.

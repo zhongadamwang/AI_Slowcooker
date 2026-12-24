@@ -40,10 +40,10 @@ Make the orchestrator's S10 completion gate need HC-1 to pass for the process, a
 
 ## Deliverables
 
-- `.github/skills/hierarchy-management/gate.json`
+- `.github/skills/edps-hierarchy-management/gate.json`
 - `.github/skills/edps-workflow-orchestrator/scripts/run_gate.py`
 - `.github/skills/edps-skill-navigator/SKILL.md`
-- `.github/skills/integration-testing/scripts/run_suite.py`
+- `.github/skills/edps-integration-testing/scripts/run_suite.py`
 
 ## Dependencies
 

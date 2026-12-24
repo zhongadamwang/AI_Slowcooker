@@ -38,7 +38,7 @@ Create the Process.W5H skill that analyzes requirements using the Who, What, Whe
 **Completed 2026-02-10**: Process.W5H skill successfully implemented with comprehensive framework covering:
 
 ### Deliverables Created:
-1. **Main Skill Definition** (`/.github/skills/process-w5h/SKILL.md`):
+1. **Main Skill Definition** (`/.github/skills/edps-process-w5h/SKILL.md`):
    - Complete W5H analysis framework
    - GitHub Copilot integration instructions
    - Detailed prompt templates for each W5H dimension

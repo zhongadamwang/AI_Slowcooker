@@ -39,9 +39,9 @@ Add HC-1 (control disposition coverage; ERROR strict, WARNING relaxed), HC-2 (ra
 
 ## Deliverables
 
-- `.github/skills/hierarchy-validation/SKILL.md`
-- `.github/skills/hierarchy-validation/scripts/check_decomposition_coverage.py`
-- `.github/skills/hierarchy-validation/scripts/test_check_decomposition_coverage.py`
+- `.github/skills/edps-hierarchy-validation/SKILL.md`
+- `.github/skills/edps-hierarchy-validation/scripts/check_decomposition_coverage.py`
+- `.github/skills/edps-hierarchy-validation/scripts/test_check_decomposition_coverage.py`
 
 ## Dependencies
 

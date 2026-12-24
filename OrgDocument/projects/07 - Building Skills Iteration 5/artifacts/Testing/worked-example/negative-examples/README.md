@@ -7,7 +7,7 @@ Per the Implementation Analysis's Release Acceptance: "Validate fresh/revised/re
 
 ## 1. Entity/Boundary Contradictions → `INVALID_INPUT`
 
-**Scenario**: [`manifest-source-disagreement`](../../../../../.github/skills/model-validatealignment/fixtures/manifest-source-disagreement/) (T01)
+**Scenario**: [`manifest-source-disagreement`](../../../../../.github/skills/edps-model-validatealignment/fixtures/manifest-source-disagreement/) (T01)
 
 A use-case model claims entity `E-011` ("DiscountCode") is `defined_in: billing-boundary/domain-model.md`, but that document only actually defines `E-010` ("Invoice"). The validator resolves the claim against real document content and catches the contradiction.
 
@@ -19,7 +19,7 @@ No successful alignment is ever reported for this scenario.
 
 ## 2. Illegal UI Placement → Rejected at the Boundary Type Gate
 
-**Scenario**: [`unknown-boundary-type`](../../../../../.github/skills/model-validatealignment/fixtures/unknown-boundary-type/)'s attempted-UIModelEntry sub-case (T01), and the structural R-011 enforcement proven in T01's `three-level-valid`/`software-boundary-no-ui-required` fixtures (T04)
+**Scenario**: [`unknown-boundary-type`](../../../../../.github/skills/edps-model-validatealignment/fixtures/unknown-boundary-type/)'s attempted-UIModelEntry sub-case (T01), and the structural R-011 enforcement proven in T01's `three-level-valid`/`software-boundary-no-ui-required` fixtures (T04)
 
 A boundary with `boundary_type: non-software` (or `unknown`) that has a `UIModelEntry` attempted against it is caught by `validate_round()`'s explicit check: *"Boundary {bid} is non-software but has N UIModelEntry/entries referencing it. UI may only exist in explicitly software-typed boundaries."* This is R-011's hardest line.
 
@@ -27,7 +27,7 @@ A boundary with `boundary_type: non-software` (or `unknown`) that has a `UIModel
 
 ## 3. Unknown Boundary Typing → `NEEDS_CLARIFICATION`, Never Defaulted
 
-**Scenario**: [`unknown-boundary-type`](../../../../../.github/skills/model-validatealignment/fixtures/unknown-boundary-type/) (T01)
+**Scenario**: [`unknown-boundary-type`](../../../../../.github/skills/edps-model-validatealignment/fixtures/unknown-boundary-type/) (T01)
 
 A boundary with no declared `boundary_type` at all. The validator reports `NEEDS_CLARIFICATION` with a specific clarification question — never silently defaulting to `software` (which could permit a fabricated screen) or `non-software` (which could silently discard real use cases).
 
@@ -38,7 +38,7 @@ A boundary with no declared `boundary_type` at all. The validator reports `NEEDS
 
 ## 4. Missing Applicable Models → `INVALID_INPUT`, Not Silent Skip
 
-**Scenario**: [`missing-applicable-model`](../../../../../.github/skills/model-validatealignment/fixtures/missing-applicable-model/) (T01)
+**Scenario**: [`missing-applicable-model`](../../../../../.github/skills/edps-model-validatealignment/fixtures/missing-applicable-model/) (T01)
 
 A software boundary with a domain model and process model, but **no use-case model at all**. Reported as `INVALID_INPUT` — distinct from `NEEDS_CLARIFICATION` (ambiguous existing content) and distinct from silently treating the missing model as "not applicable" (which would be wrong for a software boundary, where a use-case model is expected).
 

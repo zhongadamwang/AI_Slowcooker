@@ -7,7 +7,7 @@
 |---|---|
 | Category | Process |
 | Process step | [1. Create the project](../process.md) |
-| Skill | project-document-management |
+| Skill | edps-project-document-management |
 | Status | Planned |
 | Origin | Written by PRJ-10 T04 |
 

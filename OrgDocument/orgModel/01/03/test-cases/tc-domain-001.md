@@ -7,7 +7,7 @@
 |---|---|
 | Category | Functional |
 | Process step | [1. Extract the concepts](../process.md) |
-| Skill | domain-extractconcepts |
+| Skill | edps-domain-extractconcepts |
 | Status | Planned |
 | Origin | Written by PRJ-10 T04 |
 
@@ -18,4 +18,4 @@ A project with `requirements.json` and `goals.json`.
 
 | # | Action | Expected result |
 |---|---|---|
-| 1 | Run `domain-extractconcepts`, then its gate. | `domain-concepts.json/.md` list entities with attributes and operations, concepts, terms and relationships, each citing requirement ids. |
+| 1 | Run `edps-domain-extractconcepts`, then its gate. | `domain-concepts.json/.md` list entities with attributes and operations, concepts, terms and relationships, each citing requirement ids. |

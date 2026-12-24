@@ -7,7 +7,7 @@
 |---|---|
 | Category | Process |
 | Process step | [2. Model use cases and UI per boundary](../process.md) |
-| Skill | usecase-generatemodel, ui-generatemodel, model-validatealignment |
+| Skill | edps-usecase-generatemodel, edps-ui-generatemodel, edps-model-validatealignment |
 | Status | Planned |
 | Origin | Written by PRJ-10 T06 |
 

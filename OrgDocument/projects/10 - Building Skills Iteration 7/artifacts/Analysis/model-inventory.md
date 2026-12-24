@@ -272,9 +272,9 @@ For T07 (model 02) and T08 (model 03). "Generated" files are rewritten by the me
 | `OrgDocument/projects/06 - Building UI Prototype skills/main.md` | `orgModel/02/main.md`, with the 02 name | Link | T07: keep the link; reword it to say UI prototyping now lives in model 01 |
 | `.../06 - Building UI Prototype skills/README.md` | `orgModel/02/main.md`, with the 02 name | Link | T07: same |
 | `.../06 - Building UI Prototype skills/project-metadata.json` | `linked_orgmodel: OrgDocument/orgModel/02` | Metadata | T07: keep; add a note if the schema allows |
-| `.github/skills/ui-generatemodel/SKILL.md` | `orgModel/02/domain-model.md` | Skill | F-1 |
-| `.github/skills/screen-generateinventory/SKILL.md` | `orgModel/02/` domain model | Skill | F-1 |
-| `.github/skills/model-validatealignment/references/cross-model-alignment-contract.md` | `orgModel/02/domain-model.md` | Skill | F-1 |
+| `.github/skills/edps-ui-generatemodel/SKILL.md` | `orgModel/02/domain-model.md` | Skill | F-1 |
+| `.github/skills/edps-screen-generateinventory/SKILL.md` | `orgModel/02/` domain model | Skill | F-1 |
+| `.github/skills/edps-model-validatealignment/references/cross-model-alignment-contract.md` | `orgModel/02/domain-model.md` | Skill | F-1 |
 | `OrgDocument/projects/07 - Building Skills Iteration 5/artifacts/Analysis/implementation-analysis.md` | `orgModel/02/domain-model.md` | Link | Keep if F-1 keeps the file |
 | `OrgDocument/projects/08 - Building Network diagram graph/main.md` | `orgModel/03/main.md`, with the old 03 name | Link | T08: update the name |
 | `.../08 - Building Network diagram graph/README.md` | `orgModel/03/main.md`, with the old 03 name | Link | T08: update the name |
@@ -302,7 +302,7 @@ For T07 (model 02) and T08 (model 03). "Generated" files are rewritten by the me
 Every file of models 01 to 03 was read in full. The entity and class checks and the link list came from these commands, run from the repository root:
 
 ```bash
-python3 .github/skills/org-model-map/scripts/build_map_data.py --out /tmp/map.json
+python3 .github/skills/edps-org-model-map/scripts/build_map_data.py --out /tmp/map.json
 grep -rnE "orgModel/0[23]([/)#\"]|$)|\.\./0[23]/" --include='*.md' --include='*.json' --include='*.py' --include='*.js' OrgDocument .github
 grep -rln "Network Diagram Graph Process\|UI Prototype Skill Development" --include='*.md' --include='*.json' OrgDocument .github
 ```

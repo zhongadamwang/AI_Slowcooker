@@ -27,7 +27,7 @@
 
 Turns a software boundary's UI model into a connected, clickable prototype that stakeholders can discuss: the screen inventory, a layout spec and mockup per screen, the interaction flows, a design document, and the feedback from walkthroughs. This was model 02's subject before PRJ-10 (D-2).
 
-**Skills**: screen-generateinventory, screen-generatelayout, screen-generatemockup, screen-generateflow, screen-assembledocument, screen-discussfeedback.
+**Skills**: edps-screen-generateinventory, edps-screen-generatelayout, edps-screen-generatemockup, edps-screen-generateflow, edps-screen-assembledocument, edps-screen-discussfeedback.
 
 ## Requirements Source
 

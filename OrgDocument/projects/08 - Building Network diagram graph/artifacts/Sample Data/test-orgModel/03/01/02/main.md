@@ -10,7 +10,7 @@
 
 - **Boundary ID**: `BND-02-SCMControlSystem`
 - **Boundary Type**: `software`
-- **Rationale**: Declared by the project owner on 2026-11-27. The SCM Control System covers the SCMDC/Data Collector application and its interface, the PLC and the WITS box that deliver the confirmed recipe to the HMI and WITS data to Pason/NOV. See the [cross-model alignment contract](../../../../../.github/skills/edps/model-validatealignment/references/cross-model-alignment-contract.md#21-explicit-declaration-never-inferred).
+- **Rationale**: Declared by the project owner on 2026-11-27. The SCM Control System covers the SCMDC/Data Collector application and its interface, the PLC and the WITS box that deliver the confirmed recipe to the HMI and WITS data to Pason/NOV. See the [cross-model alignment contract](../../../../../.github/skills/edps-model-validatealignment/references/cross-model-alignment-contract.md#21-explicit-declaration-never-inferred).
 - **Hierarchy Path**: `01/02`
 - **Parent Boundary ID**: `BND-00-eServiceExpressOperations`
 - **Corresponds To Participant**: `SCMControlSystem` (control-type, decomposed per HV-1 in the parent collaboration)

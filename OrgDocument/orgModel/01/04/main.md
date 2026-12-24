@@ -27,7 +27,7 @@
 
 Plans the work of an iteration project: breaks the requirements into tasks with testable acceptance criteria, estimates each task's effort, and builds the schedule with its critical path, buffer and milestones. The project plan written from these outputs belongs to [01](../01/main.md).
 
-**Skills**: plan-derivetasks, plan-estimateeffort, plan-buildschedule.
+**Skills**: edps-plan-derivetasks, edps-plan-estimateeffort, edps-plan-buildschedule.
 
 ## Requirements Source
 

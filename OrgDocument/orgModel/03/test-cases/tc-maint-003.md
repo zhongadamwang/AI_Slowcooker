@@ -7,7 +7,7 @@
 |---|---|
 | Category | Functional |
 | Process step | [3. Build the map](../process.md) |
-| Skill | org-model-map |
+| Skill | edps-org-model-map |
 | Status | Planned |
 | Origin | Written by PRJ-10 T08 |
 

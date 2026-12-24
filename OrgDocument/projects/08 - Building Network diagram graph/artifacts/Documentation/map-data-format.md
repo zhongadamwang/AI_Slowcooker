@@ -5,7 +5,7 @@
 **Status**: Draft for M3 review
 **Last Updated**: 2026-12-10 (Model `boundary` added during T08)
 
-> This is format **1.0**, the T06 design record. Since T07 the maintained specification is [`.github/skills/org-model-map/references/map-data-format.md`](../../../../../.github/skills/org-model-map/references/map-data-format.md). It is now format 2.0, which adds the Organisation model at Level 0 ([SCOPE-CHG-001](../Changes/2026-12-11-SCOPE-CHG-001-map-levels-and-focus-view.md)).
+> This is format **1.0**, the T06 design record. Since T07 the maintained specification is [`.github/skills/edps-org-model-map/references/map-data-format.md`](../../../../../.github/skills/edps-org-model-map/references/map-data-format.md). It is now format 2.0, which adds the Organisation model at Level 0 ([SCOPE-CHG-001](../Changes/2026-12-11-SCOPE-CHG-001-map-levels-and-focus-view.md)).
 
 The map page reads one JSON document, the **map data**. The builder (T07) writes it from the orgModel, and the page never reads orgModel files itself. Per DD-008 the document is embedded in the single HTML file as:
 

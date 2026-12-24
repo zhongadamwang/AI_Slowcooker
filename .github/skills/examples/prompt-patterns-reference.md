@@ -52,7 +52,7 @@ Project ID: [PROJECT-ID]
 
 ### Document Ingestion
 ```markdown
-@workspace Use requirements-ingest skill to process this document:
+@workspace Use edps-requirements-ingest skill to process this document:
 
 [Document content or attachment]
 
@@ -67,7 +67,7 @@ Focus on:
 
 ### Multi-Source Requirements
 ```markdown
-@workspace Use requirements-ingest skill to merge these requirement sources:
+@workspace Use edps-requirements-ingest skill to merge these requirement sources:
 
 Source 1: [Business Requirements Document]
 Source 2: [Technical Specifications]
@@ -79,7 +79,7 @@ Project ID: [PROJECT-ID]
 
 ### Goals and Objectives Focus
 ```markdown
-@workspace Use goals-extract skill with business objective alignment:
+@workspace Use edps-goals-extract skill with business objective alignment:
 
 Business Objectives:
 - [Primary business goal]
@@ -93,7 +93,7 @@ Focus on measurable outcomes and KPIs.
 
 ### Comprehensive Analysis
 ```markdown
-@workspace Use process-w5h skill for comprehensive analysis:
+@workspace Use edps-process-w5h skill for comprehensive analysis:
 
 Stakeholder Context:
 - Primary Users: [user types]
@@ -112,7 +112,7 @@ Focus on stakeholder touchpoints and implementation approaches.
 
 ### Core Concept Extraction
 ```markdown
-@workspace Use domain-extractconcepts skill to identify key business entities:
+@workspace Use edps-domain-extractconcepts skill to identify key business entities:
 
 Industry Context: [industry/domain type]
 Business Focus: [core business areas]
@@ -128,7 +128,7 @@ Extract:
 
 ### Enterprise Alignment
 ```markdown
-@workspace Use domain-alignentities skill with enterprise context:
+@workspace Use edps-domain-alignentities skill with enterprise context:
 
 Existing Systems:
 - [System 1]: [entity types]
@@ -144,7 +144,7 @@ Align concepts from: OrgDocument/projects/[NN] - [Project Name]/artifacts/Analys
 
 ### Innovation and Gap Analysis
 ```markdown
-@workspace Use domain-proposenewconcepts skill for strategic planning:
+@workspace Use edps-domain-proposenewconcepts skill for strategic planning:
 
 Strategic Direction:
 - [Future capability 1]
@@ -158,7 +158,7 @@ Identify gaps and propose future-state concepts for 2-year roadmap.
 
 ### System Visualization
 ```markdown
-@workspace Use diagram-generatecollaboration skill to create interaction models:
+@workspace Use edps-diagram-generatecollaboration skill to create interaction models:
 
 Focus Areas:
 - User journey mapping
@@ -179,7 +179,7 @@ Generate Mermaid diagrams for architecture and workflow visualization.
 
 ### Project Initialization
 ```markdown
-@workspace Use project-document-management skill to initialize project:
+@workspace Use edps-project-document-management skill to initialize project:
 
 Project Details:
 - Name: [Project Name]
@@ -198,7 +198,7 @@ Create complete project structure with templates and initial documentation.
 
 ### Comprehensive Planning
 ```markdown
-@workspace Use project-planning-tracking skill for detailed planning:
+@workspace Use edps-project-planning-tracking skill for detailed planning:
 
 Project Context:
 - Timeline: [Duration with milestones]
@@ -217,7 +217,7 @@ Project ID: [PROJECT-ID]
 
 ### Scope Definition and MVP
 ```markdown
-@workspace Use process-scopemin skill to define MVP scope:
+@workspace Use edps-process-scopemin skill to define MVP scope:
 
 Business Constraints:
 - Timeline: [Hard deadlines]
@@ -241,7 +241,7 @@ Define MVP boundary with feature prioritization matrix.
 
 ### Change Request Processing
 ```markdown
-@workspace Use change-management skill to process change request:
+@workspace Use edps-change-management skill to process change request:
 
 Change Details:
 - Type: [SCOPE-CHG/PROC-CHG/TECH-CHG]
@@ -262,7 +262,7 @@ Project ID: [PROJECT-ID]
 
 ### Executive Status Reporting
 ```markdown
-@workspace Use project-status-reporting skill for executive dashboard:
+@workspace Use edps-project-status-reporting skill for executive dashboard:
 
 Report Type: [Executive/Stakeholder/Team]
 Audience: [Specific audience]
@@ -288,10 +288,10 @@ Project ID: [PROJECT-ID]
 ```markdown
 @workspace Execute complete new project setup:
 
-1. Use project-document-management skill to create structure
-2. Use requirements-ingest skill to process attached requirements
-3. Use goals-extract skill for business objective identification
-4. Use project-planning-tracking skill for initial planning
+1. Use edps-project-document-management skill to create structure
+2. Use edps-requirements-ingest skill to process attached requirements
+3. Use edps-goals-extract skill for business objective identification
+4. Use edps-project-planning-tracking skill for initial planning
 
 Project: [Project Name] ([PROJECT-ID])
 Context: [Business context and constraints]
@@ -303,9 +303,9 @@ Context: [Business context and constraints]
 ```markdown
 @workspace Execute requirements to domain analysis pipeline:
 
-1. Use requirements-ingest → goals-extract → process-w5h 
-2. Use domain-extractconcepts → domain-alignentities → domain-proposenewconcepts
-3. Use diagram-generatecollaboration for visualization
+1. Use edps-requirements-ingest → edps-goals-extract → edps-process-w5h 
+2. Use edps-domain-extractconcepts → edps-domain-alignentities → edps-domain-proposenewconcepts
+3. Use edps-diagram-generatecollaboration for visualization
 
 Industry: [Industry context]
 Integration: [Existing systems to align with]
@@ -318,10 +318,10 @@ Project ID: [PROJECT-ID]
 ```markdown
 @workspace Define MVP with comprehensive analysis:
 
-1. Use process-w5h for stakeholder mapping
-2. Use process-scopemin for feature prioritization  
-3. Use project-planning-tracking for MVP timeline
-4. Use project-status-reporting for stakeholder communication plan
+1. Use edps-process-w5h for stakeholder mapping
+2. Use edps-process-scopemin for feature prioritization  
+3. Use edps-project-planning-tracking for MVP timeline
+4. Use edps-project-status-reporting for stakeholder communication plan
 
 Business Context:
 - Market pressure: [Competitive situation]
@@ -335,10 +335,10 @@ Input: Existing project analysis for [PROJECT-ID]
 ```markdown
 @workspace Assess comprehensive change impact:
 
-1. Use change-management skill to document change
-2. Use process-scopemin to assess scope implications
-3. Use project-planning-tracking to revise timeline
-4. Use project-status-reporting to communicate impacts
+1. Use edps-change-management skill to document change
+2. Use edps-process-scopemin to assess scope implications
+3. Use edps-project-planning-tracking to revise timeline
+4. Use edps-project-status-reporting to communicate impacts
 
 Change: [Description of change request]
 
@@ -470,16 +470,16 @@ Project ID: [PROJECT-ID]
 ### Single Skill Patterns
 ```markdown
 # Document processing
-@workspace Use requirements-ingest skill: [content] Project: [ID]
+@workspace Use edps-requirements-ingest skill: [content] Project: [ID]
 
 # Goal extraction  
-@workspace Use goals-extract skill for [PROJECT-ID] with focus on [business area]
+@workspace Use edps-goals-extract skill for [PROJECT-ID] with focus on [business area]
 
 # Domain analysis
-@workspace Use domain-extractconcepts skill for [PROJECT-ID] in [industry] domain
+@workspace Use edps-domain-extractconcepts skill for [PROJECT-ID] in [industry] domain
 
 # Scope definition
-@workspace Use process-scopemin skill: MVP for [PROJECT-ID] with [constraints]
+@workspace Use edps-process-scopemin skill: MVP for [PROJECT-ID] with [constraints]
 ```
 
 ### Common Workflows

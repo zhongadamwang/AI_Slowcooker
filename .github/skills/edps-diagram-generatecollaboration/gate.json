@@ -1,0 +1,91 @@
+{
+  "$schema": "https://edps.dev/schemas/gate/v1.0.0",
+  "skill_id": "S09",
+  "skill_name": "edps-diagram-generatecollaboration",
+  "version": "1.0.0",
+  "gate_type": "completion",
+  "severity": "hard",
+  "description": "Validates that collaboration diagrams were generated with valid-looking Mermaid, traceable metadata, and supported participant syntax",
+  "checks": [
+    {
+      "id": "collaboration_diagrams_exist",
+      "type": "artifact_existence",
+      "severity": "hard",
+      "description": "Both collaboration diagram files must exist",
+      "artifacts": [
+        "artifacts/Analysis/collaboration-diagrams.md",
+        "artifacts/Analysis/collaboration-diagrams.json"
+      ],
+      "remediation": "Run edps-diagram-generatecollaboration on domain-concepts.json and requirements.json"
+    },
+    {
+      "id": "mermaid_diagrams_present",
+      "type": "content_pattern",
+      "severity": "hard",
+      "description": "The Markdown output must contain at least one Mermaid diagram and no stub marker",
+      "file": "artifacts/Analysis/collaboration-diagrams.md",
+      "must_contain": [
+        "```mermaid"
+      ],
+      "must_not_contain": [
+        "[TO BE GENERATED"
+      ],
+      "remediation": "Generate the diagrams; a file with no fenced mermaid block is not a diagram output"
+    },
+    {
+      "id": "diagram_metadata_valid",
+      "type": "json_schema",
+      "severity": "hard",
+      "description": "The JSON output must carry a non-empty diagrams list",
+      "file": "artifacts/Analysis/collaboration-diagrams.json",
+      "required_fields": [
+        "diagrams"
+      ],
+      "non_empty_fields": [
+        "diagrams"
+      ],
+      "remediation": "Write the diagrams array per references/output-format.md"
+    },
+    {
+      "id": "diagrams_well_formed",
+      "type": "json_schema",
+      "severity": "hard",
+      "description": "Every diagram must have an ID, title, and type",
+      "file": "artifacts/Analysis/collaboration-diagrams.json",
+      "json_path": "$.diagrams[*]",
+      "required_fields": [
+        "id",
+        "title",
+        "type"
+      ],
+      "remediation": "Give each diagram a D-[###] id, a title, and its Mermaid type"
+    },
+    {
+      "id": "diagrams_traceable",
+      "type": "field_completeness",
+      "severity": "soft",
+      "description": "Diagrams should cite the requirements they visualize",
+      "file": "artifacts/Analysis/collaboration-diagrams.json",
+      "json_path": "$.diagrams[*].source_requirements",
+      "min_percent_complete": 80,
+      "remediation": "Add source_requirements to each diagram"
+    },
+    {
+      "id": "message_flows_exist",
+      "type": "content_pattern",
+      "severity": "soft",
+      "description": "Interaction diagrams should contain message flows",
+      "file": "artifacts/Analysis/collaboration-diagrams.md",
+      "must_contain_pattern": "\\w+\\s*-[-)x>]*>+[+-]?\\s*\\w+\\s*:",
+      "min_matches": 3,
+      "remediation": "Add the interactions between participants; a sequence diagram with no messages shows nothing"
+    }
+  ],
+  "quality_score_weight": 0.18,
+  "bypass_allowed": true,
+  "workflow_archetypes": {
+    "standard": "hard",
+    "rapid": "hard",
+    "compliance": "hard"
+  }
+}

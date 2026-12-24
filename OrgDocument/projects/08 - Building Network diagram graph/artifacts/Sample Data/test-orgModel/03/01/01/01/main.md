@@ -10,7 +10,7 @@
 
 - **Boundary ID**: `BND-01-RecipeWorkflow`
 - **Boundary Type**: `software`
-- **Rationale**: Declared by the project owner on 2026-11-24. This boundary is the eService Express recipe package workflow (review, confirm and lock, publish), which is software. See the [cross-model alignment contract](../../../../../../.github/skills/edps/model-validatealignment/references/cross-model-alignment-contract.md) Section 2.1.
+- **Rationale**: Declared by the project owner on 2026-11-24. This boundary is the eService Express recipe package workflow (review, confirm and lock, publish), which is software. See the [cross-model alignment contract](../../../../../../.github/skills/edps-model-validatealignment/references/cross-model-alignment-contract.md) Section 2.1.
 - **Hierarchy Path**: `01/01/01`
 - **Parent Boundary ID**: `BND-02-EServiceExpress`
 - **Corresponds To Participant**: `RecipeWorkflow` (control-type, decomposed per HV-1 in parent's collaboration.md)

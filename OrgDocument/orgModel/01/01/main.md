@@ -27,7 +27,7 @@
 
 Starts each iteration project and keeps its record: creates the project folders and metadata, writes the project plan and the task tracking document and keeps them current, reports status to the Project Owner, and keeps task files and GitHub issues in step.
 
-**Skills**: project-document-management, project-planning-tracking, project-status-reporting, github-issue-create-update, github-issue-sync-status.
+**Skills**: edps-project-document-management, edps-project-planning-tracking, edps-project-status-reporting, edps-github-issue-create-update, edps-github-issue-sync-status.
 
 ## Requirements Source
 

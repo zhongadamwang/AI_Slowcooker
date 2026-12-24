@@ -1,6 +1,6 @@
 {
   "index_version": "1.1",
-  "description": "Every orgModel process, its hierarchy-metadata.json and the number path, level and name of each of its sub-models, written by hierarchy-management build_metadata.py --index.",
+  "description": "Every orgModel process, its hierarchy-metadata.json and the number path, level and name of each of its sub-models, written by edps-hierarchy-management build_metadata.py --index.",
   "processes": [
     {
       "folder": "01",

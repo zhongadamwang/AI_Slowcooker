@@ -2,7 +2,7 @@
 
 **Task ID**: T7  
 **Executed**: March 14, 2026  
-**Skill Under Test**: `.github/skills/hierarchy-management/SKILL.md` (§4 Navigation template, §7 Cross-Reference Maintenance, §Cross-Reference Navigation)  
+**Skill Under Test**: `.github/skills/edps-hierarchy-management/SKILL.md` (§4 Navigation template, §7 Cross-Reference Maintenance, §Cross-Reference Navigation)  
 **Overall Result**: ✓ ALL PASSED — 26/26
 
 ---

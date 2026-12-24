@@ -27,7 +27,7 @@ This skill has been successfully implemented with:
 - Unified implementation script for both skills
 
 ## Implementation
-📁 **Location**: `.github/skills/github-issue-sync-status/SKILL.md`
+📁 **Location**: `.github/skills/edps-github-issue-sync-status/SKILL.md`
 🔧 **Features**: Complete bidirectional GitHub synchronization
 📚 **Integration**: Unified script `github-unified-integration.ps1`
 

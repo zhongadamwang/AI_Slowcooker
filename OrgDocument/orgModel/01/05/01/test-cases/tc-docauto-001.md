@@ -7,7 +7,7 @@
 |---|---|
 | Category | Functional |
 | Process step | [4. Write the level's documents](../process.md) |
-| Skill | documentation-automation |
+| Skill | edps-documentation-automation |
 | Status | Planned |
 | Origin | Carried from model 01's test case list (before PRJ-10); status as recorded there |
 
@@ -18,4 +18,4 @@ A project with requirements and domain concepts, and a model folder to work in.
 
 | # | Action | Expected result |
 |---|---|---|
-| 1 | Run `documentation-automation` on a case where: main.md generated with breadcrumb, participant summary, VR compliance table, and decomposition status. | main.md generated with breadcrumb, participant summary, VR compliance table, and decomposition status. |
+| 1 | Run `edps-documentation-automation` on a case where: main.md generated with breadcrumb, participant summary, VR compliance table, and decomposition status. | main.md generated with breadcrumb, participant summary, VR compliance table, and decomposition status. |

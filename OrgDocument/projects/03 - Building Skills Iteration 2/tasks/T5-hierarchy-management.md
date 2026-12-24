@@ -30,7 +30,7 @@ Create a new `hierarchy-management` skill for managing hierarchical process deco
 - **FR-T5.5**: Support unlimited depth with practical testing to 5+ levels
 
 ### Technical Requirements
-- **TR-T5.1**: Create new skill file at `.github/skills/hierarchy-management/SKILL.md`
+- **TR-T5.1**: Create new skill file at `.github/skills/edps-hierarchy-management/SKILL.md`
 - **TR-T5.2**: Integrate with enhanced diagram-generatecollaboration for diagram generation
 - **TR-T5.3**: Output hierarchy metadata in JSON format for cross-referencing
 
