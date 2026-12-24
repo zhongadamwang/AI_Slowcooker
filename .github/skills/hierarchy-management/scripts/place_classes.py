@@ -152,7 +152,7 @@ def merge_cell(values, projects=None):
     if mixed:  # every reference names its own project
         unnamed = [(ref, project) for ref, project, named in kept if not named]  # all of the home model's project
         if unnamed and unnamed[0][1]:  # the first names it; the rest of the list takes it from the first
-            text = re.sub(rf"(?<![\w-]){re.escape(unnamed[0][0])}\b", f"{unnamed[0][1]} {unnamed[0][0]}", text, count=1)
+            text = re.sub(rf"(?<![\w-]){re.escape(unnamed[0][0])}(?![\w-])", f"{unnamed[0][1]} {unnamed[0][0]}", text, count=1)
         elif unnamed:
             unclear += [(rel0, ref) for ref, _ in unnamed]
         unclear += [(rel, ref) for ref, project, named, rel in missing if not project and not ref_parts(ref)[0]]

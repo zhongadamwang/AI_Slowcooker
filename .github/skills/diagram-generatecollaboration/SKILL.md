@@ -3,8 +3,8 @@ name: diagram-generatecollaboration
 description: Generate Mermaid diagrams from a project's domain concepts and requirements - class diagrams of the domain model, sequence diagrams of user-system and system-system interactions, flowcharts of business processes, and hierarchical collaboration diagrams with system boundaries (box syntax) and actor/boundary/control/entity participant stereotypes - each traced to requirement IDs, written as collaboration-diagrams.md and collaboration-diagrams.json. Owns boundary validation rules VR-1 to VR-4. Use after domain-extractconcepts when the user asks for a collaboration, sequence, class, or interaction diagram, wants a process or system visualized, or wants a diagram's boundaries validated; and before hierarchy-management, which decomposes its control participants.
 license: MIT
 metadata:
-  version: 1.1.0
-  last-updated: "2026-11-16"
+  version: 1.1.1
+  last-updated: "2026-12-24"
 ---
 
 # Diagram Generate Collaboration
@@ -182,7 +182,7 @@ sequenceDiagram
 
 ### 4. Traceability Integration
 **Requirement References:**
-- Link each diagram to source requirements using `[R-XXX]` format
+- Link each diagram to source requirements using `PRJ-NN [R-XXX], [R-YYY]` format: the project id once, before the first reference
 - Include entity references using `ENT-XXX` identifiers from domain concepts
 - Maintain bidirectional traceability for change impact analysis
 - Reference domain models using `OrgDocument/orgModel/**/*domain-model.md` paths for class diagrams

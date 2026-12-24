@@ -235,13 +235,14 @@ def markdown_tables(text):
         i += 1
 
 
-# References a model cites: an id with one or more prefix parts and a number (R-001, FR-2.1, SCOPE-ABC-001), or a
-# range of them (R-010 to R-016), optionally named by the project it belongs to (PRJ-01 R-003). A project id alone
-# (PRJ-01) is not a reference.
+# References a model cites: an id with one or more prefix parts and a number (R-001, FR-2.1, SCOPE-ABC-001), bare or
+# in brackets ([R-001]), or a range of them (R-010 to R-016, [R-010]–[R-016]), optionally named by the project it
+# belongs to (PRJ-01 R-003, PRJ-01 [R-003]). A project id alone (PRJ-01) is not a reference.
 PROJECT_ID = r"PRJ-\d+"
 REF_ID = r"(?!PRJ-\d)[A-Z][A-Z0-9]*(?:-[A-Z][A-Z0-9]*)*-\d+(?:\.\d+)*[a-z]?"
 RANGE_SEP = r"\s*(?:to|–|—|\.\.|-)\s*"
-REF = re.compile(rf"(?<![\w-])(?:{PROJECT_ID}[/:]?\s*)?{REF_ID}(?:{RANGE_SEP}{REF_ID})?\b")
+REF_END = rf"(?:\[{REF_ID}\]|{REF_ID}\b)"  # one end of a reference: bracketed, or bare up to a word boundary
+REF = re.compile(rf"(?<![\w-])(?:{PROJECT_ID}[/:]?\s*)?{REF_END}(?:{RANGE_SEP}{REF_END})?")
 SOURCE_REQUIREMENTS = re.compile(r"^\*\*Source Requirements\*\*:\s*(.*)$", re.M)
 REF_COLUMN = "source"  # the entities-table column of a class's references
 COLUMN_ALIASES = {  # entities-table headings that name the same column
@@ -263,7 +264,7 @@ def table_column(heading):
 
 def ref_parts(ref):
     """(project, series, first, last) of a reference; first and last are numbers when the ids are numbered."""
-    m = re.fullmatch(rf"(?:({PROJECT_ID})[/:]?\s*)?({REF_ID})(?:{RANGE_SEP}({REF_ID}))?", ref)
+    m = re.fullmatch(rf"(?:({PROJECT_ID})[/:]?\s*)?\[?({REF_ID})\]?(?:{RANGE_SEP}\[?({REF_ID})\]?)?", ref)
     project, first, last = m.group(1), m.group(2), m.group(3) or m.group(2)
     series, a = first.rsplit("-", 1)
     b = last.rsplit("-", 1)[1]

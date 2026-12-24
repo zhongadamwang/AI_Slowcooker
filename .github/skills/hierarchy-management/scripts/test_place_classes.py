@@ -6,7 +6,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from place_classes import REF, main, merge_cell, plan
+from place_classes import REF, main, merge_cell, plan, ref_projects
 from test_build_metadata import CHILD_DIAGRAM, ROOT_DIAGRAM, make_process
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "hierarchy-validation" / "scripts"))
@@ -295,6 +295,16 @@ class MergeCellTest(unittest.TestCase):
                          ("PRJ-02 R-001, R-002, PRJ-03 R-009", [], []))
         self.assertEqual(merge_cell([("01", "R-001"), ("", "PRJ-03 R-009")], {"01": None, "": None}),
                          ("R-001, PRJ-03 R-009", [], [("01", "R-001")]))
+
+    def test_bracketed_references(self):
+        self.assertEqual(REF.findall("**Source Requirements**: PRJ-01 [R-001], [R-003]; [R-010]–[R-016]"),
+                         ["PRJ-01 [R-001]", "[R-003]", "[R-010]–[R-016]"])
+        self.assertEqual(ref_projects("PRJ-01 [R-001], [R-003]"), [("PRJ-01 [R-001]", "PRJ-01", True), ("[R-003]", "PRJ-01", True)])
+        # a bracketed range covers the ids inside it, whichever way they are written
+        self.assertEqual(merge_cell([("01", "[R-001]–[R-007]"), ("", "R-004, [R-009]")]), ("[R-001]–[R-007], [R-009]", [], []))
+        # the project goes before the bracket
+        self.assertEqual(merge_cell([("01", "[R-001]"), ("", "R-009")], {"01": "PRJ-02", "": "PRJ-03"}),
+                         ("PRJ-02 [R-001], PRJ-03 R-009", [], []))
 
     def test_a_project_alone_is_not_a_reference(self):
         text, differing, _ = merge_cell([("01", "Pricing rules"), ("", "Rules agreed in PRJ-02")])

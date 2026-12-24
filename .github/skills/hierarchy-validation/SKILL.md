@@ -1,6 +1,6 @@
 ---
 name: hierarchy-validation
-description: Authoritative structural integrity checker for EDPS process hierarchies. Checks cross-level participant type consistency (control-type participants at Level N must appear as external actors at Level N+1), boundary rule compliance at every level, cross-reference link integrity through the full tree, participant label/type propagation, decomposition coverage (every control has a recorded disposition) and entity allocation (every business class resolves and has an owner and one home, shown above it only when a relationship crosses its boundary) and project-named references (when a process cites several projects, each reference says which). Owns all file/link integrity and structural naming rules; other skills (e.g., edps-compliance) delegate to it via a pre-condition gate instead of re-implementing them. Supports full-tree and incremental single-branch validation, with per-level, per-rule reports, severity classification, and auto-fix suggestions. Use to validate hierarchy structural integrity, check cross-level type consistency, verify navigation links, or validate a specific branch of the hierarchy.
+description: Authoritative structural checker for EDPS process hierarchies. Checks cross-level participant types (a control at Level N is an external actor at Level N+1), boundary rules at every level, cross-reference links through the tree, label/type propagation, decomposition coverage (every control has a disposition), entity allocation (each business class resolves, has an owner and one home) and project-named references. Owns file/link integrity and structural naming; other skills such as edps-compliance delegate to it through a pre-condition gate. Validates a full tree or a single branch, with per-level, per-rule reports, severities and fix suggestions. Use to validate a hierarchy's structure, cross-level types or navigation links, or to check one branch.
 license: MIT
 ---
 
@@ -77,7 +77,7 @@ The business classes of a model are the rows of the entities table in its `domai
 
 ### Group HT — Traceability Rules
 
-A process's references are read from its `**Source Requirements**:` lines (in each model's `main.md`, `collaboration.md` and `domain-model.md`) and from the reference column of each entities table (headed `Source`, `Requirements`, `References` or an equivalent). A reference is an id (`R-005`, `FR-2.1`, `SCOPE-ABC-001`) or a range (`R-010 to R-016`), and it names its project when a project id stands before it (`PRJ-02 R-005`) or before an earlier reference in the same list (`PRJ-02 R-005, R-007`). A project id alone is not a reference.
+A process's references are read from its `**Source Requirements**:` lines (in each model's `main.md`, `collaboration.md` and `domain-model.md`) and from the reference column of each entities table (headed `Source`, `Requirements`, `References` or an equivalent). A reference is an id (`R-005`, `FR-2.1`, `SCOPE-ABC-001`), bare or in brackets (`[R-005]`), or a range (`R-010 to R-016`, `[R-010]–[R-016]`), and it names its project when a project id stands before it (`PRJ-02 R-005`, `PRJ-02 [R-005]`) or before an earlier reference in the same list (`PRJ-02 [R-005], [R-007]`). A project id alone is not a reference.
 
 | Rule ID | Rule Name | Severity | Description |
 |---------|-----------|----------|-------------|

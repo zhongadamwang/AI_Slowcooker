@@ -374,6 +374,18 @@ class CoverageTest(unittest.TestCase):
                                   "R-004 names no project, but this process cites PRJ-01, PRJ-02; write it as '<project> R-004'")])
         self.assertEqual(summary(check(self.proc))["HT-1"]["status"], "FAIL")
 
+    def test_bracketed_references_name_their_project(self):
+        # the form diagram-generatecollaboration writes: the project before the first bracketed reference
+        self.write(self.child, "collaboration.md", "**Source Requirements**: PRJ-01 [R-001], [R-003]\n\n" +
+                   (self.child / "collaboration.md").read_text(encoding="utf-8"))
+        self.write(self.proc, "collaboration.md", "**Source Requirements**: PRJ-02 [R-001]–[R-007]\n\n" +
+                   (self.proc / "collaboration.md").read_text(encoding="utf-8"))
+        self.assertEqual([f for f in check(self.proc) if f["rule"] == "HT-1"], [])
+        self.write(self.grandchild, "collaboration.md", "**Source Requirements**: [R-002]\n\n" +
+                   (self.grandchild / "collaboration.md").read_text(encoding="utf-8"))
+        self.assertEqual([(f["location"], f["message"][:30]) for f in check(self.proc) if f["rule"] == "HT-1"],
+                         [("01/01/collaboration.md: Source Requirements", "[R-002] names no project, but ")])
+
     def test_references_of_one_project_need_not_name_it(self):
         self.write(self.child, "collaboration.md", "**Source Requirements**: PRJ-01 R-007\n\n" +
                    (self.child / "collaboration.md").read_text(encoding="utf-8"))

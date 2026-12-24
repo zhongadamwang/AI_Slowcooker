@@ -2,6 +2,8 @@
 
 The complete templates for `collaboration-diagrams.md` and `collaboration-diagrams.json`. Values shown are illustrative.
 
+Each `**Source Requirements**:` line starts with the project's id (`project_id`, for example `PRJ-01`): requirement numbers are per project, and the diagrams' references reach orgModel processes that cite several projects, where `hierarchy-validation`'s HT-1 asks every reference to name its project. The id before the first reference names it for the rest of the list.
+
 ### Markdown Structure (`collaboration-diagrams.md`)
 ```markdown
 # Collaboration Diagrams
@@ -13,7 +15,7 @@ The complete templates for `collaboration-diagrams.md` and `collaboration-diagra
 ## Domain Class Model
 
 ### Entity Relationship Overview *(Diagram D-001)*
-**Source Requirements**: [R-001], [R-003]  
+**Source Requirements**: PRJ-01 [R-001], [R-003]  
 **Domain Source**: orgModel/01-skill-dev/domain-model.md
 
 ```mermaid
@@ -56,7 +58,7 @@ classDiagram
 ## User-System Interactions
 
 ### Authentication Flow *(Diagram D-002)*
-**Source Requirements**: [R-001], [R-003]  
+**Source Requirements**: PRJ-01 [R-001], [R-003]  
 **Entities Involved**: User, AuthenticationService, Database
 
 ```mermaid
@@ -81,7 +83,7 @@ sequenceDiagram
 ## System-System Interactions
 
 ### API Integration Flow *(Diagram D-002)*
-**Source Requirements**: [R-005], [R-007]  
+**Source Requirements**: PRJ-01 [R-005], [R-007]  
 **Entities Involved**: APIGateway, ExternalService, Cache
 
 ```mermaid
@@ -106,7 +108,7 @@ sequenceDiagram
 ## Hierarchical Collaboration Diagrams
 
 ### System Boundary View *(Diagram D-005)*
-**Source Requirements**: [R-010]
+**Source Requirements**: PRJ-01 [R-010]
 **Decomposition**: `01-ECommerce-Platform/collaboration.md`
 
 ```mermaid

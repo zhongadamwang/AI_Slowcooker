@@ -110,3 +110,12 @@ Owner request: improve edps-compliance after HT-1 was added.
 - Strict mode applies what its table said: a failed WARNING rule prevents `COMPLIANT`, and EP-3, EP-4 and HR-6 count as errors.
 - Stale text fixed: HR-2, EP-2 and EP-4 link a sub-folder to its participant by the `%% Decomposition:` comment (folders are numbered only; EP-4 named a `%% decomposed:` annotation); HR-6 accepts metadata schema 1.2 to 1.5; HE-3 is ERROR / WARNING; EP-1 accepts any reference id, not only `[R-`.
 - The skills README gives the rule count (18) and the imported groups.
+
+## Feedback Round 6 (2026-12-24)
+
+Source: [EDPS skills feedback, round 6](../Source%20Materials/EDPS%20skills%20feedback%20entity%20placement%20-%20round%206.md).
+
+| # | Feedback | Fix |
+|---|---|---|
+| 1 | HT-1 misreads bracketed references (`PRJ-01 [R-001]`, `[R-001]–[R-007]`) | `REF` in `build_metadata.py` accepts a bracketed id at either end of a range and after a project id; a bracketed and a bare id are the same reference. Tests for the placement merge and for HT-1. `diagram-generatecollaboration`'s templates write `PRJ-01 [R-001], [R-003]`, with a note on why. |
+| 2 | The `hierarchy-validation` description is 1,115 characters (limit 1,024) | Shortened to 758 characters. The cause was the HT-1 wording added in round 5, checked with the unit tests but not with `integration-testing`'s `run_suite.py`, whose structure check sets the limit. The full suite now passes, 105 of 105, and it is run before a round is reported as done. |
