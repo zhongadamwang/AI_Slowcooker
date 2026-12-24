@@ -39,10 +39,11 @@ CLASS = re.compile(r"^\s*class\s+(\w+)(?:\s*:::\s*(\w+))?\s*(\{)?\s*(\})?\s*$")
 REL = re.compile(r'^\s*(\w+)\s*(?:"[^"]*")?\s*(?:<\|--|<\|\.\.|\*--|o--|<--|<\.\.|--|\.\.)'
                  r'(?:\|>|>|\*|o(?=[\s"]))?\s*(?:"[^"]*")?\s*(\w+)\s*(?::\s*(.*))?$')
 TABLE_HEADING = re.compile(r"entit|business class", re.I)
-REF_ID = r"(?!PRJ-)[A-Z][A-Z0-9]*-\d+(?:\.\d+)*[a-z]?"  # R-001, FR-2.1; a project id (PRJ-01) alone is not a reference
+# R-001, FR-2.1, SCOPE-ABC-001: one or more prefix parts and a number; a project id (PRJ-01) alone is not a reference
+REF_ID = r"(?!PRJ-\d)[A-Z][A-Z0-9]*(?:-[A-Z][A-Z0-9]*)*-\d+(?:\.\d+)*[a-z]?"
 RANGE_SEP = r"\s*(?:to|–|—|\.\.|-)\s*"
 # a reference: an id, or a range of ids, optionally qualified by the project it belongs to (PRJ-01 R-003)
-REF = re.compile(rf"\b(?:PRJ-\d+[/:]?\s*)?{REF_ID}(?:{RANGE_SEP}{REF_ID})?\b")
+REF = re.compile(rf"(?<![\w-])(?:PRJ-\d+[/:]?\s*)?{REF_ID}(?:{RANGE_SEP}{REF_ID})?\b")
 KEPT_COLUMNS = {"class", "owner", "defined"}  # entities-table columns the home decides, never merged
 REF_COLUMN = "source"  # the column of a class's references, added to a home's table that lacks one
 COLUMN_ALIASES = {  # entities-table headings that name the same column

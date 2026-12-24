@@ -6,7 +6,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from place_classes import main, merge_cell, plan
+from place_classes import REF, main, merge_cell, plan
 from test_build_metadata import CHILD_DIAGRAM, ROOT_DIAGRAM, make_process
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "hierarchy-validation" / "scripts"))
@@ -249,6 +249,13 @@ class MergeCellTest(unittest.TestCase):
         self.assertEqual(merge_cell([("01", "R-001"), ("", "PRJ-01 R-003")]), ("R-001, PRJ-01 R-003", []))
         # PRJ-01 R-003 is not R-003 of the home's own project
         self.assertEqual(merge_cell([("01", "R-003"), ("", "PRJ-01 R-003")])[0], "R-003, PRJ-01 R-003")
+
+    def test_an_id_with_a_prefix_of_several_parts_is_kept_whole(self):
+        self.assertEqual(REF.findall("see SCOPE-ABC-001 and PRJ-01 SCOPE-ABC-003"), ["SCOPE-ABC-001", "PRJ-01 SCOPE-ABC-003"])
+        self.assertEqual(merge_cell([("01", "SCOPE-ABC-001"), ("", "SCOPE-ABC-001, SCOPE-ABC-002")]),
+                         ("SCOPE-ABC-001, SCOPE-ABC-002", []))
+        self.assertEqual(merge_cell([("01", "SCOPE-ABC-001 to SCOPE-ABC-005"), ("", "SCOPE-ABC-003, ABC-003")])[0],
+                         "SCOPE-ABC-001 to SCOPE-ABC-005, ABC-003")
 
     def test_a_project_alone_is_not_a_reference(self):
         text, differing = merge_cell([("01", "Pricing rules"), ("", "Rules agreed in PRJ-02")])

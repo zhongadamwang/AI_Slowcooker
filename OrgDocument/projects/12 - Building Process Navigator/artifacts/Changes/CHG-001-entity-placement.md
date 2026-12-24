@@ -82,3 +82,11 @@ Source: [EDPS skills feedback, round 3](../Source%20Materials/EDPS%20skills%20fe
 | 2 | References are lost when the home's table has no reference column | A `Source` column is added to the home's table, with empty cells for the other rows. |
 | 3 | Reference ranges are broken up; project ids are taken for references | A range (`R-010 to R-016`, `R-010–R-016`, `R-010..R-016`) is kept whole and covers the ids inside it; a project id stays with the reference it qualifies (`PRJ-01 R-003`), and a project id alone is not a reference. A cell takes another copy's text only when that copy adds wording, not only references. |
 | 4 | A map test expects a process folder `01` | Already fixed in round 2 (commit 45ae661): the test checks every process in the index. Checked against an orgModel without folder 01 and with 03 renamed to 07: every map test passes. It now also skips, instead of failing, when the orgModel has no process. |
+
+## Feedback Round 4 (2026-12-24)
+
+Source: [EDPS skills feedback, round 4](../Source%20Materials/EDPS%20skills%20feedback%20entity%20placement%20-%20round%204.md).
+
+| # | Feedback | Fix |
+|---|---|---|
+| 1 | An id with a two-part prefix (`SCOPE-ABC-001`) is cut to `ABC-001` | `REF_ID` allows any number of prefix parts, and a reference never starts right after a hyphen. A project id alone (`PRJ-02`) is still not a reference; one followed by letters (`PRJ-ABC-004`) is an ordinary id. Test added for two-part prefixes, ranges of them and their coverage. |
