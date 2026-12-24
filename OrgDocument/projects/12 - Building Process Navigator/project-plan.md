@@ -3,8 +3,8 @@
 **Project ID**: PRJ-12  
 **Archetype**: flat  
 **Start Date**: 2026-12-16  
-**Target Completion**: TBD  
-**Status**: Phase 0 complete; navigator tasks planned (2026-12-24), estimates next  
+**Target Completion**: TBD (calendar uncommitted; 34.88 + 3.98 working days on PERT, 4–7 calendar days at the recorded pace)  
+**Status**: Phase 0 complete; navigator planned, estimated and scheduled (2026-12-24); T12 next  
 
 ## Executive Summary
 Build the process navigator: one self-contained HTML page that plays each orgModel process level as a game-style scene, with figures for the participants passing inputs and deliverables, step by step or animated, for stakeholders who do not read sequence diagrams. It covers every process and the organization's domain model, opens a model's flow, domain model and sub-processes, and links both ways with the org model map. Built as the skill `edps-process-navigator`. See [requirements](artifacts/Analysis/requirements.md), [goals](artifacts/Analysis/goals.md) and the [task breakdown](artifacts/Analysis/task-breakdown.md).
@@ -32,22 +32,22 @@ Decisions (confirmed by the owner on 2026-12-23):
 | D4 | Carry-down exclusions | Not written from schema 1.5; 1.4 files that have them still validate |
 
 ### Phase 1: Scene Data
-**Duration**: TBD  
+**Effort**: 6.1 person-days (PERT)  
 **Tasks**: T12, T13, T14  
 **Focus**: Read every process into scenes: participants, messages, levels, roles and the items passed.
 
 ### Phase 2: Look and Feel
-**Duration**: TBD  
+**Effort**: 5.7 person-days (PERT)  
 **Tasks**: T15, T16  
 **Focus**: Settle the scene design with the owner and draw the figure and icon set.
 
 ### Phase 3: The Page
-**Duration**: TBD  
+**Effort**: 17.3 person-days (PERT)  
 **Tasks**: T17, T18, T19, T20, T21, T22, T23  
 **Focus**: Build the single-page navigator: stage, step-through, animation, levels, model access and map links.
 
 ### Phase 4: Verify and Release
-**Duration**: TBD  
+**Effort**: 5.8 person-days (PERT)  
 **Tasks**: T24, T25, T26  
 **Focus**: Test, walk through with the owner, document and sign off.
 

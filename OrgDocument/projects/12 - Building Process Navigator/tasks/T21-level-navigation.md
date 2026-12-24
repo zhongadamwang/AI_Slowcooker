@@ -3,7 +3,7 @@
 **Task ID**: T21  
 **Phase**: Phase 3 - The Page  
 **Priority**: P0-Critical  
-**Estimated Effort**: TBD  
+**Estimated Effort**: 2.75 person-days (PERT 1.5/2.5/5, confidence 84%)  
 **Status**: Not Started  
 **Assigned**: Developer  
 **Created**: 2026-12-24  

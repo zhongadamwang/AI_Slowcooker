@@ -3,7 +3,7 @@
 **Task ID**: T19  
 **Phase**: Phase 3 - The Page  
 **Priority**: P0-Critical  
-**Estimated Effort**: TBD  
+**Estimated Effort**: 3.33 person-days (PERT 2/3/6, confidence 64%)  
 **Status**: Not Started  
 **Assigned**: Developer  
 **Created**: 2026-12-24  

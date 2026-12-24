@@ -3,7 +3,7 @@
 **Task ID**: T23  
 **Phase**: Phase 3 - The Page  
 **Priority**: P1-High  
-**Estimated Effort**: TBD  
+**Estimated Effort**: 1.67 person-days (PERT 1/1.5/3, confidence 76%)  
 **Status**: Not Started  
 **Assigned**: Developer  
 **Created**: 2026-12-24  

@@ -39,10 +39,10 @@
 | [T25](T25-owner-walkthrough.md) | Walk through the navigator with the owner | 4 | P1 | Not Started | T24 |
 | [T26](T26-docs-and-closeout.md) | Document the navigator and close the project | 4 | P0 | Not Started | T25 |
 
-Phase 0 fixed the entity placement issues before any navigator feature was built; the owner signed it off on 2026-12-24. Phases 1 to 4 build the navigator ([task breakdown](../artifacts/Analysis/task-breakdown.md)); estimates are still to come.
+Phase 0 fixed the entity placement issues before any navigator feature was built; the owner signed it off on 2026-12-24. Phases 1 to 4 build the navigator ([task breakdown](../artifacts/Analysis/task-breakdown.md)); estimates and the schedule are in [effort estimates](../artifacts/Analysis/effort-estimates.md) and the [schedule](../artifacts/Analysis/project-schedule.md).
 
 ## Progress Against Schedule
-No schedule yet.
+Schedule set 2026-12-24 ([schedule](../artifacts/Analysis/project-schedule.md)), calendar uncommitted: 34.88 working days for one person on the PERT estimates (34.88 person-days), plus a 3.98-day buffer. At the pace recorded on PRJ-08 and Phase 0, 4–7 calendar days. Not started.
 
 ## Blockers
 None

@@ -3,7 +3,7 @@
 **Task ID**: T12  
 **Phase**: Phase 1 - Scene Data  
 **Priority**: P0-Critical  
-**Estimated Effort**: TBD  
+**Estimated Effort**: 0.54 person-days (PERT 0.25/0.5/1, confidence 96%)  
 **Status**: Not Started  
 **Assigned**: Developer  
 **Created**: 2026-12-24  

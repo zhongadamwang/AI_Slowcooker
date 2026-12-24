@@ -3,7 +3,7 @@
 **Task ID**: T24  
 **Phase**: Phase 4 - Verify and Release  
 **Priority**: P0-Critical  
-**Estimated Effort**: TBD  
+**Estimated Effort**: 2.25 person-days (PERT 1.5/2/4, confidence 84%)  
 **Status**: Not Started  
 **Assigned**: Developer  
 **Created**: 2026-12-24  
