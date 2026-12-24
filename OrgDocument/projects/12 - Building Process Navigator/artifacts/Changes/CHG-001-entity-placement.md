@@ -101,3 +101,12 @@ Source: [EDPS skills feedback, round 5](../Source%20Materials/EDPS%20skills%20fe
 | 2 | Suggested rule: when a process draws on more than one project, every reference names its project | New `hierarchy-validation` rule HT-1 Project-Named References (WARNING), in a new group HT (Traceability). It reads Source Requirements lines and entities-table reference columns; a reference names its project directly or through an earlier reference in the same list. orgmodel-update runs it on what it writes; `run_gate.py` knows the rule. Not yet scored by edps-compliance. orgModel 01, 02 and 03 pass. |
 
 The reference helpers (`REF`, `ref_parts`, `ref_projects`, `model_project`, `table_column`) moved to `build_metadata.py`, shared by the placement tool and the checker.
+
+## edps-compliance 1.4.0 (2026-12-24)
+
+Owner request: improve edps-compliance after HT-1 was added.
+
+- HT-1 Project-Named References is scored in Group D (now HC, HE and HT: 8 rules, 18 in all); report `schema_version` 1.3.
+- Strict mode applies what its table said: a failed WARNING rule prevents `COMPLIANT`, and EP-3, EP-4 and HR-6 count as errors.
+- Stale text fixed: HR-2, EP-2 and EP-4 link a sub-folder to its participant by the `%% Decomposition:` comment (folders are numbered only; EP-4 named a `%% decomposed:` annotation); HR-6 accepts metadata schema 1.2 to 1.5; HE-3 is ERROR / WARNING; EP-1 accepts any reference id, not only `[R-`.
+- The skills README gives the rule count (18) and the imported groups.

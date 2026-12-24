@@ -1,10 +1,10 @@
 ---
 name: edps-compliance
-description: Validate EDPS (Evolutionary Development Process System) methodology compliance across process hierarchies. Checks evolutionary decomposition patterns, boundary validation rules (VR-1 through VR-4), requirements traceability at each hierarchy level, change history metadata, incremental model refinement adherence, and decomposition coverage and entity allocation (hierarchy-validation's HC and HE rules, scored here, with EP-5 coverage metrics per model and level). Generates item-level pass/fail compliance reports in both JSON and Markdown formats. Use when a user wants to validate EDPS compliance, check hierarchy conformance, generate a compliance report, or get remediation suggestions for violations.
+description: Validate EDPS (Evolutionary Development Process System) methodology compliance across process hierarchies. Checks evolutionary decomposition patterns, boundary validation rules (VR-1 through VR-4), requirements traceability at each hierarchy level, change history metadata, incremental model refinement adherence, and decomposition coverage, entity allocation and project-named references (hierarchy-validation's HC, HE and HT rules, scored here, with EP-5 coverage metrics per model and level). Generates item-level pass/fail compliance reports in both JSON and Markdown formats. Use when a user wants to validate EDPS compliance, check hierarchy conformance, generate a compliance report, or get remediation suggestions for violations.
 license: MIT
 metadata:
-  version: 1.3.0
-  last-updated: "2026-12-23"
+  version: 1.4.0
+  last-updated: "2026-12-24"
 ---
 
 # EDPS Compliance Checking
@@ -13,11 +13,13 @@ Validate that process hierarchy artifacts conform to EDPS methodology principles
 
 ## Intent
 
-Validate that process hierarchy artifacts conform to EDPS methodology principles. Delegates structural checks to `hierarchy-validation` (via mandatory pre-condition gate) and boundary validation to `diagram-generatecollaboration`, then applies evolutionary principle rules (EP-1 through EP-4), imports `hierarchy-validation`'s decomposition coverage and entity allocation rules (HC-1, HC-2, HE-1 to HE-5) into the score, and reports EP-5 coverage metrics, to produce a scored compliance report with per-rule remediation guidance.
+Validate that process hierarchy artifacts conform to EDPS methodology principles. Delegates structural checks to `hierarchy-validation` (via mandatory pre-condition gate) and boundary validation to `diagram-generatecollaboration`, then applies evolutionary principle rules (EP-1 through EP-4), imports `hierarchy-validation`'s decomposition coverage, entity allocation and traceability rules (HC-1, HC-2, HE-1 to HE-5, HT-1) into the score, and reports EP-5 coverage metrics, to produce a scored compliance report with per-rule remediation guidance.
 
 > **Scoring change, 2026-12-15 (version 1.2.0).** Group D (HC and HE) is now part of the score's denominator, and `COMPLIANT` needed HC-1, HE-1 and HE-3 to pass. A tree with undecided controls that scored `COMPLIANT` in an earlier report can now score lower without any change to the tree. Compare scores across this date with care; the report's `schema_version` 1.1 marks the new scoring.
 
 > **Scoring change, 2026-12-23 (version 1.3.0).** HE-3 changed from Entity Carry-Down to Single Home, and HE-4 and HE-5 were added, following the self-contained rule in `hierarchy-management`'s [entity placement](../hierarchy-management/references/entity-placement.md). A tree that copied classes into its sub-models passed before and fails now. The report's `schema_version` 1.2 marks the new scoring.
+
+> **Scoring change, 2026-12-24 (version 1.4.0).** HT-1 (Project-Named References) joins Group D, so a process whose references cite several projects without naming them scores lower. HT-1 is a WARNING: it never blocks `COMPLIANT` in relaxed mode. Strict mode now applies what its table always said: any failed WARNING rule prevents `COMPLIANT`, and EP-3, EP-4 and HR-6 count as errors. The report's `schema_version` 1.3 marks the new scoring.
 
 ## Inputs
 
@@ -56,23 +58,23 @@ Validate that process hierarchy artifacts conform to EDPS methodology principles
 
 | ID | Name | Severity | Description |
 |----|------|----------|-------------|
-| HR-2 | Decomposed Participant Exists | ERROR | Every sub-process folder must correspond to a `control`-type participant that exists in the parent `collaboration.md`. This is a semantic rule (participant type/name matching) not covered by `hierarchy-validation`. |
+| HR-2 | Decomposed Participant Exists | ERROR | Every sub-process folder must correspond to a `control`-type participant of the parent `collaboration.md`, linked by a `%% Decomposition: [ParticipantId] → [NN]/collaboration.md` comment. This is a semantic rule (participant type) not covered by `hierarchy-validation`. |
 | HR-6 | Metadata Currency | WARNING | `hierarchy-metadata.json` must exist at the root scope level and match the hierarchy's `collaboration.md` files: `hierarchy-management`'s `build_metadata.py --check` reports it as `UNCHANGED`. |
 
 ### Group C — EDPS Evolutionary Principles
 
 | ID | Name | Severity | Description |
 |----|------|----------|-------------|
-| EP-1 | Traceability Presence | ERROR | Each hierarchy level (each `collaboration.md`) must contain at least one requirements traceability reference — either a `[R-NNN]` inline citation or a `**Source Requirements**` frontmatter block. |
+| EP-1 | Traceability Presence | ERROR | Each hierarchy level (each `collaboration.md`) must contain at least one requirements traceability reference — a `**Source Requirements**:` line, or an inline citation of a reference as `hierarchy-validation`'s Group HT defines it (`[R-001]`, `PRJ-02 R-005`, `FR-2.1`, `SCOPE-ABC-001`). |
 | EP-2 | Abstraction Level Separation | ERROR | A `collaboration.md` must not mix concerns from different hierarchy levels. Participants from child boundary folders must not appear directly in a parent diagram. |
 | EP-3 | Evolution Metadata | WARNING | Each `main.md` should include a `**Status**` field (`Active`, `Draft`, `Deprecated`) and a `**Last Updated**` or equivalent timestamp comment (`<!-- Last Updated: ... -->`). |
 | EP-4 | Incremental Refinement Traceability | WARNING | When a sub-process folder exists, the parent `collaboration.md` should contain a `%% Decomposition: [ParticipantId] → [NN]/collaboration.md` comment annotating the decomposition. Sub-process folders are named by number only, so this comment is what links a folder to its participant (`hierarchy-validation` HV-1 fails without it). |
 
 | EP-5 | Decomposition Coverage Metrics | METRIC | Reports, per model and per level, **disposition coverage** = controls with any disposition (decomposed, planned, leaf-by-decision or out-of-scope) ÷ all controls, and **decomposition depth coverage** = decomposed ÷ (decomposed + planned). A metric, not a pass/fail check: it is not counted in `total_checks`. Depth coverage is `n/a` when a model has no decomposed or planned control. |
 
-### Group D — Decomposition Coverage and Entity Allocation (imported from `hierarchy-validation`)
+### Group D — Decomposition Coverage, Entity Allocation and Traceability (imported from `hierarchy-validation`)
 
-These rules are defined and implemented in `hierarchy-validation` (Groups HC and HE). `edps-compliance` never reimplements them; it runs `hierarchy-validation`'s script and scores the results (Step 4b). Full decomposition is not the target: `leaf-by-decision` and `out-of-scope` are valid dispositions.
+These rules are defined and implemented in `hierarchy-validation` (Groups HC, HE and HT). `edps-compliance` never reimplements them; it runs `hierarchy-validation`'s script and scores the results (Step 4b). Full decomposition is not the target: `leaf-by-decision` and `out-of-scope` are valid dispositions.
 
 | ID | Name | Severity | Description |
 |----|------|----------|-------------|
@@ -80,15 +82,16 @@ These rules are defined and implemented in `hierarchy-validation` (Groups HC and
 | HC-2 | Disposition Rationale | WARNING | Every disposition other than decomposed has a rationale |
 | HE-1 | Entity Participant Resolves | ERROR | Every entity participant names a class of its model's `domain-model.md` |
 | HE-2 | Entity Ownership | WARNING | Every business class has an owner in the same model |
-| HE-3 | Single Home | ERROR | Every business class is defined in exactly one model; classes of a planned owner are pending allocation, not failures |
+| HE-3 | Single Home | ERROR / WARNING | Every business class is defined in exactly one model; a class drawn but defined nowhere, or defined only by another process, is a WARNING; classes of a planned owner are pending allocation, not failures |
 | HE-4 | Justified Exposure | ERROR | A model shows a sub-domain's class only when a relationship crosses that sub-domain's boundary |
 | HE-5 | Cross-Boundary Relationship | ERROR | A relationship between classes with different homes is stated in the lowest model containing both; a relationship to a shared class (organization master data, or a process root class), in the other class's home |
+| HT-1 | Project-Named References | WARNING | When a process's references cite more than one project, every reference in a `**Source Requirements**:` line or an entities table's reference column names its project |
 
 ---
 
 ## Pre-Conditions
 
-Before executing any compliance checks, `hierarchy-validation` must have been run on the same target scope and must have exited with an overall status of `VALID` or `MOSTLY_VALID` (zero structural ERRORs). Only the structural groups (HV, HX, HN) count for this pre-condition. HC and HE findings never block the run: they are scored in Group D, so an undecided control lowers the score instead of hiding the report. If this pre-condition is not satisfied, `edps-compliance` must halt immediately and return a `pre-condition-not-met` error without executing any Group A, B, or C checks.
+Before executing any compliance checks, `hierarchy-validation` must have been run on the same target scope and must have exited with an overall status of `VALID` or `MOSTLY_VALID` (zero structural ERRORs). Only the structural groups (HV, HX, HN) count for this pre-condition. HC, HE and HT findings never block the run: they are scored in Group D, so an undecided control lowers the score instead of hiding the report. If this pre-condition is not satisfied, `edps-compliance` must halt immediately and return a `pre-condition-not-met` error without executing any Group A, B, or C checks.
 
 ### Satisfying the Pre-Condition
 
@@ -163,23 +166,22 @@ For each `collaboration.md` in scope:
 > **Delegation Note**: HR-1, HR-3, HR-4, and HR-5 check algorithms have been removed from this skill. Those structural/link-integrity checks are exclusively owned by `hierarchy-validation` (HX-1/HX-2, HX-3, HX-5, HN-1). The pre-condition gate guarantees those have already passed before this step executes.
 
 #### HR-2 Check
-- Read the parent `collaboration.md` and extract all `control`-type participants.
-- Compare against sub-process folder names (strip ordinal prefix and `Boundary` suffix, compare case-insensitively with PascalCase normalization).
-- **FAIL** if a sub-folder exists that cannot be matched to any `control`-type participant.
+- Read the parent `collaboration.md`: its `control`-type participants, and its `%% Decomposition: [ParticipantId] → [NN]/collaboration.md` comments. Folders are named by number only, so the comment is the link; `hierarchy-metadata.json` records the same link as each decomposed node's `folder`.
+- **FAIL** if a sub-folder (a numbered folder with a `collaboration.md`) is named by no comment, or its comment names a participant that is not a `control` of the parent.
 
 #### HR-6 Check
 - Locate `hierarchy-metadata.json`.
-- **WARNING** if absent.
+- **WARNING** if absent (an ERROR in strict mode).
 - If present, run `python3 .github/skills/hierarchy-management/scripts/build_metadata.py --check [process-folder]`.
 - **WARNING** if it reports `STALE` (the diagrams changed since the file was written) or `INVALID`.
 - This is a content comparison. Do not compare `last_updated` with file modification times: a fresh clone or checkout resets mtimes, and the build/refresh operation deliberately leaves `last_updated` alone when nothing changed.
-- Schema 1.2 and 1.3 files are both accepted; the 1.3 fields (`box_boundary`, `box_boundaries`, `domain_class`, `box_boundary_count`) are optional and are not required by any HR rule.
+- Every schema version `hierarchy-management` supports (1.2 to 1.5) is accepted; the later fields (`box_boundary`, `box_boundaries`, `domain_class`, `domain_exposed` and others) are optional and are not required by any HR rule. `build_metadata.py --check` reports `INVALID` for a version it does not support.
 
 ### Step 4 — Apply Group C Rules (per level)
 
 #### EP-1 Check
-- Scan each `collaboration.md` for `[R-` citation patterns or a `**Source Requirements**:` line.
-- **FAIL** if none found.
+- Scan each `collaboration.md` for a `**Source Requirements**:` line naming at least one reference, or an inline reference citation (an id with one or more prefix parts and a number, optionally in brackets or after a project id).
+- **FAIL** if none found. Whether the references name their projects is HT-1's concern, not EP-1's.
 
 #### EP-2 Check
 - For each child sub-folder within the target scope:
@@ -187,24 +189,24 @@ For each `collaboration.md` in scope:
   2. Identify the **boundary entry-point participant** (the `boundary`-type participant that serves as the interface to the parent). This participant is exempt — it may legitimately appear in the parent diagram as the decomposed control point.
   3. For all **remaining internal participants** (controls, entities, additional boundary types within the child scope), check whether any appear by name in the parent `collaboration.md`.
 - **FAIL** if any internal child participant name is found in the parent diagram, indicating direct leakage of child-level detail into a higher abstraction level.
-- **Do NOT flag** the decomposed control participant (whose name matches the child sub-folder after stripping ordinal prefix and `Boundary` suffix) — its presence in the parent is expected and valid.
+- **Do NOT flag** the decomposed control participant (the one the parent's `%% Decomposition:` comment links to the child folder) — its presence in the parent is expected and valid.
 
 #### EP-3 Check
 - Scan each `main.md` for `**Status**:` and either `**Last Updated**:` or `<!-- Last Updated:`.
-- **WARNING** if either is absent.
+- **WARNING** if either is absent (an ERROR in strict mode).
 
 #### EP-4 Check
-- For each decomposed participant in a `collaboration.md`, check that a `%% decomposed:` annotation exists on or near the participant declaration line.
-- **WARNING** if absent.
+- For each sub-process folder, check that the parent `collaboration.md` has a `%% Decomposition: [ParticipantId] → [NN]/collaboration.md` comment naming it.
+- **WARNING** if absent (an ERROR in strict mode). HR-2 then also fails for that folder, since the comment is what links it to its participant.
 
 #### EP-5 Metrics
 - For each process in scope, read `hierarchy-metadata.json` after running `build_metadata.py --check` (HR-6). Each node with `type: control` counts once, in the model of its `source_diagram` and at its `level`. Its disposition is its `disposition` field, or `decomposed` when its `status` is `decomposed`; a control with neither is "not recorded". The process's `hierarchy-index.md` shows the same counts per model under **Decomposition Dispositions**.
 - Per model and per level, compute disposition coverage = (decomposed + planned + leaf-by-decision + out-of-scope) ÷ controls, and depth coverage = decomposed ÷ (decomposed + planned), or `n/a` when that is 0. Also give the totals for the scope.
 - Report them under `metrics.ep5`. They do not change `total_checks`, the score or the status; HC-1 is the check that fails on a control with no disposition.
 
-### Step 4b — Import Group D Rules (HC-1, HC-2, HE-1 to HE-5)
+### Step 4b — Import Group D Rules (HC-1, HC-2, HE-1 to HE-5, HT-1)
 - Run `python3 .github/skills/hierarchy-validation/scripts/check_decomposition_coverage.py --json [--relaxed] [process-folder ...]`, passing `--relaxed` when this run is in relaxed mode, so HC-1 is an ERROR in strict mode and a WARNING in relaxed mode.
-- Map each rule in `rules` to a rule result: `group` `"D"`; `status` `PASS` or `FAIL` from the script; `severity` from the findings (HC-1 by mode); `violations` from `findings` (location, message, and the rule's fix from `hierarchy-validation`'s Remediation Reference). INFO findings (pending allocation, skipped pointer models) are listed under the rule but never make it fail.
+- Map each rule in `rules` (HC-1, HC-2, HE-1 to HE-5 and HT-1) to a rule result: `group` `"D"`; `status` `PASS` or `FAIL` from the script; `severity` from the findings (HC-1 by mode); `violations` from `findings` (location, message, and the rule's fix from `hierarchy-validation`'s Remediation Reference). INFO findings (pending allocation, skipped pointer models) are listed under the rule but never make it fail. A rule that fails with WARNING findings only (HE-3 when a class is defined only by another process, HT-1) is a failed WARNING rule.
 - Every Group D rule counts in `total_checks` (one check per rule per scope, like the other groups), so missing work lowers the score.
 
 ### Step 5 — Score and Aggregate
@@ -218,11 +220,14 @@ compliance_score = (passed_checks / total_checks) × 100
 severity_counts:
   errors   = count of FAIL results on ERROR-severity rules
   warnings = count of FAIL results on WARNING-severity rules
+  (strict mode raises EP-3, EP-4, HR-6 and HC-1 to ERROR severity; a Group D rule's severity is that of its
+   findings, the highest one when they differ)
 
 overall_status (evaluated top-to-bottom; first match wins):
   BLOCKED          → pre-condition-not-met (hierarchy-validation has not been run or did not achieve VALID/MOSTLY_VALID on the same target scope)
   COMPLIANT        → errors = 0 AND compliance_score ≥ 90
                      AND HC-1, HE-1, HE-3, HE-4 and HE-5 all PASS (in either mode; a relaxed-mode HC-1 warning still prevents COMPLIANT)
+                     AND, in strict mode, warnings = 0
   MOSTLY_COMPLIANT → errors = 0 AND compliance_score ≥ 70
   NON_COMPLIANT    → errors > 3
   NEEDS_ATTENTION  → all other cases
@@ -234,20 +239,21 @@ EP-5 metrics are reported beside the score, never in it.
 
 #### Worked example: one of four controls decomposed
 
-A process with two controls at the root: `Orders` is decomposed into `01/`, `Billing` has no disposition. The sub-model `01/` has two controls, `Pricing` and `Stock`, with no disposition either. Entities resolve, and classes have owners and one home each; every Group A, B and C rule passes.
+A process with two controls at the root: `Orders` is decomposed into `01/`, `Billing` has no disposition. The sub-model `01/` has two controls, `Pricing` and `Stock`, with no disposition either. Entities resolve, classes have owners and one home each, and every reference cites the one project; every Group A, B and C rule passes.
 
 | Group | Rules | Passed |
 |---|---|---|
 | A (VR-1 to VR-4) | 4 | 4 |
 | B (HR-2, HR-6) | 2 | 2 |
 | C (EP-1 to EP-4) | 4 | 4 |
-| D (HC-1, HC-2, HE-1 to HE-5) | 7 | 6 (HC-1 fails: `Billing`, `Pricing`, `Stock`) |
-| **Total** | **17** | **16** |
+| D (HC-1, HC-2, HE-1 to HE-5, HT-1) | 8 | 7 (HC-1 fails: `Billing`, `Pricing`, `Stock`) |
+| **Total** | **18** | **17** |
 
-- Relaxed mode: HC-1 is a warning, so errors = 0 and the score is 16 ÷ 17 = 94.1 %. Before 1.2.0 this tree scored 10 ÷ 10 = 100 % `COMPLIANT`; now HC-1 fails, so it is **`MOSTLY_COMPLIANT`**.
+- Relaxed mode: HC-1 is a warning, so errors = 0 and the score is 17 ÷ 18 = 94.4 %. Before 1.2.0 this tree scored 10 ÷ 10 = 100 % `COMPLIANT`; now HC-1 fails, so it is **`MOSTLY_COMPLIANT`**.
 - Strict mode: HC-1 is an error, so errors = 1 and the status is **`NEEDS_ATTENTION`**.
 - EP-5: disposition coverage is 1 ÷ 4 = 25 % (root 1 ÷ 2 = 50 %, level 1 0 ÷ 2 = 0 %). Depth coverage is 1 ÷ (1 + 0) = 100 % at the root and `n/a` at level 1: nothing is planned, so depth coverage alone looks complete, which is why disposition coverage is reported beside it.
-- Recording `Billing`, `Pricing` and `Stock` as `planned` makes HC-1 pass (17 ÷ 17, `COMPLIANT`), disposition coverage 100 %, and depth coverage 1 ÷ 4 = 25 %: the work still to do shows in the metric instead of the status.
+- Recording `Billing`, `Pricing` and `Stock` as `planned` makes HC-1 pass (18 ÷ 18, `COMPLIANT`), disposition coverage 100 %, and depth coverage 1 ÷ 4 = 25 %: the work still to do shows in the metric instead of the status.
+- If the sub-model's `**Source Requirements**:` line then cited `R-005` from a second project without naming it, HT-1 would fail: 17 ÷ 18 = 94.4 %, **`MOSTLY_COMPLIANT`** in relaxed mode (a warning), and not `COMPLIANT` in strict mode until `PRJ-02 R-005` is written.
 
 ### Step 6 — Generate Reports
 
@@ -259,7 +265,7 @@ A process with two controls at the root: `Orders` is decomposed into `01/`, `Bil
     "generated": "ISO8601 timestamp",
     "scope": "path to target folder or file",
     "mode": "strict | relaxed",
-    "schema_version": "1.2"
+    "schema_version": "1.3"
   },
   "summary": {
     "overall_status": "COMPLIANT | MOSTLY_COMPLIANT | NEEDS_ATTENTION | NON_COMPLIANT | BLOCKED",
@@ -339,12 +345,13 @@ A process with two controls at the root: `Orders` is decomposed into `01/`, `Bil
 | VR-1 Single External Interface | ✅ PASS / ❌ FAIL / ⚠️ WARN | [n] |
 ...
 
-### Group D — Decomposition Coverage and Entity Allocation
+### Group D — Decomposition Coverage, Entity Allocation and Traceability
 
 | Rule | Status | Violations |
 |------|--------|------------|
 | HC-1 Control Disposition Coverage | ✅ PASS / ❌ FAIL (strict) / ⚠️ WARN (relaxed) | [n] |
 ...
+| HT-1 Project-Named References | ✅ PASS / ⚠️ WARN | [n] |
 
 ## EP-5 Decomposition Coverage
 
@@ -380,11 +387,12 @@ A process with two controls at the root: `Orders` is decomposed into `01/`, `Bil
 
 | Behaviour | Strict | Relaxed (default) |
 |-----------|--------|-------------------|
-| WARNING violations block `COMPLIANT` status | Yes | No |
+| A failed WARNING rule (including HE-3 warnings and HT-1) blocks `COMPLIANT` | Yes | No |
 | EP-3 and EP-4 missing metadata treated as | ERROR | WARNING |
 | VR-4 cohesion heuristic threshold | 70 % | 60 % |
 | HR-6 missing metadata treated as | ERROR | WARNING |
 | HC-1 control with no disposition treated as | ERROR | WARNING (still prevents `COMPLIANT`) |
+| HT-1 reference that names no project treated as | WARNING (blocks `COMPLIANT`) | WARNING |
 | Report generated even when errors exist | No — exits with error summary first | Yes |
 
 ---
@@ -398,14 +406,14 @@ A process with two controls at the root: `Orders` is decomposed into `01/`, `Bil
 | VR-3 | Remove the sub-folder for the non-`control` participant, or reclassify the participant type to `control` in the parent diagram |
 | VR-4 | Split participants with unrelated domains into separate `box` boundaries |
 | HR-1, HR-3, HR-4, HR-5 | These rules are now owned by `hierarchy-validation` — run `hierarchy-validation --fix` on the target scope to remediate structural link and naming issues |
-| HR-2 | Rename or remove the orphaned sub-folder, or add the missing `control`-type participant to the parent diagram |
+| HR-2 | Add the `%% Decomposition: [ParticipantId] → [NN]/collaboration.md` comment for the sub-folder, add the missing `control`-type participant to the parent diagram, or remove the orphaned sub-folder |
 | HR-6 | Run `hierarchy-management` build/refresh: `python3 .github/skills/hierarchy-management/scripts/build_metadata.py [process-folder]` |
-| EP-1 | Add `**Source Requirements**: [R-NNN]` to the diagram header or inline `[R-NNN]` citations in the diagram description |
+| EP-1 | Add `**Source Requirements**: [R-NNN]` to the diagram header (with its project when the process cites several: `PRJ-02 R-005`) or inline `[R-NNN]` citations in the diagram description |
 | EP-2 | Remove child-level participant declarations from the parent diagram; reference the boundary as a single black-box participant |
 | EP-3 | Add `**Status**: Active` and `<!-- Last Updated: YYYY-MM-DD -->` to the `main.md` header |
 | EP-4 | Add `%% Decomposition: [ParticipantId] → [NN]/collaboration.md` after the participant declaration in the parent `collaboration.md` |
 | EP-5 | A metric: raise disposition coverage by recording a disposition for each control (HC-1); depth coverage rises as planned controls are decomposed |
-| HC-1, HC-2, HE-1 to HE-5 | See `hierarchy-validation`'s Remediation Reference; record dispositions with `%% Disposition:` comments, owners in the `Owner` column, and classes shown from a sub-domain in the `Exposed from Sub-Domains` table |
+| HC-1, HC-2, HE-1 to HE-5, HT-1 | See `hierarchy-validation`'s Remediation Reference; record dispositions with `%% Disposition:` comments, owners in the `Owner` column, classes shown from a sub-domain in the `Exposed from Sub-Domains` table, and the project before each reference list (`PRJ-02 R-005, R-007`) |
 
 ---
 

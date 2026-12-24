@@ -86,7 +86,7 @@ Skills are grouped by category below. `S`-numbers (S00–S42) are **skill IDs**,
 | Skill | Purpose | Input | Output | Next Step |
 |-------|---------|-------|---------|-----------|
 | `hierarchy-validation` | Validate hierarchy structural integrity — 15 rules across cross-level consistency, cross-reference integrity, naming/structure (authoritative structural source) | hierarchy-metadata.json + orgModel folders | hierarchy-validation-report.json/md | → `edps-compliance` |
-| `edps-compliance` | Score EDPS methodology compliance — 11 rules (VR-1–4 delegated to `diagram-generatecollaboration`; HR-2/6 native; EP-1–4 native); gates on `hierarchy-validation` PASS | boundary_validation_report.json, hierarchy-validation-report.json | edps-compliance-report.json/md (0–100 score) | → `integration-testing` |
+| `edps-compliance` | Score EDPS methodology compliance — 18 rules (VR-1–4 delegated to `diagram-generatecollaboration`; HR-2/6 and EP-1–4 native; HC-1/2, HE-1–5 and HT-1 imported from `hierarchy-validation`), plus EP-5 coverage metrics; gates on `hierarchy-validation` PASS | boundary_validation_report.json, hierarchy-validation-report.json | edps-compliance-report.json/md (0–100 score) | → `integration-testing` |
 | `integration-testing` | Run the suite's executable checks (structure, catalogue, gate lint, tests, fixtures) and a project's gates | Skills folder, optional project | integration-test-report.md/json | → Fix failures |
 
 ### External Integration
