@@ -280,4 +280,4 @@ python3 .github/skills/edps-integration-testing/scripts/run_suite.py
 3. **Build workflows**: Chain skills together for comprehensive analysis
 4. **Customize**: Adapt prompt patterns to your specific domain and needs
 
-See the [`examples/`](examples/) folder for usage walkthroughs and prompt patterns, and [`INDEX.md`](INDEX.md) for navigation by use case.
+See [`INDEX.md`](INDEX.md) for navigation by use case, and ask `edps-skill-navigator` which skill, or sequence of skills, fits a request.

@@ -2,7 +2,7 @@
 
 Complete navigation guide for EDPS (Evolutionary Development Process System) skills documentation.
 
-**Version**: 2.8.0 | **Last Updated**: 2026-11-15 | **Skills**: every folder in this directory with a `SKILL.md` (skill IDs S00–S42, see the [orchestrator's Skill Catalogue](edps-workflow-orchestrator/SKILL.md#skill-catalogue); `edps-migration-tools` is deprecated)
+**Version**: 2.9.0 | **Last Updated**: 2026-12-24 | **Skills**: every folder in this directory with a `SKILL.md` (skill IDs S00–S42, see the [orchestrator's Skill Catalogue](edps-workflow-orchestrator/SKILL.md#skill-catalogue); `edps-migration-tools` is deprecated)
 
 > **Update (November 2026)**: Added `edps-usecase-generatemodel` (S32), `edps-model-validatealignment` (S39), and `edps-ui-generatemodel` (S40) (Project 07), and listed the six `screen-*` skills and `edps-workflow-orchestrator` in the category tables below. Fixed the per-skill documentation links, which pointed at a non-existent nested `.github/skills/` path.
 
@@ -20,25 +20,20 @@ Complete navigation guide for EDPS (Evolutionary Development Process System) ski
 
 > **Update (May 2026)**: Added `edps-requirements-sanitize` (S00) — a pre-ingestion sanitization skill that filters IT/infrastructure/operational noise and rewrites raw documents to focus on business processes and target system capabilities. `edps-requirements-ingest` now references it as a recommended upstream step for mixed-perspective sources.
 
+> **Update (December 2026)**: Every skill built for EDPS is now named `edps-<name>`; `skill-creator` keeps its name. The `examples/` prompt guides were removed: no skill used them. For a skill recommendation, ask `edps-skill-navigator`.
+
 ## 📚 Documentation Structure
 
 ### 🚀 Getting Started
 - **[Main Skills README](README.md)** - Overview and quick start guide
-- **[Prompt Patterns Reference](examples/prompt-patterns-reference.md)** - Quick reference for common prompt patterns  
-- **[Best Practices Guide](examples/best-practices-guide.md)** - Expert guidance and troubleshooting
-
-### 📖 Detailed Usage Guides
-- **[Requirements Processing Examples](examples/requirements-processing-examples.md)** - Document ingestion, analysis, and goal extraction
-- **[Domain Modeling Examples](examples/domain-modeling-examples.md)** - Concept extraction, alignment, and visualization
-- **[Planning & Management Examples](examples/planning-and-management-examples.md)** - Project setup, planning, and change control
-- **[Workflow Integration Examples](examples/workflow-integration-examples.md)** - Advanced skill combinations and orchestration
+- **[edps-skill-navigator](edps-skill-navigator/SKILL.md)** - Recommends the skill, or sequence of skills, for a request
 
 ---
 
 ## 🎯 Quick Navigation by Use Case
 
 ### 👋 New to EDPS Skills?
-**Start here**: [Main README](README.md) → [Requirements Processing Examples](examples/requirements-processing-examples.md)
+**Start here**: [Main README](README.md)
 
 **Learning path**:
 1. Read overview and essential prompt patterns
@@ -47,8 +42,6 @@ Complete navigation guide for EDPS (Evolutionary Development Process System) ski
 4. Advance to complex workflows
 
 ### 📋 Processing Requirements?
-**Go to**: [Requirements Processing Examples](examples/requirements-processing-examples.md)
-
 **Key patterns**:
 - Document ingestion: `edps-requirements-ingest`
 - Goal extraction: `edps-goals-extract`  
@@ -56,8 +49,6 @@ Complete navigation guide for EDPS (Evolutionary Development Process System) ski
 - Pipeline: `edps-requirements-ingest → edps-goals-extract → edps-process-w5h`
 
 ### 🎯 Domain Modeling?
-**Go to**: [Domain Modeling Examples](examples/domain-modeling-examples.md)
-
 **Key patterns**:
 - Concept extraction: `edps-domain-extractconcepts`
 - System alignment: `edps-domain-alignentities`
@@ -65,8 +56,6 @@ Complete navigation guide for EDPS (Evolutionary Development Process System) ski
 - Visualization: `edps-diagram-generatecollaboration`
 
 ### 📊 Project Management?
-**Go to**: [Planning & Management Examples](examples/planning-and-management-examples.md)
-
 **Key patterns**:
 - Project setup: `edps-project-document-management`
 - Planning: `edps-plan-derivetasks` → `edps-plan-estimateeffort` → `edps-plan-buildschedule`; tracking: `edps-project-planning-tracking`
@@ -75,8 +64,6 @@ Complete navigation guide for EDPS (Evolutionary Development Process System) ski
 - Status reporting: `edps-project-status-reporting`
 
 ### 🔄 Advanced Workflows?
-**Go to**: [Workflow Integration Examples](examples/workflow-integration-examples.md)
-
 **Key patterns**:
 - Full project lifecycle (90+ minutes)
 - MVP definition workflows  
@@ -85,7 +72,7 @@ Complete navigation guide for EDPS (Evolutionary Development Process System) ski
 - Continuous improvement processes
 
 ### 🔧 Need Help?
-**Go to**: [Best Practices Guide](examples/best-practices-guide.md)
+**Go to**: [edps-skill-navigator](edps-skill-navigator/SKILL.md), which recommends the skill or sequence for a request and what to run next
 
 **Troubleshooting**:
 - Common issues and solutions
@@ -242,25 +229,25 @@ Project: [PROJECT-NAME] ([PROJECT-ID])
 ### 🆕 Beginner (New to EDPS)
 **Recommended reading order**:
 1. [Main README](README.md) - Understand skills overview and basic patterns
-2. [Prompt Patterns Reference](examples/prompt-patterns-reference.md) - Learn essential prompt structures
-3. [Requirements Processing Examples](examples/requirements-processing-examples.md) - Start with basic document processing
+2. Learn essential prompt structures
+3. Start with basic document processing
 4. Practice with simple single-skill invocations
 
 **First skills to master**: `edps-requirements-ingest`, `edps-goals-extract`, `edps-project-document-management`
 
 ### 🚀 Intermediate (Familiar with Individual Skills)
 **Focus areas**:
-1. [Domain Modeling Examples](examples/domain-modeling-examples.md) - Learn concept extraction and alignment
-2. [Planning & Management Examples](examples/planning-and-management-examples.md) - Master project management workflows
-3. [Workflow Integration Examples](examples/workflow-integration-examples.md) - Practice skill chaining
-4. [Best Practices Guide](examples/best-practices-guide.md) - Improve quality and efficiency
+1. Learn concept extraction and alignment
+2. Master project management workflows
+3. Practice skill chaining
+4. Improve quality and efficiency
 
 **Skills to develop**: Domain modeling skills, project management integration, workflow orchestration
 
 ### 💡 Advanced (Regular EDPS User)
 **Advanced topics**:
-1. [Workflow Integration Examples](examples/workflow-integration-examples.md) - Master complex orchestration
-2. [Best Practices Guide](examples/best-practices-guide.md) - Expert-level optimization  
+1. Master complex orchestration
+2. Expert-level optimization  
 3. Enterprise-scale pattern development
 4. Custom skill creation with [skill-creator](skill-creator/SKILL.md)
 
@@ -318,4 +305,4 @@ Each skill has detailed documentation in its respective folder:
 
 ---
 
-**Quick Start**: [Main README](README.md) | **Examples**: [Prompt Patterns](examples/prompt-patterns-reference.md) | **Help**: [Best Practices](examples/best-practices-guide.md)
+**Quick Start**: [Main README](README.md) | **Help**: [edps-skill-navigator](edps-skill-navigator/SKILL.md)
