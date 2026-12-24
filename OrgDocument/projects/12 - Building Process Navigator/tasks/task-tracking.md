@@ -4,8 +4,8 @@
 **Last Updated**: 2026-12-24
 **Total Tasks**: 26
 **Completed**: 12
-**In Progress**: 0
-**Not Started**: 14
+**In Progress**: 1
+**Not Started**: 13
 **Blocked**: 0
 
 ## Task List
@@ -26,7 +26,7 @@
 | [T12](T12-navigator-skill-scaffold.md) | Create the edps-process-navigator skill | 1 | P0 | Complete | — |
 | [T13](T13-scene-data-builder.md) | Build scene data from every process | 1 | P0 | Not Started | T12 |
 | [T14](T14-roles-and-items.md) | Derive participant roles and the items passed | 1 | P0 | Not Started | T13 |
-| [T15](T15-scene-design.md) | Design the scene with the owner | 2 | P0 | Not Started | T12 |
+| [T15](T15-scene-design.md) | Design the scene with the owner | 2 | P0 | In Progress | T12 |
 | [T16](T16-figure-and-icon-set.md) | Draw the SVG figure and icon set | 2 | P0 | Not Started | T15 |
 | [T17](T17-page-builder.md) | Assemble the single-page navigator | 3 | P0 | Not Started | T12, T13 |
 | [T18](T18-stage-rendering.md) | Render a scene on the stage | 3 | P0 | Not Started | T14, T16, T17 |

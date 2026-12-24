@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Navigator Scene Mock</title>
+<style>
+  :root {
+    --bg: #F5F7FF; --panel: #FFFFFF; --ink: #2B2F4A; --muted: #6E7499; --line: #C9CEEA;
+    --wall: #EEF1FF; --wall-edge: #C3CAF2; --floor: #DCE1F7;
+    --actor: #FF8FA3; --team: #FFB86B; --desk: #6FC3F7; --worker: #8E9BFF; --entity: #7FD6A8;
+    --skin: #FFD9B8; --dark: #3A3F63; --glass: #DFF3FF;
+    --input: #23875A; --deliv: #C2561C; --accent: #FF6B8B; --spot: rgba(255, 196, 77, .35);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #171A2B; --panel: #21253A; --ink: #E8EAF8; --muted: #9EA4C8; --line: #3B4163;
+      --wall: #262B45; --wall-edge: #414A7A; --floor: #30365A;
+      --skin: #F2C9A5; --dark: #11131F; --glass: #2E4D63;
+      --input: #5FD39A; --deliv: #FF9E6B; --spot: rgba(255, 196, 77, .22);
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #171A2B; --panel: #21253A; --ink: #E8EAF8; --muted: #9EA4C8; --line: #3B4163;
+    --wall: #262B45; --wall-edge: #414A7A; --floor: #30365A;
+    --skin: #F2C9A5; --dark: #11131F; --glass: #2E4D63;
+    --input: #5FD39A; --deliv: #FF9E6B; --spot: rgba(255, 196, 77, .22);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 1240px; margin: 0 auto; padding: 16px; }
+  .mockflag { font-size: 12px; color: var(--muted); margin-bottom: 8px; }
+  header { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-bottom: 12px; }
+  .crumbs { font-weight: 700; font-size: 15px; }
+  .crumbs a { color: var(--muted); text-decoration: none; font-weight: 600; }
+  .crumbs .sep { color: var(--muted); margin: 0 6px; }
+  header .links { margin-left: auto; display: flex; gap: 8px; }
+  .chipbtn { border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 999px; padding: 4px 12px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+  .panel { background: var(--panel); border-radius: 20px; box-shadow: 0 4px 18px rgba(40, 50, 120, .08); }
+  #stage { display: block; width: 100%; height: auto; }
+  .stagewrap { padding: 8px 8px 0; }
+  .caption { display: grid; grid-template-columns: auto 1fr auto; gap: 16px; align-items: center; padding: 14px 20px; border-top: 1px solid var(--line); }
+  .stepno { font-size: 13px; font-weight: 800; color: var(--muted); white-space: nowrap; }
+  .say { font-size: 22px; font-weight: 700; line-height: 1.25; }
+  .who { font-size: 14px; color: var(--muted); margin-top: 2px; }
+  .item { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 14px; white-space: nowrap; }
+  .item .tag { border: 2px solid currentColor; border-radius: 8px; padding: 1px 8px; font-size: 12px; text-transform: uppercase; letter-spacing: .6px; }
+  .item.in { color: var(--input); } .item.out { color: var(--deliv); } .item.none { color: var(--muted); font-weight: 600; }
+  .controls { display: flex; align-items: center; gap: 12px; padding: 12px 20px 16px; flex-wrap: wrap; }
+  .controls button.big { border: 0; border-radius: 14px; padding: 10px 22px; font: inherit; font-size: 16px; font-weight: 800; cursor: pointer; background: var(--worker); color: #fff; }
+  .controls button.big.ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 2px var(--line); }
+  .controls button.big:disabled { opacity: .35; cursor: default; }
+  .dots { display: flex; gap: 6px; flex-wrap: wrap; flex: 1; justify-content: center; }
+  .dots button { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--worker); background: transparent; padding: 0; cursor: pointer; }
+  .dots button.done { background: var(--worker); opacity: .45; }
+  .dots button.on { background: var(--worker); transform: scale(1.3); }
+  .kbd { font-size: 12px; color: var(--muted); }
+  h2 { font-size: 13px; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); margin: 28px 4px 10px; }
+  .branches { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+  .branches .panel { padding: 16px 18px; }
+  .branches h3 { margin: 0 0 4px; font-size: 15px; }
+  .branches .src { font-size: 12px; color: var(--muted); margin-bottom: 12px; }
+  .choice { display: flex; align-items: flex-start; gap: 10px; border: 2px solid var(--line); border-radius: 12px; padding: 8px 12px; margin-bottom: 8px; font-weight: 600; }
+  .choice.def { border-color: var(--worker); }
+  .choice .mark { flex: none; width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--worker); margin-top: 2px; }
+  .choice.def .mark { background: var(--worker); box-shadow: inset 0 0 0 3px var(--panel); }
+  .choice small { display: block; font-weight: 500; color: var(--muted); }
+  .badge { display: inline-flex; align-items: center; gap: 6px; border: 2px dashed var(--worker); border-radius: 999px; padding: 4px 12px; font-weight: 700; font-size: 14px; }
+  .note { font-size: 13px; color: var(--muted); margin-top: 10px; }
+  .legend { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px 16px; padding: 16px 18px; }
+  .legend div { display: flex; align-items: center; gap: 10px; font-size: 14px; }
+  .legend svg { flex: none; }
+  @media (max-width: 720px) {
+    .caption { grid-template-columns: 1fr; gap: 6px; }
+    .say { font-size: 18px; }
+    header .links { margin-left: 0; }
+    .dots { order: 5; flex-basis: 100%; }
+    .kbd { display: none; }
+    .controls button.big { padding: 10px 16px; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <div class="mockflag">Design mock: model 01/03, built by hand from its collaboration.md. Step through it with Next and Back, or the arrow keys. Play (animation) is not in this mock.</div>
+  <header>
+    <div class="crumbs"><a href="#">EDPS Skill Development Process</a><span class="sep">›</span>Domain Analysis Boundary</div>
+    <div class="links">
+      <button class="chipbtn" type="button" title="Returns to the parent scene">↑ Back to parent</button>
+      <button class="chipbtn" type="button" title="Opens this model on the Org Model Map">Open on the map</button>
+    </div>
+  </header>
+
+  <section class="panel">
+    <div class="stagewrap"><svg id="stage" viewBox="0 0 1200 420" role="img" aria-label="Scene stage"></svg></div>
+    <div class="caption" aria-live="polite">
+      <div class="stepno" id="stepno"></div>
+      <div><div class="say" id="say"></div><div class="who" id="who"></div></div>
+      <div class="item" id="item"></div>
+    </div>
+    <div class="controls">
+      <button class="big ghost" id="back" type="button">◀ Back</button>
+      <button class="big ghost" type="button" disabled title="Animation comes with the page">▶ Play</button>
+      <div class="dots" id="dots"></div>
+      <span class="kbd">← → keys</span>
+      <button class="big" id="next" type="button">Next ▶</button>
+    </div>
+  </section>
+
+  <h2>Branches and repeats (from other scenes; 01/03 has none)</h2>
+  <div class="branches">
+    <div class="panel">
+      <h3>alt / else: the viewer picks</h3>
+      <div class="src">01/05/02, before the use-case model is made</div>
+      <div class="choice"><span class="mark"></span><span>Boundary type unknown<small>2 steps: asks the Developer to declare it first</small></span></div>
+      <div class="choice def"><span class="mark"></span><span>Type declared <small>13 steps · chosen if you just press Next</small></span></div>
+      <div class="note">The stage pauses on these cards. Next takes the highlighted one. After the branch ends, the scene goes on; Back returns to the cards.</div>
+    </div>
+    <div class="panel">
+      <h3>opt: play it or skip it</h3>
+      <div class="src">01/05/02, inside "Type declared"</div>
+      <div class="choice def"><span class="mark"></span><span>Software boundary: play it<small>3 steps · chosen if you just press Next</small></span></div>
+      <div class="choice"><span class="mark"></span><span>Skip<small>For a boundary that is not software</small></span></div>
+    </div>
+    <div class="panel">
+      <h3>loop: played once, with a badge</h3>
+      <div class="src">01/01, "As tasks progress"</div>
+      <span class="badge">⟳ Repeats: as tasks progress</span>
+      <div class="note">The badge stays above the stage while the loop's steps play. They play once, then the scene goes on.</div>
+    </div>
+  </div>
+
+  <h2>Who is who</h2>
+  <div class="panel legend" id="legend"></div>
+</main>
+
+<script>
+// Real participants and messages of model 01/03 (collaboration.md), in diagram order.
+const SCENE = {
+  room: "Domain Analysis",
+  participants: [
+    ["Developer", "Developer", "actor", "person"],
+    ["DomainAnalysis", "Domain Analysis", "actor", "team"],
+    ["AIAssistant", "AI Assistant", "boundary"],
+    ["ConceptExtraction", "Concept Extraction", "control"],
+    ["EntityAlignment", "Entity Alignment", "control"],
+    ["ConceptProposal", "Concept Proposal", "control"],
+    ["RequirementsSet", "Requirements Set", "entity"],
+    ["OrgModel", "Org Model", "entity"],
+    ["DomainConcepts", "Domain Concepts", "entity"],
+    ["DomainAlignment", "Domain Alignment", "entity"],
+    ["NewConceptProposal", "New Concept Proposal", "entity"],
+  ],
+  inRoom: 2,
+  messages: [
+    ["Developer", "DomainAnalysis", "Analyse the domain"],
+    ["DomainAnalysis", "AIAssistant", "Analyse the domain"],
+    ["AIAssistant", "ConceptExtraction", "Extract the concepts"],
+    ["ConceptExtraction", "RequirementsSet", "Read requirements and goals"],
+    ["ConceptExtraction", "DomainConcepts", "Write entities, concepts, terms and relationships"],
+    ["AIAssistant", "EntityAlignment", "Align with the org model"],
+    ["EntityAlignment", "DomainConcepts", "Read the concepts"],
+    ["EntityAlignment", "OrgModel", "Read domain models and vocabularies"],
+    ["EntityAlignment", "DomainAlignment", "Write matches and conflicts"],
+    ["AIAssistant", "ConceptProposal", "Propose missing concepts"],
+    ["ConceptProposal", "DomainAlignment", "Read the gaps"],
+    ["ConceptProposal", "NewConceptProposal", "Write the proposals"],
+    ["AIAssistant", "DomainAnalysis", "Concepts, alignment and proposals ready", true],
+    ["DomainAnalysis", "Developer", "Concepts, alignment and proposals ready", true],
+  ],
+};
+
+const NS = "http://www.w3.org/2000/svg";
+const FLOOR = 330;
+const P = {};
+SCENE.participants.forEach(([id, label, type, role], i) => {
+  P[id] = { id, label, type, role: role || type, i };
+});
+// Lanes: actors outside the room on the left, the room's participants in diagram order.
+const outside = SCENE.participants.slice(0, SCENE.inRoom), inside = SCENE.participants.slice(SCENE.inRoom);
+const ROOM = { x: 232, w: 1200 - 232 - 16 };
+const laneW = ROOM.w / inside.length;
+outside.forEach(([id], i) => { P[id].x = 64 + i * 100; });
+inside.forEach(([id], i) => { P[id].x = ROOM.x + laneW * (i + .5); });
+
+// Each step: verb, item direction and the items it moves (OQ-7 / R-018).
+const written = [];
+const STEPS = SCENE.messages.map(([from, to, text, reply], n) => {
+  const verb = (text.match(/^(Read|Write|Update|Create)\b/) || [])[1];
+  const s = { n, from, to, text, reply: !!reply, items: [], kind: "call" };
+  if (P[to].type === "entity" && verb) {
+    s.kind = verb === "Read" ? "in" : "out";
+    s.items = [to];
+    if (s.kind === "out" && !written.includes(to)) written.push(to);
+  } else if (reply) {
+    s.kind = "reply";
+    s.items = written.slice();
+  }
+  s.writtenSoFar = written.slice();
+  return s;
+});
+
+function el(name, attrs, parent) {
+  const e = document.createElementNS(NS, name);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(e);
+  return e;
+}
+
+// Draft figures (T16 draws the final set). Each is drawn upward from (0, 0) on the floor.
+const FIG = {
+  person(g, c) {
+    el("rect", { x: -12, y: -36, width: 9, height: 36, rx: 4, fill: "var(--dark)" }, g);
+    el("rect", { x: 3, y: -36, width: 9, height: 36, rx: 4, fill: "var(--dark)" }, g);
+    el("path", { d: "M-21 -30 Q-22 -74 0 -74 Q22 -74 21 -30 Z", fill: c }, g);
+    el("circle", { cx: 0, cy: -88, r: 14, fill: "var(--skin)" }, g);
+    el("path", { d: "M-14 -90 Q-13 -104 0 -104 Q13 -104 14 -90 Q7 -97 -14 -90 Z", fill: "var(--dark)" }, g);
+  },
+  team(g, c) {
+    el("rect", { x: -38, y: -92, width: 76, height: 92, rx: 6, fill: c }, g);
+    el("path", { d: "M-44 -90 L0 -118 L44 -90 Z", fill: "var(--dark)" }, g);
+    [-20, 0, 20].forEach(x => {
+      el("rect", { x: x - 8, y: -80, width: 16, height: 20, rx: 3, fill: "var(--glass)" }, g);
+      el("circle", { cx: x, cy: -70, r: 5, fill: "var(--skin)" }, g);
+      el("rect", { x: x - 6, y: -65, width: 12, height: 5, rx: 2, fill: "var(--dark)" }, g);
+    });
+    el("rect", { x: -10, y: -34, width: 20, height: 34, rx: 3, fill: "var(--dark)" }, g);
+  },
+  boundary(g, c) {
+    el("rect", { x: -26, y: -92, width: 52, height: 36, rx: 6, fill: "var(--dark)" }, g);
+    el("rect", { x: -22, y: -88, width: 44, height: 28, rx: 4, fill: "var(--glass)" }, g);
+    el("path", { d: "M-10 -80 h20 a4 4 0 0 1 4 4 v6 a4 4 0 0 1 -4 4 h-12 l-6 5 v-5 a4 4 0 0 1 -2 -4 v-6 a4 4 0 0 1 4 -4 Z", fill: c }, g);
+    el("rect", { x: -4, y: -56, width: 8, height: 12, fill: "var(--dark)" }, g);
+    el("rect", { x: -44, y: -44, width: 88, height: 10, rx: 4, fill: "var(--dark)" }, g);
+    el("rect", { x: -40, y: -34, width: 80, height: 34, rx: 3, fill: c }, g);
+  },
+  control(g, c) {
+    FIG.person(g, c);
+    el("path", { d: "M-17 -92 Q-16 -110 0 -110 Q16 -110 17 -92 Z", fill: "var(--team)" }, g);
+    el("rect", { x: -21, y: -94, width: 42, height: 5, rx: 2, fill: "var(--team)" }, g);
+    el("rect", { x: -36, y: -40, width: 72, height: 9, rx: 3, fill: "var(--dark)" }, g);
+    el("rect", { x: -32, y: -31, width: 6, height: 31, fill: "var(--dark)" }, g);
+    el("rect", { x: 26, y: -31, width: 6, height: 31, fill: "var(--dark)" }, g);
+    gear(g, 0, -55, 7, "#fff");
+  },
+  entity(g, c) {
+    el("rect", { x: -26, y: -78, width: 52, height: 78, rx: 5, fill: c }, g);
+    [-74, -50, -26].forEach(y => {
+      el("rect", { x: -21, y, width: 42, height: 20, rx: 3, fill: "rgba(255,255,255,.35)" }, g);
+      el("rect", { x: -7, y: y + 8, width: 14, height: 4, rx: 2, fill: "var(--dark)" }, g);
+    });
+    doc(g, 10, -92, 1, "var(--panel)");
+  },
+};
+function gear(g, cx, cy, r, fill) {
+  const t = el("g", { transform: `translate(${cx} ${cy})` }, g);
+  for (let a = 0; a < 8; a++) el("rect", { x: -2, y: -r - 3, width: 4, height: 5, fill, transform: `rotate(${a * 45})` }, t);
+  el("circle", { r, fill }, t);
+  el("circle", { r: r / 2.4, fill: "var(--worker)" }, t);
+}
+function doc(g, x, y, s, fill) {
+  const d = el("g", { transform: `translate(${x} ${y}) scale(${s})` }, g);
+  el("path", { d: "M-9 -12 h12 l6 6 v18 h-18 Z", fill, stroke: "var(--dark)", "stroke-width": 2, "stroke-linejoin": "round" }, d);
+  el("path", { d: "M3 -12 v6 h6", fill: "none", stroke: "var(--dark)", "stroke-width": 2 }, d);
+  el("path", { d: "M-5 0 h10 M-5 5 h10", stroke: "var(--dark)", "stroke-width": 2 }, d);
+  return d;
+}
+const COLOR = { person: "var(--actor)", team: "var(--team)", boundary: "var(--desk)", control: "var(--worker)", entity: "var(--entity)" };
+
+function wrap(label) {
+  const w = label.split(" ");
+  if (label.length <= 12 || w.length === 1) return [label];
+  let best = 1, diff = 1e9;
+  for (let k = 1; k < w.length; k++) {
+    const d = Math.abs(w.slice(0, k).join(" ").length - w.slice(k).join(" ").length);
+    if (d < diff) { diff = d; best = k; }
+  }
+  return [w.slice(0, best).join(" "), w.slice(best).join(" ")];
+}
+
+const svg = document.getElementById("stage");
+function drawSet() {
+  const defs = el("defs", {}, svg);
+  ["in", "out", "call"].forEach(k => {
+    const m = el("marker", { id: "ah-" + k, viewBox: "0 0 10 10", refX: 8, refY: 5, markerWidth: 7, markerHeight: 7, orient: "auto-start-reverse" }, defs);
+    el("path", { d: "M0 0 L10 5 L0 10 Z", fill: k === "in" ? "var(--input)" : k === "out" ? "var(--deliv)" : "var(--ink)" }, m);
+  });
+  // The room, the lifelines and the floor.
+  el("rect", { x: ROOM.x, y: 40, width: ROOM.w, height: FLOOR - 40, rx: 14, fill: "var(--wall)", stroke: "var(--wall-edge)", "stroke-width": 3, opacity: .9 }, svg);
+  inside.forEach(([id]) => el("line", { x1: P[id].x, y1: 64, x2: P[id].x, y2: FLOOR - 4, stroke: "var(--line)", "stroke-width": 2, "stroke-dasharray": "4 6" }, svg));
+  outside.forEach(([id]) => el("line", { x1: P[id].x, y1: 64, x2: P[id].x, y2: FLOOR - 4, stroke: "var(--line)", "stroke-width": 2, "stroke-dasharray": "4 6" }, svg));
+  const sign = el("g", {}, svg);
+  el("rect", { x: ROOM.x + ROOM.w / 2 - 110, y: 28, width: 220, height: 30, rx: 10, fill: "var(--dark)" }, sign);
+  const st = el("text", { x: ROOM.x + ROOM.w / 2, y: 48, "text-anchor": "middle", fill: "#fff", "font-size": 15, "font-weight": 800 }, sign);
+  st.textContent = SCENE.room;
+  el("rect", { x: 0, y: FLOOR, width: 1200, height: 14, fill: "var(--floor)" }, svg);
+  svg.appendChild(el("g", { id: "spots" }));
+  // Figures and name labels.
+  Object.values(P).forEach(p => {
+    const g = el("g", { id: "fig-" + p.id, transform: `translate(${p.x} ${FLOOR})`, class: "fig" }, svg);
+    FIG[p.role === "person" || p.role === "team" ? p.role : p.type](g, COLOR[p.role === "person" || p.role === "team" ? p.role : p.type]);
+    const badge = el("g", { class: "newdoc", transform: "translate(24 -84)", visibility: "hidden" }, g);
+    el("circle", { r: 14, fill: "var(--deliv)" }, badge);
+    const bt = el("text", { y: 4, "text-anchor": "middle", fill: "#fff", "font-size": 10, "font-weight": 800 }, badge);
+    bt.textContent = "new";
+    wrap(p.label).forEach((line, k) => {
+      const t = el("text", { x: 0, y: 34 + k * 17, "text-anchor": "middle", "font-size": 14, "font-weight": 700, fill: "var(--ink)", class: "name" }, g);
+      t.textContent = line;
+    });
+  });
+  svg.appendChild(el("g", { id: "msg" }));
+}
+
+function arcPath(x1, x2, y) {
+  const h = Math.min(120, 34 + Math.abs(x2 - x1) * .22);
+  return { d: `M${x1} ${y} Q${(x1 + x2) / 2} ${y - h * 2} ${x2} ${y}`, peak: [(x1 + x2) / 2, y - h] };
+}
+
+let cur = 0;
+function show(n) {
+  cur = Math.max(0, Math.min(STEPS.length - 1, n));
+  const s = STEPS[cur];
+  // The arrow shows where the item travels: from the entity on a Read, into it on a Write.
+  const [a, b] = s.kind === "in" ? [s.to, s.from] : [s.from, s.to];
+  document.querySelectorAll(".fig").forEach(f => {
+    const id = f.id.slice(4), on = id === s.from || id === s.to;
+    f.setAttribute("opacity", on ? 1 : .42);
+    f.querySelectorAll(".name").forEach(t => t.setAttribute("font-weight", on ? 800 : 600));
+    f.querySelector(".newdoc").setAttribute("visibility", s.writtenSoFar.includes(id) ? "visible" : "hidden");
+  });
+  const spots = document.getElementById("spots");
+  spots.innerHTML = "";
+  [s.from, s.to].forEach(id => el("ellipse", { cx: P[id].x, cy: FLOOR + 2, rx: 46, ry: 12, fill: "var(--spot)" }, spots));
+  const g = document.getElementById("msg");
+  g.innerHTML = "";
+  const x1 = P[a].x + (P[b].x > P[a].x ? 18 : -18), x2 = P[b].x + (P[b].x > P[a].x ? -18 : 18);
+  const arc = arcPath(x1, x2, 196);
+  const col = s.kind === "in" ? "var(--input)" : s.kind === "out" ? "var(--deliv)" : "var(--ink)";
+  el("path", { d: arc.d, fill: "none", stroke: col, "stroke-width": 3.5, "stroke-dasharray": s.reply ? "9 7" : "none", "marker-end": `url(#ah-${s.kind === "in" || s.kind === "out" ? s.kind : "call"})` }, g);
+  // The moving item rides the arc; replies carry what this scene wrote.
+  const [px, py] = arc.peak;
+  if (s.items.length) {
+    s.items.slice(0, 3).forEach((id, k) => {
+      const dx = (k - (Math.min(3, s.items.length) - 1) / 2) * 30;
+      el("circle", { cx: px + dx, cy: py, r: 18, fill: "var(--panel)", stroke: col, "stroke-width": 3 }, g);
+      doc(g, px + dx, py, 1, "var(--entity)");
+    });
+  } else {
+    el("circle", { cx: px, cy: py, r: 16, fill: "var(--panel)", stroke: col, "stroke-width": 3 }, g);
+    const t = el("text", { x: px, y: py + 6, "text-anchor": "middle", "font-size": 17, "font-weight": 800, fill: col }, g);
+    t.textContent = s.reply ? "✓" : "!";
+  }
+  // Caption.
+  const name = id => P[id].label;
+  document.getElementById("stepno").textContent = `Step ${cur + 1} of ${STEPS.length}`;
+  document.getElementById("say").textContent = s.text;
+  const who = {
+    in: `${name(s.from)} takes this from ${name(s.to)}`,
+    out: `${name(s.from)} puts this into ${name(s.to)}`,
+    reply: `${name(s.from)} answers ${name(s.to)}`,
+    call: `${name(s.from)} asks ${name(s.to)}`,
+  }[s.kind];
+  document.getElementById("who").textContent = who;
+  const item = document.getElementById("item");
+  item.className = "item " + (s.kind === "in" ? "in" : s.kind === "out" ? "out" : "none");
+  item.innerHTML = "";
+  if (s.kind === "in" || s.kind === "out") {
+    const tag = document.createElement("span");
+    tag.className = "tag";
+    tag.textContent = s.kind === "in" ? "Input" : "Deliverable";
+    item.append(tag, document.createTextNode(name(s.items[0])));
+  } else if (s.items.length) {
+    item.textContent = "Carries: " + s.items.map(name).join(", ");
+  } else {
+    item.textContent = "A request";
+  }
+  document.getElementById("back").disabled = cur === 0;
+  document.getElementById("next").disabled = cur === STEPS.length - 1;
+  document.querySelectorAll("#dots button").forEach((d, i) => d.className = i === cur ? "on" : i < cur ? "done" : "");
+}
+
+function drawLegend() {
+  const L = document.getElementById("legend");
+  [["person", "Person", "an actor who is a person"], ["team", "Team or office", "the parent process calling down"],
+   ["boundary", "Front desk or device", "a boundary"], ["control", "Worker at a bench", "a control (one skill)"],
+   ["entity", "Cabinet with a document", "an entity: what is read and written"]].forEach(([k, t, d]) => {
+    const row = document.createElement("div");
+    const s = el("svg", { width: 56, height: 64, viewBox: "-40 -122 80 128" });
+    FIG[k](el("g", {}, s), COLOR[k]);
+    const txt = document.createElement("span");
+    txt.innerHTML = `<b>${t}</b><br><span style="color:var(--muted)">${d}</span>`;
+    row.append(s, txt);
+    L.appendChild(row);
+  });
+  [["in", "Green arrow, labelled Input", "an item taken from an entity (Read)"], ["out", "Orange arrow, labelled Deliverable", "an item put into an entity (Write, Update, Create)"],
+   ["call", "Dark arrow; dashed for a reply", "a request, or an answer carrying what was written"]].forEach(([k, t, d]) => {
+    const row = document.createElement("div");
+    const s = el("svg", { width: 56, height: 20, viewBox: "0 0 56 20" });
+    el("path", { d: "M4 10 H46", stroke: k === "in" ? "var(--input)" : k === "out" ? "var(--deliv)" : "var(--ink)", "stroke-width": 3.5, "stroke-dasharray": k === "call" ? "8 5" : "none", "marker-end": `url(#ah-${k})` }, s);
+    const txt = document.createElement("span");
+    txt.innerHTML = `<b>${t}</b><br><span style="color:var(--muted)">${d}</span>`;
+    row.append(s, txt);
+    L.appendChild(row);
+  });
+}
+
+drawSet();
+const dots = document.getElementById("dots");
+STEPS.forEach((s, i) => {
+  const b = document.createElement("button");
+  b.type = "button";
+  b.title = `Step ${i + 1}: ${s.text}`;
+  b.onclick = () => show(i);
+  dots.appendChild(b);
+});
+document.getElementById("back").onclick = () => show(cur - 1);
+document.getElementById("next").onclick = () => show(cur + 1);
+document.addEventListener("keydown", e => {
+  if (e.key === "ArrowRight") show(cur + 1);
+  if (e.key === "ArrowLeft") show(cur - 1);
+});
+drawLegend();
+show(7);
+</script>
+</body>
+</html>
