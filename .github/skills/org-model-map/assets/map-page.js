@@ -93,7 +93,7 @@
       el("path", { d, fill: "none", stroke: sel ? "#FF6B8B" : "#C2C6DC", "stroke-width": sel ? 3.5 : 1.6,
                    "stroke-dasharray": "5 4", "stroke-linecap": "round" }, g);
       el("path", { d, fill: "none", stroke: "transparent", "stroke-width": 14 }, g);
-      el("title", {}, g, `${gh.name}: related class with no entity on the map yet`);
+      el("title", {}, g, `${gh.name}: related class${gh.home ? `, defined in ${gh.home}` : " with no entity on the map yet"}`);
       g.addEventListener("click", ev => { ev.stopPropagation(); pickGhost(gh); });
     }
     for (const e of scene.entities) {
@@ -109,7 +109,8 @@
         el("text", { x: e.x, y: e.y + 4, "text-anchor": "middle", "font-size": 12, "font-weight": 700, fill: "#2B2F4A" }, g, fit(e.name, e.w - 10));
       }
       const ownerName = e.under ? (IX.M.get(e.under) || IX.P.get(e.under)).name : null;
-      el("title", {}, g, (pickable ? `${e.name}: click to see its properties` : e.name) + (ownerName ? ` (owned by ${ownerName})` : ""));
+      const ownedBy = ownerName ? ` (owned by ${ownerName})` : IX.E.get(e.id).owner === "Organization" ? " (organization master data)" : "";
+      el("title", {}, g, (pickable ? `${e.name}: click to see its properties` : e.name) + ownedBy);
       if (pickable) g.addEventListener("click", ev => { ev.stopPropagation(); pickEntity(e.id); });
     }
     for (const gh of scene.ghosts || []) {
@@ -119,7 +120,7 @@
                    stroke: sel ? "#FF6B8B" : "#A9AEC8", "stroke-width": sel ? 2.5 : 1.5, "stroke-dasharray": "4 3" }, g);
       el("text", { x: gh.x, y: gh.y + 4, "text-anchor": "middle", "font-size": 11.5, "font-style": "italic", "font-weight": 600,
                    fill: "#8C91AE" }, g, gh.name);
-      el("title", {}, g, `${gh.name}: related class with no entity on the map yet, click for details`);
+      el("title", {}, g, `${gh.name}: related class${gh.home ? `, defined in ${gh.home}` : " with no entity on the map yet"}, click for details`);
       g.addEventListener("click", ev => { ev.stopPropagation(); pickGhost(gh); });
     }
     for (const p of scene.placeholders || []) {  // planned decomposition: dashed ring, no model behind it yet
@@ -196,7 +197,8 @@
     const c = MapScene.entityCard(IX, eid);
     state.entity = eid; state.line = state.ghost = state.placeholder = null;
     let h = `<div class="title">${esc(c.title)}</div><div class="sub">${esc(c.boundary || "Outside any boundary")} · ${esc(c.model)}</div>`;
-    if (c.owner) h += `<div class="rel">Owned by <b>${esc(c.owner)}</b></div>`;
+    if (c.masterData) h += `<div class="rel"><b>Organization master data</b>: owned by the organization, used at every level</div>`;
+    else if (c.owner) h += `<div class="rel">Owned by <b>${esc(c.owner)}</b></div>`;
     h += "<h2>Properties</h2>";
     h += c.properties.length
       ? "<table>" + c.properties.map(p => `<tr><td>${esc(p.name)}</td><td class="t">${esc(p.typeLabel)}</td></tr>`).join("") + "</table>"
@@ -223,10 +225,12 @@
   function pickGhost(gh) {
     const c = MapScene.ghostCard(IX, gh);
     state.ghost = gh.key; state.entity = state.line = state.placeholder = null;
-    showCard(`<div class="title">${esc(c.title)}</div><div class="sub">Related class, not on the map yet</div>` +
+    const why = c.home
+      ? `${esc(c.title)} is defined in <b>${esc(c.home)}</b>, but no collaboration diagram uses it as a participant, so it has no place on the map. `
+      : `No business entity uses ${esc(c.title)} yet, so it has no place on the map. `;
+    showCard(`<div class="title">${esc(c.title)}</div><div class="sub">Related class, ${c.home ? `defined in ${esc(c.home)}` : "not on the map yet"}</div>` +
       c.relationships.map(relRow).join("") +
-      `<div class="empty" style="margin-top:8px">No business entity uses ${esc(c.title)} yet, so it has no place on the map. ` +
-      `It is shown here because ${esc(c.entity)} relates to it.</div>`);
+      `<div class="empty" style="margin-top:8px">${why}It is shown here because ${esc(c.entity)} relates to it.</div>`);
     redraw();
   }
 

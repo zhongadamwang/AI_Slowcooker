@@ -1,4 +1,4 @@
-"""Checker for Org Model Map data, format 2.1 (references/map-data-format.md); 2.0 is still read.
+"""Checker for Org Model Map data, format 2.2 (references/map-data-format.md); 2.0 and 2.1 are still read.
 
 validate(doc) returns a list of problems; an empty list means the document is valid.
 It checks shape and types, that every reference resolves, that the derived fields
@@ -11,8 +11,8 @@ import json
 import sys
 
 FORMAT = "org-model-map"
-VERSION = "2.1"
-READS = ("2.0", "2.1")  # 2.0: no placeholders and no entity owners
+VERSION = "2.2"
+READS = ("2.0", "2.1", "2.2")  # 2.0: no placeholders and no entity owners; 2.1: no class_homes
 TOP = ["format", "format_version", "generated_at", "sources", "models", "levels",
        "boundaries", "entities", "relationships", "warnings"]
 SOURCE_KINDS = {"index", "hierarchy-metadata", "domain-model"}
@@ -41,6 +41,8 @@ FIELDS_21 = {
     "entities": {"owner": OSTR, "placed_under": OSTR},
     "placeholders": {"id": STR, "model": STR, "boundary": OSTR, "name": STR, "participant": STR, "rationale": OSTR},
 }
+# added in 2.2
+CLASS_HOME = {"class": STR, "process": STR, "model": STR}
 PROPERTY = {"name": STR, "type": OSTR, "visibility": STR, "description": OSTR}
 
 
@@ -83,11 +85,15 @@ def validate(doc):
     if doc["format"] != FORMAT:
         errors.append(f"format must be '{FORMAT}'")
     if doc["format_version"] not in READS:
-        errors.append(f"format_version must be '{VERSION}' (or '2.0')")
+        errors.append(f"format_version must be '{VERSION}' (or '2.1', '2.0')")
         return errors
-    v21 = doc["format_version"] == "2.1"
+    v21 = doc["format_version"] in ("2.1", "2.2")
+    v22 = doc["format_version"] == "2.2"
     if v21 and "placeholders" not in doc:
         errors.append("missing top-level 'placeholders'")
+        return errors
+    if v22 and not isinstance(doc.get("class_homes"), list):
+        errors.append("missing top-level 'class_homes' (an array)")
         return errors
     if not isinstance(doc["generated_at"], str):
         errors.append("generated_at must be a string")
@@ -129,6 +135,14 @@ def validate(doc):
     B = {b["id"]: b for b in doc["boundaries"]}
     E = {e["id"]: e for e in doc["entities"]}
     P = {p["id"]: p for p in doc["placeholders"]} if v21 else {}
+    if v22:
+        homes = [h for i, h in enumerate(doc["class_homes"]) if _shape(h, CLASS_HOME, f"class_homes[{i}]", errors)]
+        keys = [(h["process"], h["class"]) for h in homes]
+        if len(set(keys)) != len(keys) or keys != sorted(keys):
+            errors.append("class_homes: must be unique and sorted by process and class")
+        for h in homes:
+            if h["model"] not in M or M[h["model"]]["process"] not in (h["process"], None):  # None: the Organisation
+                errors.append(f"class_homes {h['process']}/{h['class']}: model '{h['model']}' is not a model of that process")
 
     for s in doc["sources"]:
         if s["kind"] not in SOURCE_KINDS:

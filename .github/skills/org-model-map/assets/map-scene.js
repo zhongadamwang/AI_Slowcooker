@@ -1,6 +1,6 @@
 /* Org Model Map — scene layout (pure functions, no DOM).
  *
- * Turns map data (format 2.1, references/map-data-format.md; 2.0 is read too) into a scene: positioned
+ * Turns map data (format 2.2, references/map-data-format.md; 2.0 and 2.1 are read too) into a scene: positioned
  * model bubbles, box boundaries, entities, submodel icons, planned placeholders and relationship lines.
  * An entity placed under its owner (2.1 `placed_under`) is drawn beneath the owner's icon. The page renders a
  * scene to SVG; tests check scenes directly with Node.
@@ -37,6 +37,7 @@
       E: new Map(data.entities.map(e => [e.id, e])),
       P: new Map((data.placeholders || []).map(p => [p.id, p])),
       R: new Map(data.relationships.map(r => [r.id, r])),
+      H: new Map((data.class_homes || []).map(h => [`${h.process}|${h.class}`, h.model])),  // 2.2: where a class is defined
       interiors: new Map(),
     };
   }
@@ -212,7 +213,8 @@
       if (!pillAt.has(eid) || !cls) continue;
       const key = `${eid}|${cls}`;
       if (!chips.has(key)) {
-        chips.set(key, { key, entity: eid, cls, name: words(cls), relationships: [] });
+        const home = ix.H.get(`${ix.M.get(ix.E.get(eid).model).process}|${cls}`);
+        chips.set(key, { key, entity: eid, cls, name: words(cls), home: home ? ix.M.get(home).name : null, relationships: [] });
         perEntity.set(eid, (perEntity.get(eid) || []).concat(key));
       }
       chips.get(key).relationships.push(r.id);
@@ -386,6 +388,7 @@
       boundary: boxName(ix, e),
       model: ix.M.get(e.model).name,
       owner: e.placed_under ? (ix.M.get(e.placed_under) || ix.P.get(e.placed_under)).name : e.owner || null,
+      masterData: e.owner === "Organization" && !e.placed_under,
       properties: e.properties.map(p => ({ name: p.name, type: p.type || "", typeLabel: typeWords(p.type) })),
       relationships: relTexts(ix, ix.data.relationships.filter(r => r.source_entity === eid || r.target_entity === eid)),
     };
@@ -408,10 +411,12 @@
     };
   }
 
-  /* Contents of a ghost chip's card: the related class, the relationships, and why it has no place. */
+  /* Contents of a ghost chip's card: the related class, where it is defined (when it is), the relationships,
+   * and why it has no place. */
   function ghostCard(ix, ghost) {
     return {
       title: ghost.name,
+      home: ghost.home || null,
       entity: ix.E.get(ghost.entity).name,
       relationships: relTexts(ix, ghost.relationships.map(id => ix.R.get(id))),
     };

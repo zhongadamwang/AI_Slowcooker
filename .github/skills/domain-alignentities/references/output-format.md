@@ -34,7 +34,13 @@ The complete templates for this skill's JSON and Markdown outputs. Values shown 
         "confidence": "0.0-1.0",
         "mapping_rationale": "Both represent individuals using system functionality",
         "recommended_action": "map_to_existing|rename_extracted|create_new|resolve_conflict",
-        "notes": "Consider if User is more specific than Team Member"
+        "notes": "Consider if User is more specific than Team Member",
+        "placement": {
+          "home": "01/02 — model folder where a new class is defined ('' for the process root, 'organization' for organization master data); only for new_entity",
+          "master_data": false,
+          "used_by": ["ControlId — the controls that will read or write it"],
+          "rationale": "Only Requirements Ingest uses it, so it belongs in that sub-model"
+        }
       }
     }
   ],
@@ -182,6 +188,7 @@ Extracted entities with no organizational counterparts - potential model extensi
 #### SkillFramework *(ENT-003)*
 **Domain Area**: Learning Management  
 **Rationale**: Project-specific concept not in organizational model  
+**Home**: `01/04` (used only by Skill Planning) — or **organization master data** in the organization's domain model when it is a fundamental concept or more than one process uses it  
 **Action**: ➕ Propose addition to organizational model
 
 ## Operation Alignments

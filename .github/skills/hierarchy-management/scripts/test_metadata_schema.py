@@ -226,6 +226,18 @@ class DomainClassesTest(unittest.TestCase):
         self.classes["01/domain-model.md"].append({"name": "Price", "owner": None, "master_data": True})
         self.assertTrue(any("defined only at the process root" in e for e in validate(self.doc)))
 
+    def test_schema_1_5_has_exposed_classes_and_no_exclusions(self):
+        self.doc["schema_version"] = "1.5"
+        for node in self.doc["nodes"].values():
+            node.pop("carry_down_exclusions", None)
+        self.doc["domain_exposed"] = {"domain-model.md": [{"name": "Cart", "home": "01", "reason": "Relates to Order"}]}
+        self.assertEqual(validate(self.doc), [])
+        self.doc["domain_exposed"]["domain-model.md"].append({"name": "Cart"})
+        self.assertTrue(any("needs a name, a home" in e for e in validate(self.doc)))
+        self.doc["domain_exposed"]["domain-model.md"].pop()
+        self.doc["nodes"]["OrderService"]["carry_down_exclusions"] = [{"class": "Payment", "reason": "x"}]
+        self.assertTrue(any("carry_down_exclusions is a 1.4 field" in e for e in validate(self.doc)))
+
     def test_duplicate_class_names_are_rejected(self):
         self.classes["01/domain-model.md"].append({"name": "Cart", "owner": "CartService"})
         self.assertTrue(any("duplicate class names" in e for e in validate(self.doc)))

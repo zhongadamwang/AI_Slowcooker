@@ -21,6 +21,8 @@ from build_map_page import main as page_main, render_page  # noqa: E402
 from test_build_map_data import make_orgmodel, make_owned_orgmodel  # noqa: E402
 
 NODE = shutil.which("node")
+REAL = REPO_ROOT / "OrgDocument/orgModel"  # this repository's orgModel; tests that read it skip when it is absent
+HAS_REAL = (REAL / "hierarchy-index.json").is_file()
 SAMPLE = REPO_ROOT / "OrgDocument/projects/08 - Building Network diagram graph/artifacts/Sample Data/sample-map-data.json"
 SCENES_JS = """
 const S = require(process.argv[1]);
@@ -181,8 +183,9 @@ class SampleSceneTest(SceneChecks, unittest.TestCase):
 class RealSceneTest(SceneChecks, unittest.TestCase):
     """Real orgModel: process 01's diagram has actor, boundary, control and entity participants."""
 
+    @unittest.skipUnless(HAS_REAL, "no orgModel in this repository")
     def test_only_business_entities_are_drawn(self):
-        org = REPO_ROOT / "OrgDocument/orgModel"
+        org = REAL
         doc, _ = build(org)
         all_scenes = scenes(doc)
         for level, scene in all_scenes.items():
@@ -378,8 +381,9 @@ class FocusTest(FocusChecks, unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             doc, _ = build(make_orgmodel(tmp), now="x")
         self.check_focus(doc, focus_scenes(doc))
-        real, _ = build(REPO_ROOT / "OrgDocument/orgModel")
-        self.check_focus(real, focus_scenes(real))
+        if HAS_REAL:
+            real, _ = build(REAL)
+            self.check_focus(real, focus_scenes(real))
 
 
 def overlap(p, q, pad=0):
@@ -453,13 +457,23 @@ class GhostTest(GhostChecks, unittest.TestCase):
                                      "HTTP Request", "order line", "Ledger"])
         self.assertEqual(got_types, ["list of Process Node", "list of Step", "String", "Assessment Type", ""])
 
+    def test_chip_of_a_defined_class_names_its_home(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            doc, _ = build(make_owned_orgmodel(tmp), now="x")
+        doc["class_homes"] = sorted(doc["class_homes"] + [{"class": "RushOrder", "process": "order-process",
+                                                           "model": "order-process"}], key=lambda h: (h["process"], h["class"]))
+        chips = [g for s in focus_scenes(doc).values() for g in s["ghosts"]]
+        self.assertEqual({g["cls"]: g["home"] for g in chips if g["cls"] in ("RushOrder", "Customer")},
+                         {"RushOrder": next(m["name"] for m in doc["models"] if m["id"] == "order-process"), "Customer": None})
+
     def test_sample_fixture_and_real(self):
         docs = []
         if SAMPLE.is_file():
             docs.append(json.loads(SAMPLE.read_text(encoding="utf-8")))
         with tempfile.TemporaryDirectory() as tmp:
             docs.append(build(make_orgmodel(tmp), now="x")[0])
-        docs.append(build(REPO_ROOT / "OrgDocument/orgModel")[0])
+        if HAS_REAL:
+            docs.append(build(REAL)[0])
         test_tree = REPO_ROOT / "OrgDocument/projects/08 - Building Network diagram graph/artifacts/Sample Data/test-orgModel"
         if (test_tree / "hierarchy-index.json").is_file():
             docs.append(build(test_tree, repo_root=REPO_ROOT)[0])
@@ -470,8 +484,9 @@ class GhostTest(GhostChecks, unittest.TestCase):
             total += sum(len(s["ghosts"]) for s in scenes.values())
         self.assertGreater(total, 0)  # the real and test models have one-ended relationships
 
+    @unittest.skipUnless(HAS_REAL, "no orgModel in this repository")
     def test_cards_use_words(self):
-        doc = build(REPO_ROOT / "OrgDocument/orgModel")[0]
+        doc = build(REAL)[0]
         out = picks(doc)
         for card in out["cards"].values():
             for rel in card["relationships"]:
@@ -572,9 +587,10 @@ class PickTest(PickChecks, unittest.TestCase):
                 _, n_fixture = self.check_picks(doc)
             finally:
                 REPO_ROOT = saved
-        real, _ = build(REPO_ROOT / "OrgDocument/orgModel", repo_root=REPO_ROOT)
-        _, n_real = self.check_picks(real)
-        self.assertGreaterEqual(n_real, 2)  # Hierarchy Metadata and Assessment Report
+        if HAS_REAL:
+            real, _ = build(REAL, repo_root=REPO_ROOT)
+            _, n_real = self.check_picks(real)
+            self.assertGreaterEqual(n_real, 2)  # Hierarchy Metadata and Assessment Report
 
 
 class PageTest(unittest.TestCase):
@@ -625,17 +641,13 @@ class UpdateStepTest(unittest.TestCase):
 
     def test_new_entity_reaches_the_page(self):
         with tempfile.TemporaryDirectory() as tmp:
-            orgmodel = Path(tmp) / "OrgDocument" / "orgModel"
-            shutil.copytree(REPO_ROOT / "OrgDocument/orgModel", orgmodel)
+            orgmodel = make_orgmodel(tmp)  # a fixture, so the test runs without this repository's orgModel
             collab = orgmodel / "01" / "collaboration.md"
             text = collab.read_text(encoding="utf-8")
-            # after the first entity participant in model 01's diagram, whatever it is called
-            match = re.search(r'^ *participant \w+@\{ *"type": *"entity".*\n', text, re.M)
-            self.assertIsNotNone(match)
-            anchor = match.group(0)
-            indent = anchor[:len(anchor) - len(anchor.lstrip())]
-            collab.write_text(text.replace(anchor, anchor + indent + 'participant Ledger@{ "type": "entity", '
-                                           '"label": "Skill Ledger" }\n', 1), encoding="utf-8")
+            collab.write_text(text.replace("AuditLog=entity", "AuditLog=entity, SkillLedger=entity", 1).replace(
+                '    participant AuditLog as "Audit Log"\n',
+                '    participant AuditLog as "Audit Log"\n    participant SkillLedger as "Skill Ledger"\n', 1), encoding="utf-8")
+            self.assertIn("SkillLedger", collab.read_text(encoding="utf-8"))
             page = Path(tmp) / "out" / "org-model-map.html"
 
             # without the refresh the stale metadata leaves the entity out
@@ -651,8 +663,7 @@ class UpdateStepTest(unittest.TestCase):
 
     def test_refresh_failure_writes_no_page(self):
         with tempfile.TemporaryDirectory() as tmp:
-            orgmodel = Path(tmp) / "OrgDocument" / "orgModel"
-            shutil.copytree(REPO_ROOT / "OrgDocument/orgModel", orgmodel)
+            orgmodel = make_orgmodel(tmp)
             (orgmodel / "01").rename(orgmodel / "01 - Old Name")  # old naming: the refresh refuses it
             page = Path(tmp) / "p.html"
             code, err = self.run_page("--orgmodel", str(orgmodel), "--refresh", "--out", str(page))

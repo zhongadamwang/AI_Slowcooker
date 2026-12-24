@@ -1,10 +1,10 @@
 ---
 name: org-model-map
-description: Build the Org Model Map data - one JSON document (map data format 2.1) listing the Organisation model and every process model, level, box boundary, business entity with its domain-model properties and owner, planned decomposition (as a placeholder), and class-diagram relationship in OrgDocument/orgModel - by running the bundled build_map_data.py over hierarchy-index.json, each hierarchy-metadata.json and the domain-model.md class diagrams, check it with map_format.py, and write the self-contained map page with build_map_page.py. Lists entities with no matching class and unreadable class-diagram lines as warnings. Use when the user wants the org model map built or refreshed after orgModel edits, wants to know which entities lack a domain-model class, or needs map data checked against the format.
+description: Build the Org Model Map data - one JSON document (map data format 2.2) listing the Organisation model and every process model, level, box boundary, business entity with its domain-model properties and owner, planned decomposition (as a placeholder), and class-diagram relationship in OrgDocument/orgModel - by running the bundled build_map_data.py over hierarchy-index.json, each hierarchy-metadata.json and the domain-model.md class diagrams, check it with map_format.py, and write the self-contained map page with build_map_page.py. Lists entities with no matching class and unreadable class-diagram lines as warnings. Use when the user wants the org model map built or refreshed after orgModel edits, wants to know which entities lack a domain-model class, or needs map data checked against the format.
 license: MIT
 metadata:
-  version: 2.6.0
-  last-updated: "2026-12-15"
+  version: 2.7.0
+  last-updated: "2026-12-23"
 ---
 
 # Org Model Map
@@ -20,10 +20,11 @@ Turn the orgModel into the data the Org Model Map page reads: models and their l
   ```
 
 - The `domain-model.md` beside each model's `collaboration.md`. Its Mermaid `classDiagram` blocks supply properties, operations and relationships.
+- The organization's own `OrgDocument/orgModel/domain-model.md`, when present: organization master data (classes the `Organization` owns), drawn on the Organisation model and referenced by every process.
 
 ## Outputs
 
-One JSON document in [map data format 2.1](references/map-data-format.md): `models`, `levels`, `boundaries`, `entities` (with their class owner), `relationships`, `placeholders` (planned decompositions), `sources` and `warnings`. Arrays are sorted, so rebuilding an unchanged orgModel gives the same content apart from `generated_at`.
+One JSON document in [map data format 2.2](references/map-data-format.md): `models`, `levels`, `boundaries`, `entities` (with their class owner; `Organization` for master data), `relationships`, `placeholders` (planned decompositions), `class_homes` (where each class is defined), `sources` and `warnings`. Arrays are sorted, so rebuilding an unchanged orgModel gives the same content apart from `generated_at`.
 
 ## Workflow
 
@@ -49,7 +50,7 @@ Each warning is printed to stderr as `WARNING ...` and kept in the document's `w
 
 | Warning | Meaning | What to do |
 |---|---|---|
-| `<entity>: no domain-model class named 'X' ...` | No class with the participant's alias in its model or any ancestor model. The entity is shown without properties | Add class `X` to the domain model, or set the node's `domain_class` in `hierarchy-metadata.json` to an existing class |
+| `<entity>: no domain-model class named 'X' ...` | No class with the participant's alias anywhere in its process. The entity is shown without properties | Add class `X` to the domain model, or set the node's `domain_class` in `hierarchy-metadata.json` to an existing class |
 | `<file>: could not read class-diagram line '...'` | A line in a `classDiagram` block is neither a class, member, relationship nor known Mermaid statement | Fix the line, or report it if it is valid Mermaid the parser does not know |
 | `<relationship>: several entities share a class ...` | Two entities in one process have the same class, so the relationship is repeated with `@n` ids | Usually intended; otherwise give one entity a different `domain_class` |
 | `<file>: listed in the index but missing` | The index is stale | Refresh the index (see Inputs) |
@@ -78,7 +79,7 @@ The page is assembled from [assets/org-model-map.html](assets/org-model-map.html
 python3 .github/skills/org-model-map/scripts/map_format.py "<folder>/org-model-map-data.json"
 ```
 
-It checks shape, references, sorting and every derived field (levels, back-references, `cross_boundary`, `cross_model`, `linked_models`, `placed_under`). It reads format 2.1 and 2.0.
+It checks shape, references, sorting and every derived field (levels, back-references, `cross_boundary`, `cross_model`, `linked_models`, `placed_under`). It reads format 2.2, 2.1 and 2.0.
 
 ### 5. Gate
 

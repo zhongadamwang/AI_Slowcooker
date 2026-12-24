@@ -82,7 +82,7 @@ These rules are defined and implemented in `hierarchy-validation` (Groups HC and
 | HE-2 | Entity Ownership | WARNING | Every business class has an owner in the same model |
 | HE-3 | Single Home | ERROR | Every business class is defined in exactly one model; classes of a planned owner are pending allocation, not failures |
 | HE-4 | Justified Exposure | ERROR | A model shows a sub-domain's class only when a relationship crosses that sub-domain's boundary |
-| HE-5 | Cross-Boundary Relationship | ERROR | A relationship between classes with different homes is stated in the lowest model containing both |
+| HE-5 | Cross-Boundary Relationship | ERROR | A relationship between classes with different homes is stated in the lowest model containing both; a relationship to a shared class (organization master data, or a process root class), in the other class's home |
 
 ---
 

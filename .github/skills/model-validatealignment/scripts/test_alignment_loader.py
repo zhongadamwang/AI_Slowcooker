@@ -131,6 +131,38 @@ class RealFileChecksTests(unittest.TestCase):
         self.assertEqual(report["status"], "INVALID_INPUT")
         self.assertTrue(findings(report, "BND-ROOT is non-software but has 2"))
 
+    def make_process(self):
+        """Make the fixture an orgModel process, with one organization master data class (Glossary) in the
+        organization's domain model and one class (Ledger) defined by the process root."""
+        (self.root / "hierarchy-metadata.json").write_text("{}", encoding="utf-8")
+        (self.tmp / "domain-model.md").write_text(
+            "## Entities\n\n| Class | What it is | Owner |\n|---|---|---|\n| Glossary | Agreed terms | Organization |\n",
+            encoding="utf-8")
+        with open(self.root / "domain-model.md", "a", encoding="utf-8") as f:
+            f.write("\n## Entities\n\n| Class | What it is | Owner |\n|---|---|---|\n| Ledger | The books | Root |\n")
+
+    def test_master_data_and_qualified_references_resolve(self):
+        self.make_process()
+        self.edit_json(self.child / "ui-model.json",
+                       lambda d: d["entries"][0]["domain_entity_refs"].extend(["Glossary", "Ledger", "01/01:TimeEntry", "root:E-001"]))
+        self.assertEqual(self.validate()["status"], "PASS")
+
+    def test_qualified_reference_to_a_class_its_model_lacks_is_an_error(self):
+        self.make_process()
+        self.edit_json(self.child / "ui-model.json", lambda d: d["entries"][0]["domain_entity_refs"].append("01/01:Technician"))
+        report = self.validate()
+        self.assertEqual(report["status"], "INVALID_INPUT")
+        self.assertTrue(findings(report, "references entity 01/01:Technician, which is not defined in boundary BND-CHILD-SW's "
+                                         "domain model, nor in the model it names"))
+
+    def test_master_data_needs_a_process(self):
+        # without hierarchy-metadata.json the folders are not an orgModel process, so nothing is master data
+        (self.tmp / "domain-model.md").write_text(
+            "## Entities\n\n| Class | What it is | Owner |\n|---|---|---|\n| Glossary | Agreed terms | Organization |\n",
+            encoding="utf-8")
+        self.edit_json(self.child / "ui-model.json", lambda d: d["entries"][0]["domain_entity_refs"].append("Glossary"))
+        self.assertEqual(self.validate()["status"], "INVALID_INPUT")
+
     def test_ui_entry_citing_an_undefined_entity_is_an_error(self):
         self.edit_json(self.child / "ui-model.json", lambda d: d["entries"][0]["domain_entity_refs"].append("E-999"))
         report = self.validate()

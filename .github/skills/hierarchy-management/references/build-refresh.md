@@ -1,6 +1,6 @@
 # Build/Refresh Operation (`--op refresh`)
 
-`scripts/build_metadata.py` builds `hierarchy-metadata.json` (schema 1.3, or 1.4 when dispositions or class owners are recorded) and `hierarchy-index.md` for an orgModel process folder from what is actually in the folder, or refreshes existing files. It works for processes that were never decomposed, and it is safe to run after any orgModel edit. Folder names follow [folder-naming.md](folder-naming.md): process and sub-model folders are named by their two-digit number only.
+`scripts/build_metadata.py` builds `hierarchy-metadata.json` (schema 1.3, or 1.5 when dispositions, class owners or exposed classes are recorded) and `hierarchy-index.md` for an orgModel process folder from what is actually in the folder, or refreshes existing files. It works for processes that were never decomposed, and it is safe to run after any orgModel edit. Folder names follow [folder-naming.md](folder-naming.md): process and sub-model folders are named by their two-digit number only.
 
 ```bash
 python3 .github/skills/hierarchy-management/scripts/build_metadata.py OrgDocument/orgModel/01
@@ -35,7 +35,9 @@ Each folder gets one status line: `CREATED`, `UPDATED`, `UNCHANGED`, `MISSING` o
 | Message lines (`A->>B: ...` and the other arrow forms) | `complexity_metrics.interaction_count` and `total_interactions_by_level` |
 | `%% Disposition: <participant> → planned \| leaf-by-decision \| out-of-scope — <rationale>` comments in a `collaboration.md` (1.4). `->` may replace `→`, and `-` or `--` may replace `—` | The control's `disposition` and `disposition_rationale`, and its status (`planned` → `available`, the others → `leaf`) |
 | The entities table of each model's `domain-model.md`: the first table under a heading containing "Entities" or "Business Classes" whose first column is `Class`, when it has an `Owner` column (1.4) | That model's entry in `domain_classes`: each class with its owning participant. Links, code ticks and emphasis are removed; an empty cell or a dash means not recorded |
-| A `Carry-Down Exclusions` table (`Class`, `Reason`) in a sub-model's `domain-model.md` (1.4) | `carry_down_exclusions` on the control that sub-model decomposes |
+| An `Exposed from Sub-Domains` table (`Class`, `Home`, `Exposed because`) in a model's `domain-model.md` (1.5) | That model's entry in `domain_exposed`: each class with the folder its Home link points to and the reason |
+| `Organization` in the Owner column of any entities table of the process | Reported and recorded as not known (`owner: null`): organization master data is defined in the organization's domain model, `OrgDocument/orgModel/domain-model.md`, which `organization_master_data()` reads |
+| A `Carry-Down Exclusions` table, from before the entity placement rule | Nothing: it is reported as no longer used. `place_classes.py` removes it |
 
 ## Rules
 
@@ -53,10 +55,10 @@ Each folder gets one status line: `CREATED`, `UPDATED`, `UNCHANGED`, `MISSING` o
    - **Dispositions (1.4).** A decomposed control needs no `%% Disposition:` comment; its disposition reads as decomposed. A comment on a decomposed control is reported as out of date, and the node gets `disposition: "decomposed"`. A comment with no rationale, an unknown value, or one naming an entity or a participant not in the diagram is reported and ignored.
    - **Disposition only in the metadata.** If the file records a disposition for a control whose diagram has no comment, the builder keeps it, prints a warning with the comment to add, and `--check` reports the file `STALE` until the comment is added. The diagram comment always wins when both exist.
    - **Owners (1.4).** An owner must be a control or entity participant of the same model. Any other value is reported and recorded as `null` (not known), which hierarchy-validation's HE-2 reports.
-   - **1.4 only when needed.** The file is written at 1.4, with `hierarchy_statistics.disposition_counts`, only when a disposition, an Owner column or a carry-down exclusion is present; otherwise it stays at 1.3.
+   - **1.5 only when needed.** The file is written at 1.5, with `hierarchy_statistics.disposition_counts`, only when a disposition, an Owner column or an exposed table is present; otherwise it stays at 1.3.
 7. **Missing stereotype.** A participant with no stereotype is typed `control`, the documented default, with a warning. A participant labelled `To be defined` (the template placeholder) is skipped.
 8. **No depth limit.** Sub-models are read at any depth; nothing warns about depth.
-9. **Fields kept on refresh.** `generated_at`, `root_process.id` and `.name`, `complexity_thresholds`, `performance_baseline`, any other top-level field, `domain_class` on entity nodes, a control's `disposition` and `disposition_rationale` (see rule 6), and any node field the builder does not own. Everything else, including `domain_classes` and `carry_down_exclusions`, is rebuilt from the orgModel.
+9. **Fields kept on refresh.** `generated_at`, `root_process.id` and `.name`, `complexity_thresholds`, `performance_baseline`, any other top-level field, `domain_class` on entity nodes, a control's `disposition` and `disposition_rationale` (see rule 6), and any node field the builder does not own. Everything else, including `domain_classes` and `domain_exposed`, is rebuilt from the orgModel; `carry_down_exclusions` is dropped.
 10. **Idempotent.** If the rebuilt content equals the file apart from timestamps, and `hierarchy-index.md` is current, nothing is rewritten. Otherwise `last_updated` is set to the current time and the changed files are written.
 11. **Validated before writing.** The result must pass `metadata_schema.validate`. If it does not, the file is not written and the errors are printed.
 

@@ -1,14 +1,15 @@
-"""Check a root hierarchy-metadata.json against schema 1.2, 1.3 or 1.4.
+"""Check a root hierarchy-metadata.json against schema 1.2, 1.3, 1.4 or 1.5.
 
-See ../references/hierarchy-metadata-schema.md. Every 1.3 and 1.4 field is
-optional, so a valid 1.2 or 1.3 document is also valid under 1.4.
+See ../references/hierarchy-metadata-schema.md. Every 1.3, 1.4 and 1.5 field is
+optional, so a valid 1.2 or 1.3 document is also valid under 1.5. 1.5 drops the 1.4
+carry_down_exclusions field.
 
 Usage: python3 metadata_schema.py path/to/hierarchy-metadata.json
 """
 import json
 import sys
 
-SUPPORTED_VERSIONS = {"1.2", "1.3", "1.4"}
+SUPPORTED_VERSIONS = {"1.2", "1.3", "1.4", "1.5"}
 NODE_TYPES = {"actor", "boundary", "control", "entity"}
 NODE_STATUSES = {"available", "decomposed", "leaf"}
 DISPOSITIONS = ("decomposed", "planned", "leaf-by-decision", "out-of-scope")
@@ -60,8 +61,11 @@ def validate(doc):
             if node.get("type") != "entity":
                 errors.append(f"{where}: domain_class is only allowed on entity nodes")
         errors += _check_disposition(where, node)
+        if "carry_down_exclusions" in node and version == "1.5":
+            errors.append(f"{where}: carry_down_exclusions is a 1.4 field; schema 1.5 replaces it with entity placement")
 
     errors += _check_domain_classes(doc.get("domain_classes"), nodes)
+    errors += _check_domain_exposed(doc.get("domain_exposed"))
 
     boxes = doc.get("box_boundaries")
     if boxes is not None:
@@ -152,6 +156,26 @@ def _check_disposition(where, node):
                 if not (isinstance(item, dict) and isinstance(item.get("class"), str) and item["class"]
                         and isinstance(item.get("reason"), str) and item["reason"].strip()):
                     errors.append(f"{where}: each carry_down_exclusions entry needs a class and a reason")
+    return errors
+
+
+def _check_domain_exposed(exposed):
+    """1.5 domain_exposed: per domain-model.md, the sub-domain classes it shows, each with its home and reason."""
+    if exposed is None:
+        return []
+    if not isinstance(exposed, dict):
+        return ["domain_exposed must be an object keyed by domain-model.md path"]
+    errors = []
+    for model, entries in exposed.items():
+        where = f"domain_exposed[{model}]"
+        if not model.endswith("domain-model.md") or not isinstance(entries, list):
+            errors.append(f"{where}: key must be a domain-model.md path and value a list")
+            continue
+        for entry in entries:
+            if not (isinstance(entry, dict) and isinstance(entry.get("name"), str) and entry["name"]
+                    and (entry.get("home") is None or isinstance(entry["home"], str))
+                    and isinstance(entry.get("reason"), str)):
+                errors.append(f"{where}: each entry needs a name, a home (folder or null) and a reason")
     return errors
 
 

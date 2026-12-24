@@ -291,7 +291,7 @@ class FixtureTest(unittest.TestCase):
     def test_unmatched_and_unreadable_are_reported(self):
         # criterion 4: listed, not silent
         self.assertIsNone(self.E["order-process/AuditLog"]["class"])
-        self.assertIn("order-process/AuditLog: no domain-model class named 'AuditLog' in its model or any ancestor model",
+        self.assertIn("order-process/AuditLog: no domain-model class named 'AuditLog' in its process",
                       self.warnings)
         self.assertTrue(any("this line is not mermaid" in w for w in self.warnings))
         err = io.StringIO()
@@ -371,7 +371,7 @@ class OwnershipTest(unittest.TestCase):
         cls.tmp.cleanup()
 
     def test_valid(self):
-        self.assertEqual(self.doc["format_version"], "2.1")
+        self.assertEqual(self.doc["format_version"], "2.2")
         self.assertEqual(validate(self.doc), [])
 
     def test_planned_control_is_a_placeholder(self):
@@ -394,17 +394,47 @@ class OwnershipTest(unittest.TestCase):
         self.assertEqual(rules["owner"], "Calc")
         self.assertEqual(rules["placed_under"], self.doc["placeholders"][0]["id"])
 
-    def test_master_data_is_owned_by_the_organization(self):
+    def test_properties_come_from_the_definition_not_a_name_only_reference(self):
         with tempfile.TemporaryDirectory() as tmp:
             org = make_owned_orgmodel(tmp)
+            (org / "01" / "01" / "01" / "domain-model.md").write_text("```mermaid\nclassDiagram\n    class RuleSet\n```\n",
+                                                                     encoding="utf-8")
+            with open(org / "01" / "domain-model.md", "a", encoding="utf-8") as f:
+                f.write("\n```mermaid\nclassDiagram\n    class RuleSet {\n        +rule_id: String\n    }\n```\n")
+            doc, _ = build(org, now="x")
+        rules = next(e for e in doc["entities"] if e["participant"] == "RuleSet")
+        self.assertEqual([p["name"] for p in rules["properties"]], ["rule_id"])
+        self.assertTrue(rules["class_source"].endswith("01/domain-model.md"))
+
+    def test_class_homes_name_the_defining_model(self):
+        self.assertIn({"class": "RuleSet", "process": "order-process", "model": "order-process/Pricing"}, self.doc["class_homes"])
+        bad = copy.deepcopy(self.doc)
+        bad["class_homes"].reverse()
+        self.assertTrue(any("class_homes" in p for p in validate(bad)))
+        bad["class_homes"] = [{"class": "X", "process": "order-process", "model": "nowhere"}]
+        self.assertTrue(any("not a model of that process" in p for p in validate(bad)))
+
+    def test_master_data_is_owned_by_the_organization(self):
+        # Invoice moves to the organization's domain model, with its relationship to Catalog
+        with tempfile.TemporaryDirectory() as tmp:
+            org = make_owned_orgmodel(tmp)
+            (org / "domain-model.md").write_text(
+                "```mermaid\nclassDiagram\n    class Invoice {\n        +total: Decimal\n    }\n    class Catalog\n"
+                "    Invoice --> Catalog : prices from\n```\n\n## Entities\n\n| Class | Owner |\n|---|---|\n| Invoice | Organization |\n",
+                encoding="utf-8")
             dm = org / "01" / "domain-model.md"
-            dm.write_text(dm.read_text(encoding="utf-8").replace("| A bill | Invoice |", "| A bill | Organization |"),
-                          encoding="utf-8")
+            dm.write_text(dm.read_text(encoding="utf-8").replace("| Invoice | A bill | Invoice |\n", ""), encoding="utf-8")
             with contextlib.redirect_stdout(io.StringIO()):
                 build_metadata.refresh(org / "01")
             doc, _ = build(org, now="x")
         inv = next(e for e in doc["entities"] if e["id"] == "order-process/Invoice")
         self.assertEqual((inv["owner"], inv["placed_under"]), ("Organization", None))
+        self.assertIn({"class": "Invoice", "process": "order-process", "model": "organisation"}, doc["class_homes"])
+        self.assertEqual(next(m for m in doc["models"] if m["id"] == "organisation")["domain_model"],
+                         "OrgDocument/orgModel/domain-model.md")
+        bills = [r for r in doc["relationships"] if r["label"] == "prices from"]
+        self.assertEqual([(r["model"], r["source_entity"], r["target_entity"]) for r in bills],
+                         [("organisation", "order-process/Invoice", "order-process/Catalog")])
         self.assertEqual(validate(doc), [])
 
     def test_entity_owning_itself_or_unowned_stays_in_its_model(self):

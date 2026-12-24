@@ -1,0 +1,185 @@
+"""Tests for place_classes.py: placing a process's classes by the entity placement rule."""
+import contextlib
+import io
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+from place_classes import main, plan
+from test_build_metadata import CHILD_DIAGRAM, ROOT_DIAGRAM, make_process
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "hierarchy-validation" / "scripts"))
+from check_decomposition_coverage import check  # noqa: E402
+
+# Copied the old way: Order is in the root and in 01, Price in 01 and 01/01, and Price --> Order twice.
+ROOT_DOMAIN = """# Domain Model
+
+```mermaid
+classDiagram
+    class Customer:::actor {
+        +name: String
+    }
+    class Catalog:::entity {
+        +Name: String
+    }
+    class Order:::entity {
+        +Number: String
+    }
+    Order "*" --> "1..*" Catalog : reserves
+```
+
+## Entities
+
+| Class | What it is | Owner |
+|---|---|---|
+| Catalog | Products for sale | Catalog |
+| Order | A customer order | Orders |
+
+## Business Rules
+
+1. An order reserves stock.
+"""
+
+CHILD_DOMAIN = """# Domain Model
+
+```mermaid
+classDiagram
+    %% the order and its price
+    class Order:::entity {
+        +Number: String
+        +Date: Date
+    }
+    class OrderRecord:::entity
+    class Price:::entity {
+        +Amount: Decimal
+    }
+    Price --> Order : is charged for
+```
+
+## Entities
+
+| Class | What it is | Owner |
+|---|---|---|
+| OrderRecord | The stored order | OrderRecord |
+| Order | A customer order | OrderRecord |
+| Price | An order's price | Pricing |
+
+## Carry-Down Exclusions
+
+| Class | Reason |
+|---|---|
+| Catalog | Read only |
+"""
+
+GRANDCHILD_DOMAIN = """# Domain Model
+
+```mermaid
+classDiagram
+    class Price:::entity {
+        +Amount: Decimal
+        +Currency: String
+    }
+    class RuleSet:::entity
+    RuleSet --> Price : sets
+    Price --> Order : is charged for
+```
+
+## Entities
+
+| Class | What it is | Owner |
+|---|---|---|
+| Price | An order's price | Calc |
+| RuleSet | Pricing rules | RuleSet |
+"""
+
+
+def he(findings):
+    return [(f["rule"], f["severity"], f["location"]) for f in findings
+            if f["rule"].startswith("HE") and f["severity"] != "INFO"]
+
+
+class PlaceTest(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.proc = make_process(self.tmp.name)
+        self.child, self.grandchild = self.proc / "01", self.proc / "01" / "01"
+        # Catalog has a second user at the root, OrderRecord one in 01, so both stay where they are
+        (self.proc / "collaboration.md").write_text(
+            ROOT_DIAGRAM.replace("    Web->>Orders: Place", "    Web->>Catalog: Search\n    Web->>Orders: Place"), encoding="utf-8")
+        (self.child / "collaboration.md").write_text(
+            CHILD_DIAGRAM.replace("    Web->>OrderApi: Submit", "    Web->>OrderApi: Submit\n    OrderApi->>OrderRecord: Read"),
+            encoding="utf-8")
+        (self.proc / "01" / "01" / "main.md").write_text("# 01 - Pricing Engine\n", encoding="utf-8")
+        for folder, text in ((self.proc, ROOT_DOMAIN), (self.child, CHILD_DOMAIN), (self.grandchild, GRANDCHILD_DOMAIN)):
+            (folder / "domain-model.md").write_text(text, encoding="utf-8")
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def run_main(self, *args):
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            code = main([*args, str(self.proc)])
+        return code, out.getvalue()
+
+    def read(self, folder):
+        return (folder / "domain-model.md").read_text(encoding="utf-8")
+
+    def test_suggested_homes_must_be_confirmed(self):
+        code, out = self.run_main("--apply")
+        self.assertEqual(code, 1)
+        self.assertIn("NEEDS  Order: suggested home 01", out)
+        self.assertIn("NEEDS  Price: suggested home 01/01", out)
+        self.assertEqual(self.read(self.proc), ROOT_DOMAIN)  # nothing written
+
+    def test_apply_places_every_class(self):
+        code, out = self.run_main("--apply", "--home", "Order=01", "--home", "Price=01/01")
+        self.assertEqual(code, 0, out)
+        self.assertEqual(he(check(self.proc)), [])
+        root, child, grandchild = self.read(self.proc), self.read(self.child), self.read(self.grandchild)
+        # one definition, with the attributes of every copy
+        self.assertIn("    class Order:::entity {\n        +Number: String\n        +Date: Date\n    }", child)
+        self.assertIn("    class Price:::entity {\n        +Amount: Decimal\n        +Currency: String\n    }", grandchild)
+        self.assertIn("    class Price:::entity\n", child)
+        # Catalog is a class of the process root, shared with every sub-model, so Order --> Catalog moves to Order's
+        # home and the root no longer shows Order; the actor is untouched
+        self.assertNotIn("Order", root.replace("An order reserves", ""))
+        self.assertIn('    Order "*" --> "1..*" Catalog : reserves', child)
+        self.assertNotIn("Exposed from Sub-Domains", root)
+        self.assertIn("    class Customer:::actor {\n        +name: String\n    }", root)
+        # Price --> Order is stated once, in 01, and the grandchild says where
+        self.assertEqual((child + grandchild).count("Price --> Order : is charged for\n"), 1)
+        self.assertIn("- Price **is charged for** Order (stated in [01](../domain-model.md)).", grandchild)
+        self.assertNotIn("| Price | An order's price |", child)
+        self.assertNotIn("Carry-Down Exclusions", child)
+        self.assertIn("    %% the order and its price\n", child)  # comments in a diagram are kept
+
+    def test_running_again_changes_nothing(self):
+        self.run_main("--apply", "--accept-suggested")
+        out, problems, *_ = plan(self.proc)
+        self.assertEqual((out, problems), ({}, []))
+
+    def test_master_data_moves_to_the_organization(self):
+        code, out = self.run_main("--apply", "--accept-suggested", "--master", "Catalog")
+        self.assertEqual(code, 0, out)
+        self.assertEqual(he(check(self.proc)), [])
+        org, root, child = self.read(self.proc.parent), self.read(self.proc), self.read(self.child)
+        # defined once, by the organization; the process draws it by name
+        self.assertIn("    class Catalog:::entity {\n        +Name: String\n    }", org)
+        self.assertIn("| Catalog | Products for sale |  | Organization |", org)
+        self.assertIn("    class Catalog:::entity\n", root)
+        self.assertNotIn("| Catalog |", root)
+        self.assertIn('Order "*" --> "1..*" Catalog : reserves', child)
+        self.assertNotIn("stated in", child)  # a shared class's relationships need no note
+        self.assertEqual(plan(self.proc)[0], {})  # running again changes nothing
+
+    def test_moved_row_with_an_owner_from_elsewhere_is_flagged(self):
+        (self.grandchild / "domain-model.md").write_text(GRANDCHILD_DOMAIN.replace("| Price | An order's price | Calc |\n", ""),
+                                                         encoding="utf-8")
+        _, out = self.run_main("--home", "Order=01", "--home", "Price=01/01")
+        self.assertIn("MANUAL 01/01: Price moved here; its owner Pricing is not a participant", out)
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -262,7 +262,7 @@ Project: [PROJECT-NAME] ([PROJECT-ID])
 1. [Workflow Integration Examples](examples/workflow-integration-examples.md) - Master complex orchestration
 2. [Best Practices Guide](examples/best-practices-guide.md) - Expert-level optimization  
 3. Enterprise-scale pattern development
-4. Custom skill creation with [skill-creator](d:\GitHub_Zhongadamwang\AI_Slowcooker\.github\skills\skill-creator\SKILL.md)
+4. Custom skill creation with [skill-creator](skill-creator/SKILL.md)
 
 **Focus**: Enterprise integration, portfolio management, continuous improvement
 

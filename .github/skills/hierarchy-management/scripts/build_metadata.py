@@ -1,10 +1,10 @@
-"""Build or refresh hierarchy-metadata.json (schema 1.3 or 1.4) for an orgModel process folder.
+"""Build or refresh hierarchy-metadata.json (schema 1.3 or 1.5) for an orgModel process folder.
 
 Reads the sequence diagrams in the process's collaboration.md and in every sub-model
 folder (named by its two-digit number only, e.g. 01/02), and writes
 [process-folder]/hierarchy-metadata.json and [process-folder]/hierarchy-index.md.
-Also reads each control's '%% Disposition:' comment, the Owner column of each
-domain-model.md entities table and its Carry-Down Exclusions table (schema 1.4).
+Also reads each control's '%% Disposition:' comment, and the Owner column of each
+domain-model.md entities table and its Exposed from Sub-Domains table (schema 1.5).
 Safe to rerun: when nothing in the orgModel changed, the files are left byte-for-byte
 unchanged. Folders that still use the old names ([NN] - [Name], [NN]-[Name]Boundary)
 are reported and not built; convert them with migration-tools first.
@@ -25,8 +25,8 @@ from pathlib import Path
 from metadata_schema import DISPOSITION_STATUS, DISPOSITIONS, disposition_counts, disposition_of, validate
 
 SCHEMA_VERSION = "1.3"
-SCHEMA_VERSION_1_4 = "1.4"  # written when any 1.4 field (disposition, domain_classes, exclusions) is present
-FIELDS_1_4 = ("disposition", "disposition_rationale", "carry_down_exclusions")
+SCHEMA_VERSION_1_5 = "1.5"  # written when any 1.4 or 1.5 field (disposition, domain_classes, domain_exposed) is present
+FIELDS_1_4 = ("disposition", "disposition_rationale")
 METADATA_FILE = "hierarchy-metadata.json"
 INDEX_MD = "hierarchy-index.md"
 MODEL_FOLDER = re.compile(r"^\d{2}$")  # process and sub-model folders: the two-digit number only
@@ -236,6 +236,33 @@ def markdown_tables(text):
 
 
 MASTER_OWNER = "Organization"  # Owner cell of organization master data (entity-placement.md)
+ORGANIZATION_DOMAIN_MODEL = "domain-model.md"  # in the orgModel folder: the organization's own domain model
+
+
+def organization_master_data(orgmodel_dir):
+    """Names of the organization master data classes: the rows of the organization's domain-model.md (in the
+    orgModel folder, above every process) whose Owner is the Organization. Empty when there is no such file."""
+    rows = parse_domain_model(Path(orgmodel_dir) / ORGANIZATION_DOMAIN_MODEL)[0] or []
+    return [name for name, owner in rows if (owner or "").lower() == MASTER_OWNER.lower()]
+
+
+
+def parse_exposed(text, rel):
+    """{class: (home folder or None, reason)} from the 'Exposed from Sub-Domains' table of the domain-model.md of
+    model `rel` ("" is the process root); the home is the folder its Home link points to."""
+    rows = {}
+    for heading, header, body in markdown_tables(text):
+        cols = [h.lower() for h in header]
+        if not re.search(r"exposed from sub-?domains", heading, re.I) or not cols or cols[0] != "class":
+            continue
+        for r in body:
+            cell = dict(zip(cols, r))
+            name = re.sub(r"[`*_]", "", cell.get("class", "")).strip()
+            link = re.search(r"\]\(([^)#]+?)/domain-model\.md[^)]*\)", cell.get("home", ""))
+            if name:
+                home = link.group(1).strip() if link else None
+                rows[name] = (f"{rel}/{home}" if rel and home else home, cell.get("exposed because", "").strip(" -—–"))
+    return rows
 
 
 def parse_domain_model(path):
@@ -312,7 +339,7 @@ def build(process_dir, existing=None, drift=None):
     existing = existing or {}
     drift = drift if drift is not None else []
     old_nodes = existing.get("nodes", {})
-    warnings, nodes, box_map, level_messages, class_map = [], {}, {}, {}, {}
+    warnings, nodes, box_map, level_messages, class_map, exposed_map = [], {}, {}, {}, {}, {}
     root_collab = process_dir / "collaboration.md"
     if not root_collab.exists():
         raise FileNotFoundError(f"{root_collab} does not exist")
@@ -385,17 +412,13 @@ def build(process_dir, existing=None, drift=None):
             parent.update({"status": "decomposed", "folder": sub_rel,
                            "decomposition_link": f"{sub_rel}/collaboration.md"})
             parent["children"] = add_model(sub, sub_rel, target, level + 1, inherited | set(keys) | {target})
-            _, exclusions = parse_domain_model(sub / "domain-model.md")
-            for item in exclusions:
-                if not item["reason"]:
-                    warnings.append(f"{sub / 'domain-model.md'}: carry-down exclusion of {item['class']!r} has no reason; ignored")
-            exclusions = [x for x in exclusions if x["reason"]]
-            if exclusions and parent["type"] == "control":
-                parent["carry_down_exclusions"] = exclusions
-            else:
-                parent.pop("carry_down_exclusions", None)
+            parent.pop("carry_down_exclusions", None)  # a 1.4 field, replaced by the entity placement rule
+            if parse_domain_model(sub / "domain-model.md")[1]:
+                warnings.append(f"{sub / 'domain-model.md'}: its Carry-Down Exclusions table is no longer used (entity "
+                                "placement); remove it, or run place_classes.py, which does")
         apply_dispositions(source, keys, renamed, comments)
         record_classes(folder, rel, keys, renamed)
+        record_exposed(folder, rel)
         return keys
 
     def apply_dispositions(source, keys, renamed, comments):
@@ -450,14 +473,10 @@ def build(process_dir, existing=None, drift=None):
         entries = []
         for name, owner in classes:
             if owner is not None and owner.lower() == MASTER_OWNER.lower():
-                # organization master data: owned by the organization, defined only at the process root
-                if rel:
-                    warnings.append(f"{path}: {name!r} is owned by the {MASTER_OWNER}, but master data is "
-                                    "defined only at the process root; recorded as not known")
-                    owner = None
-                elif not any(e["name"] == name for e in entries):
-                    entries.append({"name": name, "owner": None, "master_data": True})
-                    continue
+                # organization master data is defined in the organization's domain model, never in a process
+                warnings.append(f"{path}: {name!r} is owned by the {MASTER_OWNER}; organization master data is "
+                                f"defined in the orgModel folder's {ORGANIZATION_DOMAIN_MODEL}; recorded as not known")
+                owner = None
             if owner is not None:
                 key = renamed.get(owner, owner if owner in keys else None)
                 if key is None or nodes[key]["type"] not in ("control", "entity"):
@@ -471,6 +490,14 @@ def build(process_dir, existing=None, drift=None):
                 continue
             entries.append({"name": name, "owner": owner})
         class_map[f"{rel}/domain-model.md" if rel else "domain-model.md"] = entries
+
+    def record_exposed(folder, rel):
+        """Add the sub-domain classes this model exposes (Exposed from Sub-Domains) to domain_exposed."""
+        path = folder / "domain-model.md"
+        rows = parse_exposed(path.read_text(encoding="utf-8"), rel) if path.is_file() else {}
+        if rows:
+            exposed_map[f"{rel}/domain-model.md" if rel else "domain-model.md"] = [
+                {"name": name, "home": home, "reason": reason} for name, (home, reason) in rows.items()]
 
     add_model(process_dir, "", None, 0, set())
 
@@ -496,11 +523,13 @@ def build(process_dir, existing=None, drift=None):
             "decomposition_candidates": [c for c in node["children"] if candidate(c)],
         }
     root_candidates = [k for k, n in nodes.items() if n["parent_id"] is None and candidate(k)]
-    doc = assemble(process_dir, existing, nodes, box_map, level_messages, thresholds, class_map, root_candidates)
+    doc = assemble(process_dir, existing, nodes, box_map, level_messages, thresholds, class_map, root_candidates,
+                   exposed_map)
     return doc, list(dict.fromkeys(warnings))
 
 
-def assemble(process_dir, existing, nodes, box_map, level_messages, thresholds, class_map=None, root_candidates=()):
+def assemble(process_dir, existing, nodes, box_map, level_messages, thresholds, class_map=None, root_candidates=(),
+             exposed_map=None):
     values = list(nodes.values())
     by_level = {}
     for n in values:
@@ -534,22 +563,24 @@ def assemble(process_dir, existing, nodes, box_map, level_messages, thresholds, 
     root.setdefault("id", re.sub(r"[^a-z0-9]+", "-", root["name"].lower()).strip("-"))
     root["folder"] = process_dir.name
     root["level"] = 0
-    is_1_4 = bool(class_map) or any(f in n for n in values for f in FIELDS_1_4)
-    if is_1_4:
+    is_1_5 = bool(class_map) or bool(exposed_map) or any(f in n for n in values for f in FIELDS_1_4)
+    if is_1_5:
         stats["disposition_counts"] = disposition_counts(nodes)
         stats = {k: stats[k] for k in ("total_nodes", "max_depth", "leaf_count", "decomposed_count", "available_count",
                                        "boundary_count", "box_boundary_count", "disposition_counts", "nodes_by_level",
                                        "breadth_at_deepest_level", "scale_management")}
-    doc = {"schema_version": SCHEMA_VERSION_1_4 if is_1_4 else SCHEMA_VERSION, "root_process": root,
+    doc = {"schema_version": SCHEMA_VERSION_1_5 if is_1_5 else SCHEMA_VERSION, "root_process": root,
            "generated_at": existing.get("generated_at"), "last_updated": existing.get("last_updated"),
            "complexity_thresholds": thresholds, "nodes": nodes}
     if box_map:
         doc["box_boundaries"] = box_map
     if class_map:
         doc["domain_classes"] = class_map
+    if exposed_map:
+        doc["domain_exposed"] = exposed_map
     doc["hierarchy_statistics"] = stats
     for key, value in existing.items():  # keep top-level fields this builder does not own
-        if key not in doc and key not in ("box_boundaries", "domain_classes"):
+        if key not in doc and key not in ("box_boundaries", "domain_classes", "domain_exposed"):
             doc[key] = value
     return doc
 

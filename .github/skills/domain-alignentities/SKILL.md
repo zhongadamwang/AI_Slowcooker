@@ -3,8 +3,8 @@ name: domain-alignentities
 description: Compare a project's extracted domain concepts with the organization's existing domain models and vocabularies: map each entity, operation, term, and relationship to an existing one where it matches, flag naming and definition conflicts, and recommend how to standardize, written as domain-alignment.md and domain-alignment.json. Use after domain-extractconcepts when the user asks whether new concepts already exist in the orgModel, wants terminology made consistent across projects, or needs conflicts with existing models found before integrating; and before domain-proposenewconcepts or model-integration.
 license: MIT
 metadata:
-  version: 1.1.0
-  last-updated: "2026-11-15"
+  version: 1.2.0
+  last-updated: "2026-12-23"
 ---
 
 # Domain Align Entities
@@ -35,7 +35,7 @@ When the target organizational model is boundary-decomposed (per `hierarchy-mana
 | Key | Content |
 |---|---|
 | `project_id`, `alignment_metadata` | `generated_at`, `source_concepts_file`, `reference_models`, `reference_vocabularies`, `total_alignments`, `conflict_count`, `alignment_confidence` |
-| `entity_alignments` | Per extracted entity: `extracted_entity`, `alignment_result` (match type, target entity, confidence, rationale) |
+| `entity_alignments` | Per extracted entity: `extracted_entity`, `alignment_result` (match type, target entity, confidence, rationale, and for a `new_entity` its `placement`: home model, master data or not, the controls that use it, why) |
 | `operation_alignments` | Per extracted operation: `extracted_operation`, `alignment_result` |
 | `terminology_alignments` | Per extracted term: `extracted_term`, `alignment_result` |
 | `relationship_alignments` | Per extracted relationship: `extracted_relationship`, `alignment_result` |
@@ -92,6 +92,7 @@ The complete templates for both files are in [references/output-format.md](refer
 **Model Extension Strategy**:
 - **Assess new concept value** for organizational reuse
 - **Propose model additions** for broadly applicable concepts
+- **Name the home of every new entity** by the [entity placement](../hierarchy-management/references/entity-placement.md) rule: the lowest model containing every control that will use it, found from the target process's collaboration diagrams. A fundamental concept of the organization, or one more than one process uses, is proposed as **organization master data** (the organization's domain model, `OrgDocument/orgModel/domain-model.md`, owner `Organization`); one several stages of a single process use belongs in that process's root. Record it in `placement`; `orgmodel-update` writes the class there
 - **Document specializations** for project-specific needs
 - **Maintain backward compatibility** with existing models
 

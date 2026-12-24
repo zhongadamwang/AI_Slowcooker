@@ -18,9 +18,10 @@
   HE-5 Cross-Boundary Relationship   a relationship between classes with different homes is stated in the lowest
                                      model containing both (ERROR)
 
-Organization master data (classes owned by the Organization in the process root's entities table) has the root
-as its home and no participant owner; any model references it directly, so a relationship between master data
-and another class is stated in that class's home.
+Organization master data (classes owned by the Organization in the organization's domain-model.md, in the
+orgModel folder) belongs to no process: every process references it by name at any level. The classes a process
+root defines are likewise shared with every sub-model. A relationship between such a shared class and another
+class is therefore stated in that class's home. A class defined in two processes is an HE-3 error.
 
 HE-3 to HE-5 implement hierarchy-management/references/entity-placement.md. Where a class is defined
 more than once, its home is a suggestion derived from owners and collaboration messages.
@@ -40,8 +41,9 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "hierarchy-management" / "scripts"))
-from build_metadata import (DISPOSITION, FENCE, MASTER_OWNER, build, markdown_tables,  # noqa: E402  (shared parsers)
-                            parse_collaboration, parse_domain_model)
+from build_metadata import (DISPOSITION, FENCE, MASTER_OWNER, ORGANIZATION_DOMAIN_MODEL, build,  # noqa: E402
+                            markdown_tables, organization_master_data, parse_collaboration, parse_domain_model,
+                            parse_exposed)
 from metadata_schema import disposition_of  # noqa: E402
 
 RULES = {
@@ -55,7 +57,6 @@ RULES = {
 }
 CLASS_LINE = re.compile(r"^\s*class\s+([A-Za-z_][\w]*)(?:\s*:::\s*(\w+))?", re.M)
 ROLE_STYLES = {"actor", "boundary", "control"}
-EXPOSED_HEADING = re.compile(r"exposed from sub-?domains", re.I)
 RELATION = re.compile(r'^\s*(\w+)\s*(?:"[^"]*")?\s*(?:<\|--|<\|\.\.|\*--|o--|<--|<\.\.|--|\.\.)'
                       r'(?:\|>|>|\*|o(?=[\s"]))?\s*(?:"[^"]*")?\s*(\w+)\s*(?::.*)?$')
 
@@ -95,23 +96,6 @@ def show_model(rel):
     return rel or "the process root"
 
 
-def exposed_rows(text, rel):
-    """{class: (home folder or None, reason)} from the 'Exposed from Sub-Domains' table of a domain-model.md."""
-    rows = {}
-    for heading, header, body in markdown_tables(text):
-        cols = [h.lower() for h in header]
-        if not EXPOSED_HEADING.search(heading) or not cols or cols[0] != "class":
-            continue
-        for r in body:
-            cell = dict(zip(cols, r))
-            name = re.sub(r"[`*_]", "", cell.get("class", "")).strip()
-            link = re.search(r"\]\(([^)#]+?)/domain-model\.md[^)]*\)", cell.get("home", ""))
-            if name:
-                rows[name] = (model_path(rel, link.group(1).strip()) if link else None,
-                              cell.get("exposed because", "").strip(" -—–"))
-    return rows
-
-
 class Placement:
     """Where each business class of a process is defined, drawn, related and used."""
 
@@ -126,7 +110,7 @@ class Placement:
             path = process_dir / model_path(rel, "domain-model.md")
             text = path.read_text(encoding="utf-8") if path.is_file() else ""
             self.rows[rel] = domain_classes(path)[1] or []
-            self.exposed[rel] = exposed_rows(text, rel)
+            self.exposed[rel] = parse_exposed(text, rel)
             self.drawn[rel], self.detailed[rel] = set(), set()
             for block in FENCE.findall(text):
                 if block.lstrip().startswith("classDiagram"):
@@ -142,11 +126,13 @@ class Placement:
             if n.get("status") == "decomposed" and n.get("folder"):
                 self.children[(self._model_of(n), key.split(".")[-1])] = n["folder"]
         self._read_messages(process_dir)
-        self.defined_in = {}
+        self.defined_in, self.master_rows = {}, {}
         for rel in self.models:
-            for c in self.rows[rel]:
-                self.defined_in.setdefault(c, []).append(rel)
+            for c in self.rows[rel]:  # a master data row in a process is a second definition, reported apart
+                (self.master_rows if c in self.master else self.defined_in).setdefault(c, []).append(rel)
         self.homes = {c: self._home(c, where) for c, where in self.defined_in.items()}
+        # shared at every level: organization master data, and the classes the process root defines
+        self.spanning = self.master | {c for c, home in self.homes.items() if home == ""}
 
     @staticmethod
     def _model_of(node):
@@ -208,8 +194,12 @@ class Placement:
             rel = below
 
     def meeting(self, pair):
-        """The model that states a relationship: the lowest containing both homes; master data needs no meeting."""
-        homes = [self.homes[c] for c in pair if c not in self.master] or [""]
+        """The model that states a relationship: the home of the class that uses a shared one (master data or a
+        process root class), else the lowest model containing both homes; None between two master data classes,
+        which the organization's domain model states."""
+        if pair <= self.master:
+            return None
+        homes = [self.homes[c] for c in pair if c not in self.spanning] or [""]
         return max((m for m in self.models if all(inside(h, m) for h in homes)), key=len)
 
     def outward(self, name, model):
@@ -221,7 +211,7 @@ class Placement:
         for pair in self.edges:
             if name in pair:
                 other = next(iter(pair - {name}))
-                if other in self.master:  # master data is referenced directly, wherever it is used
+                if other in self.spanning:  # shared classes are referenced directly, wherever they are used
                     continue
                 if other in self.homes:
                     if not inside(self.homes[other], branch):
@@ -233,6 +223,16 @@ class Placement:
 
 def placement_findings(p, nodes, add):
     """HE-3, HE-4 and HE-5."""
+    for name, where in sorted(p.master_rows.items()):
+        for rel in where:
+            add("HE-3", "ERROR", f"{model_path(rel, 'domain-model.md')}: {name}",
+                f"organization master data, defined in the organization's {ORGANIZATION_DOMAIN_MODEL}; remove its row "
+                "here and draw it by name only", rel)
+    for name, others in sorted(p.other_processes.items()):
+        rel = p.defined_in[name][0]
+        add("HE-3", "ERROR", f"{model_path(rel, 'domain-model.md')}: {name}",
+            f"also defined in process {', '.join(others)}; a class shared by processes is organization master data: "
+            f"define it once in the organization's {ORGANIZATION_DOMAIN_MODEL} with the Organization as owner", rel)
     for name, where in sorted(p.defined_in.items()):
         home = p.homes[name]
         if len(where) > 1:
@@ -256,8 +256,19 @@ def placement_findings(p, nodes, add):
         for name in sorted(set(p.rows[rel]) | p.drawn[rel] | set(p.exposed[rel])):
             location = f"{model_path(rel, 'domain-model.md')}: {name}"
             listed = name in p.exposed[rel]
+            if name in p.master:  # organization master data: referenced by name anywhere
+                if listed:
+                    add("HE-4", "ERROR", location, "organization master data is referenced directly, not exposed", rel)
+                if name in p.detailed[rel] and rel not in p.master_rows.get(name, []):  # a row here is reported above
+                    add("HE-3", "ERROR", location, "drawn with attributes, but it is organization master data; "
+                        "a reference shows the name only", rel)
+                continue
             if name not in p.homes:
-                add("HE-3", "WARNING", location, "drawn here but defined in no entities table of this process; define it in its home", None)
+                elsewhere = p.foreign.get(name)
+                add("HE-3", "WARNING", location,
+                    f"defined in process {', '.join(elsewhere)}, not in this one; processes share a class only as "
+                    "organization master data" if elsewhere else
+                    "drawn here but defined in no entities table of this process; define it in its home", None)
                 continue
             home = p.homes[name]
             if home == rel or not inside(home, rel):
@@ -287,18 +298,51 @@ def placement_findings(p, nodes, add):
                     add("HE-3", "ERROR", location, f"drawn with attributes, but its home is {home}; "
                         "a reference shows the name only", home)
     for pair, stated in sorted(p.edges.items(), key=lambda e: sorted(e[0])):
-        if not all(c in p.homes for c in pair):
+        if not all(c in p.homes or c in p.master for c in pair):
             continue
         a, b = sorted(pair)
         meet = p.meeting(pair)
+        if meet is None:
+            add("HE-5", "ERROR", f"{model_path(sorted(stated)[0], 'domain-model.md')}: {next(iter(stated.values()))}",
+                f"both classes are organization master data; state the relationship in the organization's "
+                f"{ORGANIZATION_DOMAIN_MODEL}, not in a process", sorted(stated)[0])
+            continue
         if meet not in stated:
-            master = sorted(pair & p.master)
-            where = (f"{' and '.join(master)} {'is' if len(master) == 1 else 'are'} master data, referenced where it is "
-                     f"used, so this is the home of {next(iter(sorted(pair - p.master)))}"
-                     if master and len(master) < 2 else
+            shared = sorted(pair & p.spanning)
+            where = (f"{shared[0]} is {'organization master data' if shared[0] in p.master else 'a class of the process root'}"
+                     f", referenced where it is used, so this is the home of {next(iter(sorted(pair - p.spanning)))}"
+                     if len(shared) == 1 else
                      f"this is the lowest model that contains both homes ({p.homes[a] or 'root'}, {p.homes[b] or 'root'})")
             add("HE-5", "ERROR", f"{model_path(meet, 'domain-model.md')}: {next(iter(stated.values()))}",
                 f"stated only in {', '.join(r or 'root' for r in sorted(stated))}; {where}, so state it here", meet)
+
+
+def defined_elsewhere(process_dir, names):
+    """{class: [other process folders]} for the classes of this process that another process's entities tables
+    also define (processes are the numbered folders beside this one)."""
+    out = {}
+    for other in sorted(p for p in process_dir.parent.glob("[0-9][0-9]") if p.is_dir() and p != process_dir):
+        for path in sorted(other.rglob("domain-model.md")):
+            for name in entities_table(path) or []:
+                if name in names and other.name not in out.get(name, []):
+                    out.setdefault(name, []).append(other.name)
+    return out
+
+
+def entities_table(path):
+    """The classes a domain-model.md defines: its entities table's rows or, without such a table, the business
+    classes its class diagrams draw with attributes or methods (a name-only class is a reference)."""
+    text = path.read_text(encoding="utf-8")
+    for heading, header, rows in markdown_tables(text):
+        if re.search(r"entit|business class", heading, re.I) and header and header[0].lower() == "class":
+            return [re.sub(r"[`*_]|\[|\]\([^)]*\)", "", r[0]).strip() for r in rows if r and r[0].strip()]
+    out = []
+    for block in FENCE.findall(text):
+        if block.lstrip().startswith("classDiagram"):
+            for name, style, body in re.findall(r"^\s*class\s+(\w+)(?:\s*:::\s*(\w+))?\s*\{([^}]*)\}", block, re.M):
+                if style.lower() not in ROLE_STYLES and any(line.strip() and "<<" not in line for line in body.splitlines()):
+                    out.append(name)
+    return out
 
 
 def check(process_dir, relaxed=False):
@@ -358,7 +402,7 @@ def analyse(process_dir, relaxed=False):
                 "add the class, or set domain_class to the class it maps to")
 
     # HE-2: every business class has an owner; organization master data is owned by the organization
-    master = {e["name"] for e in owned_map.get("domain-model.md", []) if e.get("master_data")}
+    master = set(organization_master_data(process_dir.parent))
     owners = {}  # (rel, class) -> owner node key
     for rel in sorted(models):
         path = model_path(rel, "domain-model.md")
@@ -379,7 +423,8 @@ def analyse(process_dir, relaxed=False):
                 if path not in owned_map:
                     why = "class has no owner; add an Owner column to the entities table naming the control or entity that holds it"
                 elif (written.get(name) or "").lower() == MASTER_OWNER.lower():
-                    why = f"owned by the {MASTER_OWNER}, but master data is defined only in the process root's domain-model.md"
+                    why = (f"owned by the {MASTER_OWNER}, but organization master data is defined in the organization's "
+                           f"{ORGANIZATION_DOMAIN_MODEL} (orgModel folder), not in a process")
                 elif written.get(name):
                     why = f"owner {written[name]!r} is not a control or entity participant of this model"
                 else:
@@ -390,6 +435,9 @@ def analyse(process_dir, relaxed=False):
 
     # HE-3 to HE-5: placement of classes across the models
     placement = Placement(process_dir, nodes, models, owners, master)
+    placement.other_processes = defined_elsewhere(process_dir, placement.defined_in)
+    # classes drawn here but defined only by another process
+    placement.foreign = defined_elsewhere(process_dir, set().union(*placement.drawn.values()) - set(placement.defined_in))
     placement_findings(placement, nodes, add)
     return findings, placement
 
@@ -417,12 +465,15 @@ def main(argv=None):
         for folder in args.folders:
             placement = analyse(folder)[1]
             print(folder)
+            if placement.master:
+                print(f"  organization ({len(placement.master)}): " + ", ".join(c + "^" for c in sorted(placement.master)))
             for rel in placement.models:
                 names = sorted(c for c, home in placement.homes.items() if home == rel)
                 print(f"  {rel or 'root'} ({len(names)}): "
                       + ", ".join((c if placement.defined_in[c] == [rel] else c + "*")
-                                  + ("^" if c in placement.master else "") for c in names))
-        print("* suggested: defined more than once, or not yet in this model; ^ organization master data")
+                                  for c in names))
+        print("* suggested: defined more than once, or not yet in this model; ^ organization master data, defined in the "
+              f"organization's {ORGANIZATION_DOMAIN_MODEL}")
         return 0
     report, failed = {}, False
     for folder in args.folders:

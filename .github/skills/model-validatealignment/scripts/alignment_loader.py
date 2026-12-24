@@ -14,9 +14,13 @@ from __future__ import annotations
 import hashlib
 import json
 import re
+import sys
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Optional
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "hierarchy-management" / "scripts"))
+from build_metadata import organization_master_data, parse_domain_model as parse_entities_table  # noqa: E402
 
 from alignment_validator import (
     BOUNDARY_TYPES,
@@ -128,6 +132,27 @@ def parse_domain_model(path: Path, boundary_id: str) -> DomainModelDoc:
     return DomainModelDoc(boundary_id, entities)
 
 
+def process_context(folder: Path) -> tuple:
+    """(shared classes, models) of the orgModel process holding `folder`. The shared classes may be referenced from
+    any boundary of the process: the organization master data (the organization's domain-model.md, in the orgModel
+    folder above the process) and the classes the process root's entities table defines. The models are every
+    model's DomainModelDoc keyed by folder ('root', '05/02'). Empty outside a process (no hierarchy-metadata.json at
+    or above the folder)."""
+    root = next((p for p in [folder, *folder.parents] if (p / "hierarchy-metadata.json").is_file()), None)
+    if root is None:
+        return {}, {}
+    rows = parse_entities_table(root / "domain-model.md")[0] or []
+    master = {name: name for name in organization_master_data(root.parent)}
+    master.update({name: name for name, _ in rows})
+    models = {}
+    for path in sorted(root.rglob("domain-model.md")):
+        rel = path.parent.relative_to(root).as_posix()
+        if rel == "." or re.fullmatch(r"\d{2}(?:/\d{2})*", rel):
+            key = "root" if rel == "." else rel
+            models[key] = parse_domain_model(path, key)
+    return master, models
+
+
 def _load_use_case_model(folder: Path, label: str, boundary: BoundaryRef) -> tuple:
     """Returns (UseCaseModelDoc, script paths) for a folder's use-case-model.json."""
     data = json.loads((folder / "use-case-model.json").read_text(encoding="utf-8"))
@@ -192,6 +217,8 @@ def load_round(folders: list, base_dir: Path) -> LoadedRound:
 
         domain_path = folder / "domain-model.md"
         loaded.domain_models[bid] = parse_domain_model(domain_path, bid) if domain_path.is_file() else None
+        if loaded.domain_models[bid] is not None:
+            loaded.domain_models[bid].master_data, loaded.domain_models[bid].models = process_context(folder)
 
         script_paths = []
         loaded.use_case_models[bid] = None

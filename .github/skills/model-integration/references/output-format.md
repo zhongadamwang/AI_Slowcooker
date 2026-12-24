@@ -41,7 +41,10 @@ The complete templates for this skill's outputs. Values are illustrative. Status
         "target": {
           "model": "orgModel/01-skill-dev/domain-model.md",
           "section": "Security.Authentication",
-          "existing_entities": ["Team Member", "Access Control"]
+          "existing_entities": ["Team Member", "Access Control"],
+          "home": "01/02 — for an entity_integration that adds a class: the model folder it is defined in ('' for the process root, 'organization' for organization master data)",
+          "master_data": false,
+          "used_by": ["ControlId — the controls that use it"]
         },
         "integration_strategy": {
           "approach": "merge_with_existing",

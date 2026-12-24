@@ -9,11 +9,15 @@ command-line entry point. Tests may also construct the documents directly.
 
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass, field
 from typing import Optional
 
 BOUNDARY_TYPES = ("software", "non-software", "unknown")
 UNRESOLVED_MARKER = "[UNRESOLVED"
+# A reference to a class defined in another model of the process: '<model folder>:<Class>', the folder
+# relative to the process root ('root' for the root itself), for example '05/02:UIModelEntry'.
+QUALIFIED_REF = re.compile(r"^(?P<folder>root|\d{2}(?:/\d{2})*):(?P<name>\S.*)$")
 
 
 # ---------------------------------------------------------------------------
@@ -56,14 +60,27 @@ class ActorRef:
 
 @dataclass
 class DomainModelDoc:
-    """The entities actually present in a boundary's domain-model.md."""
+    """The entities actually present in a boundary's domain-model.md, and what else its references may name:
+    the organization master data of its process, and the other models of the process (for qualified refs)."""
     boundary_id: str
     entities: dict  # entity_id -> entity_name; an entity without an ID is keyed by its name
+    master_data: dict = field(default_factory=dict)  # name -> name: organization master data and process root classes
+    models: dict = field(default_factory=dict)       # model folder ('root', '05/02') -> DomainModelDoc
 
-    def resolves(self, ref: str) -> bool:
-        """An entity reference resolves by ID or by exact (case-insensitive) name."""
+    def defines(self, ref: str) -> bool:
+        """The reference names an entity of this domain model, by ID or exact (case-insensitive) name."""
         wanted = ref.strip().casefold()
         return any(wanted in (eid.casefold(), name.casefold()) for eid, name in self.entities.items())
+
+    def resolves(self, ref: str) -> bool:
+        """An entity reference resolves in this domain model, as a class shared with the whole process (organization
+        master data, or a class of the process root), or, qualified as '<model folder>:<Class>', in that model of
+        the process (entity placement)."""
+        qualified = QUALIFIED_REF.match(ref.strip())
+        if qualified:
+            target = self.models.get(qualified.group("folder"))
+            return target is not None and target.defines(qualified.group("name"))
+        return self.defines(ref) or ref.strip().casefold() in {n.casefold() for n in self.master_data}
 
 
 @dataclass
@@ -314,7 +331,8 @@ def _check_ui_model(boundary, entries, domain_model, use_case_model, add, clarif
             elif domain_model is None or not domain_model.resolves(str(ref)):
                 add("error",
                     f"UIModelEntry {eid} references entity {ref}, which is not defined in "
-                    f"boundary {bid}'s domain model.", ["domain", "ui"], eref, {"entity_ref": ref})
+                    f"boundary {bid}'s domain model{', nor in the model it names' if QUALIFIED_REF.match(str(ref)) else ''}"
+                    f", nor organization master data.", ["domain", "ui"], eref, {"entity_ref": ref})
         for ref in entry.get("source_use_case_refs") or []:
             if UNRESOLVED_MARKER in str(ref):
                 add("clarification-needed",

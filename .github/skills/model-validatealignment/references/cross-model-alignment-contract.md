@@ -3,7 +3,7 @@
 **Owning skill**: `model-validatealignment` (new, S39 — see Skill ID Ledger below)
 **Consumed by**: `usecase-generatemodel` (new, S32), `ui-generatemodel` (new, S40), the six existing `screen-*` skills (S33–S38), `domain-alignentities`, `model-integration`, `orgmodel-update`, `hierarchy-management`, `hierarchy-validation`, `diagram-generatecollaboration`, `edps-workflow-orchestrator`
 **Status**: Active — implemented by `scripts/validate_alignment.py`
-**Version**: 1.1.0
+**Version**: 1.2.0
 **Created**: 2026-11-08
 
 ## Purpose and Scope
@@ -48,6 +48,13 @@ All four models (domain, process, use-case, UI) that need to agree on "what enti
 - **`entity_name`**: display name, for human-readable diagnostics only; **never** used to infer identity (per the Implementation Analysis's "never infer *** from display name alone" risk mitigation).
 - **`scope`**: the identifying boundary path this entity ID is local to (see 1.2). Two entities with the same `entity_id` but different `scope` are **different entities** — this is how the "scoped entity-name collision" fixture (Acceptance Criterion 2) is resolved: collision is permitted and harmless because identity is `(scope, entity_id)`, not `entity_id` alone.
 - **`defined_in`**: resolves to the actual `domain-model.md` (or `process.md`, for process-step-scoped entities) that is the authoritative source. A validator must be able to open this path and confirm the entity actually appears there — a reference that cannot be resolved to its `defined_in` document is a validation failure, not a silent pass (closing the "validator checks only a detached manifest" risk).
+
+**Where a reference may resolve (entity placement).** Each class is defined in one model of its process, its home (`hierarchy-management`'s [entity placement](../../hierarchy-management/references/entity-placement.md)). A reference in a boundary's use-case or UI model therefore resolves:
+- in the boundary's own `domain-model.md`, by ID or exact name;
+- as a **shared class**: organization master data (a class the organization's domain model, `OrgDocument/orgModel/domain-model.md`, gives the `Organization` as owner), or a class the boundary's process root defines; every boundary of the process may reference these by name;
+- as a **qualified reference** `<model folder>:<Class>`, naming a class defined in another model of the same process, with the folder relative to the process root (`root` for the root itself), for example `05/02:UIModelEntry`. It resolves only when that model's `domain-model.md` defines the class.
+
+A reference that resolves none of these ways is `INVALID_INPUT` (Section 4.3).
 
 ### 1.2 System Boundary Reference
 

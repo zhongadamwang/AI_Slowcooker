@@ -355,12 +355,12 @@ class DispositionTest(unittest.TestCase):
             node = doc["nodes"]["Payments"]
             self.assertEqual((node["disposition"], node["disposition_rationale"], node["status"]),
                              (value, "Handled by the bank", status), value)
-            self.assertEqual(doc["schema_version"], "1.4")
+            self.assertEqual(doc["schema_version"], "1.5")
             self.assertEqual(validate(doc), [])
 
     def test_decomposed_controls_need_no_comment(self):
         doc, _ = build(self.proc)
-        self.assertEqual(doc["schema_version"], "1.3")  # nothing 1.4 in the sources: file stays 1.3
+        self.assertEqual(doc["schema_version"], "1.3")  # nothing 1.4 or 1.5 in the sources: file stays 1.3
         self.assertNotIn("disposition", doc["nodes"]["Orders"])
         self.assertNotIn("disposition_counts", doc["hierarchy_statistics"])
 
@@ -437,7 +437,7 @@ class OwnershipTest(unittest.TestCase):
 
     def test_owner_column_becomes_domain_classes(self):
         doc, warnings = build(self.proc)
-        self.assertEqual(doc["schema_version"], "1.4")
+        self.assertEqual(doc["schema_version"], "1.5")
         self.assertEqual(doc["domain_classes"]["domain-model.md"],
                          [{"name": "Order", "owner": "Orders"}, {"name": "Product", "owner": "Catalog"},
                           {"name": "Coupon", "owner": None}])
@@ -445,11 +445,20 @@ class OwnershipTest(unittest.TestCase):
                          [{"name": "Order", "owner": "OrderRecord"}, {"name": "Price", "owner": "Pricing"}])
         self.assertEqual(validate(doc), [])
 
-    def test_exclusions_go_on_the_decomposed_parent(self):
+    def test_carry_down_exclusions_are_no_longer_recorded(self):
+        doc, warnings = build(self.proc)
+        self.assertNotIn("carry_down_exclusions", doc["nodes"]["Orders"])
+        self.assertTrue(any("Carry-Down Exclusions table is no longer used" in w for w in warnings))
+        self.assertEqual(validate(doc), [])
+
+    def test_exposed_table_becomes_domain_exposed(self):
+        (self.proc / "domain-model.md").write_text(ROOT_DOMAIN + "\n## Exposed from Sub-Domains\n\n"
+                                                   "| Class | Home | Exposed because |\n|---|---|---|\n"
+                                                   "| Price | [01 - Order Handling](01/domain-model.md) | Relates to Order |\n",
+                                                   encoding="utf-8")
         doc, _ = build(self.proc)
-        self.assertEqual(doc["nodes"]["Orders"]["carry_down_exclusions"],
-                         [{"class": "Coupon", "reason": "Applied at checkout, outside order handling"}])
-        self.assertNotIn("carry_down_exclusions", doc["nodes"]["Pricing"])
+        self.assertEqual(doc["domain_exposed"], {"domain-model.md": [{"name": "Price", "home": "01", "reason": "Relates to Order"}]})
+        self.assertEqual(validate(doc), [])
 
     def test_owner_from_another_model_or_of_wrong_type_is_reported(self):
         (self.proc / "domain-model.md").write_text(ROOT_DOMAIN.replace("`Orders`", "Pricing").replace(
@@ -461,28 +470,25 @@ class OwnershipTest(unittest.TestCase):
         self.assertTrue(any("'Web' of 'Product' is a boundary" in w for w in warnings))
         self.assertEqual(validate(doc), [])
 
-    def test_organization_owns_master_data_at_the_root_only(self):
+    def test_organization_owner_in_a_process_is_not_recorded(self):
+        # organization master data is defined in the orgModel folder's domain-model.md, never in a process
         (self.proc / "domain-model.md").write_text(ROOT_DOMAIN.replace("| — |", "| Organization |"), encoding="utf-8")
-        (self.proc / "01" / "domain-model.md").write_text(CHILD_DOMAIN.replace("| Pricing |", "| organization |"),
-                                                         encoding="utf-8")
         doc, warnings = build(self.proc)
-        self.assertEqual(doc["domain_classes"]["domain-model.md"][2], {"name": "Coupon", "owner": None, "master_data": True})
-        self.assertEqual(doc["domain_classes"]["01/domain-model.md"][1], {"name": "Price", "owner": None})
-        self.assertTrue(any("master data is defined only at the process root" in w for w in warnings))
+        self.assertEqual(doc["domain_classes"]["domain-model.md"][2], {"name": "Coupon", "owner": None})
+        self.assertTrue(any("organization master data is defined in the orgModel folder" in w for w in warnings))
         self.assertEqual(validate(doc), [])
+
+    def test_organization_master_data_is_read_from_the_orgmodel_folder(self):
+        from build_metadata import organization_master_data
+        (self.proc.parent / "domain-model.md").write_text(
+            "## Entities\n\n| Class | Owner |\n|---|---|\n| Catalog | Organization |\n| Draft | Someone |\n", encoding="utf-8")
+        self.assertEqual(organization_master_data(self.proc.parent), ["Catalog"])
 
     def test_table_without_owner_column_is_not_recorded(self):
         (self.proc / "domain-model.md").write_text("## Entities\n\n| Class | What it is |\n|---|---|\n| Order | x |\n",
                                                    encoding="utf-8")
         doc, _ = build(self.proc)
         self.assertNotIn("domain-model.md", doc["domain_classes"])
-
-    def test_exclusion_without_reason_is_ignored(self):
-        (self.proc / "01" / "domain-model.md").write_text(CHILD_DOMAIN.replace("Applied at checkout, outside order handling", " "),
-                                                         encoding="utf-8")
-        doc, warnings = build(self.proc)
-        self.assertNotIn("carry_down_exclusions", doc["nodes"]["Orders"])
-        self.assertTrue(any("has no reason" in w for w in warnings))
 
     def test_refresh_is_stable(self):
         refresh(self.proc, now="2026-12-10T00:00:00Z")

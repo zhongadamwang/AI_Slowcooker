@@ -3,8 +3,8 @@ name: model-integration
 description: Plan how a project's new and aligned domain concepts integrate into the organization's existing domain models: integration points, entity-mapping conflicts and their resolution, the least disruptive integration strategy, coherence checks across affected processes, and stakeholder impact, written as model-integration.md/.json, integration-impact-assessment.md, and integration-validation.json. Use after domain-alignentities (and domain-proposenewconcepts, if run) when new domain concepts must be merged into OrgDocument/orgModel, or when the user asks what integrating them would affect. Produces a plan for orgmodel-update to apply; it does not edit the orgModel.
 license: MIT
 metadata:
-  version: 1.1.0
-  last-updated: "2026-11-17"
+  version: 1.2.0
+  last-updated: "2026-12-23"
 ---
 
 # Model Integration
@@ -41,6 +41,8 @@ Do not keep backups or rollback data: the orgModel is under version control, so 
 - `OrgDocument/projects/[NN] - [Project Name]/artifacts/Analysis/integration-validation.json` - Planned coherence checks and their expected results
 
 The complete JSON and Markdown templates are in [references/output-format.md](references/output-format.md).
+
+**Where a new class goes.** An `entity_integration` that adds a class names its home in `target.home`, by the [entity placement](../hierarchy-management/references/entity-placement.md) rule: the lowest model containing every control that will use it, the process root for a class several stages of the process use, or `organization` with `master_data: true` for organization master data, defined in `OrgDocument/orgModel/domain-model.md`. `target.model` is then that home's `domain-model.md`, not the process root by default. A relationship it adds is planned in the model the rule states it in: the other class's home when one end is a shared class (organization master data, or a class of the process root), otherwise the lowest model containing both homes. `orgmodel-update` applies the plan by its Class Placement step.
 
 ## Core Functions
 

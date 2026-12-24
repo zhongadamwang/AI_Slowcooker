@@ -1,10 +1,10 @@
 ---
 name: hierarchy-management
-description: Manage hierarchical process decomposition in EDPS collaboration diagrams. Decomposes control-type participants into Level N+1 sub-processes with their own collaboration diagrams, tracks parent-child relationships across unlimited hierarchy depth, manages the folder structure, and maintains hierarchy metadata, including building or refreshing hierarchy-metadata.json from an existing process folder. Use when a user wants to decompose a participant into a sub-process, navigate a process hierarchy, roll back a decomposition, view hierarchy statistics, create or refresh hierarchy-metadata.json after orgModel edits, or generate a hierarchy tree visualization.
+description: Manage hierarchical process decomposition in EDPS collaboration diagrams. Decomposes control-type participants into Level N+1 sub-processes with their own collaboration diagrams, tracks parent-child relationships across unlimited hierarchy depth, manages the folder structure, and maintains hierarchy metadata, including building or refreshing hierarchy-metadata.json from an existing process folder. Use when a user wants to decompose a participant into a sub-process, move classes to their home after a decomposition, navigate a process hierarchy, roll back a decomposition, view hierarchy statistics, create or refresh hierarchy-metadata.json after orgModel edits, or generate a hierarchy tree visualization.
 license: MIT
 metadata:
-  version: 2.0.0
-  last-updated: "2026-12-15"
+  version: 2.1.0
+  last-updated: "2026-12-23"
 ---
 
 # Hierarchy Management
@@ -117,7 +117,7 @@ After all files are written, **append** a log entry to `folder-creation.log` in 
   Name:       [Participant Label] Boundary
 ```
 
-> **Post-Creation Reminder**: After folder creation completes, invoke `documentation-automation` with this folder as the target to generate content-complete documents. The stub files created in Step 3 will be replaced with fully populated `collaboration.md`, `main.md`, `process.md`, and `domain-model.md`.
+> **Post-Creation Reminder**: After folder creation completes, invoke `documentation-automation` with this folder as the target to generate content-complete documents. The stub files created in Step 3 will be replaced with fully populated `collaboration.md`, `main.md`, `process.md`, and `domain-model.md`. Then run the [Place Classes operation](#place-classes-operation) so the classes the decomposed control used move into the new sub-model instead of staying in both.
 
 ### 5. Update Parent Navigation
 
@@ -297,6 +297,24 @@ python3 .github/skills/hierarchy-management/scripts/backfill.py --apply backfill
 - **Apply.** Only entries with `"confirmed": true` are written. For a control, a `%% Disposition: <Id> → <value> — <rationale>` comment goes on the line after its declaration in its `collaboration.md` (an existing comment for it is replaced); for an entity, the `domain_class` goes on its node in `hierarchy-metadata.json`. Then the build/refresh operation runs. Every confirmed entry is checked first (a known undecomposed control, a valid value, a rationale; an entity with a node and a class); if any is invalid, nothing is written. Decomposed controls need nothing.
 - Preview again after any model change: applying a stale plan is refused for controls that no longer match.
 
+## Place Classes Operation
+
+Puts every business class of a process in its home by the [entity placement](references/entity-placement.md) rule: after a decomposition, after orgModel edits that added or copied classes, or to convert a tree built with the old carry-down rule.
+
+```bash
+# 1. Preview: homes, files that would change, and what needs a decision (writes nothing)
+python3 .github/skills/hierarchy-management/scripts/place_classes.py "[process-folder]" [--diff]
+# 2. Apply once the homes are right
+python3 .github/skills/hierarchy-management/scripts/place_classes.py --apply "[process-folder]" \
+    [--home Class=folder ...] [--master Class,...] [--accept-suggested]
+```
+
+- **Homes** come from `hierarchy-validation`'s placement. A class defined in more than one model, or owned by a decomposed control, has only a *suggested* home (`NEEDS` in the preview); confirm it with `--home Class=folder` (`root` for the process root), or take every suggestion with `--accept-suggested`. Until then `--apply` writes nothing.
+- **`--master`** makes classes organization master data: they move to the organization's domain model, `OrgDocument/orgModel/domain-model.md` (created when missing), with `Organization` as owner, and every process draws them by name. Classes the organization's domain model already owns are always treated so. Classes the process root defines are shared with every sub-model: relationships to them stay in the model that uses them.
+- **What it writes.** The home keeps the class block, with the attributes of every other copy merged in, and its entities-table row. Other models draw the class by name only and lose its row. Each relationship is stated once (see the rule), and a model it leaves gets a `(stated in …)` line under Relationships to Other Models. A model showing a sub-domain's class lists it under Exposed from Sub-Domains, or drops it when nothing crosses that sub-domain's boundary. `Carry-Down Exclusions` tables are removed. Actors and other classes outside the rule, comments and blank lines in the diagrams are kept.
+- **What it leaves to you** (`MANUAL` in the preview): an entity participant whose class belongs below its model must be moved in the collaboration diagrams, and a row that moved needs an owner from its new model. The model's intro text is not rewritten.
+- Afterwards, refresh the metadata and run `check_decomposition_coverage.py`. Running the operation again changes nothing.
+
 ## References
 
 - **[Hierarchy Metadata Schema](references/hierarchy-metadata-schema.md)** — JSON schema (v1.3) for `hierarchy-metadata.json`, field definitions, example document, and compatibility rules
@@ -305,6 +323,7 @@ python3 .github/skills/hierarchy-management/scripts/backfill.py --apply backfill
 - [scripts/build_metadata.py](scripts/build_metadata.py) — builds or refreshes `hierarchy-metadata.json` from a process folder (tests: `scripts/test_build_metadata.py`)
 - [scripts/metadata_schema.py](scripts/metadata_schema.py) — validates a root `hierarchy-metadata.json` against schema 1.2/1.3/1.4 (tests: `scripts/test_metadata_schema.py`)
 - [scripts/backfill.py](scripts/backfill.py) — backfill preview and apply for dispositions and domain classes (tests: `scripts/test_backfill.py`)
+- [scripts/place_classes.py](scripts/place_classes.py) — place classes in their home by the entity placement rule, preview and apply (tests: `scripts/test_place_classes.py`)
 - **[Entity Placement](references/entity-placement.md)** — the self-contained rule: each class has one home, and is shown above it only when a relationship crosses its boundary
 - **[Decomposition Patterns](references/decomposition-patterns.md)** — Participant inference heuristics, multi-boundary patterns, and worked examples at each hierarchy level
 - [references/stub-files.md](references/stub-files.md) — the four stub file templates

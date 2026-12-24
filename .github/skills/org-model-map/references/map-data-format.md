@@ -1,7 +1,7 @@
-# Org Model Map — Map Data Format 2.1
+# Org Model Map — Map Data Format 2.2
 
 **Status**: Normative for `build_map_data.py` and `map_format.py`
-**Origin**: PRJ-08 T06; 2.0 from SCOPE-CHG-001 (M3 walkthrough); 2.1 from PRJ-11 T10 (dispositions and class owners). See [Version History](#version-history)
+**Origin**: PRJ-08 T06; 2.0 from SCOPE-CHG-001 (M3 walkthrough); 2.1 from PRJ-11 T10 (dispositions and class owners); 2.2 adds where each class is defined. See [Version History](#version-history)
 **Last Updated**: 2026-12-15
 
 The map page reads one JSON document, the **map data**. The builder ([`scripts/build_map_data.py`](../scripts/build_map_data.py)) writes it from the orgModel, [`scripts/map_format.py`](../scripts/map_format.py) checks it, and the page never reads orgModel files itself. Per DD-008 the document is embedded in the single HTML file as:
@@ -30,7 +30,7 @@ The page uses the words *model*, *level*, *boundary*, *entity*, *property* and *
 | Field | Type | Meaning | Source |
 |---|---|---|---|
 | `format` | `"org-model-map"` | Identifies the document | constant |
-| `format_version` | `"2.1"` | This specification's version. Readers also accept `"2.0"` (see [Version History](#version-history)) | constant |
+| `format_version` | `"2.2"` | This specification's version. Readers also accept `"2.1"` and `"2.0"` (see [Version History](#version-history)) | constant |
 | `generated_at` | ISO-8601 string | When the builder ran. The only field that changes between runs on an unchanged orgModel | builder clock |
 | `sources` | array of Source | Every file read, so the page can show where content came from (ENT-001 OrgModelDocument) | `orgModel/hierarchy-index.json` and the files it lists |
 | `models` | array of Model | The Organisation model and every model of every process | `hierarchy-metadata.json` |
@@ -39,9 +39,10 @@ The page uses the words *model*, *level*, *boundary*, *entity*, *property* and *
 | `entities` | array of Entity | Every business entity | `hierarchy-metadata.json` nodes with `type: "entity"`, plus `domain-model.md` |
 | `relationships` | array of Relationship | Class-diagram relationships that touch at least one entity's class | `domain-model.md` class diagrams |
 | `placeholders` | array of Placeholder | Controls whose decomposition is planned | `hierarchy-metadata.json` control nodes with `disposition: "planned"` |
+| `class_homes` | array of ClassHome | Where each business class of a process is defined (its home, by the entity placement rule), so the page can say where a related class that is not a participant lives | `hierarchy-metadata.json` `domain_classes` |
 | `warnings` | array of string | Problems the builder found, for example an entity with no class | builder |
 
-Top-level arrays (including `placeholders`) are sorted by `id` (`sources` by `path`, `levels` by `level`) so that a rebuild of an unchanged orgModel gives identical output apart from `generated_at`.
+Top-level arrays (including `placeholders`) are sorted by `id` (`sources` by `path`, `levels` by `level`, `class_homes` by `process` then `class`) so that a rebuild of an unchanged orgModel gives identical output apart from `generated_at`.
 
 ## IDs
 
@@ -120,12 +121,22 @@ Entity, submodel and placeholder IDs share one namespace per process. This is sa
 | `class_source` | string \| null | Path of the `domain-model.md` where `class` was found | file system |
 | `properties` | array of Property | The class's attributes, in class order; empty when `class` is null | class attributes in `domain-model.md` |
 | `operations` | array of string | The class's methods as written, for example `conduct()` (optional display) | class methods in `domain-model.md` |
-| `owner` | string \| null | Participant alias that owns the entity's class, as written in the `Owner` column of the entity's own model's `domain-model.md`; `"Organization"` for organization master data (`master_data` in `domain_classes`); null when none is recorded | `domain_classes[<model's domain-model.md>]` |
+| `owner` | string \| null | Participant alias that owns the entity's class, as written in the `Owner` column of the entity's own model's `domain-model.md`; `"Organization"` for organization master data (a class the organization's domain model, `OrgDocument/orgModel/domain-model.md`, owns); null when none is recorded | `domain_classes[<model's domain-model.md>]` |
 | `placed_under` | model id \| placeholder id \| null | When the owner is a decomposed control of the same model, its submodel; when it is a planned control, its placeholder. The page draws the entity beneath that icon. Null otherwise, including an entity that owns its own class | derived from `owner` |
 
-**Class resolution.** The class name is looked up first in the entity's own model's `domain-model.md`, then in each ancestor model's, up to the process root. The first match wins. When no class is found, `class` is null, the entity is listed in `warnings`, and the page shows it with its name and boundary but no properties (T05 decision; recorded in PRJ-08's `artifacts/Analysis/entity-class-mismatch.md`).
+**Class resolution.** The class name is looked up in the entity's own model's `domain-model.md`, then in each ancestor model's, up to the process root, then in the organization's domain model (organization master data), then in the other models of the process. The first definition with attributes or methods wins, because a model that only references a class draws it by name (entity placement); when every match is name-only, the nearest one is used. When no class is found, `class` is null, the entity is listed in `warnings`, and the page shows it with its name and boundary but no properties (T05 decision; recorded in PRJ-08's `artifacts/Analysis/entity-class-mismatch.md`).
 
 **Ownership.** The owner is looked up only in the entity's own model, by its class (or by its participant id when it has no class). An owner that is the entity itself, a leaf control, or a participant not in the diagram leaves `placed_under` null.
+
+## ClassHome
+
+| Field | Type | Meaning | Source |
+|---|---|---|---|
+| `class` | string | Class name | entities table row |
+| `process` | string | Process key | process |
+| `model` | model id | The model whose `domain-model.md` entities table defines the class; the highest one if several still do. `organisation` for organization master data, listed under every process | `domain_classes` key; the organization's domain model |
+
+The page uses it on a related-class chip: a class with a home is described as defined there but not a participant; a class without one as not on the map yet. An entity whose `owner` is `"Organization"` is shown as organization master data.
 
 ## Placeholder
 
@@ -154,7 +165,7 @@ A decomposed control is a submodel, not a placeholder. Controls marked `leaf-by-
 | Field | Type | Meaning | Source |
 |---|---|---|---|
 | `id` | string | See IDs | builder |
-| `model` | model id | Model whose class diagram states the relationship | `domain-model.md` location |
+| `model` | model id | Model whose class diagram states the relationship | `domain-model.md` location; `organisation` for one the organization's domain model states, which holds in every process that has the classes |
 | `kind` | `"association"` \| `"dependency"` \| `"inheritance"` \| `"realization"` \| `"composition"` \| `"aggregation"` \| `"link"` | Mermaid arrow: `-->`, `..>`, `--\|>`, `..\|>`, `*--`, `o--`, `--` or `..` (reversed forms such as `<\|--` are normalised so that `source` is the specialised, whole or pointing end) | relationship line |
 | `label` | string \| null | Text after `:` | relationship line |
 | `source_class`, `target_class` | string | Class names at each end, after normalisation | relationship line |
@@ -180,7 +191,7 @@ The Organisation model with one process, which has one submodel. It shows:
 ```json
 {
   "format": "org-model-map",
-  "format_version": "2.1",
+  "format_version": "2.2",
   "generated_at": "2026-12-10T12:00:00Z",
   "sources": [
     {"path": "OrgDocument/orgModel/01/01/domain-model.md", "kind": "domain-model", "process": "order-process", "last_updated": null},
@@ -287,8 +298,13 @@ The Organisation model with one process, which has one submodel. It shows:
      "source_entity": "order-process/OrderStore", "target_entity": "order-process/Rules", "cross_boundary": true, "cross_model": true}
   ],
   "placeholders": [],
+  "class_homes": [
+    {"class": "Invoice", "process": "order-process", "model": "order-process"},
+    {"class": "Order", "process": "order-process", "model": "order-process"},
+    {"class": "PriceRule", "process": "order-process", "model": "order-process/Orders"}
+  ],
   "warnings": [
-    "order-process/AuditLog: no domain-model class named 'AuditLog' in its model or any ancestor model"
+    "order-process/AuditLog: no domain-model class named 'AuditLog' in its process"
   ]
 }
 ```
@@ -321,6 +337,7 @@ Built from the orgModel as of 2026-12-11: the Organisation model and 3 process m
 
 | Version | Date | Change | Reading an older file |
 |---|---|---|---|
+| 2.2 | 2026-12-23 | Added `class_homes`. Class resolution prefers a definition with members, anywhere in the process | Compatible: a 2.1 or 2.0 file is read as having no class homes |
 | 2.1 | 2026-12-15 | Added `placeholders` (planned controls), `Model.placeholders`, and `Entity.owner` and `Entity.placed_under` (PRJ-11 T10, R-034, R-035) | Compatible: a 2.0 file is read as having no placeholders and no owners. `map_format.py` and the page accept both |
 | 2.0 | 2026-12-11 | Organisation model added at Level 0; processes move to Level 1 and submodels to node `level` + 2. `Model.process` and `Model.diagram` may be null (Organisation only). `Model.entities` is in diagram order. (SCOPE-CHG-001, DD-010) | Not compatible: rebuild. No page read 1.0 |
 | 1.0 | 2026-12-10 | First version (PRJ-08 T06), with `Model.boundary` added in T08 | — |

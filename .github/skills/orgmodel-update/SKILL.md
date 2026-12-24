@@ -3,8 +3,8 @@ name: orgmodel-update
 description: Apply accepted changes to the organization's model documents in OrgDocument/orgModel - process overviews, domain models with class diagrams, process flows, collaboration diagrams, vocabulary, and test case lists - from a project's domain analysis and the accepted plans of process-merge, model-integration, and process-findtopandupdate, without overwriting files documentation-automation owns, and record what changed in orgmodel-update-summary.md. The only skill that writes the orgModel from project analysis. Use when analysis or an accepted integration plan should now be reflected in the organizational model, or when the user asks to update the orgModel, vocabulary, or test case list.
 license: MIT
 metadata:
-  version: 1.2.0
-  last-updated: "2026-12-15"
+  version: 1.3.0
+  last-updated: "2026-12-23"
 ---
 
 # OrgModel Update
@@ -28,7 +28,7 @@ This is the only skill that writes organizational model documents from project a
 
 **Primary inputs**: `domain-alignment.json` / `domain-concepts.json` from the project analysis phase.
 
-**Operates at**: The orgModel process folder level (e.g., `OrgDocument/orgModel/01/`). Does **not** recurse into per-hierarchy-node sub-folders created by `hierarchy-management`.
+**Operates at**: The orgModel process folder level (e.g., `OrgDocument/orgModel/01/`). It does not regenerate the documents of the sub-model folders created by `hierarchy-management`; the one exception is [Class Placement](#class-placement): a new class is written into the `domain-model.md` of its home model, at any level.
 
 ### Relative to `documentation-automation`
 
@@ -173,7 +173,8 @@ When updating `domain-model.md`, this skill now integrates with diagram generati
 
 #### domain-model.md Enhanced Structure
 
-> **Superseded, 2026-12-23.** The carry-down rule below is replaced by the self-contained rule in [entity placement](../hierarchy-management/references/entity-placement.md): move a class into its home model instead of copying it, and show it above its home only in an `Exposed from Sub-Domains` table. Follow that rule wherever this skill still says *carry down* or `Carry-Down Exclusions`; `hierarchy-validation` HE-3 to HE-5 fail copied classes.
+Domain models follow the [entity placement](../hierarchy-management/references/entity-placement.md) rule: each business class is defined once, in its home model, and drawn by name only everywhere else.
+
 ```markdown
 <!-- Identifier: D-[NN] -->
 
@@ -187,9 +188,10 @@ classDiagram
         +PropertyName: Type
         +MethodName()
     }
-    
-    DomainEntity --> RelatedEntity
-    
+    class ReferencedEntity:::entity
+
+    DomainEntity --> ReferencedEntity
+
     %% Styling Definitions
     classDef actor fill:#e1f5fe
     classDef entity fill:#f3e5f5
@@ -201,25 +203,37 @@ classDiagram
 
 | Class | What it is | Owner |
 |-------|------------|-------|
-| [ClassName] | [one-line description] | [ParticipantId of the control or entity in this model's collaboration.md whose scope holds it] |
+| [ClassName whose home is this model] | [one-line description] | [ParticipantId of the control or entity in this model's collaboration.md whose scope holds it] |
 
-## Carry-Down Exclusions  <!-- only in a sub-model that leaves out a class its parent's decomposed control owns -->
+## Exposed from Sub-Domains  <!-- only when this model shows a class whose home is below it -->
 
-| Class | Reason |
-|-------|--------|
-| [ClassName] | [why this boundary leaves it out] |
+| Class | Home | Exposed because |
+|-------|------|-----------------|
+| [ClassName] | [[NN - Sub-Model Name]([NN]/domain-model.md)] | [the class outside that sub-model it relates to] |
 
 ## Actors
 [Textual descriptions of actors shown in diagram]
 
-## Core Entities  
+## Core Entities
 [Textual descriptions of entities with attributes and operations]
 
 ## Key Relationships
 [Textual descriptions of relationships shown in diagram]
 ```
 
-When adding a class, add its row to the `## Entities` table with its owner. When updating a `domain-model.md`, keep the `Owner` column and the `## Carry-Down Exclusions` table as they are unless the accepted change is about them; `hierarchy-management`'s `build_metadata.py` reads both (schema 1.4). The ownership and carry-down rules are those of `documentation-automation` Step 6. When editing a `collaboration.md` this skill may write, keep every `%% Decomposition:` and `%% Disposition:` comment, and add one `entity` participant per business class (no participant standing for several classes).
+When updating a `domain-model.md`, keep the `Owner` column and the `Exposed from Sub-Domains` table as they are unless the accepted change is about them; `hierarchy-management`'s `build_metadata.py` reads both. When editing a `collaboration.md` this skill may write, keep every `%% Decomposition:` and `%% Disposition:` comment, and add one `entity` participant per business class (no participant standing for several classes).
+
+#### Class Placement
+
+A class added by an accepted change goes into its **home**, not into the process root by default:
+
+1. **Find the home.** Take it from the accepted plan when it names one (`domain-alignentities` and `model-integration` give each proposed class a home). Otherwise find which controls will use the class: the lowest model containing all of them is its home. When only one decomposed control uses it, step into that control's sub-model and ask again.
+2. **Shared classes.** A class that sets up a fundamental concept of the organization, or that more than one process uses, is organization master data: define it in the organization's domain model, `OrgDocument/orgModel/domain-model.md`, with `Organization` as its owner. A class several stages of one process use belongs in that process's root. Both are referenced by name below them, at any level, and each model states its own relationships to them.
+3. **Write it once.** In the home's `domain-model.md`: its class block with attributes, its entities-table row with an owner from that model's participants (or `Organization`), and its relationships to classes of the same home. When the accepted change says which control reads or writes it, add its `entity` participant and that message to the home's `collaboration.md`. Elsewhere, draw it by name only (`class Order:::entity`), and never give it a second row.
+4. **Relationships elsewhere.** A relationship to a shared class (organization master data, or a class of the process root) is stated in the home of the other class. A relationship to a class with another home is stated in the lowest model containing both homes; if that model is above the new class's home, also list the class there under `Exposed from Sub-Domains`, and add a `- A **relationship** B (stated in [model](path)).` line under Relationships to Other Models in the class's home.
+5. **Check.** Preview `hierarchy-management`'s `place_classes.py "[process-folder]"`. Apply what it still reports (`--apply`: it orders the exposed table and adds missing `stated in` lines); a `NEEDS` or `MANUAL` line is a placement decision to make or report. Then run the checks under Entity References below.
+
+These are targeted edits: add rows, class blocks, relationship lines and participants, and keep everything else in the file, including in hierarchy-managed folders (see the guard's exception below).
 
 #### Diagram-Text Synchronization
 - **Entity alignment**: Ensure diagram entities match textual descriptions
@@ -245,14 +259,15 @@ When adding a class, add its row to the `## Entities` table with its owner. When
 - Validate entity references between domain model and collaborations (see Entity References below)
 - Check test case traceability to source requirements
 
-**Entity References (HE-1, HE-2)**:
+**Entity References (HE-1 to HE-5)**:
 
-The checks are `hierarchy-validation`'s HE-1 (Entity Participant Resolves) and HE-2 (Entity Ownership); this skill runs them, it does not redefine them.
+The checks are `hierarchy-validation`'s HE-1 (Entity Participant Resolves), HE-2 (Entity Ownership), HE-3 (Single Home), HE-4 (Justified Exposure) and HE-5 (Cross-Boundary Relationship); this skill runs them, it does not redefine them.
 
 1. After writing, for each orgModel process folder whose `collaboration.md` or `domain-model.md` this run changed, refresh the metadata (`python3 .github/skills/hierarchy-management/scripts/build_metadata.py [process-folder]`), then run `python3 .github/skills/hierarchy-validation/scripts/check_decomposition_coverage.py --json --relaxed [process-folder]`.
 2. **HE-1 — ERROR.** An `entity` participant in a `collaboration.md` names no class in its own model's `domain-model.md`, by its id or through the node's `domain_class`. When the participant comes from this run, fix it before finishing: add the class to the domain model (or set `domain_class` to the class it stands for). Otherwise report it.
 3. **HE-2 — WARNING.** A business class has no owner, or its owner is not a control or entity participant of the same model. Add the owner when this run added the class and the owner is clear from the accepted change; otherwise report it for the model's owner to decide.
-4. Write every finding (process, rule, severity, location, message, fix) to the `### Entity References` section of `orgmodel-update-summary.md`, and list unresolved HE-1 errors under Next Steps. HC and HE-3 to HE-5 findings in the same output are left to `hierarchy-management` and `documentation-automation`; mention their counts only.
+4. **HE-3 to HE-5 — ERROR.** For a class this run added, a second definition, an unjustified or unlisted exposure, or a relationship stated in the wrong model is fixed before finishing, by [Class Placement](#class-placement). Findings about classes this run did not touch are reported; `hierarchy-management`'s `place_classes.py` fixes them.
+5. Write every finding (process, rule, severity, location, message, fix) to the `### Entity References` section of `orgmodel-update-summary.md`, and list unresolved HE-1 errors under Next Steps. HC findings in the same output are left to `hierarchy-management`; mention their count only.
 
 **Structure Integrity**:
 - Confirm file naming conventions compliance
@@ -277,6 +292,7 @@ The checks are `hierarchy-validation`'s HE-1 (Entity Participant Resolves) and H
    - **Do NOT generate** `main.md`, `process.md`, `collaboration.md`, or `domain-model.md` directly.
    - Instead, write all proposed additions (new domain entities, aligned concepts, process notes) to `[folder]/pending-orgmodel-updates.md` using the format below.
    - Log a recommendation: *"Re-run `documentation-automation` with the updated `domain-concepts.json` as context to incorporate these changes into the hierarchy-managed files."*
+   - **Exception — class placement**: the targeted edits of [Class Placement](#class-placement) are allowed in a hierarchy-managed folder, in the `domain-model.md` of the class's home and, when the accepted change names the control that uses the class, its `collaboration.md`. They add; they never regenerate or rewrite other content.
    - **Exception — `--force-overwrite` flag**: When `orgmodel-update` is invoked with `--force-overwrite`, skip the guard and overwrite all files unconditionally. Use only for deliberate full regeneration in controlled workflows.
 3. **If the folder is NOT hierarchy-managed** (no metadata file, or a file with no decomposition) → generate all files normally per existing behavior.
 4. **Exempt files** — `vocabulary.md` and `test-case-list.md` are **always updated directly** regardless of guard outcome (step 2 or 3). These files are not generated by `documentation-automation`.
@@ -305,9 +321,9 @@ The checks are `hierarchy-validation`'s HE-1 (Entity Participant Resolves) and H
 ## Proposed Additions
 
 ### New Domain Entities
-| Entity | Definition | Domain Area | Source |
-|--------|------------|-------------|--------|
-| [EntityName] | [definition] | [area] | [source file ref] |
+| Entity | Definition | Domain Area | Home | Source |
+|--------|------------|-------------|------|--------|
+| [EntityName] | [definition] | [area] | [model folder of its home, e.g. `01/02`; `root` for the process root; `organization` for organization master data] | [source file ref] |
 
 ### New Vocabulary Terms
 | Term | Definition | Aliases | Context |
@@ -320,7 +336,7 @@ The checks are `hierarchy-validation`'s HE-1 (Entity Participant Resolves) and H
 ## Human Action Required
 
 - [ ] Review proposed additions above
-- [ ] Merge applicable entities into `domain-model.md`
+- [ ] Merge applicable entities into the `domain-model.md` of their home, by [Class Placement](#class-placement)
 - [ ] Merge applicable terms into `vocabulary.md` (or confirm auto-update is sufficient)
 - [ ] Re-run `documentation-automation` if structural changes to `process.md` or `collaboration.md` are needed
 - [ ] Delete this file once all items are resolved

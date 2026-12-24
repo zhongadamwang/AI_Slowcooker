@@ -28,6 +28,9 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from map_format import FORMAT, VERSION, validate  # noqa: E402
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "hierarchy-management" / "scripts"))
+from build_metadata import ORGANIZATION_DOMAIN_MODEL, organization_master_data  # noqa: E402
+
 # ---------------------------------------------------------------- class diagrams
 
 VIS = {"+": "public", "-": "private", "#": "protected", "~": "package"}
@@ -152,7 +155,7 @@ def build(orgmodel_dir, repo_root=None, now=None, root_name="Organisation"):
     org = Path(orgmodel_dir).resolve()
     root = Path(repo_root).resolve() if repo_root else org.parent.parent
     warnings = []
-    sources, models, boundaries, entities, placeholders, rel_specs = [], [], [], [], [], []
+    sources, models, boundaries, entities, placeholders, rel_specs, class_homes = [], [], [], [], [], [], {}
     index_path = org / "hierarchy-index.json"
     index = json.loads(index_path.read_text(encoding="utf-8"))
     sources.append({"path": _rel(index_path, root), "kind": "index", "process": None, "last_updated": None})
@@ -162,7 +165,8 @@ def build(orgmodel_dir, repo_root=None, now=None, root_name="Organisation"):
                     "boundaries": [], "entities": [], "placeholders": [], "_classdoc": None}
 
     def domain_model(model, process_key):
-        """Classes of a model's domain-model.md, parsed once; None when the file is absent."""
+        """Classes of a model's domain-model.md, parsed once; None when the file is absent. The Organisation model's
+        is the organization's own domain model, which defines organization master data."""
         path = model["_dir"] / "domain-model.md"
         if not path.is_file():
             return None
@@ -173,6 +177,12 @@ def build(orgmodel_dir, repo_root=None, now=None, root_name="Organisation"):
                             "last_updated": None})
             warnings.extend(f"{_rel(path, root)}: could not read class-diagram line '{p}'" for p in problems)
         return parsed_docs[path]
+
+    organisation["_dir"] = org
+    organisation["_classdoc"] = domain_model(organisation, None)
+    if organisation["_classdoc"]:
+        organisation["domain_model"] = _rel(org / ORGANIZATION_DOMAIN_MODEL, root)
+    org_master = set(organization_master_data(org))  # classes the Organization owns, referenced by every process
 
     for entry in index["processes"]:
         meta_path = org / entry["metadata"]
@@ -231,8 +241,13 @@ def build(orgmodel_dir, repo_root=None, now=None, root_name="Organisation"):
             m["boundaries"], m["entities"], m["placeholders"], m["_classdoc"] = [], [], [], domain_model(m, pkey)
             # class owners recorded in the model's domain-model.md (schema 1.4 domain_classes); the
             # organization owns master data
-            m["_owners"] = {c["name"]: c.get("owner") or ("Organization" if c.get("master_data") else None) for c in
-                            meta.get("domain_classes", {}).get(Path(os.path.relpath(dm, proc_dir)).as_posix(), [])}
+            rows = meta.get("domain_classes", {}).get(Path(os.path.relpath(dm, proc_dir)).as_posix(), [])
+            m["_owners"] = {c["name"]: c.get("owner") or ("Organization" if c.get("master_data") else None) for c in rows}
+            for c in rows:  # a class's home: the model whose entities table defines it (the highest, if several do)
+                old = class_homes.get((pkey, c["name"]))
+                if old is None or m["level"] < old["_level"]:
+                    class_homes[(pkey, c["name"])] = {"class": c["name"], "process": pkey, "model": m["id"],
+                                                      "_level": m["level"]}
 
         alias_to_key = {(n.get("source_diagram"), key.split(".")[-1]): key for key, n in nodes.items()}
 
@@ -270,19 +285,26 @@ def build(orgmodel_dir, repo_root=None, now=None, root_name="Organisation"):
             while cur is not None:
                 chain.append(cur)
                 cur = next((p for p in proc_models.values() if p["id"] == cur["parent"]), None)
-            for cand in chain:
-                doc = cand["_classdoc"]
-                if doc and wanted in doc[0]:
-                    c = doc[0][wanted]
-                    e.update({"class": wanted, "class_source": cand["domain_model"],
-                              "properties": [dict(p) for p in c["properties"]], "operations": list(c["operations"])})
-                    break
+            if organisation["_classdoc"]:
+                chain.append(organisation)  # organization master data
+            # the class's definition: in its own model or an ancestor, preferring one with members (a model that
+            # references a class draws it by name only), then anywhere in the process (a home below or beside)
+            found = [cand for cand in chain if cand["_classdoc"] and wanted in cand["_classdoc"][0]]
+            full = [cand for cand in found + [x for x in proc_models.values() if x not in chain]
+                    if cand["_classdoc"] and wanted in cand["_classdoc"][0]
+                    and (cand["_classdoc"][0][wanted]["properties"] or cand["_classdoc"][0][wanted]["operations"])]
+            cand = (full or found or [None])[0]
+            if cand:
+                c = cand["_classdoc"][0][wanted]
+                e.update({"class": wanted, "class_source": cand["domain_model"],
+                          "properties": [dict(p) for p in c["properties"]], "operations": list(c["operations"])})
             else:
                 via = f"domain_class '{wanted}'" if n.get("domain_class") else f"class named '{wanted}'"
-                warnings.append(f"{e['id']}: no domain-model {via} in its model or any ancestor model")
+                warnings.append(f"{e['id']}: no domain-model {via} in its process")
             # owner: from the entity's own model's Owner column; an owner that is a decomposed
             # control or a planned one places the entity under that sub-model or placeholder
-            owner = model["_owners"].get(e["class"] or wanted)
+            owner = model["_owners"].get(e["class"] or wanted) or \
+                ("Organization" if (e["class"] or wanted) in org_master else None)
             if owner:
                 e["owner"] = owner
                 okey = alias_to_key.get((n.get("source_diagram"), owner))
@@ -315,9 +337,14 @@ def build(orgmodel_dir, repo_root=None, now=None, root_name="Organisation"):
         for m in proc_models.values():
             if m["_classdoc"]:
                 rel_specs.append((m, pkey, m["_classdoc"][1]))
+        for c in org_master:  # organization master data is at home in the Organisation model, for every process
+            class_homes[(pkey, c)] = {"class": c, "process": pkey, "model": ROOT_ID, "_level": 0}
         models.extend(proc_models.values())
 
     models.append(organisation)
+    if organisation["_classdoc"]:
+        rel_specs.append((organisation, None, organisation["_classdoc"][1]))
+    processes = sorted({e["id"].split("/")[0] for e in entities})
 
     # relationships
     by_class = {}
@@ -330,12 +357,14 @@ def build(orgmodel_dir, repo_root=None, now=None, root_name="Organisation"):
             n = counts[(model["id"], r["source_class"], r["target_class"])] = \
                 counts.get((model["id"], r["source_class"], r["target_class"]), 0) + 1
             rid = f"{model['id']}:{r['source_class']}->{r['target_class']}:{n}"
-            srcs = by_class.get((pkey, r["source_class"])) or [None]
-            tgts = by_class.get((pkey, r["target_class"])) or [None]
-            pairs = [(a, b) for a in srcs for b in tgts if a or b]
+            pairs = []
+            for key in ([pkey] if pkey else processes):  # the organization's relationships hold in every process
+                srcs = by_class.get((key, r["source_class"])) or [None]
+                tgts = by_class.get((key, r["target_class"])) or [None]
+                pairs += [(a, b) for a in srcs for b in tgts if a or b]
             if not pairs:
                 continue
-            if len(pairs) > 1:
+            if len(pairs) > 1 and pkey:
                 warnings.append(f"{rid}: several entities share a class, so it is repeated {len(pairs)} times")
             for i, (a, b) in enumerate(pairs, 1):
                 both = a is not None and b is not None
@@ -371,6 +400,7 @@ def build(orgmodel_dir, repo_root=None, now=None, root_name="Organisation"):
            "entities": sorted(entities, key=lambda e: e["id"]),
            "relationships": sorted(relationships, key=lambda r: r["id"]),
            "placeholders": sorted(placeholders, key=lambda p: p["id"]),
+           "class_homes": [{k: v for k, v in h.items() if k != "_level"} for _, h in sorted(class_homes.items())],
            "warnings": list(dict.fromkeys(warnings))}
     return doc, doc["warnings"]
 

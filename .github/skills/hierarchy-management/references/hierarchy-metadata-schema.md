@@ -5,7 +5,7 @@
 2. [Top-Level Fields](#top-level-fields)
 3. [Node Object](#node-object)
 4. [Box Boundaries](#box-boundaries)
-5. [Domain Classes and Ownership](#domain-classes-and-ownership)
+5. [Domain Classes and Ownership](#domain-classes-and-ownership) (including exposed classes, 1.5)
 6. [Hierarchy Statistics](#hierarchy-statistics)
 7. [Example Document](#example-document)
 8. [Update Rules](#update-rules)
@@ -17,7 +17,7 @@
 
 `hierarchy-metadata.json` tracks the full process decomposition tree rooted at a given process folder. One file lives at the root level; sub-folders may have their own scoped copies.
 
-The current version is **1.4**. It adds a decomposition **disposition** for every control, ownership of business classes, and carry-down exclusions (PRJ-11, SKILL-REQ-001). Version 1.3 added box boundaries, entity-to-class links and a documented root convention for readers that draw the model tree, such as the Org Model Map. Every 1.3 and 1.4 addition is optional, so a 1.2 or 1.3 file is still a valid 1.4 file (see [Version History and Compatibility](#version-history-and-compatibility)). `scripts/metadata_schema.py` checks a root file against these rules.
+The current version is **1.5**. It records the classes each model exposes from its sub-domains, following the [entity placement](entity-placement.md) rule, and drops 1.4's carry-down exclusions. Version 1.4 added a decomposition **disposition** for every control, ownership of business classes, and carry-down exclusions (PRJ-11, SKILL-REQ-001). Version 1.3 added box boundaries, entity-to-class links and a documented root convention for readers that draw the model tree, such as the Org Model Map. Every 1.3, 1.4 and 1.5 addition is optional, so a 1.2 or 1.3 file is still a valid 1.5 file (see [Version History and Compatibility](#version-history-and-compatibility)). `scripts/metadata_schema.py` checks a root file against these rules.
 
 ### Models and the root (1.3)
 
@@ -145,7 +145,7 @@ Each key in `nodes` is the participant's identifier (PascalCase slug). Each valu
 
 **`disposition_rationale`** (1.4): a non-empty string, required when `disposition` is not `decomposed`. Not allowed without a `disposition`.
 
-**`carry_down_exclusions`** (1.4, optional, decomposed nodes only): business classes this control owns that are deliberately left out of its child `domain-model.md`, each with a reason. Every other class it owns must appear in the child (hierarchy-validation HE-3). Example: `[{"class": "Payment", "reason": "Handled by the external payment gateway"}]`.
+**`carry_down_exclusions`** (1.4 only; not allowed in a 1.5 file, where the [entity placement](entity-placement.md) rule replaces it; optional, decomposed nodes only): business classes this control owns that are deliberately left out of its child `domain-model.md`, each with a reason. Every other class it owns must appear in the child (hierarchy-validation HE-3). Example: `[{"class": "Payment", "reason": "Handled by the external payment gateway"}]`.
 
 ---
 
@@ -186,8 +186,7 @@ Rules:
     "01/domain-model.md": [
       {
         "name": "string — class name in the domain class diagram",
-        "owner": "string | null — id of the control or entity participant of the same model whose scope holds the class; null when not recorded",
-        "master_data": "true, optional — organization master data: Owner 'Organization' in the process root's entities table; owner is then null"
+        "owner": "string | null — id of the control or entity participant of the same model whose scope holds the class; null when not recorded"
       }
     ]
   }
@@ -197,9 +196,26 @@ Rules:
 Rules:
 - The `Owner` column of the domain-model.md entities table is the source; the metadata is generated from it (PRJ-11 decision 3).
 - `owner` must be a node of type `control` or `entity` whose `source_diagram` is the `collaboration.md` beside that `domain-model.md`.
-- `master_data: true` appears only under `domain-model.md` (the process root), with `owner` null: the organization owns the class ([entity placement](entity-placement.md)).
-- Class names are unique within one model. The same name in two models is the same class carried down, or a reference to it.
+- Organization master data is not listed: it is defined in the organization's domain model, `OrgDocument/orgModel/domain-model.md`, outside every process ([entity placement](entity-placement.md)). Readers may still meet `master_data: true` (process root only, `owner` null) in files written before that; it is accepted and means the same.
+- Class names are unique within one model. The same name in two models is the same class: defined in one of them (its home) and referenced by name in the others.
 - Only business classes are listed: actors, boundaries and controls belong to the participant summary, not the domain class diagram.
+
+### Exposed Classes (1.5)
+
+`domain_exposed` (optional) lists, per `domain-model.md`, the classes it shows from its sub-domains, read from its `Exposed from Sub-Domains` table:
+
+```json
+{
+  "domain_exposed": {
+    "domain-model.md": [
+      {"name": "Order", "home": "01 — folder of the model that defines the class, from the Home link; null when the cell has no link",
+       "reason": "Relates to Catalog — the Exposed because cell"}
+    ]
+  }
+}
+```
+
+`hierarchy-validation` HE-4 checks that each one is justified and that its home is right.
 
 ---
 
@@ -553,9 +569,9 @@ When a decomposition is performed, update `hierarchy-metadata.json` as follows:
 3. **Statistics**: recompute all `hierarchy_statistics` fields from the updated `nodes` map, including `scale_management` aggregates
 4. **`complexity_metrics`**: calculate for all new control-type nodes; set `null` for actor/boundary/entity leaf nodes
 5. **Box boundaries (1.3)**: set `box_boundary` on every new child node from the `box ... end` blocks of the new diagram, and add that diagram's entry to `box_boundaries`. Set `domain_class` on a new entity node only when its domain-model class name differs from its id
-6. **Dispositions and ownership (1.4)**: set the parent's `disposition` to `"decomposed"` (dropping any rationale it no longer needs), record each sibling control's disposition when the user chooses one, add the child model's classes to `domain_classes` from its Owner column, and record any `carry_down_exclusions` on the parent
+6. **Dispositions and ownership (1.4)**: set the parent's `disposition` to `"decomposed"` (dropping any rationale it no longer needs), record each sibling control's disposition when the user chooses one, add the child model's classes to `domain_classes` from its Owner column, and record the parent's `Exposed from Sub-Domains` table in `domain_exposed` (1.5)
 7. **`last_updated`**: set to current ISO8601 timestamp
-8. **`schema_version`**: set to `"1.4"` when any 1.4 field is written, otherwise `"1.3"` when any 1.3 field is written
+8. **`schema_version`**: set to `"1.5"` when any 1.4 or 1.5 field is written, otherwise `"1.3"` when any 1.3 field is written
 
 When a rollback is performed:
 1. Remove all child node entries that were added by the decomposition
@@ -573,10 +589,11 @@ When a rollback is performed:
 | 1.2 | `complexity_thresholds`, `complexity_metrics`, `scale_management`, `performance_baseline` |
 | 1.3 | Node `box_boundary` and `domain_class`; top-level `box_boundaries`; `hierarchy_statistics.box_boundary_count`; documented root convention ([Models and the root](#models-and-the-root-13)). Added for PRJ-08 (Org Model Map) |
 | 1.4 | Node `disposition`, `disposition_rationale` and `carry_down_exclusions`; top-level `domain_classes` (class ownership); `hierarchy_statistics.disposition_counts`. `domain_class` stays a single class name. Added for PRJ-11 (SKILL-REQ-001) |
+| 1.5 | Top-level `domain_exposed`. Node `carry_down_exclusions` removed: the [entity placement](entity-placement.md) rule replaces carry-down |
 
 **Compatibility rules:**
-- Every 1.3 and 1.4 addition is optional. A file that is valid at 1.2 or 1.3 is valid at 1.4 without changes, whatever its `schema_version` says.
-- Readers must accept `"1.2"`, `"1.3"` and `"1.4"`, and must treat a missing field as "not recorded", not as empty. For example, a missing `box_boundary` does not mean "outside every box", and a missing `disposition` on an `available` control means no decision is recorded, not `planned`.
-- Writers that set any 1.4 field set `schema_version` to `"1.4"`. A writer that does not know a version's fields must keep them when it rewrites a file, never drop them.
+- Every 1.3, 1.4 and 1.5 addition is optional. A file that is valid at 1.2 or 1.3 is valid at 1.5 without changes, whatever its `schema_version` says. A 1.4 file with `carry_down_exclusions` stays valid as 1.4; refreshing it writes 1.5 without them.
+- Readers must accept `"1.2"`, `"1.3"`, `"1.4"` and `"1.5"`, and must treat a missing field as "not recorded", not as empty. For example, a missing `box_boundary` does not mean "outside every box", and a missing `disposition` on an `available` control means no decision is recorded, not `planned`.
+- Writers that set any 1.4 or 1.5 field set `schema_version` to `"1.5"`. A writer that does not know a version's fields must keep them when it rewrites a file, never drop them.
 - `scripts/metadata_schema.py` (`validate(doc)`) applies these rules to a root file; `scripts/test_metadata_schema.py` checks the example above and 1.2 and 1.3 documents.
 - Scoped copies in sub-folders (with `process_name`, `parent_process` and `decomposed_from`, and no `nodes`) are outside these rules and the validator.

@@ -19,7 +19,8 @@ REPO_ROOT = Path(__file__).resolve().parents[4]
 #   01/01     Pricing (control, decomposed → 01/01), Payments (control), OrderRecord (entity)
 #   01/01/01  Calc (control), RuleSet (entity)
 # Homes: Catalog 01; Order, OrderRecord 01/01; Price, RuleSet 01/01/01.
-# Order relates to Catalog and Price to Order, so each is exposed one level above its home. RuleSet is internal.
+# Price relates to Order, so it is exposed one level above its home. RuleSet is internal. Catalog, a class of the
+# process root, is shared with every sub-model: Order --> Catalog is stated in Order's home and exposes nothing.
 ROOT_DOMAIN = """# Domain Model
 
 ```mermaid
@@ -28,8 +29,6 @@ classDiagram
     class Catalog:::entity {
         +Name: String
     }
-    class Order:::entity
-    Order "*" --> "1..*" Catalog : reserves
 ```
 
 ## Entities
@@ -37,12 +36,6 @@ classDiagram
 | Class | What it is | Owner |
 |---|---|---|
 | Catalog | Products for sale | Catalog |
-
-## Exposed from Sub-Domains
-
-| Class | Home | Exposed because |
-|---|---|---|
-| Order | [01 - Order Handling](01/domain-model.md) | Relates to Catalog |
 """
 
 CHILD_DOMAIN = """# Domain Model
@@ -54,7 +47,9 @@ classDiagram
     }
     class OrderRecord:::entity
     class Price:::entity
+    class Catalog:::entity
     Price --> Order : is charged for
+    Order "*" --> "1..*" Catalog : reserves
 ```
 
 ## Entities
@@ -88,6 +83,22 @@ classDiagram
 |---|---|
 | RuleSet | RuleSet |
 | Price | Calc |
+"""
+
+ORG_DOMAIN = """# Organization — Domain Model
+
+```mermaid
+classDiagram
+    class Catalog:::entity {
+        +Name: String
+    }
+```
+
+## Entities
+
+| Class | What it is | Owner |
+|---|---|---|
+| Catalog | Products for sale | Organization |
 """
 
 PAYMENTS = "    %% Disposition: Payments → leaf-by-decision — The bank charges the card\n"
@@ -212,10 +223,20 @@ class CoverageTest(unittest.TestCase):
         proc.mkdir()
         self.write(proc, "main.md", "# 02 - Pointer\n")
         self.write(proc, "collaboration.md", "# Collaboration\n\nSee process 01.\n")
-        self.write(proc, "domain-model.md", "## Entities\n\n| Class | Owner |\n|---|---|\n| Order | |\n")
+        self.write(proc, "domain-model.md", "## Entities\n\n| Class | Owner |\n|---|---|\n| Invoice | |\n")
         findings = check(proc)
         self.assertEqual(rules(findings), [("HE-2", "INFO")])
         self.assertEqual(summary(findings)["HE-2"]["status"], "PASS")
+
+    def test_class_defined_in_two_processes_is_an_error(self):
+        proc = Path(self.tmp.name) / "02"
+        proc.mkdir()
+        self.write(proc, "main.md", "# 02 - Billing\n")
+        self.write(proc, "collaboration.md", "# Collaboration\n\nSee process 01.\n")
+        self.write(proc, "domain-model.md", "## Entities\n\n| Class | Owner |\n|---|---|\n| Order | |\n")
+        found = [f for f in check(self.proc) if f["rule"] == "HE-3"]
+        self.assertEqual([(f["severity"], f["location"]) for f in found], [("ERROR", "01/domain-model.md: Order")])
+        self.assertIn("also defined in process 02", found[0]["message"])
 
     def only(self, rule, severity, location):
         """The single finding, with this rule, severity and location."""
@@ -249,15 +270,14 @@ class CoverageTest(unittest.TestCase):
         self.assertEqual(self.only("HE-3", "WARNING", "domain-model.md: Catalog")["model"], "01")
 
     def test_reference_with_attributes_is_a_second_definition(self):
-        self.edit(self.proc, ROOT_DOMAIN, ("class Order:::entity\n", "class Order:::entity {\n        +Number: String\n    }\n"))
-        self.assertIn("drawn with attributes", self.only("HE-3", "ERROR", "domain-model.md: Order")["message"])
+        self.edit(self.child, CHILD_DOMAIN, ("    class Catalog:::entity\n", "    class Catalog:::entity {\n        +Name: String\n    }\n"))
+        self.assertIn("drawn with attributes", self.only("HE-3", "ERROR", "01/domain-model.md: Catalog")["message"])
 
     def test_undefined_class_is_reported_once_per_model_without_side_effects(self):
         self.edit(self.child, CHILD_DOMAIN, ("| Order | OrderRecord |\n", ""))
-        self.edit(self.proc, ROOT_DOMAIN, ("| Order | [01 - Order Handling](01/domain-model.md) | Relates to Catalog |\n", ""))
         findings = check(self.proc)
         self.assertEqual([(f["rule"], f["severity"], f["location"]) for f in findings],
-                         [("HE-3", "WARNING", "domain-model.md: Order"), ("HE-3", "WARNING", "01/domain-model.md: Order")])
+                         [("HE-3", "WARNING", "01/domain-model.md: Order")])
 
     def test_class_owned_by_a_planned_control_is_pending(self):
         self.set_child("    %% Disposition: Payments → planned — Card payments next release\n")
@@ -288,9 +308,14 @@ class CoverageTest(unittest.TestCase):
         self.assertEqual(check(self.proc), [])
 
     # HE-5
-    def test_crossing_relationship_must_be_stated_where_it_crosses(self):
+    def test_relationship_to_a_root_class_is_stated_where_it_is_used(self):
+        # Catalog is a class of the process root, shared with every sub-model: Price --> Catalog belongs in Price's home
         self.edit(self.grandchild, GRANDCHILD_DOMAIN, ("    RuleSet --> Price : sets\n", "    RuleSet --> Price : sets\n    class Catalog:::entity\n    Price --> Catalog : applies to\n"))
-        self.assertEqual(self.only("HE-5", "ERROR", "domain-model.md: Price → Catalog")["model"], "")
+        self.assertEqual(check(self.proc), [])
+
+    def test_crossing_relationship_must_be_stated_where_it_crosses(self):
+        self.edit(self.grandchild, GRANDCHILD_DOMAIN, ("    RuleSet --> Price : sets\n", "    RuleSet --> Price : sets\n    class OrderRecord:::entity\n    Price --> OrderRecord : stored in\n"))
+        self.assertEqual(self.only("HE-5", "ERROR", "01/domain-model.md: Price → OrderRecord")["model"], "01")
 
     def test_relationship_arrows_are_all_read(self):
         for arrow in ("-->", "..>", "--|>", "<|--", "*--", "o--", "--", '"1" *-- "0..1"', "--*"):
@@ -300,12 +325,10 @@ class CoverageTest(unittest.TestCase):
 
     # organization master data
     def make_catalog_master_data(self):
-        self.edit(self.proc, ROOT_DOMAIN, ("| Catalog | Products for sale | Catalog |", "| Catalog | Products for sale | Organization |"),
-                  ("    class Order:::entity\n    Order \"*\" --> \"1..*\" Catalog : reserves\n", ""),
-                  (ROOT_DOMAIN[ROOT_DOMAIN.index("\n## Exposed"):], "\n"))
-        self.edit(self.child, CHILD_DOMAIN, ("    Price --> Order : is charged for\n",
-                                             "    Price --> Order : is charged for\n    class Catalog:::entity\n"
-                                             "    Order \"*\" --> \"1..*\" Catalog : reserves\n"))
+        """Catalog moves to the organization's domain model; the process draws it by name only."""
+        (Path(self.tmp.name) / "domain-model.md").write_text(ORG_DOMAIN, encoding="utf-8")
+        self.edit(self.proc, ROOT_DOMAIN, ("    class Catalog:::entity {\n        +Name: String\n    }\n", "    class Catalog:::entity\n"),
+                  ("| Catalog | Products for sale | Catalog |\n", ""))
 
     def test_master_data_is_owned_by_the_organization_and_referenced_where_used(self):
         self.make_catalog_master_data()
@@ -313,22 +336,32 @@ class CoverageTest(unittest.TestCase):
         out = io.StringIO()
         with redirect_stdout(out):
             main(["--homes", str(self.proc)])
-        self.assertIn("  root (1): Catalog^\n", out.getvalue())
+        self.assertIn("  organization (1): Catalog^\n", out.getvalue())
+
+    def test_master_data_defined_in_a_process_is_an_error(self):
+        (Path(self.tmp.name) / "domain-model.md").write_text(ORG_DOMAIN, encoding="utf-8")
+        found = [f for f in check(self.proc) if f["rule"] == "HE-3"]
+        self.assertEqual([(f["severity"], f["location"]) for f in found], [("ERROR", "domain-model.md: Catalog")])
+        self.assertIn("organization master data", found[0]["message"])
 
     def test_master_data_relationship_is_stated_in_the_other_class_home(self):
-        # Catalog becomes master data, but Order → Catalog stays at the root with Order exposed there
-        self.edit(self.proc, ROOT_DOMAIN, ("| Catalog | Products for sale | Catalog |", "| Catalog | Products for sale | Organization |"))
+        # Order --> Catalog moved up to the root, with Order drawn there: Order's home 01 must state it
+        self.make_catalog_master_data()
+        self.edit(self.child, CHILD_DOMAIN, ('    Order "*" --> "1..*" Catalog : reserves\n', ""))
+        self.edit(self.proc, ROOT_DOMAIN.replace("    class Catalog:::entity {\n        +Name: String\n    }\n", "    class Catalog:::entity\n")
+                  .replace("| Catalog | Products for sale | Catalog |\n", ""),
+                  ("    class Catalog:::entity\n", '    class Catalog:::entity\n    class Order:::entity\n    Order "*" --> "1..*" Catalog : reserves\n'))
         findings = check(self.proc)
         self.assertEqual(rules(findings), [("HE-4", "ERROR"), ("HE-5", "ERROR")])
         self.assertIn("internal to 01", findings[0]["message"])  # master data does not justify showing Order at the root
         self.assertEqual((findings[1]["location"], findings[1]["model"]), ("01/domain-model.md: Order → Catalog", "01"))
-        self.assertIn("Catalog is master data", findings[1]["message"])
+        self.assertIn("Catalog is organization master data", findings[1]["message"])
 
-    def test_master_data_outside_the_root_is_not_owned(self):
+    def test_organization_owner_in_a_process_is_not_recorded(self):
         self.edit(self.child, CHILD_DOMAIN, ("| Order | OrderRecord |", "| Order | Organization |"))
         found = [f for f in check(self.proc) if f["rule"] == "HE-2"]
         self.assertEqual([(f["severity"], f["location"]) for f in found], [("WARNING", "01/domain-model.md: Order")])
-        self.assertIn("only in the process root", found[0]["message"])
+        self.assertIn("not in a process", found[0]["message"])
 
     def test_homes_lists_each_class_once(self):
         out = io.StringIO()
@@ -349,18 +382,16 @@ class CoverageTest(unittest.TestCase):
 
 
 class RealOrgModelTest(unittest.TestCase):
-    def test_orgmodel_baseline(self):
-        """PRJ-11 baseline on this branch: 46 controls without a disposition, every entity resolves,
-        and no ownership is recorded yet. Skipped once the remediation (T13) records dispositions."""
+    def test_repository_orgmodel_has_no_errors(self):
+        """When the skills sit in a repository with an orgModel, every process in it passes HC and HE in strict mode.
+        Skipped in a repository without one."""
         org = REPO_ROOT / "OrgDocument" / "orgModel"
-        if not (org / "01" / "collaboration.md").exists():
-            self.skipTest("orgModel not present")
-        findings = [f for p in ("01", "02", "03") for f in check(org / p)]
-        hc1 = sum(f["rule"] == "HC-1" for f in findings)
-        if hc1 != 46:
-            self.skipTest("orgModel dispositions have been recorded since the baseline")
-        self.assertEqual(sum(f["rule"] == "HE-1" for f in findings), 0)
-        self.assertEqual(sum(f["rule"] == "HE-3" and f["severity"] == "ERROR" for f in findings), 0)
+        processes = sorted(p for p in org.glob("[0-9][0-9]") if (p / "collaboration.md").is_file())
+        if not processes:
+            self.skipTest("no orgModel in this repository")
+        for proc in processes:
+            with self.subTest(process=proc.name):
+                self.assertEqual([(f["rule"], f["location"]) for f in check(proc) if f["severity"] == "ERROR"], [])
 
 
 if __name__ == "__main__":

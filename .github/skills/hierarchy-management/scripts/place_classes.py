@@ -1,0 +1,383 @@
+"""Place the business classes of one orgModel process by the entity placement rule.
+
+Preview (writes nothing):
+    python3 place_classes.py PROCESS_FOLDER [--home Class=folder ...] [--master Class,...] [--diff]
+
+Apply:
+    python3 place_classes.py --apply PROCESS_FOLDER [--home Class=folder ...] [--master Class,...]
+
+Every business class gets one home (references/entity-placement.md):
+- its definition (class block with attributes and methods, and its entities-table row) is kept in the home
+  only, with the attributes of every other copy merged in; other models draw it by name only;
+- each relationship is stated once: in the home of both classes; in the home of the class that uses a shared
+  class (organization master data, or a class the process root defines, which every sub-model may use); or in
+  the lowest model containing both homes; a model it leaves gets a line under Relationships to Other Models;
+- a model showing a class whose home is below it lists it under Exposed from Sub-Domains, or drops it
+  when no relationship crosses that sub-domain's boundary.
+
+Homes come from hierarchy-validation's placement. A suggested home (a class defined more than once, or one
+whose owner is decomposed) must be confirmed with --home, or with --accept-suggested. --master marks classes
+as organization master data: they move to the organization's domain-model.md in the orgModel folder (created
+when missing), with `Organization` as owner, and every process draws them by name. Actors and
+other classes outside the rule are left as they are. Running it again on a placed process changes nothing.
+"""
+import argparse
+import difflib
+import os
+import re
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "hierarchy-validation" / "scripts"))
+from build_metadata import MASTER_OWNER, ORGANIZATION_DOMAIN_MODEL, markdown_tables  # noqa: E402
+from check_decomposition_coverage import analyse, inside  # noqa: E402
+
+FENCE = re.compile(r"(```mermaid\n\s*classDiagram\s*\n)(.*?)(```)", re.S)
+CLASS = re.compile(r"^\s*class\s+(\w+)(?:\s*:::\s*(\w+))?\s*(\{)?\s*(\})?\s*$")
+REL = re.compile(r'^\s*(\w+)\s*(?:"[^"]*")?\s*(?:<\|--|<\|\.\.|\*--|o--|<--|<\.\.|--|\.\.)'
+                 r'(?:\|>|>|\*|o(?=[\s"]))?\s*(?:"[^"]*")?\s*(\w+)\s*(?::\s*(.*))?$')
+TABLE_HEADING = re.compile(r"entit|business class", re.I)
+NOTE = re.compile(r"^- .* \(stated in \[[^\]]*\]\([^)]*\)\)\.\n", re.M)
+ORG = "@organization"  # the organization's domain model, in the orgModel folder above the process
+ORG_SKELETON = """# Organization — Domain Model
+
+Organization master data: the classes that set up the organization's fundamental concepts. The Organization owns them,
+and every process references them by name, at any level.
+
+## Domain Class Diagram
+
+```mermaid
+classDiagram
+
+    classDef entity fill:#f3e5f5
+    classDef enum fill:#fff3e0
+    classDef ai fill:#e8f5e8
+```
+
+## Entities
+
+| Class | What it is | Where it lives | Owner |
+|---|---|---|---|
+"""
+
+
+def doc_path(proc, rel):
+    if rel == ORG:
+        return proc.parent / ORGANIZATION_DOMAIN_MODEL
+    return proc / rel / "domain-model.md" if rel else proc / "domain-model.md"
+
+
+def link(proc, frm, to):
+    return Path(os.path.relpath(doc_path(proc, to), doc_path(proc, frm).parent)).as_posix()
+
+
+def model_title(proc, rel):
+    if rel == ORG:
+        return "Organization"
+    main = (proc / rel / "main.md") if rel else proc / "main.md"
+    if main.is_file():
+        for line in main.read_text(encoding="utf-8").splitlines():
+            if line.startswith("# "):
+                return line[2:].split(" — ")[0].strip()
+    return rel or "process root"
+
+
+def short(rel):
+    return {"": "the process root", ORG: "the organization"}.get(rel, rel)
+
+
+def member_key(line):
+    return re.split(r"[:(\s]", line.lstrip("+-#~"), maxsplit=1)[0]
+
+
+class Model:
+    """One domain-model.md: its class diagram, entities table and notes."""
+
+    def __init__(self, text):
+        self.text = text
+        self.classes, self.order, self.rels, self.raw = {}, [], [], {}
+        m = FENCE.search(self.text)
+        self.has_diagram = bool(m)
+        self.block = m.group(2) if m else ""
+        cur = None
+        for line in self.block.splitlines():
+            if cur:
+                self.raw[cur].append(line)
+                if line.strip() == "}":
+                    cur = None
+                elif line.strip():
+                    self.classes[cur][1].append(line.strip())
+                continue
+            c = CLASS.match(line)
+            r = REL.match(line)
+            if c:
+                self.classes.setdefault(c.group(1), [c.group(2), []])
+                self.classes[c.group(1)][0] = self.classes[c.group(1)][0] or c.group(2)
+                if c.group(1) not in self.order:
+                    self.order.append(c.group(1))
+                    self.raw[c.group(1)] = [line]
+                cur = c.group(1) if c.group(3) and not c.group(4) and len(self.raw[c.group(1)]) == 1 else None
+            elif r:
+                self.rels.append({"a": r.group(1), "b": r.group(2), "label": (r.group(3) or "").strip(),
+                                  "line": line.rstrip()})
+
+
+
+def entities_table(text):
+    """(header, rows, span) of a domain-model.md's entities table, span being its (start, end) in the text."""
+    for heading, header, rows in markdown_tables(text):
+        if TABLE_HEADING.search(heading) and header and header[0].strip().lower() == "class":
+            m = re.search(r"## " + re.escape(heading.strip()) + r"\n\n(?:[^|\n].*\n\n)*((?:\|.*\n)+)", text)
+            if m:
+                return header, rows, m.span(1)
+    return None, [], None
+
+
+def plan(proc, homes_given=None, master_given=(), accept_suggested=False):
+    """New text of every domain-model.md of the process, and the problems that block an apply."""
+    findings, p = analyse(proc)
+    homes, master = dict(p.homes), set(p.master) | set(master_given)
+    problems = []
+    org_path = doc_path(proc, ORG)
+    for name, rel in (homes_given or {}).items():
+        if rel not in p.models:
+            problems.append(f"--home {name}={rel}: {rel!r} is not a model of this process")
+        homes[name] = rel
+    for name in master:
+        if name not in homes and name not in p.master and name not in p.master_rows:
+            problems.append(f"--master {name}: no model defines it")
+        homes[name] = ORG
+    for name in sorted(p.homes):
+        suggested = p.defined_in[name] != [p.homes[name]]
+        if suggested and name not in (homes_given or {}) and name not in master and not accept_suggested:
+            problems.append(f"{name}: suggested home {short(p.homes[name])} (defined in "
+                            f"{', '.join(short(r) for r in p.defined_in[name])}); confirm with --home {name}=<folder>")
+
+    models = {rel: Model(doc_path(proc, rel).read_text(encoding="utf-8")) for rel in p.models if doc_path(proc, rel).is_file()}
+    if org_path.is_file() or master:
+        models[ORG] = Model(org_path.read_text(encoding="utf-8") if org_path.is_file() else ORG_SKELETON)
+    # shared at every level: organization master data, and the classes the process root defines
+    spanning = master | {c for c, h in homes.items() if h == ""}
+
+    def meet(a, b):
+        if a == b:
+            return homes[a]
+        if {a, b} <= master:
+            return ORG
+        ends = [homes[c] for c in (a, b) if c not in spanning] or [""]
+        return max((m for m in models if m != ORG and all(inside(h, m) for h in ends)), key=len)
+
+    # the merged definition and the table row of each class
+    full, rows = {}, {}
+    for name, home in homes.items():
+        style, members = (models[home].classes.get(name) if home in models else None) or [None, []]
+        members = list(members)
+        for rel, mod in models.items():
+            if rel != home and name in mod.classes:
+                s, extra = mod.classes[name]
+                style = style or s
+                have = {member_key(x) for x in members}
+                members += [x for x in extra if member_key(x) not in have]
+        full[name] = (style or "entity", members)
+    for rel in sorted(models, key=lambda r: (r != ORG, r != "", len(r))):
+        header, trows, _ = entities_table(models[rel].text)
+        for r in trows:
+            name = re.sub(r"[`*_]|\[|\]\([^)]*\)", "", r[0]).strip()
+            if name in homes and (name not in rows or rel == homes[name]):
+                rows[name] = dict(zip([h.strip().lower() for h in header], r))
+
+    # one statement per relationship
+    groups = {}
+    for rel, mod in models.items():
+        for r in mod.rels:
+            groups.setdefault((frozenset((r["a"], r["b"])), r["label"]), []).append(dict(r, model=rel))
+    stated = {rel: [] for rel in models}
+    for rs in groups.values():
+        if not all(c in homes for c in (rs[0]["a"], rs[0]["b"])):
+            for r in rs:
+                stated[r["model"]].append(r)
+            continue
+        target = meet(rs[0]["a"], rs[0]["b"])
+        best = max(rs, key=lambda r: (r["line"].count('"'), r["model"] == target, -rs.index(r)))
+        stated[target].append(best)
+
+    out, manual = {}, []
+    for rel, mod in models.items():
+        if not mod.has_diagram:
+            continue
+        drawn = list(mod.order) + sorted(c for c, h in homes.items() if h == rel and c not in mod.order)
+        for r in stated[rel]:
+            drawn += [n for n in (r["a"], r["b"]) if n not in drawn]
+        exposed, shown, decl = {}, set(), {}
+        for n in drawn:
+            home = homes.get(n)
+            if home not in (None, rel, ORG) and rel != ORG and inside(home, rel):
+                branch = next(m for m in p.models if m != rel and inside(m, rel) and inside(home, m)
+                              and "/" not in m[len(rel):].strip("/"))
+                others = {r["b"] if r["a"] == n else r["a"] for r in stated[rel] if n in (r["a"], r["b"])}
+                why = sorted(o for o in others if o in homes and o not in spanning and not inside(homes[o], branch))
+                if not why and (rel, n) in p.participants:
+                    manual.append(f"{short(rel)}: entity participant {n} has its home in {home}; move the participant "
+                                  f"to {home} in the collaboration diagrams, or show who else uses it here")
+                elif not why:
+                    continue
+                else:
+                    exposed[n] = why
+            shown.add(n)
+            if home is None and n in mod.classes:  # outside the rule: as written
+                decl[n] = mod.raw[n]
+                continue
+            style, members = full[n] if home == rel else ((mod.classes.get(n) or full.get(n) or [None])[0], [])
+            style = style or "entity"
+            if n in mod.classes and mod.classes[n][1] == members and (mod.classes[n][0] or "entity") == style:
+                decl[n] = mod.raw[n]  # unchanged: keep its formatting
+            elif members:
+                decl[n] = [f"    class {n}:::{style} {{"] + [f"        {x}" for x in members] + ["    }"]
+            else:
+                decl[n] = [f"    class {n}:::{style}"]
+        keep = {}
+        for r in stated[rel]:
+            if r["model"] == rel:
+                keep[r["line"]] = keep.get(r["line"], 0) + 1
+        lines, cur, emitted = [], False, set()
+        for line in mod.block.splitlines():
+            if cur:
+                cur = line.strip() != "}"
+                continue
+            c, r = CLASS.match(line), REL.match(line)
+            if c:
+                n = c.group(1)
+                cur = bool(c.group(3) and not c.group(4))
+                if n in shown and n not in emitted:
+                    lines += decl[n]
+                    emitted.add(n)
+            elif r:
+                if keep.get(line.rstrip(), 0) > 0:
+                    keep[line.rstrip()] -= 1
+                    lines.append(line)
+            else:
+                lines.append(line)
+        extra = [x for n in drawn if n in shown and n not in emitted for x in decl[n]]
+        extra += [r["line"] for r in stated[rel] if r["model"] != rel and r["a"] in shown and r["b"] in shown]
+        if extra:
+            at = next((i for i, x in enumerate(lines) if x.strip().startswith("classDef")), len(lines))
+            while at > 0 and not lines[at - 1].strip():
+                at -= 1
+            lines[at:at] = extra + ([""] if at < len(lines) and lines[at].strip() else [])
+        block = re.sub(r"\n{3,}", "\n\n", "\n".join(lines).strip("\n") + "\n")
+        text = FENCE.sub(lambda x: x.group(1) + block + x.group(3), mod.text, count=1)
+
+        # entities table: the classes homed here
+        header, _, span = entities_table(text)
+        if header is not None:
+            cols = [h.strip().lower() for h in header]
+            body = text[span[0]:span[1]].splitlines(True)
+            keep = body[:2] + [line for line in body[2:]
+                               if homes.get(re.sub(r"[`*_]|\[|\]\([^)]*\)", "", line.split("|")[1]).strip(), rel) == rel]
+            listed = {re.sub(r"[`*_]|\[|\]\([^)]*\)", "", line.split("|")[1]).strip() for line in keep[2:]}
+            here = {k.split(".")[-1] for k, node in p.nodes.items()
+                    if node.get("source_diagram") == (f"{rel}/collaboration.md" if rel else "collaboration.md")}
+            for n in sorted(c for c, h in homes.items() if h == rel and c not in listed):
+                src = rows.get(n, {})
+                cells = [n] + [src.get(c, "here" if c == "defined" else "") for c in cols[1:]]
+                owner = re.sub(r"[`*_]|\[|\]\([^)]*\)", "", src.get("owner", "")).strip()
+                if "owner" in cols and n not in master and owner not in here:
+                    manual.append(f"{short(rel)}: {n} moved here; its owner {owner or '(none)'} is not a participant "
+                                  "of this model, so set its Owner cell")
+                keep.append("| " + " | ".join(cells) + " |\n")
+            text = text[:span[0]] + "".join(keep) + text[span[1]:]
+            if "owner" in cols:
+                oc = cols.index("owner")
+                for n in master:
+                    if homes.get(n) == rel == ORG:
+                        text = re.sub(rf"^(\|\s*{re.escape(n)}\s*\|(?:[^|\n]*\|){{{oc - 1}}})\s*[^|\n]*?\s*\|",
+                                      rf"\1 {MASTER_OWNER} |", text, count=1, flags=re.M)
+
+        # tables of the replaced carry-down rule, and the exposed table, rebuilt
+        text = re.sub(r"## Carry-Down Exclusions\n(?:(?!## ).*\n)*", "", text)
+        text = re.sub(r"## Exposed from Sub-Domains\n(?:(?!## ).*\n)*", "", text)
+        if exposed:
+            table = ("## Exposed from Sub-Domains\n\nClasses defined in a sub-domain, shown here because a relationship "
+                     "crosses that sub-domain's boundary.\n\n| Class | Home | Exposed because |\n|---|---|---|\n" +
+                     "".join(f"| {n} | [{model_title(proc, homes[n])}]({link(proc, rel, homes[n])}) | "
+                             f"Relates to {' and '.join(why)} |\n" for n, why in sorted(exposed.items())) + "\n")
+            m = re.search(r"## (?:Entities|Business Classes)[^\n]*\n(?:(?!## ).*\n)*", text)
+            at = m.end() if m else next((text.index(h) for h in ("## Participant Summary", "## Relationships",
+                                                                 "## Business Rules") if h in text), len(text))
+            text = text[:at] + table + text[at:]
+
+        # relationships stated elsewhere
+        mine = {c for c, h in homes.items() if h == rel}
+        elsewhere = [(r, where) for where, rs in stated.items() if where != rel for r in rs
+                     if r["a"] in homes and r["b"] in homes and {r["a"], r["b"]} & mine and not {r["a"], r["b"]} & spanning]
+
+        def current(note):
+            """A 'stated in' note is kept, as worded, while it still names a relationship stated there."""
+            return any(r["a"] in note and r["b"] in note and f"]({link(proc, rel, where)})" in note for r, where in elsewhere)
+        text = NOTE.sub(lambda m: m.group(0) if current(m.group(0)) else "", text)
+        notes = []
+        sect = re.search(r"## Relationships to Other Models\n\n((?:- .*\n)*)", text)
+        existing = sect.group(1) if sect else ""
+        for r, where in sorted(elsewhere, key=lambda x: (x[1], x[0]["a"], x[0]["b"])):
+            if any(r["a"] in line and r["b"] in line for line in existing.splitlines() + notes):
+                continue
+            notes.append(f"- {r['a']} **{r['label'] or 'relates to'}** {r['b']} "
+                         f"(stated in [{short(where) if where else 'the process root'}]({link(proc, rel, where)})).")
+        if notes:
+            add = "".join(n + "\n" for n in notes)
+            if sect:
+                text = text[:sect.end()] + add + text[sect.end():]
+            else:
+                at = text.index("## Business Rules") if "## Business Rules" in text else len(text)
+                text = text[:at] + "## Relationships to Other Models\n\n" + add + "\n" + text[at:]
+        text = re.sub(r"\n{3,}", "\n\n", text)
+        if text != mod.text:
+            out[rel] = text
+    return out, problems, homes, master, manual
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    ap.add_argument("folder", help="orgModel process folder")
+    ap.add_argument("--apply", action="store_true", help="write the changes")
+    ap.add_argument("--home", action="append", default=[], metavar="CLASS=FOLDER",
+                    help="confirm or set a class's home ('' or root for the process root)")
+    ap.add_argument("--master", default="", help="comma-separated classes to make organization master data")
+    ap.add_argument("--accept-suggested", action="store_true", help="accept every suggested home")
+    ap.add_argument("--diff", action="store_true", help="print a unified diff of each change")
+    args = ap.parse_args(argv)
+    proc = Path(args.folder)
+    homes = {}
+    for item in args.home:
+        name, _, rel = item.partition("=")
+        homes[name.strip()] = "" if rel.strip() in ("", "root") else rel.strip().strip("/")
+    master = [c.strip() for c in args.master.split(",") if c.strip()]
+    out, problems, final, master, manual = plan(proc, homes, master, args.accept_suggested)
+    for rel in sorted({h for h in final.values()}, key=lambda r: (len(r), r)):
+        names = sorted(c for c, h in final.items() if h == rel)
+        print(f"  {short(rel)}: " + ", ".join(c + ("^" if c in master else "") for c in names))
+    for rel, text in sorted(out.items()):
+        path = doc_path(proc, rel)
+        print(f"CHANGE {path}")
+        if args.diff:
+            old = path.read_text(encoding="utf-8") if path.is_file() else ""  # a new organization domain model
+            sys.stdout.writelines(difflib.unified_diff(old.splitlines(True),
+                                                       text.splitlines(True), str(path), str(path)))
+    for problem in problems:
+        print(f"NEEDS  {problem}")
+    for item in manual:
+        print(f"MANUAL {item}")
+    if not out:
+        print("No change: every class is placed.")
+    if args.apply:
+        if problems:
+            print("Nothing written: confirm the homes above first.")
+            return 1
+        for rel, text in out.items():
+            doc_path(proc, rel).write_text(text, encoding="utf-8")
+        print(f"Wrote {len(out)} file(s). Refresh the metadata and run check_decomposition_coverage.py.")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
