@@ -2,10 +2,10 @@
 
 **Project**: 12 - Building Process Navigator
 **Last Updated**: 2026-12-24
-**Total Tasks**: 11
+**Total Tasks**: 26
 **Completed**: 11
 **In Progress**: 0
-**Not Started**: 0
+**Not Started**: 15
 **Blocked**: 0
 
 ## Task List
@@ -23,8 +23,23 @@
 | [T09](T09-tests-independent-of-orgmodel.md) | Skill tests no longer depend on this repository's orgModel | 0 | P2 | Complete | — |
 | [T10](T10-index-and-packaging.md) | Fix INDEX.md path and package without caches | 0 | P3 | Complete | — |
 | [T11](T11-phase-0-closeout.md) | Phase 0 close-out: checks, change summary, owner sign-off | 0 | P1 | Complete | T01, T02, T03, T04, T05, T06, T07, T08, T09, T10 |
+| [T12](T12-navigator-skill-scaffold.md) | Create the edps-process-navigator skill | 1 | P0 | Not Started | — |
+| [T13](T13-scene-data-builder.md) | Build scene data from every process | 1 | P0 | Not Started | T12 |
+| [T14](T14-roles-and-items.md) | Derive participant roles and the items passed | 1 | P0 | Not Started | T13 |
+| [T15](T15-scene-design.md) | Design the scene with the owner | 2 | P0 | Not Started | T12 |
+| [T16](T16-figure-and-icon-set.md) | Draw the SVG figure and icon set | 2 | P0 | Not Started | T15 |
+| [T17](T17-page-builder.md) | Assemble the single-page navigator | 3 | P0 | Not Started | T12, T13 |
+| [T18](T18-stage-rendering.md) | Render a scene on the stage | 3 | P0 | Not Started | T14, T16, T17 |
+| [T19](T19-step-through-playback.md) | Step through a scene | 3 | P0 | Not Started | T18 |
+| [T20](T20-animation.md) | Animate a scene | 3 | P1 | Not Started | T19 |
+| [T21](T21-level-navigation.md) | Move between levels and processes | 3 | P0 | Not Started | T18 |
+| [T22](T22-model-access.md) | Open a model's flow, domain model and sub-processes | 3 | P1 | Not Started | T21 |
+| [T23](T23-map-links.md) | Link the navigator and the org model map both ways | 3 | P1 | Not Started | T21 |
+| [T24](T24-tests-and-gate.md) | Test the navigator and complete its gate | 4 | P0 | Not Started | T19, T20, T21, T22, T23 |
+| [T25](T25-owner-walkthrough.md) | Walk through the navigator with the owner | 4 | P1 | Not Started | T24 |
+| [T26](T26-docs-and-closeout.md) | Document the navigator and close the project | 4 | P0 | Not Started | T25 |
 
-Phase 0 fixes the entity placement issues before any navigator feature is built. The owner signed off Phase 0 on 2026-12-24; navigator tasks are added next.
+Phase 0 fixed the entity placement issues before any navigator feature was built; the owner signed it off on 2026-12-24. Phases 1 to 4 build the navigator ([task breakdown](../artifacts/Analysis/task-breakdown.md)); estimates are still to come.
 
 ## Progress Against Schedule
 No schedule yet.

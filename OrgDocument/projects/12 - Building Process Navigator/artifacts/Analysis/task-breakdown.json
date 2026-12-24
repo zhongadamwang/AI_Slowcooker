@@ -1,0 +1,951 @@
+{
+  "project_id": "PRJ-12",
+  "generated_at": "2026-12-24T00:00:00Z",
+  "total_tasks": 15,
+  "note": "Navigator work, after Phase 0 (T01-T11, entity placement fixes, complete and signed off 2026-12-24).",
+  "task_categories": [
+    "development",
+    "design",
+    "testing",
+    "documentation",
+    "integration",
+    "deployment",
+    "research"
+  ],
+  "phases": [
+    {
+      "phase_id": "P1",
+      "phase_name": "Phase 1 - Scene Data",
+      "description": "Read every process into scenes: participants, messages, levels, roles and the items passed.",
+      "tasks": [
+        "T12",
+        "T13",
+        "T14"
+      ],
+      "dependencies": [],
+      "estimated_duration": "TBD"
+    },
+    {
+      "phase_id": "P2",
+      "phase_name": "Phase 2 - Look and Feel",
+      "description": "Settle the scene design with the owner and draw the figure and icon set.",
+      "tasks": [
+        "T15",
+        "T16"
+      ],
+      "dependencies": [],
+      "estimated_duration": "TBD"
+    },
+    {
+      "phase_id": "P3",
+      "phase_name": "Phase 3 - The Page",
+      "description": "Build the single-page navigator: stage, step-through, animation, levels, model access and map links.",
+      "tasks": [
+        "T17",
+        "T18",
+        "T19",
+        "T20",
+        "T21",
+        "T22",
+        "T23"
+      ],
+      "dependencies": [
+        "P1",
+        "P2"
+      ],
+      "estimated_duration": "TBD"
+    },
+    {
+      "phase_id": "P4",
+      "phase_name": "Phase 4 - Verify and Release",
+      "description": "Test, walk through with the owner, document and sign off.",
+      "tasks": [
+        "T24",
+        "T25",
+        "T26"
+      ],
+      "dependencies": [
+        "P3"
+      ],
+      "estimated_duration": "TBD"
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "T12",
+      "title": "Create the edps-process-navigator skill",
+      "description": "Set up the navigator as a skill beside edps-org-model-map, so it is built, tested and gated the same way: SKILL.md, gate.json, scripts/, assets/, references/, and its entry in the orchestrator's Skill Catalogue, INDEX.md and README.md.",
+      "category": "integration",
+      "phase": "Phase 1 - Scene Data",
+      "priority": "P0",
+      "estimated_effort": null,
+      "acceptance_criteria": [
+        {
+          "criterion": "`run_suite.py` passes with the new skill: structure and catalogue checks list it",
+          "testable": true,
+          "definition_of_done": "Suite report shows `structure: edps-process-navigator` ok"
+        },
+        {
+          "criterion": "`run_gate.py --lint` accepts its gate.json",
+          "testable": true,
+          "definition_of_done": "Lint output has no error for the skill"
+        }
+      ],
+      "dependencies": [],
+      "source_requirements": [
+        "R-016",
+        "R-011"
+      ],
+      "source_goals": [
+        "SC-004"
+      ],
+      "deliverables": [
+        "edps-process-navigator skill skeleton",
+        "Catalogue, INDEX and README entries"
+      ],
+      "risk_factors": [
+        {
+          "risk": "Skill ID or catalogue order clashes with existing entries",
+          "mitigation": "Take the next free ID and run the catalogue check"
+        }
+      ]
+    },
+    {
+      "task_id": "T13",
+      "title": "Build scene data from every process",
+      "description": "Read the orgModel into a versioned scene-data document: every process in hierarchy-index.json and every level below it, each model's participants (id, label, stereotype, box) and its messages in order with label, kind (request, reply, async) and the alt/opt/loop block they sit in, plus the decomposition links between levels and the organization's domain model. The existing participant parser is reused; messages need a reader that keeps labels and arrow kinds.",
+      "category": "development",
+      "phase": "Phase 1 - Scene Data",
+      "priority": "P0",
+      "estimated_effort": null,
+      "acceptance_criteria": [
+        {
+          "criterion": "For the current orgModel, the data has one scene per collaboration.md (14) and 268 messages in their written order",
+          "testable": true,
+          "definition_of_done": "Test against the repository's orgModel, skipped when it is absent"
+        },
+        {
+          "criterion": "A fixture with alt/else, opt and loop blocks yields messages tagged with their block and branch",
+          "testable": true,
+          "definition_of_done": "Fixture test passes"
+        },
+        {
+          "criterion": "Every decomposed control links to its sub-scene and back",
+          "testable": true,
+          "definition_of_done": "Test walks every link in both directions"
+        },
+        {
+          "criterion": "The validator rejects a document that breaks the format",
+          "testable": true,
+          "definition_of_done": "Validator tests pass"
+        }
+      ],
+      "dependencies": [
+        {
+          "depends_on": "T12",
+          "dependency_type": "prerequisite"
+        }
+      ],
+      "source_requirements": [
+        "R-001",
+        "R-011",
+        "R-012",
+        "R-019"
+      ],
+      "source_goals": [
+        "SC-001"
+      ],
+      "deliverables": [
+        "scripts/build_scene_data.py",
+        "scripts/scene_format.py",
+        "references/scene-data-format.md",
+        "tests"
+      ],
+      "risk_factors": [
+        {
+          "risk": "Mermaid features the models may adopt later (par, critical, notes) are not read",
+          "mitigation": "Warn on unknown lines; the format version records what is supported"
+        }
+      ]
+    },
+    {
+      "task_id": "T14",
+      "title": "Derive participant roles and the items passed",
+      "description": "Add to the scene data what the figures and items need. Roles: an actor that is the parent process calling down is marked as such, any other actor is a person. Items: a message from a control to an entity that starts Read is an input from that entity, one that starts Write, Update or Create is a deliverable into it, and a reply carries what the steps since its request wrote. Each item names its entity's class, through domain_class where set, so it can be drawn with that entity's icon.",
+      "category": "development",
+      "phase": "Phase 1 - Scene Data",
+      "priority": "P0",
+      "estimated_effort": null,
+      "acceptance_criteria": [
+        {
+          "criterion": "In model 01/03, the actor Domain Analysis is a parent process and Developer is a person",
+          "testable": true,
+          "definition_of_done": "Test on the repository's orgModel"
+        },
+        {
+          "criterion": "In model 01/03, 'Write the proposals' gives a deliverable item for New Concept Proposal",
+          "testable": true,
+          "definition_of_done": "Test on the repository's orgModel"
+        },
+        {
+          "criterion": "A fixture reply carries exactly the items written since its request",
+          "testable": true,
+          "definition_of_done": "Fixture test passes"
+        },
+        {
+          "criterion": "Every entity message in the current orgModel yields an item or a reported exception",
+          "testable": true,
+          "definition_of_done": "Test counts 114 entity messages, all accounted for"
+        }
+      ],
+      "dependencies": [
+        {
+          "depends_on": "T13",
+          "dependency_type": "prerequisite"
+        }
+      ],
+      "source_requirements": [
+        "R-006",
+        "R-007",
+        "R-015",
+        "R-018"
+      ],
+      "source_goals": [
+        "SC-002",
+        "SC-003"
+      ],
+      "deliverables": [
+        "Roles and items in the scene data",
+        "tests"
+      ],
+      "risk_factors": [
+        {
+          "risk": "A future diagram writes an entity through another verb",
+          "mitigation": "Reported as a warning; the verb list lives in one place"
+        }
+      ]
+    },
+    {
+      "task_id": "T15",
+      "title": "Design the scene with the owner",
+      "description": "Decide how a scene looks and plays before the page is built: the stage layout (participants placed by stereotype, boxes as rooms, entities as objects), the game-style look, the step caption, the playback controls, and how alt/else, opt and loop blocks are played. Produce a design note and a static mock of one real scene for the owner to approve.",
+      "category": "design",
+      "phase": "Phase 2 - Look and Feel",
+      "priority": "P0",
+      "estimated_effort": null,
+      "acceptance_criteria": [
+        {
+          "criterion": "The owner approves the design note and the mock",
+          "testable": true,
+          "definition_of_done": "Approval recorded in the task's Result"
+        },
+        {
+          "criterion": "The note states how each of alt/else, opt and loop is played",
+          "testable": true,
+          "definition_of_done": "Section present; goals.md open question closed"
+        }
+      ],
+      "dependencies": [
+        {
+          "depends_on": "T12",
+          "dependency_type": "prerequisite"
+        }
+      ],
+      "source_requirements": [
+        "R-002",
+        "R-003",
+        "R-008",
+        "R-016"
+      ],
+      "source_goals": [
+        "SC-006"
+      ],
+      "deliverables": [
+        "references/scene-design.md",
+        "Static mock of one scene"
+      ],
+      "risk_factors": [
+        {
+          "risk": "Game style hurts legibility for a presenting audience",
+          "mitigation": "Check the mock on a projector-sized window and in dark mode"
+        }
+      ]
+    },
+    {
+      "task_id": "T16",
+      "title": "Draw the SVG figure and icon set",
+      "description": "Draw the flat, game-style SVG set the design calls for: five participant figures (person, parent-process team, front desk or device, worker, object or document) and the item icons for inputs and deliverables, with a way to vary an entity's icon. Built into the page; no external files.",
+      "category": "design",
+      "phase": "Phase 2 - Look and Feel",
+      "priority": "P0",
+      "estimated_effort": null,
+      "acceptance_criteria": [
+        {
+          "criterion": "Every stereotype and role in the scene data has a figure",
+          "testable": true,
+          "definition_of_done": "Test maps each role to an SVG id"
+        },
+        {
+          "criterion": "The owner accepts the set on the approved mock",
+          "testable": true,
+          "definition_of_done": "Acceptance recorded in the task's Result"
+        }
+      ],
+      "dependencies": [
+        {
+          "depends_on": "T15",
+          "dependency_type": "prerequisite"
+        }
+      ],
+      "source_requirements": [
+        "R-004",
+        "R-005",
+        "R-006",
+        "R-007",
+        "R-015",
+        "R-021"
+      ],
+      "source_goals": [
+        "SC-003"
+      ],
+      "deliverables": [
+        "assets/figures.svg (symbols)",
+        "Icon usage notes in references/scene-design.md"
+      ],
+      "risk_factors": [
+        {
+          "risk": "Drawing quality limits the real-life feel",
+          "mitigation": "Keep the set small and consistent; refine after the walkthrough (T25)"
+        }
+      ]
+    },
+    {
+      "task_id": "T17",
+      "title": "Assemble the single-page navigator",
+      "description": "Build one self-contained HTML page from the scene data and the assets, like the map's build_map_page.py: data, script, styles and SVG inlined, opened from disk with no server. Default output beside the map, in OrgDocument/orgModel/.",
+      "category": "development",
+      "phase": "Phase 3 - The Page",
+      "priority": "P0",
+      "estimated_effort": null,
+      "acceptance_criteria": [
+        {
+          "criterion": "The built page opens from file:// and lists every process",
+          "testable": true,
+          "definition_of_done": "Page test (headless) finds every process name"
+        },
+        {
+          "criterion": "The page makes no network request",
+          "testable": true,
+          "definition_of_done": "Test scans the built HTML for external URLs"
+        }
+      ],
+      "dependencies": [
+        {
+          "depends_on": "T12",
+          "dependency_type": "prerequisite"
+        },
+        {
+          "depends_on": "T13",
+          "dependency_type": "prerequisite"
+        }
+      ],
+      "source_requirements": [
+        "R-016"
+      ],
+      "source_goals": [
+        "SC-004"
+      ],
+      "deliverables": [
+        "scripts/build_navigator_page.py",
+        "assets/navigator.html shell",
+        "OrgDocument/orgModel/process-navigator.html"
+      ],
+      "risk_factors": [
+        {
+          "risk": "Page size grows with the orgModel",
+          "mitigation": "Measure the built size; data is shared across scenes"
+        }
+      ]
+    },
+    {
+      "task_id": "T18",
+      "title": "Render a scene on the stage",
+      "description": "Draw a scene as the design specifies: each participant with its figure and label, boxes as rooms, entities as objects, laid out by the design's rules.",
+      "category": "development",
+      "phase": "Phase 3 - The Page",
+      "priority": "P0",
+      "estimated_effort": null,
+      "acceptance_criteria": [
+        {
+          "criterion": "Every scene of the current orgModel renders with each participant's figure",
+          "testable": true,
+          "definition_of_done": "Page test opens every scene"
+        },
+        {
+          "criterion": "No two figures overlap in any scene",
+          "testable": true,
+          "definition_of_done": "Page test checks bounding boxes"
+        }
+      ],
+      "dependencies": [
+        {
+          "depends_on": "T14",
+          "dependency_type": "prerequisite"
+        },
+        {
+          "depends_on": "T16",
+          "dependency_type": "prerequisite"
+        },
+        {
+          "depends_on": "T17",
+          "dependency_type": "prerequisite"
+        }
+      ],
+      "source_requirements": [
+        "R-001",
+        "R-004",
+        "R-005",
+        "R-015"
+      ],
+      "source_goals": [
+        "SC-003"
+      ],
+      "deliverables": [
+        "assets/navigator-stage.js",
+        "styles"
+      ],
+      "risk_factors": [
+        {
+          "risk": "Wide scenes (15 participants) crowd the stage",
+          "mitigation": "Design rule for two rows; tested on the widest scene"
+        }
+      ]
+    },
+    {
+      "task_id": "T19",
+      "title": "Step through a scene",
+      "description": "Play a scene one message per step with next and back: the sender and receiver are highlighted, the caption shows the message, and an input or deliverable moves between them with its icon. Blocks are played as the design decided.",
+      "category": "development",
+      "phase": "Phase 3 - The Page",
+      "priority": "P0",
+      "estimated_effort": null,
+      "acceptance_criteria": [
+        {
+          "criterion": "Stepping forward through a scene and back again returns to its first state",
+          "testable": true,
+          "definition_of_done": "Page test on every scene"
+        },
+        {
+          "criterion": "At each read or write step the item shown is the one in the scene data",
+          "testable": true,
+          "definition_of_done": "Page test compares items step by step"
+        },
+        {
+          "criterion": "Every message of every scene can be reached",
+          "testable": true,
+          "definition_of_done": "Page test counts 268 steps in the current orgModel"
+        }
+      ],
+      "dependencies": [
+        {
+          "depends_on": "T18",
+          "dependency_type": "prerequisite"
+        }
+      ],
+      "source_requirements": [
+        "R-006",
+        "R-007",
+        "R-010",
+        "R-019",
+        "R-020"
+      ],
+      "source_goals": [
+        "SC-002"
+      ],
+      "deliverables": [
+        "assets/navigator-playback.js"
+      ],
+      "risk_factors": [
+        {
+          "risk": "Replies carrying several items are hard to read",
+          "mitigation": "Group them in one bundle icon with a count, as the design decides"
+        }
+      ]
+    },
+    {
+      "task_id": "T20",
+      "title": "Animate a scene",
+      "description": "Add play and pause: the scene runs by itself, with items travelling between figures, at a chosen speed. Uses the same steps as step-through, so pausing leaves the user at a step they can step from.",
+      "category": "development",
+      "phase": "Phase 3 - The Page",
+      "priority": "P1",
+      "estimated_effort": null,
+      "acceptance_criteria": [
+        {
+          "criterion": "Play runs a scene to its end and pause stops at a step",
+          "testable": true,
+          "definition_of_done": "Page test"
+        },
+        {
+          "criterion": "With reduced motion set, items appear without travelling",
+          "testable": true,
+          "definition_of_done": "Page test with emulated reduced motion"
+        }
+      ],
+      "dependencies": [
+        {
+          "depends_on": "T19",
+          "dependency_type": "prerequisite"
+        }
+      ],
+      "source_requirements": [
+        "R-008",
+        "R-009"
+      ],
+      "source_goals": [
+        "SC-006"
+      ],
+      "deliverables": [
+        "Animation in assets/navigator-playback.js"
+      ],
+      "risk_factors": [
+        {
+          "risk": "Animation timing makes long scenes slow",
+          "mitigation": "Speed control; skip to next step"
+        }
+      ]
+    },
+    {
+      "task_id": "T21",
+      "title": "Move between levels and processes",
+      "description": "Let the user open any process, step into a decomposed control to play its sub-scene, and step back to the parent at the step they left; a breadcrumb shows where they are. The organization's domain model's classes appear as the shared items they are.",
+      "category": "development",
+      "phase": "Phase 3 - The Page",
+      "priority": "P0",
+      "estimated_effort": null,
+      "acceptance_criteria": [
+        {
+          "criterion": "From the process picker, every scene can be reached by stepping in",
+          "testable": true,
+          "definition_of_done": "Page test walks the whole tree"
+        },
+        {
+          "criterion": "Stepping back returns to the parent at the step that was left",
+          "testable": true,
+          "definition_of_done": "Page test"
+        }
+      ],
+      "dependencies": [
+        {
+          "depends_on": "T18",
+          "dependency_type": "prerequisite"
+        }
+      ],
+      "source_requirements": [
+        "R-011",
+        "R-012",
+        "R-019"
+      ],
+      "source_goals": [
+        "SC-001"
+      ],
+      "deliverables": [
+        "assets/navigator-levels.js"
+      ],
+      "risk_factors": [
+        {
+          "risk": "Deep trees lose the user",
+          "mitigation": "Breadcrumb and level indicator always visible"
+        }
+      ]
+    },
+    {
+      "task_id": "T22",
+      "title": "Open a model's flow, domain model and sub-processes",
+      "description": "From a scene, give access to the rest of its model: the flow (process.md), the domain model and the list of sub-processes, each linking to the scenes and documents it names.",
+      "category": "development",
+      "phase": "Phase 3 - The Page",
+      "priority": "P1",
+      "estimated_effort": null,
+      "acceptance_criteria": [
+        {
+          "criterion": "For every scene, its flow, domain model and sub-processes are reachable and link to each other",
+          "testable": true,
+          "definition_of_done": "Page test per scene"
+        },
+        {
+          "criterion": "A sub-process link plays that sub-process's scene",
+          "testable": true,
+          "definition_of_done": "Page test"
+        }
+      ],
+      "dependencies": [
+        {
+          "depends_on": "T21",
+          "dependency_type": "prerequisite"
+        }
+      ],
+      "source_requirements": [
+        "R-013"
+      ],
+      "source_goals": [
+        "SC-005"
+      ],
+      "deliverables": [
+        "Model panels in the page",
+        "Data for flows and domain models"
+      ],
+      "risk_factors": [
+        {
+          "risk": "Rendering Markdown in a self-contained page adds weight",
+          "mitigation": "Keep to the structured parts (flow steps, classes) rather than full documents"
+        }
+      ]
+    },
+    {
+      "task_id": "T23",
+      "title": "Link the navigator and the org model map both ways",
+      "description": "The map gains a link to a model's scene in the navigator, and opens on a model given in its address; the navigator links each scene to the same model on the map. The map stays the structural overview.",
+      "category": "integration",
+      "phase": "Phase 3 - The Page",
+      "priority": "P1",
+      "estimated_effort": null,
+      "acceptance_criteria": [
+        {
+          "criterion": "From the map, a model opens the navigator on that model's scene",
+          "testable": true,
+          "definition_of_done": "Page tests on both pages"
+        },
+        {
+          "criterion": "From the navigator, a scene opens the map on that model",
+          "testable": true,
+          "definition_of_done": "Page tests on both pages"
+        },
+        {
+          "criterion": "The map's existing tests still pass",
+          "testable": true,
+          "definition_of_done": "edps-org-model-map suite passes"
+        }
+      ],
+      "dependencies": [
+        {
+          "depends_on": "T21",
+          "dependency_type": "prerequisite"
+        }
+      ],
+      "source_requirements": [
+        "R-014",
+        "R-017"
+      ],
+      "source_goals": [
+        "SC-005"
+      ],
+      "deliverables": [
+        "Deep link and action in edps-org-model-map",
+        "Map link in the navigator"
+      ],
+      "risk_factors": [
+        {
+          "risk": "Changing the map breaks its users",
+          "mitigation": "Additive change only; map suite must pass"
+        }
+      ]
+    },
+    {
+      "task_id": "T24",
+      "title": "Test the navigator and complete its gate",
+      "description": "Bring the tests together: data, roles and items, page behaviour, and the gate, so the navigator is checked like the other skills and its tests run without this repository's orgModel.",
+      "category": "testing",
+      "phase": "Phase 4 - Verify and Release",
+      "priority": "P0",
+      "estimated_effort": null,
+      "acceptance_criteria": [
+        {
+          "criterion": "`run_suite.py` passes, including the navigator's tests",
+          "testable": true,
+          "definition_of_done": "Suite report"
+        },
+        {
+          "criterion": "The navigator's tests pass with OrgDocument/orgModel moved away",
+          "testable": true,
+          "definition_of_done": "Run recorded in the task's Result"
+        }
+      ],
+      "dependencies": [
+        {
+          "depends_on": "T19",
+          "dependency_type": "prerequisite"
+        },
+        {
+          "depends_on": "T20",
+          "dependency_type": "prerequisite"
+        },
+        {
+          "depends_on": "T21",
+          "dependency_type": "prerequisite"
+        },
+        {
+          "depends_on": "T22",
+          "dependency_type": "prerequisite"
+        },
+        {
+          "depends_on": "T23",
+          "dependency_type": "prerequisite"
+        }
+      ],
+      "source_requirements": [
+        "R-016",
+        "R-018",
+        "R-019",
+        "R-020"
+      ],
+      "source_goals": [
+        "SC-001",
+        "SC-002",
+        "SC-004"
+      ],
+      "deliverables": [
+        "Test suites",
+        "gate.json checks"
+      ],
+      "risk_factors": [
+        {
+          "risk": "Page tests depend on a browser not every machine has",
+          "mitigation": "Skip cleanly when it is missing; data tests always run"
+        }
+      ]
+    },
+    {
+      "task_id": "T25",
+      "title": "Walk through the navigator with the owner",
+      "description": "Present real processes to the owner as the stakeholder audience: does a scene give a real-life feel of the process running? Record the feedback and make the agreed refinements.",
+      "category": "testing",
+      "phase": "Phase 4 - Verify and Release",
+      "priority": "P1",
+      "estimated_effort": null,
+      "acceptance_criteria": [
+        {
+          "criterion": "The owner confirms the scenes give a real-life feel of the process",
+          "testable": true,
+          "definition_of_done": "Confirmation recorded in the task's Result"
+        },
+        {
+          "criterion": "Each piece of feedback is resolved or logged",
+          "testable": true,
+          "definition_of_done": "Feedback table in the task's Result"
+        }
+      ],
+      "dependencies": [
+        {
+          "depends_on": "T24",
+          "dependency_type": "prerequisite"
+        }
+      ],
+      "source_requirements": [
+        "R-002",
+        "R-003",
+        "R-008"
+      ],
+      "source_goals": [
+        "SC-006"
+      ],
+      "deliverables": [
+        "Walkthrough notes",
+        "Refinements"
+      ],
+      "risk_factors": [
+        {
+          "risk": "Feedback reopens the design",
+          "mitigation": "Keep refinements within the design; larger changes become new tasks"
+        }
+      ]
+    },
+    {
+      "task_id": "T26",
+      "title": "Document the navigator and close the project",
+      "description": "Finish the skill's documentation, tell the skills that change the orgModel to rebuild the navigator as they rebuild the map, and close the project with the owner's sign-off.",
+      "category": "documentation",
+      "phase": "Phase 4 - Verify and Release",
+      "priority": "P0",
+      "estimated_effort": null,
+      "acceptance_criteria": [
+        {
+          "criterion": "A reader can build and open the navigator from the SKILL.md alone",
+          "testable": true,
+          "definition_of_done": "Checked by following it in a clean checkout"
+        },
+        {
+          "criterion": "The owner signs off the project",
+          "testable": true,
+          "definition_of_done": "Sign-off recorded in the task's Result"
+        }
+      ],
+      "dependencies": [
+        {
+          "depends_on": "T25",
+          "dependency_type": "prerequisite"
+        }
+      ],
+      "source_requirements": [
+        "R-011",
+        "R-014",
+        "R-016"
+      ],
+      "source_goals": [
+        "SC-001",
+        "SC-004"
+      ],
+      "deliverables": [
+        "Skill documentation",
+        "Close-out records"
+      ],
+      "risk_factors": [
+        {
+          "risk": "Docs drift from the scripts",
+          "mitigation": "Commands in SKILL.md are run as part of the check"
+        }
+      ]
+    }
+  ],
+  "dependency_graph": {
+    "critical_path": [
+      "T12",
+      "T13",
+      "T14",
+      "T18",
+      "T19",
+      "T20",
+      "T24",
+      "T25",
+      "T26"
+    ],
+    "parallel_tracks": [
+      {
+        "track_name": "Scene data",
+        "tasks": [
+          "T13",
+          "T14"
+        ]
+      },
+      {
+        "track_name": "Look and feel",
+        "tasks": [
+          "T15",
+          "T16"
+        ]
+      },
+      {
+        "track_name": "Page shell",
+        "tasks": [
+          "T17"
+        ]
+      },
+      {
+        "track_name": "After the stage",
+        "tasks": [
+          "T19",
+          "T21"
+        ]
+      },
+      {
+        "track_name": "After levels",
+        "tasks": [
+          "T22",
+          "T23"
+        ]
+      }
+    ]
+  },
+  "requirement_coverage": {
+    "R-001": [
+      "T13",
+      "T18"
+    ],
+    "R-002": [
+      "T15",
+      "T25"
+    ],
+    "R-003": [
+      "T15",
+      "T25"
+    ],
+    "R-004": [
+      "T16",
+      "T18"
+    ],
+    "R-005": [
+      "T16",
+      "T18"
+    ],
+    "R-006": [
+      "T14",
+      "T16",
+      "T19"
+    ],
+    "R-007": [
+      "T14",
+      "T16",
+      "T19"
+    ],
+    "R-008": [
+      "T15",
+      "T20",
+      "T25"
+    ],
+    "R-009": [
+      "T20"
+    ],
+    "R-010": [
+      "T19"
+    ],
+    "R-011": [
+      "T12",
+      "T13",
+      "T21",
+      "T26"
+    ],
+    "R-012": [
+      "T13",
+      "T21"
+    ],
+    "R-013": [
+      "T22"
+    ],
+    "R-014": [
+      "T23",
+      "T26"
+    ],
+    "R-015": [
+      "T14",
+      "T16",
+      "T18"
+    ],
+    "R-016": [
+      "T12",
+      "T15",
+      "T17",
+      "T24",
+      "T26"
+    ],
+    "R-017": [
+      "T23"
+    ],
+    "R-018": [
+      "T14",
+      "T24"
+    ],
+    "R-019": [
+      "T13",
+      "T19",
+      "T21",
+      "T24"
+    ],
+    "R-020": [
+      "T19",
+      "T24"
+    ],
+    "R-021": [
+      "T16"
+    ]
+  }
+}

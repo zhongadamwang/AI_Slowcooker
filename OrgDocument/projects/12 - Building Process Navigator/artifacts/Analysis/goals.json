@@ -1,0 +1,151 @@
+{
+  "project_id": "PRJ-12",
+  "goal_statement": "Let people who do not read sequence diagrams see how the organization's processes run: each process level plays as a game-style scene in which figures for the participants pass inputs and deliverables to each other, beside the org model map's structural overview.",
+  "success_criteria": [
+    {
+      "id": "SC-001",
+      "criteria": "Every process listed in hierarchy-index.json, at every level, can be opened and played as a scene, and the organization's domain model supplies the shared items.",
+      "source_refs": [
+        "R-011",
+        "R-012",
+        "R-019"
+      ]
+    },
+    {
+      "id": "SC-002",
+      "criteria": "Every message of a scene can be stepped through, forward and back, with its caption and, for a read or write, the moving item drawn with its entity's icon.",
+      "source_refs": [
+        "R-006",
+        "R-007",
+        "R-018",
+        "R-020"
+      ]
+    },
+    {
+      "id": "SC-003",
+      "criteria": "Each participant is drawn with the figure for its stereotype and role, from one set of SVG drawings made for the project.",
+      "source_refs": [
+        "R-004",
+        "R-005",
+        "R-015",
+        "R-021"
+      ]
+    },
+    {
+      "id": "SC-004",
+      "criteria": "The navigator is one HTML page that opens in a browser with no server.",
+      "source_refs": [
+        "R-016"
+      ]
+    },
+    {
+      "id": "SC-005",
+      "criteria": "From any scene the user reaches the model's flow, domain model and sub-processes, and the same model on the org model map; the map links back to the scene.",
+      "source_refs": [
+        "R-013",
+        "R-014",
+        "R-017"
+      ]
+    },
+    {
+      "id": "SC-006",
+      "criteria": "A walkthrough with the owner, as the stakeholder audience, confirms the scenes give a real-life feel of the process running.",
+      "source_refs": [
+        "R-002",
+        "R-003",
+        "R-008"
+      ]
+    }
+  ],
+  "kpis": [],
+  "constraints": [
+    {
+      "constraint": "The orgModel is the only source, read as it is; the models are not changed for the navigator.",
+      "source_refs": [
+        "R-011",
+        "R-018"
+      ]
+    },
+    {
+      "constraint": "One self-contained HTML page, no server.",
+      "source_refs": [
+        "R-016"
+      ]
+    },
+    {
+      "constraint": "Figures and icons are SVG drawn for the project and built into the page.",
+      "source_refs": [
+        "R-021"
+      ]
+    },
+    {
+      "constraint": "The navigator complements the org model map and does not replace it.",
+      "source_refs": [
+        "R-014",
+        "R-017"
+      ]
+    }
+  ],
+  "assumptions": [
+    {
+      "assumption": "Collaboration diagrams keep the convention that a control reads or writes an entity with a message starting Read, Write, Update or Create; Update and Create are deliverables like Write.",
+      "source_refs": [
+        "R-018"
+      ]
+    },
+    {
+      "assumption": "In solo mode the owner stands in for the stakeholder audience when the scenes are reviewed.",
+      "source_refs": [
+        "R-008",
+        "R-016"
+      ]
+    },
+    {
+      "assumption": "Animation is optional (R-009 says may); step-through playback is the required way of showing a process run.",
+      "source_refs": [
+        "R-009",
+        "R-010",
+        "R-020"
+      ]
+    }
+  ],
+  "open_questions": [
+    {
+      "question": "How should alt/else, opt and loop blocks be played: every branch in turn, a branch the user picks, or one pass with a label? (14 such blocks in the current diagrams)",
+      "source_refs": [
+        "R-019",
+        "R-020"
+      ]
+    }
+  ],
+  "traceability": {
+    "source_requirements": [
+      "R-001",
+      "R-002",
+      "R-003",
+      "R-004",
+      "R-005",
+      "R-006",
+      "R-007",
+      "R-008",
+      "R-009",
+      "R-010",
+      "R-011",
+      "R-012",
+      "R-013",
+      "R-014",
+      "R-015",
+      "R-016",
+      "R-017",
+      "R-018",
+      "R-019",
+      "R-020",
+      "R-021"
+    ],
+    "extraction_timestamp": "2026-12-24T00:00:00Z",
+    "confidence_scores": {
+      "goal_statement": 0.9,
+      "overall": 0.88
+    }
+  }
+}

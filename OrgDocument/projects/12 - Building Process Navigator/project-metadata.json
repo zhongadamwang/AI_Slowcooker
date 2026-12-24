@@ -7,7 +7,7 @@
   "created": "2026-12-16",
   "last_updated": "2026-12-24",
   "status": "Initialized",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "evolution_history": [
     {
       "version": "1.0.0",
@@ -40,11 +40,19 @@
       "date": "2026-12-24",
       "change": "Open questions OQ-1 to OQ-7 answered by the owner; R-011 widened to every process plus the organization's domain model; R-015 to R-021 added",
       "changed_by": "edps-requirements-ingest"
+    },
+    {
+      "version": "1.5.0",
+      "date": "2026-12-24",
+      "change": "Goals extracted (SC-001 to SC-006); navigator planned as tasks T12-T26 in phases 1 to 4",
+      "changed_by": "edps-plan-derivetasks"
     }
   ],
   "linked_orgmodel": null,
   "skills_used": [
     "edps-project-document-management",
-    "edps-requirements-ingest"
+    "edps-requirements-ingest",
+    "edps-goals-extract",
+    "edps-plan-derivetasks"
   ]
 }
