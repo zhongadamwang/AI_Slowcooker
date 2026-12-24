@@ -61,3 +61,13 @@ Owner decision: organization master data spans all processes regardless of level
 ## Sign-Off
 
 The owner signed off Phase 0 on 2026-12-24 (T11).
+
+## Feedback Round 2 (2026-12-24)
+
+Source: [Feedback for the vendor, round 2](../Source%20Materials/Feedback%20for%20the%20vendor-round%202.md).
+
+| # | Feedback | Fix |
+|---|---|---|
+| 1 | The placement tool drops text from the copies it removes | `place_classes.py` merges the entities-table row column by column: a fuller cell from another copy replaces the home's, requirement references of every copy are kept, and a wording it cannot merge is reported as `MANUAL` with the other copy quoted. Comments in class blocks are merged too (they were collapsed into one). The "Relationships to Other Models" heading gets a blank line before it when it is appended at the end of a file. |
+| 2 | The alignment validator picks the wrong process root when a sub-folder has its own `hierarchy-metadata.json` | `alignment_loader.process_context` takes the outermost folder with a `hierarchy-metadata.json`, with a test. The owner's local fix can be replaced by this one. |
+| 3 | A map test expects a process `01` | `RealSceneTest` checks every process in the index instead of looking up `01`; the map suite passes against an orgModel without process 01. |

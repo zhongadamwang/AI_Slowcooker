@@ -8,7 +8,9 @@ Apply:
 
 Every business class gets one home (references/entity-placement.md):
 - its definition (class block with attributes and methods, and its entities-table row) is kept in the home
-  only, with the attributes of every other copy merged in; other models draw it by name only;
+  only, with the attributes, comments and table text of every other copy merged in: a cell that another copy
+  says more fully takes that copy's text, requirement references (R-001, FR-2.1) of every copy are kept, and a
+  wording that cannot be merged is reported for a manual merge; other models draw it by name only;
 - each relationship is stated once: in the home of both classes; in the home of the class that uses a shared
   class (organization master data, or a class the process root defines, which every sub-model may use); or in
   the lowest model containing both homes; a model it leaves gets a line under Relationships to Other Models;
@@ -37,6 +39,8 @@ CLASS = re.compile(r"^\s*class\s+(\w+)(?:\s*:::\s*(\w+))?\s*(\{)?\s*(\})?\s*$")
 REL = re.compile(r'^\s*(\w+)\s*(?:"[^"]*")?\s*(?:<\|--|<\|\.\.|\*--|o--|<--|<\.\.|--|\.\.)'
                  r'(?:\|>|>|\*|o(?=[\s"]))?\s*(?:"[^"]*")?\s*(\w+)\s*(?::\s*(.*))?$')
 TABLE_HEADING = re.compile(r"entit|business class", re.I)
+REF = re.compile(r"\b[A-Z][A-Z0-9]*-\d[\w.]*\b")  # a requirement or other reference: R-001, FR-2.1
+KEPT_COLUMNS = {"class", "owner", "defined"}  # entities-table columns the home decides, never merged
 NOTE = re.compile(r"^- .* \(stated in \[[^\]]*\]\([^)]*\)\)\.\n", re.M)
 ORG = "@organization"  # the organization's domain model, in the orgModel folder above the process
 ORG_SKELETON = """# Organization — Domain Model
@@ -87,7 +91,40 @@ def short(rel):
 
 
 def member_key(line):
+    if line.startswith("%%"):  # a comment is its own key
+        return line
     return re.split(r"[:(\s]", line.lstrip("+-#~"), maxsplit=1)[0]
+
+
+def plain(cell):
+    return re.sub(r"[`*_]|\[|\]\([^)]*\)", "", cell).strip()
+
+
+def words(text):
+    return " ".join(re.findall(r"\w+", text.lower()))
+
+
+def merge_cell(values):
+    """One entities-table cell from the copies' values, the home's first: (text, values it could not merge).
+    A value another copy contains is replaced by that fuller value; references of every copy are kept."""
+    values = [(rel, v.strip()) for rel, v in values if v and v.strip()]
+    if not values:
+        return "", []
+    text = values[0][1]
+    for _, v in values[1:]:
+        if words(text) in words(v):
+            text = v
+    refs = REF.findall(text)
+    missing = [r for _, v in values for r in REF.findall(v) if r not in refs]
+    missing = list(dict.fromkeys(missing))
+    if missing:
+        text += (", " + ", ".join(missing)) if not words(REF.sub("", text)) else f" ({', '.join(missing)})"
+    differing = [(rel, v) for rel, v in values if words(REF.sub("", v)) not in words(REF.sub("", text))]
+    return text, differing
+
+
+def row_cells(line):
+    return [c.strip().replace("\x00", "|") for c in line.strip().strip("|").replace("\\|", "\x00").split("|")]
 
 
 class Model:
@@ -168,7 +205,7 @@ def plan(proc, homes_given=None, master_given=(), accept_suggested=False):
         return max((m for m in models if m != ORG and all(inside(h, m) for h in ends)), key=len)
 
     # the merged definition and the table row of each class
-    full, rows = {}, {}
+    full, rows, manual_rows = {}, {}, []
     for name, home in homes.items():
         style, members = (models[home].classes.get(name) if home in models else None) or [None, []]
         members = list(members)
@@ -179,12 +216,26 @@ def plan(proc, homes_given=None, master_given=(), accept_suggested=False):
                 have = {member_key(x) for x in members}
                 members += [x for x in extra if member_key(x) not in have]
         full[name] = (style or "entity", members)
+    copies = {}
     for rel in sorted(models, key=lambda r: (r != ORG, r != "", len(r))):
         header, trows, _ = entities_table(models[rel].text)
         for r in trows:
-            name = re.sub(r"[`*_]|\[|\]\([^)]*\)", "", r[0]).strip()
-            if name in homes and (name not in rows or rel == homes[name]):
-                rows[name] = dict(zip([h.strip().lower() for h in header], r))
+            name = plain(r[0])
+            if name in homes:
+                row = (rel, dict(zip([h.strip().lower() for h in header], r)))
+                copies.setdefault(name, []).insert(0 if rel == homes[name] else len(copies.get(name, [])), row)
+    merged = {}  # the merged text of each class's cells, column by column
+    for name, cs in copies.items():
+        rows[name] = cs[0][1]
+        merged[name] = {}
+        for col in dict.fromkeys(c for _, row in cs for c in row):
+            if col in KEPT_COLUMNS:
+                continue
+            merged[name][col], differing = merge_cell([(rel, row.get(col, "")) for rel, row in cs])
+            label = next((h for h in entities_table(models[cs[0][0]].text)[0] or [] if h.strip().lower() == col), col)
+            for rel, v in differing:
+                manual_rows.append(f"{short(homes[name])}: {name}'s {label} differs in {short(rel)}: {v!r}; "
+                                   f"kept {merged[name][col]!r}, merge the wording by hand")
 
     # one statement per relationship
     groups = {}
@@ -201,7 +252,7 @@ def plan(proc, homes_given=None, master_given=(), accept_suggested=False):
         best = max(rs, key=lambda r: (r["line"].count('"'), r["model"] == target, -rs.index(r)))
         stated[target].append(best)
 
-    out, manual = {}, []
+    out, manual = {}, manual_rows
     for rel, mod in models.items():
         if not mod.has_diagram:
             continue
@@ -272,14 +323,23 @@ def plan(proc, homes_given=None, master_given=(), accept_suggested=False):
         if header is not None:
             cols = [h.strip().lower() for h in header]
             body = text[span[0]:span[1]].splitlines(True)
-            keep = body[:2] + [line for line in body[2:]
-                               if homes.get(re.sub(r"[`*_]|\[|\]\([^)]*\)", "", line.split("|")[1]).strip(), rel) == rel]
-            listed = {re.sub(r"[`*_]|\[|\]\([^)]*\)", "", line.split("|")[1]).strip() for line in keep[2:]}
+            keep = body[:2]
+            for line in body[2:]:
+                cells = row_cells(line)
+                n = plain(cells[0])
+                if homes.get(n, rel) != rel:
+                    continue
+                new = [merged.get(n, {}).get(c, cell) if c not in KEPT_COLUMNS and c in merged.get(n, {}) else cell
+                       for c, cell in zip(cols, cells + [""] * (len(cols) - len(cells)))]
+                if new != cells[:len(cols)] + [""] * (len(cols) - len(cells)):
+                    line = "| " + " | ".join(x.replace("|", "\\|") for x in new) + " |\n"
+                keep.append(line)
+            listed = {plain(row_cells(line)[0]) for line in keep[2:]}
             here = {k.split(".")[-1] for k, node in p.nodes.items()
                     if node.get("source_diagram") == (f"{rel}/collaboration.md" if rel else "collaboration.md")}
             for n in sorted(c for c, h in homes.items() if h == rel and c not in listed):
                 src = rows.get(n, {})
-                cells = [n] + [src.get(c, "here" if c == "defined" else "") for c in cols[1:]]
+                cells = [n] + [merged.get(n, {}).get(c) or src.get(c, "here" if c == "defined" else "") for c in cols[1:]]
                 owner = re.sub(r"[`*_]|\[|\]\([^)]*\)", "", src.get("owner", "")).strip()
                 if "owner" in cols and n not in master and owner not in here:
                     manual.append(f"{short(rel)}: {n} moved here; its owner {owner or '(none)'} is not a participant "
@@ -329,7 +389,7 @@ def plan(proc, homes_given=None, master_given=(), accept_suggested=False):
                 text = text[:sect.end()] + add + text[sect.end():]
             else:
                 at = text.index("## Business Rules") if "## Business Rules" in text else len(text)
-                text = text[:at] + "## Relationships to Other Models\n\n" + add + "\n" + text[at:]
+                text = text[:at].rstrip("\n") + "\n\n## Relationships to Other Models\n\n" + add + "\n" + text[at:]
         text = re.sub(r"\n{3,}", "\n\n", text)
         if text != mod.text:
             out[rel] = text

@@ -3,8 +3,8 @@ name: model-validatealignment
 description: Validate that a boundary's domain, use-case, and UI models agree on the entities and system boundaries they reference, at the end of every modeling round. Runs a deterministic validator over the real boundary folders and reports PASS, NEEDS_CLARIFICATION, or INVALID_INPUT with item-level findings and clarification questions. Owns the shared cross-model alignment contract. Use after usecase-generatemodel or ui-generatemodel has run, after any model in a boundary was edited, when resuming a project to check whether an earlier PASS is stale, or when asked whether the models are aligned. Does not generate models itself.
 license: MIT
 metadata:
-  version: 1.1.0
-  last-updated: "2026-12-23"
+  version: 1.1.1
+  last-updated: "2026-12-24"
 ---
 
 # Model Validate Alignment
@@ -75,7 +75,7 @@ For each boundary in scope:
 | Each UI model entry's `boundary_ref` is this boundary, its `domain_entity_refs` resolve in this boundary's domain model (by ID or name), as a class shared with the whole process (organization master data, or a class of the process root), or as a qualified `<model folder>:<Class>` in the model it names, and its `source_use_case_refs` resolve in this boundary's use-case model | `INVALID_INPUT` |
 | No reference carries an `[UNRESOLVED` marker | `NEEDS_CLARIFICATION` |
 
-Entity identity is `(boundary, entity_id)`. Two boundaries may both define `E-002`; that is not a conflict. An unqualified reference resolves against the domain model of the boundary it appears in, then against the classes shared with its whole process: organization master data (the classes `OrgDocument/orgModel/domain-model.md` gives the `Organization` as owner) and the classes its process root defines. A folder outside an orgModel process, with no `hierarchy-metadata.json` at or above it, has none. A qualified reference `<model folder>:<Class>` (folder relative to the process root, `root` for the root) resolves only in the model it names; see the contract's Section 1.1.
+Entity identity is `(boundary, entity_id)`. Two boundaries may both define `E-002`; that is not a conflict. An unqualified reference resolves against the domain model of the boundary it appears in, then against the classes shared with its whole process: organization master data (the classes `OrgDocument/orgModel/domain-model.md` gives the `Organization` as owner) and the classes its process root defines. The process root is the outermost folder at or above the boundary with a `hierarchy-metadata.json`, so a sub-folder holding its own copy does not cut the process short. A folder outside an orgModel process, with no `hierarchy-metadata.json` at or above it, has none. A qualified reference `<model folder>:<Class>` (folder relative to the process root, `root` for the root) resolves only in the model it names; see the contract's Section 1.1.
 
 A software boundary with an empty UI model, or with no `ui-model.json` yet, is not a finding: software boundaries do not automatically need screens, and whether `ui-generatemodel` has run is its own gate's concern.
 

@@ -147,6 +147,14 @@ class RealFileChecksTests(unittest.TestCase):
                        lambda d: d["entries"][0]["domain_entity_refs"].extend(["Glossary", "Ledger", "01/01:TimeEntry", "root:E-001"]))
         self.assertEqual(self.validate()["status"], "PASS")
 
+    def test_process_root_is_the_outermost_metadata_folder(self):
+        # a sub-folder with its own hierarchy-metadata.json is still part of the process above it
+        self.make_process()
+        (self.child / "hierarchy-metadata.json").write_text("{}", encoding="utf-8")
+        self.edit_json(self.child / "ui-model.json",
+                       lambda d: d["entries"][0]["domain_entity_refs"].extend(["Glossary", "Ledger", "01/01:TimeEntry"]))
+        self.assertEqual(self.validate()["status"], "PASS")
+
     def test_qualified_reference_to_a_class_its_model_lacks_is_an_error(self):
         self.make_process()
         self.edit_json(self.child / "ui-model.json", lambda d: d["entries"][0]["domain_entity_refs"].append("01/01:Technician"))

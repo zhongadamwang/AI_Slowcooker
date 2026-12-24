@@ -181,7 +181,7 @@ class SampleSceneTest(SceneChecks, unittest.TestCase):
 
 @unittest.skipUnless(NODE, "Node.js is not installed")
 class RealSceneTest(SceneChecks, unittest.TestCase):
-    """Real orgModel: process 01's diagram has actor, boundary, control and entity participants."""
+    """Real orgModel: every process draws its entity participants and nothing else."""
 
     @unittest.skipUnless(HAS_REAL, "no orgModel in this repository")
     def test_only_business_entities_are_drawn(self):
@@ -191,18 +191,19 @@ class RealSceneTest(SceneChecks, unittest.TestCase):
         for level, scene in all_scenes.items():
             with self.subTest(level=level):
                 self.check_level(doc, level, scene)
-        # Find the process through the index, not by folder name (folders are renamed to numbers).
+        # Every process in the index, so the test does not depend on which processes this orgModel has.
         index = json.loads((org / "hierarchy-index.json").read_text(encoding="utf-8"))
-        # Process 01 by folder, and its id from its metadata, so a rename of the model does not break the test.
-        meta_path = next(p["metadata"] for p in index["processes"] if p["folder"] == "01")
-        meta = json.loads((org / meta_path).read_text(encoding="utf-8"))
-        pid = meta["root_process"]["id"]
-        types = {n["type"] for n in meta["nodes"].values()}
-        self.assertTrue({"actor", "boundary", "control", "entity"} <= types)
         drawn = {e["id"] for s in all_scenes.values() for e in s["entities"]}
-        entity_nodes = {f"{pid}/{k}" for k, n in meta["nodes"].items() if n["type"] == "entity"}
-        others = {f"{pid}/{k}" for k, n in meta["nodes"].items() if n["type"] != "entity"}
-        self.assertEqual(drawn & (entity_nodes | others), entity_nodes)
+        entity_count = 0
+        for process in index["processes"]:
+            meta = json.loads((org / process["metadata"]).read_text(encoding="utf-8"))
+            pid = meta["root_process"]["id"]
+            entity_nodes = {f"{pid}/{k}" for k, n in meta["nodes"].items() if n["type"] == "entity"}
+            others = {f"{pid}/{k}" for k, n in meta["nodes"].items() if n["type"] != "entity"}
+            with self.subTest(process=process["folder"]):
+                self.assertEqual(drawn & (entity_nodes | others), entity_nodes)
+            entity_count += len(entity_nodes)
+        self.assertTrue(entity_count, "no entity participants in this orgModel")
 
 
 @unittest.skipUnless(NODE, "Node.js is not installed")

@@ -174,6 +174,37 @@ class PlaceTest(unittest.TestCase):
         self.assertNotIn("stated in", child)  # a shared class's relationships need no note
         self.assertEqual(plan(self.proc)[0], {})  # running again changes nothing
 
+    def test_no_text_of_a_copy_is_dropped(self):
+        # 01 and 01/01 both define Price, with a Requirements column; the home (01/01) has the shorter definition
+        child = CHILD_DOMAIN.replace("| Class | What it is | Owner |\n|---|---|---|\n",
+                                     "| Class | What it is | Owner | Requirements |\n|---|---|---|---|\n")
+        child = child.replace("| OrderRecord | The stored order | OrderRecord |", "| OrderRecord | The stored order | OrderRecord | |")
+        child = child.replace("| Order | A customer order | OrderRecord |", "| Order | A customer order | OrderRecord | R-001 |")
+        child = child.replace("| Price | An order's price | Pricing |",
+                              "| Price | An order's price, after discounts and tax | Pricing | R-002, R-004 |")
+        child = child.replace("        +Amount: Decimal\n", "        +Amount: Decimal\n        %% rounded to cents\n")
+        grandchild = GRANDCHILD_DOMAIN.replace("| Class | What it is | Owner |\n|---|---|---|\n",
+                                               "| Class | What it is | Owner | Requirements |\n|---|---|---|---|\n")
+        grandchild = grandchild.replace("| Price | An order's price | Calc |", "| Price | An order's price | Calc | R-002, R-007 |")
+        grandchild = grandchild.replace("| RuleSet | Pricing rules | RuleSet |", "| RuleSet | Pricing rules | RuleSet | |")
+        grandchild = grandchild.replace("        +Currency: String\n", "        +Currency: String\n        %% ISO 4217\n")
+        # the root's Order has a different wording, which cannot be merged
+        root = ROOT_DOMAIN.replace("| Order | A customer order | Orders |", "| Order | What a customer buys (R-003) | Orders |")
+        for folder, text in ((self.proc, root), (self.child, child), (self.grandchild, grandchild)):
+            (folder / "domain-model.md").write_text(text, encoding="utf-8")
+
+        code, out = self.run_main("--apply", "--home", "Order=01", "--home", "Price=01/01")
+        self.assertEqual(code, 0, out)
+        child, grandchild = self.read(self.child), self.read(self.grandchild)
+        # the fuller definition wins, the references of both copies are kept, the home's owner stays
+        self.assertIn("| Price | An order's price, after discounts and tax | Calc | R-002, R-007, R-004 |", grandchild)
+        self.assertIn("        %% rounded to cents\n", grandchild)
+        self.assertIn("        %% ISO 4217\n", grandchild)
+        # a different wording keeps the home's, adds the other copy's references in the same column and is reported
+        self.assertIn("| Order | A customer order (R-003) | OrderRecord | R-001 |", child)
+        self.assertIn("MANUAL 01: Order's What it is differs in the process root: 'What a customer buys (R-003)'", out)
+        self.assertEqual(plan(self.proc)[0], {})  # running again changes nothing
+
     def test_moved_row_with_an_owner_from_elsewhere_is_flagged(self):
         (self.grandchild / "domain-model.md").write_text(GRANDCHILD_DOMAIN.replace("| Price | An order's price | Calc |\n", ""),
                                                          encoding="utf-8")
