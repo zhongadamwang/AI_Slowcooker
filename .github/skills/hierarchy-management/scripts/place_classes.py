@@ -39,8 +39,21 @@ CLASS = re.compile(r"^\s*class\s+(\w+)(?:\s*:::\s*(\w+))?\s*(\{)?\s*(\})?\s*$")
 REL = re.compile(r'^\s*(\w+)\s*(?:"[^"]*")?\s*(?:<\|--|<\|\.\.|\*--|o--|<--|<\.\.|--|\.\.)'
                  r'(?:\|>|>|\*|o(?=[\s"]))?\s*(?:"[^"]*")?\s*(\w+)\s*(?::\s*(.*))?$')
 TABLE_HEADING = re.compile(r"entit|business class", re.I)
-REF = re.compile(r"\b[A-Z][A-Z0-9]*-\d[\w.]*\b")  # a requirement or other reference: R-001, FR-2.1
+REF_ID = r"(?!PRJ-)[A-Z][A-Z0-9]*-\d+(?:\.\d+)*[a-z]?"  # R-001, FR-2.1; a project id (PRJ-01) alone is not a reference
+RANGE_SEP = r"\s*(?:to|–|—|\.\.|-)\s*"
+# a reference: an id, or a range of ids, optionally qualified by the project it belongs to (PRJ-01 R-003)
+REF = re.compile(rf"\b(?:PRJ-\d+[/:]?\s*)?{REF_ID}(?:{RANGE_SEP}{REF_ID})?\b")
 KEPT_COLUMNS = {"class", "owner", "defined"}  # entities-table columns the home decides, never merged
+REF_COLUMN = "source"  # the column of a class's references, added to a home's table that lacks one
+COLUMN_ALIASES = {  # entities-table headings that name the same column
+    **dict.fromkeys(["definition", "description", "meaning", "purpose"], "what it is"),
+    **dict.fromkeys(["sources", "requirement", "requirements", "requirement refs", "requirements refs",
+                     "requirement references", "source requirements", "refs", "reference", "references",
+                     "traceability", "trace", "req", "reqs"], REF_COLUMN),
+    **dict.fromkeys(["location", "lives in", "stored in", "where"], "where it lives"),
+    **dict.fromkeys(["owned by"], "owner"),
+    **dict.fromkeys(["defined in"], "defined"),
+}
 NOTE = re.compile(r"^- .* \(stated in \[[^\]]*\]\([^)]*\)\)\.\n", re.M)
 ORG = "@organization"  # the organization's domain model, in the orgModel folder above the process
 ORG_SKELETON = """# Organization — Domain Model
@@ -104,22 +117,60 @@ def words(text):
     return " ".join(re.findall(r"\w+", text.lower()))
 
 
+def prose(text):
+    """The words of a cell without its references."""
+    return words(REF.sub("", text))
+
+
+def column(heading):
+    """The column an entities-table heading names: equivalent headings ('Definition', 'What it is') are one."""
+    key = words(plain(heading))
+    return COLUMN_ALIASES.get(key, key)
+
+
+def ref_parts(ref):
+    """(project, series, first, last) of a reference; first and last are numbers when the ids are numbered."""
+    m = re.fullmatch(rf"(?:(PRJ-\d+)[/:]?\s*)?({REF_ID})(?:{RANGE_SEP}({REF_ID}))?", ref)
+    project, first, last = m.group(1), m.group(2), m.group(3) or m.group(2)
+    series, a = first.rsplit("-", 1)
+    b = last.rsplit("-", 1)[1]
+    num = (lambda x: int(x) if x.isdigit() else x)
+    return project, series, num(a), num(b)
+
+
+def covered(ref, refs):
+    """True when one of refs is this reference, or a range of the same series and project holding it."""
+    p, s, a, b = ref_parts(ref)
+    for other in refs:
+        q, t, c, d = ref_parts(other)
+        if (p, s) != (q, t):
+            continue
+        if (a, b) == (c, d):
+            return True
+        if all(isinstance(x, int) for x in (a, b, c, d)) and c <= a and b <= d:
+            return True
+    return False
+
+
 def merge_cell(values):
     """One entities-table cell from the copies' values, the home's first: (text, values it could not merge).
-    A value another copy contains is replaced by that fuller value; references of every copy are kept."""
+    A value another copy contains is replaced by that fuller value; references of every copy are kept, a range
+    (R-010 to R-016) whole, and with the project that qualifies it (PRJ-01 R-003)."""
     values = [(rel, v.strip()) for rel, v in values if v and v.strip()]
     if not values:
         return "", []
     text = values[0][1]
     for _, v in values[1:]:
-        if words(text) in words(v):
+        if prose(text) in prose(v) and prose(text) != prose(v):  # v says more, not only more references
             text = v
-    refs = REF.findall(text)
-    missing = [r for _, v in values for r in REF.findall(v) if r not in refs]
-    missing = list(dict.fromkeys(missing))
+    missing = []
+    for _, v in values:
+        for ref in REF.findall(v):
+            if not covered(ref, REF.findall(text) + missing):
+                missing.append(ref)
     if missing:
-        text += (", " + ", ".join(missing)) if not words(REF.sub("", text)) else f" ({', '.join(missing)})"
-    differing = [(rel, v) for rel, v in values if words(REF.sub("", v)) not in words(REF.sub("", text))]
+        text += (", " + ", ".join(missing)) if not prose(text) else f" ({', '.join(missing)})"
+    differing = [(rel, v) for rel, v in values if prose(v) not in prose(text)]
     return text, differing
 
 
@@ -216,13 +267,15 @@ def plan(proc, homes_given=None, master_given=(), accept_suggested=False):
                 have = {member_key(x) for x in members}
                 members += [x for x in extra if member_key(x) not in have]
         full[name] = (style or "entity", members)
-    copies = {}
+    copies, labels = {}, {}  # labels: a column's heading as first written
     for rel in sorted(models, key=lambda r: (r != ORG, r != "", len(r))):
         header, trows, _ = entities_table(models[rel].text)
         for r in trows:
             name = plain(r[0])
             if name in homes:
-                row = (rel, dict(zip([h.strip().lower() for h in header], r)))
+                row = (rel, dict(zip([column(h) for h in header], r)))
+                for h in header:
+                    labels.setdefault(column(h), h.strip())
                 copies.setdefault(name, []).insert(0 if rel == homes[name] else len(copies.get(name, [])), row)
     merged = {}  # the merged text of each class's cells, column by column
     for name, cs in copies.items():
@@ -232,7 +285,7 @@ def plan(proc, homes_given=None, master_given=(), accept_suggested=False):
             if col in KEPT_COLUMNS:
                 continue
             merged[name][col], differing = merge_cell([(rel, row.get(col, "")) for rel, row in cs])
-            label = next((h for h in entities_table(models[cs[0][0]].text)[0] or [] if h.strip().lower() == col), col)
+            label = next((h for h in entities_table(models[cs[0][0]].text)[0] or [] if column(h) == col), labels[col])
             for rel, v in differing:
                 manual_rows.append(f"{short(homes[name])}: {name}'s {label} differs in {short(rel)}: {v!r}; "
                                    f"kept {merged[name][col]!r}, merge the wording by hand")
@@ -321,8 +374,22 @@ def plan(proc, homes_given=None, master_given=(), accept_suggested=False):
         # entities table: the classes homed here
         header, _, span = entities_table(text)
         if header is not None:
-            cols = [h.strip().lower() for h in header]
+            cols = [column(h) for h in header]
             body = text[span[0]:span[1]].splitlines(True)
+            # text of another copy with no column here: references get a column, anything else is reported
+            for n in sorted(c for c, h in homes.items() if h == rel):
+                for col, value in merged.get(n, {}).items():
+                    if not value or col in cols:
+                        continue
+                    if col == REF_COLUMN:
+                        body[0] = body[0].rstrip() + f" {labels[col]} |\n"
+                        body[1] = body[1].rstrip() + "---|\n"
+                        cols.append(col)
+                        continue
+                    for where, row in copies[n]:
+                        if row.get(col, "").strip():
+                            manual.append(f"{short(rel)}: {n}'s {labels[col]} in {short(where)} has no column in its "
+                                          f"home's table: {row[col].strip()!r}; add it by hand")
             keep = body[:2]
             for line in body[2:]:
                 cells = row_cells(line)
@@ -331,7 +398,7 @@ def plan(proc, homes_given=None, master_given=(), accept_suggested=False):
                     continue
                 new = [merged.get(n, {}).get(c, cell) if c not in KEPT_COLUMNS and c in merged.get(n, {}) else cell
                        for c, cell in zip(cols, cells + [""] * (len(cols) - len(cells)))]
-                if new != cells[:len(cols)] + [""] * (len(cols) - len(cells)):
+                if len(cells) < len(cols) or new != cells[:len(cols)]:
                     line = "| " + " | ".join(x.replace("|", "\\|") for x in new) + " |\n"
                 keep.append(line)
             listed = {plain(row_cells(line)[0]) for line in keep[2:]}

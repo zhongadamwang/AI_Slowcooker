@@ -6,7 +6,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from place_classes import main, plan
+from place_classes import main, merge_cell, plan
 from test_build_metadata import CHILD_DIAGRAM, ROOT_DIAGRAM, make_process
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "hierarchy-validation" / "scripts"))
@@ -205,11 +205,55 @@ class PlaceTest(unittest.TestCase):
         self.assertIn("MANUAL 01: Order's What it is differs in the process root: 'What a customer buys (R-003)'", out)
         self.assertEqual(plan(self.proc)[0], {})  # running again changes nothing
 
+    def test_equivalent_headings_and_a_missing_reference_column(self):
+        # 01 says Definition and Source; the home of Price (01/01) says What it is, has no Price row and no
+        # reference column, and 01 has a Notes column the home lacks
+        child = CHILD_DOMAIN.replace(
+            "| Class | What it is | Owner |\n|---|---|---|\n"
+            "| OrderRecord | The stored order | OrderRecord |\n"
+            "| Order | A customer order | OrderRecord |\n"
+            "| Price | An order's price | Pricing |\n",
+            "| Class | Definition | Owner | Source | Notes |\n|---|---|---|---|---|\n"
+            "| OrderRecord | The stored order | OrderRecord | | |\n"
+            "| Order | A customer order | OrderRecord | R-001 | |\n"
+            "| Price | An order's price | Pricing | R-010 to R-016 | In cents |\n")
+        grandchild = GRANDCHILD_DOMAIN.replace("| Price | An order's price | Calc |\n", "")
+        for folder, text in ((self.child, child), (self.grandchild, grandchild)):
+            (folder / "domain-model.md").write_text(text, encoding="utf-8")
+
+        code, out = self.run_main("--apply", "--home", "Order=01", "--home", "Price=01/01")
+        self.assertEqual(code, 0, out)
+        grandchild = self.read(self.grandchild)
+        # the reference column is added to the home's table; the definition lands under What it is
+        self.assertIn("| Class | What it is | Owner | Source |\n|---|---|---|---|\n", grandchild)
+        self.assertIn("| RuleSet | Pricing rules | RuleSet |  |\n", grandchild)
+        self.assertIn("| Price | An order's price | Pricing | R-010 to R-016 |\n", grandchild)
+        # text with no matching column is reported
+        self.assertIn("MANUAL 01/01: Price's Notes in 01 has no column in its home's table: 'In cents'", out)
+        self.assertEqual(plan(self.proc)[0], {})  # running again changes nothing
+
+
     def test_moved_row_with_an_owner_from_elsewhere_is_flagged(self):
         (self.grandchild / "domain-model.md").write_text(GRANDCHILD_DOMAIN.replace("| Price | An order's price | Calc |\n", ""),
                                                          encoding="utf-8")
         _, out = self.run_main("--home", "Order=01", "--home", "Price=01/01")
         self.assertIn("MANUAL 01/01: Price moved here; its owner Pricing is not a participant", out)
+
+
+class MergeCellTest(unittest.TestCase):
+    def test_a_range_is_kept_whole_and_covers_its_numbers(self):
+        self.assertEqual(merge_cell([("01", "R-010 to R-016"), ("", "R-012, R-020")]), ("R-010 to R-016, R-020", []))
+        self.assertEqual(merge_cell([("01", "R-010–R-016"), ("", "R-010 to R-016")])[0], "R-010–R-016")
+
+    def test_a_project_prefix_stays_with_its_reference(self):
+        self.assertEqual(merge_cell([("01", "R-001"), ("", "PRJ-01 R-003")]), ("R-001, PRJ-01 R-003", []))
+        # PRJ-01 R-003 is not R-003 of the home's own project
+        self.assertEqual(merge_cell([("01", "R-003"), ("", "PRJ-01 R-003")])[0], "R-003, PRJ-01 R-003")
+
+    def test_a_project_alone_is_not_a_reference(self):
+        text, differing = merge_cell([("01", "Pricing rules"), ("", "Rules agreed in PRJ-02")])
+        self.assertEqual(text, "Pricing rules")
+        self.assertEqual(differing, [("", "Rules agreed in PRJ-02")])
 
 
 if __name__ == "__main__":

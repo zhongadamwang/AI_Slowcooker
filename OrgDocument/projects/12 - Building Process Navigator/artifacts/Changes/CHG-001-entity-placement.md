@@ -71,3 +71,14 @@ Source: [Feedback for the vendor, round 2](../Source%20Materials/Feedback%20for%
 | 1 | The placement tool drops text from the copies it removes | `place_classes.py` merges the entities-table row column by column: a fuller cell from another copy replaces the home's, requirement references of every copy are kept, and a wording it cannot merge is reported as `MANUAL` with the other copy quoted. Comments in class blocks are merged too (they were collapsed into one). The "Relationships to Other Models" heading gets a blank line before it when it is appended at the end of a file. |
 | 2 | The alignment validator picks the wrong process root when a sub-folder has its own `hierarchy-metadata.json` | `alignment_loader.process_context` takes the outermost folder with a `hierarchy-metadata.json`, with a test. The owner's local fix can be replaced by this one. |
 | 3 | A map test expects a process `01` | `RealSceneTest` checks every process in the index instead of looking up `01`; the map suite passes against an orgModel without process 01. |
+
+## Feedback Round 3 (2026-12-24)
+
+Source: [EDPS skills feedback, round 3](../Source%20Materials/EDPS%20skills%20feedback%20entity%20placement-round%203.md).
+
+| # | Feedback | Fix |
+|---|---|---|
+| 1 | Text is lost when column headings differ | `place_classes.py` treats equivalent headings as one column (`Definition` and `What it is`; `Requirements`, `References` and `Source`; and others). Text under a heading the home's table lacks is reported as `MANUAL`, quoting the copy. |
+| 2 | References are lost when the home's table has no reference column | A `Source` column is added to the home's table, with empty cells for the other rows. |
+| 3 | Reference ranges are broken up; project ids are taken for references | A range (`R-010 to R-016`, `R-010–R-016`, `R-010..R-016`) is kept whole and covers the ids inside it; a project id stays with the reference it qualifies (`PRJ-01 R-003`), and a project id alone is not a reference. A cell takes another copy's text only when that copy adds wording, not only references. |
+| 4 | A map test expects a process folder `01` | Already fixed in round 2 (commit 45ae661): the test checks every process in the index. Checked against an orgModel without folder 01 and with 03 renamed to 07: every map test passes. It now also skips, instead of failing, when the orgModel has no process. |
