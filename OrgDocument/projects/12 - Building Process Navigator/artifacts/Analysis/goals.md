@@ -26,7 +26,7 @@ Let people who do not read sequence diagrams see how the organization's processe
 - Animation is optional (R-009 says may); step-through playback is the required way of showing a process run. *(Ref: R-009, R-010, R-020)*
 
 ## Open Questions
-- How should alt/else, opt and loop blocks be played: every branch in turn, a branch the user picks, or one pass with a label? (14 such blocks in the current diagrams) *(Ref: R-019, R-020)*
+None. The one open question (how alt/else, opt and loop blocks are played) was answered on 2026-12-24 in T15: the viewer picks a branch, with defaults; see the [scene design note](../Design/scene-design.md#branches-and-repeats). *(Ref: R-019, R-020)*
 
 ---
 **Traceability:** Extracted from requirements: R-001 to R-021

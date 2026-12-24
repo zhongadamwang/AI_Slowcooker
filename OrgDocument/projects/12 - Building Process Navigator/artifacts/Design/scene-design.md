@@ -2,7 +2,7 @@
 
 **Task**: T15 (FR-15.1 to FR-15.4)
 **Date**: 2026-12-24
-**Status**: Draft for the owner's approval
+**Status**: Approved by the owner, 2026-12-24
 **Mock**: [scene-mock-01-03.html](scene-mock-01-03.html), model 01/03 (Domain Analysis Boundary), its 11 participants and 14 messages copied by hand from its `collaboration.md`
 **Covers**: R-002, R-003, R-008, R-015, R-016, R-018, R-019, R-020, R-021 (goals SC-006)
 

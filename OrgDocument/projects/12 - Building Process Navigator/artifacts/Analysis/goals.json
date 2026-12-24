@@ -109,15 +109,6 @@
       ]
     }
   ],
-  "open_questions": [
-    {
-      "question": "How should alt/else, opt and loop blocks be played: every branch in turn, a branch the user picks, or one pass with a label? (14 such blocks in the current diagrams)",
-      "source_refs": [
-        "R-019",
-        "R-020"
-      ]
-    }
-  ],
   "traceability": {
     "source_requirements": [
       "R-001",
@@ -147,5 +138,18 @@
       "goal_statement": 0.9,
       "overall": 0.88
     }
-  }
+  },
+  "open_questions": [],
+  "answered_questions": [
+    {
+      "question": "How should alt/else, opt and loop blocks be played: every branch in turn, a branch the user picks, or one pass with a label? (14 such blocks in the current diagrams)",
+      "source_refs": [
+        "R-019",
+        "R-020"
+      ],
+      "answer": "The viewer picks, with defaults: an alt pauses on one card per branch and Next takes the else branch; an opt offers Play it (default) or Skip; a loop plays once with a 'Repeats' badge.",
+      "answered": "2026-12-24",
+      "answered_in": "T15, artifacts/Design/scene-design.md"
+    }
+  ]
 }
