@@ -3,9 +3,9 @@
 **Project**: 12 - Building Process Navigator
 **Last Updated**: 2026-12-24
 **Total Tasks**: 26
-**Completed**: 11
+**Completed**: 12
 **In Progress**: 0
-**Not Started**: 15
+**Not Started**: 14
 **Blocked**: 0
 
 ## Task List
@@ -23,7 +23,7 @@
 | [T09](T09-tests-independent-of-orgmodel.md) | Skill tests no longer depend on this repository's orgModel | 0 | P2 | Complete | — |
 | [T10](T10-index-and-packaging.md) | Fix INDEX.md path and package without caches | 0 | P3 | Complete | — |
 | [T11](T11-phase-0-closeout.md) | Phase 0 close-out: checks, change summary, owner sign-off | 0 | P1 | Complete | T01, T02, T03, T04, T05, T06, T07, T08, T09, T10 |
-| [T12](T12-navigator-skill-scaffold.md) | Create the edps-process-navigator skill | 1 | P0 | Not Started | — |
+| [T12](T12-navigator-skill-scaffold.md) | Create the edps-process-navigator skill | 1 | P0 | Complete | — |
 | [T13](T13-scene-data-builder.md) | Build scene data from every process | 1 | P0 | Not Started | T12 |
 | [T14](T14-roles-and-items.md) | Derive participant roles and the items passed | 1 | P0 | Not Started | T13 |
 | [T15](T15-scene-design.md) | Design the scene with the owner | 2 | P0 | Not Started | T12 |
@@ -42,7 +42,11 @@
 Phase 0 fixed the entity placement issues before any navigator feature was built; the owner signed it off on 2026-12-24. Phases 1 to 4 build the navigator ([task breakdown](../artifacts/Analysis/task-breakdown.md)); estimates and the schedule are in [effort estimates](../artifacts/Analysis/effort-estimates.md) and the [schedule](../artifacts/Analysis/project-schedule.md).
 
 ## Progress Against Schedule
-Schedule set 2026-12-24 ([schedule](../artifacts/Analysis/project-schedule.md)), calendar uncommitted: 34.88 working days for one person on the PERT estimates (34.88 person-days), plus a 3.98-day buffer. At the pace recorded on PRJ-08 and Phase 0, 4–7 calendar days. Not started.
+Schedule set 2026-12-24 ([schedule](../artifacts/Analysis/project-schedule.md)), calendar uncommitted: 34.88 working days for one person on the PERT estimates (34.88 person-days), plus a 3.98-day buffer. At the pace recorded on PRJ-08 and Phase 0, 4–7 calendar days.
+
+| Date | Task | Estimate (person-days) | Actual |
+|---|---|---|---|
+| 2026-12-24 | T12 | 0.54 | under 1 hour |
 
 ## Blockers
 None

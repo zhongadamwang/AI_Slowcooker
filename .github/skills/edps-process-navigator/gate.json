@@ -1,0 +1,34 @@
+{
+  "$schema": "https://edps.dev/schemas/gate/v1.0.0",
+  "skill_id": "S43",
+  "skill_name": "edps-process-navigator",
+  "version": "0.1.0",
+  "gate_type": "completion",
+  "severity": "soft",
+  "description": "Validates that a Process Navigator page was built for the project from the orgModel",
+  "checks": [
+    {
+      "id": "hierarchy_index_exists",
+      "type": "artifact_existence",
+      "severity": "hard",
+      "description": "The orgModel index the navigator reads must exist",
+      "artifacts": ["{repo}/OrgDocument/orgModel/hierarchy-index.json"],
+      "remediation": "Run edps-hierarchy-management: build_metadata.py --index OrgDocument/orgModel"
+    },
+    {
+      "id": "navigator_page_exists",
+      "type": "artifact_existence",
+      "severity": "hard",
+      "description": "A navigator page must have been written into the project's artifacts",
+      "artifacts": ["{project}/artifacts/**/process-navigator.html"],
+      "remediation": "Run build_navigator_page.py --out \"<project>/artifacts/<folder>/process-navigator.html\""
+    }
+  ],
+  "quality_score_weight": 0.1,
+  "bypass_allowed": true,
+  "workflow_archetypes": {
+    "standard": "soft",
+    "rapid": "soft",
+    "compliance": "soft"
+  }
+}

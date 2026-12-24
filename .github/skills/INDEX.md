@@ -2,7 +2,7 @@
 
 Complete navigation guide for EDPS (Evolutionary Development Process System) skills documentation.
 
-**Version**: 2.9.0 | **Last Updated**: 2026-12-24 | **Skills**: every folder in this directory with a `SKILL.md` (skill IDs S00–S42, see the [orchestrator's Skill Catalogue](edps-workflow-orchestrator/SKILL.md#skill-catalogue); `edps-migration-tools` is deprecated)
+**Version**: 2.10.0 | **Last Updated**: 2026-12-24 | **Skills**: every folder in this directory with a `SKILL.md` (skill IDs S00–S43, see the [orchestrator's Skill Catalogue](edps-workflow-orchestrator/SKILL.md#skill-catalogue); `edps-migration-tools` is deprecated)
 
 > **Update (November 2026)**: Added `edps-usecase-generatemodel` (S32), `edps-model-validatealignment` (S39), and `edps-ui-generatemodel` (S40) (Project 07), and listed the six `screen-*` skills and `edps-workflow-orchestrator` in the category tables below. Fixed the per-skill documentation links, which pointed at a non-existent nested `.github/skills/` path.
 
@@ -106,6 +106,7 @@ Complete navigation guide for EDPS (Evolutionary Development Process System) ski
 | **edps-hierarchy-management** | Decompose control-type participants into sub-processes; manage folder structure, metadata, and cross-reference navigation; `--op migrate` absorbs `edps-migration-tools` for non-destructive P1→P3 upgrades | [Individual skill docs](edps-hierarchy-management/SKILL.md) |
 | **edps-documentation-automation** | Auto-generate `main.md`, `process.md`, `collaboration.md`, and `domain-model.md` for each process hierarchy level with level-appropriate content; takes precedence over `edps-orgmodel-update` for the four shared files in hierarchy-managed folders | [Individual skill docs](edps-documentation-automation/SKILL.md) |
 | **edps-org-model-map** | Build and check the Org Model Map data from the orgModel's hierarchy metadata and class diagrams | [Individual skill docs](edps-org-model-map/SKILL.md) |
+| **edps-process-navigator** | Play each process level as a scene of figures, step by step, with the inputs and deliverables each message moves | [Individual skill docs](edps-process-navigator/SKILL.md) |
 | **edps-migration-tools** | ~~DEPRECATED~~ — superseded by `edps-hierarchy-management --op migrate`; retained for backward compatibility during transition | [Individual skill docs](edps-migration-tools/SKILL.md) |
 
 ### 🖥️ Use-Case, UI Modeling & Prototyping

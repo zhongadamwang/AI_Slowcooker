@@ -1,15 +1,15 @@
 ---
 name: edps-workflow-orchestrator
-description: Run an EDPS workflow end to end across sessions - choose the standard, rapid, or compliance archetype, resolve which skills are available or blocked from the skill catalogue's prerequisites, run each skill's completion gate before marking it complete, track modeling rounds and their alignment status, and keep progress in project-state.json so work resumes where it stopped. Holds the Skill Catalogue (skill IDs S00-S42 and prerequisites). Use when the user wants to start, continue, or resume a full EDPS project workflow, asks for progress or the next step across a project, wants a skill skipped or marked complete, or needs the prerequisite order of skills.
+description: Run an EDPS workflow end to end across sessions - choose the standard, rapid, or compliance archetype, resolve which skills are available or blocked from the skill catalogue's prerequisites, run each skill's completion gate before marking it complete, track modeling rounds and their alignment status, and keep progress in project-state.json so work resumes where it stopped. Holds the Skill Catalogue (skill IDs S00-S43 and prerequisites). Use when the user wants to start, continue, or resume a full EDPS project workflow, asks for progress or the next step across a project, wants a skill skipped or marked complete, or needs the prerequisite order of skills.
 license: MIT
 metadata:
-  version: 2.0.0
-  last-updated: "2026-11-17"
+  version: 2.1.0
+  last-updated: "2026-12-24"
 ---
 
 # EDPS Workflow Orchestrator
 
-The central coordination hub for end-to-end EDPS methodology execution. Sits above `edps-skill-navigator` to provide workflow lifecycle management, prerequisite enforcement, and persistent project state across every EDPS skill in the catalogue below (skill IDs S00–S42).
+The central coordination hub for end-to-end EDPS methodology execution. Sits above `edps-skill-navigator` to provide workflow lifecycle management, prerequisite enforcement, and persistent project state across every EDPS skill in the catalogue below (skill IDs S00–S43).
 
 ## Intent
 
@@ -89,6 +89,7 @@ Every EDPS skill is registered below with its skill ID, category, and prerequisi
 | S40 | `edps-ui-generatemodel` | Design & Visualization | S32 *(software boundary only)* |
 | S41 | `skill-creator` | Meta | *(none — create-only; not a DAG node)* |
 | S42 | `edps-org-model-map` | Visualization | S10 *(hierarchy metadata and index; a utility run on demand, not part of an archetype workflow)* |
+| S43 | `edps-process-navigator` | Visualization | S10 *(hierarchy metadata and index; a utility run on demand, not part of an archetype workflow)* |
 
 > **Note**: `skill-creator` (S41, meta, create-only) and `edps-migration-tools` (deprecated, use `edps-hierarchy-management --op migrate`) are catalogued but excluded from archetype workflows by default. Include them explicitly with the `--include-deprecated` flag. `edps-requirements-sanitize` (S00) is an optional pre-step; it is included automatically when the orchestrator detects that the source document is not already a clean business requirements document.
 >
@@ -635,6 +636,7 @@ Both skills read the same Skill Catalogue. The navigator answers single requests
 ---
 
 **Version History**:
+- **2.1.0** (2026-12-24): Catalogued `edps-process-navigator` (S43, Visualization), a utility run on demand like `edps-org-model-map`.
 - **2.0.0** (2026-11-17): Removed descriptions of components that do not exist (a separate `skill-completion-gates` consumer of emitted events, an NLP engine, latency targets); events are a history log in `project-state.json`; gate evaluation is by `scripts/run_gate.py`.
 - **1.4.0** (2026-11-15): Gate evaluation is now executable — `scripts/run_gate.py` evaluates any skill's `gate.json` against real files and `--lint` validates the gate definitions; the JavaScript pseudo-code that previously stood in for it is removed and the gate schema is documented in `references/gate-schema.md`. Round validation and staleness checks now name `edps-model-validatealignment`'s `validate_alignment.py`.
 - **1.3.1** (2026-11-15): Review fixes — removed the code fence that wrapped this file (its frontmatter did not parse); moved `version`/`last-updated` under `metadata`; added catalogue rows for `edps-workflow-orchestrator` (S31) and `skill-creator` (S41) and aligned every `gate.json` `skill_id` with this catalogue; retired the numbered category labels (S1–S10) in favour of category names; removed hard-coded skill counts.
