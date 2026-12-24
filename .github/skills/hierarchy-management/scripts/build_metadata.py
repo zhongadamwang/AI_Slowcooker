@@ -235,6 +235,64 @@ def markdown_tables(text):
         i += 1
 
 
+# References a model cites: an id with one or more prefix parts and a number (R-001, FR-2.1, SCOPE-ABC-001), or a
+# range of them (R-010 to R-016), optionally named by the project it belongs to (PRJ-01 R-003). A project id alone
+# (PRJ-01) is not a reference.
+PROJECT_ID = r"PRJ-\d+"
+REF_ID = r"(?!PRJ-\d)[A-Z][A-Z0-9]*(?:-[A-Z][A-Z0-9]*)*-\d+(?:\.\d+)*[a-z]?"
+RANGE_SEP = r"\s*(?:to|–|—|\.\.|-)\s*"
+REF = re.compile(rf"(?<![\w-])(?:{PROJECT_ID}[/:]?\s*)?{REF_ID}(?:{RANGE_SEP}{REF_ID})?\b")
+SOURCE_REQUIREMENTS = re.compile(r"^\*\*Source Requirements\*\*:\s*(.*)$", re.M)
+REF_COLUMN = "source"  # the entities-table column of a class's references
+COLUMN_ALIASES = {  # entities-table headings that name the same column
+    **dict.fromkeys(["definition", "description", "meaning", "purpose"], "what it is"),
+    **dict.fromkeys(["sources", "requirement", "requirements", "requirement refs", "requirements refs",
+                     "requirement references", "source requirements", "refs", "reference", "references",
+                     "traceability", "trace", "req", "reqs"], REF_COLUMN),
+    **dict.fromkeys(["location", "lives in", "stored in", "where"], "where it lives"),
+    **dict.fromkeys(["owned by"], "owner"),
+    **dict.fromkeys(["defined in"], "defined"),
+}
+
+
+def table_column(heading):
+    """The column an entities-table heading names: equivalent headings ('Definition', 'What it is') are one."""
+    key = " ".join(re.findall(r"\w+", (_plain(heading) or "").lower()))
+    return COLUMN_ALIASES.get(key, key)
+
+
+def ref_parts(ref):
+    """(project, series, first, last) of a reference; first and last are numbers when the ids are numbered."""
+    m = re.fullmatch(rf"(?:({PROJECT_ID})[/:]?\s*)?({REF_ID})(?:{RANGE_SEP}({REF_ID}))?", ref)
+    project, first, last = m.group(1), m.group(2), m.group(3) or m.group(2)
+    series, a = first.rsplit("-", 1)
+    b = last.rsplit("-", 1)[1]
+    num = (lambda x: int(x) if x.isdigit() else x)
+    return project, series, num(a), num(b)
+
+
+def ref_projects(text, project=None):
+    """(reference, project, named) for each reference in text. A reference names its project, or takes it from
+    an earlier reference in the same text (PRJ-10 R-014, R-015); otherwise it gets `project` and is not named."""
+    out, current = [], None
+    for ref in REF.findall(text):
+        current = ref_parts(ref)[0] or current
+        out.append((ref, current or project, current is not None))
+    return out
+
+
+def model_project(folder):
+    """The project a model's Source Requirements lines name (in its domain-model.md, collaboration.md and
+    main.md), when they name exactly one; else None."""
+    found = set()
+    for name in ("domain-model.md", "collaboration.md", "main.md"):
+        path = Path(folder) / name
+        if path.is_file():
+            for line in SOURCE_REQUIREMENTS.findall(path.read_text(encoding="utf-8")):
+                found |= set(re.findall(PROJECT_ID, line))
+    return found.pop() if len(found) == 1 else None
+
+
 MASTER_OWNER = "Organization"  # Owner cell of organization master data (entity-placement.md)
 ORGANIZATION_DOMAIN_MODEL = "domain-model.md"  # in the orgModel folder: the organization's own domain model
 

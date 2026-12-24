@@ -363,6 +363,25 @@ class CoverageTest(unittest.TestCase):
         self.assertEqual([(f["severity"], f["location"]) for f in found], [("WARNING", "01/domain-model.md: Order")])
         self.assertIn("not in a process", found[0]["message"])
 
+    # HT-1
+    def test_references_name_their_project_when_a_process_cites_several(self):
+        table = ("| Class | Owner |\n|---|---|\n| OrderRecord | OrderRecord |\n| Order | OrderRecord |",
+                 "| Class | Owner | Requirements |\n|---|---|---|\n| OrderRecord | OrderRecord | R-004 |\n| Order | OrderRecord | PRJ-02 R-001, R-002 |")
+        self.edit(self.child, "**Source Requirements**: PRJ-01 R-007, R-008 to R-010\n\n" + CHILD_DOMAIN, table)
+        found = [(f["severity"], f["location"], f["message"]) for f in check(self.proc) if f["rule"] == "HT-1"]
+        # R-008 to R-010 and R-002 follow a reference that names a project; R-004 names none
+        self.assertEqual(found, [("WARNING", "01/domain-model.md: OrderRecord",
+                                  "R-004 names no project, but this process cites PRJ-01, PRJ-02; write it as '<project> R-004'")])
+        self.assertEqual(summary(check(self.proc))["HT-1"]["status"], "FAIL")
+
+    def test_references_of_one_project_need_not_name_it(self):
+        self.write(self.child, "collaboration.md", "**Source Requirements**: PRJ-01 R-007\n\n" +
+                   (self.child / "collaboration.md").read_text(encoding="utf-8"))
+        self.edit(self.child, CHILD_DOMAIN, ("| Class | Owner |\n|---|---|\n| OrderRecord | OrderRecord |",
+                                             "| Class | Owner | Source |\n|---|---|---|\n| OrderRecord | OrderRecord | R-004 |"),
+                  ("| Order | OrderRecord |", "| Order | OrderRecord | |"))
+        self.assertEqual([f for f in check(self.proc) if f["rule"] == "HT-1"], [])
+
     def test_homes_lists_each_class_once(self):
         out = io.StringIO()
         with redirect_stdout(out):

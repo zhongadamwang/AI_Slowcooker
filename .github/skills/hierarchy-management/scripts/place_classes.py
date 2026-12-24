@@ -31,7 +31,8 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "hierarchy-validation" / "scripts"))
-from build_metadata import MASTER_OWNER, ORGANIZATION_DOMAIN_MODEL, markdown_tables  # noqa: E402
+from build_metadata import (MASTER_OWNER, ORGANIZATION_DOMAIN_MODEL, REF, REF_COLUMN, markdown_tables,  # noqa: E402
+                            model_project, ref_parts, ref_projects, table_column as column)
 from check_decomposition_coverage import analyse, inside  # noqa: E402
 
 FENCE = re.compile(r"(```mermaid\n\s*classDiagram\s*\n)(.*?)(```)", re.S)
@@ -39,22 +40,7 @@ CLASS = re.compile(r"^\s*class\s+(\w+)(?:\s*:::\s*(\w+))?\s*(\{)?\s*(\})?\s*$")
 REL = re.compile(r'^\s*(\w+)\s*(?:"[^"]*")?\s*(?:<\|--|<\|\.\.|\*--|o--|<--|<\.\.|--|\.\.)'
                  r'(?:\|>|>|\*|o(?=[\s"]))?\s*(?:"[^"]*")?\s*(\w+)\s*(?::\s*(.*))?$')
 TABLE_HEADING = re.compile(r"entit|business class", re.I)
-# R-001, FR-2.1, SCOPE-ABC-001: one or more prefix parts and a number; a project id (PRJ-01) alone is not a reference
-REF_ID = r"(?!PRJ-\d)[A-Z][A-Z0-9]*(?:-[A-Z][A-Z0-9]*)*-\d+(?:\.\d+)*[a-z]?"
-RANGE_SEP = r"\s*(?:to|–|—|\.\.|-)\s*"
-# a reference: an id, or a range of ids, optionally qualified by the project it belongs to (PRJ-01 R-003)
-REF = re.compile(rf"(?<![\w-])(?:PRJ-\d+[/:]?\s*)?{REF_ID}(?:{RANGE_SEP}{REF_ID})?\b")
 KEPT_COLUMNS = {"class", "owner", "defined"}  # entities-table columns the home decides, never merged
-REF_COLUMN = "source"  # the column of a class's references, added to a home's table that lacks one
-COLUMN_ALIASES = {  # entities-table headings that name the same column
-    **dict.fromkeys(["definition", "description", "meaning", "purpose"], "what it is"),
-    **dict.fromkeys(["sources", "requirement", "requirements", "requirement refs", "requirements refs",
-                     "requirement references", "source requirements", "refs", "reference", "references",
-                     "traceability", "trace", "req", "reqs"], REF_COLUMN),
-    **dict.fromkeys(["location", "lives in", "stored in", "where"], "where it lives"),
-    **dict.fromkeys(["owned by"], "owner"),
-    **dict.fromkeys(["defined in"], "defined"),
-}
 NOTE = re.compile(r"^- .* \(stated in \[[^\]]*\]\([^)]*\)\)\.\n", re.M)
 ORG = "@organization"  # the organization's domain model, in the orgModel folder above the process
 ORG_SKELETON = """# Organization — Domain Model
@@ -123,28 +109,13 @@ def prose(text):
     return words(REF.sub("", text))
 
 
-def column(heading):
-    """The column an entities-table heading names: equivalent headings ('Definition', 'What it is') are one."""
-    key = words(plain(heading))
-    return COLUMN_ALIASES.get(key, key)
-
-
-def ref_parts(ref):
-    """(project, series, first, last) of a reference; first and last are numbers when the ids are numbered."""
-    m = re.fullmatch(rf"(?:(PRJ-\d+)[/:]?\s*)?({REF_ID})(?:{RANGE_SEP}({REF_ID}))?", ref)
-    project, first, last = m.group(1), m.group(2), m.group(3) or m.group(2)
-    series, a = first.rsplit("-", 1)
-    b = last.rsplit("-", 1)[1]
-    num = (lambda x: int(x) if x.isdigit() else x)
-    return project, series, num(a), num(b)
-
-
-def covered(ref, refs):
-    """True when one of refs is this reference, or a range of the same series and project holding it."""
-    p, s, a, b = ref_parts(ref)
-    for other in refs:
-        q, t, c, d = ref_parts(other)
-        if (p, s) != (q, t):
+def covered(ref, project, refs):
+    """True when one of refs, (reference, project) pairs, is this reference of this project, or a range of the
+    same series and project holding it."""
+    s, a, b = ref_parts(ref)[1:]
+    for other, q in refs:
+        t, c, d = ref_parts(other)[1:]
+        if (project, s) != (q, t):
             continue
         if (a, b) == (c, d):
             return True
@@ -153,26 +124,44 @@ def covered(ref, refs):
     return False
 
 
-def merge_cell(values):
-    """One entities-table cell from the copies' values, the home's first: (text, values it could not merge).
-    A value another copy contains is replaced by that fuller value; references of every copy are kept, a range
-    (R-010 to R-016) whole, and with the project that qualifies it (PRJ-01 R-003)."""
+def merge_cell(values, projects=None):
+    """One entities-table cell from the copies' values, the home's first: (text, values it could not merge,
+    references whose project is unknown). A value another copy contains is replaced by that fuller value;
+    references of every copy are kept, a range (R-010 to R-016) whole, and with the project that names it
+    (PRJ-01 R-003).
+
+    `projects` ({model: the project its Source Requirements name, or None}) is given for a column of references.
+    A reference that names no project then belongs to its model's project, and when the cell would cite more
+    than one project, each reference is written with its own; one whose project is unknown is returned."""
     values = [(rel, v.strip()) for rel, v in values if v and v.strip()]
     if not values:
-        return "", []
-    text = values[0][1]
-    for _, v in values[1:]:
+        return "", [], []
+    source = projects or {}
+    rel0, text = values[0]
+    for rel, v in values[1:]:
         if prose(text) in prose(v) and prose(text) != prose(v):  # v says more, not only more references
-            text = v
+            rel0, text = rel, v
+    kept = ref_projects(text, source.get(rel0))
     missing = []
-    for _, v in values:
-        for ref in REF.findall(v):
-            if not covered(ref, REF.findall(text) + missing):
-                missing.append(ref)
-    if missing:
-        text += (", " + ", ".join(missing)) if not prose(text) else f" ({', '.join(missing)})"
+    for rel, v in values:
+        for ref, project, named in ref_projects(v, source.get(rel)):
+            if not covered(ref, project, [(r, p) for r, p, _ in kept] + [(r, p) for r, p, _, _ in missing]):
+                missing.append((ref, project, named, rel))
+    unclear = []
+    mixed = projects is not None and len({p for _, p, _ in kept} | {p for _, p, _, _ in missing}) > 1
+    if mixed:  # every reference names its own project
+        unnamed = [(ref, project) for ref, project, named in kept if not named]  # all of the home model's project
+        if unnamed and unnamed[0][1]:  # the first names it; the rest of the list takes it from the first
+            text = re.sub(rf"(?<![\w-]){re.escape(unnamed[0][0])}\b", f"{unnamed[0][1]} {unnamed[0][0]}", text, count=1)
+        elif unnamed:
+            unclear += [(rel0, ref) for ref, _ in unnamed]
+        unclear += [(rel, ref) for ref, project, named, rel in missing if not project and not ref_parts(ref)[0]]
+    written = [f"{project} {ref}" if mixed and project and not ref_parts(ref)[0] else ref
+               for ref, project, _, _ in missing]
+    if written:
+        text += (", " + ", ".join(written)) if not prose(text) else f" ({', '.join(written)})"
     differing = [(rel, v) for rel, v in values if prose(v) not in prose(text)]
-    return text, differing
+    return text, differing, unclear
 
 
 def row_cells(line):
@@ -279,17 +268,24 @@ def plan(proc, homes_given=None, master_given=(), accept_suggested=False):
                     labels.setdefault(column(h), h.strip())
                 copies.setdefault(name, []).insert(0 if rel == homes[name] else len(copies.get(name, [])), row)
     merged = {}  # the merged text of each class's cells, column by column
+
+    def project_of(rel):
+        return model_project(doc_path(proc, rel).parent)
     for name, cs in copies.items():
         rows[name] = cs[0][1]
         merged[name] = {}
         for col in dict.fromkeys(c for _, row in cs for c in row):
             if col in KEPT_COLUMNS:
                 continue
-            merged[name][col], differing = merge_cell([(rel, row.get(col, "")) for rel, row in cs])
+            projects = {rel: project_of(rel) for rel, _ in cs} if col == REF_COLUMN else None
+            merged[name][col], differing, unclear = merge_cell([(rel, row.get(col, "")) for rel, row in cs], projects)
             label = next((h for h in entities_table(models[cs[0][0]].text)[0] or [] if column(h) == col), labels[col])
             for rel, v in differing:
                 manual_rows.append(f"{short(homes[name])}: {name}'s {label} differs in {short(rel)}: {v!r}; "
                                    f"kept {merged[name][col]!r}, merge the wording by hand")
+            for rel, ref in unclear:
+                manual_rows.append(f"{short(homes[name])}: {name}'s {label} cites {ref} from {short(rel)}, which names no "
+                                   "project, beside references of another project; write its project by hand")
 
     # one statement per relationship
     groups = {}

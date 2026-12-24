@@ -233,6 +233,30 @@ class PlaceTest(unittest.TestCase):
         self.assertEqual(plan(self.proc)[0], {})  # running again changes nothing
 
 
+    def test_merged_references_name_their_projects(self):
+        # 01 cites R-005 in its Source column; the home of Price (01/01) cites PRJ-02 R-005
+        child = CHILD_DOMAIN.replace("| Class | What it is | Owner |\n|---|---|---|\n",
+                                     "| Class | What it is | Owner | Source |\n|---|---|---|---|\n")
+        child = child.replace("| OrderRecord | The stored order | OrderRecord |", "| OrderRecord | The stored order | OrderRecord | |")
+        child = child.replace("| Order | A customer order | OrderRecord |", "| Order | A customer order | OrderRecord | |")
+        child = child.replace("| Price | An order's price | Pricing |", "| Price | An order's price | Pricing | R-005 |")
+        grandchild = GRANDCHILD_DOMAIN.replace("| Class | What it is | Owner |\n|---|---|---|\n",
+                                               "| Class | What it is | Owner | Source |\n|---|---|---|---|\n")
+        grandchild = grandchild.replace("| Price | An order's price | Calc |", "| Price | An order's price | Calc | PRJ-02 R-005 |")
+        grandchild = grandchild.replace("| RuleSet | Pricing rules | RuleSet |", "| RuleSet | Pricing rules | RuleSet | |")
+        (self.grandchild / "domain-model.md").write_text(grandchild, encoding="utf-8")
+        (self.child / "domain-model.md").write_text(child, encoding="utf-8")
+        _, out = self.run_main("--home", "Order=01", "--home", "Price=01/01")
+        self.assertIn("MANUAL 01/01: Price's Source cites R-005 from 01, which names no project", out)
+
+        # once 01 states its project, the reference is written with it
+        (self.child / "domain-model.md").write_text("**Source Requirements**: PRJ-03 R-005\n\n" + child, encoding="utf-8")
+        code, out = self.run_main("--apply", "--home", "Order=01", "--home", "Price=01/01")
+        self.assertEqual(code, 0, out)
+        self.assertNotIn("names no project", out)
+        self.assertIn("| Price | An order's price | Calc | PRJ-02 R-005, PRJ-03 R-005 |", self.read(self.grandchild))
+        self.assertEqual(plan(self.proc)[0], {})
+
     def test_moved_row_with_an_owner_from_elsewhere_is_flagged(self):
         (self.grandchild / "domain-model.md").write_text(GRANDCHILD_DOMAIN.replace("| Price | An order's price | Calc |\n", ""),
                                                          encoding="utf-8")
@@ -242,23 +266,38 @@ class PlaceTest(unittest.TestCase):
 
 class MergeCellTest(unittest.TestCase):
     def test_a_range_is_kept_whole_and_covers_its_numbers(self):
-        self.assertEqual(merge_cell([("01", "R-010 to R-016"), ("", "R-012, R-020")]), ("R-010 to R-016, R-020", []))
+        self.assertEqual(merge_cell([("01", "R-010 to R-016"), ("", "R-012, R-020")]), ("R-010 to R-016, R-020", [], []))
         self.assertEqual(merge_cell([("01", "R-010–R-016"), ("", "R-010 to R-016")])[0], "R-010–R-016")
 
     def test_a_project_prefix_stays_with_its_reference(self):
-        self.assertEqual(merge_cell([("01", "R-001"), ("", "PRJ-01 R-003")]), ("R-001, PRJ-01 R-003", []))
+        self.assertEqual(merge_cell([("01", "R-001"), ("", "PRJ-01 R-003")]), ("R-001, PRJ-01 R-003", [], []))
         # PRJ-01 R-003 is not R-003 of the home's own project
         self.assertEqual(merge_cell([("01", "R-003"), ("", "PRJ-01 R-003")])[0], "R-003, PRJ-01 R-003")
 
     def test_an_id_with_a_prefix_of_several_parts_is_kept_whole(self):
         self.assertEqual(REF.findall("see SCOPE-ABC-001 and PRJ-01 SCOPE-ABC-003"), ["SCOPE-ABC-001", "PRJ-01 SCOPE-ABC-003"])
         self.assertEqual(merge_cell([("01", "SCOPE-ABC-001"), ("", "SCOPE-ABC-001, SCOPE-ABC-002")]),
-                         ("SCOPE-ABC-001, SCOPE-ABC-002", []))
+                         ("SCOPE-ABC-001, SCOPE-ABC-002", [], []))
         self.assertEqual(merge_cell([("01", "SCOPE-ABC-001 to SCOPE-ABC-005"), ("", "SCOPE-ABC-003, ABC-003")])[0],
                          "SCOPE-ABC-001 to SCOPE-ABC-005, ABC-003")
 
+    def test_a_reference_belongs_to_its_models_project(self):
+        cell = [("01", "PRJ-02 R-005"), ("", "R-005")]
+        self.assertEqual(merge_cell(cell, {"01": None, "": "PRJ-02"}), ("PRJ-02 R-005", [], []))
+        self.assertEqual(merge_cell(cell, {"01": None, "": "PRJ-03"}), ("PRJ-02 R-005, PRJ-03 R-005", [], []))
+        # the model names no project: the reference is kept as written and reported
+        self.assertEqual(merge_cell(cell, {"01": None, "": None}), ("PRJ-02 R-005, R-005", [], [("", "R-005")]))
+
+    def test_projects_are_written_only_when_a_cell_mixes_them(self):
+        self.assertEqual(merge_cell([("01", "R-001"), ("", "R-002")], {"01": "PRJ-02", "": "PRJ-02"}), ("R-001, R-002", [], []))
+        # the home's list takes its project from its first reference
+        self.assertEqual(merge_cell([("01", "R-001, R-002"), ("", "R-009")], {"01": "PRJ-02", "": "PRJ-03"}),
+                         ("PRJ-02 R-001, R-002, PRJ-03 R-009", [], []))
+        self.assertEqual(merge_cell([("01", "R-001"), ("", "PRJ-03 R-009")], {"01": None, "": None}),
+                         ("R-001, PRJ-03 R-009", [], [("01", "R-001")]))
+
     def test_a_project_alone_is_not_a_reference(self):
-        text, differing = merge_cell([("01", "Pricing rules"), ("", "Rules agreed in PRJ-02")])
+        text, differing, _ = merge_cell([("01", "Pricing rules"), ("", "Rules agreed in PRJ-02")])
         self.assertEqual(text, "Pricing rules")
         self.assertEqual(differing, [("", "Rules agreed in PRJ-02")])
 

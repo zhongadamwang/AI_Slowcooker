@@ -17,6 +17,9 @@
                                      outside that sub-domain, and lists it under Exposed from Sub-Domains (ERROR)
   HE-5 Cross-Boundary Relationship   a relationship between classes with different homes is stated in the lowest
                                      model containing both (ERROR)
+  HT-1 Project-Named References      in a process whose references cite more than one project, every reference
+                                     in a Source Requirements line or an entities table's reference column names
+                                     its project, or follows one in the same list that does (WARNING)
 
 Organization master data (classes owned by the Organization in the organization's domain-model.md, in the
 orgModel folder) belongs to no process: every process references it by name at any level. The classes a process
@@ -41,9 +44,9 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "hierarchy-management" / "scripts"))
-from build_metadata import (DISPOSITION, FENCE, MASTER_OWNER, ORGANIZATION_DOMAIN_MODEL, build,  # noqa: E402
-                            markdown_tables, organization_master_data, parse_collaboration, parse_domain_model,
-                            parse_exposed)
+from build_metadata import (DISPOSITION, FENCE, MASTER_OWNER, ORGANIZATION_DOMAIN_MODEL, PROJECT_ID,  # noqa: E402
+                            REF_COLUMN, SOURCE_REQUIREMENTS, build, markdown_tables, organization_master_data,
+                            parse_collaboration, parse_domain_model, parse_exposed, ref_projects, table_column)
 from metadata_schema import disposition_of  # noqa: E402
 
 RULES = {
@@ -54,6 +57,7 @@ RULES = {
     "HE-3": "Single Home",
     "HE-4": "Justified Exposure",
     "HE-5": "Cross-Boundary Relationship",
+    "HT-1": "Project-Named References",
 }
 CLASS_LINE = re.compile(r"^\s*class\s+([A-Za-z_][\w]*)(?:\s*:::\s*(\w+))?", re.M)
 ROLE_STYLES = {"actor", "boundary", "control"}
@@ -345,6 +349,37 @@ def entities_table(path):
     return out
 
 
+def reference_findings(process_dir, models, add):
+    """HT-1: when the references of a process cite more than one project, each names its project. References are
+    read from Source Requirements lines and from the reference column of each entities table."""
+    places = []  # (location, text)
+    for rel in sorted(models):
+        for name in ("main.md", "collaboration.md", "domain-model.md"):
+            path = process_dir / model_path(rel, name)
+            if not path.is_file():
+                continue
+            text = path.read_text(encoding="utf-8")
+            places += [(f"{model_path(rel, name)}: Source Requirements", line) for line in SOURCE_REQUIREMENTS.findall(text)]
+            if name != "domain-model.md":
+                continue
+            for heading, header, rows in markdown_tables(text):
+                if re.search(r"entit|business class", heading, re.I) and header and header[0].lower() == "class":
+                    cols = [table_column(h) for h in header]
+                    if REF_COLUMN in cols:
+                        i = cols.index(REF_COLUMN)
+                        places += [(f"{model_path(rel, name)}: {re.sub(r'[`*_]', '', r[0]).strip()}", r[i])
+                                   for r in rows if len(r) > i]
+                    break
+    projects = sorted({p for _, text in places for p in re.findall(PROJECT_ID, text)})
+    if len(projects) < 2:
+        return
+    for location, text in places:
+        for ref, _, named in ref_projects(text):
+            if not named:
+                add("HT-1", "WARNING", location, f"{ref} names no project, but this process cites {', '.join(projects)}; "
+                    f"write it as '<project> {ref}'")
+
+
 def check(process_dir, relaxed=False):
     """Return findings for one process folder: dicts with rule, severity, location, message; HE-3 to HE-5
     findings also have model, the folder ("" is the root) that is the class's home or should state the relationship."""
@@ -439,6 +474,7 @@ def analyse(process_dir, relaxed=False):
     # classes drawn here but defined only by another process
     placement.foreign = defined_elsewhere(process_dir, set().union(*placement.drawn.values()) - set(placement.defined_in))
     placement_findings(placement, nodes, add)
+    reference_findings(process_dir, models, add)
     return findings, placement
 
 

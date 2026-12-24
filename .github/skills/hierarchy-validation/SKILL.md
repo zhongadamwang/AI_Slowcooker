@@ -1,6 +1,6 @@
 ---
 name: hierarchy-validation
-description: Authoritative structural integrity checker for EDPS process hierarchies. Checks cross-level participant type consistency (control-type participants at Level N must appear as external actors at Level N+1), boundary rule compliance at every level, cross-reference link integrity through the full tree, participant label/type propagation, decomposition coverage (every control has a recorded disposition) and entity allocation (every business class resolves and has an owner and one home, shown above it only when a relationship crosses its boundary). Owns all file/link integrity and structural naming rules; other skills (e.g., edps-compliance) delegate to it via a pre-condition gate instead of re-implementing them. Supports full-tree and incremental single-branch validation, with per-level, per-rule reports, severity classification, and auto-fix suggestions. Use to validate hierarchy structural integrity, check cross-level type consistency, verify navigation links, or validate a specific branch of the hierarchy.
+description: Authoritative structural integrity checker for EDPS process hierarchies. Checks cross-level participant type consistency (control-type participants at Level N must appear as external actors at Level N+1), boundary rule compliance at every level, cross-reference link integrity through the full tree, participant label/type propagation, decomposition coverage (every control has a recorded disposition) and entity allocation (every business class resolves and has an owner and one home, shown above it only when a relationship crosses its boundary) and project-named references (when a process cites several projects, each reference says which). Owns all file/link integrity and structural naming rules; other skills (e.g., edps-compliance) delegate to it via a pre-condition gate instead of re-implementing them. Supports full-tree and incremental single-branch validation, with per-level, per-rule reports, severity classification, and auto-fix suggestions. Use to validate hierarchy structural integrity, check cross-level type consistency, verify navigation links, or validate a specific branch of the hierarchy.
 license: MIT
 ---
 
@@ -74,6 +74,14 @@ The business classes of a model are the rows of the entities table in its `domai
 | HE-3 | Single Home | ERROR / WARNING | Every business class is defined in exactly one model of the process, and its owner there is not a decomposed control. Other models show it without attributes. A class another process also defines, or organization master data with a row in the process, is an ERROR. WARNING when a class is drawn but defined in no model, or when only the collaboration messages suggest a lower home. A class owned by a `planned` control is reported as **pending allocation** (INFO, not a failure) until its sub-model exists. |
 | HE-4 | Justified Exposure | ERROR | A model shows a class from one of its sub-domains only when the class relates to a class outside that sub-domain, and lists it in its `Exposed from Sub-Domains` table with a link to its home and the reason. |
 | HE-5 | Cross-Boundary Relationship | ERROR | A relationship between classes with different homes is stated in the class diagram of the lowest model that contains both homes. A relationship to a shared class (organization master data, or a class of the process root) is stated in the other class's home; one between two organization master data classes, in the organization's domain model. |
+
+### Group HT — Traceability Rules
+
+A process's references are read from its `**Source Requirements**:` lines (in each model's `main.md`, `collaboration.md` and `domain-model.md`) and from the reference column of each entities table (headed `Source`, `Requirements`, `References` or an equivalent). A reference is an id (`R-005`, `FR-2.1`, `SCOPE-ABC-001`) or a range (`R-010 to R-016`), and it names its project when a project id stands before it (`PRJ-02 R-005`) or before an earlier reference in the same list (`PRJ-02 R-005, R-007`). A project id alone is not a reference.
+
+| Rule ID | Rule Name | Severity | Description |
+|---------|-----------|----------|-------------|
+| HT-1 | Project-Named References | WARNING | When the references of a process cite more than one project, every reference names its project. Projects number their requirements independently, so `R-005` alone is ambiguous there. A process whose references cite one project, or none, passes. |
 
 ### Group HN — Naming and Structure Rules
 
@@ -188,11 +196,11 @@ For each parent `collaboration.md` that has one or more child sub-folders:
 - **WARN** for each path inside its model folder over 80 characters (`--file-length`), even when the full path fits.
 - **INFO**: per tree, the longest path and how many more sub-model levels (3 characters each) fit below the deepest model folder with an 80-character file. This is information only. **There is no depth limit**: a tree is never failed or warned about because of its number of levels.
 
-### Step 4b — Apply Groups HC and HE (per process folder)
+### Step 4b — Apply Groups HC, HE and HT (per process folder)
 
 - Run `python3 .github/skills/hierarchy-validation/scripts/check_decomposition_coverage.py [--relaxed] [process-folder ...]` (add `--json` for machine-readable output). It reads the tree with `hierarchy-management`'s build/refresh parser (diagrams, `domain-model.md` files and the existing `hierarchy-metadata.json`), so the result is current even when the metadata has not been refreshed.
-- It prints PASS or FAIL for each of HC-1, HC-2 and HE-1 to HE-5 with the counts, then each finding with its location (`01/02/collaboration.md: OrderService`, `01/domain-model.md: Order`). INFO findings never fail a rule. The exit status is 1 when any ERROR is found.
-- **FAIL** HC-1 (ERROR, or WARNING with `--relaxed`), HE-1, HE-3, HE-4 and HE-5 for each reported ERROR; **WARN** for HC-2, HE-2 and an HE-3 warning.
+- It prints PASS or FAIL for each of HC-1, HC-2, HE-1 to HE-5 and HT-1 with the counts, then each finding with its location (`01/02/collaboration.md: OrderService`, `01/domain-model.md: Order`). INFO findings never fail a rule. The exit status is 1 when any ERROR is found.
+- **FAIL** HC-1 (ERROR, or WARNING with `--relaxed`), HE-1, HE-3, HE-4 and HE-5 for each reported ERROR; **WARN** for HC-2, HE-2, an HE-3 warning and HT-1.
 - `--homes` lists each class under its home instead of checking. A `*` marks a suggested home, for the model's owner to confirm.
 - No auto-fix: a disposition, an owner and a class's home are decisions for the model's owner. `hierarchy-management`'s backfill preview proposes dispositions for review.
 
@@ -372,6 +380,12 @@ Hierarchy Validation — [scope path]
 | HE-4 | Justified Exposure | ✅/❌ | [n] |
 | HE-5 | Cross-Boundary Relationship | ✅/❌ | [n] |
 
+### Group HT — Traceability
+
+| Rule | Name | Status | Violations |
+|------|------|--------|------------|
+| HT-1 | Project-Named References | ✅/⚠️ | [n] |
+
 ## Violations Detail
 
 ### ❌ [Rule ID]: [Rule Name]
@@ -431,6 +445,7 @@ This enables fast validation after making changes to a single sub-tree without r
 | HE-3 | Keep the class's row, attributes and owner in its home model only; delete the other definitions, or reduce them to references |
 | HE-4 | Remove the class from the model when it is internal to a sub-domain; otherwise move it from the entities table to `Exposed from Sub-Domains` |
 | HE-5 | Draw the relationship in the class diagram of the model the finding names |
+| HT-1 | Write the project before the reference (`PRJ-02 R-005`), or before the first reference of its list |
 | HN-1 | Convert the tree with `migration-tools` (old-form names), or rename the folder to its two-digit number and update all references |
 | HN-2 | Create the missing `collaboration.md` or `main.md` using `hierarchy-management` templates |
 | HN-3 | Renumber sub-folders to eliminate ordinal conflicts (assign unique two-digit prefixes in order) and update all references |

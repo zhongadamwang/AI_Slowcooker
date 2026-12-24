@@ -90,3 +90,14 @@ Source: [EDPS skills feedback, round 4](../Source%20Materials/EDPS%20skills%20fe
 | # | Feedback | Fix |
 |---|---|---|
 | 1 | An id with a two-part prefix (`SCOPE-ABC-001`) is cut to `ABC-001` | `REF_ID` allows any number of prefix parts, and a reference never starts right after a hyphen. A project id alone (`PRJ-02`) is still not a reference; one followed by letters (`PRJ-ABC-004`) is an ordinary id. Test added for two-part prefixes, ranges of them and their coverage. |
+
+## Feedback Round 5 (2026-12-24)
+
+Source: [EDPS skills feedback, round 5](../Source%20Materials/EDPS%20skills%20feedback%20entity%20placement%20-%20round%205.md).
+
+| # | Feedback | Fix |
+|---|---|---|
+| 1 | A merged reference cell can mix references with and without a project | In the reference column, `place_classes.py` gives a reference that names no project the project of its model's `**Source Requirements**:` lines, so `PRJ-02 R-005` and an `R-005` from a PRJ-02 model are one reference. When the merged cell cites more than one project, each reference is written with its project (the first of a list is enough); one whose model names no project, or several, is reported as `MANUAL`. A cell of one project is left as written. |
+| 2 | Suggested rule: when a process draws on more than one project, every reference names its project | New `hierarchy-validation` rule HT-1 Project-Named References (WARNING), in a new group HT (Traceability). It reads Source Requirements lines and entities-table reference columns; a reference names its project directly or through an earlier reference in the same list. orgmodel-update runs it on what it writes; `run_gate.py` knows the rule. Not yet scored by edps-compliance. orgModel 01, 02 and 03 pass. |
+
+The reference helpers (`REF`, `ref_parts`, `ref_projects`, `model_project`, `table_column`) moved to `build_metadata.py`, shared by the placement tool and the checker.

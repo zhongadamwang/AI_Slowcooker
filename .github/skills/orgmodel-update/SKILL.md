@@ -3,8 +3,8 @@ name: orgmodel-update
 description: Apply accepted changes to the organization's model documents in OrgDocument/orgModel - process overviews, domain models with class diagrams, process flows, collaboration diagrams, vocabulary, and test case lists - from a project's domain analysis and the accepted plans of process-merge, model-integration, and process-findtopandupdate, without overwriting files documentation-automation owns, and record what changed in orgmodel-update-summary.md. The only skill that writes the orgModel from project analysis. Use when analysis or an accepted integration plan should now be reflected in the organizational model, or when the user asks to update the orgModel, vocabulary, or test case list.
 license: MIT
 metadata:
-  version: 1.3.0
-  last-updated: "2026-12-23"
+  version: 1.3.1
+  last-updated: "2026-12-24"
 ---
 
 # OrgModel Update
@@ -267,7 +267,8 @@ The checks are `hierarchy-validation`'s HE-1 (Entity Participant Resolves), HE-2
 2. **HE-1 — ERROR.** An `entity` participant in a `collaboration.md` names no class in its own model's `domain-model.md`, by its id or through the node's `domain_class`. When the participant comes from this run, fix it before finishing: add the class to the domain model (or set `domain_class` to the class it stands for). Otherwise report it.
 3. **HE-2 — WARNING.** A business class has no owner, or its owner is not a control or entity participant of the same model. Add the owner when this run added the class and the owner is clear from the accepted change; otherwise report it for the model's owner to decide.
 4. **HE-3 to HE-5 — ERROR.** For a class this run added, a second definition, an unjustified or unlisted exposure, or a relationship stated in the wrong model is fixed before finishing, by [Class Placement](#class-placement). Findings about classes this run did not touch are reported; `hierarchy-management`'s `place_classes.py` fixes them.
-5. Write every finding (process, rule, severity, location, message, fix) to the `### Entity References` section of `orgmodel-update-summary.md`, and list unresolved HE-1 errors under Next Steps. HC findings in the same output are left to `hierarchy-management`; mention their count only.
+5. **HT-1 — WARNING.** When the process's references cite more than one project, a reference this run wrote in a `**Source Requirements**:` line or an entities table's reference column names its project (`PRJ-02 R-005`, or `PRJ-02 R-005, R-007` for a list). Fix the references this run wrote; report the others.
+6. Write every finding (process, rule, severity, location, message, fix) to the `### Entity References` section of `orgmodel-update-summary.md`, and list unresolved HE-1 errors under Next Steps. HC findings in the same output are left to `hierarchy-management`; mention their count only.
 
 **Structure Integrity**:
 - Confirm file naming conventions compliance
