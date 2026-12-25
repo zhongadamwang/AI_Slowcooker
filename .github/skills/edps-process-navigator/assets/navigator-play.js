@@ -132,7 +132,23 @@
     });
   }
 
-  const api = { SKIP, defaults, frames, choicesFor, options, view };
+  /* How long a frame stays when the scene plays by itself, in milliseconds: long enough to read the caption. */
+  const BASE_DWELL = { step: 2400, choice: 3000, none: 0 };
+  const TRAVEL = 700;  // the item's travel along its arrow at 1x
+  function dwell(v, speed) {
+    const s = speed > 0 ? speed : 1;
+    const words = v.kind === "choice" ? 0 : String(v.text || "").split(/\s+/).length;
+    const base = v.kind === "choice" ? BASE_DWELL.choice : v.kind === "none" ? 0 : BASE_DWELL.step + Math.max(0, words - 6) * 120;
+    return Math.round((base + (v.kind === "choice" || v.kind === "none" ? 0 : TRAVEL)) / s);
+  }
+
+  /* The point at t (0..1) on a quadratic arc {x1, y1, cx, cy, x2, y2}. */
+  function pointOn(arc, t) {
+    const u = 1 - t;
+    return { x: u * u * arc.x1 + 2 * u * t * arc.cx + t * t * arc.x2, y: u * u * arc.y1 + 2 * u * t * arc.cy + t * t * arc.y2 };
+  }
+
+  const api = { SKIP, TRAVEL, defaults, frames, choicesFor, options, view, dwell, pointOn };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.NavigatorPlay = api;
 })(typeof window !== "undefined" ? window : globalThis);

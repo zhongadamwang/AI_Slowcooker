@@ -27,6 +27,8 @@ for (const [name, call] of Object.entries(req.calls)) {
     const S = require(stage);
     const v = P.view(req.scene, args[0], args[1]);
     out[name] = require(page).frameMarkup(v, S.layout(req.scene), F, req.scene);
+  } else if (fn === "dwell" || fn === "pointOn") {
+    out[name] = P[fn](...args);
   } else {
     out[name] = P[fn](req.scene, ...args);
   }
@@ -120,6 +122,26 @@ class PlayTest(OrgModel, unittest.TestCase):
         self.assertEqual(got["v"]["travel"], ["OrderBook", "Billing"])
         self.assertIn('stroke="var(--input)"', got["m"]["msg"])
         self.assertEqual(got["m"]["spots"].count("<ellipse"), 2)
+
+    def test_items_travel_along_the_arc(self):
+        arc = {"x1": 100, "y1": 300, "cx": 200, "cy": 100, "x2": 300, "y2": 300}
+        got = self.run_js(self.scene, a=["pointOn", arc, 0], b=["pointOn", arc, 0.5], c=["pointOn", arc, 1])
+        self.assertEqual(got["a"], {"x": 100, "y": 300})
+        self.assertEqual(got["b"], {"x": 200, "y": 200})  # the top of the arc, where the item rests
+        self.assertEqual(got["c"], {"x": 300, "y": 300})
+        markup = self.run_js(self.scene, m=["frameMarkup", {}, 4])["m"]
+        self.assertEqual(set(markup["arc"]), {"x1", "y1", "cx", "cy", "x2", "y2"})
+        self.assertIn('class="moving"', markup["msg"])
+
+    def test_dwell_follows_speed_and_caption(self):
+        step = {"kind": "in", "text": "Read the line"}
+        long = {"kind": "in", "text": "Read every line of the order and check each one against the price list"}
+        got = self.run_js(self.scene, one=["dwell", step, 1], two=["dwell", step, 2], long=["dwell", long, 1],
+                          choice=["dwell", {"kind": "choice"}, 1], none=["dwell", {"kind": "none"}, 1])
+        self.assertEqual(got["two"] * 2, got["one"])
+        self.assertGreater(got["long"], got["one"])
+        self.assertGreater(got["choice"], 0)
+        self.assertEqual(got["none"], 0)
 
     def test_empty_scene_has_no_frames(self):
         self.write("01/01/collaboration.md", "# 01 - Intake\n\nNo diagram yet.\n")

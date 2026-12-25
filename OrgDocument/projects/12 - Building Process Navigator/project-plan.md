@@ -4,7 +4,7 @@
 **Archetype**: flat  
 **Start Date**: 2026-12-16  
 **Target Completion**: TBD (calendar uncommitted; 34.88 + 3.98 working days on PERT, 4–7 calendar days at the recorded pace)  
-**Status**: Phase 0 complete; navigator planned, estimated and scheduled; T12 to T19 and T21 complete; milestones M1 (scene data ready), M2 (design approved) and M3 (navigator playable) reached 2026-12-24; T20, T22 and T23 next  
+**Status**: Phase 0 complete; navigator planned, estimated and scheduled; T12 to T21 complete; milestones M1 (scene data ready), M2 (design approved) and M3 (navigator playable) reached 2026-12-24; T22 and T23 next  
 
 ## Executive Summary
 Build the process navigator: one self-contained HTML page that plays each orgModel process level as a game-style scene, with figures for the participants passing inputs and deliverables, step by step or animated, for stakeholders who do not read sequence diagrams. It covers every process and the organization's domain model, opens a model's flow, domain model and sub-processes, and links both ways with the org model map. Built as the skill `edps-process-navigator`. See [requirements](artifacts/Analysis/requirements.md), [goals](artifacts/Analysis/goals.md) and the [task breakdown](artifacts/Analysis/task-breakdown.md).

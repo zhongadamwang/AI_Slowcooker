@@ -3,9 +3,9 @@
 **Project**: 12 - Building Process Navigator
 **Last Updated**: 2026-12-24
 **Total Tasks**: 26
-**Completed**: 20
+**Completed**: 21
 **In Progress**: 0
-**Not Started**: 6
+**Not Started**: 5
 **Blocked**: 0
 
 ## Task List
@@ -31,7 +31,7 @@
 | [T17](T17-page-builder.md) | Assemble the single-page navigator | 3 | P0 | Complete | T12, T13 |
 | [T18](T18-stage-rendering.md) | Render a scene on the stage | 3 | P0 | Complete | T14, T16, T17 |
 | [T19](T19-step-through-playback.md) | Step through a scene | 3 | P0 | Complete | T18 |
-| [T20](T20-animation.md) | Animate a scene | 3 | P1 | Not Started | T19 |
+| [T20](T20-animation.md) | Animate a scene | 3 | P1 | Complete | T19 |
 | [T21](T21-level-navigation.md) | Move between levels and processes | 3 | P0 | Complete | T18 |
 | [T22](T22-model-access.md) | Open a model's flow, domain model and sub-processes | 3 | P1 | Not Started | T21 |
 | [T23](T23-map-links.md) | Link the navigator and the org model map both ways | 3 | P1 | Not Started | T21 |
@@ -55,6 +55,7 @@ Schedule set 2026-12-24 ([schedule](../artifacts/Analysis/project-schedule.md)),
 | 2026-12-24 | T18 | 3.33 | about 1 hour |
 | 2026-12-24 | T19 | 3.33 | about 1.5 hours |
 | 2026-12-24 | T21 | 2.75 | about 30 minutes |
+| 2026-12-24 | T20 | 2.33 | about 45 minutes |
 
 ## Blockers
 None

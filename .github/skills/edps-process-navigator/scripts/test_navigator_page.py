@@ -39,7 +39,7 @@ class PageTest(OrgModel, unittest.TestCase):
         self.assertNotIn("__SCENE_DATA__", html)
         self.assertNotIn("/*__", html)
         self.assertEqual(embedded_data(html)["scenes"], doc["scenes"])
-        for name in ("FigureCore", "NavigatorFigureSet", "NavigatorPage.start"):
+        for name in ("FigureCore", "NavigatorFigureSet", "NavigatorPage.start", 'id="play"', 'id="speed"', "prefers-reduced-motion"):
             self.assertIn(name, html)
 
     def test_page_makes_no_network_request(self):

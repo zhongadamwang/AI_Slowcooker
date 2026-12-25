@@ -96,6 +96,7 @@
           crumbs.appendChild(doc.createTextNode(s.name));
         }
       });
+      if (state.player) state.player.pause();
       state.player = root.NavigatorPage.renderScene(scene, figures, doc, enter, shared).player;
       if (state.saved[id]) {
         state.player.restore(state.saved[id]);
@@ -163,7 +164,7 @@
 
   /* SVG markup for what moves at a frame: the spotlights under the two participants, and the arrow with its item. */
   function frameMarkup(v, layout, figures, scene) {
-    if (v.kind === "none" || v.kind === "choice") return { spots: "", msg: "" };
+    if (v.kind === "none" || v.kind === "choice") return { spots: "", msg: "", arc: null };
     const lane = {};
     for (const l of layout.lanes) lane[l.id] = l;
     const byId = {};
@@ -174,7 +175,7 @@
     const marker = v.kind === "in" || v.kind === "out" ? v.kind : "call";
     const y = layout.floor - 140 * layout.scale;
     const [a, b] = v.travel.map(id => lane[id].x);
-    let d, px, py;
+    let d, px, py, arc = null;
     if (a === b) {  // a message to itself: a small loop above the figure
       d = `M${a - 14} ${y} C${a - 40} ${y - 70} ${a + 40} ${y - 70} ${a + 14} ${y}`;
       px = a; py = y - 54;
@@ -184,19 +185,22 @@
       const h = Math.min(y - 92, Math.max(64, 34 + Math.abs(x2 - x1) * 0.22));  // high enough for the item to clear the arrowhead
       d = `M${x1} ${y} Q${(x1 + x2) / 2} ${y - 2 * h} ${x2} ${y}`;
       px = (x1 + x2) / 2; py = y - h;
+      arc = { x1, y1: y, cx: (x1 + x2) / 2, cy: y - 2 * h, x2, y2: y };
     }
-    let msg = `<path d="${d}" fill="none" stroke="${colour}" stroke-width="3.5"${v.reply ? ' stroke-dasharray="9 7"' : ""} marker-end="url(#ah-${marker})"/>`;
+    let msg = `<path class="arrow" d="${d}" fill="none" stroke="${colour}" stroke-width="3.5"${v.reply ? ' stroke-dasharray="9 7"' : ""} marker-end="url(#ah-${marker})"/>`;
     const shown = v.items.slice(0, 3);
     if (shown.length) {
       shown.forEach((it, k) => {
         const dx = (k - (shown.length - 1) / 2) * 40;
         const role = it.role === "carry" ? "carry" : it.role;
-        msg += `<g transform="translate(${px + dx} ${py - (shown.length > 1 ? 26 : 0)})">${figures.itemBadge(figures.iconFor(byId[it.entity].label), role)}</g>`;
+        const dy = shown.length > 1 ? -26 : 0;
+        msg += `<g class="moving" data-dx="${dx}" data-dy="${dy}" transform="translate(${px + dx} ${py + dy})">` +
+          `${figures.itemBadge(figures.iconFor(byId[it.entity].label), role)}</g>`;
       });
     } else {
-      msg += `<g transform="translate(${px} ${py})">${figures.messageToken(v.reply ? "reply" : "request")}</g>`;
+      msg += `<g class="moving" data-dx="0" data-dy="0" transform="translate(${px} ${py})">${figures.messageToken(v.reply ? "reply" : "request")}</g>`;
     }
-    return { spots, msg };
+    return { spots, msg, arc };
   }
 
   /* Play a drawn scene: Back, Next, Restart, the step dots, the arrow keys, and the cards of a choice frame. */
@@ -204,11 +208,36 @@
     const $ = id => doc.getElementById(id);
     const Play = root.NavigatorPlay;
     const label = id => byId[id].label + (byId[id].figure === "entity" && shared && shared.has(byId[id].class) ? " (shared)" : "");
-    const st = { choices: {}, i: 0 };
+    const st = { choices: {}, i: 0, playing: false, speed: 1, timer: null, anim: null };
+    const reduced = () => !!(root.matchMedia && root.matchMedia("(prefers-reduced-motion: reduce)").matches);
     const byId = {};
     for (const p of scene.participants) byId[p.id] = p;
 
-    function draw() {
+    /* The items ride the arc from the sender to the top, where they rest; the arrow fades in meanwhile. */
+    function travel(arc) {
+      const moving = [...doc.querySelectorAll("#msg .moving")];
+      const arrow = doc.querySelector("#msg .arrow");
+      if (!arc || reduced() || !root.requestAnimationFrame) return;
+      const ms = Play.TRAVEL / st.speed;
+      const t0 = root.performance ? root.performance.now() : Date.now();
+      const place = t => {
+        const p = Play.pointOn(arc, t / 2);
+        moving.forEach(g => g.setAttribute("transform", `translate(${p.x + +g.dataset.dx * t} ${p.y + +g.dataset.dy * t})`));
+        if (arrow) arrow.setAttribute("opacity", 0.25 + 0.75 * t);
+      };
+      place(0);
+      const tick = now => {
+        const t = Math.min(1, (now - t0) / ms);
+        const eased = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+        place(eased);
+        st.anim = t < 1 ? root.requestAnimationFrame(tick) : null;
+      };
+      st.anim = root.requestAnimationFrame(tick);
+    }
+
+    function draw(moving) {
+      if (st.anim && root.cancelAnimationFrame) root.cancelAnimationFrame(st.anim);
+      st.anim = null;
       const v = Play.view(scene, st.choices, st.i);
       const active = new Set(v.kind === "none" || v.kind === "choice" ? [] : [v.from, v.to]);
       doc.querySelectorAll("#stage .fig").forEach(g => {
@@ -222,6 +251,7 @@
       const m = frameMarkup(v, layout, figures, scene);
       $("spots").innerHTML = m.spots;
       $("msg").innerHTML = m.msg;
+      if (moving) travel(m.arc);
       $("badges").innerHTML = v.loops.map(l => `<span class="badge">⟳ Repeats: ${esc(l)}</span>`).join("");
       const item = $("item");
       item.className = "item none";
@@ -241,7 +271,7 @@
           b.className = "choice" + (o.chosen ? " on" : "");
           b.innerHTML = `<span class="mark"></span><span>${esc(o.label)}<small>${o.steps ? `${o.steps} step${o.steps > 1 ? "s" : ""}` : "goes straight on"}` +
             `${o.chosen ? " · taken if you press Next" : ""}</small></span>`;
-          b.onclick = () => { st.choices[v.block] = o.branch; go(st.i + 1); };
+          b.onclick = () => { pause(); st.choices[v.block] = o.branch; go(st.i + 1, true); };
           $("choices").appendChild(b);
         });
       } else {
@@ -266,27 +296,63 @@
         b.className = (f.type === "choice" ? "ask " : "") + (k === st.i ? "on" : k < st.i ? "done" : "");
         b.title = f.type === "choice" ? "A choice" : `Step: ${scene.steps[f.n].text}`;
         b.setAttribute("aria-label", b.title);
-        b.onclick = () => go(k);
+        b.onclick = () => { pause(); go(k); };
         dots.appendChild(b);
       });
       $("back").disabled = $("restart").disabled = st.i <= 0;
       $("next").disabled = st.i >= fs.length - 1;
+      $("play").disabled = !fs.length;
+      $("play").textContent = st.playing ? "❚❚ Pause" : "▶ Play";
+      $("play").setAttribute("aria-pressed", st.playing ? "true" : "false");
     }
 
-    function go(i) {
+    function go(i, moving) {
       const n = Play.frames(scene, st.choices).length;
-      st.i = Math.max(0, Math.min(n - 1, i));
-      draw();
+      const to = Math.max(0, Math.min(n - 1, i));
+      const forward = to === st.i + 1;
+      st.i = to;
+      draw(moving && forward);
     }
 
-    $("next").onclick = () => go(st.i + 1);
-    $("back").onclick = () => go(st.i - 1);
-    $("restart").onclick = () => go(0);
+    /* Playing by itself: each frame stays for its dwell, then Next; a choice takes its highlighted card. */
+    function schedule() {
+      clearTimeout(st.timer);
+      if (!st.playing) return;
+      const fs = Play.frames(scene, st.choices);
+      if (st.i >= fs.length - 1) {
+        st.timer = setTimeout(pause, Play.dwell(Play.view(scene, st.choices, st.i), st.speed));
+        return;
+      }
+      st.timer = setTimeout(() => { go(st.i + 1, true); schedule(); }, Play.dwell(Play.view(scene, st.choices, st.i), st.speed));
+    }
+    function playNow() {
+      if (!Play.frames(scene, st.choices).length) return;
+      if (st.i >= Play.frames(scene, st.choices).length - 1) go(0);
+      st.playing = true;
+      draw();
+      schedule();
+    }
+    function pause() {
+      clearTimeout(st.timer);
+      if (st.playing) {
+        st.playing = false;
+        draw();
+      }
+    }
+
+    $("next").onclick = () => { pause(); go(st.i + 1, true); };
+    $("back").onclick = () => { pause(); go(st.i - 1); };
+    $("restart").onclick = () => { pause(); go(0); };
+    $("play").onclick = () => (st.playing ? pause() : playNow());
+    $("speed").onchange = () => { st.speed = +$("speed").value || 1; if (st.playing) schedule(); };
+    st.speed = +$("speed").value || 1;
     doc.onkeydown = e => {
+      if (e.target && /^(SELECT|INPUT|TEXTAREA|BUTTON)$/.test(e.target.tagName) && e.key === " ") return;
       if (e.target && /^(SELECT|INPUT|TEXTAREA)$/.test(e.target.tagName)) return;
-      if (e.key === "ArrowRight") { e.preventDefault(); go(st.i + 1); }
-      else if (e.key === "ArrowLeft") { e.preventDefault(); go(st.i - 1); }
-      else if (e.key === "Home") { e.preventDefault(); go(0); }
+      if (e.key === "ArrowRight") { e.preventDefault(); pause(); go(st.i + 1, true); }
+      else if (e.key === "ArrowLeft") { e.preventDefault(); pause(); go(st.i - 1); }
+      else if (e.key === "Home") { e.preventDefault(); pause(); go(0); }
+      else if (e.key === " ") { e.preventDefault(); st.playing ? pause() : playNow(); }
     };
     go(0);
     /* Show the step and choices a scene was left at. */
@@ -294,7 +360,7 @@
       st.choices = Object.assign({}, saved.choices);
       go(saved.i);
     }
-    return { go, restore, state: st };
+    return { go, restore, play: playNow, pause, state: st };
   }
 
   /* Draw a scene on the stage and play it; `open` steps into another scene (a sub-scene's sign calls it), and
