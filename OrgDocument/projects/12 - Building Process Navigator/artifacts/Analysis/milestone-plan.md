@@ -10,6 +10,8 @@
 
 **Criteria**: Every scene, role and item is in the validated scene data.
 
+**Reached**: 2026-12-24 (T13, T14), against a target of working day 11.8.
+
 ## M2 - Design approved
 
 **Target**: working day 6.21  

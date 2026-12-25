@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check Process Navigator scene data against references/scene-data-format.md (format 1.0).
+"""Check Process Navigator scene data against references/scene-data-format.md (format 1.1).
 
 Usage:
   python3 scene_format.py FILE [FILE ...]
@@ -8,12 +8,14 @@ import json
 import sys
 
 FORMAT = "process-navigator-scenes"
-VERSION = "1.0"
+VERSION = "1.1"
 TOP = ["format", "format_version", "generated_at", "sources", "processes", "scenes", "organization", "warnings"]
 TYPES = {"actor", "boundary", "control", "entity"}
 ARROWS = {"->>": "request", "->": "request", "-x": "request", "-->>": "reply", "-->": "reply", "--x": "reply",
           "-)": "async", "--)": "async"}
 BLOCK_KINDS = {"alt", "opt", "loop", "par", "critical", "break"}
+FIGURES = {"person", "team", "boundary", "control", "entity"}
+ITEM_ROLES = {"in", "out", "carry"}
 SOURCE_KINDS = {"index", "collaboration", "domain-model"}
 
 
@@ -52,9 +54,10 @@ def _shape(obj, fields, where, errors):
 
 SCENE = {"id": "str", "name": "str", "process": "str", "level": "int", "path": "str", "parent": "odict",
          "participants": "list", "boxes": "list", "steps": "list", "blocks": "list"}
-PARTICIPANT = {"id": "str", "label": "str", "type": "str", "box": "ostr", "sub_scene": "ostr"}
+PARTICIPANT = {"id": "str", "label": "str", "type": "str", "figure": "str", "class": "ostr", "box": "ostr", "sub_scene": "ostr"}
 STEP = {"n": "int", "from": "str", "to": "str", "text": "text", "arrow": "str", "kind": "str", "block": "ostr",
-        "branch": "oint"}
+        "branch": "oint", "items": "list"}
+ITEM = {"entity": "str", "class": "str", "role": "str", "written_at": "oint"}
 BLOCK = {"id": "str", "kind": "str", "parent": "ostr", "parent_branch": "oint", "branches": "list"}
 BRANCH = {"label": "ostr", "first": "oint", "last": "oint"}
 
@@ -119,6 +122,11 @@ def validate(doc):
             pids.add(p["id"])
             if p["type"] not in TYPES:
                 errors.append(f"{where}: participant {p['id']} has type '{p['type']}' (expected one of {sorted(TYPES)})")
+            expected = ({"person", "team"} if p["type"] == "actor" else {p["type"]})
+            if p["figure"] not in expected:
+                errors.append(f"{where}: participant {p['id']} ({p['type']}) has figure '{p['figure']}' (expected {' or '.join(sorted(expected))})")
+            if (p["type"] == "entity") != (p["class"] is not None):
+                errors.append(f"{where}: participant {p['id']}: an entity, and only an entity, names its class")
             if p["sub_scene"] is not None:
                 subs[p["id"]] = p["sub_scene"]
         box_labels = set()
@@ -156,6 +164,7 @@ def validate(doc):
             elif b["parent_branch"] is not None:
                 errors.append(f"{where}: block {b['id']} has a parent_branch but no parent")
 
+        by_id = {p["id"]: p for p in sc["participants"] if isinstance(p, dict) and "id" in p}
         for j, st in enumerate(sc["steps"]):
             if not _shape(st, STEP, f"{where} steps[{j}]", errors):
                 continue
@@ -177,6 +186,27 @@ def validate(doc):
                     errors.append(f"{where}: step {j} names branch {st['branch']} of {st['block']}, which does not exist")
                 elif not (br[st["branch"]]["first"] is not None and br[st["branch"]]["first"] <= j <= br[st["branch"]]["last"]):
                     errors.append(f"{where}: step {j} lies outside branch {st['branch']} of {st['block']}")
+            for k, it in enumerate(st["items"]):
+                if not _shape(it, ITEM, f"{where} step {j} items[{k}]", errors):
+                    continue
+                ent = by_id.get(it["entity"])
+                if ent is None or ent.get("type") != "entity":
+                    errors.append(f"{where}: step {j} item names {it['entity']}, which is not an entity of the scene")
+                elif it["class"] != ent.get("class"):
+                    errors.append(f"{where}: step {j} item {it['entity']} has class '{it['class']}', not its entity's '{ent.get('class')}'")
+                if it["role"] not in ITEM_ROLES:
+                    errors.append(f"{where}: step {j} item role '{it['role']}' (expected one of {sorted(ITEM_ROLES)})")
+                elif it["role"] in ("in", "out"):
+                    if it["entity"] != st["to"] or it["written_at"] is not None or len(st["items"]) != 1:
+                        errors.append(f"{where}: step {j}: an input or deliverable is the one entity the message goes to, with no written_at")
+                else:
+                    if st["kind"] != "reply":
+                        errors.append(f"{where}: step {j}: only a reply carries items")
+                    w = it["written_at"]
+                    src = sc["steps"][w] if isinstance(w, int) and 0 <= w < j else None
+                    if not (isinstance(src, dict) and src.get("to") == it["entity"]
+                            and any(isinstance(x, dict) and x.get("role") == "out" for x in src.get("items", []))):
+                        errors.append(f"{where}: step {j} carries {it['entity']} written at step {w}, which is no earlier deliverable into it")
 
         for pid, child in subs.items():
             if child not in scenes:
@@ -184,6 +214,12 @@ def validate(doc):
             elif scenes[child]["parent"] != {"scene": sid, "participant": pid}:
                 errors.append(f"{where}: participant {pid} opens scene {child}, but that scene's parent is {scenes[child]['parent']}")
         par = sc["parent"]
+        for p in sc["participants"]:
+            if isinstance(p, dict) and p.get("type") == "actor" and par is not None and par.get("participant") == p.get("id") \
+                    and p.get("figure") != "team":
+                errors.append(f"{where}: actor {p.get('id')} is the participant the scene above decomposes, so its figure is 'team'")
+            if isinstance(p, dict) and p.get("figure") == "team" and (par is None or par.get("participant") != p.get("id")):
+                errors.append(f"{where}: participant {p.get('id')} is drawn as the parent process, but the scene above decomposes {par and par.get('participant')}")
         if par is not None:
             if set(par) != {"scene", "participant"}:
                 errors.append(f"{where}: parent must have 'scene' and 'participant'")

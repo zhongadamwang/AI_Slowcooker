@@ -1,6 +1,7 @@
-# Process Navigator — Scene Data Format 1.0
+# Process Navigator — Scene Data Format 1.1
 
 **Status**: Normative for `build_scene_data.py` and `scene_format.py`
+**Versions**: 1.0 scenes, steps and blocks; 1.1 adds each participant's figure and class and each step's items
 **Last Updated**: 2026-12-24
 
 The navigator page reads one JSON document, the **scene data**. The builder ([`scripts/build_scene_data.py`](../scripts/build_scene_data.py)) writes it from the orgModel, [`scripts/scene_format.py`](../scripts/scene_format.py) checks it, and the page never reads orgModel files itself.
@@ -14,13 +15,16 @@ The navigator page reads one JSON document, the **scene data**. The builder ([`s
 | Step | A message line, in written order |
 | Block | An `alt`, `opt`, `loop`, `par`, `critical` or `break` block; `else`, `and` and `option` start its further branches |
 | Sub-scene | A `%% Decomposition: <participant> → <folder>/collaboration.md` line in the model above |
+| Figure | The participant's stereotype; an actor is a `person`, or a `team` when it is the participant the model above decomposes into this one (the parent process calling down) |
+| Item | A message to an entity starting with Read (an input from it) or Write, Update or Create (a deliverable into it); a reply carries what was written since its request |
+| Class | An entity's `domain_class` in `hierarchy-metadata.json`, else its participant id |
 
 ## Top Level
 
 | Field | Type | Meaning |
 |---|---|---|
 | `format` | string | Always `"process-navigator-scenes"` |
-| `format_version` | string | `"1.0"` |
+| `format_version` | string | `"1.1"` |
 | `generated_at` | string | UTC time of the build, `YYYY-MM-DDTHH:MM:SSZ`; the only field that changes when the orgModel has not |
 | `sources` | array | `{kind, path}` for each file read: `index`, `collaboration` or `domain-model`; paths relative to the repository root |
 | `processes` | array | `{id, name, scene}` in index order; `scene` is the id of the process's top scene |
@@ -38,7 +42,7 @@ The navigator page reads one JSON document, the **scene data**. The builder ([`s
 | `level` | integer | 1 for a process, then as the index gives it (2 for `01/03`, 3 for `01/05/02`) |
 | `path` | string | Its `collaboration.md`, relative to the repository root |
 | `parent` | object or null | `{scene, participant}`: the scene above and the participant that decomposes into this one; `null` for a process's top scene, or when no participant above links to it (warned) |
-| `participants` | array | In declaration order: `{id, label, type, box, sub_scene}`; `type` is `actor`, `boundary`, `control` or `entity`; `box` is the label of its box or `null`; `sub_scene` is the id of the scene it decomposes into or `null` |
+| `participants` | array | In declaration order: `{id, label, type, figure, class, box, sub_scene}`; `type` is `actor`, `boundary`, `control` or `entity`; `figure` is `person` or `team` for an actor and the type otherwise; `class` is an entity's class (`null` for other types); `box` is the label of its box or `null`; `sub_scene` is the id of the scene it decomposes into or `null` |
 | `boxes` | array | `{label, participants}` in declaration order |
 | `steps` | array | The messages, see below |
 | `blocks` | array | The blocks, see below, in the order they open |
@@ -55,6 +59,17 @@ A scene whose `collaboration.md` has no sequence diagram has empty `participants
 | `arrow` | string | The arrow as written |
 | `kind` | string | `request` for `->>`, `->`, `-x`; `reply` for `-->>`, `-->`, `--x`; `async` for `-)`, `--)` |
 | `block`, `branch` | string or null, integer or null | The innermost block the message sits in and the branch of it (0 for the first); both `null` outside every block |
+| `items` | array | What the step moves: `{entity, class, role, written_at}`, see below; empty for most requests |
+
+### Items
+
+| Role | When | `entity` | `written_at` |
+|---|---|---|---|
+| `in` | A request to an entity whose caption starts with Read | The entity, the one item of the step | `null` |
+| `out` | A request to an entity whose caption starts with Write, Update or Create | The entity, the one item of the step | `null` |
+| `carry` | A reply: every entity that received a deliverable after the reply's request (the last earlier request from the reply's receiver to its sender) and before the reply, each once, in order | The entity written | The step of its first deliverable in that span |
+
+`written_at` lets the page drop what a reply carries from a branch the viewer did not play. A request to an entity with another verb has no item and a warning; so does a reply with no request before it. The verbs are matched on the caption's first word, ignoring case; the models are read as they are.
 
 A message naming a participant that is not declared is not played, and is warned.
 
@@ -78,14 +93,17 @@ Playing a block is the page's concern (see the scene design): an `alt` pauses on
 - an arrow and its kind disagree;
 - a step names a block or branch that does not exist, or lies outside that branch's range;
 - a block's parent or parent branch does not exist, or an `opt`, `loop` or `break` has more than one branch;
-- a participant's `sub_scene` and that scene's `parent` do not point at each other, or a parent lies in another process.
+- a participant's `sub_scene` and that scene's `parent` do not point at each other, or a parent lies in another process;
+- an actor's figure is `team` but it is not the participant the scene above decomposes, or the reverse;
+- an entity has no class, or another participant has one;
+- an input or deliverable is not the entity its step goes to, a non-reply carries items, or a carried item's `written_at` is not an earlier deliverable into that entity.
 
 ## Example
 
 ```json
 {
   "format": "process-navigator-scenes",
-  "format_version": "1.0",
+  "format_version": "1.1",
   "generated_at": "2026-12-24T12:00:00Z",
   "sources": [{"kind": "index", "path": "OrgDocument/orgModel/hierarchy-index.json"}],
   "processes": [{"id": "01", "name": "Order Handling", "scene": "01"}],
@@ -93,13 +111,16 @@ Playing a block is the page's concern (see the scene design): an `alt` pauses on
     {"id": "01", "name": "Order Handling", "process": "01", "level": 1,
      "path": "OrgDocument/orgModel/01/collaboration.md", "parent": null,
      "participants": [
-       {"id": "Clerk", "label": "Clerk", "type": "actor", "box": null, "sub_scene": null},
-       {"id": "Intake", "label": "Intake", "type": "control", "box": "Office", "sub_scene": null},
-       {"id": "OrderBook", "label": "Order Book", "type": "entity", "box": "Office", "sub_scene": null}],
+       {"id": "Clerk", "label": "Clerk", "type": "actor", "figure": "person", "class": null, "box": null, "sub_scene": null},
+       {"id": "Intake", "label": "Intake", "type": "control", "figure": "control", "class": null, "box": "Office", "sub_scene": null},
+       {"id": "OrderBook", "label": "Order Book", "type": "entity", "figure": "entity", "class": "OrderBook", "box": "Office", "sub_scene": null}],
      "boxes": [{"label": "Office", "participants": ["Intake", "OrderBook"]}],
      "steps": [
-       {"n": 0, "from": "Clerk", "to": "Intake", "text": "Take the order", "arrow": "->>", "kind": "request", "block": null, "branch": null},
-       {"n": 1, "from": "Intake", "to": "OrderBook", "text": "Write the order", "arrow": "->>", "kind": "request", "block": "b1", "branch": 0}],
+       {"n": 0, "from": "Clerk", "to": "Intake", "text": "Take the order", "arrow": "->>", "kind": "request", "block": null, "branch": null, "items": []},
+       {"n": 1, "from": "Intake", "to": "OrderBook", "text": "Write the order", "arrow": "->>", "kind": "request", "block": "b1", "branch": 0,
+        "items": [{"entity": "OrderBook", "class": "OrderBook", "role": "out", "written_at": null}]},
+       {"n": 2, "from": "Intake", "to": "Clerk", "text": "Order taken", "arrow": "-->>", "kind": "reply", "block": null, "branch": null,
+        "items": [{"entity": "OrderBook", "class": "OrderBook", "role": "carry", "written_at": 1}]}],
      "blocks": [{"id": "b1", "kind": "opt", "parent": null, "parent_branch": null,
                  "branches": [{"label": "Order is complete", "first": 1, "last": 1}]}]}
   ],

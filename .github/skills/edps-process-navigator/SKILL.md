@@ -3,7 +3,7 @@ name: edps-process-navigator
 description: Build the Process Navigator for an organization - one self-contained HTML page that plays each process level in OrgDocument/orgModel as a scene for people who do not read sequence diagrams. Each collaboration diagram becomes a stage of flat, game-style SVG figures, played message by message with next/back controls, a caption, and the input or deliverable each step moves (entity Read is an input, Write/Update/Create a deliverable). Stepping into a decomposed control plays its sub-model's scene. The figures and item icons are designed for each organization from its own context and model, kept with its org model as navigator-figure-set.js and checked against a contract; a neutral default set is used until then. Covers every process in hierarchy-index.json, opens from disk with no server, and links both ways with the Org Model Map. Use when the user wants a process explained or presented as a story, wants the navigator built or refreshed, or wants the organization's figure set designed or updated.
 license: MIT
 metadata:
-  version: 0.4.0
+  version: 0.5.0
   last-updated: "2026-12-24"
 ---
 
@@ -22,7 +22,7 @@ Play an organization's processes as scenes. Where the Org Model Map is the struc
 
 ## Outputs
 
-- The scene data: one JSON document in [scene data format 1.0](references/scene-data-format.md) with every process, every scene, its participants, boxes, steps and blocks, the sub-scene links, the organization's master data classes and warnings.
+- The scene data: one JSON document in [scene data format 1.1](references/scene-data-format.md) with every process, every scene, its participants (with figure and class), boxes, steps (with the items they move) and blocks, the sub-scene links, the organization's master data classes and warnings.
 - One self-contained HTML page (`process-navigator.html`) with the scene data and figure set embedded. It opens from disk with no server.
 - The organization's figure set, `OrgDocument/orgModel/navigator-figure-set.js`, and a figure sheet for the owner to review.
 
@@ -92,7 +92,17 @@ python3 .github/skills/edps-process-navigator/scripts/build_scene_data.py --out 
 | `--out FILE` | print to stdout | File to write. It is not rewritten when only `generated_at` would change |
 | `--check` | off | Write nothing. Exit 1 when `--out` is missing or out of date |
 
-Every process in `hierarchy-index.json` and every model the index lists under it becomes a scene, so a new process needs no change here. Participants are read with `edps-hierarchy-management`'s parser; messages keep their caption, arrow (`request`, `reply` or `async`) and the `alt`/`opt`/`loop`/`par`/`critical`/`break` block and branch they sit in. `%% Decomposition:` lines link each decomposed participant to its sub-scene and back. The builder validates its result with `scene_format.py` and exits 1 if it breaks the format.
+Every process in `hierarchy-index.json` and every model the index lists under it becomes a scene, so a new process needs no change here. Participants are read with `edps-hierarchy-management`'s parser; messages keep their caption, arrow (`request`, `reply` or `async`) and the `alt`/`opt`/`loop`/`par`/`critical`/`break` block and branch they sit in. `%% Decomposition:` lines link each decomposed participant to its sub-scene and back.
+
+Each participant gets its figure: an actor is a `person`, or a `team` when it is the participant the model above decomposes into this one. Each entity gets its class (`domain_class` in `hierarchy-metadata.json`, else its id). Each step gets the items it moves:
+
+| Message | Item |
+|---|---|
+| To an entity, caption starting with Read | `in`: an input from that entity |
+| To an entity, caption starting with Write, Update or Create | `out`: a deliverable into that entity |
+| A reply | `carry`: each entity written since the reply's request, with the step that wrote it |
+
+The builder validates its result with `scene_format.py` and exits 1 if it breaks the format.
 
 Each problem is printed as `WARNING ...` and kept in `warnings`; nothing is dropped silently:
 
@@ -104,6 +114,8 @@ Each problem is printed as `WARNING ...` and kept in `warnings`; nothing is drop
 | `note is not played` / `could not be read` | A line the navigator does not play |
 | `which the index does not list; no sub-scene` | A decomposition link to a folder the index does not have; refresh the index |
 | `no participant of the model above decomposes into it` | A sub-model with no `%% Decomposition:` line above it |
+| `goes to entity X but does not start with Read, Write, Update or Create` | The step is shown with its caption and no item; reword the caption if it moves something |
+| `reply ... has no request ... before it` | A reply that answers no earlier request; it carries no items |
 
 Check a file with `python3 .github/skills/edps-process-navigator/scripts/scene_format.py "<folder>/scene-data.json"`.
 

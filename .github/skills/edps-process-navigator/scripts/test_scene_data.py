@@ -159,6 +159,70 @@ class BuildTest(OrgModel, unittest.TestCase):
         self.assertTrue(build_scene_data.same_content(a, b))
 
 
+class RolesAndItemsTest(OrgModel, unittest.TestCase):
+    def items(self, doc, sid):
+        return [(s["text"], [(i["entity"], i["role"], i["written_at"]) for i in s["items"]]) for s in self.scene(doc, sid)["steps"]]
+
+    def test_parent_process_actor_is_a_team_and_other_actors_are_people(self):
+        doc = self.build()
+        self.assertEqual({p["id"]: p["figure"] for p in self.scene(doc, "01")["participants"]},
+                         {"Clerk": "person", "Desk": "boundary", "Intake": "control", "Billing": "control", "OrderBook": "entity"})
+        self.assertEqual(self.scene(doc, "01/01")["participants"][0]["figure"], "team")
+
+    def test_read_is_an_input_and_write_a_deliverable(self):
+        got = dict(self.items(self.build(), "01"))
+        self.assertEqual(got["Write the order"], [("OrderBook", "out", None)])
+        self.assertEqual(got["Read the line"], [("OrderBook", "in", None)])
+        self.assertEqual(got["Take the order"], [])
+
+    def test_update_and_create_are_deliverables(self):
+        self.write("01/collaboration.md", TOP.replace("Write the order", "Update the order").replace("Read the line", "Create the line"))
+        got = dict(self.items(self.build(), "01"))
+        self.assertEqual(got["Update the order"], [("OrderBook", "out", None)])
+        self.assertEqual(got["Create the line"], [("OrderBook", "out", None)])
+
+    def test_reply_carries_exactly_what_was_written_since_its_request(self):
+        text = TOP.replace("    Clerk->>Desk: Hand in the order\n",
+                           "    Intake->>OrderBook: Write a draft\n    Clerk->>Desk: Hand in the order\n")
+        self.write("01/collaboration.md", text.replace("    Billing->>OrderBook: Read the line\n",
+                                                       "    Billing->>OrderBook: Read the line\n    Billing->>OrderBook: Write the total\n"))
+        got = dict(self.items(self.build(), "01"))
+        # the draft (step 0) comes before the Clerk's request (step 1), so the final reply does not carry it
+        self.assertEqual(got["Order taken"], [("OrderBook", "carry", 3)])
+        self.assertEqual(got["Ask for the missing part"], [("OrderBook", "carry", 3)])
+
+    def test_entity_message_with_another_verb_has_no_item_and_is_reported(self):
+        self.write("01/collaboration.md", TOP.replace("Read the line", "Check the line"))
+        doc = self.build()
+        self.assertEqual(dict(self.items(doc, "01"))["Check the line"], [])
+        self.assertTrue(any("'Check the line' goes to entity OrderBook but does not start with Read, Write, Update or Create" in w
+                            for w in doc["warnings"]))
+
+    def test_every_entity_message_yields_an_item_or_a_warning(self):
+        self.write("01/collaboration.md", TOP.replace("Read the line", "Log the line"))
+        doc = self.build()
+        for sc in doc["scenes"]:
+            types = {p["id"]: p["type"] for p in sc["participants"]}
+            for st in sc["steps"]:
+                if types[st["to"]] == "entity" and st["kind"] != "reply":
+                    self.assertTrue(st["items"] or any(f"step {st['n']} '{st['text']}'" in w for w in doc["warnings"]), st)
+
+    def test_reply_without_a_request_is_reported(self):
+        self.write("01/01/collaboration.md", SUB.replace("    Intake->>Check: Check the order\n", ""))
+        doc = self.build()
+        self.assertTrue(any("reply 'Checked' has no request" in w for w in doc["warnings"]))
+
+    def test_entity_class_comes_from_domain_class(self):
+        self.write("01/hierarchy-metadata.json", json.dumps({"nodes": {
+            "OrderBook": {"id": "OrderBook", "type": "entity", "source_diagram": "collaboration.md", "domain_class": "Ledger"}}}))
+        doc = self.build()
+        self.assertEqual(scene_format.validate(doc), [])
+        book = next(p for p in self.scene(doc, "01")["participants"] if p["id"] == "OrderBook")
+        self.assertEqual(book["class"], "Ledger")
+        self.assertEqual(dict((s["text"], s["items"]) for s in self.scene(doc, "01")["steps"])["Write the order"][0]["class"], "Ledger")
+        self.assertIsNone(next(p for p in self.scene(doc, "01")["participants"] if p["id"] == "Clerk")["class"])
+
+
 class WarningTest(OrgModel, unittest.TestCase):
     def test_model_without_diagram_is_an_empty_scene_with_a_warning(self):
         self.write("01/01/collaboration.md", "# 01 - Intake\n\nNo diagram yet.\n")
@@ -240,6 +304,23 @@ class FormatTest(OrgModel, unittest.TestCase):
         self.assertTrue(any("does not open this scene" in p or "parent is" in p for p in
                             self.broken(lambda d: d["scenes"][1].update(parent={"scene": "01", "participant": "Billing"}))))
 
+
+    def test_rejects_parent_figure_on_another_actor(self):
+        self.assertTrue(any("drawn as the parent process" in p for p in
+                            self.broken(lambda d: d["scenes"][0]["participants"][0].update(figure="team"))))
+        self.assertTrue(any("so its figure is 'team'" in p for p in
+                            self.broken(lambda d: d["scenes"][1]["participants"][0].update(figure="person"))))
+
+    def test_rejects_carried_item_with_no_deliverable_behind_it(self):
+        def bad(d):
+            last = d["scenes"][0]["steps"][-1]
+            last["items"][0]["written_at"] = 0
+        self.assertTrue(any("no earlier deliverable" in p for p in self.broken(bad)))
+
+    def test_rejects_input_on_a_message_to_another_participant(self):
+        def bad(d):
+            d["scenes"][0]["steps"][0]["items"] = [{"entity": "OrderBook", "class": "OrderBook", "role": "in", "written_at": None}]
+        self.assertTrue(any("one entity the message goes to" in p for p in self.broken(bad)))
 
 if __name__ == "__main__":
     unittest.main()

@@ -1,7 +1,7 @@
 {
   "format": "process-navigator-scenes",
-  "format_version": "1.0",
-  "generated_at": "2026-12-25T01:29:24Z",
+  "format_version": "1.1",
+  "generated_at": "2026-12-25T01:38:53Z",
   "sources": [
     {
       "kind": "index",
@@ -99,119 +99,153 @@
           "label": "Developer",
           "type": "actor",
           "box": null,
-          "sub_scene": null
+          "sub_scene": null,
+          "figure": "person",
+          "class": null
         },
         {
           "id": "ProjectOwner",
           "label": "Project Owner",
           "type": "actor",
           "box": null,
-          "sub_scene": null
+          "sub_scene": null,
+          "figure": "person",
+          "class": null
         },
         {
           "id": "AIAssistant",
           "label": "AI Assistant",
           "type": "boundary",
           "box": "EDPS Skill Development",
-          "sub_scene": null
+          "sub_scene": null,
+          "figure": "boundary",
+          "class": null
         },
         {
           "id": "ProjectTracking",
           "label": "Project Initialization and Tracking",
           "type": "control",
           "box": "EDPS Skill Development",
-          "sub_scene": "01/01"
+          "sub_scene": "01/01",
+          "figure": "control",
+          "class": null
         },
         {
           "id": "RequirementsProcessing",
           "label": "Requirements Processing",
           "type": "control",
           "box": "EDPS Skill Development",
-          "sub_scene": "01/02"
+          "sub_scene": "01/02",
+          "figure": "control",
+          "class": null
         },
         {
           "id": "DomainAnalysis",
           "label": "Domain Analysis",
           "type": "control",
           "box": "EDPS Skill Development",
-          "sub_scene": "01/03"
+          "sub_scene": "01/03",
+          "figure": "control",
+          "class": null
         },
         {
           "id": "Planning",
           "label": "Planning",
           "type": "control",
           "box": "EDPS Skill Development",
-          "sub_scene": "01/04"
+          "sub_scene": "01/04",
+          "figure": "control",
+          "class": null
         },
         {
           "id": "DesignVisualization",
           "label": "Design and Visualization",
           "type": "control",
           "box": "EDPS Skill Development",
-          "sub_scene": "01/05"
+          "sub_scene": "01/05",
+          "figure": "control",
+          "class": null
         },
         {
           "id": "ChangeIntegration",
           "label": "Process, Change and Model Integration",
           "type": "control",
           "box": "EDPS Skill Development",
-          "sub_scene": "01/06"
+          "sub_scene": "01/06",
+          "figure": "control",
+          "class": null
         },
         {
           "id": "ComplianceValidation",
           "label": "Compliance and Validation",
           "type": "control",
           "box": "EDPS Skill Development",
-          "sub_scene": "01/07"
+          "sub_scene": "01/07",
+          "figure": "control",
+          "class": null
         },
         {
           "id": "OrchestrationMeta",
           "label": "Orchestration and Meta",
           "type": "control",
           "box": "EDPS Skill Development",
-          "sub_scene": "01/08"
+          "sub_scene": "01/08",
+          "figure": "control",
+          "class": null
         },
         {
           "id": "ProjectRecord",
           "label": "Project Record",
           "type": "entity",
           "box": "EDPS Skill Development",
-          "sub_scene": null
+          "sub_scene": null,
+          "figure": "entity",
+          "class": "ProjectRecord"
         },
         {
           "id": "RequirementsSet",
           "label": "Requirements Set",
           "type": "entity",
           "box": "EDPS Skill Development",
-          "sub_scene": null
+          "sub_scene": null,
+          "figure": "entity",
+          "class": "RequirementsSet"
         },
         {
           "id": "DomainConcepts",
           "label": "Domain Concepts",
           "type": "entity",
           "box": "EDPS Skill Development",
-          "sub_scene": null
+          "sub_scene": null,
+          "figure": "entity",
+          "class": "DomainConcepts"
         },
         {
           "id": "TaskBreakdown",
           "label": "Task Breakdown",
           "type": "entity",
           "box": "EDPS Skill Development",
-          "sub_scene": null
+          "sub_scene": null,
+          "figure": "entity",
+          "class": "TaskBreakdown"
         },
         {
           "id": "OrgModel",
           "label": "Org Model",
           "type": "entity",
           "box": "EDPS Skill Development",
-          "sub_scene": null
+          "sub_scene": null,
+          "figure": "entity",
+          "class": "OrgModel"
         },
         {
           "id": "AIAgentSkill",
           "label": "AI Agent Skill",
           "type": "entity",
           "box": "EDPS Skill Development",
-          "sub_scene": null
+          "sub_scene": null,
+          "figure": "entity",
+          "class": "AIAgentSkill"
         }
       ],
       "boxes": [
@@ -245,7 +279,8 @@
           "kind": "request",
           "block": null,
           "branch": null,
-          "n": 0
+          "n": 0,
+          "items": []
         },
         {
           "from": "Developer",
@@ -255,7 +290,8 @@
           "kind": "request",
           "block": null,
           "branch": null,
-          "n": 1
+          "n": 1,
+          "items": []
         },
         {
           "from": "AIAssistant",
@@ -265,7 +301,8 @@
           "kind": "request",
           "block": null,
           "branch": null,
-          "n": 2
+          "n": 2,
+          "items": []
         },
         {
           "from": "AIAssistant",
@@ -275,7 +312,8 @@
           "kind": "request",
           "block": null,
           "branch": null,
-          "n": 3
+          "n": 3,
+          "items": []
         },
         {
           "from": "ProjectTracking",
@@ -285,7 +323,15 @@
           "kind": "request",
           "block": null,
           "branch": null,
-          "n": 4
+          "n": 4,
+          "items": [
+            {
+              "entity": "ProjectRecord",
+              "class": "ProjectRecord",
+              "role": "out",
+              "written_at": null
+            }
+          ]
         },
         {
           "from": "AIAssistant",
@@ -295,7 +341,8 @@
           "kind": "request",
           "block": null,
           "branch": null,
-          "n": 5
+          "n": 5,
+          "items": []
         },
         {
           "from": "RequirementsProcessing",
@@ -305,7 +352,15 @@
           "kind": "request",
           "block": null,
           "branch": null,
-          "n": 6
+          "n": 6,
+          "items": [
+            {
+              "entity": "RequirementsSet",
+              "class": "RequirementsSet",
+              "role": "out",
+              "written_at": null
+            }
+          ]
         },
         {
           "from": "AIAssistant",
@@ -315,7 +370,8 @@
           "kind": "request",
           "block": null,
           "branch": null,
-          "n": 7
+          "n": 7,
+          "items": []
         },
         {
           "from": "DomainAnalysis",
@@ -325,7 +381,15 @@
           "kind": "request",
           "block": null,
           "branch": null,
-          "n": 8
+          "n": 8,
+          "items": [
+            {
+              "entity": "RequirementsSet",
+              "class": "RequirementsSet",
+              "role": "in",
+              "written_at": null
+            }
+          ]
         },
         {
           "from": "DomainAnalysis",
@@ -335,7 +399,15 @@
           "kind": "request",
           "block": null,
           "branch": null,
-          "n": 9
+          "n": 9,
+          "items": [
+            {
+              "entity": "OrgModel",
+              "class": "OrgModel",
+              "role": "in",
+              "written_at": null
+            }
+          ]
         },
         {
           "from": "DomainAnalysis",
@@ -345,7 +417,15 @@
           "kind": "request",
           "block": null,
           "branch": null,
-          "n": 10
+          "n": 10,
+          "items": [
+            {
+              "entity": "DomainConcepts",
+              "class": "DomainConcepts",
+              "role": "out",
+              "written_at": null
+            }
+          ]
         },
         {
           "from": "AIAssistant",
@@ -355,7 +435,8 @@
           "kind": "request",
           "block": null,
           "branch": null,
-          "n": 11
+          "n": 11,
+          "items": []
         },
         {
           "from": "Planning",
@@ -365,7 +446,15 @@
           "kind": "request",
           "block": null,
           "branch": null,
-          "n": 12
+          "n": 12,
+          "items": [
+            {
+              "entity": "RequirementsSet",
+              "class": "RequirementsSet",
+              "role": "in",
+              "written_at": null
+            }
+          ]
         },
         {
           "from": "Planning",
@@ -375,7 +464,15 @@
           "kind": "request",
           "block": null,
           "branch": null,
-          "n": 13
+          "n": 13,
+          "items": [
+            {
+              "entity": "TaskBreakdown",
+              "class": "TaskBreakdown",
+              "role": "out",
+              "written_at": null
+            }
+          ]
         },
         {
           "from": "AIAssistant",
@@ -385,7 +482,33 @@
           "kind": "reply",
           "block": null,
           "branch": null,
-          "n": 14
+          "n": 14,
+          "items": [
+            {
+              "entity": "ProjectRecord",
+              "class": "ProjectRecord",
+              "role": "carry",
+              "written_at": 4
+            },
+            {
+              "entity": "RequirementsSet",
+              "class": "RequirementsSet",
+              "role": "carry",
+              "written_at": 6
+            },
+            {
+              "entity": "DomainConcepts",
+              "class": "DomainConcepts",
+              "role": "carry",
+              "written_at": 10
+            },
+            {
+              "entity": "TaskBreakdown",
+              "class": "TaskBreakdown",
+              "role": "carry",
+              "written_at": 13
+            }
+          ]
         },
         {
           "from": "Developer",
@@ -395,7 +518,8 @@
           "kind": "request",
           "block": null,
           "branch": null,
-          "n": 15
+          "n": 15,
+          "items": []
         },
         {
           "from": "ProjectOwner",
@@ -405,7 +529,8 @@
           "kind": "reply",
           "block": null,
           "branch": null,
-          "n": 16
+          "n": 16,
+          "items": []
         },
         {
           "from": "Developer",
@@ -415,7 +540,8 @@
           "kind": "request",
           "block": null,
           "branch": null,
-          "n": 17
+          "n": 17,
+          "items": []
         },
         {
           "from": "AIAssistant",
@@ -425,7 +551,8 @@
           "kind": "request",
           "block": null,
           "branch": null,
-          "n": 18
+          "n": 18,
+          "items": []
         },
         {
           "from": "ProjectTracking",
@@ -435,7 +562,15 @@
           "kind": "request",
           "block": null,
           "branch": null,
-          "n": 19
+          "n": 19,
+          "items": [
+            {
+              "entity": "TaskBreakdown",
+              "class": "TaskBreakdown",
+              "role": "in",
+              "written_at": null
+            }
+          ]
         },
         {
           "from": "ProjectTracking",
@@ -445,7 +580,15 @@
           "kind": "request",
           "block": null,
           "branch": null,
-          "n": 20
+          "n": 20,
+          "items": [
+            {
+              "entity": "ProjectRecord",
+              "class": "ProjectRecord",
+              "role": "out",
+              "written_at": null
+            }
+          ]
         },
         {
           "from": "Developer",
@@ -455,7 +598,8 @@
           "kind": "request",
           "block": "b1",
           "branch": 0,
-          "n": 21
+          "n": 21,
+          "items": []
         },
         {
           "from": "AIAssistant",
@@ -465,7 +609,8 @@
           "kind": "request",
           "block": "b1",
           "branch": 0,
-          "n": 22
+          "n": 22,
+          "items": []
         },
         {
           "from": "DesignVisualization",
@@ -475,7 +620,15 @@
           "kind": "request",
           "block": "b1",
           "branch": 0,
-          "n": 23
+          "n": 23,
+          "items": [
+            {
+              "entity": "DomainConcepts",
+              "class": "DomainConcepts",
+              "role": "in",
+              "written_at": null
+            }
+          ]
         },
         {
           "from": "DesignVisualization",
@@ -485,7 +638,15 @@
           "kind": "request",
           "block": "b1",
           "branch": 0,
-          "n": 24
+          "n": 24,
+          "items": [
+            {
+              "entity": "RequirementsSet",
+              "class": "RequirementsSet",
+              "role": "in",
+              "written_at": null
+            }
+          ]
         },
         {
           "from": "DesignVisualization",
@@ -495,7 +656,8 @@
           "kind": "request",
           "block": "b1",
           "branch": 0,
-          "n": 25
+          "n": 25,
+          "items": []
         },
         {
           "from": "AIAssistant",
@@ -505,7 +667,8 @@
           "kind": "request",
           "block": "b1",
           "branch": 0,
-          "n": 26
+          "n": 26,
+          "items": []
         },
         {
           "from": "OrchestrationMeta",
@@ -515,7 +678,15 @@
           "kind": "request",
           "block": "b1",
           "branch": 0,
-          "n": 27
+          "n": 27,
+          "items": [
+            {
+              "entity": "ProjectRecord",
+              "class": "ProjectRecord",
+              "role": "in",
+              "written_at": null
+            }
+          ]
         },
         {
           "from": "OrchestrationMeta",
@@ -525,7 +696,15 @@
           "kind": "request",
           "block": "b1",
           "branch": 0,
-          "n": 28
+          "n": 28,
+          "items": [
+            {
+              "entity": "AIAgentSkill",
+              "class": "AIAgentSkill",
+              "role": "out",
+              "written_at": null
+            }
+          ]
         },
         {
           "from": "AIAssistant",
@@ -535,7 +714,8 @@
           "kind": "request",
           "block": "b1",
           "branch": 0,
-          "n": 29
+          "n": 29,
+          "items": []
         },
         {
           "from": "ComplianceValidation",
@@ -545,7 +725,8 @@
           "kind": "request",
           "block": "b1",
           "branch": 0,
-          "n": 30
+          "n": 30,
+          "items": []
         },
         {
           "from": "ComplianceValidation",
@@ -555,7 +736,8 @@
           "kind": "request",
           "block": "b1",
           "branch": 0,
-          "n": 31
+          "n": 31,
+          "items": []
         },
         {
           "from": "AIAssistant",
@@ -565,7 +747,8 @@
           "kind": "request",
           "block": "b1",
           "branch": 0,
-          "n": 32
+          "n": 32,
+          "items": []
         },
         {
           "from": "AIAssistant",
@@ -575,7 +758,8 @@
           "kind": "request",
           "block": null,
           "branch": null,
-          "n": 33
+          "n": 33,
+          "items": []
         },
         {
           "from": "ChangeIntegration",
@@ -585,7 +769,15 @@
           "kind": "request",
           "block": null,
           "branch": null,
-          "n": 34
+          "n": 34,
+          "items": [
+            {
+              "entity": "DomainConcepts",
+              "class": "DomainConcepts",
+              "role": "in",
+              "written_at": null
+            }
+          ]
         },
         {
           "from": "ChangeIntegration",
@@ -595,7 +787,15 @@
           "kind": "request",
           "block": null,
           "branch": null,
-          "n": 35
+          "n": 35,
+          "items": [
+            {
+              "entity": "OrgModel",
+              "class": "OrgModel",
+              "role": "out",
+              "written_at": null
+            }
+          ]
         },
         {
           "from": "AIAssistant",
@@ -605,7 +805,21 @@
           "kind": "reply",
           "block": null,
           "branch": null,
-          "n": 36
+          "n": 36,
+          "items": [
+            {
+              "entity": "AIAgentSkill",
+              "class": "AIAgentSkill",
+              "role": "carry",
+              "written_at": 28
+            },
+            {
+              "entity": "OrgModel",
+              "class": "OrgModel",
+              "role": "carry",
+              "written_at": 35
+            }
+          ]
         },
         {
           "from": "Developer",
@@ -615,7 +829,8 @@
           "kind": "request",
           "block": null,
           "branch": null,
-          "n": 37
+          "n": 37,
+          "items": []
         }
       ],
       "blocks": [
@@ -650,105 +865,135 @@
           "label": "Developer",
           "type": "actor",
           "box": null,
-          "sub_scene": null
+          "sub_scene": null,
+          "figure": "person",
+          "class": null
         },
         {
           "id": "ProjectOwner",
           "label": "Project Owner",
           "type": "actor",
           "box": null,
-          "sub_scene": null
+          "sub_scene": null,
+          "figure": "person",
+          "class": null
         },
         {
           "id": "ProjectTracking",
           "label": "Project Initialization and Tracking",
           "type": "actor",
           "box": null,
-          "sub_scene": null
+          "sub_scene": null,
+          "figure": "team",
+          "class": null
         },
         {
           "id": "AIAssistant",
           "label": "AI Assistant",
           "type": "boundary",
           "box": "Project Initialization and Tracking",
-          "sub_scene": null
+          "sub_scene": null,
+          "figure": "boundary",
+          "class": null
         },
         {
           "id": "ProjectSetup",
           "label": "Project Setup",
           "type": "control",
           "box": "Project Initialization and Tracking",
-          "sub_scene": null
+          "sub_scene": null,
+          "figure": "control",
+          "class": null
         },
         {
           "id": "PlanningTracking",
           "label": "Planning and Tracking",
           "type": "control",
           "box": "Project Initialization and Tracking",
-          "sub_scene": null
+          "sub_scene": null,
+          "figure": "control",
+          "class": null
         },
         {
           "id": "StatusReporting",
           "label": "Status Reporting",
           "type": "control",
           "box": "Project Initialization and Tracking",
-          "sub_scene": null
+          "sub_scene": null,
+          "figure": "control",
+          "class": null
         },
         {
           "id": "IssueCreateUpdate",
           "label": "Issue Create and Update",
           "type": "control",
           "box": "Project Initialization and Tracking",
-          "sub_scene": null
+          "sub_scene": null,
+          "figure": "control",
+          "class": null
         },
         {
           "id": "IssueSync",
           "label": "Issue Sync",
           "type": "control",
           "box": "Project Initialization and Tracking",
-          "sub_scene": null
+          "sub_scene": null,
+          "figure": "control",
+          "class": null
         },
         {
           "id": "ProjectRecord",
           "label": "Project Record",
           "type": "entity",
           "box": "Project Initialization and Tracking",
-          "sub_scene": null
+          "sub_scene": null,
+          "figure": "entity",
+          "class": "ProjectRecord"
         },
         {
           "id": "TaskBreakdown",
           "label": "Task Breakdown",
           "type": "entity",
           "box": "Project Initialization and Tracking",
-          "sub_scene": null
+          "sub_scene": null,
+          "figure": "entity",
+          "class": "TaskBreakdown"
         },
         {
           "id": "TaskFile",
           "label": "Task File",
           "type": "entity",
           "box": "Project Initialization and Tracking",
-          "sub_scene": null
+          "sub_scene": null,
+          "figure": "entity",
+          "class": "TaskFile"
         },
         {
           "id": "StatusReport",
           "label": "Status Report",
           "type": "entity",
           "box": "Project Initialization and Tracking",
-          "sub_scene": null
+          "sub_scene": null,
+          "figure": "entity",
+          "class": "StatusReport"
         },
         {
           "id": "GitHubAPI",
           "label": "GitHub REST API",
           "type": "boundary",
           "box": "GitHub",
-          "sub_scene": null
+          "sub_scene": null,
+          "figure": "boundary",
+          "class": null
         },
         {
           "id": "GitHubIssue",
           "label": "GitHub Issue",
           "type": "entity",
           "box": "GitHub",
-          "sub_scene": null
+          "sub_scene": null,
+          "figure": "entity",
+          "class": "GitHubIssue"
         }
       ],
       "boxes": [
@@ -784,7 +1029,8 @@
           "kind": "request",
           "block": null,
           "branch": null,
-          "n": 0
+          "n": 0,
+          "items": []
         },
         {
           "from": "Developer",
@@ -794,7 +1040,8 @@
           "kind": "request",
           "block": null,
           "branch": null,
-          "n": 1
+          "n": 1,
+          "items": []
         },
         {
           "from": "ProjectTracking",
@@ -804,7 +1051,8 @@
           "kind": "request",
           "block": null,
           "branch": null,
-          "n": 2
+          "n": 2,
+          "items": []
         },
         {
           "from": "AIAssistant",
@@ -814,7 +1062,8 @@
           "kind": "request",
           "block": null,
           "branch": null,
-          "n": 3
+          "n": 3,
+          "items": []
         },
         {
           "from": "ProjectSetup",
@@ -824,7 +1073,15 @@
           "kind": "request",
           "block": null,
           "branch": null,
-          "n": 4
+          "n": 4,
+          "items": [
+            {
+              "entity": "ProjectRecord",
+              "class": "ProjectRecord",
+              "role": "out",
+              "written_at": null
+            }
+          ]
         },
         {
           "from": "AIAssistant",
@@ -834,7 +1091,8 @@
           "kind": "request",
           "block": null,
           "branch": null,
-          "n": 5
+          "n": 5,
+          "items": []
         },
         {
           "from": "PlanningTracking",
@@ -844,7 +1102,15 @@
           "kind": "request",
           "block": null,
           "branch": null,
-          "n": 6
+          "n": 6,
+          "items": [
+            {
+              "entity": "TaskBreakdown",
+              "class": "TaskBreakdown",
+              "role": "in",
+              "written_at": null
+            }
+          ]
         },
         {
           "from": "PlanningTracking",
@@ -854,7 +1120,15 @@
           "kind": "request",
           "block": null,
           "branch": null,
-          "n": 7
+          "n": 7,
+          "items": [
+            {
+              "entity": "ProjectRecord",
+              "class": "ProjectRecord",
+              "role": "out",
+              "written_at": null
+            }
+          ]
         },
         {
           "from": "AIAssistant",
@@ -864,7 +1138,8 @@
           "kind": "request",
           "block": "b1",
           "branch": 0,
-          "n": 8
+          "n": 8,
+          "items": []
         },
         {
           "from": "IssueCreateUpdate",
@@ -874,7 +1149,15 @@
           "kind": "request",
           "block": "b1",
           "branch": 0,
-          "n": 9
+          "n": 9,
+          "items": [
+            {
+              "entity": "TaskFile",
+              "class": "TaskFile",
+              "role": "in",
+              "written_at": null
+            }
+          ]
         },
         {
           "from": "IssueCreateUpdate",
@@ -884,7 +1167,8 @@
           "kind": "request",
           "block": "b1",
           "branch": 0,
-          "n": 10
+          "n": 10,
+          "items": []
         },
         {
           "from": "GitHubAPI",
@@ -894,7 +1178,8 @@
           "kind": "request",
           "block": "b1",
           "branch": 0,
-          "n": 11
+          "n": 11,
+          "items": []
         },
         {
           "from": "IssueCreateUpdate",
@@ -904,7 +1189,8 @@
           "kind": "request",
           "block": "b1",
           "branch": 0,
-          "n": 12
+          "n": 12,
+          "items": []
         },
         {
           "from": "Developer",
@@ -914,7 +1200,8 @@
           "kind": "request",
           "block": "b2",
           "branch": 0,
-          "n": 13
+          "n": 13,
+          "items": []
         },
         {
           "from": "ProjectTracking",
@@ -924,7 +1211,8 @@
           "kind": "request",
           "block": "b2",
           "branch": 0,
-          "n": 14
+          "n": 14,
+          "items": []
         },
         {
           "from": "AIAssistant",
@@ -934,7 +1222,8 @@
           "kind": "request",
           "block": "b2",
           "branch": 0,
-          "n": 15
+          "n": 15,
+          "items": []
         },
         {
           "from": "PlanningTracking",
@@ -944,7 +1233,15 @@
           "kind": "request",
           "block": "b2",
           "branch": 0,
-          "n": 16
+          "n": 16,
+          "items": [
+            {
+              "entity": "TaskFile",
+              "class": "TaskFile",
+              "role": "out",
+              "written_at": null
+            }
+          ]
         },
         {
           "from": "AIAssistant",
@@ -954,7 +1251,8 @@
           "kind": "request",
           "block": "b3",
           "branch": 0,
-          "n": 17
+          "n": 17,
+          "items": []
         },
         {
           "from": "IssueSync",
@@ -964,7 +1262,8 @@
           "kind": "request",
           "block": "b3",
           "branch": 0,
-          "n": 18
+          "n": 18,
+          "items": []
         },
         {
           "from": "IssueSync",
@@ -974,7 +1273,15 @@
           "kind": "request",
           "block": "b3",
           "branch": 0,
-          "n": 19
+          "n": 19,
+          "items": [
+            {
+              "entity": "TaskFile",
+              "class": "TaskFile",
+              "role": "out",
+              "written_at": null
+            }
+          ]
         },
         {
           "from": "AIAssistant",
@@ -984,7 +1291,8 @@
           "kind": "request",
           "block": null,
           "branch": null,
-          "n": 20
+          "n": 20,
+          "items": []
         },
         {
           "from": "StatusReporting",
@@ -994,7 +1302,15 @@
           "kind": "request",
           "block": null,
           "branch": null,
-          "n": 21
+          "n": 21,
+          "items": [
+            {
+              "entity": "ProjectRecord",
+              "class": "ProjectRecord",
+              "role": "in",
+              "written_at": null
+            }
+          ]
         },
         {
           "from": "StatusReporting",
@@ -1004,7 +1320,15 @@
           "kind": "request",
           "block": null,
           "branch": null,
-          "n": 22
+          "n": 22,
+          "items": [
+            {
+              "entity": "StatusReport",
+              "class": "StatusReport",
+              "role": "out",
+              "written_at": null
+            }
+          ]
         },
         {
           "from": "AIAssistant",
@@ -1014,7 +1338,21 @@
           "kind": "reply",
           "block": null,
           "branch": null,
-          "n": 23
+          "n": 23,
+          "items": [
+            {
+              "entity": "TaskFile",
+              "class": "TaskFile",
+              "role": "carry",
+              "written_at": 16
+            },
+            {
+              "entity": "StatusReport",
+              "class": "StatusReport",
+              "role": "carry",
+              "written_at": 22
+            }
+          ]
         },
         {
           "from": "ProjectTracking",
@@ -1024,7 +1362,21 @@
           "kind": "reply",
           "block": null,
           "branch": null,
-          "n": 24
+          "n": 24,
+          "items": [
+            {
+              "entity": "TaskFile",
+              "class": "TaskFile",
+              "role": "carry",
+              "written_at": 16
+            },
+            {
+              "entity": "StatusReport",
+              "class": "StatusReport",
+              "role": "carry",
+              "written_at": 22
+            }
+          ]
         },
         {
           "from": "Developer",
@@ -1034,7 +1386,8 @@
           "kind": "request",
           "block": null,
           "branch": null,
-          "n": 25
+          "n": 25,
+          "items": []
         }
       ],
       "blocks": [
@@ -1095,105 +1448,135 @@
           "label": "Developer",
           "type": "actor",
           "box": null,
-          "sub_scene": null
+          "sub_scene": null,
+          "figure": "person",
+          "class": null
         },
         {
           "id": "RequirementSource",
           "label": "Requirement Source",
           "type": "actor",
           "box": null,
-          "sub_scene": null
+          "sub_scene": null,
+          "figure": "person",
+          "class": null
         },
         {
           "id": "RequirementsProcessing",
           "label": "Requirements Processing",
           "type": "actor",
           "box": null,
-          "sub_scene": null
+          "sub_scene": null,
+          "figure": "team",
+          "class": null
         },
         {
           "id": "AIAssistant",
           "label": "AI Assistant",
           "type": "boundary",
           "box": "Requirements Processing",
-          "sub_scene": null
+          "sub_scene": null,
+          "figure": "boundary",
+          "class": null
         },
         {
           "id": "Sanitize",
           "label": "Requirements Sanitize",
           "type": "control",
           "box": "Requirements Processing",
-          "sub_scene": null
+          "sub_scene": null,
+          "figure": "control",
+          "class": null
         },
         {
           "id": "Ingest",
           "label": "Requirements Ingest",
           "type": "control",
           "box": "Requirements Processing",
-          "sub_scene": null
+          "sub_scene": null,
+          "figure": "control",
+          "class": null
         },
         {
           "id": "Merge",
           "label": "Requirements Merge",
           "type": "control",
           "box": "Requirements Processing",
-          "sub_scene": null
+          "sub_scene": null,
+          "figure": "control",
+          "class": null
         },
         {
           "id": "GoalsExtraction",
           "label": "Goals Extraction",
           "type": "control",
           "box": "Requirements Processing",
-          "sub_scene": null
+          "sub_scene": null,
+          "figure": "control",
+          "class": null
         },
         {
           "id": "W5HAnalysisStep",
           "label": "W5H Analysis Step",
           "type": "control",
           "box": "Requirements Processing",
-          "sub_scene": null
+          "sub_scene": null,
+          "figure": "control",
+          "class": null
         },
         {
           "id": "ScopeMinimization",
           "label": "Scope Minimization",
           "type": "control",
           "box": "Requirements Processing",
-          "sub_scene": null
+          "sub_scene": null,
+          "figure": "control",
+          "class": null
         },
         {
           "id": "SourceMaterial",
           "label": "Source Material",
           "type": "entity",
           "box": "Requirements Processing",
-          "sub_scene": null
+          "sub_scene": null,
+          "figure": "entity",
+          "class": "SourceMaterial"
         },
         {
           "id": "SanitizedRequirements",
           "label": "Sanitized Requirements",
           "type": "entity",
           "box": "Requirements Processing",
-          "sub_scene": null
+          "sub_scene": null,
+          "figure": "entity",
+          "class": "SanitizedRequirements"
         },
         {
           "id": "RequirementsSet",
           "label": "Requirements Set",
           "type": "entity",
           "box": "Requirements Processing",
-          "sub_scene": null
+          "sub_scene": null,
+          "figure": "entity",
+          "class": "RequirementsSet"
         },
         {
           "id": "W5HAnalysis",
           "label": "W5H Analysis",
           "type": "entity",
           "box": "Requirements Processing",
-          "sub_scene": null
+          "sub_scene": null,
+          "figure": "entity",
+          "class": "W5HAnalysis"
         },
         {
           "id": "ScopeAnalysis",
           "label": "Scope Analysis",
           "type": "entity",
           "box": "Requirements Processing",
-          "sub_scene": null
+          "sub_scene": null,
+          "figure": "entity",
+          "class": "ScopeAnalysis"
         }
       ],
       "boxes": [
@@ -1224,7 +1607,8 @@
           "kind": "request",
           "block": null,
           "branch": null,
-          "n": 0
+          "n": 0,
+          "items": []
         },
         {
           "from": "Developer",
@@ -1234,7 +1618,8 @@
           "kind": "request",
           "block": null,
           "branch": null,
-          "n": 1
+          "n": 1,
+          "items": []
         },
         {
           "from": "RequirementsProcessing",
@@ -1244,7 +1629,8 @@
           "kind": "request",
           "block": null,
           "branch": null,
-          "n": 2
+          "n": 2,
+          "items": []
         },
         {
           "from": "AIAssistant",
@@ -1254,7 +1640,8 @@
           "kind": "request",
           "block": "b1",
           "branch": 0,
-          "n": 3
+          "n": 3,
+          "items": []
         },
         {
           "from": "Sanitize",
@@ -1264,7 +1651,15 @@
           "kind": "request",
           "block": "b1",
           "branch": 0,
-          "n": 4
+          "n": 4,
+          "items": [
+            {
+              "entity": "SourceMaterial",
+              "class": "SourceMaterial",
+              "role": "in",
+              "written_at": null
+            }
+          ]
         },
         {
           "from": "Sanitize",
@@ -1274,7 +1669,15 @@
           "kind": "request",
           "block": "b1",
           "branch": 0,
-          "n": 5
+          "n": 5,
+          "items": [
+            {
+              "entity": "SanitizedRequirements",
+              "class": "SanitizedRequirements",
+              "role": "out",
+              "written_at": null
+            }
+          ]
         },
         {
           "from": "AIAssistant",
@@ -1284,7 +1687,8 @@
           "kind": "request",
           "block": null,
           "branch": null,
-          "n": 6
+          "n": 6,
+          "items": []
         },
         {
           "from": "Ingest",
@@ -1294,7 +1698,15 @@
           "kind": "request",
           "block": null,
           "branch": null,
-          "n": 7
+          "n": 7,
+          "items": [
+            {
+              "entity": "SourceMaterial",
+              "class": "SourceMaterial",
+              "role": "in",
+              "written_at": null
+            }
+          ]
         },
         {
           "from": "Ingest",
@@ -1304,7 +1716,15 @@
           "kind": "request",
           "block": null,
           "branch": null,
-          "n": 8
+          "n": 8,
+          "items": [
+            {
+              "entity": "RequirementsSet",
+              "class": "RequirementsSet",
+              "role": "out",
+              "written_at": null
+            }
+          ]
         },
         {
           "from": "AIAssistant",
@@ -1314,7 +1734,8 @@
           "kind": "request",
           "block": "b2",
           "branch": 0,
-          "n": 9
+          "n": 9,
+          "items": []
         },
         {
           "from": "Merge",
@@ -1324,7 +1745,15 @@
           "kind": "request",
           "block": "b2",
           "branch": 0,
-          "n": 10
+          "n": 10,
+          "items": [
+            {
+              "entity": "RequirementsSet",
+              "class": "RequirementsSet",
+              "role": "out",
+              "written_at": null
+            }
+          ]
         },
         {
           "from": "AIAssistant",
@@ -1334,7 +1763,8 @@
           "kind": "request",
           "block": null,
           "branch": null,
-          "n": 11
+          "n": 11,
+          "items": []
         },
         {
           "from": "GoalsExtraction",
@@ -1344,7 +1774,15 @@
           "kind": "request",
           "block": null,
           "branch": null,
-          "n": 12
+          "n": 12,
+          "items": [
+            {
+              "entity": "RequirementsSet",
+              "class": "RequirementsSet",
+              "role": "out",
+              "written_at": null
+            }
+          ]
         },
         {
           "from": "AIAssistant",
@@ -1354,7 +1792,8 @@
           "kind": "request",
           "block": null,
           "branch": null,
-          "n": 13
+          "n": 13,
+          "items": []
         },
         {
           "from": "W5HAnalysisStep",
@@ -1364,7 +1803,15 @@
           "kind": "request",
           "block": null,
           "branch": null,
-          "n": 14
+          "n": 14,
+          "items": [
+            {
+              "entity": "W5HAnalysis",
+              "class": "W5HAnalysis",
+              "role": "out",
+              "written_at": null
+            }
+          ]
         },
         {
           "from": "AIAssistant",
@@ -1374,7 +1821,8 @@
           "kind": "request",
           "block": null,
           "branch": null,
-          "n": 15
+          "n": 15,
+          "items": []
         },
         {
           "from": "ScopeMinimization",
@@ -1384,7 +1832,15 @@
           "kind": "request",
           "block": null,
           "branch": null,
-          "n": 16
+          "n": 16,
+          "items": [
+            {
+              "entity": "ScopeAnalysis",
+              "class": "ScopeAnalysis",
+              "role": "out",
+              "written_at": null
+            }
+          ]
         },
         {
           "from": "AIAssistant",
@@ -1394,7 +1850,33 @@
           "kind": "reply",
           "block": null,
           "branch": null,
-          "n": 17
+          "n": 17,
+          "items": [
+            {
+              "entity": "SanitizedRequirements",
+              "class": "SanitizedRequirements",
+              "role": "carry",
+              "written_at": 5
+            },
+            {
+              "entity": "RequirementsSet",
+              "class": "RequirementsSet",
+              "role": "carry",
+              "written_at": 8
+            },
+            {
+              "entity": "W5HAnalysis",
+              "class": "W5HAnalysis",
+              "role": "carry",
+              "written_at": 14
+            },
+            {
+              "entity": "ScopeAnalysis",
+              "class": "ScopeAnalysis",
+              "role": "carry",
+              "written_at": 16
+            }
+          ]
         },
         {
           "from": "RequirementsProcessing",
@@ -1404,7 +1886,33 @@
           "kind": "reply",
           "block": null,
           "branch": null,
-          "n": 18
+          "n": 18,
+          "items": [
+            {
+              "entity": "SanitizedRequirements",
+              "class": "SanitizedRequirements",
+              "role": "carry",
+              "written_at": 5
+            },
+            {
+              "entity": "RequirementsSet",
+              "class": "RequirementsSet",
+              "role": "carry",
+              "written_at": 8
+            },
+            {
+              "entity": "W5HAnalysis",
+              "class": "W5HAnalysis",
+              "role": "carry",
+              "written_at": 14
+            },
+            {
+              "entity": "ScopeAnalysis",
+              "class": "ScopeAnalysis",
+              "role": "carry",
+              "written_at": 16
+            }
+          ]
         },
         {
           "from": "Developer",
@@ -1414,7 +1922,8 @@
           "kind": "request",
           "block": null,
           "branch": null,
-          "n": 19
+          "n": 19,
+          "items": []
         }
       ],
       "blocks": [
@@ -1462,77 +1971,99 @@
           "label": "Developer",
           "type": "actor",
           "box": null,
-          "sub_scene": null
+          "sub_scene": null,
+          "figure": "person",
+          "class": null
         },
         {
           "id": "DomainAnalysis",
           "label": "Domain Analysis",
           "type": "actor",
           "box": null,
-          "sub_scene": null
+          "sub_scene": null,
+          "figure": "team",
+          "class": null
         },
         {
           "id": "AIAssistant",
           "label": "AI Assistant",
           "type": "boundary",
           "box": "Domain Analysis",
-          "sub_scene": null
+          "sub_scene": null,
+          "figure": "boundary",
+          "class": null
         },
         {
           "id": "ConceptExtraction",
           "label": "Concept Extraction",
           "type": "control",
           "box": "Domain Analysis",
-          "sub_scene": null
+          "sub_scene": null,
+          "figure": "control",
+          "class": null
         },
         {
           "id": "EntityAlignment",
           "label": "Entity Alignment",
           "type": "control",
           "box": "Domain Analysis",
-          "sub_scene": null
+          "sub_scene": null,
+          "figure": "control",
+          "class": null
         },
         {
           "id": "ConceptProposal",
           "label": "Concept Proposal",
           "type": "control",
           "box": "Domain Analysis",
-          "sub_scene": null
+          "sub_scene": null,
+          "figure": "control",
+          "class": null
         },
         {
           "id": "RequirementsSet",
           "label": "Requirements Set",
           "type": "entity",
           "box": "Domain Analysis",
-          "sub_scene": null
+          "sub_scene": null,
+          "figure": "entity",
+          "class": "RequirementsSet"
         },
         {
           "id": "OrgModel",
           "label": "Org Model",
           "type": "entity",
           "box": "Domain Analysis",
-          "sub_scene": null
+          "sub_scene": null,
+          "figure": "entity",
+          "class": "OrgModel"
         },
         {
           "id": "DomainConcepts",
           "label": "Domain Concepts",
           "type": "entity",
           "box": "Domain Analysis",
-          "sub_scene": null
+          "sub_scene": null,
+          "figure": "entity",
+          "class": "DomainConcepts"
         },
         {
           "id": "DomainAlignment",
           "label": "Domain Alignment",
           "type": "entity",
           "box": "Domain Analysis",
-          "sub_scene": null
+          "sub_scene": null,
+          "figure": "entity",
+          "class": "DomainAlignment"
         },
         {
           "id": "NewConceptProposal",
           "label": "New Concept Proposal",
           "type": "entity",
           "box": "Domain Analysis",
-          "sub_scene": null
+          "sub_scene": null,
+          "figure": "entity",
+          "class": "NewConceptProposal"
         }
       ],
       "boxes": [
@@ -1560,7 +2091,8 @@
           "kind": "request",
           "block": null,
           "branch": null,
-          "n": 0
+          "n": 0,
+          "items": []
         },
         {
           "from": "DomainAnalysis",
@@ -1570,7 +2102,8 @@
           "kind": "request",
           "block": null,
           "branch": null,
-          "n": 1
+          "n": 1,
+          "items": []
         },
         {
           "from": "AIAssistant",
@@ -1580,7 +2113,8 @@
           "kind": "request",
           "block": null,
           "branch": null,
-          "n": 2
+          "n": 2,
+          "items": []
         },
         {
           "from": "ConceptExtraction",
@@ -1590,7 +2124,15 @@
           "kind": "request",
           "block": null,
           "branch": null,
-          "n": 3
+          "n": 3,
+          "items": [
+            {
+              "entity": "RequirementsSet",
+              "class": "RequirementsSet",
+              "role": "in",
+              "written_at": null
+            }
+          ]
         },
         {
           "from": "ConceptExtraction",
@@ -1600,7 +2142,15 @@
           "kind": "request",
           "block": null,
           "branch": null,
-          "n": 4
+          "n": 4,
+          "items": [
+            {
+              "entity": "DomainConcepts",
+              "class": "DomainConcepts",
+              "role": "out",
+              "written_at": null
+            }
+          ]
         },
         {
           "from": "AIAssistant",
@@ -1610,7 +2160,8 @@
           "kind": "request",
           "block": null,
           "branch": null,
-          "n": 5
+          "n": 5,
+          "items": []
         },
         {
           "from": "EntityAlignment",
@@ -1620,7 +2171,15 @@
           "kind": "request",
           "block": null,
           "branch": null,
-          "n": 6
+          "n": 6,
+          "items": [
+            {
+              "entity": "DomainConcepts",
+              "class": "DomainConcepts",
+              "role": "in",
+              "written_at": null
+            }
+          ]
         },
         {
           "from": "EntityAlignment",
@@ -1630,7 +2189,15 @@
           "kind": "request",
           "block": null,
           "branch": null,
-          "n": 7
+          "n": 7,
+          "items": [
+            {
+              "entity": "OrgModel",
+              "class": "OrgModel",
+              "role": "in",
+              "written_at": null
+            }
+          ]
         },
         {
           "from": "EntityAlignment",
@@ -1640,7 +2207,15 @@
           "kind": "request",
           "block": null,
           "branch": null,
-          "n": 8
+          "n": 8,
+          "items": [
+            {
+              "entity": "DomainAlignment",
+              "class": "DomainAlignment",
+              "role": "out",
+              "written_at": null
+            }
+          ]
         },
         {
           "from": "AIAssistant",
@@ -1650,7 +2225,8 @@
           "kind": "request",
           "block": null,
           "branch": null,
-          "n": 9
+          "n": 9,
+          "items": []
         },
         {
           "from": "ConceptProposal",
@@ -1660,7 +2236,15 @@
           "kind": "request",
           "block": null,
           "branch": null,
-          "n": 10
+          "n": 10,
+          "items": [
+            {
+              "entity": "DomainAlignment",
+              "class": "DomainAlignment",
+              "role": "in",
+              "written_at": null
+            }
+          ]
         },
         {
           "from": "ConceptProposal",
@@ -1670,7 +2254,15 @@
           "kind": "request",
           "block": null,
           "branch": null,
-          "n": 11
+          "n": 11,
+          "items": [
+            {
+              "entity": "NewConceptProposal",
+              "class": "NewConceptProposal",
+              "role": "out",
+              "written_at": null
+            }
+          ]
         },
         {
           "from": "AIAssistant",
@@ -1680,7 +2272,27 @@
           "kind": "reply",
           "block": null,
           "branch": null,
-          "n": 12
+          "n": 12,
+          "items": [
+            {
+              "entity": "DomainConcepts",
+              "class": "DomainConcepts",
+              "role": "carry",
+              "written_at": 4
+            },
+            {
+              "entity": "DomainAlignment",
+              "class": "DomainAlignment",
+              "role": "carry",
+              "written_at": 8
+            },
+            {
+              "entity": "NewConceptProposal",
+              "class": "NewConceptProposal",
+              "role": "carry",
+              "written_at": 11
+            }
+          ]
         },
         {
           "from": "DomainAnalysis",
@@ -1690,7 +2302,27 @@
           "kind": "reply",
           "block": null,
           "branch": null,
-          "n": 13
+          "n": 13,
+          "items": [
+            {
+              "entity": "DomainConcepts",
+              "class": "DomainConcepts",
+              "role": "carry",
+              "written_at": 4
+            },
+            {
+              "entity": "DomainAlignment",
+              "class": "DomainAlignment",
+              "role": "carry",
+              "written_at": 8
+            },
+            {
+              "entity": "NewConceptProposal",
+              "class": "NewConceptProposal",
+              "role": "carry",
+              "written_at": 11
+            }
+          ]
         }
       ],
       "blocks": []
@@ -1711,70 +2343,90 @@
           "label": "Developer",
           "type": "actor",
           "box": null,
-          "sub_scene": null
+          "sub_scene": null,
+          "figure": "person",
+          "class": null
         },
         {
           "id": "Planning",
           "label": "Planning",
           "type": "actor",
           "box": null,
-          "sub_scene": null
+          "sub_scene": null,
+          "figure": "team",
+          "class": null
         },
         {
           "id": "AIAssistant",
           "label": "AI Assistant",
           "type": "boundary",
           "box": "Planning",
-          "sub_scene": null
+          "sub_scene": null,
+          "figure": "boundary",
+          "class": null
         },
         {
           "id": "TaskDerivation",
           "label": "Task Derivation",
           "type": "control",
           "box": "Planning",
-          "sub_scene": null
+          "sub_scene": null,
+          "figure": "control",
+          "class": null
         },
         {
           "id": "EffortEstimation",
           "label": "Effort Estimation",
           "type": "control",
           "box": "Planning",
-          "sub_scene": null
+          "sub_scene": null,
+          "figure": "control",
+          "class": null
         },
         {
           "id": "ScheduleBuilding",
           "label": "Schedule Building",
           "type": "control",
           "box": "Planning",
-          "sub_scene": null
+          "sub_scene": null,
+          "figure": "control",
+          "class": null
         },
         {
           "id": "RequirementsSet",
           "label": "Requirements Set",
           "type": "entity",
           "box": "Planning",
-          "sub_scene": null
+          "sub_scene": null,
+          "figure": "entity",
+          "class": "RequirementsSet"
         },
         {
           "id": "TaskBreakdown",
           "label": "Task Breakdown",
           "type": "entity",
           "box": "Planning",
-          "sub_scene": null
+          "sub_scene": null,
+          "figure": "entity",
+          "class": "TaskBreakdown"
         },
         {
           "id": "EffortEstimate",
           "label": "Effort Estimate",
           "type": "entity",
           "box": "Planning",
-          "sub_scene": null
+          "sub_scene": null,
+          "figure": "entity",
+          "class": "EffortEstimate"
         },
         {
           "id": "ProjectSchedule",
           "label": "Project Schedule",
           "type": "entity",
           "box": "Planning",
-          "sub_scene": null
+          "sub_scene": null,
+          "figure": "entity",
+          "class": "ProjectSchedule"
         }
       ],
       "boxes": [
@@ -1801,7 +2453,8 @@
           "kind": "request",
           "block": null,
           "branch": null,
-          "n": 0
+          "n": 0,
+          "items": []
         },
         {
           "from": "Planning",
@@ -1811,7 +2464,8 @@
           "kind": "request",
           "block": null,
           "branch": null,
-          "n": 1
+          "n": 1,
+          "items": []
         },
         {
           "from": "AIAssistant",
@@ -1821,7 +2475,8 @@
           "kind": "request",
           "block": null,
           "branch": null,
-          "n": 2
+          "n": 2,
+          "items": []
         },
         {
           "from": "TaskDerivation",
@@ -1831,7 +2486,15 @@
           "kind": "request",
           "block": null,
           "branch": null,
-          "n": 3
+          "n": 3,
+          "items": [
+            {
+              "entity": "RequirementsSet",
+              "class": "RequirementsSet",
+              "role": "in",
+              "written_at": null
+            }
+          ]
         },
         {
           "from": "TaskDerivation",
@@ -1841,7 +2504,15 @@
           "kind": "request",
           "block": null,
           "branch": null,
-          "n": 4
+          "n": 4,
+          "items": [
+            {
+              "entity": "TaskBreakdown",
+              "class": "TaskBreakdown",
+              "role": "out",
+              "written_at": null
+            }
+          ]
         },
         {
           "from": "AIAssistant",
@@ -1851,7 +2522,8 @@
           "kind": "request",
           "block": null,
           "branch": null,
-          "n": 5
+          "n": 5,
+          "items": []
         },
         {
           "from": "EffortEstimation",
@@ -1861,7 +2533,15 @@
           "kind": "request",
           "block": null,
           "branch": null,
-          "n": 6
+          "n": 6,
+          "items": [
+            {
+              "entity": "TaskBreakdown",
+              "class": "TaskBreakdown",
+              "role": "in",
+              "written_at": null
+            }
+          ]
         },
         {
           "from": "EffortEstimation",
@@ -1871,7 +2551,15 @@
           "kind": "request",
           "block": null,
           "branch": null,
-          "n": 7
+          "n": 7,
+          "items": [
+            {
+              "entity": "EffortEstimate",
+              "class": "EffortEstimate",
+              "role": "out",
+              "written_at": null
+            }
+          ]
         },
         {
           "from": "AIAssistant",
@@ -1881,7 +2569,8 @@
           "kind": "request",
           "block": null,
           "branch": null,
-          "n": 8
+          "n": 8,
+          "items": []
         },
         {
           "from": "ScheduleBuilding",
@@ -1891,7 +2580,15 @@
           "kind": "request",
           "block": null,
           "branch": null,
-          "n": 9
+          "n": 9,
+          "items": [
+            {
+              "entity": "TaskBreakdown",
+              "class": "TaskBreakdown",
+              "role": "in",
+              "written_at": null
+            }
+          ]
         },
         {
           "from": "ScheduleBuilding",
@@ -1901,7 +2598,15 @@
           "kind": "request",
           "block": null,
           "branch": null,
-          "n": 10
+          "n": 10,
+          "items": [
+            {
+              "entity": "EffortEstimate",
+              "class": "EffortEstimate",
+              "role": "in",
+              "written_at": null
+            }
+          ]
         },
         {
           "from": "ScheduleBuilding",
@@ -1911,7 +2616,15 @@
           "kind": "request",
           "block": null,
           "branch": null,
-          "n": 11
+          "n": 11,
+          "items": [
+            {
+              "entity": "ProjectSchedule",
+              "class": "ProjectSchedule",
+              "role": "out",
+              "written_at": null
+            }
+          ]
         },
         {
           "from": "AIAssistant",
@@ -1921,7 +2634,27 @@
           "kind": "reply",
           "block": null,
           "branch": null,
-          "n": 12
+          "n": 12,
+          "items": [
+            {
+              "entity": "TaskBreakdown",
+              "class": "TaskBreakdown",
+              "role": "carry",
+              "written_at": 4
+            },
+            {
+              "entity": "EffortEstimate",
+              "class": "EffortEstimate",
+              "role": "carry",
+              "written_at": 7
+            },
+            {
+              "entity": "ProjectSchedule",
+              "class": "ProjectSchedule",
+              "role": "carry",
+              "written_at": 11
+            }
+          ]
         },
         {
           "from": "Planning",
@@ -1931,7 +2664,27 @@
           "kind": "reply",
           "block": null,
           "branch": null,
-          "n": 13
+          "n": 13,
+          "items": [
+            {
+              "entity": "TaskBreakdown",
+              "class": "TaskBreakdown",
+              "role": "carry",
+              "written_at": 4
+            },
+            {
+              "entity": "EffortEstimate",
+              "class": "EffortEstimate",
+              "role": "carry",
+              "written_at": 7
+            },
+            {
+              "entity": "ProjectSchedule",
+              "class": "ProjectSchedule",
+              "role": "carry",
+              "written_at": 11
+            }
+          ]
         }
       ],
       "blocks": []
@@ -1952,84 +2705,108 @@
           "label": "Developer",
           "type": "actor",
           "box": null,
-          "sub_scene": null
+          "sub_scene": null,
+          "figure": "person",
+          "class": null
         },
         {
           "id": "ProjectOwner",
           "label": "Project Owner",
           "type": "actor",
           "box": null,
-          "sub_scene": null
+          "sub_scene": null,
+          "figure": "person",
+          "class": null
         },
         {
           "id": "DesignVisualization",
           "label": "Design and Visualization",
           "type": "actor",
           "box": null,
-          "sub_scene": null
+          "sub_scene": null,
+          "figure": "team",
+          "class": null
         },
         {
           "id": "AIAssistant",
           "label": "AI Assistant",
           "type": "boundary",
           "box": "Design and Visualization",
-          "sub_scene": null
+          "sub_scene": null,
+          "figure": "boundary",
+          "class": null
         },
         {
           "id": "ProcessModeling",
           "label": "Process Modeling and Hierarchy",
           "type": "control",
           "box": "Design and Visualization",
-          "sub_scene": "01/05/01"
+          "sub_scene": "01/05/01",
+          "figure": "control",
+          "class": null
         },
         {
           "id": "UseCaseUIModeling",
           "label": "Use-Case and UI Models",
           "type": "control",
           "box": "Design and Visualization",
-          "sub_scene": "01/05/02"
+          "sub_scene": "01/05/02",
+          "figure": "control",
+          "class": null
         },
         {
           "id": "UIPrototyping",
           "label": "UI Prototyping",
           "type": "control",
           "box": "Design and Visualization",
-          "sub_scene": "01/05/03"
+          "sub_scene": "01/05/03",
+          "figure": "control",
+          "class": null
         },
         {
           "id": "RequirementsSet",
           "label": "Requirements Set",
           "type": "entity",
           "box": "Design and Visualization",
-          "sub_scene": null
+          "sub_scene": null,
+          "figure": "entity",
+          "class": "RequirementsSet"
         },
         {
           "id": "DomainConcepts",
           "label": "Domain Concepts",
           "type": "entity",
           "box": "Design and Visualization",
-          "sub_scene": null
+          "sub_scene": null,
+          "figure": "entity",
+          "class": "DomainConcepts"
         },
         {
           "id": "OrgModel",
           "label": "Org Model",
           "type": "entity",
           "box": "Design and Visualization",
-          "sub_scene": null
+          "sub_scene": null,
+          "figure": "entity",
+          "class": "OrgModel"
         },
         {
           "id": "ModelFolder",
           "label": "Model Folder",
           "type": "entity",
           "box": "Design and Visualization",
-          "sub_scene": null
+          "sub_scene": null,
+          "figure": "entity",
+          "class": "ModelFolder"
         },
         {
           "id": "UIModel",
           "label": "UI Model",
           "type": "entity",
           "box": "Design and Visualization",
-          "sub_scene": null
+          "sub_scene": null,
+          "figure": "entity",
+          "class": "UIModel"
         }
       ],
       "boxes": [
@@ -2057,7 +2834,8 @@
           "kind": "request",
           "block": null,
           "branch": null,
-          "n": 0
+          "n": 0,
+          "items": []
         },
         {
           "from": "DesignVisualization",
@@ -2067,7 +2845,8 @@
           "kind": "request",
           "block": null,
           "branch": null,
-          "n": 1
+          "n": 1,
+          "items": []
         },
         {
           "from": "AIAssistant",
@@ -2077,7 +2856,8 @@
           "kind": "request",
           "block": null,
           "branch": null,
-          "n": 2
+          "n": 2,
+          "items": []
         },
         {
           "from": "ProcessModeling",
@@ -2087,7 +2867,15 @@
           "kind": "request",
           "block": null,
           "branch": null,
-          "n": 3
+          "n": 3,
+          "items": [
+            {
+              "entity": "DomainConcepts",
+              "class": "DomainConcepts",
+              "role": "in",
+              "written_at": null
+            }
+          ]
         },
         {
           "from": "ProcessModeling",
@@ -2097,7 +2885,15 @@
           "kind": "request",
           "block": null,
           "branch": null,
-          "n": 4
+          "n": 4,
+          "items": [
+            {
+              "entity": "ModelFolder",
+              "class": "ModelFolder",
+              "role": "out",
+              "written_at": null
+            }
+          ]
         },
         {
           "from": "ProcessModeling",
@@ -2107,7 +2903,8 @@
           "kind": "request",
           "block": null,
           "branch": null,
-          "n": 5
+          "n": 5,
+          "items": []
         },
         {
           "from": "AIAssistant",
@@ -2117,7 +2914,8 @@
           "kind": "request",
           "block": null,
           "branch": null,
-          "n": 6
+          "n": 6,
+          "items": []
         },
         {
           "from": "UseCaseUIModeling",
@@ -2127,7 +2925,15 @@
           "kind": "request",
           "block": null,
           "branch": null,
-          "n": 7
+          "n": 7,
+          "items": [
+            {
+              "entity": "RequirementsSet",
+              "class": "RequirementsSet",
+              "role": "in",
+              "written_at": null
+            }
+          ]
         },
         {
           "from": "UseCaseUIModeling",
@@ -2137,7 +2943,15 @@
           "kind": "request",
           "block": null,
           "branch": null,
-          "n": 8
+          "n": 8,
+          "items": [
+            {
+              "entity": "ModelFolder",
+              "class": "ModelFolder",
+              "role": "out",
+              "written_at": null
+            }
+          ]
         },
         {
           "from": "UseCaseUIModeling",
@@ -2147,7 +2961,15 @@
           "kind": "request",
           "block": null,
           "branch": null,
-          "n": 9
+          "n": 9,
+          "items": [
+            {
+              "entity": "UIModel",
+              "class": "UIModel",
+              "role": "out",
+              "written_at": null
+            }
+          ]
         },
         {
           "from": "AIAssistant",
@@ -2157,7 +2979,8 @@
           "kind": "request",
           "block": "b1",
           "branch": 0,
-          "n": 10
+          "n": 10,
+          "items": []
         },
         {
           "from": "UIPrototyping",
@@ -2167,7 +2990,15 @@
           "kind": "request",
           "block": "b1",
           "branch": 0,
-          "n": 11
+          "n": 11,
+          "items": [
+            {
+              "entity": "UIModel",
+              "class": "UIModel",
+              "role": "in",
+              "written_at": null
+            }
+          ]
         },
         {
           "from": "AIAssistant",
@@ -2177,7 +3008,21 @@
           "kind": "reply",
           "block": "b1",
           "branch": 0,
-          "n": 12
+          "n": 12,
+          "items": [
+            {
+              "entity": "ModelFolder",
+              "class": "ModelFolder",
+              "role": "carry",
+              "written_at": 4
+            },
+            {
+              "entity": "UIModel",
+              "class": "UIModel",
+              "role": "carry",
+              "written_at": 9
+            }
+          ]
         },
         {
           "from": "DesignVisualization",
@@ -2187,7 +3032,21 @@
           "kind": "reply",
           "block": "b1",
           "branch": 0,
-          "n": 13
+          "n": 13,
+          "items": [
+            {
+              "entity": "ModelFolder",
+              "class": "ModelFolder",
+              "role": "carry",
+              "written_at": 4
+            },
+            {
+              "entity": "UIModel",
+              "class": "UIModel",
+              "role": "carry",
+              "written_at": 9
+            }
+          ]
         },
         {
           "from": "Developer",
@@ -2197,7 +3056,8 @@
           "kind": "request",
           "block": "b1",
           "branch": 0,
-          "n": 14
+          "n": 14,
+          "items": []
         },
         {
           "from": "ProjectOwner",
@@ -2207,7 +3067,8 @@
           "kind": "reply",
           "block": "b1",
           "branch": 0,
-          "n": 15
+          "n": 15,
+          "items": []
         },
         {
           "from": "Developer",
@@ -2217,7 +3078,8 @@
           "kind": "request",
           "block": "b1",
           "branch": 0,
-          "n": 16
+          "n": 16,
+          "items": []
         },
         {
           "from": "DesignVisualization",
@@ -2227,7 +3089,8 @@
           "kind": "request",
           "block": "b1",
           "branch": 0,
-          "n": 17
+          "n": 17,
+          "items": []
         },
         {
           "from": "AIAssistant",
@@ -2237,7 +3100,8 @@
           "kind": "request",
           "block": "b1",
           "branch": 0,
-          "n": 18
+          "n": 18,
+          "items": []
         },
         {
           "from": "AIAssistant",
@@ -2247,7 +3111,8 @@
           "kind": "reply",
           "block": null,
           "branch": null,
-          "n": 19
+          "n": 19,
+          "items": []
         },
         {
           "from": "DesignVisualization",
@@ -2257,7 +3122,8 @@
           "kind": "reply",
           "block": null,
           "branch": null,
-          "n": 20
+          "n": 20,
+          "items": []
         }
       ],
       "blocks": [
@@ -2292,105 +3158,135 @@
           "label": "Developer",
           "type": "actor",
           "box": null,
-          "sub_scene": null
+          "sub_scene": null,
+          "figure": "person",
+          "class": null
         },
         {
           "id": "ProcessModeling",
           "label": "Process Modeling and Hierarchy",
           "type": "actor",
           "box": null,
-          "sub_scene": null
+          "sub_scene": null,
+          "figure": "team",
+          "class": null
         },
         {
           "id": "AIAssistant",
           "label": "AI Assistant",
           "type": "boundary",
           "box": "Process Modeling",
-          "sub_scene": null
+          "sub_scene": null,
+          "figure": "boundary",
+          "class": null
         },
         {
           "id": "DiagramGeneration",
           "label": "Diagram Generation",
           "type": "control",
           "box": "Process Modeling",
-          "sub_scene": null
+          "sub_scene": null,
+          "figure": "control",
+          "class": null
         },
         {
           "id": "HierarchyManagement",
           "label": "Hierarchy Management",
           "type": "control",
           "box": "Process Modeling",
-          "sub_scene": null
+          "sub_scene": null,
+          "figure": "control",
+          "class": null
         },
         {
           "id": "DocumentationAutomation",
           "label": "Documentation Automation",
           "type": "control",
           "box": "Process Modeling",
-          "sub_scene": null
+          "sub_scene": null,
+          "figure": "control",
+          "class": null
         },
         {
           "id": "MigrationTools",
           "label": "Migration Tools",
           "type": "control",
           "box": "Process Modeling",
-          "sub_scene": null
+          "sub_scene": null,
+          "figure": "control",
+          "class": null
         },
         {
           "id": "OrgModelMapBuild",
           "label": "Org Model Map Build",
           "type": "control",
           "box": "Process Modeling",
-          "sub_scene": null
+          "sub_scene": null,
+          "figure": "control",
+          "class": null
         },
         {
           "id": "DomainConcepts",
           "label": "Domain Concepts",
           "type": "entity",
           "box": "Process Modeling",
-          "sub_scene": null
+          "sub_scene": null,
+          "figure": "entity",
+          "class": "DomainConcepts"
         },
         {
           "id": "CollaborationDiagram",
           "label": "Collaboration Diagram",
           "type": "entity",
           "box": "Process Modeling",
-          "sub_scene": null
+          "sub_scene": null,
+          "figure": "entity",
+          "class": "CollaborationDiagram"
         },
         {
           "id": "BoundaryValidationReport",
           "label": "Boundary Validation Report",
           "type": "entity",
           "box": "Process Modeling",
-          "sub_scene": null
+          "sub_scene": null,
+          "figure": "entity",
+          "class": "BoundaryValidationReport"
         },
         {
           "id": "ModelFolder",
           "label": "Model Folder",
           "type": "entity",
           "box": "Process Modeling",
-          "sub_scene": null
+          "sub_scene": null,
+          "figure": "entity",
+          "class": "ModelFolder"
         },
         {
           "id": "HierarchyMetadata",
           "label": "Hierarchy Metadata",
           "type": "entity",
           "box": "Process Modeling",
-          "sub_scene": null
+          "sub_scene": null,
+          "figure": "entity",
+          "class": "HierarchyMetadata"
         },
         {
           "id": "MigrationReport",
           "label": "Migration Report",
           "type": "entity",
           "box": "Process Modeling",
-          "sub_scene": null
+          "sub_scene": null,
+          "figure": "entity",
+          "class": "MigrationReport"
         },
         {
           "id": "OrgModelMapPage",
           "label": "Org Model Map Page",
           "type": "entity",
           "box": "Process Modeling",
-          "sub_scene": null
+          "sub_scene": null,
+          "figure": "entity",
+          "class": "OrgModelMapPage"
         }
       ],
       "boxes": [
@@ -2422,7 +3318,8 @@
           "kind": "request",
           "block": null,
           "branch": null,
-          "n": 0
+          "n": 0,
+          "items": []
         },
         {
           "from": "ProcessModeling",
@@ -2432,7 +3329,8 @@
           "kind": "request",
           "block": null,
           "branch": null,
-          "n": 1
+          "n": 1,
+          "items": []
         },
         {
           "from": "AIAssistant",
@@ -2442,7 +3340,8 @@
           "kind": "request",
           "block": null,
           "branch": null,
-          "n": 2
+          "n": 2,
+          "items": []
         },
         {
           "from": "DiagramGeneration",
@@ -2452,7 +3351,15 @@
           "kind": "request",
           "block": null,
           "branch": null,
-          "n": 3
+          "n": 3,
+          "items": [
+            {
+              "entity": "DomainConcepts",
+              "class": "DomainConcepts",
+              "role": "in",
+              "written_at": null
+            }
+          ]
         },
         {
           "from": "DiagramGeneration",
@@ -2462,7 +3369,15 @@
           "kind": "request",
           "block": null,
           "branch": null,
-          "n": 4
+          "n": 4,
+          "items": [
+            {
+              "entity": "CollaborationDiagram",
+              "class": "CollaborationDiagram",
+              "role": "out",
+              "written_at": null
+            }
+          ]
         },
         {
           "from": "DiagramGeneration",
@@ -2472,7 +3387,15 @@
           "kind": "request",
           "block": null,
           "branch": null,
-          "n": 5
+          "n": 5,
+          "items": [
+            {
+              "entity": "BoundaryValidationReport",
+              "class": "BoundaryValidationReport",
+              "role": "out",
+              "written_at": null
+            }
+          ]
         },
         {
           "from": "AIAssistant",
@@ -2482,7 +3405,8 @@
           "kind": "request",
           "block": "b1",
           "branch": 0,
-          "n": 6
+          "n": 6,
+          "items": []
         },
         {
           "from": "HierarchyManagement",
@@ -2492,7 +3416,15 @@
           "kind": "request",
           "block": "b1",
           "branch": 0,
-          "n": 7
+          "n": 7,
+          "items": [
+            {
+              "entity": "ModelFolder",
+              "class": "ModelFolder",
+              "role": "out",
+              "written_at": null
+            }
+          ]
         },
         {
           "from": "HierarchyManagement",
@@ -2502,7 +3434,8 @@
           "kind": "request",
           "block": "b1",
           "branch": 0,
-          "n": 8
+          "n": 8,
+          "items": []
         },
         {
           "from": "AIAssistant",
@@ -2512,7 +3445,8 @@
           "kind": "request",
           "block": "b1",
           "branch": 0,
-          "n": 9
+          "n": 9,
+          "items": []
         },
         {
           "from": "DocumentationAutomation",
@@ -2522,7 +3456,15 @@
           "kind": "request",
           "block": "b1",
           "branch": 0,
-          "n": 10
+          "n": 10,
+          "items": [
+            {
+              "entity": "CollaborationDiagram",
+              "class": "CollaborationDiagram",
+              "role": "in",
+              "written_at": null
+            }
+          ]
         },
         {
           "from": "DocumentationAutomation",
@@ -2532,7 +3474,8 @@
           "kind": "request",
           "block": "b1",
           "branch": 0,
-          "n": 11
+          "n": 11,
+          "items": []
         },
         {
           "from": "AIAssistant",
@@ -2542,7 +3485,8 @@
           "kind": "request",
           "block": "b2",
           "branch": 0,
-          "n": 12
+          "n": 12,
+          "items": []
         },
         {
           "from": "MigrationTools",
@@ -2552,7 +3496,8 @@
           "kind": "request",
           "block": "b2",
           "branch": 0,
-          "n": 13
+          "n": 13,
+          "items": []
         },
         {
           "from": "MigrationTools",
@@ -2562,7 +3507,15 @@
           "kind": "request",
           "block": "b2",
           "branch": 0,
-          "n": 14
+          "n": 14,
+          "items": [
+            {
+              "entity": "MigrationReport",
+              "class": "MigrationReport",
+              "role": "out",
+              "written_at": null
+            }
+          ]
         },
         {
           "from": "AIAssistant",
@@ -2572,7 +3525,8 @@
           "kind": "request",
           "block": null,
           "branch": null,
-          "n": 15
+          "n": 15,
+          "items": []
         },
         {
           "from": "OrgModelMapBuild",
@@ -2582,7 +3536,15 @@
           "kind": "request",
           "block": null,
           "branch": null,
-          "n": 16
+          "n": 16,
+          "items": [
+            {
+              "entity": "HierarchyMetadata",
+              "class": "HierarchyMetadata",
+              "role": "in",
+              "written_at": null
+            }
+          ]
         },
         {
           "from": "OrgModelMapBuild",
@@ -2592,7 +3554,15 @@
           "kind": "request",
           "block": null,
           "branch": null,
-          "n": 17
+          "n": 17,
+          "items": [
+            {
+              "entity": "OrgModelMapPage",
+              "class": "OrgModelMapPage",
+              "role": "out",
+              "written_at": null
+            }
+          ]
         },
         {
           "from": "AIAssistant",
@@ -2602,7 +3572,39 @@
           "kind": "reply",
           "block": null,
           "branch": null,
-          "n": 18
+          "n": 18,
+          "items": [
+            {
+              "entity": "CollaborationDiagram",
+              "class": "CollaborationDiagram",
+              "role": "carry",
+              "written_at": 4
+            },
+            {
+              "entity": "BoundaryValidationReport",
+              "class": "BoundaryValidationReport",
+              "role": "carry",
+              "written_at": 5
+            },
+            {
+              "entity": "ModelFolder",
+              "class": "ModelFolder",
+              "role": "carry",
+              "written_at": 7
+            },
+            {
+              "entity": "MigrationReport",
+              "class": "MigrationReport",
+              "role": "carry",
+              "written_at": 14
+            },
+            {
+              "entity": "OrgModelMapPage",
+              "class": "OrgModelMapPage",
+              "role": "carry",
+              "written_at": 17
+            }
+          ]
         },
         {
           "from": "ProcessModeling",
@@ -2612,7 +3614,39 @@
           "kind": "reply",
           "block": null,
           "branch": null,
-          "n": 19
+          "n": 19,
+          "items": [
+            {
+              "entity": "CollaborationDiagram",
+              "class": "CollaborationDiagram",
+              "role": "carry",
+              "written_at": 4
+            },
+            {
+              "entity": "BoundaryValidationReport",
+              "class": "BoundaryValidationReport",
+              "role": "carry",
+              "written_at": 5
+            },
+            {
+              "entity": "ModelFolder",
+              "class": "ModelFolder",
+              "role": "carry",
+              "written_at": 7
+            },
+            {
+              "entity": "MigrationReport",
+              "class": "MigrationReport",
+              "role": "carry",
+              "written_at": 14
+            },
+            {
+              "entity": "OrgModelMapPage",
+              "class": "OrgModelMapPage",
+              "role": "carry",
+              "written_at": 17
+            }
+          ]
         }
       ],
       "blocks": [
@@ -2660,84 +3694,108 @@
           "label": "Developer",
           "type": "actor",
           "box": null,
-          "sub_scene": null
+          "sub_scene": null,
+          "figure": "person",
+          "class": null
         },
         {
           "id": "UseCaseUIModeling",
           "label": "Use-Case and UI Models",
           "type": "actor",
           "box": null,
-          "sub_scene": null
+          "sub_scene": null,
+          "figure": "team",
+          "class": null
         },
         {
           "id": "AIAssistant",
           "label": "AI Assistant",
           "type": "boundary",
           "box": "Use-Case and UI Modeling",
-          "sub_scene": null
+          "sub_scene": null,
+          "figure": "boundary",
+          "class": null
         },
         {
           "id": "UseCaseModeling",
           "label": "Use-Case Modeling",
           "type": "control",
           "box": "Use-Case and UI Modeling",
-          "sub_scene": null
+          "sub_scene": null,
+          "figure": "control",
+          "class": null
         },
         {
           "id": "UIModeling",
           "label": "UI Modeling",
           "type": "control",
           "box": "Use-Case and UI Modeling",
-          "sub_scene": null
+          "sub_scene": null,
+          "figure": "control",
+          "class": null
         },
         {
           "id": "AlignmentValidation",
           "label": "Alignment Validation",
           "type": "control",
           "box": "Use-Case and UI Modeling",
-          "sub_scene": null
+          "sub_scene": null,
+          "figure": "control",
+          "class": null
         },
         {
           "id": "ModelFolder",
           "label": "Model Folder",
           "type": "entity",
           "box": "Use-Case and UI Modeling",
-          "sub_scene": null
+          "sub_scene": null,
+          "figure": "entity",
+          "class": "ModelFolder"
         },
         {
           "id": "RequirementsSet",
           "label": "Requirements Set",
           "type": "entity",
           "box": "Use-Case and UI Modeling",
-          "sub_scene": null
+          "sub_scene": null,
+          "figure": "entity",
+          "class": "RequirementsSet"
         },
         {
           "id": "UseCaseModel",
           "label": "Use-Case Model",
           "type": "entity",
           "box": "Use-Case and UI Modeling",
-          "sub_scene": null
+          "sub_scene": null,
+          "figure": "entity",
+          "class": "UseCaseModel"
         },
         {
           "id": "UseCaseScript",
           "label": "Use-Case Script",
           "type": "entity",
           "box": "Use-Case and UI Modeling",
-          "sub_scene": null
+          "sub_scene": null,
+          "figure": "entity",
+          "class": "UseCaseScript"
         },
         {
           "id": "UIModel",
           "label": "UI Model",
           "type": "entity",
           "box": "Use-Case and UI Modeling",
-          "sub_scene": null
+          "sub_scene": null,
+          "figure": "entity",
+          "class": "UIModel"
         },
         {
           "id": "AlignmentReport",
           "label": "Alignment Report",
           "type": "entity",
           "box": "Use-Case and UI Modeling",
-          "sub_scene": null
+          "sub_scene": null,
+          "figure": "entity",
+          "class": "AlignmentReport"
         }
       ],
       "boxes": [
@@ -2766,7 +3824,8 @@
           "kind": "request",
           "block": null,
           "branch": null,
-          "n": 0
+          "n": 0,
+          "items": []
         },
         {
           "from": "UseCaseUIModeling",
@@ -2776,7 +3835,8 @@
           "kind": "request",
           "block": null,
           "branch": null,
-          "n": 1
+          "n": 1,
+          "items": []
         },
         {
           "from": "AIAssistant",
@@ -2786,7 +3846,15 @@
           "kind": "request",
           "block": null,
           "branch": null,
-          "n": 2
+          "n": 2,
+          "items": [
+            {
+              "entity": "ModelFolder",
+              "class": "ModelFolder",
+              "role": "in",
+              "written_at": null
+            }
+          ]
         },
         {
           "from": "AIAssistant",
@@ -2796,7 +3864,8 @@
           "kind": "reply",
           "block": "b1",
           "branch": 0,
-          "n": 3
+          "n": 3,
+          "items": []
         },
         {
           "from": "UseCaseUIModeling",
@@ -2806,7 +3875,8 @@
           "kind": "reply",
           "block": "b1",
           "branch": 0,
-          "n": 4
+          "n": 4,
+          "items": []
         },
         {
           "from": "AIAssistant",
@@ -2816,7 +3886,8 @@
           "kind": "request",
           "block": "b1",
           "branch": 1,
-          "n": 5
+          "n": 5,
+          "items": []
         },
         {
           "from": "UseCaseModeling",
@@ -2826,7 +3897,15 @@
           "kind": "request",
           "block": "b1",
           "branch": 1,
-          "n": 6
+          "n": 6,
+          "items": [
+            {
+              "entity": "ModelFolder",
+              "class": "ModelFolder",
+              "role": "in",
+              "written_at": null
+            }
+          ]
         },
         {
           "from": "UseCaseModeling",
@@ -2836,7 +3915,15 @@
           "kind": "request",
           "block": "b1",
           "branch": 1,
-          "n": 7
+          "n": 7,
+          "items": [
+            {
+              "entity": "RequirementsSet",
+              "class": "RequirementsSet",
+              "role": "in",
+              "written_at": null
+            }
+          ]
         },
         {
           "from": "UseCaseModeling",
@@ -2846,7 +3933,15 @@
           "kind": "request",
           "block": "b1",
           "branch": 1,
-          "n": 8
+          "n": 8,
+          "items": [
+            {
+              "entity": "UseCaseModel",
+              "class": "UseCaseModel",
+              "role": "out",
+              "written_at": null
+            }
+          ]
         },
         {
           "from": "UseCaseModeling",
@@ -2856,7 +3951,15 @@
           "kind": "request",
           "block": "b1",
           "branch": 1,
-          "n": 9
+          "n": 9,
+          "items": [
+            {
+              "entity": "UseCaseScript",
+              "class": "UseCaseScript",
+              "role": "out",
+              "written_at": null
+            }
+          ]
         },
         {
           "from": "AIAssistant",
@@ -2866,7 +3969,8 @@
           "kind": "request",
           "block": "b2",
           "branch": 0,
-          "n": 10
+          "n": 10,
+          "items": []
         },
         {
           "from": "UIModeling",
@@ -2876,7 +3980,15 @@
           "kind": "request",
           "block": "b2",
           "branch": 0,
-          "n": 11
+          "n": 11,
+          "items": [
+            {
+              "entity": "UseCaseModel",
+              "class": "UseCaseModel",
+              "role": "in",
+              "written_at": null
+            }
+          ]
         },
         {
           "from": "UIModeling",
@@ -2886,7 +3998,15 @@
           "kind": "request",
           "block": "b2",
           "branch": 0,
-          "n": 12
+          "n": 12,
+          "items": [
+            {
+              "entity": "UIModel",
+              "class": "UIModel",
+              "role": "out",
+              "written_at": null
+            }
+          ]
         },
         {
           "from": "AIAssistant",
@@ -2896,7 +4016,8 @@
           "kind": "request",
           "block": "b1",
           "branch": 1,
-          "n": 13
+          "n": 13,
+          "items": []
         },
         {
           "from": "AlignmentValidation",
@@ -2906,7 +4027,15 @@
           "kind": "request",
           "block": "b1",
           "branch": 1,
-          "n": 14
+          "n": 14,
+          "items": [
+            {
+              "entity": "ModelFolder",
+              "class": "ModelFolder",
+              "role": "in",
+              "written_at": null
+            }
+          ]
         },
         {
           "from": "AlignmentValidation",
@@ -2916,7 +4045,15 @@
           "kind": "request",
           "block": "b1",
           "branch": 1,
-          "n": 15
+          "n": 15,
+          "items": [
+            {
+              "entity": "AlignmentReport",
+              "class": "AlignmentReport",
+              "role": "out",
+              "written_at": null
+            }
+          ]
         },
         {
           "from": "AIAssistant",
@@ -2926,7 +4063,33 @@
           "kind": "reply",
           "block": "b1",
           "branch": 1,
-          "n": 16
+          "n": 16,
+          "items": [
+            {
+              "entity": "UseCaseModel",
+              "class": "UseCaseModel",
+              "role": "carry",
+              "written_at": 8
+            },
+            {
+              "entity": "UseCaseScript",
+              "class": "UseCaseScript",
+              "role": "carry",
+              "written_at": 9
+            },
+            {
+              "entity": "UIModel",
+              "class": "UIModel",
+              "role": "carry",
+              "written_at": 12
+            },
+            {
+              "entity": "AlignmentReport",
+              "class": "AlignmentReport",
+              "role": "carry",
+              "written_at": 15
+            }
+          ]
         },
         {
           "from": "UseCaseUIModeling",
@@ -2936,7 +4099,33 @@
           "kind": "reply",
           "block": "b1",
           "branch": 1,
-          "n": 17
+          "n": 17,
+          "items": [
+            {
+              "entity": "UseCaseModel",
+              "class": "UseCaseModel",
+              "role": "carry",
+              "written_at": 8
+            },
+            {
+              "entity": "UseCaseScript",
+              "class": "UseCaseScript",
+              "role": "carry",
+              "written_at": 9
+            },
+            {
+              "entity": "UIModel",
+              "class": "UIModel",
+              "role": "carry",
+              "written_at": 12
+            },
+            {
+              "entity": "AlignmentReport",
+              "class": "AlignmentReport",
+              "role": "carry",
+              "written_at": 15
+            }
+          ]
         }
       ],
       "blocks": [
@@ -2989,119 +4178,153 @@
           "label": "Developer",
           "type": "actor",
           "box": null,
-          "sub_scene": null
+          "sub_scene": null,
+          "figure": "person",
+          "class": null
         },
         {
           "id": "ProjectOwner",
           "label": "Project Owner",
           "type": "actor",
           "box": null,
-          "sub_scene": null
+          "sub_scene": null,
+          "figure": "person",
+          "class": null
         },
         {
           "id": "UIPrototyping",
           "label": "UI Prototyping",
           "type": "actor",
           "box": null,
-          "sub_scene": null
+          "sub_scene": null,
+          "figure": "team",
+          "class": null
         },
         {
           "id": "AIAssistant",
           "label": "AI Assistant",
           "type": "boundary",
           "box": "UI Prototyping",
-          "sub_scene": null
+          "sub_scene": null,
+          "figure": "boundary",
+          "class": null
         },
         {
           "id": "InventoryGeneration",
           "label": "Inventory Generation",
           "type": "control",
           "box": "UI Prototyping",
-          "sub_scene": null
+          "sub_scene": null,
+          "figure": "control",
+          "class": null
         },
         {
           "id": "LayoutGeneration",
           "label": "Layout Generation",
           "type": "control",
           "box": "UI Prototyping",
-          "sub_scene": null
+          "sub_scene": null,
+          "figure": "control",
+          "class": null
         },
         {
           "id": "MockupGeneration",
           "label": "Mockup Generation",
           "type": "control",
           "box": "UI Prototyping",
-          "sub_scene": null
+          "sub_scene": null,
+          "figure": "control",
+          "class": null
         },
         {
           "id": "FlowGeneration",
           "label": "Flow Generation",
           "type": "control",
           "box": "UI Prototyping",
-          "sub_scene": null
+          "sub_scene": null,
+          "figure": "control",
+          "class": null
         },
         {
           "id": "DocumentAssembly",
           "label": "Document Assembly",
           "type": "control",
           "box": "UI Prototyping",
-          "sub_scene": null
+          "sub_scene": null,
+          "figure": "control",
+          "class": null
         },
         {
           "id": "FeedbackDiscussion",
           "label": "Feedback Discussion",
           "type": "control",
           "box": "UI Prototyping",
-          "sub_scene": null
+          "sub_scene": null,
+          "figure": "control",
+          "class": null
         },
         {
           "id": "UIModel",
           "label": "UI Model",
           "type": "entity",
           "box": "UI Prototyping",
-          "sub_scene": null
+          "sub_scene": null,
+          "figure": "entity",
+          "class": "UIModel"
         },
         {
           "id": "ScreenInventory",
           "label": "Screen Inventory",
           "type": "entity",
           "box": "UI Prototyping",
-          "sub_scene": null
+          "sub_scene": null,
+          "figure": "entity",
+          "class": "ScreenInventory"
         },
         {
           "id": "LayoutSpec",
           "label": "Layout Spec",
           "type": "entity",
           "box": "UI Prototyping",
-          "sub_scene": null
+          "sub_scene": null,
+          "figure": "entity",
+          "class": "LayoutSpec"
         },
         {
           "id": "InteractiveMockup",
           "label": "Interactive Mockup",
           "type": "entity",
           "box": "UI Prototyping",
-          "sub_scene": null
+          "sub_scene": null,
+          "figure": "entity",
+          "class": "InteractiveMockup"
         },
         {
           "id": "InteractionFlow",
           "label": "Interaction Flow",
           "type": "entity",
           "box": "UI Prototyping",
-          "sub_scene": null
+          "sub_scene": null,
+          "figure": "entity",
+          "class": "InteractionFlow"
         },
         {
           "id": "DesignDocument",
           "label": "Design Document",
           "type": "entity",
           "box": "UI Prototyping",
-          "sub_scene": null
+          "sub_scene": null,
+          "figure": "entity",
+          "class": "DesignDocument"
         },
         {
           "id": "FeedbackItem",
           "label": "Feedback Item",
           "type": "entity",
           "box": "UI Prototyping",
-          "sub_scene": null
+          "sub_scene": null,
+          "figure": "entity",
+          "class": "FeedbackItem"
         }
       ],
       "boxes": [
@@ -3134,7 +4357,8 @@
           "kind": "request",
           "block": null,
           "branch": null,
-          "n": 0
+          "n": 0,
+          "items": []
         },
         {
           "from": "UIPrototyping",
@@ -3144,7 +4368,8 @@
           "kind": "request",
           "block": null,
           "branch": null,
-          "n": 1
+          "n": 1,
+          "items": []
         },
         {
           "from": "AIAssistant",
@@ -3154,7 +4379,8 @@
           "kind": "request",
           "block": null,
           "branch": null,
-          "n": 2
+          "n": 2,
+          "items": []
         },
         {
           "from": "InventoryGeneration",
@@ -3164,7 +4390,15 @@
           "kind": "request",
           "block": null,
           "branch": null,
-          "n": 3
+          "n": 3,
+          "items": [
+            {
+              "entity": "UIModel",
+              "class": "UIModel",
+              "role": "in",
+              "written_at": null
+            }
+          ]
         },
         {
           "from": "InventoryGeneration",
@@ -3174,7 +4408,15 @@
           "kind": "request",
           "block": null,
           "branch": null,
-          "n": 4
+          "n": 4,
+          "items": [
+            {
+              "entity": "ScreenInventory",
+              "class": "ScreenInventory",
+              "role": "out",
+              "written_at": null
+            }
+          ]
         },
         {
           "from": "AIAssistant",
@@ -3184,7 +4426,8 @@
           "kind": "request",
           "block": "b1",
           "branch": 0,
-          "n": 5
+          "n": 5,
+          "items": []
         },
         {
           "from": "LayoutGeneration",
@@ -3194,7 +4437,15 @@
           "kind": "request",
           "block": "b1",
           "branch": 0,
-          "n": 6
+          "n": 6,
+          "items": [
+            {
+              "entity": "LayoutSpec",
+              "class": "LayoutSpec",
+              "role": "out",
+              "written_at": null
+            }
+          ]
         },
         {
           "from": "AIAssistant",
@@ -3204,7 +4455,8 @@
           "kind": "request",
           "block": "b1",
           "branch": 0,
-          "n": 7
+          "n": 7,
+          "items": []
         },
         {
           "from": "MockupGeneration",
@@ -3214,7 +4466,15 @@
           "kind": "request",
           "block": "b1",
           "branch": 0,
-          "n": 8
+          "n": 8,
+          "items": [
+            {
+              "entity": "InteractiveMockup",
+              "class": "InteractiveMockup",
+              "role": "out",
+              "written_at": null
+            }
+          ]
         },
         {
           "from": "AIAssistant",
@@ -3224,7 +4484,8 @@
           "kind": "request",
           "block": null,
           "branch": null,
-          "n": 9
+          "n": 9,
+          "items": []
         },
         {
           "from": "FlowGeneration",
@@ -3234,7 +4495,15 @@
           "kind": "request",
           "block": null,
           "branch": null,
-          "n": 10
+          "n": 10,
+          "items": [
+            {
+              "entity": "InteractiveMockup",
+              "class": "InteractiveMockup",
+              "role": "in",
+              "written_at": null
+            }
+          ]
         },
         {
           "from": "FlowGeneration",
@@ -3244,7 +4513,15 @@
           "kind": "request",
           "block": null,
           "branch": null,
-          "n": 11
+          "n": 11,
+          "items": [
+            {
+              "entity": "InteractionFlow",
+              "class": "InteractionFlow",
+              "role": "out",
+              "written_at": null
+            }
+          ]
         },
         {
           "from": "AIAssistant",
@@ -3254,7 +4531,8 @@
           "kind": "request",
           "block": null,
           "branch": null,
-          "n": 12
+          "n": 12,
+          "items": []
         },
         {
           "from": "DocumentAssembly",
@@ -3264,7 +4542,15 @@
           "kind": "request",
           "block": null,
           "branch": null,
-          "n": 13
+          "n": 13,
+          "items": [
+            {
+              "entity": "ScreenInventory",
+              "class": "ScreenInventory",
+              "role": "in",
+              "written_at": null
+            }
+          ]
         },
         {
           "from": "DocumentAssembly",
@@ -3274,7 +4560,15 @@
           "kind": "request",
           "block": null,
           "branch": null,
-          "n": 14
+          "n": 14,
+          "items": [
+            {
+              "entity": "DesignDocument",
+              "class": "DesignDocument",
+              "role": "out",
+              "written_at": null
+            }
+          ]
         },
         {
           "from": "AIAssistant",
@@ -3284,7 +4578,39 @@
           "kind": "reply",
           "block": null,
           "branch": null,
-          "n": 15
+          "n": 15,
+          "items": [
+            {
+              "entity": "ScreenInventory",
+              "class": "ScreenInventory",
+              "role": "carry",
+              "written_at": 4
+            },
+            {
+              "entity": "LayoutSpec",
+              "class": "LayoutSpec",
+              "role": "carry",
+              "written_at": 6
+            },
+            {
+              "entity": "InteractiveMockup",
+              "class": "InteractiveMockup",
+              "role": "carry",
+              "written_at": 8
+            },
+            {
+              "entity": "InteractionFlow",
+              "class": "InteractionFlow",
+              "role": "carry",
+              "written_at": 11
+            },
+            {
+              "entity": "DesignDocument",
+              "class": "DesignDocument",
+              "role": "carry",
+              "written_at": 14
+            }
+          ]
         },
         {
           "from": "UIPrototyping",
@@ -3294,7 +4620,39 @@
           "kind": "reply",
           "block": null,
           "branch": null,
-          "n": 16
+          "n": 16,
+          "items": [
+            {
+              "entity": "ScreenInventory",
+              "class": "ScreenInventory",
+              "role": "carry",
+              "written_at": 4
+            },
+            {
+              "entity": "LayoutSpec",
+              "class": "LayoutSpec",
+              "role": "carry",
+              "written_at": 6
+            },
+            {
+              "entity": "InteractiveMockup",
+              "class": "InteractiveMockup",
+              "role": "carry",
+              "written_at": 8
+            },
+            {
+              "entity": "InteractionFlow",
+              "class": "InteractionFlow",
+              "role": "carry",
+              "written_at": 11
+            },
+            {
+              "entity": "DesignDocument",
+              "class": "DesignDocument",
+              "role": "carry",
+              "written_at": 14
+            }
+          ]
         },
         {
           "from": "Developer",
@@ -3304,7 +4662,8 @@
           "kind": "request",
           "block": null,
           "branch": null,
-          "n": 17
+          "n": 17,
+          "items": []
         },
         {
           "from": "ProjectOwner",
@@ -3314,7 +4673,8 @@
           "kind": "reply",
           "block": null,
           "branch": null,
-          "n": 18
+          "n": 18,
+          "items": []
         },
         {
           "from": "Developer",
@@ -3324,7 +4684,8 @@
           "kind": "request",
           "block": null,
           "branch": null,
-          "n": 19
+          "n": 19,
+          "items": []
         },
         {
           "from": "UIPrototyping",
@@ -3334,7 +4695,8 @@
           "kind": "request",
           "block": null,
           "branch": null,
-          "n": 20
+          "n": 20,
+          "items": []
         },
         {
           "from": "AIAssistant",
@@ -3344,7 +4706,8 @@
           "kind": "request",
           "block": null,
           "branch": null,
-          "n": 21
+          "n": 21,
+          "items": []
         },
         {
           "from": "FeedbackDiscussion",
@@ -3354,7 +4717,8 @@
           "kind": "request",
           "block": null,
           "branch": null,
-          "n": 22
+          "n": 22,
+          "items": []
         }
       ],
       "blocks": [
@@ -3389,119 +4753,153 @@
           "label": "Developer",
           "type": "actor",
           "box": null,
-          "sub_scene": null
+          "sub_scene": null,
+          "figure": "person",
+          "class": null
         },
         {
           "id": "ProjectOwner",
           "label": "Project Owner",
           "type": "actor",
           "box": null,
-          "sub_scene": null
+          "sub_scene": null,
+          "figure": "person",
+          "class": null
         },
         {
           "id": "ChangeIntegration",
           "label": "Process, Change and Model Integration",
           "type": "actor",
           "box": null,
-          "sub_scene": null
+          "sub_scene": null,
+          "figure": "team",
+          "class": null
         },
         {
           "id": "AIAssistant",
           "label": "AI Assistant",
           "type": "boundary",
           "box": "Process, Change and Model Integration",
-          "sub_scene": null
+          "sub_scene": null,
+          "figure": "boundary",
+          "class": null
         },
         {
           "id": "ChangeRecording",
           "label": "Change Recording",
           "type": "control",
           "box": "Process, Change and Model Integration",
-          "sub_scene": null
+          "sub_scene": null,
+          "figure": "control",
+          "class": null
         },
         {
           "id": "ImpactAnalysis",
           "label": "Impact Analysis",
           "type": "control",
           "box": "Process, Change and Model Integration",
-          "sub_scene": null
+          "sub_scene": null,
+          "figure": "control",
+          "class": null
         },
         {
           "id": "ProcessMergePlanning",
           "label": "Process Merge Planning",
           "type": "control",
           "box": "Process, Change and Model Integration",
-          "sub_scene": null
+          "sub_scene": null,
+          "figure": "control",
+          "class": null
         },
         {
           "id": "TopRequirementsUpdate",
           "label": "Top Requirements Update",
           "type": "control",
           "box": "Process, Change and Model Integration",
-          "sub_scene": null
+          "sub_scene": null,
+          "figure": "control",
+          "class": null
         },
         {
           "id": "IntegrationPlanning",
           "label": "Integration Planning",
           "type": "control",
           "box": "Process, Change and Model Integration",
-          "sub_scene": null
+          "sub_scene": null,
+          "figure": "control",
+          "class": null
         },
         {
           "id": "OrgModelUpdate",
           "label": "Org Model Update",
           "type": "control",
           "box": "Process, Change and Model Integration",
-          "sub_scene": null
+          "sub_scene": null,
+          "figure": "control",
+          "class": null
         },
         {
           "id": "DomainConcepts",
           "label": "Domain Concepts",
           "type": "entity",
           "box": "Process, Change and Model Integration",
-          "sub_scene": null
+          "sub_scene": null,
+          "figure": "entity",
+          "class": "DomainConcepts"
         },
         {
           "id": "ChangeRecord",
           "label": "Change Record",
           "type": "entity",
           "box": "Process, Change and Model Integration",
-          "sub_scene": null
+          "sub_scene": null,
+          "figure": "entity",
+          "class": "ChangeRecord"
         },
         {
           "id": "ImpactReport",
           "label": "Impact Report",
           "type": "entity",
           "box": "Process, Change and Model Integration",
-          "sub_scene": null
+          "sub_scene": null,
+          "figure": "entity",
+          "class": "ImpactReport"
         },
         {
           "id": "ProcessMergePlan",
           "label": "Process Merge Plan",
           "type": "entity",
           "box": "Process, Change and Model Integration",
-          "sub_scene": null
+          "sub_scene": null,
+          "figure": "entity",
+          "class": "ProcessMergePlan"
         },
         {
           "id": "OrgModelUpdatePlan",
           "label": "Org Model Update Plan",
           "type": "entity",
           "box": "Process, Change and Model Integration",
-          "sub_scene": null
+          "sub_scene": null,
+          "figure": "entity",
+          "class": "OrgModelUpdatePlan"
         },
         {
           "id": "IntegrationPlan",
           "label": "Integration Plan",
           "type": "entity",
           "box": "Process, Change and Model Integration",
-          "sub_scene": null
+          "sub_scene": null,
+          "figure": "entity",
+          "class": "IntegrationPlan"
         },
         {
           "id": "OrgModel",
           "label": "Org Model",
           "type": "entity",
           "box": "Process, Change and Model Integration",
-          "sub_scene": null
+          "sub_scene": null,
+          "figure": "entity",
+          "class": "OrgModel"
         }
       ],
       "boxes": [
@@ -3534,7 +4932,8 @@
           "kind": "request",
           "block": null,
           "branch": null,
-          "n": 0
+          "n": 0,
+          "items": []
         },
         {
           "from": "ChangeIntegration",
@@ -3544,7 +4943,8 @@
           "kind": "request",
           "block": null,
           "branch": null,
-          "n": 1
+          "n": 1,
+          "items": []
         },
         {
           "from": "AIAssistant",
@@ -3554,7 +4954,8 @@
           "kind": "request",
           "block": null,
           "branch": null,
-          "n": 2
+          "n": 2,
+          "items": []
         },
         {
           "from": "ChangeRecording",
@@ -3564,7 +4965,15 @@
           "kind": "request",
           "block": null,
           "branch": null,
-          "n": 3
+          "n": 3,
+          "items": [
+            {
+              "entity": "ChangeRecord",
+              "class": "ChangeRecord",
+              "role": "out",
+              "written_at": null
+            }
+          ]
         },
         {
           "from": "AIAssistant",
@@ -3574,7 +4983,8 @@
           "kind": "request",
           "block": null,
           "branch": null,
-          "n": 4
+          "n": 4,
+          "items": []
         },
         {
           "from": "ImpactAnalysis",
@@ -3584,7 +4994,15 @@
           "kind": "request",
           "block": null,
           "branch": null,
-          "n": 5
+          "n": 5,
+          "items": [
+            {
+              "entity": "OrgModel",
+              "class": "OrgModel",
+              "role": "in",
+              "written_at": null
+            }
+          ]
         },
         {
           "from": "ImpactAnalysis",
@@ -3594,7 +5012,15 @@
           "kind": "request",
           "block": null,
           "branch": null,
-          "n": 6
+          "n": 6,
+          "items": [
+            {
+              "entity": "ImpactReport",
+              "class": "ImpactReport",
+              "role": "out",
+              "written_at": null
+            }
+          ]
         },
         {
           "from": "AIAssistant",
@@ -3604,7 +5030,21 @@
           "kind": "reply",
           "block": null,
           "branch": null,
-          "n": 7
+          "n": 7,
+          "items": [
+            {
+              "entity": "ChangeRecord",
+              "class": "ChangeRecord",
+              "role": "carry",
+              "written_at": 3
+            },
+            {
+              "entity": "ImpactReport",
+              "class": "ImpactReport",
+              "role": "carry",
+              "written_at": 6
+            }
+          ]
         },
         {
           "from": "ChangeIntegration",
@@ -3614,7 +5054,21 @@
           "kind": "reply",
           "block": null,
           "branch": null,
-          "n": 8
+          "n": 8,
+          "items": [
+            {
+              "entity": "ChangeRecord",
+              "class": "ChangeRecord",
+              "role": "carry",
+              "written_at": 3
+            },
+            {
+              "entity": "ImpactReport",
+              "class": "ImpactReport",
+              "role": "carry",
+              "written_at": 6
+            }
+          ]
         },
         {
           "from": "Developer",
@@ -3624,7 +5078,8 @@
           "kind": "request",
           "block": null,
           "branch": null,
-          "n": 9
+          "n": 9,
+          "items": []
         },
         {
           "from": "ProjectOwner",
@@ -3634,7 +5089,8 @@
           "kind": "reply",
           "block": null,
           "branch": null,
-          "n": 10
+          "n": 10,
+          "items": []
         },
         {
           "from": "Developer",
@@ -3644,7 +5100,8 @@
           "kind": "request",
           "block": null,
           "branch": null,
-          "n": 11
+          "n": 11,
+          "items": []
         },
         {
           "from": "ChangeIntegration",
@@ -3654,7 +5111,8 @@
           "kind": "request",
           "block": null,
           "branch": null,
-          "n": 12
+          "n": 12,
+          "items": []
         },
         {
           "from": "AIAssistant",
@@ -3664,7 +5122,8 @@
           "kind": "request",
           "block": null,
           "branch": null,
-          "n": 13
+          "n": 13,
+          "items": []
         },
         {
           "from": "ProcessMergePlanning",
@@ -3674,7 +5133,15 @@
           "kind": "request",
           "block": null,
           "branch": null,
-          "n": 14
+          "n": 14,
+          "items": [
+            {
+              "entity": "DomainConcepts",
+              "class": "DomainConcepts",
+              "role": "in",
+              "written_at": null
+            }
+          ]
         },
         {
           "from": "ProcessMergePlanning",
@@ -3684,7 +5151,15 @@
           "kind": "request",
           "block": null,
           "branch": null,
-          "n": 15
+          "n": 15,
+          "items": [
+            {
+              "entity": "ProcessMergePlan",
+              "class": "ProcessMergePlan",
+              "role": "out",
+              "written_at": null
+            }
+          ]
         },
         {
           "from": "AIAssistant",
@@ -3694,7 +5169,8 @@
           "kind": "request",
           "block": null,
           "branch": null,
-          "n": 16
+          "n": 16,
+          "items": []
         },
         {
           "from": "TopRequirementsUpdate",
@@ -3704,7 +5180,15 @@
           "kind": "request",
           "block": null,
           "branch": null,
-          "n": 17
+          "n": 17,
+          "items": [
+            {
+              "entity": "OrgModelUpdatePlan",
+              "class": "OrgModelUpdatePlan",
+              "role": "out",
+              "written_at": null
+            }
+          ]
         },
         {
           "from": "AIAssistant",
@@ -3714,7 +5198,8 @@
           "kind": "request",
           "block": null,
           "branch": null,
-          "n": 18
+          "n": 18,
+          "items": []
         },
         {
           "from": "IntegrationPlanning",
@@ -3724,7 +5209,15 @@
           "kind": "request",
           "block": null,
           "branch": null,
-          "n": 19
+          "n": 19,
+          "items": [
+            {
+              "entity": "DomainConcepts",
+              "class": "DomainConcepts",
+              "role": "in",
+              "written_at": null
+            }
+          ]
         },
         {
           "from": "IntegrationPlanning",
@@ -3734,7 +5227,15 @@
           "kind": "request",
           "block": null,
           "branch": null,
-          "n": 20
+          "n": 20,
+          "items": [
+            {
+              "entity": "IntegrationPlan",
+              "class": "IntegrationPlan",
+              "role": "out",
+              "written_at": null
+            }
+          ]
         },
         {
           "from": "AIAssistant",
@@ -3744,7 +5245,8 @@
           "kind": "request",
           "block": null,
           "branch": null,
-          "n": 21
+          "n": 21,
+          "items": []
         },
         {
           "from": "OrgModelUpdate",
@@ -3754,7 +5256,15 @@
           "kind": "request",
           "block": null,
           "branch": null,
-          "n": 22
+          "n": 22,
+          "items": [
+            {
+              "entity": "IntegrationPlan",
+              "class": "IntegrationPlan",
+              "role": "in",
+              "written_at": null
+            }
+          ]
         },
         {
           "from": "OrgModelUpdate",
@@ -3764,7 +5274,15 @@
           "kind": "request",
           "block": null,
           "branch": null,
-          "n": 23
+          "n": 23,
+          "items": [
+            {
+              "entity": "OrgModel",
+              "class": "OrgModel",
+              "role": "out",
+              "written_at": null
+            }
+          ]
         },
         {
           "from": "OrgModelUpdate",
@@ -3774,7 +5292,8 @@
           "kind": "request",
           "block": null,
           "branch": null,
-          "n": 24
+          "n": 24,
+          "items": []
         },
         {
           "from": "AIAssistant",
@@ -3784,7 +5303,33 @@
           "kind": "reply",
           "block": null,
           "branch": null,
-          "n": 25
+          "n": 25,
+          "items": [
+            {
+              "entity": "ProcessMergePlan",
+              "class": "ProcessMergePlan",
+              "role": "carry",
+              "written_at": 15
+            },
+            {
+              "entity": "OrgModelUpdatePlan",
+              "class": "OrgModelUpdatePlan",
+              "role": "carry",
+              "written_at": 17
+            },
+            {
+              "entity": "IntegrationPlan",
+              "class": "IntegrationPlan",
+              "role": "carry",
+              "written_at": 20
+            },
+            {
+              "entity": "OrgModel",
+              "class": "OrgModel",
+              "role": "carry",
+              "written_at": 23
+            }
+          ]
         },
         {
           "from": "ChangeIntegration",
@@ -3794,7 +5339,33 @@
           "kind": "reply",
           "block": null,
           "branch": null,
-          "n": 26
+          "n": 26,
+          "items": [
+            {
+              "entity": "ProcessMergePlan",
+              "class": "ProcessMergePlan",
+              "role": "carry",
+              "written_at": 15
+            },
+            {
+              "entity": "OrgModelUpdatePlan",
+              "class": "OrgModelUpdatePlan",
+              "role": "carry",
+              "written_at": 17
+            },
+            {
+              "entity": "IntegrationPlan",
+              "class": "IntegrationPlan",
+              "role": "carry",
+              "written_at": 20
+            },
+            {
+              "entity": "OrgModel",
+              "class": "OrgModel",
+              "role": "carry",
+              "written_at": 23
+            }
+          ]
         }
       ],
       "blocks": []
@@ -3815,77 +5386,99 @@
           "label": "Developer",
           "type": "actor",
           "box": null,
-          "sub_scene": null
+          "sub_scene": null,
+          "figure": "person",
+          "class": null
         },
         {
           "id": "ComplianceValidation",
           "label": "Compliance and Validation",
           "type": "actor",
           "box": null,
-          "sub_scene": null
+          "sub_scene": null,
+          "figure": "team",
+          "class": null
         },
         {
           "id": "AIAssistant",
           "label": "AI Assistant",
           "type": "boundary",
           "box": "Compliance and Validation",
-          "sub_scene": null
+          "sub_scene": null,
+          "figure": "boundary",
+          "class": null
         },
         {
           "id": "HierarchyValidationCheck",
           "label": "Hierarchy Validation Check",
           "type": "control",
           "box": "Compliance and Validation",
-          "sub_scene": null
+          "sub_scene": null,
+          "figure": "control",
+          "class": null
         },
         {
           "id": "ComplianceCheck",
           "label": "Compliance Check",
           "type": "control",
           "box": "Compliance and Validation",
-          "sub_scene": null
+          "sub_scene": null,
+          "figure": "control",
+          "class": null
         },
         {
           "id": "SuiteTesting",
           "label": "Suite Testing",
           "type": "control",
           "box": "Compliance and Validation",
-          "sub_scene": null
+          "sub_scene": null,
+          "figure": "control",
+          "class": null
         },
         {
           "id": "OrgModel",
           "label": "Org Model",
           "type": "entity",
           "box": "Compliance and Validation",
-          "sub_scene": null
+          "sub_scene": null,
+          "figure": "entity",
+          "class": "OrgModel"
         },
         {
           "id": "AIAgentSkill",
           "label": "AI Agent Skill",
           "type": "entity",
           "box": "Compliance and Validation",
-          "sub_scene": null
+          "sub_scene": null,
+          "figure": "entity",
+          "class": "AIAgentSkill"
         },
         {
           "id": "HierarchyValidationReport",
           "label": "Hierarchy Validation Report",
           "type": "entity",
           "box": "Compliance and Validation",
-          "sub_scene": null
+          "sub_scene": null,
+          "figure": "entity",
+          "class": "HierarchyValidationReport"
         },
         {
           "id": "ComplianceReport",
           "label": "Compliance Report",
           "type": "entity",
           "box": "Compliance and Validation",
-          "sub_scene": null
+          "sub_scene": null,
+          "figure": "entity",
+          "class": "ComplianceReport"
         },
         {
           "id": "IntegrationTestReport",
           "label": "Integration Test Report",
           "type": "entity",
           "box": "Compliance and Validation",
-          "sub_scene": null
+          "sub_scene": null,
+          "figure": "entity",
+          "class": "IntegrationTestReport"
         }
       ],
       "boxes": [
@@ -3913,7 +5506,8 @@
           "kind": "request",
           "block": null,
           "branch": null,
-          "n": 0
+          "n": 0,
+          "items": []
         },
         {
           "from": "ComplianceValidation",
@@ -3923,7 +5517,8 @@
           "kind": "request",
           "block": null,
           "branch": null,
-          "n": 1
+          "n": 1,
+          "items": []
         },
         {
           "from": "AIAssistant",
@@ -3933,7 +5528,8 @@
           "kind": "request",
           "block": null,
           "branch": null,
-          "n": 2
+          "n": 2,
+          "items": []
         },
         {
           "from": "HierarchyValidationCheck",
@@ -3943,7 +5539,15 @@
           "kind": "request",
           "block": null,
           "branch": null,
-          "n": 3
+          "n": 3,
+          "items": [
+            {
+              "entity": "OrgModel",
+              "class": "OrgModel",
+              "role": "in",
+              "written_at": null
+            }
+          ]
         },
         {
           "from": "HierarchyValidationCheck",
@@ -3953,7 +5557,15 @@
           "kind": "request",
           "block": null,
           "branch": null,
-          "n": 4
+          "n": 4,
+          "items": [
+            {
+              "entity": "HierarchyValidationReport",
+              "class": "HierarchyValidationReport",
+              "role": "out",
+              "written_at": null
+            }
+          ]
         },
         {
           "from": "AIAssistant",
@@ -3963,7 +5575,8 @@
           "kind": "request",
           "block": null,
           "branch": null,
-          "n": 5
+          "n": 5,
+          "items": []
         },
         {
           "from": "ComplianceCheck",
@@ -3973,7 +5586,15 @@
           "kind": "request",
           "block": null,
           "branch": null,
-          "n": 6
+          "n": 6,
+          "items": [
+            {
+              "entity": "OrgModel",
+              "class": "OrgModel",
+              "role": "in",
+              "written_at": null
+            }
+          ]
         },
         {
           "from": "ComplianceCheck",
@@ -3983,7 +5604,15 @@
           "kind": "request",
           "block": null,
           "branch": null,
-          "n": 7
+          "n": 7,
+          "items": [
+            {
+              "entity": "HierarchyValidationReport",
+              "class": "HierarchyValidationReport",
+              "role": "in",
+              "written_at": null
+            }
+          ]
         },
         {
           "from": "ComplianceCheck",
@@ -3993,7 +5622,15 @@
           "kind": "request",
           "block": null,
           "branch": null,
-          "n": 8
+          "n": 8,
+          "items": [
+            {
+              "entity": "ComplianceReport",
+              "class": "ComplianceReport",
+              "role": "out",
+              "written_at": null
+            }
+          ]
         },
         {
           "from": "AIAssistant",
@@ -4003,7 +5640,8 @@
           "kind": "request",
           "block": null,
           "branch": null,
-          "n": 9
+          "n": 9,
+          "items": []
         },
         {
           "from": "SuiteTesting",
@@ -4013,7 +5651,8 @@
           "kind": "request",
           "block": null,
           "branch": null,
-          "n": 10
+          "n": 10,
+          "items": []
         },
         {
           "from": "SuiteTesting",
@@ -4023,7 +5662,15 @@
           "kind": "request",
           "block": null,
           "branch": null,
-          "n": 11
+          "n": 11,
+          "items": [
+            {
+              "entity": "IntegrationTestReport",
+              "class": "IntegrationTestReport",
+              "role": "out",
+              "written_at": null
+            }
+          ]
         },
         {
           "from": "AIAssistant",
@@ -4033,7 +5680,27 @@
           "kind": "reply",
           "block": null,
           "branch": null,
-          "n": 12
+          "n": 12,
+          "items": [
+            {
+              "entity": "HierarchyValidationReport",
+              "class": "HierarchyValidationReport",
+              "role": "carry",
+              "written_at": 4
+            },
+            {
+              "entity": "ComplianceReport",
+              "class": "ComplianceReport",
+              "role": "carry",
+              "written_at": 8
+            },
+            {
+              "entity": "IntegrationTestReport",
+              "class": "IntegrationTestReport",
+              "role": "carry",
+              "written_at": 11
+            }
+          ]
         },
         {
           "from": "ComplianceValidation",
@@ -4043,7 +5710,27 @@
           "kind": "reply",
           "block": null,
           "branch": null,
-          "n": 13
+          "n": 13,
+          "items": [
+            {
+              "entity": "HierarchyValidationReport",
+              "class": "HierarchyValidationReport",
+              "role": "carry",
+              "written_at": 4
+            },
+            {
+              "entity": "ComplianceReport",
+              "class": "ComplianceReport",
+              "role": "carry",
+              "written_at": 8
+            },
+            {
+              "entity": "IntegrationTestReport",
+              "class": "IntegrationTestReport",
+              "role": "carry",
+              "written_at": 11
+            }
+          ]
         }
       ],
       "blocks": []
@@ -4064,70 +5751,90 @@
           "label": "Developer",
           "type": "actor",
           "box": null,
-          "sub_scene": null
+          "sub_scene": null,
+          "figure": "person",
+          "class": null
         },
         {
           "id": "OrchestrationMeta",
           "label": "Orchestration and Meta",
           "type": "actor",
           "box": null,
-          "sub_scene": null
+          "sub_scene": null,
+          "figure": "team",
+          "class": null
         },
         {
           "id": "AIAssistant",
           "label": "AI Assistant",
           "type": "boundary",
           "box": "Orchestration and Meta",
-          "sub_scene": null
+          "sub_scene": null,
+          "figure": "boundary",
+          "class": null
         },
         {
           "id": "SkillNavigation",
           "label": "Skill Navigation",
           "type": "control",
           "box": "Orchestration and Meta",
-          "sub_scene": null
+          "sub_scene": null,
+          "figure": "control",
+          "class": null
         },
         {
           "id": "WorkflowOrchestration",
           "label": "Workflow Orchestration",
           "type": "control",
           "box": "Orchestration and Meta",
-          "sub_scene": null
+          "sub_scene": null,
+          "figure": "control",
+          "class": null
         },
         {
           "id": "SkillCreation",
           "label": "Skill Creation",
           "type": "control",
           "box": "Orchestration and Meta",
-          "sub_scene": null
+          "sub_scene": null,
+          "figure": "control",
+          "class": null
         },
         {
           "id": "SkillRegistry",
           "label": "Skill Registry",
           "type": "entity",
           "box": "Orchestration and Meta",
-          "sub_scene": null
+          "sub_scene": null,
+          "figure": "entity",
+          "class": "SkillRegistry"
         },
         {
           "id": "ProjectRecord",
           "label": "Project Record",
           "type": "entity",
           "box": "Orchestration and Meta",
-          "sub_scene": null
+          "sub_scene": null,
+          "figure": "entity",
+          "class": "ProjectRecord"
         },
         {
           "id": "ProjectState",
           "label": "Project State",
           "type": "entity",
           "box": "Orchestration and Meta",
-          "sub_scene": null
+          "sub_scene": null,
+          "figure": "entity",
+          "class": "ProjectState"
         },
         {
           "id": "AIAgentSkill",
           "label": "AI Agent Skill",
           "type": "entity",
           "box": "Orchestration and Meta",
-          "sub_scene": null
+          "sub_scene": null,
+          "figure": "entity",
+          "class": "AIAgentSkill"
         }
       ],
       "boxes": [
@@ -4154,7 +5861,8 @@
           "kind": "request",
           "block": null,
           "branch": null,
-          "n": 0
+          "n": 0,
+          "items": []
         },
         {
           "from": "OrchestrationMeta",
@@ -4164,7 +5872,8 @@
           "kind": "request",
           "block": null,
           "branch": null,
-          "n": 1
+          "n": 1,
+          "items": []
         },
         {
           "from": "AIAssistant",
@@ -4174,7 +5883,8 @@
           "kind": "request",
           "block": null,
           "branch": null,
-          "n": 2
+          "n": 2,
+          "items": []
         },
         {
           "from": "SkillNavigation",
@@ -4184,7 +5894,15 @@
           "kind": "request",
           "block": null,
           "branch": null,
-          "n": 3
+          "n": 3,
+          "items": [
+            {
+              "entity": "SkillRegistry",
+              "class": "SkillRegistry",
+              "role": "in",
+              "written_at": null
+            }
+          ]
         },
         {
           "from": "SkillNavigation",
@@ -4194,7 +5912,15 @@
           "kind": "request",
           "block": null,
           "branch": null,
-          "n": 4
+          "n": 4,
+          "items": [
+            {
+              "entity": "ProjectRecord",
+              "class": "ProjectRecord",
+              "role": "in",
+              "written_at": null
+            }
+          ]
         },
         {
           "from": "AIAssistant",
@@ -4204,7 +5930,8 @@
           "kind": "reply",
           "block": null,
           "branch": null,
-          "n": 5
+          "n": 5,
+          "items": []
         },
         {
           "from": "OrchestrationMeta",
@@ -4214,7 +5941,8 @@
           "kind": "reply",
           "block": null,
           "branch": null,
-          "n": 6
+          "n": 6,
+          "items": []
         },
         {
           "from": "Developer",
@@ -4224,7 +5952,8 @@
           "kind": "request",
           "block": null,
           "branch": null,
-          "n": 7
+          "n": 7,
+          "items": []
         },
         {
           "from": "OrchestrationMeta",
@@ -4234,7 +5963,8 @@
           "kind": "request",
           "block": null,
           "branch": null,
-          "n": 8
+          "n": 8,
+          "items": []
         },
         {
           "from": "AIAssistant",
@@ -4244,7 +5974,8 @@
           "kind": "request",
           "block": null,
           "branch": null,
-          "n": 9
+          "n": 9,
+          "items": []
         },
         {
           "from": "WorkflowOrchestration",
@@ -4254,7 +5985,8 @@
           "kind": "request",
           "block": "b1",
           "branch": 0,
-          "n": 10
+          "n": 10,
+          "items": []
         },
         {
           "from": "WorkflowOrchestration",
@@ -4264,7 +5996,8 @@
           "kind": "request",
           "block": "b1",
           "branch": 0,
-          "n": 11
+          "n": 11,
+          "items": []
         },
         {
           "from": "Developer",
@@ -4274,7 +6007,8 @@
           "kind": "request",
           "block": "b2",
           "branch": 0,
-          "n": 12
+          "n": 12,
+          "items": []
         },
         {
           "from": "OrchestrationMeta",
@@ -4284,7 +6018,8 @@
           "kind": "request",
           "block": "b2",
           "branch": 0,
-          "n": 13
+          "n": 13,
+          "items": []
         },
         {
           "from": "AIAssistant",
@@ -4294,7 +6029,8 @@
           "kind": "request",
           "block": "b2",
           "branch": 0,
-          "n": 14
+          "n": 14,
+          "items": []
         },
         {
           "from": "SkillCreation",
@@ -4304,7 +6040,15 @@
           "kind": "request",
           "block": "b2",
           "branch": 0,
-          "n": 15
+          "n": 15,
+          "items": [
+            {
+              "entity": "AIAgentSkill",
+              "class": "AIAgentSkill",
+              "role": "out",
+              "written_at": null
+            }
+          ]
         },
         {
           "from": "SkillCreation",
@@ -4314,7 +6058,8 @@
           "kind": "request",
           "block": "b2",
           "branch": 0,
-          "n": 16
+          "n": 16,
+          "items": []
         },
         {
           "from": "AIAssistant",
@@ -4324,7 +6069,15 @@
           "kind": "reply",
           "block": null,
           "branch": null,
-          "n": 17
+          "n": 17,
+          "items": [
+            {
+              "entity": "AIAgentSkill",
+              "class": "AIAgentSkill",
+              "role": "carry",
+              "written_at": 15
+            }
+          ]
         },
         {
           "from": "OrchestrationMeta",
@@ -4334,7 +6087,15 @@
           "kind": "reply",
           "block": null,
           "branch": null,
-          "n": 18
+          "n": 18,
+          "items": [
+            {
+              "entity": "AIAgentSkill",
+              "class": "AIAgentSkill",
+              "role": "carry",
+              "written_at": 15
+            }
+          ]
         }
       ],
       "blocks": [
@@ -4391,70 +6152,90 @@
           "label": "Developer",
           "type": "actor",
           "box": null,
-          "sub_scene": null
+          "sub_scene": null,
+          "figure": "person",
+          "class": null
         },
         {
           "id": "AIAssistant",
           "label": "AI Assistant",
           "type": "boundary",
           "box": "Org Model Maintenance",
-          "sub_scene": null
+          "sub_scene": null,
+          "figure": "boundary",
+          "class": null
         },
         {
           "id": "ModelUpdate",
           "label": "Org Model Update",
           "type": "control",
           "box": "Org Model Maintenance",
-          "sub_scene": null
+          "sub_scene": null,
+          "figure": "control",
+          "class": null
         },
         {
           "id": "MetadataRefresh",
           "label": "Metadata Refresh",
           "type": "control",
           "box": "Org Model Maintenance",
-          "sub_scene": null
+          "sub_scene": null,
+          "figure": "control",
+          "class": null
         },
         {
           "id": "MapBuild",
           "label": "Map Build",
           "type": "control",
           "box": "Org Model Maintenance",
-          "sub_scene": null
+          "sub_scene": null,
+          "figure": "control",
+          "class": null
         },
         {
           "id": "ProjectAnalysis",
           "label": "Project Analysis",
           "type": "entity",
           "box": "Org Model Maintenance",
-          "sub_scene": null
+          "sub_scene": null,
+          "figure": "entity",
+          "class": "ProjectAnalysis"
         },
         {
           "id": "OrgModel",
           "label": "Org Model",
           "type": "entity",
           "box": "Org Model Maintenance",
-          "sub_scene": null
+          "sub_scene": null,
+          "figure": "entity",
+          "class": "OrgModel"
         },
         {
           "id": "HierarchyMetadata",
           "label": "Hierarchy Metadata",
           "type": "entity",
           "box": "Org Model Maintenance",
-          "sub_scene": null
+          "sub_scene": null,
+          "figure": "entity",
+          "class": "HierarchyMetadata"
         },
         {
           "id": "HierarchyIndex",
           "label": "Hierarchy Index",
           "type": "entity",
           "box": "Org Model Maintenance",
-          "sub_scene": null
+          "sub_scene": null,
+          "figure": "entity",
+          "class": "HierarchyIndex"
         },
         {
           "id": "OrgModelMapPage",
           "label": "Org Model Map Page",
           "type": "entity",
           "box": "Org Model Maintenance",
-          "sub_scene": null
+          "sub_scene": null,
+          "figure": "entity",
+          "class": "OrgModelMapPage"
         }
       ],
       "boxes": [
@@ -4482,7 +6263,8 @@
           "kind": "request",
           "block": null,
           "branch": null,
-          "n": 0
+          "n": 0,
+          "items": []
         },
         {
           "from": "AIAssistant",
@@ -4492,7 +6274,8 @@
           "kind": "request",
           "block": null,
           "branch": null,
-          "n": 1
+          "n": 1,
+          "items": []
         },
         {
           "from": "ModelUpdate",
@@ -4502,7 +6285,15 @@
           "kind": "request",
           "block": null,
           "branch": null,
-          "n": 2
+          "n": 2,
+          "items": [
+            {
+              "entity": "ProjectAnalysis",
+              "class": "ProjectAnalysis",
+              "role": "in",
+              "written_at": null
+            }
+          ]
         },
         {
           "from": "ModelUpdate",
@@ -4512,7 +6303,15 @@
           "kind": "request",
           "block": null,
           "branch": null,
-          "n": 3
+          "n": 3,
+          "items": [
+            {
+              "entity": "OrgModel",
+              "class": "OrgModel",
+              "role": "out",
+              "written_at": null
+            }
+          ]
         },
         {
           "from": "AIAssistant",
@@ -4522,7 +6321,8 @@
           "kind": "request",
           "block": null,
           "branch": null,
-          "n": 4
+          "n": 4,
+          "items": []
         },
         {
           "from": "MetadataRefresh",
@@ -4532,7 +6332,15 @@
           "kind": "request",
           "block": null,
           "branch": null,
-          "n": 5
+          "n": 5,
+          "items": [
+            {
+              "entity": "OrgModel",
+              "class": "OrgModel",
+              "role": "in",
+              "written_at": null
+            }
+          ]
         },
         {
           "from": "MetadataRefresh",
@@ -4542,7 +6350,15 @@
           "kind": "request",
           "block": null,
           "branch": null,
-          "n": 6
+          "n": 6,
+          "items": [
+            {
+              "entity": "HierarchyMetadata",
+              "class": "HierarchyMetadata",
+              "role": "out",
+              "written_at": null
+            }
+          ]
         },
         {
           "from": "MetadataRefresh",
@@ -4552,7 +6368,15 @@
           "kind": "request",
           "block": null,
           "branch": null,
-          "n": 7
+          "n": 7,
+          "items": [
+            {
+              "entity": "HierarchyIndex",
+              "class": "HierarchyIndex",
+              "role": "out",
+              "written_at": null
+            }
+          ]
         },
         {
           "from": "AIAssistant",
@@ -4562,7 +6386,8 @@
           "kind": "request",
           "block": null,
           "branch": null,
-          "n": 8
+          "n": 8,
+          "items": []
         },
         {
           "from": "MapBuild",
@@ -4572,7 +6397,15 @@
           "kind": "request",
           "block": null,
           "branch": null,
-          "n": 9
+          "n": 9,
+          "items": [
+            {
+              "entity": "HierarchyIndex",
+              "class": "HierarchyIndex",
+              "role": "in",
+              "written_at": null
+            }
+          ]
         },
         {
           "from": "MapBuild",
@@ -4582,7 +6415,15 @@
           "kind": "request",
           "block": null,
           "branch": null,
-          "n": 10
+          "n": 10,
+          "items": [
+            {
+              "entity": "HierarchyMetadata",
+              "class": "HierarchyMetadata",
+              "role": "in",
+              "written_at": null
+            }
+          ]
         },
         {
           "from": "MapBuild",
@@ -4592,7 +6433,15 @@
           "kind": "request",
           "block": null,
           "branch": null,
-          "n": 11
+          "n": 11,
+          "items": [
+            {
+              "entity": "OrgModelMapPage",
+              "class": "OrgModelMapPage",
+              "role": "out",
+              "written_at": null
+            }
+          ]
         },
         {
           "from": "AIAssistant",
@@ -4602,7 +6451,33 @@
           "kind": "reply",
           "block": null,
           "branch": null,
-          "n": 12
+          "n": 12,
+          "items": [
+            {
+              "entity": "OrgModel",
+              "class": "OrgModel",
+              "role": "carry",
+              "written_at": 3
+            },
+            {
+              "entity": "HierarchyMetadata",
+              "class": "HierarchyMetadata",
+              "role": "carry",
+              "written_at": 6
+            },
+            {
+              "entity": "HierarchyIndex",
+              "class": "HierarchyIndex",
+              "role": "carry",
+              "written_at": 7
+            },
+            {
+              "entity": "OrgModelMapPage",
+              "class": "OrgModelMapPage",
+              "role": "carry",
+              "written_at": 11
+            }
+          ]
         },
         {
           "from": "Developer",
@@ -4612,7 +6487,8 @@
           "kind": "request",
           "block": null,
           "branch": null,
-          "n": 13
+          "n": 13,
+          "items": []
         }
       ],
       "blocks": []
@@ -4633,6 +6509,22 @@
     ]
   },
   "warnings": [
-    "OrgDocument/orgModel/02/collaboration.md: no sequence diagram; the scene is empty"
+    "OrgDocument/orgModel/02/collaboration.md: no sequence diagram; the scene is empty",
+    "OrgDocument/orgModel/01/collaboration.md: step 25 'Draft diagrams and model folders' goes to entity OrgModel but does not start with Read, Write, Update or Create; shown with its caption and no item",
+    "OrgDocument/orgModel/01/collaboration.md: step 30 'Check the models' goes to entity OrgModel but does not start with Read, Write, Update or Create; shown with its caption and no item",
+    "OrgDocument/orgModel/01/collaboration.md: step 31 'Run each skill's checks' goes to entity AIAgentSkill but does not start with Read, Write, Update or Create; shown with its caption and no item",
+    "OrgDocument/orgModel/01/01/collaboration.md: step 11 'Store the issue' goes to entity GitHubIssue but does not start with Read, Write, Update or Create; shown with its caption and no item",
+    "OrgDocument/orgModel/01/01/collaboration.md: step 12 'Record the issue number' goes to entity TaskFile but does not start with Read, Write, Update or Create; shown with its caption and no item",
+    "OrgDocument/orgModel/01/05/collaboration.md: step 5 'Refresh metadata and build the map' goes to entity OrgModel but does not start with Read, Write, Update or Create; shown with its caption and no item",
+    "OrgDocument/orgModel/01/05/01/collaboration.md: step 8 'Record the node and refresh the index' goes to entity HierarchyMetadata but does not start with Read, Write, Update or Create; shown with its caption and no item",
+    "OrgDocument/orgModel/01/05/01/collaboration.md: step 11 'Replace the stubs' goes to entity ModelFolder but does not start with Read, Write, Update or Create; shown with its caption and no item",
+    "OrgDocument/orgModel/01/05/01/collaboration.md: step 13 'Rename folders and rewrite links' goes to entity ModelFolder but does not start with Read, Write, Update or Create; shown with its caption and no item",
+    "OrgDocument/orgModel/01/05/03/collaboration.md: step 22 'Log each item with its screen' goes to entity FeedbackItem but does not start with Read, Write, Update or Create; shown with its caption and no item",
+    "OrgDocument/orgModel/01/06/collaboration.md: step 24 'Mark implemented' goes to entity ChangeRecord but does not start with Read, Write, Update or Create; shown with its caption and no item",
+    "OrgDocument/orgModel/01/07/collaboration.md: step 10 'Run each skill's checks' goes to entity AIAgentSkill but does not start with Read, Write, Update or Create; shown with its caption and no item",
+    "OrgDocument/orgModel/01/08/collaboration.md: step 10 'Run the skill and its gate' goes to entity AIAgentSkill but does not start with Read, Write, Update or Create; shown with its caption and no item",
+    "OrgDocument/orgModel/01/08/collaboration.md: step 11 'Save progress' goes to entity ProjectState but does not start with Read, Write, Update or Create; shown with its caption and no item",
+    "OrgDocument/orgModel/01/08/collaboration.md: step 16 'Add it to the catalogue' goes to entity SkillRegistry but does not start with Read, Write, Update or Create; shown with its caption and no item",
+    "OrgDocument/orgModel/03/collaboration.md: step 13 'Explore the updated model' goes to entity OrgModelMapPage but does not start with Read, Write, Update or Create; shown with its caption and no item"
   ]
 }

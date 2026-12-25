@@ -1,10 +1,14 @@
 #!/usr/bin/env python3
-"""Build Process Navigator scene data (format 1.0) from the orgModel.
+"""Build Process Navigator scene data (format 1.1) from the orgModel.
 
 Reads OrgDocument/orgModel/hierarchy-index.json for every process and the models below it, each model's
 collaboration.md (participants with edps-hierarchy-management's parser; messages, in written order, with their
-caption, arrow and the alt/opt/loop block and branch they sit in) and the organization's domain-model.md, and
-writes one JSON document in the format of references/scene-data-format.md.
+caption, arrow and the alt/opt/loop block and branch they sit in), each process's hierarchy-metadata.json (an
+entity's domain_class) and the organization's domain-model.md, and writes one JSON document in the format of
+references/scene-data-format.md. Each participant gets its figure (an actor is a person, or the parent process
+when the model above decomposes it into this one) and each step the items it moves: Read to an entity is an
+input from it; Write, Update and Create are deliverables into it; a reply carries what was written since its
+request.
 
 Usage:
   python3 build_scene_data.py [--orgmodel DIR] [--repo-root DIR] [--out FILE] [--check]
@@ -40,6 +44,9 @@ RECT = re.compile(r"^\s*rect\b")
 QUIET = re.compile(r"^\s*(sequenceDiagram|autonumber|activate|deactivate|title|accTitle|accDescr|create|destroy|"
                    r"links?\s|properties\s|details\s)\b", re.I)
 NOTE = re.compile(r"^\s*note\b", re.I)
+INPUT_VERBS = ("read",)
+DELIVERABLE_VERBS = ("write", "update", "create")
+VERB = re.compile(r"^\s*([A-Za-z]+)")
 
 
 def read_messages(body, where):
@@ -108,6 +115,52 @@ def read_messages(body, where):
     if any(isinstance(s, dict) for s in stack):
         warnings.append(f"{where}: {sum(isinstance(s, dict) for s in stack)} block(s) are not closed with 'end'")
     return steps, blocks, warnings
+
+
+def add_roles_and_items(scene, classes, warnings):
+    """Give each participant its figure and entity class, and each step the items it moves."""
+    parent = scene["parent"]["participant"] if scene["parent"] else None
+    by_id = {p["id"]: p for p in scene["participants"]}
+    for p in scene["participants"]:
+        p["figure"] = ("team" if p["id"] == parent else "person") if p["type"] == "actor" else p["type"]
+        p["class"] = (classes.get(p["id"]) or p["id"]) if p["type"] == "entity" else None
+    written = []  # (step, entity) for each deliverable so far
+    for st in scene["steps"]:
+        st["items"] = []
+        target = by_id[st["to"]]
+        if target["type"] == "entity" and st["kind"] != "reply":
+            m = VERB.match(st["text"])
+            verb = m.group(1).lower() if m else ""
+            role = "in" if verb in INPUT_VERBS else "out" if verb in DELIVERABLE_VERBS else None
+            if role:
+                st["items"].append({"entity": target["id"], "class": target["class"], "role": role, "written_at": None})
+                if role == "out":
+                    written.append((st["n"], target["id"]))
+            else:
+                warnings.append(f"{scene['path']}: step {st['n']} '{st['text']}' goes to entity {target['id']} but does "
+                                f"not start with Read, Write, Update or Create; shown with its caption and no item")
+        elif st["kind"] == "reply":
+            request = next((r for r in reversed(scene["steps"][:st["n"]])
+                            if r["kind"] == "request" and r["from"] == st["to"] and r["to"] == st["from"]), None)
+            if request is None:
+                warnings.append(f"{scene['path']}: step {st['n']} reply '{st['text']}' has no request from "
+                                f"{st['to']} to {st['from']} before it; it carries no items")
+                continue
+            seen = set()
+            for n, entity in written:
+                if request["n"] < n < st["n"] and entity not in seen:
+                    seen.add(entity)
+                    st["items"].append({"entity": entity, "class": by_id[entity]["class"], "role": "carry", "written_at": n})
+
+
+def domain_classes(process_dir):
+    """{(diagram path relative to the process, participant id): domain_class} from hierarchy-metadata.json."""
+    meta = process_dir / "hierarchy-metadata.json"
+    if not meta.exists():
+        return {}
+    nodes = json.loads(meta.read_text(encoding="utf-8")).get("nodes", {})
+    return {(n.get("source_diagram"), key.split(".")[-1]): n["domain_class"]
+            for key, n in nodes.items() if n.get("domain_class")}
 
 
 def _rel(path, root):
@@ -185,9 +238,10 @@ def build(orgmodel_dir, repo_root=None, now=None):
     index = json.loads(index_path.read_text(encoding="utf-8"))
     sources.append({"kind": "index", "path": _rel(index_path, repo_root)})
 
-    processes, scenes, links = [], {}, {}
+    processes, scenes, links, classes = [], {}, {}, {}
     for proc in index.get("processes", []):
         pid = proc["folder"]
+        declared = domain_classes(orgmodel_dir / pid)
         processes.append({"id": pid, "name": proc.get("name") or pid, "scene": pid})
         models = [(pid, proc.get("name") or pid, 1)] + [(m["path"], m.get("name") or m["path"], m["level"])
                                                        for m in proc.get("models") or []]
@@ -195,6 +249,8 @@ def build(orgmodel_dir, repo_root=None, now=None):
             scene, decompositions = build_scene(sid, name, pid, level, orgmodel_dir / sid, repo_root, warnings)
             scenes[sid] = scene
             links[sid] = decompositions
+            diagram = "collaboration.md" if sid == pid else f"{sid[len(pid) + 1:]}/collaboration.md"
+            classes[sid] = {participant: cls for (d, participant), cls in declared.items() if d == diagram}
             if (orgmodel_dir / sid / "collaboration.md").exists():
                 sources.append({"kind": "collaboration", "path": scene["path"]})
 
@@ -213,6 +269,8 @@ def build(orgmodel_dir, repo_root=None, now=None):
             else:
                 by_id[participant]["sub_scene"] = child
                 scenes[child]["parent"] = {"scene": sid, "participant": participant}
+    for sid, scene in scenes.items():
+        add_roles_and_items(scene, classes[sid], warnings)
     roots = {p["scene"] for p in processes}
     for sid, scene in scenes.items():
         if sid not in roots and scene["parent"] is None:
