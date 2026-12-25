@@ -7,7 +7,7 @@ Build the org model map and the process navigator per model level, in a Model na
 | Project ID | PRJ-13 |
 | Archetype | flat |
 | Collaboration mode | Solo |
-| Status | Requirements — open questions answered |
+| Status | Planning — 15 tasks derived |
 | Created | 2026-12-25 |
 | Branch | `split-map-navigator` |
 | Process model | None of its own (flat project; builds pages for orgModel/01, 02, 03 into OrgDocument/Model navigation) |

@@ -7,7 +7,7 @@ Build the [org model map](../../orgModel/org-model-map.html) and the [process na
 
 **Archetype**: flat  
 **Collaboration Mode**: Solo  
-**Status**: Requirements — Open Questions Answered  
+**Status**: Planning — Tasks Derived  
 **Created**: 2026-12-25  
 **Branch**: `split-map-navigator` (started from `main` at `32eacff`)  
 
@@ -19,6 +19,8 @@ Build the [org model map](../../orgModel/org-model-map.html) and the [process na
 - [`project-plan.md`](project-plan.md) — Project planning and timeline
 - [`README.md`](README.md) — Project summary and quick reference
 - [`tasks/README.md`](tasks/README.md) — Task overview and tracking
+- [`artifacts/Analysis/goals.md`](artifacts/Analysis/goals.md) — Goals SC-001 to SC-007
+- [`artifacts/Analysis/task-breakdown.md`](artifacts/Analysis/task-breakdown.md) — Tasks T01-T15 in five phases
 - [`artifacts/Source Materials/main.md`](artifacts/Source%20Materials/main.md) — Original project documents, notes and references
 - [`artifacts/Analysis/requirements.md`](artifacts/Analysis/requirements.md) — Requirements R-001 to R-033; open questions OQ-1 to OQ-8 answered
 
@@ -27,12 +29,12 @@ Build the [org model map](../../orgModel/org-model-map.html) and the [process na
 - The process models in [`OrgDocument/orgModel`](../../orgModel/hierarchy-index.md) (01, 02, 03) and their hierarchy metadata
 
 ## Success Criteria
-To be defined from the requirements.
+SC-001 to SC-007 in [goals.md](artifacts/Analysis/goals.md): per-level pages in a mirrored Model navigation folder; links up, down and across; step inside and back; only changed pages rebuilt, measured; nothing written into the orgModel; cross-level entities link to their home; a smooth walkthrough with the owner.
 
 ## Timeline
 To be defined in [project-plan.md](project-plan.md).
 
 ---
-**Project Status**: Requirements — Open Questions Answered  
+**Project Status**: Planning — Tasks Derived  
 **Last Updated**: 2026-12-25  
-**Next Steps**: Goals and the task breakdown
+**Next Steps**: Effort estimates and schedule, then T01 (design with the owner)

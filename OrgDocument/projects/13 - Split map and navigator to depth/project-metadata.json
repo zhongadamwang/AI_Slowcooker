@@ -6,8 +6,8 @@
   "collaboration_mode": "solo",
   "created": "2026-12-25",
   "last_updated": "2026-12-25",
-  "status": "Requirements",
-  "version": "1.4.0",
+  "status": "Planning",
+  "version": "1.5.0",
   "evolution_history": [
     {
       "version": "1.0.0",
@@ -40,11 +40,19 @@
       "date": "2026-12-25",
       "change": "Owner decided each model folder links to its map and navigator; R-031 to R-033 added",
       "changed_by": "edps-requirements-ingest"
+    },
+    {
+      "version": "1.5.0",
+      "date": "2026-12-25",
+      "change": "Goals SC-001 to SC-007 and task breakdown T01-T15 in five phases",
+      "changed_by": "edps-plan-derivetasks"
     }
   ],
   "linked_orgmodel": null,
   "skills_used": [
     "edps-project-document-management",
-    "edps-requirements-ingest"
+    "edps-requirements-ingest",
+    "edps-goals-extract",
+    "edps-plan-derivetasks"
   ]
 }

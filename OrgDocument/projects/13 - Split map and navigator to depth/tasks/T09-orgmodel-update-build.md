@@ -1,0 +1,35 @@
+# T09 - edps-orgmodel-update runs the incremental build
+
+**Task ID**: T09  
+**Phase**: Phase 4 - Integration  
+**Priority**: P1-High  
+**Estimated Effort**: TBD  
+**Status**: Not Started  
+**Assigned**: Developer  
+**Created**: 2026-12-25  
+**Last Updated**: 2026-12-25
+
+## Description
+
+edps-orgmodel-update's refresh step runs the one build command instead of rebuilding both root pages, and reports the pages it rewrote.
+
+## Objectives
+
+- The update workflow rebuilds only what changed
+
+## Detailed Requirements
+
+Covers R-002, R-025 (goals SC-004).
+
+- **FR-09.1**: Refresh step runs the build command
+- **FR-09.2**: Rebuilding named folders by hand documented
+- **FR-09.3**: Version raised
+
+## Acceptance Criteria
+
+- [ ] The refresh step names one command and no root pages
+- [ ] The skill's checks pass
+
+## Dependencies
+
+- T05 (Build only the pages whose inputs changed)
