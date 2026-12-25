@@ -4,7 +4,7 @@
 **Phase**: Phase 1 - Scene Data  
 **Priority**: P0-Critical  
 **Estimated Effort**: 3.92 person-days (PERT 2.5/3.5/7, confidence 64%)  
-**Status**: Not Started  
+**Status**: Complete  
 **Assigned**: Developer  
 **Created**: 2026-12-24  
 **Last Updated**: 2026-12-24
@@ -29,11 +29,21 @@ Covers R-001, R-011, R-012, R-019 (goals SC-001).
 
 ## Acceptance Criteria
 
-- [ ] For the current orgModel, the data has one scene per collaboration.md (14) and 268 messages in their written order
-- [ ] A fixture with alt/else, opt and loop blocks yields messages tagged with their block and branch
-- [ ] Every decomposed control links to its sub-scene and back
-- [ ] The validator rejects a document that breaks the format
+- [x] For the current orgModel, the data has one scene per collaboration.md (14) and 268 messages in their written order
+- [x] A fixture with alt/else, opt and loop blocks yields messages tagged with their block and branch
+- [x] Every decomposed control links to its sub-scene and back
+- [x] The validator rejects a document that breaks the format
 
 ## Dependencies
 
 - T12 (Create the edps-process-navigator skill)
+
+## Completion Notes (2026-12-24)
+
+**Actual effort**: about 1.5 hours (estimate 3.92 person-days).
+
+- `edps-process-navigator` 0.4.0: `scripts/build_scene_data.py` (builder, `--out` and `--check` like the map's), `scripts/scene_format.py` (validator), [`references/scene-data-format.md`](../../../../.github/skills/edps-process-navigator/references/scene-data-format.md) (format 1.0) and `scripts/test_scene_data.py` (21 tests on temporary orgModels).
+- Participants come from `edps-hierarchy-management`'s `parse_collaboration`; a new message reader keeps caption, arrow and kind (`request`, `reply`, `async`) and tags each message with its innermost block and branch; branch ranges cover nested blocks.
+- Current orgModel ([scene-data.json](../artifacts/Testing/scene-data.json)): 3 processes, 14 scenes (one per `collaboration.md`), 172 participants, 268 steps in written order (231 requests, 37 replies; the sender and receiver order matches `build_metadata.py`'s parser in every scene), 14 blocks, 11 sub-scene links, each with its parent link back, and 9 organization master data classes. One warning: model 02 has no sequence diagram yet.
+- `run_suite.py`: 109 of 109.
+

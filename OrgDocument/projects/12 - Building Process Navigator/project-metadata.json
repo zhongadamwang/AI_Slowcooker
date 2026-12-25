@@ -7,7 +7,7 @@
   "created": "2026-12-16",
   "last_updated": "2026-12-24",
   "status": "Initialized",
-  "version": "1.10.0",
+  "version": "1.11.0",
   "evolution_history": [
     {
       "version": "1.0.0",
@@ -75,6 +75,12 @@
       "version": "1.10.0",
       "date": "2026-12-24",
       "change": "T16 complete: the owner accepted this organization's figure set on the 01/03 mock; milestone M2 (design approved) reached",
+      "changed_by": "edps-project-document-management"
+    },
+    {
+      "version": "1.11.0",
+      "date": "2026-12-24",
+      "change": "T13 complete: scene data builder and format 1.0 in edps-process-navigator 0.4.0; 14 scenes, 268 steps, 14 blocks from the current orgModel",
       "changed_by": "edps-project-document-management"
     }
   ],

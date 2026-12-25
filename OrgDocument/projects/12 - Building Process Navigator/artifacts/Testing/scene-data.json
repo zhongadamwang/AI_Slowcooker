@@ -1,0 +1,4638 @@
+{
+  "format": "process-navigator-scenes",
+  "format_version": "1.0",
+  "generated_at": "2026-12-25T01:29:24Z",
+  "sources": [
+    {
+      "kind": "index",
+      "path": "OrgDocument/orgModel/hierarchy-index.json"
+    },
+    {
+      "kind": "collaboration",
+      "path": "OrgDocument/orgModel/01/collaboration.md"
+    },
+    {
+      "kind": "collaboration",
+      "path": "OrgDocument/orgModel/01/01/collaboration.md"
+    },
+    {
+      "kind": "collaboration",
+      "path": "OrgDocument/orgModel/01/02/collaboration.md"
+    },
+    {
+      "kind": "collaboration",
+      "path": "OrgDocument/orgModel/01/03/collaboration.md"
+    },
+    {
+      "kind": "collaboration",
+      "path": "OrgDocument/orgModel/01/04/collaboration.md"
+    },
+    {
+      "kind": "collaboration",
+      "path": "OrgDocument/orgModel/01/05/collaboration.md"
+    },
+    {
+      "kind": "collaboration",
+      "path": "OrgDocument/orgModel/01/05/01/collaboration.md"
+    },
+    {
+      "kind": "collaboration",
+      "path": "OrgDocument/orgModel/01/05/02/collaboration.md"
+    },
+    {
+      "kind": "collaboration",
+      "path": "OrgDocument/orgModel/01/05/03/collaboration.md"
+    },
+    {
+      "kind": "collaboration",
+      "path": "OrgDocument/orgModel/01/06/collaboration.md"
+    },
+    {
+      "kind": "collaboration",
+      "path": "OrgDocument/orgModel/01/07/collaboration.md"
+    },
+    {
+      "kind": "collaboration",
+      "path": "OrgDocument/orgModel/01/08/collaboration.md"
+    },
+    {
+      "kind": "collaboration",
+      "path": "OrgDocument/orgModel/02/collaboration.md"
+    },
+    {
+      "kind": "collaboration",
+      "path": "OrgDocument/orgModel/03/collaboration.md"
+    },
+    {
+      "kind": "domain-model",
+      "path": "OrgDocument/orgModel/domain-model.md"
+    }
+  ],
+  "processes": [
+    {
+      "id": "01",
+      "name": "EDPS Skill Development Process",
+      "scene": "01"
+    },
+    {
+      "id": "02",
+      "name": "UI Prototype Skill Development Process",
+      "scene": "02"
+    },
+    {
+      "id": "03",
+      "name": "Org Model Maintenance and Viewing",
+      "scene": "03"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "01",
+      "name": "EDPS Skill Development Process",
+      "process": "01",
+      "level": 1,
+      "path": "OrgDocument/orgModel/01/collaboration.md",
+      "parent": null,
+      "participants": [
+        {
+          "id": "Developer",
+          "label": "Developer",
+          "type": "actor",
+          "box": null,
+          "sub_scene": null
+        },
+        {
+          "id": "ProjectOwner",
+          "label": "Project Owner",
+          "type": "actor",
+          "box": null,
+          "sub_scene": null
+        },
+        {
+          "id": "AIAssistant",
+          "label": "AI Assistant",
+          "type": "boundary",
+          "box": "EDPS Skill Development",
+          "sub_scene": null
+        },
+        {
+          "id": "ProjectTracking",
+          "label": "Project Initialization and Tracking",
+          "type": "control",
+          "box": "EDPS Skill Development",
+          "sub_scene": "01/01"
+        },
+        {
+          "id": "RequirementsProcessing",
+          "label": "Requirements Processing",
+          "type": "control",
+          "box": "EDPS Skill Development",
+          "sub_scene": "01/02"
+        },
+        {
+          "id": "DomainAnalysis",
+          "label": "Domain Analysis",
+          "type": "control",
+          "box": "EDPS Skill Development",
+          "sub_scene": "01/03"
+        },
+        {
+          "id": "Planning",
+          "label": "Planning",
+          "type": "control",
+          "box": "EDPS Skill Development",
+          "sub_scene": "01/04"
+        },
+        {
+          "id": "DesignVisualization",
+          "label": "Design and Visualization",
+          "type": "control",
+          "box": "EDPS Skill Development",
+          "sub_scene": "01/05"
+        },
+        {
+          "id": "ChangeIntegration",
+          "label": "Process, Change and Model Integration",
+          "type": "control",
+          "box": "EDPS Skill Development",
+          "sub_scene": "01/06"
+        },
+        {
+          "id": "ComplianceValidation",
+          "label": "Compliance and Validation",
+          "type": "control",
+          "box": "EDPS Skill Development",
+          "sub_scene": "01/07"
+        },
+        {
+          "id": "OrchestrationMeta",
+          "label": "Orchestration and Meta",
+          "type": "control",
+          "box": "EDPS Skill Development",
+          "sub_scene": "01/08"
+        },
+        {
+          "id": "ProjectRecord",
+          "label": "Project Record",
+          "type": "entity",
+          "box": "EDPS Skill Development",
+          "sub_scene": null
+        },
+        {
+          "id": "RequirementsSet",
+          "label": "Requirements Set",
+          "type": "entity",
+          "box": "EDPS Skill Development",
+          "sub_scene": null
+        },
+        {
+          "id": "DomainConcepts",
+          "label": "Domain Concepts",
+          "type": "entity",
+          "box": "EDPS Skill Development",
+          "sub_scene": null
+        },
+        {
+          "id": "TaskBreakdown",
+          "label": "Task Breakdown",
+          "type": "entity",
+          "box": "EDPS Skill Development",
+          "sub_scene": null
+        },
+        {
+          "id": "OrgModel",
+          "label": "Org Model",
+          "type": "entity",
+          "box": "EDPS Skill Development",
+          "sub_scene": null
+        },
+        {
+          "id": "AIAgentSkill",
+          "label": "AI Agent Skill",
+          "type": "entity",
+          "box": "EDPS Skill Development",
+          "sub_scene": null
+        }
+      ],
+      "boxes": [
+        {
+          "label": "EDPS Skill Development",
+          "participants": [
+            "AIAssistant",
+            "ProjectTracking",
+            "RequirementsProcessing",
+            "DomainAnalysis",
+            "Planning",
+            "DesignVisualization",
+            "ChangeIntegration",
+            "ComplianceValidation",
+            "OrchestrationMeta",
+            "ProjectRecord",
+            "RequirementsSet",
+            "DomainConcepts",
+            "TaskBreakdown",
+            "OrgModel",
+            "AIAgentSkill"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "from": "ProjectOwner",
+          "to": "Developer",
+          "text": "Request a skill improvement",
+          "arrow": "->>",
+          "kind": "request",
+          "block": null,
+          "branch": null,
+          "n": 0
+        },
+        {
+          "from": "Developer",
+          "to": "AIAssistant",
+          "text": "Start an iteration project",
+          "arrow": "->>",
+          "kind": "request",
+          "block": null,
+          "branch": null,
+          "n": 1
+        },
+        {
+          "from": "AIAssistant",
+          "to": "OrchestrationMeta",
+          "text": "Recommend the skill sequence",
+          "arrow": "->>",
+          "kind": "request",
+          "block": null,
+          "branch": null,
+          "n": 2
+        },
+        {
+          "from": "AIAssistant",
+          "to": "ProjectTracking",
+          "text": "Create the project record",
+          "arrow": "->>",
+          "kind": "request",
+          "block": null,
+          "branch": null,
+          "n": 3
+        },
+        {
+          "from": "ProjectTracking",
+          "to": "ProjectRecord",
+          "text": "Write folders, plan and tracking",
+          "arrow": "->>",
+          "kind": "request",
+          "block": null,
+          "branch": null,
+          "n": 4
+        },
+        {
+          "from": "AIAssistant",
+          "to": "RequirementsProcessing",
+          "text": "Ingest the source material",
+          "arrow": "->>",
+          "kind": "request",
+          "block": null,
+          "branch": null,
+          "n": 5
+        },
+        {
+          "from": "RequirementsProcessing",
+          "to": "RequirementsSet",
+          "text": "Write requirements and goals",
+          "arrow": "->>",
+          "kind": "request",
+          "block": null,
+          "branch": null,
+          "n": 6
+        },
+        {
+          "from": "AIAssistant",
+          "to": "DomainAnalysis",
+          "text": "Extract and align domain concepts",
+          "arrow": "->>",
+          "kind": "request",
+          "block": null,
+          "branch": null,
+          "n": 7
+        },
+        {
+          "from": "DomainAnalysis",
+          "to": "RequirementsSet",
+          "text": "Read requirements and goals",
+          "arrow": "->>",
+          "kind": "request",
+          "block": null,
+          "branch": null,
+          "n": 8
+        },
+        {
+          "from": "DomainAnalysis",
+          "to": "OrgModel",
+          "text": "Read existing models",
+          "arrow": "->>",
+          "kind": "request",
+          "block": null,
+          "branch": null,
+          "n": 9
+        },
+        {
+          "from": "DomainAnalysis",
+          "to": "DomainConcepts",
+          "text": "Write concepts and alignment",
+          "arrow": "->>",
+          "kind": "request",
+          "block": null,
+          "branch": null,
+          "n": 10
+        },
+        {
+          "from": "AIAssistant",
+          "to": "Planning",
+          "text": "Derive, estimate and schedule tasks",
+          "arrow": "->>",
+          "kind": "request",
+          "block": null,
+          "branch": null,
+          "n": 11
+        },
+        {
+          "from": "Planning",
+          "to": "RequirementsSet",
+          "text": "Read requirements, goals and scope",
+          "arrow": "->>",
+          "kind": "request",
+          "block": null,
+          "branch": null,
+          "n": 12
+        },
+        {
+          "from": "Planning",
+          "to": "TaskBreakdown",
+          "text": "Write tasks, estimates and schedule",
+          "arrow": "->>",
+          "kind": "request",
+          "block": null,
+          "branch": null,
+          "n": 13
+        },
+        {
+          "from": "AIAssistant",
+          "to": "Developer",
+          "text": "Plan ready",
+          "arrow": "-->>",
+          "kind": "reply",
+          "block": null,
+          "branch": null,
+          "n": 14
+        },
+        {
+          "from": "Developer",
+          "to": "ProjectOwner",
+          "text": "Ask for plan approval",
+          "arrow": "->>",
+          "kind": "request",
+          "block": null,
+          "branch": null,
+          "n": 15
+        },
+        {
+          "from": "ProjectOwner",
+          "to": "Developer",
+          "text": "Plan approved",
+          "arrow": "-->>",
+          "kind": "reply",
+          "block": null,
+          "branch": null,
+          "n": 16
+        },
+        {
+          "from": "Developer",
+          "to": "AIAssistant",
+          "text": "Record the approved plan",
+          "arrow": "->>",
+          "kind": "request",
+          "block": null,
+          "branch": null,
+          "n": 17
+        },
+        {
+          "from": "AIAssistant",
+          "to": "ProjectTracking",
+          "text": "Write the plan and tracking",
+          "arrow": "->>",
+          "kind": "request",
+          "block": null,
+          "branch": null,
+          "n": 18
+        },
+        {
+          "from": "ProjectTracking",
+          "to": "TaskBreakdown",
+          "text": "Read tasks, estimates and schedule",
+          "arrow": "->>",
+          "kind": "request",
+          "block": null,
+          "branch": null,
+          "n": 19
+        },
+        {
+          "from": "ProjectTracking",
+          "to": "ProjectRecord",
+          "text": "Write project plan and task tracking",
+          "arrow": "->>",
+          "kind": "request",
+          "block": null,
+          "branch": null,
+          "n": 20
+        },
+        {
+          "from": "Developer",
+          "to": "AIAssistant",
+          "text": "Work on the next task",
+          "arrow": "->>",
+          "kind": "request",
+          "block": "b1",
+          "branch": 0,
+          "n": 21
+        },
+        {
+          "from": "AIAssistant",
+          "to": "DesignVisualization",
+          "text": "Model processes, use cases and UI",
+          "arrow": "->>",
+          "kind": "request",
+          "block": "b1",
+          "branch": 0,
+          "n": 22
+        },
+        {
+          "from": "DesignVisualization",
+          "to": "DomainConcepts",
+          "text": "Read the concepts",
+          "arrow": "->>",
+          "kind": "request",
+          "block": "b1",
+          "branch": 0,
+          "n": 23
+        },
+        {
+          "from": "DesignVisualization",
+          "to": "RequirementsSet",
+          "text": "Read the requirements",
+          "arrow": "->>",
+          "kind": "request",
+          "block": "b1",
+          "branch": 0,
+          "n": 24
+        },
+        {
+          "from": "DesignVisualization",
+          "to": "OrgModel",
+          "text": "Draft diagrams and model folders",
+          "arrow": "->>",
+          "kind": "request",
+          "block": "b1",
+          "branch": 0,
+          "n": 25
+        },
+        {
+          "from": "AIAssistant",
+          "to": "OrchestrationMeta",
+          "text": "Build or change the skill",
+          "arrow": "->>",
+          "kind": "request",
+          "block": "b1",
+          "branch": 0,
+          "n": 26
+        },
+        {
+          "from": "OrchestrationMeta",
+          "to": "ProjectRecord",
+          "text": "Read the project's outputs",
+          "arrow": "->>",
+          "kind": "request",
+          "block": "b1",
+          "branch": 0,
+          "n": 27
+        },
+        {
+          "from": "OrchestrationMeta",
+          "to": "AIAgentSkill",
+          "text": "Write SKILL.md, scripts and gate",
+          "arrow": "->>",
+          "kind": "request",
+          "block": "b1",
+          "branch": 0,
+          "n": 28
+        },
+        {
+          "from": "AIAssistant",
+          "to": "ComplianceValidation",
+          "text": "Run gates, tests and model checks",
+          "arrow": "->>",
+          "kind": "request",
+          "block": "b1",
+          "branch": 0,
+          "n": 29
+        },
+        {
+          "from": "ComplianceValidation",
+          "to": "OrgModel",
+          "text": "Check the models",
+          "arrow": "->>",
+          "kind": "request",
+          "block": "b1",
+          "branch": 0,
+          "n": 30
+        },
+        {
+          "from": "ComplianceValidation",
+          "to": "AIAgentSkill",
+          "text": "Run each skill's checks",
+          "arrow": "->>",
+          "kind": "request",
+          "block": "b1",
+          "branch": 0,
+          "n": 31
+        },
+        {
+          "from": "AIAssistant",
+          "to": "ProjectTracking",
+          "text": "Record task progress",
+          "arrow": "->>",
+          "kind": "request",
+          "block": "b1",
+          "branch": 0,
+          "n": 32
+        },
+        {
+          "from": "AIAssistant",
+          "to": "ChangeIntegration",
+          "text": "Apply accepted changes",
+          "arrow": "->>",
+          "kind": "request",
+          "block": null,
+          "branch": null,
+          "n": 33
+        },
+        {
+          "from": "ChangeIntegration",
+          "to": "DomainConcepts",
+          "text": "Read alignment and proposals",
+          "arrow": "->>",
+          "kind": "request",
+          "block": null,
+          "branch": null,
+          "n": 34
+        },
+        {
+          "from": "ChangeIntegration",
+          "to": "OrgModel",
+          "text": "Update model documents",
+          "arrow": "->>",
+          "kind": "request",
+          "block": null,
+          "branch": null,
+          "n": 35
+        },
+        {
+          "from": "AIAssistant",
+          "to": "Developer",
+          "text": "Iteration ready for review",
+          "arrow": "-->>",
+          "kind": "reply",
+          "block": null,
+          "branch": null,
+          "n": 36
+        },
+        {
+          "from": "Developer",
+          "to": "ProjectOwner",
+          "text": "Ask for sign-off",
+          "arrow": "->>",
+          "kind": "request",
+          "block": null,
+          "branch": null,
+          "n": 37
+        }
+      ],
+      "blocks": [
+        {
+          "id": "b1",
+          "kind": "loop",
+          "parent": null,
+          "parent_branch": null,
+          "branches": [
+            {
+              "label": "Each task",
+              "first": 21,
+              "last": 32
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "01/01",
+      "name": "Project Initialization and Tracking Boundary",
+      "process": "01",
+      "level": 2,
+      "path": "OrgDocument/orgModel/01/01/collaboration.md",
+      "parent": {
+        "scene": "01",
+        "participant": "ProjectTracking"
+      },
+      "participants": [
+        {
+          "id": "Developer",
+          "label": "Developer",
+          "type": "actor",
+          "box": null,
+          "sub_scene": null
+        },
+        {
+          "id": "ProjectOwner",
+          "label": "Project Owner",
+          "type": "actor",
+          "box": null,
+          "sub_scene": null
+        },
+        {
+          "id": "ProjectTracking",
+          "label": "Project Initialization and Tracking",
+          "type": "actor",
+          "box": null,
+          "sub_scene": null
+        },
+        {
+          "id": "AIAssistant",
+          "label": "AI Assistant",
+          "type": "boundary",
+          "box": "Project Initialization and Tracking",
+          "sub_scene": null
+        },
+        {
+          "id": "ProjectSetup",
+          "label": "Project Setup",
+          "type": "control",
+          "box": "Project Initialization and Tracking",
+          "sub_scene": null
+        },
+        {
+          "id": "PlanningTracking",
+          "label": "Planning and Tracking",
+          "type": "control",
+          "box": "Project Initialization and Tracking",
+          "sub_scene": null
+        },
+        {
+          "id": "StatusReporting",
+          "label": "Status Reporting",
+          "type": "control",
+          "box": "Project Initialization and Tracking",
+          "sub_scene": null
+        },
+        {
+          "id": "IssueCreateUpdate",
+          "label": "Issue Create and Update",
+          "type": "control",
+          "box": "Project Initialization and Tracking",
+          "sub_scene": null
+        },
+        {
+          "id": "IssueSync",
+          "label": "Issue Sync",
+          "type": "control",
+          "box": "Project Initialization and Tracking",
+          "sub_scene": null
+        },
+        {
+          "id": "ProjectRecord",
+          "label": "Project Record",
+          "type": "entity",
+          "box": "Project Initialization and Tracking",
+          "sub_scene": null
+        },
+        {
+          "id": "TaskBreakdown",
+          "label": "Task Breakdown",
+          "type": "entity",
+          "box": "Project Initialization and Tracking",
+          "sub_scene": null
+        },
+        {
+          "id": "TaskFile",
+          "label": "Task File",
+          "type": "entity",
+          "box": "Project Initialization and Tracking",
+          "sub_scene": null
+        },
+        {
+          "id": "StatusReport",
+          "label": "Status Report",
+          "type": "entity",
+          "box": "Project Initialization and Tracking",
+          "sub_scene": null
+        },
+        {
+          "id": "GitHubAPI",
+          "label": "GitHub REST API",
+          "type": "boundary",
+          "box": "GitHub",
+          "sub_scene": null
+        },
+        {
+          "id": "GitHubIssue",
+          "label": "GitHub Issue",
+          "type": "entity",
+          "box": "GitHub",
+          "sub_scene": null
+        }
+      ],
+      "boxes": [
+        {
+          "label": "Project Initialization and Tracking",
+          "participants": [
+            "AIAssistant",
+            "ProjectSetup",
+            "PlanningTracking",
+            "StatusReporting",
+            "IssueCreateUpdate",
+            "IssueSync",
+            "ProjectRecord",
+            "TaskBreakdown",
+            "TaskFile",
+            "StatusReport"
+          ]
+        },
+        {
+          "label": "GitHub",
+          "participants": [
+            "GitHubAPI",
+            "GitHubIssue"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "from": "ProjectOwner",
+          "to": "Developer",
+          "text": "Request an improvement",
+          "arrow": "->>",
+          "kind": "request",
+          "block": null,
+          "branch": null,
+          "n": 0
+        },
+        {
+          "from": "Developer",
+          "to": "ProjectTracking",
+          "text": "Start an iteration project",
+          "arrow": "->>",
+          "kind": "request",
+          "block": null,
+          "branch": null,
+          "n": 1
+        },
+        {
+          "from": "ProjectTracking",
+          "to": "AIAssistant",
+          "text": "Start an iteration project",
+          "arrow": "->>",
+          "kind": "request",
+          "block": null,
+          "branch": null,
+          "n": 2
+        },
+        {
+          "from": "AIAssistant",
+          "to": "ProjectSetup",
+          "text": "Create the project",
+          "arrow": "->>",
+          "kind": "request",
+          "block": null,
+          "branch": null,
+          "n": 3
+        },
+        {
+          "from": "ProjectSetup",
+          "to": "ProjectRecord",
+          "text": "Write folders, metadata and registry row",
+          "arrow": "->>",
+          "kind": "request",
+          "block": null,
+          "branch": null,
+          "n": 4
+        },
+        {
+          "from": "AIAssistant",
+          "to": "PlanningTracking",
+          "text": "Write the plan and tracking",
+          "arrow": "->>",
+          "kind": "request",
+          "block": null,
+          "branch": null,
+          "n": 5
+        },
+        {
+          "from": "PlanningTracking",
+          "to": "TaskBreakdown",
+          "text": "Read tasks, estimates and schedule",
+          "arrow": "->>",
+          "kind": "request",
+          "block": null,
+          "branch": null,
+          "n": 6
+        },
+        {
+          "from": "PlanningTracking",
+          "to": "ProjectRecord",
+          "text": "Write project plan and task tracking",
+          "arrow": "->>",
+          "kind": "request",
+          "block": null,
+          "branch": null,
+          "n": 7
+        },
+        {
+          "from": "AIAssistant",
+          "to": "IssueCreateUpdate",
+          "text": "Publish the tasks",
+          "arrow": "->>",
+          "kind": "request",
+          "block": "b1",
+          "branch": 0,
+          "n": 8
+        },
+        {
+          "from": "IssueCreateUpdate",
+          "to": "TaskFile",
+          "text": "Read the task files",
+          "arrow": "->>",
+          "kind": "request",
+          "block": "b1",
+          "branch": 0,
+          "n": 9
+        },
+        {
+          "from": "IssueCreateUpdate",
+          "to": "GitHubAPI",
+          "text": "Create or update issues",
+          "arrow": "->>",
+          "kind": "request",
+          "block": "b1",
+          "branch": 0,
+          "n": 10
+        },
+        {
+          "from": "GitHubAPI",
+          "to": "GitHubIssue",
+          "text": "Store the issue",
+          "arrow": "->>",
+          "kind": "request",
+          "block": "b1",
+          "branch": 0,
+          "n": 11
+        },
+        {
+          "from": "IssueCreateUpdate",
+          "to": "TaskFile",
+          "text": "Record the issue number",
+          "arrow": "->>",
+          "kind": "request",
+          "block": "b1",
+          "branch": 0,
+          "n": 12
+        },
+        {
+          "from": "Developer",
+          "to": "ProjectTracking",
+          "text": "Report progress",
+          "arrow": "->>",
+          "kind": "request",
+          "block": "b2",
+          "branch": 0,
+          "n": 13
+        },
+        {
+          "from": "ProjectTracking",
+          "to": "AIAssistant",
+          "text": "Report progress",
+          "arrow": "->>",
+          "kind": "request",
+          "block": "b2",
+          "branch": 0,
+          "n": 14
+        },
+        {
+          "from": "AIAssistant",
+          "to": "PlanningTracking",
+          "text": "Record the task's status",
+          "arrow": "->>",
+          "kind": "request",
+          "block": "b2",
+          "branch": 0,
+          "n": 15
+        },
+        {
+          "from": "PlanningTracking",
+          "to": "TaskFile",
+          "text": "Update status and criteria",
+          "arrow": "->>",
+          "kind": "request",
+          "block": "b2",
+          "branch": 0,
+          "n": 16
+        },
+        {
+          "from": "AIAssistant",
+          "to": "IssueSync",
+          "text": "Sync status from GitHub",
+          "arrow": "->>",
+          "kind": "request",
+          "block": "b3",
+          "branch": 0,
+          "n": 17
+        },
+        {
+          "from": "IssueSync",
+          "to": "GitHubAPI",
+          "text": "Read issue states",
+          "arrow": "->>",
+          "kind": "request",
+          "block": "b3",
+          "branch": 0,
+          "n": 18
+        },
+        {
+          "from": "IssueSync",
+          "to": "TaskFile",
+          "text": "Update status",
+          "arrow": "->>",
+          "kind": "request",
+          "block": "b3",
+          "branch": 0,
+          "n": 19
+        },
+        {
+          "from": "AIAssistant",
+          "to": "StatusReporting",
+          "text": "Report status",
+          "arrow": "->>",
+          "kind": "request",
+          "block": null,
+          "branch": null,
+          "n": 20
+        },
+        {
+          "from": "StatusReporting",
+          "to": "ProjectRecord",
+          "text": "Read plan and tracking",
+          "arrow": "->>",
+          "kind": "request",
+          "block": null,
+          "branch": null,
+          "n": 21
+        },
+        {
+          "from": "StatusReporting",
+          "to": "StatusReport",
+          "text": "Write the report",
+          "arrow": "->>",
+          "kind": "request",
+          "block": null,
+          "branch": null,
+          "n": 22
+        },
+        {
+          "from": "AIAssistant",
+          "to": "ProjectTracking",
+          "text": "Report ready",
+          "arrow": "-->>",
+          "kind": "reply",
+          "block": null,
+          "branch": null,
+          "n": 23
+        },
+        {
+          "from": "ProjectTracking",
+          "to": "Developer",
+          "text": "Report ready",
+          "arrow": "-->>",
+          "kind": "reply",
+          "block": null,
+          "branch": null,
+          "n": 24
+        },
+        {
+          "from": "Developer",
+          "to": "ProjectOwner",
+          "text": "Share the status report",
+          "arrow": "->>",
+          "kind": "request",
+          "block": null,
+          "branch": null,
+          "n": 25
+        }
+      ],
+      "blocks": [
+        {
+          "id": "b1",
+          "kind": "opt",
+          "parent": null,
+          "parent_branch": null,
+          "branches": [
+            {
+              "label": "Tasks tracked on GitHub",
+              "first": 8,
+              "last": 12
+            }
+          ]
+        },
+        {
+          "id": "b2",
+          "kind": "loop",
+          "parent": null,
+          "parent_branch": null,
+          "branches": [
+            {
+              "label": "As tasks progress",
+              "first": 13,
+              "last": 19
+            }
+          ]
+        },
+        {
+          "id": "b3",
+          "kind": "opt",
+          "parent": "b2",
+          "parent_branch": 0,
+          "branches": [
+            {
+              "label": "Tasks tracked on GitHub",
+              "first": 17,
+              "last": 19
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "01/02",
+      "name": "Requirements Processing Boundary",
+      "process": "01",
+      "level": 2,
+      "path": "OrgDocument/orgModel/01/02/collaboration.md",
+      "parent": {
+        "scene": "01",
+        "participant": "RequirementsProcessing"
+      },
+      "participants": [
+        {
+          "id": "Developer",
+          "label": "Developer",
+          "type": "actor",
+          "box": null,
+          "sub_scene": null
+        },
+        {
+          "id": "RequirementSource",
+          "label": "Requirement Source",
+          "type": "actor",
+          "box": null,
+          "sub_scene": null
+        },
+        {
+          "id": "RequirementsProcessing",
+          "label": "Requirements Processing",
+          "type": "actor",
+          "box": null,
+          "sub_scene": null
+        },
+        {
+          "id": "AIAssistant",
+          "label": "AI Assistant",
+          "type": "boundary",
+          "box": "Requirements Processing",
+          "sub_scene": null
+        },
+        {
+          "id": "Sanitize",
+          "label": "Requirements Sanitize",
+          "type": "control",
+          "box": "Requirements Processing",
+          "sub_scene": null
+        },
+        {
+          "id": "Ingest",
+          "label": "Requirements Ingest",
+          "type": "control",
+          "box": "Requirements Processing",
+          "sub_scene": null
+        },
+        {
+          "id": "Merge",
+          "label": "Requirements Merge",
+          "type": "control",
+          "box": "Requirements Processing",
+          "sub_scene": null
+        },
+        {
+          "id": "GoalsExtraction",
+          "label": "Goals Extraction",
+          "type": "control",
+          "box": "Requirements Processing",
+          "sub_scene": null
+        },
+        {
+          "id": "W5HAnalysisStep",
+          "label": "W5H Analysis Step",
+          "type": "control",
+          "box": "Requirements Processing",
+          "sub_scene": null
+        },
+        {
+          "id": "ScopeMinimization",
+          "label": "Scope Minimization",
+          "type": "control",
+          "box": "Requirements Processing",
+          "sub_scene": null
+        },
+        {
+          "id": "SourceMaterial",
+          "label": "Source Material",
+          "type": "entity",
+          "box": "Requirements Processing",
+          "sub_scene": null
+        },
+        {
+          "id": "SanitizedRequirements",
+          "label": "Sanitized Requirements",
+          "type": "entity",
+          "box": "Requirements Processing",
+          "sub_scene": null
+        },
+        {
+          "id": "RequirementsSet",
+          "label": "Requirements Set",
+          "type": "entity",
+          "box": "Requirements Processing",
+          "sub_scene": null
+        },
+        {
+          "id": "W5HAnalysis",
+          "label": "W5H Analysis",
+          "type": "entity",
+          "box": "Requirements Processing",
+          "sub_scene": null
+        },
+        {
+          "id": "ScopeAnalysis",
+          "label": "Scope Analysis",
+          "type": "entity",
+          "box": "Requirements Processing",
+          "sub_scene": null
+        }
+      ],
+      "boxes": [
+        {
+          "label": "Requirements Processing",
+          "participants": [
+            "AIAssistant",
+            "Sanitize",
+            "Ingest",
+            "Merge",
+            "GoalsExtraction",
+            "W5HAnalysisStep",
+            "ScopeMinimization",
+            "SourceMaterial",
+            "SanitizedRequirements",
+            "RequirementsSet",
+            "W5HAnalysis",
+            "ScopeAnalysis"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "from": "RequirementSource",
+          "to": "Developer",
+          "text": "Supply documents and needs",
+          "arrow": "->>",
+          "kind": "request",
+          "block": null,
+          "branch": null,
+          "n": 0
+        },
+        {
+          "from": "Developer",
+          "to": "RequirementsProcessing",
+          "text": "Process the requirements",
+          "arrow": "->>",
+          "kind": "request",
+          "block": null,
+          "branch": null,
+          "n": 1
+        },
+        {
+          "from": "RequirementsProcessing",
+          "to": "AIAssistant",
+          "text": "Process the requirements",
+          "arrow": "->>",
+          "kind": "request",
+          "block": null,
+          "branch": null,
+          "n": 2
+        },
+        {
+          "from": "AIAssistant",
+          "to": "Sanitize",
+          "text": "Clean the source",
+          "arrow": "->>",
+          "kind": "request",
+          "block": "b1",
+          "branch": 0,
+          "n": 3
+        },
+        {
+          "from": "Sanitize",
+          "to": "SourceMaterial",
+          "text": "Read the original",
+          "arrow": "->>",
+          "kind": "request",
+          "block": "b1",
+          "branch": 0,
+          "n": 4
+        },
+        {
+          "from": "Sanitize",
+          "to": "SanitizedRequirements",
+          "text": "Write cleaned text and report",
+          "arrow": "->>",
+          "kind": "request",
+          "block": "b1",
+          "branch": 0,
+          "n": 5
+        },
+        {
+          "from": "AIAssistant",
+          "to": "Ingest",
+          "text": "Ingest the requirements",
+          "arrow": "->>",
+          "kind": "request",
+          "block": null,
+          "branch": null,
+          "n": 6
+        },
+        {
+          "from": "Ingest",
+          "to": "SourceMaterial",
+          "text": "Read each source in full",
+          "arrow": "->>",
+          "kind": "request",
+          "block": null,
+          "branch": null,
+          "n": 7
+        },
+        {
+          "from": "Ingest",
+          "to": "RequirementsSet",
+          "text": "Write numbered requirements",
+          "arrow": "->>",
+          "kind": "request",
+          "block": null,
+          "branch": null,
+          "n": 8
+        },
+        {
+          "from": "AIAssistant",
+          "to": "Merge",
+          "text": "Merge the sources",
+          "arrow": "->>",
+          "kind": "request",
+          "block": "b2",
+          "branch": 0,
+          "n": 9
+        },
+        {
+          "from": "Merge",
+          "to": "RequirementsSet",
+          "text": "Write the unified set and conflicts",
+          "arrow": "->>",
+          "kind": "request",
+          "block": "b2",
+          "branch": 0,
+          "n": 10
+        },
+        {
+          "from": "AIAssistant",
+          "to": "GoalsExtraction",
+          "text": "Extract the goals",
+          "arrow": "->>",
+          "kind": "request",
+          "block": null,
+          "branch": null,
+          "n": 11
+        },
+        {
+          "from": "GoalsExtraction",
+          "to": "RequirementsSet",
+          "text": "Write goals, criteria and KPIs",
+          "arrow": "->>",
+          "kind": "request",
+          "block": null,
+          "branch": null,
+          "n": 12
+        },
+        {
+          "from": "AIAssistant",
+          "to": "W5HAnalysisStep",
+          "text": "Analyse Who, What, When, Where, Why, How",
+          "arrow": "->>",
+          "kind": "request",
+          "block": null,
+          "branch": null,
+          "n": 13
+        },
+        {
+          "from": "W5HAnalysisStep",
+          "to": "W5HAnalysis",
+          "text": "Write the analysis",
+          "arrow": "->>",
+          "kind": "request",
+          "block": null,
+          "branch": null,
+          "n": 14
+        },
+        {
+          "from": "AIAssistant",
+          "to": "ScopeMinimization",
+          "text": "Find the minimum viable scope",
+          "arrow": "->>",
+          "kind": "request",
+          "block": null,
+          "branch": null,
+          "n": 15
+        },
+        {
+          "from": "ScopeMinimization",
+          "to": "ScopeAnalysis",
+          "text": "Write features and MVP",
+          "arrow": "->>",
+          "kind": "request",
+          "block": null,
+          "branch": null,
+          "n": 16
+        },
+        {
+          "from": "AIAssistant",
+          "to": "RequirementsProcessing",
+          "text": "Requirements and goals ready",
+          "arrow": "-->>",
+          "kind": "reply",
+          "block": null,
+          "branch": null,
+          "n": 17
+        },
+        {
+          "from": "RequirementsProcessing",
+          "to": "Developer",
+          "text": "Requirements and goals ready",
+          "arrow": "-->>",
+          "kind": "reply",
+          "block": null,
+          "branch": null,
+          "n": 18
+        },
+        {
+          "from": "Developer",
+          "to": "RequirementSource",
+          "text": "Confirm open questions",
+          "arrow": "->>",
+          "kind": "request",
+          "block": null,
+          "branch": null,
+          "n": 19
+        }
+      ],
+      "blocks": [
+        {
+          "id": "b1",
+          "kind": "opt",
+          "parent": null,
+          "parent_branch": null,
+          "branches": [
+            {
+              "label": "Source mixes business needs with implementation detail",
+              "first": 3,
+              "last": 5
+            }
+          ]
+        },
+        {
+          "id": "b2",
+          "kind": "opt",
+          "parent": null,
+          "parent_branch": null,
+          "branches": [
+            {
+              "label": "Several overlapping sources",
+              "first": 9,
+              "last": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "01/03",
+      "name": "Domain Analysis Boundary",
+      "process": "01",
+      "level": 2,
+      "path": "OrgDocument/orgModel/01/03/collaboration.md",
+      "parent": {
+        "scene": "01",
+        "participant": "DomainAnalysis"
+      },
+      "participants": [
+        {
+          "id": "Developer",
+          "label": "Developer",
+          "type": "actor",
+          "box": null,
+          "sub_scene": null
+        },
+        {
+          "id": "DomainAnalysis",
+          "label": "Domain Analysis",
+          "type": "actor",
+          "box": null,
+          "sub_scene": null
+        },
+        {
+          "id": "AIAssistant",
+          "label": "AI Assistant",
+          "type": "boundary",
+          "box": "Domain Analysis",
+          "sub_scene": null
+        },
+        {
+          "id": "ConceptExtraction",
+          "label": "Concept Extraction",
+          "type": "control",
+          "box": "Domain Analysis",
+          "sub_scene": null
+        },
+        {
+          "id": "EntityAlignment",
+          "label": "Entity Alignment",
+          "type": "control",
+          "box": "Domain Analysis",
+          "sub_scene": null
+        },
+        {
+          "id": "ConceptProposal",
+          "label": "Concept Proposal",
+          "type": "control",
+          "box": "Domain Analysis",
+          "sub_scene": null
+        },
+        {
+          "id": "RequirementsSet",
+          "label": "Requirements Set",
+          "type": "entity",
+          "box": "Domain Analysis",
+          "sub_scene": null
+        },
+        {
+          "id": "OrgModel",
+          "label": "Org Model",
+          "type": "entity",
+          "box": "Domain Analysis",
+          "sub_scene": null
+        },
+        {
+          "id": "DomainConcepts",
+          "label": "Domain Concepts",
+          "type": "entity",
+          "box": "Domain Analysis",
+          "sub_scene": null
+        },
+        {
+          "id": "DomainAlignment",
+          "label": "Domain Alignment",
+          "type": "entity",
+          "box": "Domain Analysis",
+          "sub_scene": null
+        },
+        {
+          "id": "NewConceptProposal",
+          "label": "New Concept Proposal",
+          "type": "entity",
+          "box": "Domain Analysis",
+          "sub_scene": null
+        }
+      ],
+      "boxes": [
+        {
+          "label": "Domain Analysis",
+          "participants": [
+            "AIAssistant",
+            "ConceptExtraction",
+            "EntityAlignment",
+            "ConceptProposal",
+            "RequirementsSet",
+            "OrgModel",
+            "DomainConcepts",
+            "DomainAlignment",
+            "NewConceptProposal"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "from": "Developer",
+          "to": "DomainAnalysis",
+          "text": "Analyse the domain",
+          "arrow": "->>",
+          "kind": "request",
+          "block": null,
+          "branch": null,
+          "n": 0
+        },
+        {
+          "from": "DomainAnalysis",
+          "to": "AIAssistant",
+          "text": "Analyse the domain",
+          "arrow": "->>",
+          "kind": "request",
+          "block": null,
+          "branch": null,
+          "n": 1
+        },
+        {
+          "from": "AIAssistant",
+          "to": "ConceptExtraction",
+          "text": "Extract the concepts",
+          "arrow": "->>",
+          "kind": "request",
+          "block": null,
+          "branch": null,
+          "n": 2
+        },
+        {
+          "from": "ConceptExtraction",
+          "to": "RequirementsSet",
+          "text": "Read requirements and goals",
+          "arrow": "->>",
+          "kind": "request",
+          "block": null,
+          "branch": null,
+          "n": 3
+        },
+        {
+          "from": "ConceptExtraction",
+          "to": "DomainConcepts",
+          "text": "Write entities, concepts, terms and relationships",
+          "arrow": "->>",
+          "kind": "request",
+          "block": null,
+          "branch": null,
+          "n": 4
+        },
+        {
+          "from": "AIAssistant",
+          "to": "EntityAlignment",
+          "text": "Align with the org model",
+          "arrow": "->>",
+          "kind": "request",
+          "block": null,
+          "branch": null,
+          "n": 5
+        },
+        {
+          "from": "EntityAlignment",
+          "to": "DomainConcepts",
+          "text": "Read the concepts",
+          "arrow": "->>",
+          "kind": "request",
+          "block": null,
+          "branch": null,
+          "n": 6
+        },
+        {
+          "from": "EntityAlignment",
+          "to": "OrgModel",
+          "text": "Read domain models and vocabularies",
+          "arrow": "->>",
+          "kind": "request",
+          "block": null,
+          "branch": null,
+          "n": 7
+        },
+        {
+          "from": "EntityAlignment",
+          "to": "DomainAlignment",
+          "text": "Write matches and conflicts",
+          "arrow": "->>",
+          "kind": "request",
+          "block": null,
+          "branch": null,
+          "n": 8
+        },
+        {
+          "from": "AIAssistant",
+          "to": "ConceptProposal",
+          "text": "Propose missing concepts",
+          "arrow": "->>",
+          "kind": "request",
+          "block": null,
+          "branch": null,
+          "n": 9
+        },
+        {
+          "from": "ConceptProposal",
+          "to": "DomainAlignment",
+          "text": "Read the gaps",
+          "arrow": "->>",
+          "kind": "request",
+          "block": null,
+          "branch": null,
+          "n": 10
+        },
+        {
+          "from": "ConceptProposal",
+          "to": "NewConceptProposal",
+          "text": "Write the proposals",
+          "arrow": "->>",
+          "kind": "request",
+          "block": null,
+          "branch": null,
+          "n": 11
+        },
+        {
+          "from": "AIAssistant",
+          "to": "DomainAnalysis",
+          "text": "Concepts, alignment and proposals ready",
+          "arrow": "-->>",
+          "kind": "reply",
+          "block": null,
+          "branch": null,
+          "n": 12
+        },
+        {
+          "from": "DomainAnalysis",
+          "to": "Developer",
+          "text": "Concepts, alignment and proposals ready",
+          "arrow": "-->>",
+          "kind": "reply",
+          "block": null,
+          "branch": null,
+          "n": 13
+        }
+      ],
+      "blocks": []
+    },
+    {
+      "id": "01/04",
+      "name": "Planning Boundary",
+      "process": "01",
+      "level": 2,
+      "path": "OrgDocument/orgModel/01/04/collaboration.md",
+      "parent": {
+        "scene": "01",
+        "participant": "Planning"
+      },
+      "participants": [
+        {
+          "id": "Developer",
+          "label": "Developer",
+          "type": "actor",
+          "box": null,
+          "sub_scene": null
+        },
+        {
+          "id": "Planning",
+          "label": "Planning",
+          "type": "actor",
+          "box": null,
+          "sub_scene": null
+        },
+        {
+          "id": "AIAssistant",
+          "label": "AI Assistant",
+          "type": "boundary",
+          "box": "Planning",
+          "sub_scene": null
+        },
+        {
+          "id": "TaskDerivation",
+          "label": "Task Derivation",
+          "type": "control",
+          "box": "Planning",
+          "sub_scene": null
+        },
+        {
+          "id": "EffortEstimation",
+          "label": "Effort Estimation",
+          "type": "control",
+          "box": "Planning",
+          "sub_scene": null
+        },
+        {
+          "id": "ScheduleBuilding",
+          "label": "Schedule Building",
+          "type": "control",
+          "box": "Planning",
+          "sub_scene": null
+        },
+        {
+          "id": "RequirementsSet",
+          "label": "Requirements Set",
+          "type": "entity",
+          "box": "Planning",
+          "sub_scene": null
+        },
+        {
+          "id": "TaskBreakdown",
+          "label": "Task Breakdown",
+          "type": "entity",
+          "box": "Planning",
+          "sub_scene": null
+        },
+        {
+          "id": "EffortEstimate",
+          "label": "Effort Estimate",
+          "type": "entity",
+          "box": "Planning",
+          "sub_scene": null
+        },
+        {
+          "id": "ProjectSchedule",
+          "label": "Project Schedule",
+          "type": "entity",
+          "box": "Planning",
+          "sub_scene": null
+        }
+      ],
+      "boxes": [
+        {
+          "label": "Planning",
+          "participants": [
+            "AIAssistant",
+            "TaskDerivation",
+            "EffortEstimation",
+            "ScheduleBuilding",
+            "RequirementsSet",
+            "TaskBreakdown",
+            "EffortEstimate",
+            "ProjectSchedule"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "from": "Developer",
+          "to": "Planning",
+          "text": "Plan the work",
+          "arrow": "->>",
+          "kind": "request",
+          "block": null,
+          "branch": null,
+          "n": 0
+        },
+        {
+          "from": "Planning",
+          "to": "AIAssistant",
+          "text": "Plan the work",
+          "arrow": "->>",
+          "kind": "request",
+          "block": null,
+          "branch": null,
+          "n": 1
+        },
+        {
+          "from": "AIAssistant",
+          "to": "TaskDerivation",
+          "text": "Derive the tasks",
+          "arrow": "->>",
+          "kind": "request",
+          "block": null,
+          "branch": null,
+          "n": 2
+        },
+        {
+          "from": "TaskDerivation",
+          "to": "RequirementsSet",
+          "text": "Read requirements, goals and scope",
+          "arrow": "->>",
+          "kind": "request",
+          "block": null,
+          "branch": null,
+          "n": 3
+        },
+        {
+          "from": "TaskDerivation",
+          "to": "TaskBreakdown",
+          "text": "Write tasks, criteria and dependencies",
+          "arrow": "->>",
+          "kind": "request",
+          "block": null,
+          "branch": null,
+          "n": 4
+        },
+        {
+          "from": "AIAssistant",
+          "to": "EffortEstimation",
+          "text": "Estimate the tasks",
+          "arrow": "->>",
+          "kind": "request",
+          "block": null,
+          "branch": null,
+          "n": 5
+        },
+        {
+          "from": "EffortEstimation",
+          "to": "TaskBreakdown",
+          "text": "Read the tasks",
+          "arrow": "->>",
+          "kind": "request",
+          "block": null,
+          "branch": null,
+          "n": 6
+        },
+        {
+          "from": "EffortEstimation",
+          "to": "EffortEstimate",
+          "text": "Write three-point estimates",
+          "arrow": "->>",
+          "kind": "request",
+          "block": null,
+          "branch": null,
+          "n": 7
+        },
+        {
+          "from": "AIAssistant",
+          "to": "ScheduleBuilding",
+          "text": "Build the schedule",
+          "arrow": "->>",
+          "kind": "request",
+          "block": null,
+          "branch": null,
+          "n": 8
+        },
+        {
+          "from": "ScheduleBuilding",
+          "to": "TaskBreakdown",
+          "text": "Read dependencies",
+          "arrow": "->>",
+          "kind": "request",
+          "block": null,
+          "branch": null,
+          "n": 9
+        },
+        {
+          "from": "ScheduleBuilding",
+          "to": "EffortEstimate",
+          "text": "Read expected durations",
+          "arrow": "->>",
+          "kind": "request",
+          "block": null,
+          "branch": null,
+          "n": 10
+        },
+        {
+          "from": "ScheduleBuilding",
+          "to": "ProjectSchedule",
+          "text": "Write schedule, critical path and milestones",
+          "arrow": "->>",
+          "kind": "request",
+          "block": null,
+          "branch": null,
+          "n": 11
+        },
+        {
+          "from": "AIAssistant",
+          "to": "Planning",
+          "text": "Plan ready for approval",
+          "arrow": "-->>",
+          "kind": "reply",
+          "block": null,
+          "branch": null,
+          "n": 12
+        },
+        {
+          "from": "Planning",
+          "to": "Developer",
+          "text": "Plan ready for approval",
+          "arrow": "-->>",
+          "kind": "reply",
+          "block": null,
+          "branch": null,
+          "n": 13
+        }
+      ],
+      "blocks": []
+    },
+    {
+      "id": "01/05",
+      "name": "Design and Visualization Boundary",
+      "process": "01",
+      "level": 2,
+      "path": "OrgDocument/orgModel/01/05/collaboration.md",
+      "parent": {
+        "scene": "01",
+        "participant": "DesignVisualization"
+      },
+      "participants": [
+        {
+          "id": "Developer",
+          "label": "Developer",
+          "type": "actor",
+          "box": null,
+          "sub_scene": null
+        },
+        {
+          "id": "ProjectOwner",
+          "label": "Project Owner",
+          "type": "actor",
+          "box": null,
+          "sub_scene": null
+        },
+        {
+          "id": "DesignVisualization",
+          "label": "Design and Visualization",
+          "type": "actor",
+          "box": null,
+          "sub_scene": null
+        },
+        {
+          "id": "AIAssistant",
+          "label": "AI Assistant",
+          "type": "boundary",
+          "box": "Design and Visualization",
+          "sub_scene": null
+        },
+        {
+          "id": "ProcessModeling",
+          "label": "Process Modeling and Hierarchy",
+          "type": "control",
+          "box": "Design and Visualization",
+          "sub_scene": "01/05/01"
+        },
+        {
+          "id": "UseCaseUIModeling",
+          "label": "Use-Case and UI Models",
+          "type": "control",
+          "box": "Design and Visualization",
+          "sub_scene": "01/05/02"
+        },
+        {
+          "id": "UIPrototyping",
+          "label": "UI Prototyping",
+          "type": "control",
+          "box": "Design and Visualization",
+          "sub_scene": "01/05/03"
+        },
+        {
+          "id": "RequirementsSet",
+          "label": "Requirements Set",
+          "type": "entity",
+          "box": "Design and Visualization",
+          "sub_scene": null
+        },
+        {
+          "id": "DomainConcepts",
+          "label": "Domain Concepts",
+          "type": "entity",
+          "box": "Design and Visualization",
+          "sub_scene": null
+        },
+        {
+          "id": "OrgModel",
+          "label": "Org Model",
+          "type": "entity",
+          "box": "Design and Visualization",
+          "sub_scene": null
+        },
+        {
+          "id": "ModelFolder",
+          "label": "Model Folder",
+          "type": "entity",
+          "box": "Design and Visualization",
+          "sub_scene": null
+        },
+        {
+          "id": "UIModel",
+          "label": "UI Model",
+          "type": "entity",
+          "box": "Design and Visualization",
+          "sub_scene": null
+        }
+      ],
+      "boxes": [
+        {
+          "label": "Design and Visualization",
+          "participants": [
+            "AIAssistant",
+            "ProcessModeling",
+            "UseCaseUIModeling",
+            "UIPrototyping",
+            "RequirementsSet",
+            "DomainConcepts",
+            "OrgModel",
+            "ModelFolder",
+            "UIModel"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "from": "Developer",
+          "to": "DesignVisualization",
+          "text": "Design the work for this task",
+          "arrow": "->>",
+          "kind": "request",
+          "block": null,
+          "branch": null,
+          "n": 0
+        },
+        {
+          "from": "DesignVisualization",
+          "to": "AIAssistant",
+          "text": "Design the work for this task",
+          "arrow": "->>",
+          "kind": "request",
+          "block": null,
+          "branch": null,
+          "n": 1
+        },
+        {
+          "from": "AIAssistant",
+          "to": "ProcessModeling",
+          "text": "Model the processes",
+          "arrow": "->>",
+          "kind": "request",
+          "block": null,
+          "branch": null,
+          "n": 2
+        },
+        {
+          "from": "ProcessModeling",
+          "to": "DomainConcepts",
+          "text": "Read the concepts",
+          "arrow": "->>",
+          "kind": "request",
+          "block": null,
+          "branch": null,
+          "n": 3
+        },
+        {
+          "from": "ProcessModeling",
+          "to": "ModelFolder",
+          "text": "Write model folders and diagrams",
+          "arrow": "->>",
+          "kind": "request",
+          "block": null,
+          "branch": null,
+          "n": 4
+        },
+        {
+          "from": "ProcessModeling",
+          "to": "OrgModel",
+          "text": "Refresh metadata and build the map",
+          "arrow": "->>",
+          "kind": "request",
+          "block": null,
+          "branch": null,
+          "n": 5
+        },
+        {
+          "from": "AIAssistant",
+          "to": "UseCaseUIModeling",
+          "text": "Model use cases and UI per boundary",
+          "arrow": "->>",
+          "kind": "request",
+          "block": null,
+          "branch": null,
+          "n": 6
+        },
+        {
+          "from": "UseCaseUIModeling",
+          "to": "RequirementsSet",
+          "text": "Read the requirements",
+          "arrow": "->>",
+          "kind": "request",
+          "block": null,
+          "branch": null,
+          "n": 7
+        },
+        {
+          "from": "UseCaseUIModeling",
+          "to": "ModelFolder",
+          "text": "Write use-case models",
+          "arrow": "->>",
+          "kind": "request",
+          "block": null,
+          "branch": null,
+          "n": 8
+        },
+        {
+          "from": "UseCaseUIModeling",
+          "to": "UIModel",
+          "text": "Write UI models",
+          "arrow": "->>",
+          "kind": "request",
+          "block": null,
+          "branch": null,
+          "n": 9
+        },
+        {
+          "from": "AIAssistant",
+          "to": "UIPrototyping",
+          "text": "Build the prototype",
+          "arrow": "->>",
+          "kind": "request",
+          "block": "b1",
+          "branch": 0,
+          "n": 10
+        },
+        {
+          "from": "UIPrototyping",
+          "to": "UIModel",
+          "text": "Read the UI model",
+          "arrow": "->>",
+          "kind": "request",
+          "block": "b1",
+          "branch": 0,
+          "n": 11
+        },
+        {
+          "from": "AIAssistant",
+          "to": "DesignVisualization",
+          "text": "Prototype ready",
+          "arrow": "-->>",
+          "kind": "reply",
+          "block": "b1",
+          "branch": 0,
+          "n": 12
+        },
+        {
+          "from": "DesignVisualization",
+          "to": "Developer",
+          "text": "Prototype ready",
+          "arrow": "-->>",
+          "kind": "reply",
+          "block": "b1",
+          "branch": 0,
+          "n": 13
+        },
+        {
+          "from": "Developer",
+          "to": "ProjectOwner",
+          "text": "Walk through the prototype",
+          "arrow": "->>",
+          "kind": "request",
+          "block": "b1",
+          "branch": 0,
+          "n": 14
+        },
+        {
+          "from": "ProjectOwner",
+          "to": "Developer",
+          "text": "Feedback",
+          "arrow": "-->>",
+          "kind": "reply",
+          "block": "b1",
+          "branch": 0,
+          "n": 15
+        },
+        {
+          "from": "Developer",
+          "to": "DesignVisualization",
+          "text": "Record the feedback",
+          "arrow": "->>",
+          "kind": "request",
+          "block": "b1",
+          "branch": 0,
+          "n": 16
+        },
+        {
+          "from": "DesignVisualization",
+          "to": "AIAssistant",
+          "text": "Record the feedback",
+          "arrow": "->>",
+          "kind": "request",
+          "block": "b1",
+          "branch": 0,
+          "n": 17
+        },
+        {
+          "from": "AIAssistant",
+          "to": "UIPrototyping",
+          "text": "Log and route the feedback",
+          "arrow": "->>",
+          "kind": "request",
+          "block": "b1",
+          "branch": 0,
+          "n": 18
+        },
+        {
+          "from": "AIAssistant",
+          "to": "DesignVisualization",
+          "text": "Design ready",
+          "arrow": "-->>",
+          "kind": "reply",
+          "block": null,
+          "branch": null,
+          "n": 19
+        },
+        {
+          "from": "DesignVisualization",
+          "to": "Developer",
+          "text": "Design ready",
+          "arrow": "-->>",
+          "kind": "reply",
+          "block": null,
+          "branch": null,
+          "n": 20
+        }
+      ],
+      "blocks": [
+        {
+          "id": "b1",
+          "kind": "opt",
+          "parent": null,
+          "parent_branch": null,
+          "branches": [
+            {
+              "label": "Software boundary with a UI model",
+              "first": 10,
+              "last": 18
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "01/05/01",
+      "name": "Process Modeling and Hierarchy Boundary",
+      "process": "01",
+      "level": 3,
+      "path": "OrgDocument/orgModel/01/05/01/collaboration.md",
+      "parent": {
+        "scene": "01/05",
+        "participant": "ProcessModeling"
+      },
+      "participants": [
+        {
+          "id": "Developer",
+          "label": "Developer",
+          "type": "actor",
+          "box": null,
+          "sub_scene": null
+        },
+        {
+          "id": "ProcessModeling",
+          "label": "Process Modeling and Hierarchy",
+          "type": "actor",
+          "box": null,
+          "sub_scene": null
+        },
+        {
+          "id": "AIAssistant",
+          "label": "AI Assistant",
+          "type": "boundary",
+          "box": "Process Modeling",
+          "sub_scene": null
+        },
+        {
+          "id": "DiagramGeneration",
+          "label": "Diagram Generation",
+          "type": "control",
+          "box": "Process Modeling",
+          "sub_scene": null
+        },
+        {
+          "id": "HierarchyManagement",
+          "label": "Hierarchy Management",
+          "type": "control",
+          "box": "Process Modeling",
+          "sub_scene": null
+        },
+        {
+          "id": "DocumentationAutomation",
+          "label": "Documentation Automation",
+          "type": "control",
+          "box": "Process Modeling",
+          "sub_scene": null
+        },
+        {
+          "id": "MigrationTools",
+          "label": "Migration Tools",
+          "type": "control",
+          "box": "Process Modeling",
+          "sub_scene": null
+        },
+        {
+          "id": "OrgModelMapBuild",
+          "label": "Org Model Map Build",
+          "type": "control",
+          "box": "Process Modeling",
+          "sub_scene": null
+        },
+        {
+          "id": "DomainConcepts",
+          "label": "Domain Concepts",
+          "type": "entity",
+          "box": "Process Modeling",
+          "sub_scene": null
+        },
+        {
+          "id": "CollaborationDiagram",
+          "label": "Collaboration Diagram",
+          "type": "entity",
+          "box": "Process Modeling",
+          "sub_scene": null
+        },
+        {
+          "id": "BoundaryValidationReport",
+          "label": "Boundary Validation Report",
+          "type": "entity",
+          "box": "Process Modeling",
+          "sub_scene": null
+        },
+        {
+          "id": "ModelFolder",
+          "label": "Model Folder",
+          "type": "entity",
+          "box": "Process Modeling",
+          "sub_scene": null
+        },
+        {
+          "id": "HierarchyMetadata",
+          "label": "Hierarchy Metadata",
+          "type": "entity",
+          "box": "Process Modeling",
+          "sub_scene": null
+        },
+        {
+          "id": "MigrationReport",
+          "label": "Migration Report",
+          "type": "entity",
+          "box": "Process Modeling",
+          "sub_scene": null
+        },
+        {
+          "id": "OrgModelMapPage",
+          "label": "Org Model Map Page",
+          "type": "entity",
+          "box": "Process Modeling",
+          "sub_scene": null
+        }
+      ],
+      "boxes": [
+        {
+          "label": "Process Modeling",
+          "participants": [
+            "AIAssistant",
+            "DiagramGeneration",
+            "HierarchyManagement",
+            "DocumentationAutomation",
+            "MigrationTools",
+            "OrgModelMapBuild",
+            "DomainConcepts",
+            "CollaborationDiagram",
+            "BoundaryValidationReport",
+            "ModelFolder",
+            "HierarchyMetadata",
+            "MigrationReport",
+            "OrgModelMapPage"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "from": "Developer",
+          "to": "ProcessModeling",
+          "text": "Model the processes for this project",
+          "arrow": "->>",
+          "kind": "request",
+          "block": null,
+          "branch": null,
+          "n": 0
+        },
+        {
+          "from": "ProcessModeling",
+          "to": "AIAssistant",
+          "text": "Model the processes for this project",
+          "arrow": "->>",
+          "kind": "request",
+          "block": null,
+          "branch": null,
+          "n": 1
+        },
+        {
+          "from": "AIAssistant",
+          "to": "DiagramGeneration",
+          "text": "Generate the collaboration diagram",
+          "arrow": "->>",
+          "kind": "request",
+          "block": null,
+          "branch": null,
+          "n": 2
+        },
+        {
+          "from": "DiagramGeneration",
+          "to": "DomainConcepts",
+          "text": "Read entities and relationships",
+          "arrow": "->>",
+          "kind": "request",
+          "block": null,
+          "branch": null,
+          "n": 3
+        },
+        {
+          "from": "DiagramGeneration",
+          "to": "CollaborationDiagram",
+          "text": "Write participants, boxes and messages",
+          "arrow": "->>",
+          "kind": "request",
+          "block": null,
+          "branch": null,
+          "n": 4
+        },
+        {
+          "from": "DiagramGeneration",
+          "to": "BoundaryValidationReport",
+          "text": "Write VR-1 to VR-4 results",
+          "arrow": "->>",
+          "kind": "request",
+          "block": null,
+          "branch": null,
+          "n": 5
+        },
+        {
+          "from": "AIAssistant",
+          "to": "HierarchyManagement",
+          "text": "Decompose the participant",
+          "arrow": "->>",
+          "kind": "request",
+          "block": "b1",
+          "branch": 0,
+          "n": 6
+        },
+        {
+          "from": "HierarchyManagement",
+          "to": "ModelFolder",
+          "text": "Create the numbered folder and stubs",
+          "arrow": "->>",
+          "kind": "request",
+          "block": "b1",
+          "branch": 0,
+          "n": 7
+        },
+        {
+          "from": "HierarchyManagement",
+          "to": "HierarchyMetadata",
+          "text": "Record the node and refresh the index",
+          "arrow": "->>",
+          "kind": "request",
+          "block": "b1",
+          "branch": 0,
+          "n": 8
+        },
+        {
+          "from": "AIAssistant",
+          "to": "DocumentationAutomation",
+          "text": "Write the level's documents",
+          "arrow": "->>",
+          "kind": "request",
+          "block": "b1",
+          "branch": 0,
+          "n": 9
+        },
+        {
+          "from": "DocumentationAutomation",
+          "to": "CollaborationDiagram",
+          "text": "Read the level's diagram",
+          "arrow": "->>",
+          "kind": "request",
+          "block": "b1",
+          "branch": 0,
+          "n": 10
+        },
+        {
+          "from": "DocumentationAutomation",
+          "to": "ModelFolder",
+          "text": "Replace the stubs",
+          "arrow": "->>",
+          "kind": "request",
+          "block": "b1",
+          "branch": 0,
+          "n": 11
+        },
+        {
+          "from": "AIAssistant",
+          "to": "MigrationTools",
+          "text": "Convert the folder names",
+          "arrow": "->>",
+          "kind": "request",
+          "block": "b2",
+          "branch": 0,
+          "n": 12
+        },
+        {
+          "from": "MigrationTools",
+          "to": "ModelFolder",
+          "text": "Rename folders and rewrite links",
+          "arrow": "->>",
+          "kind": "request",
+          "block": "b2",
+          "branch": 0,
+          "n": 13
+        },
+        {
+          "from": "MigrationTools",
+          "to": "MigrationReport",
+          "text": "Write the preview and report",
+          "arrow": "->>",
+          "kind": "request",
+          "block": "b2",
+          "branch": 0,
+          "n": 14
+        },
+        {
+          "from": "AIAssistant",
+          "to": "OrgModelMapBuild",
+          "text": "Build the map",
+          "arrow": "->>",
+          "kind": "request",
+          "block": null,
+          "branch": null,
+          "n": 15
+        },
+        {
+          "from": "OrgModelMapBuild",
+          "to": "HierarchyMetadata",
+          "text": "Read models, levels and names",
+          "arrow": "->>",
+          "kind": "request",
+          "block": null,
+          "branch": null,
+          "n": 16
+        },
+        {
+          "from": "OrgModelMapBuild",
+          "to": "OrgModelMapPage",
+          "text": "Write the page",
+          "arrow": "->>",
+          "kind": "request",
+          "block": null,
+          "branch": null,
+          "n": 17
+        },
+        {
+          "from": "AIAssistant",
+          "to": "ProcessModeling",
+          "text": "Diagrams, folders and map ready",
+          "arrow": "-->>",
+          "kind": "reply",
+          "block": null,
+          "branch": null,
+          "n": 18
+        },
+        {
+          "from": "ProcessModeling",
+          "to": "Developer",
+          "text": "Diagrams, folders and map ready",
+          "arrow": "-->>",
+          "kind": "reply",
+          "block": null,
+          "branch": null,
+          "n": 19
+        }
+      ],
+      "blocks": [
+        {
+          "id": "b1",
+          "kind": "loop",
+          "parent": null,
+          "parent_branch": null,
+          "branches": [
+            {
+              "label": "Each control participant to decompose",
+              "first": 6,
+              "last": 11
+            }
+          ]
+        },
+        {
+          "id": "b2",
+          "kind": "opt",
+          "parent": null,
+          "parent_branch": null,
+          "branches": [
+            {
+              "label": "Tree made with earlier skill versions",
+              "first": 12,
+              "last": 14
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "01/05/02",
+      "name": "Use-Case and UI Models Boundary",
+      "process": "01",
+      "level": 3,
+      "path": "OrgDocument/orgModel/01/05/02/collaboration.md",
+      "parent": {
+        "scene": "01/05",
+        "participant": "UseCaseUIModeling"
+      },
+      "participants": [
+        {
+          "id": "Developer",
+          "label": "Developer",
+          "type": "actor",
+          "box": null,
+          "sub_scene": null
+        },
+        {
+          "id": "UseCaseUIModeling",
+          "label": "Use-Case and UI Models",
+          "type": "actor",
+          "box": null,
+          "sub_scene": null
+        },
+        {
+          "id": "AIAssistant",
+          "label": "AI Assistant",
+          "type": "boundary",
+          "box": "Use-Case and UI Modeling",
+          "sub_scene": null
+        },
+        {
+          "id": "UseCaseModeling",
+          "label": "Use-Case Modeling",
+          "type": "control",
+          "box": "Use-Case and UI Modeling",
+          "sub_scene": null
+        },
+        {
+          "id": "UIModeling",
+          "label": "UI Modeling",
+          "type": "control",
+          "box": "Use-Case and UI Modeling",
+          "sub_scene": null
+        },
+        {
+          "id": "AlignmentValidation",
+          "label": "Alignment Validation",
+          "type": "control",
+          "box": "Use-Case and UI Modeling",
+          "sub_scene": null
+        },
+        {
+          "id": "ModelFolder",
+          "label": "Model Folder",
+          "type": "entity",
+          "box": "Use-Case and UI Modeling",
+          "sub_scene": null
+        },
+        {
+          "id": "RequirementsSet",
+          "label": "Requirements Set",
+          "type": "entity",
+          "box": "Use-Case and UI Modeling",
+          "sub_scene": null
+        },
+        {
+          "id": "UseCaseModel",
+          "label": "Use-Case Model",
+          "type": "entity",
+          "box": "Use-Case and UI Modeling",
+          "sub_scene": null
+        },
+        {
+          "id": "UseCaseScript",
+          "label": "Use-Case Script",
+          "type": "entity",
+          "box": "Use-Case and UI Modeling",
+          "sub_scene": null
+        },
+        {
+          "id": "UIModel",
+          "label": "UI Model",
+          "type": "entity",
+          "box": "Use-Case and UI Modeling",
+          "sub_scene": null
+        },
+        {
+          "id": "AlignmentReport",
+          "label": "Alignment Report",
+          "type": "entity",
+          "box": "Use-Case and UI Modeling",
+          "sub_scene": null
+        }
+      ],
+      "boxes": [
+        {
+          "label": "Use-Case and UI Modeling",
+          "participants": [
+            "AIAssistant",
+            "UseCaseModeling",
+            "UIModeling",
+            "AlignmentValidation",
+            "ModelFolder",
+            "RequirementsSet",
+            "UseCaseModel",
+            "UseCaseScript",
+            "UIModel",
+            "AlignmentReport"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "from": "Developer",
+          "to": "UseCaseUIModeling",
+          "text": "Model use cases and UI for a boundary",
+          "arrow": "->>",
+          "kind": "request",
+          "block": null,
+          "branch": null,
+          "n": 0
+        },
+        {
+          "from": "UseCaseUIModeling",
+          "to": "AIAssistant",
+          "text": "Model use cases and UI for a boundary",
+          "arrow": "->>",
+          "kind": "request",
+          "block": null,
+          "branch": null,
+          "n": 1
+        },
+        {
+          "from": "AIAssistant",
+          "to": "ModelFolder",
+          "text": "Read the declared boundary type",
+          "arrow": "->>",
+          "kind": "request",
+          "block": null,
+          "branch": null,
+          "n": 2
+        },
+        {
+          "from": "AIAssistant",
+          "to": "UseCaseUIModeling",
+          "text": "Declare software or non-software first",
+          "arrow": "-->>",
+          "kind": "reply",
+          "block": "b1",
+          "branch": 0,
+          "n": 3
+        },
+        {
+          "from": "UseCaseUIModeling",
+          "to": "Developer",
+          "text": "Declare software or non-software first",
+          "arrow": "-->>",
+          "kind": "reply",
+          "block": "b1",
+          "branch": 0,
+          "n": 4
+        },
+        {
+          "from": "AIAssistant",
+          "to": "UseCaseModeling",
+          "text": "Generate the use-case model",
+          "arrow": "->>",
+          "kind": "request",
+          "block": "b1",
+          "branch": 1,
+          "n": 5
+        },
+        {
+          "from": "UseCaseModeling",
+          "to": "ModelFolder",
+          "text": "Read domain model, process and collaboration",
+          "arrow": "->>",
+          "kind": "request",
+          "block": "b1",
+          "branch": 1,
+          "n": 6
+        },
+        {
+          "from": "UseCaseModeling",
+          "to": "RequirementsSet",
+          "text": "Read the boundary's requirements",
+          "arrow": "->>",
+          "kind": "request",
+          "block": "b1",
+          "branch": 1,
+          "n": 7
+        },
+        {
+          "from": "UseCaseModeling",
+          "to": "UseCaseModel",
+          "text": "Write actors and use cases",
+          "arrow": "->>",
+          "kind": "request",
+          "block": "b1",
+          "branch": 1,
+          "n": 8
+        },
+        {
+          "from": "UseCaseModeling",
+          "to": "UseCaseScript",
+          "text": "Write one script per use case",
+          "arrow": "->>",
+          "kind": "request",
+          "block": "b1",
+          "branch": 1,
+          "n": 9
+        },
+        {
+          "from": "AIAssistant",
+          "to": "UIModeling",
+          "text": "Generate the UI model",
+          "arrow": "->>",
+          "kind": "request",
+          "block": "b2",
+          "branch": 0,
+          "n": 10
+        },
+        {
+          "from": "UIModeling",
+          "to": "UseCaseModel",
+          "text": "Read the use cases",
+          "arrow": "->>",
+          "kind": "request",
+          "block": "b2",
+          "branch": 0,
+          "n": 11
+        },
+        {
+          "from": "UIModeling",
+          "to": "UIModel",
+          "text": "Write entries and aggregations",
+          "arrow": "->>",
+          "kind": "request",
+          "block": "b2",
+          "branch": 0,
+          "n": 12
+        },
+        {
+          "from": "AIAssistant",
+          "to": "AlignmentValidation",
+          "text": "Check the models agree",
+          "arrow": "->>",
+          "kind": "request",
+          "block": "b1",
+          "branch": 1,
+          "n": 13
+        },
+        {
+          "from": "AlignmentValidation",
+          "to": "ModelFolder",
+          "text": "Read the domain model",
+          "arrow": "->>",
+          "kind": "request",
+          "block": "b1",
+          "branch": 1,
+          "n": 14
+        },
+        {
+          "from": "AlignmentValidation",
+          "to": "AlignmentReport",
+          "text": "Write the result",
+          "arrow": "->>",
+          "kind": "request",
+          "block": "b1",
+          "branch": 1,
+          "n": 15
+        },
+        {
+          "from": "AIAssistant",
+          "to": "UseCaseUIModeling",
+          "text": "Models aligned, or the mismatches",
+          "arrow": "-->>",
+          "kind": "reply",
+          "block": "b1",
+          "branch": 1,
+          "n": 16
+        },
+        {
+          "from": "UseCaseUIModeling",
+          "to": "Developer",
+          "text": "Models aligned, or the mismatches",
+          "arrow": "-->>",
+          "kind": "reply",
+          "block": "b1",
+          "branch": 1,
+          "n": 17
+        }
+      ],
+      "blocks": [
+        {
+          "id": "b1",
+          "kind": "alt",
+          "parent": null,
+          "parent_branch": null,
+          "branches": [
+            {
+              "label": "Boundary type unknown",
+              "first": 3,
+              "last": 4
+            },
+            {
+              "label": "Type declared",
+              "first": 5,
+              "last": 17
+            }
+          ]
+        },
+        {
+          "id": "b2",
+          "kind": "opt",
+          "parent": "b1",
+          "parent_branch": 1,
+          "branches": [
+            {
+              "label": "Software boundary",
+              "first": 10,
+              "last": 12
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "01/05/03",
+      "name": "UI Prototyping Boundary",
+      "process": "01",
+      "level": 3,
+      "path": "OrgDocument/orgModel/01/05/03/collaboration.md",
+      "parent": {
+        "scene": "01/05",
+        "participant": "UIPrototyping"
+      },
+      "participants": [
+        {
+          "id": "Developer",
+          "label": "Developer",
+          "type": "actor",
+          "box": null,
+          "sub_scene": null
+        },
+        {
+          "id": "ProjectOwner",
+          "label": "Project Owner",
+          "type": "actor",
+          "box": null,
+          "sub_scene": null
+        },
+        {
+          "id": "UIPrototyping",
+          "label": "UI Prototyping",
+          "type": "actor",
+          "box": null,
+          "sub_scene": null
+        },
+        {
+          "id": "AIAssistant",
+          "label": "AI Assistant",
+          "type": "boundary",
+          "box": "UI Prototyping",
+          "sub_scene": null
+        },
+        {
+          "id": "InventoryGeneration",
+          "label": "Inventory Generation",
+          "type": "control",
+          "box": "UI Prototyping",
+          "sub_scene": null
+        },
+        {
+          "id": "LayoutGeneration",
+          "label": "Layout Generation",
+          "type": "control",
+          "box": "UI Prototyping",
+          "sub_scene": null
+        },
+        {
+          "id": "MockupGeneration",
+          "label": "Mockup Generation",
+          "type": "control",
+          "box": "UI Prototyping",
+          "sub_scene": null
+        },
+        {
+          "id": "FlowGeneration",
+          "label": "Flow Generation",
+          "type": "control",
+          "box": "UI Prototyping",
+          "sub_scene": null
+        },
+        {
+          "id": "DocumentAssembly",
+          "label": "Document Assembly",
+          "type": "control",
+          "box": "UI Prototyping",
+          "sub_scene": null
+        },
+        {
+          "id": "FeedbackDiscussion",
+          "label": "Feedback Discussion",
+          "type": "control",
+          "box": "UI Prototyping",
+          "sub_scene": null
+        },
+        {
+          "id": "UIModel",
+          "label": "UI Model",
+          "type": "entity",
+          "box": "UI Prototyping",
+          "sub_scene": null
+        },
+        {
+          "id": "ScreenInventory",
+          "label": "Screen Inventory",
+          "type": "entity",
+          "box": "UI Prototyping",
+          "sub_scene": null
+        },
+        {
+          "id": "LayoutSpec",
+          "label": "Layout Spec",
+          "type": "entity",
+          "box": "UI Prototyping",
+          "sub_scene": null
+        },
+        {
+          "id": "InteractiveMockup",
+          "label": "Interactive Mockup",
+          "type": "entity",
+          "box": "UI Prototyping",
+          "sub_scene": null
+        },
+        {
+          "id": "InteractionFlow",
+          "label": "Interaction Flow",
+          "type": "entity",
+          "box": "UI Prototyping",
+          "sub_scene": null
+        },
+        {
+          "id": "DesignDocument",
+          "label": "Design Document",
+          "type": "entity",
+          "box": "UI Prototyping",
+          "sub_scene": null
+        },
+        {
+          "id": "FeedbackItem",
+          "label": "Feedback Item",
+          "type": "entity",
+          "box": "UI Prototyping",
+          "sub_scene": null
+        }
+      ],
+      "boxes": [
+        {
+          "label": "UI Prototyping",
+          "participants": [
+            "AIAssistant",
+            "InventoryGeneration",
+            "LayoutGeneration",
+            "MockupGeneration",
+            "FlowGeneration",
+            "DocumentAssembly",
+            "FeedbackDiscussion",
+            "UIModel",
+            "ScreenInventory",
+            "LayoutSpec",
+            "InteractiveMockup",
+            "InteractionFlow",
+            "DesignDocument",
+            "FeedbackItem"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "from": "Developer",
+          "to": "UIPrototyping",
+          "text": "Prototype the screens for a boundary",
+          "arrow": "->>",
+          "kind": "request",
+          "block": null,
+          "branch": null,
+          "n": 0
+        },
+        {
+          "from": "UIPrototyping",
+          "to": "AIAssistant",
+          "text": "Prototype the screens for a boundary",
+          "arrow": "->>",
+          "kind": "request",
+          "block": null,
+          "branch": null,
+          "n": 1
+        },
+        {
+          "from": "AIAssistant",
+          "to": "InventoryGeneration",
+          "text": "List the screens",
+          "arrow": "->>",
+          "kind": "request",
+          "block": null,
+          "branch": null,
+          "n": 2
+        },
+        {
+          "from": "InventoryGeneration",
+          "to": "UIModel",
+          "text": "Read the UI model entries",
+          "arrow": "->>",
+          "kind": "request",
+          "block": null,
+          "branch": null,
+          "n": 3
+        },
+        {
+          "from": "InventoryGeneration",
+          "to": "ScreenInventory",
+          "text": "Write the screens",
+          "arrow": "->>",
+          "kind": "request",
+          "block": null,
+          "branch": null,
+          "n": 4
+        },
+        {
+          "from": "AIAssistant",
+          "to": "LayoutGeneration",
+          "text": "Specify the layout",
+          "arrow": "->>",
+          "kind": "request",
+          "block": "b1",
+          "branch": 0,
+          "n": 5
+        },
+        {
+          "from": "LayoutGeneration",
+          "to": "LayoutSpec",
+          "text": "Write HTML, CSS and rationale",
+          "arrow": "->>",
+          "kind": "request",
+          "block": "b1",
+          "branch": 0,
+          "n": 6
+        },
+        {
+          "from": "AIAssistant",
+          "to": "MockupGeneration",
+          "text": "Build the clickable page",
+          "arrow": "->>",
+          "kind": "request",
+          "block": "b1",
+          "branch": 0,
+          "n": 7
+        },
+        {
+          "from": "MockupGeneration",
+          "to": "InteractiveMockup",
+          "text": "Write the page",
+          "arrow": "->>",
+          "kind": "request",
+          "block": "b1",
+          "branch": 0,
+          "n": 8
+        },
+        {
+          "from": "AIAssistant",
+          "to": "FlowGeneration",
+          "text": "Draw the interaction flows",
+          "arrow": "->>",
+          "kind": "request",
+          "block": null,
+          "branch": null,
+          "n": 9
+        },
+        {
+          "from": "FlowGeneration",
+          "to": "InteractiveMockup",
+          "text": "Read the transitions",
+          "arrow": "->>",
+          "kind": "request",
+          "block": null,
+          "branch": null,
+          "n": 10
+        },
+        {
+          "from": "FlowGeneration",
+          "to": "InteractionFlow",
+          "text": "Write the flows",
+          "arrow": "->>",
+          "kind": "request",
+          "block": null,
+          "branch": null,
+          "n": 11
+        },
+        {
+          "from": "AIAssistant",
+          "to": "DocumentAssembly",
+          "text": "Assemble the design document",
+          "arrow": "->>",
+          "kind": "request",
+          "block": null,
+          "branch": null,
+          "n": 12
+        },
+        {
+          "from": "DocumentAssembly",
+          "to": "ScreenInventory",
+          "text": "Read the screens",
+          "arrow": "->>",
+          "kind": "request",
+          "block": null,
+          "branch": null,
+          "n": 13
+        },
+        {
+          "from": "DocumentAssembly",
+          "to": "DesignDocument",
+          "text": "Write the summary and guide",
+          "arrow": "->>",
+          "kind": "request",
+          "block": null,
+          "branch": null,
+          "n": 14
+        },
+        {
+          "from": "AIAssistant",
+          "to": "UIPrototyping",
+          "text": "Prototype ready",
+          "arrow": "-->>",
+          "kind": "reply",
+          "block": null,
+          "branch": null,
+          "n": 15
+        },
+        {
+          "from": "UIPrototyping",
+          "to": "Developer",
+          "text": "Prototype ready",
+          "arrow": "-->>",
+          "kind": "reply",
+          "block": null,
+          "branch": null,
+          "n": 16
+        },
+        {
+          "from": "Developer",
+          "to": "ProjectOwner",
+          "text": "Walk through the mockup",
+          "arrow": "->>",
+          "kind": "request",
+          "block": null,
+          "branch": null,
+          "n": 17
+        },
+        {
+          "from": "ProjectOwner",
+          "to": "Developer",
+          "text": "Feedback",
+          "arrow": "-->>",
+          "kind": "reply",
+          "block": null,
+          "branch": null,
+          "n": 18
+        },
+        {
+          "from": "Developer",
+          "to": "UIPrototyping",
+          "text": "Record the feedback",
+          "arrow": "->>",
+          "kind": "request",
+          "block": null,
+          "branch": null,
+          "n": 19
+        },
+        {
+          "from": "UIPrototyping",
+          "to": "AIAssistant",
+          "text": "Record the feedback",
+          "arrow": "->>",
+          "kind": "request",
+          "block": null,
+          "branch": null,
+          "n": 20
+        },
+        {
+          "from": "AIAssistant",
+          "to": "FeedbackDiscussion",
+          "text": "Capture and route the feedback",
+          "arrow": "->>",
+          "kind": "request",
+          "block": null,
+          "branch": null,
+          "n": 21
+        },
+        {
+          "from": "FeedbackDiscussion",
+          "to": "FeedbackItem",
+          "text": "Log each item with its screen",
+          "arrow": "->>",
+          "kind": "request",
+          "block": null,
+          "branch": null,
+          "n": 22
+        }
+      ],
+      "blocks": [
+        {
+          "id": "b1",
+          "kind": "loop",
+          "parent": null,
+          "parent_branch": null,
+          "branches": [
+            {
+              "label": "Each screen",
+              "first": 5,
+              "last": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "01/06",
+      "name": "Process, Change and Model Integration Boundary",
+      "process": "01",
+      "level": 2,
+      "path": "OrgDocument/orgModel/01/06/collaboration.md",
+      "parent": {
+        "scene": "01",
+        "participant": "ChangeIntegration"
+      },
+      "participants": [
+        {
+          "id": "Developer",
+          "label": "Developer",
+          "type": "actor",
+          "box": null,
+          "sub_scene": null
+        },
+        {
+          "id": "ProjectOwner",
+          "label": "Project Owner",
+          "type": "actor",
+          "box": null,
+          "sub_scene": null
+        },
+        {
+          "id": "ChangeIntegration",
+          "label": "Process, Change and Model Integration",
+          "type": "actor",
+          "box": null,
+          "sub_scene": null
+        },
+        {
+          "id": "AIAssistant",
+          "label": "AI Assistant",
+          "type": "boundary",
+          "box": "Process, Change and Model Integration",
+          "sub_scene": null
+        },
+        {
+          "id": "ChangeRecording",
+          "label": "Change Recording",
+          "type": "control",
+          "box": "Process, Change and Model Integration",
+          "sub_scene": null
+        },
+        {
+          "id": "ImpactAnalysis",
+          "label": "Impact Analysis",
+          "type": "control",
+          "box": "Process, Change and Model Integration",
+          "sub_scene": null
+        },
+        {
+          "id": "ProcessMergePlanning",
+          "label": "Process Merge Planning",
+          "type": "control",
+          "box": "Process, Change and Model Integration",
+          "sub_scene": null
+        },
+        {
+          "id": "TopRequirementsUpdate",
+          "label": "Top Requirements Update",
+          "type": "control",
+          "box": "Process, Change and Model Integration",
+          "sub_scene": null
+        },
+        {
+          "id": "IntegrationPlanning",
+          "label": "Integration Planning",
+          "type": "control",
+          "box": "Process, Change and Model Integration",
+          "sub_scene": null
+        },
+        {
+          "id": "OrgModelUpdate",
+          "label": "Org Model Update",
+          "type": "control",
+          "box": "Process, Change and Model Integration",
+          "sub_scene": null
+        },
+        {
+          "id": "DomainConcepts",
+          "label": "Domain Concepts",
+          "type": "entity",
+          "box": "Process, Change and Model Integration",
+          "sub_scene": null
+        },
+        {
+          "id": "ChangeRecord",
+          "label": "Change Record",
+          "type": "entity",
+          "box": "Process, Change and Model Integration",
+          "sub_scene": null
+        },
+        {
+          "id": "ImpactReport",
+          "label": "Impact Report",
+          "type": "entity",
+          "box": "Process, Change and Model Integration",
+          "sub_scene": null
+        },
+        {
+          "id": "ProcessMergePlan",
+          "label": "Process Merge Plan",
+          "type": "entity",
+          "box": "Process, Change and Model Integration",
+          "sub_scene": null
+        },
+        {
+          "id": "OrgModelUpdatePlan",
+          "label": "Org Model Update Plan",
+          "type": "entity",
+          "box": "Process, Change and Model Integration",
+          "sub_scene": null
+        },
+        {
+          "id": "IntegrationPlan",
+          "label": "Integration Plan",
+          "type": "entity",
+          "box": "Process, Change and Model Integration",
+          "sub_scene": null
+        },
+        {
+          "id": "OrgModel",
+          "label": "Org Model",
+          "type": "entity",
+          "box": "Process, Change and Model Integration",
+          "sub_scene": null
+        }
+      ],
+      "boxes": [
+        {
+          "label": "Process, Change and Model Integration",
+          "participants": [
+            "AIAssistant",
+            "ChangeRecording",
+            "ImpactAnalysis",
+            "ProcessMergePlanning",
+            "TopRequirementsUpdate",
+            "IntegrationPlanning",
+            "OrgModelUpdate",
+            "DomainConcepts",
+            "ChangeRecord",
+            "ImpactReport",
+            "ProcessMergePlan",
+            "OrgModelUpdatePlan",
+            "IntegrationPlan",
+            "OrgModel"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "from": "Developer",
+          "to": "ChangeIntegration",
+          "text": "Record a change",
+          "arrow": "->>",
+          "kind": "request",
+          "block": null,
+          "branch": null,
+          "n": 0
+        },
+        {
+          "from": "ChangeIntegration",
+          "to": "AIAssistant",
+          "text": "Record a change",
+          "arrow": "->>",
+          "kind": "request",
+          "block": null,
+          "branch": null,
+          "n": 1
+        },
+        {
+          "from": "AIAssistant",
+          "to": "ChangeRecording",
+          "text": "Classify and record it",
+          "arrow": "->>",
+          "kind": "request",
+          "block": null,
+          "branch": null,
+          "n": 2
+        },
+        {
+          "from": "ChangeRecording",
+          "to": "ChangeRecord",
+          "text": "Write the change record",
+          "arrow": "->>",
+          "kind": "request",
+          "block": null,
+          "branch": null,
+          "n": 3
+        },
+        {
+          "from": "AIAssistant",
+          "to": "ImpactAnalysis",
+          "text": "Trace the impact",
+          "arrow": "->>",
+          "kind": "request",
+          "block": null,
+          "branch": null,
+          "n": 4
+        },
+        {
+          "from": "ImpactAnalysis",
+          "to": "OrgModel",
+          "text": "Read the affected levels",
+          "arrow": "->>",
+          "kind": "request",
+          "block": null,
+          "branch": null,
+          "n": 5
+        },
+        {
+          "from": "ImpactAnalysis",
+          "to": "ImpactReport",
+          "text": "Write risk and affected artifacts",
+          "arrow": "->>",
+          "kind": "request",
+          "block": null,
+          "branch": null,
+          "n": 6
+        },
+        {
+          "from": "AIAssistant",
+          "to": "ChangeIntegration",
+          "text": "Change and impact ready",
+          "arrow": "-->>",
+          "kind": "reply",
+          "block": null,
+          "branch": null,
+          "n": 7
+        },
+        {
+          "from": "ChangeIntegration",
+          "to": "Developer",
+          "text": "Change and impact ready",
+          "arrow": "-->>",
+          "kind": "reply",
+          "block": null,
+          "branch": null,
+          "n": 8
+        },
+        {
+          "from": "Developer",
+          "to": "ProjectOwner",
+          "text": "Ask for a decision",
+          "arrow": "->>",
+          "kind": "request",
+          "block": null,
+          "branch": null,
+          "n": 9
+        },
+        {
+          "from": "ProjectOwner",
+          "to": "Developer",
+          "text": "Accept or reject",
+          "arrow": "-->>",
+          "kind": "reply",
+          "block": null,
+          "branch": null,
+          "n": 10
+        },
+        {
+          "from": "Developer",
+          "to": "ChangeIntegration",
+          "text": "Integrate the accepted changes",
+          "arrow": "->>",
+          "kind": "request",
+          "block": null,
+          "branch": null,
+          "n": 11
+        },
+        {
+          "from": "ChangeIntegration",
+          "to": "AIAssistant",
+          "text": "Integrate the accepted changes",
+          "arrow": "->>",
+          "kind": "request",
+          "block": null,
+          "branch": null,
+          "n": 12
+        },
+        {
+          "from": "AIAssistant",
+          "to": "ProcessMergePlanning",
+          "text": "Plan where new processes fit",
+          "arrow": "->>",
+          "kind": "request",
+          "block": null,
+          "branch": null,
+          "n": 13
+        },
+        {
+          "from": "ProcessMergePlanning",
+          "to": "DomainConcepts",
+          "text": "Read new process entities",
+          "arrow": "->>",
+          "kind": "request",
+          "block": null,
+          "branch": null,
+          "n": 14
+        },
+        {
+          "from": "ProcessMergePlanning",
+          "to": "ProcessMergePlan",
+          "text": "Write the merge plan",
+          "arrow": "->>",
+          "kind": "request",
+          "block": null,
+          "branch": null,
+          "n": 15
+        },
+        {
+          "from": "AIAssistant",
+          "to": "TopRequirementsUpdate",
+          "text": "Find top-level requirements",
+          "arrow": "->>",
+          "kind": "request",
+          "block": null,
+          "branch": null,
+          "n": 16
+        },
+        {
+          "from": "TopRequirementsUpdate",
+          "to": "OrgModelUpdatePlan",
+          "text": "Write the update plan",
+          "arrow": "->>",
+          "kind": "request",
+          "block": null,
+          "branch": null,
+          "n": 17
+        },
+        {
+          "from": "AIAssistant",
+          "to": "IntegrationPlanning",
+          "text": "Plan concept integration",
+          "arrow": "->>",
+          "kind": "request",
+          "block": null,
+          "branch": null,
+          "n": 18
+        },
+        {
+          "from": "IntegrationPlanning",
+          "to": "DomainConcepts",
+          "text": "Read alignment and proposals",
+          "arrow": "->>",
+          "kind": "request",
+          "block": null,
+          "branch": null,
+          "n": 19
+        },
+        {
+          "from": "IntegrationPlanning",
+          "to": "IntegrationPlan",
+          "text": "Write the integration plan",
+          "arrow": "->>",
+          "kind": "request",
+          "block": null,
+          "branch": null,
+          "n": 20
+        },
+        {
+          "from": "AIAssistant",
+          "to": "OrgModelUpdate",
+          "text": "Apply the accepted plans",
+          "arrow": "->>",
+          "kind": "request",
+          "block": null,
+          "branch": null,
+          "n": 21
+        },
+        {
+          "from": "OrgModelUpdate",
+          "to": "IntegrationPlan",
+          "text": "Read accepted items",
+          "arrow": "->>",
+          "kind": "request",
+          "block": null,
+          "branch": null,
+          "n": 22
+        },
+        {
+          "from": "OrgModelUpdate",
+          "to": "OrgModel",
+          "text": "Update model documents",
+          "arrow": "->>",
+          "kind": "request",
+          "block": null,
+          "branch": null,
+          "n": 23
+        },
+        {
+          "from": "OrgModelUpdate",
+          "to": "ChangeRecord",
+          "text": "Mark implemented",
+          "arrow": "->>",
+          "kind": "request",
+          "block": null,
+          "branch": null,
+          "n": 24
+        },
+        {
+          "from": "AIAssistant",
+          "to": "ChangeIntegration",
+          "text": "Org model updated",
+          "arrow": "-->>",
+          "kind": "reply",
+          "block": null,
+          "branch": null,
+          "n": 25
+        },
+        {
+          "from": "ChangeIntegration",
+          "to": "Developer",
+          "text": "Org model updated",
+          "arrow": "-->>",
+          "kind": "reply",
+          "block": null,
+          "branch": null,
+          "n": 26
+        }
+      ],
+      "blocks": []
+    },
+    {
+      "id": "01/07",
+      "name": "Compliance and Validation Boundary",
+      "process": "01",
+      "level": 2,
+      "path": "OrgDocument/orgModel/01/07/collaboration.md",
+      "parent": {
+        "scene": "01",
+        "participant": "ComplianceValidation"
+      },
+      "participants": [
+        {
+          "id": "Developer",
+          "label": "Developer",
+          "type": "actor",
+          "box": null,
+          "sub_scene": null
+        },
+        {
+          "id": "ComplianceValidation",
+          "label": "Compliance and Validation",
+          "type": "actor",
+          "box": null,
+          "sub_scene": null
+        },
+        {
+          "id": "AIAssistant",
+          "label": "AI Assistant",
+          "type": "boundary",
+          "box": "Compliance and Validation",
+          "sub_scene": null
+        },
+        {
+          "id": "HierarchyValidationCheck",
+          "label": "Hierarchy Validation Check",
+          "type": "control",
+          "box": "Compliance and Validation",
+          "sub_scene": null
+        },
+        {
+          "id": "ComplianceCheck",
+          "label": "Compliance Check",
+          "type": "control",
+          "box": "Compliance and Validation",
+          "sub_scene": null
+        },
+        {
+          "id": "SuiteTesting",
+          "label": "Suite Testing",
+          "type": "control",
+          "box": "Compliance and Validation",
+          "sub_scene": null
+        },
+        {
+          "id": "OrgModel",
+          "label": "Org Model",
+          "type": "entity",
+          "box": "Compliance and Validation",
+          "sub_scene": null
+        },
+        {
+          "id": "AIAgentSkill",
+          "label": "AI Agent Skill",
+          "type": "entity",
+          "box": "Compliance and Validation",
+          "sub_scene": null
+        },
+        {
+          "id": "HierarchyValidationReport",
+          "label": "Hierarchy Validation Report",
+          "type": "entity",
+          "box": "Compliance and Validation",
+          "sub_scene": null
+        },
+        {
+          "id": "ComplianceReport",
+          "label": "Compliance Report",
+          "type": "entity",
+          "box": "Compliance and Validation",
+          "sub_scene": null
+        },
+        {
+          "id": "IntegrationTestReport",
+          "label": "Integration Test Report",
+          "type": "entity",
+          "box": "Compliance and Validation",
+          "sub_scene": null
+        }
+      ],
+      "boxes": [
+        {
+          "label": "Compliance and Validation",
+          "participants": [
+            "AIAssistant",
+            "HierarchyValidationCheck",
+            "ComplianceCheck",
+            "SuiteTesting",
+            "OrgModel",
+            "AIAgentSkill",
+            "HierarchyValidationReport",
+            "ComplianceReport",
+            "IntegrationTestReport"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "from": "Developer",
+          "to": "ComplianceValidation",
+          "text": "Check the work",
+          "arrow": "->>",
+          "kind": "request",
+          "block": null,
+          "branch": null,
+          "n": 0
+        },
+        {
+          "from": "ComplianceValidation",
+          "to": "AIAssistant",
+          "text": "Check the work",
+          "arrow": "->>",
+          "kind": "request",
+          "block": null,
+          "branch": null,
+          "n": 1
+        },
+        {
+          "from": "AIAssistant",
+          "to": "HierarchyValidationCheck",
+          "text": "Validate the hierarchy",
+          "arrow": "->>",
+          "kind": "request",
+          "block": null,
+          "branch": null,
+          "n": 2
+        },
+        {
+          "from": "HierarchyValidationCheck",
+          "to": "OrgModel",
+          "text": "Read folders, diagrams and metadata",
+          "arrow": "->>",
+          "kind": "request",
+          "block": null,
+          "branch": null,
+          "n": 3
+        },
+        {
+          "from": "HierarchyValidationCheck",
+          "to": "HierarchyValidationReport",
+          "text": "Write HV, HX and HN results",
+          "arrow": "->>",
+          "kind": "request",
+          "block": null,
+          "branch": null,
+          "n": 4
+        },
+        {
+          "from": "AIAssistant",
+          "to": "ComplianceCheck",
+          "text": "Score EDPS compliance",
+          "arrow": "->>",
+          "kind": "request",
+          "block": null,
+          "branch": null,
+          "n": 5
+        },
+        {
+          "from": "ComplianceCheck",
+          "to": "OrgModel",
+          "text": "Read boundary results (group A, from 05/01)",
+          "arrow": "->>",
+          "kind": "request",
+          "block": null,
+          "branch": null,
+          "n": 6
+        },
+        {
+          "from": "ComplianceCheck",
+          "to": "HierarchyValidationReport",
+          "text": "Read the hierarchy result (group B)",
+          "arrow": "->>",
+          "kind": "request",
+          "block": null,
+          "branch": null,
+          "n": 7
+        },
+        {
+          "from": "ComplianceCheck",
+          "to": "ComplianceReport",
+          "text": "Write score, failures and remediation",
+          "arrow": "->>",
+          "kind": "request",
+          "block": null,
+          "branch": null,
+          "n": 8
+        },
+        {
+          "from": "AIAssistant",
+          "to": "SuiteTesting",
+          "text": "Run the suite",
+          "arrow": "->>",
+          "kind": "request",
+          "block": null,
+          "branch": null,
+          "n": 9
+        },
+        {
+          "from": "SuiteTesting",
+          "to": "AIAgentSkill",
+          "text": "Run each skill's checks",
+          "arrow": "->>",
+          "kind": "request",
+          "block": null,
+          "branch": null,
+          "n": 10
+        },
+        {
+          "from": "SuiteTesting",
+          "to": "IntegrationTestReport",
+          "text": "Write results",
+          "arrow": "->>",
+          "kind": "request",
+          "block": null,
+          "branch": null,
+          "n": 11
+        },
+        {
+          "from": "AIAssistant",
+          "to": "ComplianceValidation",
+          "text": "Results, with each failure named",
+          "arrow": "-->>",
+          "kind": "reply",
+          "block": null,
+          "branch": null,
+          "n": 12
+        },
+        {
+          "from": "ComplianceValidation",
+          "to": "Developer",
+          "text": "Results, with each failure named",
+          "arrow": "-->>",
+          "kind": "reply",
+          "block": null,
+          "branch": null,
+          "n": 13
+        }
+      ],
+      "blocks": []
+    },
+    {
+      "id": "01/08",
+      "name": "Orchestration and Meta Boundary",
+      "process": "01",
+      "level": 2,
+      "path": "OrgDocument/orgModel/01/08/collaboration.md",
+      "parent": {
+        "scene": "01",
+        "participant": "OrchestrationMeta"
+      },
+      "participants": [
+        {
+          "id": "Developer",
+          "label": "Developer",
+          "type": "actor",
+          "box": null,
+          "sub_scene": null
+        },
+        {
+          "id": "OrchestrationMeta",
+          "label": "Orchestration and Meta",
+          "type": "actor",
+          "box": null,
+          "sub_scene": null
+        },
+        {
+          "id": "AIAssistant",
+          "label": "AI Assistant",
+          "type": "boundary",
+          "box": "Orchestration and Meta",
+          "sub_scene": null
+        },
+        {
+          "id": "SkillNavigation",
+          "label": "Skill Navigation",
+          "type": "control",
+          "box": "Orchestration and Meta",
+          "sub_scene": null
+        },
+        {
+          "id": "WorkflowOrchestration",
+          "label": "Workflow Orchestration",
+          "type": "control",
+          "box": "Orchestration and Meta",
+          "sub_scene": null
+        },
+        {
+          "id": "SkillCreation",
+          "label": "Skill Creation",
+          "type": "control",
+          "box": "Orchestration and Meta",
+          "sub_scene": null
+        },
+        {
+          "id": "SkillRegistry",
+          "label": "Skill Registry",
+          "type": "entity",
+          "box": "Orchestration and Meta",
+          "sub_scene": null
+        },
+        {
+          "id": "ProjectRecord",
+          "label": "Project Record",
+          "type": "entity",
+          "box": "Orchestration and Meta",
+          "sub_scene": null
+        },
+        {
+          "id": "ProjectState",
+          "label": "Project State",
+          "type": "entity",
+          "box": "Orchestration and Meta",
+          "sub_scene": null
+        },
+        {
+          "id": "AIAgentSkill",
+          "label": "AI Agent Skill",
+          "type": "entity",
+          "box": "Orchestration and Meta",
+          "sub_scene": null
+        }
+      ],
+      "boxes": [
+        {
+          "label": "Orchestration and Meta",
+          "participants": [
+            "AIAssistant",
+            "SkillNavigation",
+            "WorkflowOrchestration",
+            "SkillCreation",
+            "SkillRegistry",
+            "ProjectRecord",
+            "ProjectState",
+            "AIAgentSkill"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "from": "Developer",
+          "to": "OrchestrationMeta",
+          "text": "Ask what to do next",
+          "arrow": "->>",
+          "kind": "request",
+          "block": null,
+          "branch": null,
+          "n": 0
+        },
+        {
+          "from": "OrchestrationMeta",
+          "to": "AIAssistant",
+          "text": "Ask what to do next",
+          "arrow": "->>",
+          "kind": "request",
+          "block": null,
+          "branch": null,
+          "n": 1
+        },
+        {
+          "from": "AIAssistant",
+          "to": "SkillNavigation",
+          "text": "Recommend skills",
+          "arrow": "->>",
+          "kind": "request",
+          "block": null,
+          "branch": null,
+          "n": 2
+        },
+        {
+          "from": "SkillNavigation",
+          "to": "SkillRegistry",
+          "text": "Read the catalogue",
+          "arrow": "->>",
+          "kind": "request",
+          "block": null,
+          "branch": null,
+          "n": 3
+        },
+        {
+          "from": "SkillNavigation",
+          "to": "ProjectRecord",
+          "text": "Read the project's outputs",
+          "arrow": "->>",
+          "kind": "request",
+          "block": null,
+          "branch": null,
+          "n": 4
+        },
+        {
+          "from": "AIAssistant",
+          "to": "OrchestrationMeta",
+          "text": "Recommended sequence and next step",
+          "arrow": "-->>",
+          "kind": "reply",
+          "block": null,
+          "branch": null,
+          "n": 5
+        },
+        {
+          "from": "OrchestrationMeta",
+          "to": "Developer",
+          "text": "Recommended sequence and next step",
+          "arrow": "-->>",
+          "kind": "reply",
+          "block": null,
+          "branch": null,
+          "n": 6
+        },
+        {
+          "from": "Developer",
+          "to": "OrchestrationMeta",
+          "text": "Run the workflow",
+          "arrow": "->>",
+          "kind": "request",
+          "block": null,
+          "branch": null,
+          "n": 7
+        },
+        {
+          "from": "OrchestrationMeta",
+          "to": "AIAssistant",
+          "text": "Run the workflow",
+          "arrow": "->>",
+          "kind": "request",
+          "block": null,
+          "branch": null,
+          "n": 8
+        },
+        {
+          "from": "AIAssistant",
+          "to": "WorkflowOrchestration",
+          "text": "Run the archetype's skills",
+          "arrow": "->>",
+          "kind": "request",
+          "block": null,
+          "branch": null,
+          "n": 9
+        },
+        {
+          "from": "WorkflowOrchestration",
+          "to": "AIAgentSkill",
+          "text": "Run the skill and its gate",
+          "arrow": "->>",
+          "kind": "request",
+          "block": "b1",
+          "branch": 0,
+          "n": 10
+        },
+        {
+          "from": "WorkflowOrchestration",
+          "to": "ProjectState",
+          "text": "Save progress",
+          "arrow": "->>",
+          "kind": "request",
+          "block": "b1",
+          "branch": 0,
+          "n": 11
+        },
+        {
+          "from": "Developer",
+          "to": "OrchestrationMeta",
+          "text": "Create the skill",
+          "arrow": "->>",
+          "kind": "request",
+          "block": "b2",
+          "branch": 0,
+          "n": 12
+        },
+        {
+          "from": "OrchestrationMeta",
+          "to": "AIAssistant",
+          "text": "Create the skill",
+          "arrow": "->>",
+          "kind": "request",
+          "block": "b2",
+          "branch": 0,
+          "n": 13
+        },
+        {
+          "from": "AIAssistant",
+          "to": "SkillCreation",
+          "text": "Write the skill",
+          "arrow": "->>",
+          "kind": "request",
+          "block": "b2",
+          "branch": 0,
+          "n": 14
+        },
+        {
+          "from": "SkillCreation",
+          "to": "AIAgentSkill",
+          "text": "Write SKILL.md, scripts and gate",
+          "arrow": "->>",
+          "kind": "request",
+          "block": "b2",
+          "branch": 0,
+          "n": 15
+        },
+        {
+          "from": "SkillCreation",
+          "to": "SkillRegistry",
+          "text": "Add it to the catalogue",
+          "arrow": "->>",
+          "kind": "request",
+          "block": "b2",
+          "branch": 0,
+          "n": 16
+        },
+        {
+          "from": "AIAssistant",
+          "to": "OrchestrationMeta",
+          "text": "Workflow done, or stopped at a gate",
+          "arrow": "-->>",
+          "kind": "reply",
+          "block": null,
+          "branch": null,
+          "n": 17
+        },
+        {
+          "from": "OrchestrationMeta",
+          "to": "Developer",
+          "text": "Workflow done, or stopped at a gate",
+          "arrow": "-->>",
+          "kind": "reply",
+          "block": null,
+          "branch": null,
+          "n": 18
+        }
+      ],
+      "blocks": [
+        {
+          "id": "b1",
+          "kind": "loop",
+          "parent": null,
+          "parent_branch": null,
+          "branches": [
+            {
+              "label": "Each skill in the workflow",
+              "first": 10,
+              "last": 11
+            }
+          ]
+        },
+        {
+          "id": "b2",
+          "kind": "opt",
+          "parent": null,
+          "parent_branch": null,
+          "branches": [
+            {
+              "label": "A new or changed skill is needed",
+              "first": 12,
+              "last": 16
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "02",
+      "name": "UI Prototype Skill Development Process",
+      "process": "02",
+      "level": 1,
+      "path": "OrgDocument/orgModel/02/collaboration.md",
+      "parent": null,
+      "participants": [],
+      "boxes": [],
+      "steps": [],
+      "blocks": []
+    },
+    {
+      "id": "03",
+      "name": "Org Model Maintenance and Viewing",
+      "process": "03",
+      "level": 1,
+      "path": "OrgDocument/orgModel/03/collaboration.md",
+      "parent": null,
+      "participants": [
+        {
+          "id": "Developer",
+          "label": "Developer",
+          "type": "actor",
+          "box": null,
+          "sub_scene": null
+        },
+        {
+          "id": "AIAssistant",
+          "label": "AI Assistant",
+          "type": "boundary",
+          "box": "Org Model Maintenance",
+          "sub_scene": null
+        },
+        {
+          "id": "ModelUpdate",
+          "label": "Org Model Update",
+          "type": "control",
+          "box": "Org Model Maintenance",
+          "sub_scene": null
+        },
+        {
+          "id": "MetadataRefresh",
+          "label": "Metadata Refresh",
+          "type": "control",
+          "box": "Org Model Maintenance",
+          "sub_scene": null
+        },
+        {
+          "id": "MapBuild",
+          "label": "Map Build",
+          "type": "control",
+          "box": "Org Model Maintenance",
+          "sub_scene": null
+        },
+        {
+          "id": "ProjectAnalysis",
+          "label": "Project Analysis",
+          "type": "entity",
+          "box": "Org Model Maintenance",
+          "sub_scene": null
+        },
+        {
+          "id": "OrgModel",
+          "label": "Org Model",
+          "type": "entity",
+          "box": "Org Model Maintenance",
+          "sub_scene": null
+        },
+        {
+          "id": "HierarchyMetadata",
+          "label": "Hierarchy Metadata",
+          "type": "entity",
+          "box": "Org Model Maintenance",
+          "sub_scene": null
+        },
+        {
+          "id": "HierarchyIndex",
+          "label": "Hierarchy Index",
+          "type": "entity",
+          "box": "Org Model Maintenance",
+          "sub_scene": null
+        },
+        {
+          "id": "OrgModelMapPage",
+          "label": "Org Model Map Page",
+          "type": "entity",
+          "box": "Org Model Maintenance",
+          "sub_scene": null
+        }
+      ],
+      "boxes": [
+        {
+          "label": "Org Model Maintenance",
+          "participants": [
+            "AIAssistant",
+            "ModelUpdate",
+            "MetadataRefresh",
+            "MapBuild",
+            "ProjectAnalysis",
+            "OrgModel",
+            "HierarchyMetadata",
+            "HierarchyIndex",
+            "OrgModelMapPage"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "from": "Developer",
+          "to": "AIAssistant",
+          "text": "Update the org model from a project",
+          "arrow": "->>",
+          "kind": "request",
+          "block": null,
+          "branch": null,
+          "n": 0
+        },
+        {
+          "from": "AIAssistant",
+          "to": "ModelUpdate",
+          "text": "Apply accepted changes",
+          "arrow": "->>",
+          "kind": "request",
+          "block": null,
+          "branch": null,
+          "n": 1
+        },
+        {
+          "from": "ModelUpdate",
+          "to": "ProjectAnalysis",
+          "text": "Read alignment and integration plans",
+          "arrow": "->>",
+          "kind": "request",
+          "block": null,
+          "branch": null,
+          "n": 2
+        },
+        {
+          "from": "ModelUpdate",
+          "to": "OrgModel",
+          "text": "Update process, collaboration, domain model, vocabulary and test cases",
+          "arrow": "->>",
+          "kind": "request",
+          "block": null,
+          "branch": null,
+          "n": 3
+        },
+        {
+          "from": "AIAssistant",
+          "to": "MetadataRefresh",
+          "text": "Refresh the hierarchy metadata",
+          "arrow": "->>",
+          "kind": "request",
+          "block": null,
+          "branch": null,
+          "n": 4
+        },
+        {
+          "from": "MetadataRefresh",
+          "to": "OrgModel",
+          "text": "Read every model folder",
+          "arrow": "->>",
+          "kind": "request",
+          "block": null,
+          "branch": null,
+          "n": 5
+        },
+        {
+          "from": "MetadataRefresh",
+          "to": "HierarchyMetadata",
+          "text": "Write per-process metadata",
+          "arrow": "->>",
+          "kind": "request",
+          "block": null,
+          "branch": null,
+          "n": 6
+        },
+        {
+          "from": "MetadataRefresh",
+          "to": "HierarchyIndex",
+          "text": "Write the index",
+          "arrow": "->>",
+          "kind": "request",
+          "block": null,
+          "branch": null,
+          "n": 7
+        },
+        {
+          "from": "AIAssistant",
+          "to": "MapBuild",
+          "text": "Rebuild the map",
+          "arrow": "->>",
+          "kind": "request",
+          "block": null,
+          "branch": null,
+          "n": 8
+        },
+        {
+          "from": "MapBuild",
+          "to": "HierarchyIndex",
+          "text": "Read models and names",
+          "arrow": "->>",
+          "kind": "request",
+          "block": null,
+          "branch": null,
+          "n": 9
+        },
+        {
+          "from": "MapBuild",
+          "to": "HierarchyMetadata",
+          "text": "Read participants and classes",
+          "arrow": "->>",
+          "kind": "request",
+          "block": null,
+          "branch": null,
+          "n": 10
+        },
+        {
+          "from": "MapBuild",
+          "to": "OrgModelMapPage",
+          "text": "Write the single-file page",
+          "arrow": "->>",
+          "kind": "request",
+          "block": null,
+          "branch": null,
+          "n": 11
+        },
+        {
+          "from": "AIAssistant",
+          "to": "Developer",
+          "text": "Page ready, with any warnings",
+          "arrow": "-->>",
+          "kind": "reply",
+          "block": null,
+          "branch": null,
+          "n": 12
+        },
+        {
+          "from": "Developer",
+          "to": "OrgModelMapPage",
+          "text": "Explore the updated model",
+          "arrow": "->>",
+          "kind": "request",
+          "block": null,
+          "branch": null,
+          "n": 13
+        }
+      ],
+      "blocks": []
+    }
+  ],
+  "organization": {
+    "domain_model": "OrgDocument/orgModel/domain-model.md",
+    "classes": [
+      "AIAgentSkill",
+      "DomainConcepts",
+      "HierarchyMetadata",
+      "OrgModel",
+      "OrgModelMapPage",
+      "ProjectRecord",
+      "RequirementsSet",
+      "SkillCategory",
+      "TaskBreakdown"
+    ]
+  },
+  "warnings": [
+    "OrgDocument/orgModel/02/collaboration.md: no sequence diagram; the scene is empty"
+  ]
+}

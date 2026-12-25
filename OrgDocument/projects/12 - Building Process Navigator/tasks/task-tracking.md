@@ -3,9 +3,9 @@
 **Project**: 12 - Building Process Navigator
 **Last Updated**: 2026-12-24
 **Total Tasks**: 26
-**Completed**: 14
+**Completed**: 15
 **In Progress**: 0
-**Not Started**: 12
+**Not Started**: 11
 **Blocked**: 0
 
 ## Task List
@@ -24,7 +24,7 @@
 | [T10](T10-index-and-packaging.md) | Fix INDEX.md path and package without caches | 0 | P3 | Complete | — |
 | [T11](T11-phase-0-closeout.md) | Phase 0 close-out: checks, change summary, owner sign-off | 0 | P1 | Complete | T01, T02, T03, T04, T05, T06, T07, T08, T09, T10 |
 | [T12](T12-navigator-skill-scaffold.md) | Create the edps-process-navigator skill | 1 | P0 | Complete | — |
-| [T13](T13-scene-data-builder.md) | Build scene data from every process | 1 | P0 | Not Started | T12 |
+| [T13](T13-scene-data-builder.md) | Build scene data from every process | 1 | P0 | Complete | T12 |
 | [T14](T14-roles-and-items.md) | Derive participant roles and the items passed | 1 | P0 | Not Started | T13 |
 | [T15](T15-scene-design.md) | Design the scene with the owner | 2 | P0 | Complete | T12 |
 | [T16](T16-figure-and-icon-set.md) | Figure sets: core, contract, default and this organization's set | 2 | P0 | Complete | T15 |
@@ -49,6 +49,7 @@ Schedule set 2026-12-24 ([schedule](../artifacts/Analysis/project-schedule.md)),
 | 2026-12-24 | T12 | 0.54 | under 1 hour |
 | 2026-12-24 | T15 | 2.75 | about 1.5 hours |
 | 2026-12-24 | T16 | 2.92 | about 2.5 hours, including the CHG-003 rework |
+| 2026-12-24 | T13 | 3.92 | about 1.5 hours |
 
 ## Blockers
 None
