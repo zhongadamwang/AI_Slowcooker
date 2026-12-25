@@ -18,6 +18,12 @@ Let people browse the organization's processes from any level without the cost o
 - Size of the version-control change after a small model change: target Smaller than today's rewrite of both root pages (148 KB + 238 KB); recorded in T13; Measured in T13. *(Ref: R-026)*
 - Assisted refresh time: target The update workflow runs one build command and reports the pages it rewrote; compared with today's refresh in T13; Measured in T13. *(Ref: R-026)*
 
+### Measured (T13, [rebuild-cost.md](../Testing/rebuild-cost.md))
+- Pages rewritten after one leaf change: only that level's `level-data.js` (and the build state); its page files are unchanged. Met.
+- Build time at scale: 0.07, 0.11, 0.29 s for 14, 400 and 1,210 models, against 0.10, 0.32, 0.99 s for the single pages; 3.4× faster at 1,210 models. It still grows, much more slowly: input files are hashed, and the changed process is rebuilt in memory. Mostly met.
+- Version-control change after a small model change: about 3 KB at every size, against 0.5, 6.1 and 19.4 MB. Met.
+- Assisted refresh: one command instead of two, about half the output to read. Met.
+
 ## Constraints
 - The page builders never write into the orgModel; pages go to OrgDocument/Model navigation, which mirrors the model folders. *(Ref: R-028, R-029)*
 - Pages open from file://, with no server and nothing loaded from the network. *(Ref: R-019, R-020)*

@@ -1,0 +1,142 @@
+{
+ "date": "2026-12-25",
+ "python": "3.14.4",
+ "machine": "arm64",
+ "runs": [
+  {
+   "orgmodel": "this orgModel (14 models)",
+   "single pages": {
+    "first_build_s": 0.105,
+    "files_total": 2,
+    "size_total_bytes": 399550,
+    "files_written": 2,
+    "written": [
+     "org-model-map.html",
+     "process-navigator.html"
+    ],
+    "bytes_written": 399550,
+    "diff_lines": 6,
+    "diff_bytes": 536230,
+    "refresh_commands": 2,
+    "output_chars": 526,
+    "rebuild_s_median": 0.1,
+    "rebuild_s_runs": [
+     0.1,
+     0.1,
+     0.101
+    ]
+   },
+   "per level": {
+    "first_build_s": 0.062,
+    "files_total": 56,
+    "size_total_bytes": 801751,
+    "files_written": 2,
+    "written": [
+     "01/05/01/level-data.js",
+     "build-state.json"
+    ],
+    "bytes_written": 36471,
+    "diff_lines": 36,
+    "diff_bytes": 3205,
+    "refresh_commands": 1,
+    "output_chars": 238,
+    "rebuild_s_median": 0.066,
+    "rebuild_s_runs": [
+     0.064,
+     0.066,
+     0.066
+    ]
+   }
+  },
+  {
+   "orgmodel": "generated (400 models: 10 processes, 3 controls per model, 4 levels)",
+   "single pages": {
+    "first_build_s": 0.271,
+    "files_total": 2,
+    "size_total_bytes": 3164679,
+    "files_written": 2,
+    "written": [
+     "org-model-map.html",
+     "process-navigator.html"
+    ],
+    "bytes_written": 3164679,
+    "diff_lines": 6,
+    "diff_bytes": 6076796,
+    "refresh_commands": 2,
+    "output_chars": 423,
+    "rebuild_s_median": 0.316,
+    "rebuild_s_runs": [
+     0.319,
+     0.306,
+     0.316
+    ]
+   },
+   "per level": {
+    "first_build_s": 0.509,
+    "files_total": 1214,
+    "size_total_bytes": 11167866,
+    "files_written": 2,
+    "written": [
+     "01/01/01/01/level-data.js",
+     "build-state.json"
+    ],
+    "bytes_written": 12198,
+    "diff_lines": 42,
+    "diff_bytes": 3055,
+    "refresh_commands": 1,
+    "output_chars": 220,
+    "rebuild_s_median": 0.114,
+    "rebuild_s_runs": [
+     0.116,
+     0.114,
+     0.114
+    ]
+   }
+  },
+  {
+   "orgmodel": "generated (1210 models: 10 processes, 3 controls per model, 5 levels)",
+   "single pages": {
+    "first_build_s": 0.896,
+    "files_total": 2,
+    "size_total_bytes": 9825797,
+    "files_written": 2,
+    "written": [
+     "org-model-map.html",
+     "process-navigator.html"
+    ],
+    "bytes_written": 9825797,
+    "diff_lines": 6,
+    "diff_bytes": 19399026,
+    "refresh_commands": 2,
+    "output_chars": 423,
+    "rebuild_s_median": 0.991,
+    "rebuild_s_runs": [
+     0.991,
+     0.998,
+     0.985
+    ]
+   },
+   "per level": {
+    "first_build_s": 2.162,
+    "files_total": 3644,
+    "size_total_bytes": 34091196,
+    "files_written": 2,
+    "written": [
+     "01/01/01/01/01/level-data.js",
+     "build-state.json"
+    ],
+    "bytes_written": 12621,
+    "diff_lines": 42,
+    "diff_bytes": 3121,
+    "refresh_commands": 1,
+    "output_chars": 224,
+    "rebuild_s_median": 0.292,
+    "rebuild_s_runs": [
+     0.294,
+     0.292,
+     0.292
+    ]
+   }
+  }
+ ]
+}

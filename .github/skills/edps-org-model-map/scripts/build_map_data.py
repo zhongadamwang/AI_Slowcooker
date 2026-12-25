@@ -360,19 +360,23 @@ def build(orgmodel_dir, repo_root=None, now=None, root_name="Organisation", only
             n = counts[(model["id"], r["source_class"], r["target_class"])] = \
                 counts.get((model["id"], r["source_class"], r["target_class"]), 0) + 1
             rid = f"{model['id']}:{r['source_class']}->{r['target_class']}:{n}"
-            pairs = []
+            pairs = []  # (id, source entity, target entity)
             for key in ([pkey] if pkey else processes):  # the organization's relationships hold in every process
                 srcs = by_class.get((key, r["source_class"])) or [None]
                 tgts = by_class.get((key, r["target_class"])) or [None]
-                pairs += [(a, b) for a in srcs for b in tgts if a or b]
+                found = [(a, b) for a in srcs for b in tgts if a or b]
+                if pkey:
+                    pairs += [(rid if len(found) == 1 else f"{rid}@{i}", a, b) for i, (a, b) in enumerate(found, 1)]
+                else:  # named by process, so an id does not depend on which other processes were read
+                    pairs += [(f"{rid}@{key}" if len(found) == 1 else f"{rid}@{key}.{i}", a, b) for i, (a, b) in enumerate(found, 1)]
             if not pairs:
                 continue
             if len(pairs) > 1 and pkey:
                 warnings.append(f"{rid}: several entities share a class, so it is repeated {len(pairs)} times")
-            for i, (a, b) in enumerate(pairs, 1):
+            for pid, a, b in pairs:
                 both = a is not None and b is not None
                 relationships.append({
-                    "id": rid if len(pairs) == 1 else f"{rid}@{i}", "model": model["id"], **r,
+                    "id": pid, "model": model["id"], **r,
                     "source_entity": a and a["id"], "target_entity": b and b["id"],
                     "cross_boundary": both and a["boundary"] != b["boundary"],
                     "cross_model": both and a["model"] != b["model"]})

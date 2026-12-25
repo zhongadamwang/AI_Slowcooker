@@ -337,7 +337,7 @@
     "cross_model": false
    },
    {
-    "id": "organisation:AIAgentSkill->SkillCategory:1",
+    "id": "organisation:AIAgentSkill->SkillCategory:1@edps-skill-development-process",
     "model": "organisation",
     "kind": "association",
     "label": "belongs to",

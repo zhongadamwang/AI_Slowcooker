@@ -57,25 +57,48 @@ def _bare(entity):
     return dict(entity, properties=[], operations=[])
 
 
+_INDEX = {}  # the last document indexed, by id: (document, index)
+
+
+def _index(doc):
+    """Lookups over a whole map document, made once per document, so that cutting every level from it costs each
+    level its own size rather than the whole document's."""
+    cached = _INDEX.get(id(doc))
+    if cached and cached[0] is doc:
+        return cached[1]
+    folders = model_folders(doc)
+    ix = {"folders": folders, "by_folder": {f: mid for mid, f in folders.items()},
+          "M": {m["id"]: m for m in doc["models"]}, "E": {e["id"]: e for e in doc["entities"]},
+          "homes": {(h["process"], h["class"]): h["model"] for h in doc.get("class_homes", [])},
+          "boxes": {}, "placeholders": {}, "rels": {}, "warnings": {}}
+    for b in doc["boundaries"]:
+        ix["boxes"].setdefault(b["model"], []).append(b)
+    for p in doc.get("placeholders", []):
+        ix["placeholders"].setdefault(p["model"], []).append(p)
+    for r in doc["relationships"]:  # by the entities at its ends
+        for end in {r.get("source_entity"), r.get("target_entity")} - {None}:
+            ix["rels"].setdefault(end, []).append(r)
+    _INDEX.clear()
+    _INDEX[id(doc)] = (doc, ix)
+    return ix
+
+
 def level_data(doc, folder, orgmodel_dir):
     """The level data for `folder` ("" for the organization level), from a whole map document (build_map_data.build)."""
     org = Path(orgmodel_dir)
-    folders = model_folders(doc)
-    by_folder = {f: mid for mid, f in folders.items()}
+    ix = _index(doc)
+    folders, by_folder, M, E, homes = ix["folders"], ix["by_folder"], ix["M"], ix["E"], ix["homes"]
     if folder not in by_folder:
         raise KeyError(f"no model in folder {folder!r}")
     mid = by_folder[folder]
-    M = {m["id"]: m for m in doc["models"]}
-    E = {e["id"]: e for e in doc["entities"]}
     me = M[mid]
-    homes = {(h["process"], h["class"]): h["model"] for h in doc.get("class_homes", [])}
     if me["parent"] is None:
         return _organization_level(doc, me, org)
 
     pkey = me["process"]
     diagram = org / folder / "collaboration.md"
     participants = parse_collaboration(diagram)[0] if diagram.is_file() else []
-    boxes = {b["label"]: dict(b, entities=[]) for b in doc["boundaries"] if b["model"] == mid}
+    boxes = {b["label"]: dict(b, entities=[]) for b in ix["boxes"].get(mid, [])}
     own = [eid for eid in me["entities"]]
     entities, order, elsewhere = {}, [], set()
 
@@ -111,7 +134,8 @@ def level_data(doc, folder, orgmodel_dir):
 
     drawn = set(entities)
     rels = []
-    for r in doc["relationships"]:
+    touching = {id(r): r for eid in drawn for r in ix["rels"].get(eid, [])}  # each relationship once
+    for r in sorted(touching.values(), key=lambda r: r["id"]):
         ends = {r.get("source_entity"), r.get("target_entity")} - {None}
         if not ends & drawn:
             continue
@@ -144,7 +168,7 @@ def level_data(doc, folder, orgmodel_dir):
                 or (me["diagram"] and me["diagram"].rsplit("/", 1)[0] + "/" in w)]
     box_list = sorted(boxes.values(), key=lambda x: me["boundaries"].index(x["id"]))  # the diagram's order
     return _finish(folder, model, box_list, [entities[i] for i in order], far, rels,
-                   [p for p in doc.get("placeholders", []) if p["model"] == mid], classes, warnings, class_homes)
+                   ix["placeholders"].get(mid, []), classes, warnings, class_homes)
 
 
 def _organization_level(doc, me, org):

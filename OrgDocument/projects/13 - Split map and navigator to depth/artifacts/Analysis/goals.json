@@ -88,7 +88,8 @@
         "R-024"
       ],
       "target_value": "Only that model's map and navigator (2 files), unless its name or sub-models changed",
-      "timeframe": "Measured in T13 on this orgModel and on a generated large one"
+      "timeframe": "Measured in T13 on this orgModel and on a generated large one",
+      "measured_value": "Only that level's level-data.js and build-state.json; its page files are unchanged (T13)"
     },
     {
       "kpi": "Build time after a change to one model, large organization",
@@ -97,7 +98,8 @@
         "R-026"
       ],
       "target_value": "Rises with the pages affected, not with the number of models; baseline is today's full build, recorded in T13",
-      "timeframe": "Measured in T13"
+      "timeframe": "Measured in T13",
+      "measured_value": "0.07, 0.11, 0.29 s for 14, 400, 1,210 models against 0.10, 0.32, 0.99 s for the single pages: 3.4x faster at 1,210 models; still grows (input hashing, the changed process rebuilt in memory) (T13)"
     },
     {
       "kpi": "Size of the version-control change after a small model change",
@@ -105,7 +107,8 @@
         "R-026"
       ],
       "target_value": "Smaller than today's rewrite of both root pages (148 KB + 238 KB); recorded in T13",
-      "timeframe": "Measured in T13"
+      "timeframe": "Measured in T13",
+      "measured_value": "About 3 KB of diff at every size, against 0.5, 6.1 and 19.4 MB (T13)"
     },
     {
       "kpi": "Assisted refresh time",
@@ -113,7 +116,8 @@
         "R-026"
       ],
       "target_value": "The update workflow runs one build command and reports the pages it rewrote; compared with today's refresh in T13",
-      "timeframe": "Measured in T13"
+      "timeframe": "Measured in T13",
+      "measured_value": "One command instead of two; about half the output to read (T13)"
     }
   ],
   "constraints": [

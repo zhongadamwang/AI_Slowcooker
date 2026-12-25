@@ -206,7 +206,7 @@
     "cross_model": false
    },
    {
-    "id": "organisation:DomainConcepts->OrgModel:1@2",
+    "id": "organisation:DomainConcepts->OrgModel:1@org-model-maintenance-and-viewing",
     "model": "organisation",
     "kind": "association",
     "label": "aligned with",
@@ -220,7 +220,7 @@
     "cross_model": false
    },
    {
-    "id": "organisation:HierarchyMetadata->OrgModel:1@2",
+    "id": "organisation:HierarchyMetadata->OrgModel:1@org-model-maintenance-and-viewing",
     "model": "organisation",
     "kind": "association",
     "label": "describes",
@@ -234,7 +234,7 @@
     "cross_model": false
    },
    {
-    "id": "organisation:OrgModel->DomainConcepts:1@2",
+    "id": "organisation:OrgModel->DomainConcepts:1@org-model-maintenance-and-viewing",
     "model": "organisation",
     "kind": "association",
     "label": "models",
@@ -248,7 +248,7 @@
     "cross_model": false
    },
    {
-    "id": "organisation:OrgModelMapPage->HierarchyMetadata:1@2",
+    "id": "organisation:OrgModelMapPage->HierarchyMetadata:1@org-model-maintenance-and-viewing",
     "model": "organisation",
     "kind": "association",
     "label": "built from",

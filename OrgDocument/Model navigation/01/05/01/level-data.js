@@ -328,7 +328,7 @@
     "cross_model": false
    },
    {
-    "id": "organisation:HierarchyMetadata->OrgModel:1@1",
+    "id": "organisation:HierarchyMetadata->OrgModel:1@edps-skill-development-process",
     "model": "organisation",
     "kind": "association",
     "label": "describes",
@@ -342,7 +342,7 @@
     "cross_model": true
    },
    {
-    "id": "organisation:OrgModelMapPage->HierarchyMetadata:1@1",
+    "id": "organisation:OrgModelMapPage->HierarchyMetadata:1@edps-skill-development-process",
     "model": "organisation",
     "kind": "association",
     "label": "built from",

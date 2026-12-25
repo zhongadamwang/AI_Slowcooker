@@ -321,7 +321,7 @@
     "cross_model": false
    },
    {
-    "id": "organisation:ProjectRecord->TaskBreakdown:1",
+    "id": "organisation:ProjectRecord->TaskBreakdown:1@edps-skill-development-process",
     "model": "organisation",
     "kind": "composition",
     "label": "holds",

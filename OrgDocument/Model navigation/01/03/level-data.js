@@ -234,7 +234,7 @@
     "cross_model": false
    },
    {
-    "id": "organisation:DomainConcepts->OrgModel:1@1",
+    "id": "organisation:DomainConcepts->OrgModel:1@edps-skill-development-process",
     "model": "organisation",
     "kind": "association",
     "label": "aligned with",
@@ -248,7 +248,7 @@
     "cross_model": false
    },
    {
-    "id": "organisation:DomainConcepts->RequirementsSet:1",
+    "id": "organisation:DomainConcepts->RequirementsSet:1@edps-skill-development-process",
     "model": "organisation",
     "kind": "association",
     "label": "extracted from",
@@ -262,7 +262,7 @@
     "cross_model": false
    },
    {
-    "id": "organisation:OrgModel->DomainConcepts:1@1",
+    "id": "organisation:OrgModel->DomainConcepts:1@edps-skill-development-process",
     "model": "organisation",
     "kind": "association",
     "label": "models",

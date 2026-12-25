@@ -678,7 +678,7 @@
     "cross_model": false
    },
    {
-    "id": "organisation:AIAgentSkill->SkillCategory:1",
+    "id": "organisation:AIAgentSkill->SkillCategory:1@edps-skill-development-process",
     "model": "organisation",
     "kind": "association",
     "label": "belongs to",
@@ -692,7 +692,7 @@
     "cross_model": false
    },
    {
-    "id": "organisation:DomainConcepts->OrgModel:1@1",
+    "id": "organisation:DomainConcepts->OrgModel:1@edps-skill-development-process",
     "model": "organisation",
     "kind": "association",
     "label": "aligned with",
@@ -706,7 +706,7 @@
     "cross_model": false
    },
    {
-    "id": "organisation:DomainConcepts->RequirementsSet:1",
+    "id": "organisation:DomainConcepts->RequirementsSet:1@edps-skill-development-process",
     "model": "organisation",
     "kind": "association",
     "label": "extracted from",
@@ -720,7 +720,7 @@
     "cross_model": false
    },
    {
-    "id": "organisation:HierarchyMetadata->OrgModel:1@1",
+    "id": "organisation:HierarchyMetadata->OrgModel:1@edps-skill-development-process",
     "model": "organisation",
     "kind": "association",
     "label": "describes",
@@ -734,7 +734,7 @@
     "cross_model": true
    },
    {
-    "id": "organisation:OrgModel->DomainConcepts:1@1",
+    "id": "organisation:OrgModel->DomainConcepts:1@edps-skill-development-process",
     "model": "organisation",
     "kind": "association",
     "label": "models",
@@ -748,7 +748,7 @@
     "cross_model": false
    },
    {
-    "id": "organisation:ProjectRecord->AIAgentSkill:1",
+    "id": "organisation:ProjectRecord->AIAgentSkill:1@edps-skill-development-process",
     "model": "organisation",
     "kind": "association",
     "label": "builds or changes",
@@ -762,7 +762,7 @@
     "cross_model": false
    },
    {
-    "id": "organisation:ProjectRecord->DomainConcepts:1",
+    "id": "organisation:ProjectRecord->DomainConcepts:1@edps-skill-development-process",
     "model": "organisation",
     "kind": "composition",
     "label": "holds",
@@ -776,7 +776,7 @@
     "cross_model": false
    },
    {
-    "id": "organisation:ProjectRecord->RequirementsSet:1",
+    "id": "organisation:ProjectRecord->RequirementsSet:1@edps-skill-development-process",
     "model": "organisation",
     "kind": "composition",
     "label": "holds",
@@ -790,7 +790,7 @@
     "cross_model": false
    },
    {
-    "id": "organisation:ProjectRecord->TaskBreakdown:1",
+    "id": "organisation:ProjectRecord->TaskBreakdown:1@edps-skill-development-process",
     "model": "organisation",
     "kind": "composition",
     "label": "holds",
@@ -804,7 +804,7 @@
     "cross_model": false
    },
    {
-    "id": "organisation:TaskBreakdown->RequirementsSet:1",
+    "id": "organisation:TaskBreakdown->RequirementsSet:1@edps-skill-development-process",
     "model": "organisation",
     "kind": "association",
     "label": "traces to",

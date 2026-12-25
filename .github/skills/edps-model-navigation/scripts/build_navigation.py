@@ -81,9 +81,11 @@ def input_hashes(org, index):
     """{process folder: hash of its input files}, and ORG: the organization's inputs and the builder's code."""
     out = {}
     for proc in index.get("processes", []):
-        folder = org / proc["folder"]
-        files = sorted(p for p in folder.rglob("*") if p.is_file() and p.suffix in (".md", ".json"))
-        out[proc["folder"]] = _hash((p.relative_to(org).as_posix(), p.read_bytes()) for p in files)
+        files = []  # (path relative to the orgModel, absolute path); os.walk, as paths objects cost more than the reading
+        for top, _, names in os.walk(org / proc["folder"]):
+            rel = os.path.relpath(top, org).replace(os.sep, "/")
+            files += [(f"{rel}/{n}", os.path.join(top, n)) for n in names if n.endswith((".md", ".json"))]
+        out[proc["folder"]] = _hash((rel, Path(path).read_bytes()) for rel, path in sorted(files))
     shape = [{"folder": p["folder"], "name": p.get("name"), "models": p.get("models", [])} for p in index.get("processes", [])]
     org_parts = [("index", json.dumps(shape, sort_keys=True))]
     for name in ("domain-model.md", "navigator-settings.json"):
@@ -170,10 +172,8 @@ def build(orgmodel_dir, nav_dir=None, repo_root=None, force=(), log=print):
             written, removed = sf.write_shared(nav, sf.shared_files(org, map_doc), org)
             report["written"] += written
             report["removed"] += removed
-            report["removed"] += remove_stale(nav, set(folders.values()), set(shells) | {LEVEL_FILE})
-        else:
-            report["removed"] += remove_stale(nav, set(folders.values()) | _built_elsewhere(nav, to_read, folders),
-                                              set(shells) | {LEVEL_FILE}, within=to_read)
+        # levels that no longer exist: anywhere after a whole build, else only under the processes read
+        report["removed"] += remove_stale(nav, set(folders.values()), set(shells) | {LEVEL_FILE}, None if whole else to_read)
 
     state = {"format": STATE_FORMAT, "format_version": STATE_VERSION, "inputs": dict(sorted(hashes.items()))}
     if sf.write_if_changed(nav / STATE_FILE, json.dumps(state, indent=1) + "\n"):
@@ -185,35 +185,25 @@ def build(orgmodel_dir, nav_dir=None, repo_root=None, force=(), log=print):
     return report
 
 
-def _built_elsewhere(nav, to_read, folders):
-    """Level folders of processes that were not read this time; they are kept as they are."""
-    keep = set()
-    for path in nav.rglob(LEVEL_FILE):
-        rel = path.parent.relative_to(nav).as_posix()
-        rel = "" if rel == "." else rel
-        if rel and rel.split("/")[0] not in to_read:
-            keep.add(rel)
-    return keep
-
-
 def remove_stale(nav, levels, names, within=None):
-    """Remove the level files of folders that are no longer levels (only the files the build writes), then empty
-    folders. With `within`, only folders under those processes are considered."""
+    """Remove the level files (only the files the build writes) of folders that are no longer levels, then the
+    folders left empty. With `within`, only the folders of those processes are looked at."""
     removed = []
-    for path in sorted(nav.rglob("*"), key=lambda p: -len(p.parts)):
-        if not path.is_file() or path.name not in names or sf.SHARED_DIR in path.relative_to(nav).parts:
-            continue
-        rel = path.parent.relative_to(nav).as_posix()
-        rel = "" if rel == "." else rel
-        if within is not None and (not rel or rel.split("/")[0] not in within):
-            continue
-        if rel not in levels:
-            path.unlink()
-            removed.append(path.relative_to(nav).as_posix())
-    for path in sorted(nav.rglob("*"), key=lambda p: -len(p.parts)):
-        if path.is_dir() and path.name != sf.SHARED_DIR and not any(path.iterdir()):
-            path.rmdir()
-    return removed
+    roots = [nav] if within is None else [nav / p for p in sorted(within) if (nav / p).is_dir()]
+    for root in roots:
+        for top, dirs, files in os.walk(root, topdown=False):
+            rel = os.path.relpath(top, nav).replace(os.sep, "/")
+            rel = "" if rel == "." else rel
+            if rel.split("/")[0] == sf.SHARED_DIR:
+                continue
+            if rel not in levels:
+                for n in sorted(files):
+                    if n in names:
+                        os.remove(os.path.join(top, n))
+                        removed.append(f"{rel}/{n}" if rel else n)
+            if rel and not os.listdir(top):
+                os.rmdir(top)
+    return sorted(removed)
 
 
 def main(argv=None):

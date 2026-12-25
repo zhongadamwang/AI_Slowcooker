@@ -74,6 +74,23 @@ class BuildTest(unittest.TestCase):
         self.assertEqual(report["read"], ["01"])  # the other process is not read
         self.assertEqual(report["skipped"], ["02"])
 
+    def test_incremental_build_ends_as_a_full_build_would(self):
+        self.run_build()
+        # master data with entities in both processes: Invoice (01) is recorded in a Ledger (02)
+        (self.org / "domain-model.md").write_text("# Organization\n\n```mermaid\nclassDiagram\n    class Invoice\n    class Ledger\n"
+                                                  "    Invoice --> Ledger : recorded in\n```\n\n## Entities\n\n| Class | Owner |\n|---|---|\n"
+                                                  "| Invoice | Organization |\n| Ledger | Organization |\n", encoding="utf-8")
+        self.run_build()
+        self.edit("01/01/01/collaboration.md", "OrderApi->>Calc: Calculate", "OrderApi->>Calc: Calculate the price")
+        self.run_build()  # reads process 01 only
+        fresh = Path(self.tmp.name) / "OrgDocument" / "fresh"  # same depth, so the pages' path to the repository is the same
+        with contextlib.redirect_stderr(io.StringIO()):
+            bn.build(self.org, fresh, log=lambda line: None)
+        files = lambda d: {p.relative_to(d).as_posix(): p.read_text(encoding="utf-8") for p in d.rglob("*") if p.is_file()}  # noqa: E731
+        mine, full = files(self.nav), files(fresh)
+        self.assertEqual(sorted(mine), sorted(full))
+        self.assertEqual([f for f in mine if mine[f] != full[f]], [])
+
     def test_change_at_a_class_home_rewrites_only_the_home(self):
         self.run_build()
         self.edit("01/domain-model.md", "-notes: String", "-notes: String\n        +currency: String")

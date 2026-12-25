@@ -216,7 +216,7 @@
     "cross_model": false
    },
    {
-    "id": "organisation:TaskBreakdown->RequirementsSet:1",
+    "id": "organisation:TaskBreakdown->RequirementsSet:1@edps-skill-development-process",
     "model": "organisation",
     "kind": "association",
     "label": "traces to",
