@@ -19,6 +19,7 @@ network: every script, style and drawing is inside the file.
 import argparse
 import contextlib
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -58,15 +59,18 @@ def script(path):
     return Path(path).read_text(encoding="utf-8").replace("</", "<\\/")
 
 
-def render_page(doc, figure_set):
-    """Return the page HTML with the scene data `doc` and the figure set file embedded."""
+def render_page(doc, figure_set, repo_base=""):
+    """Return the page HTML with the scene data `doc` and the figure set file embedded. `repo_base` is the
+    repository root as a URL relative to the page, so links to model files work when the page is opened."""
     template = (ASSETS / "navigator-page.html").read_text(encoding="utf-8")
     data = json.dumps(doc, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
-    parts = {"__SCENE_DATA__": data,
+    config = json.dumps({"repo_base": repo_base}).replace("</", "<\\/")
+    parts = {"__SCENE_DATA__": data, "__PAGE_CONFIG__": config,
              "/*__FIGURE_CORE__*/": script(check_figures.CORE),
              "/*__FIGURE_SET__*/": script(figure_set),
              "/*__NAVIGATOR_STAGE__*/": script(ASSETS / "navigator-stage.js"),
              "/*__NAVIGATOR_PLAY__*/": script(ASSETS / "navigator-play.js"),
+             "/*__NAVIGATOR_DOCS__*/": script(ASSETS / "navigator-docs.js"),
              "/*__NAVIGATOR_PAGE__*/": script(ASSETS / "navigator-page.js")}
     for marker, text in parts.items():
         if template.count(marker) != 1:
@@ -122,7 +126,9 @@ def main(argv=None):
         return 1
     out = Path(args.out) if args.out else Path(args.orgmodel) / PAGE_FILE
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(render_page(doc, figure_set), encoding="utf-8")
+    repo_root = Path(args.repo_root) if args.repo_root else Path(args.orgmodel).resolve().parents[1]
+    repo_base = Path(os.path.relpath(repo_root.resolve(), out.parent.resolve())).as_posix()
+    out.write_text(render_page(doc, figure_set, "" if repo_base == "." else repo_base), encoding="utf-8")
     print(f"WROTE {out} (figures: {figure_set})", file=sys.stderr)
     return 0
 

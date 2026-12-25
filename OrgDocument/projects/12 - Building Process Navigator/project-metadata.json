@@ -7,7 +7,7 @@
   "created": "2026-12-16",
   "last_updated": "2026-12-24",
   "status": "Initialized",
-  "version": "1.18.0",
+  "version": "1.19.0",
   "evolution_history": [
     {
       "version": "1.0.0",
@@ -123,6 +123,12 @@
       "version": "1.18.0",
       "date": "2026-12-24",
       "change": "T20 complete: play, pause, speed and item travel with reduced-motion support (edps-process-navigator 0.11.0)",
+      "changed_by": "edps-project-document-management"
+    },
+    {
+      "version": "1.19.0",
+      "date": "2026-12-24",
+      "change": "T22 complete: Flow, Domain model and Sub-processes tabs from the model files (edps-process-navigator 0.12.0, scene data format 1.3)",
       "changed_by": "edps-project-document-management"
     }
   ],

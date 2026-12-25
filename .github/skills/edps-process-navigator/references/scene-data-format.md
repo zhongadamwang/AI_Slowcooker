@@ -1,7 +1,7 @@
-# Process Navigator — Scene Data Format 1.2
+# Process Navigator — Scene Data Format 1.3
 
 **Status**: Normative for `build_scene_data.py` and `scene_format.py`
-**Versions**: 1.0 scenes, steps and blocks; 1.1 adds each participant's figure and class and each step's items; 1.2 adds the verb lists and the organization's settings
+**Versions**: 1.0 scenes, steps and blocks; 1.1 adds each participant's figure and class and each step's items; 1.2 adds the verb lists and the organization's settings; 1.3 adds each scene's flow and domain model documents
 **Last Updated**: 2026-12-24
 
 The navigator page reads one JSON document, the **scene data**. The builder ([`scripts/build_scene_data.py`](../scripts/build_scene_data.py)) writes it from the orgModel, [`scripts/scene_format.py`](../scripts/scene_format.py) checks it, and the page never reads orgModel files itself.
@@ -24,9 +24,9 @@ The navigator page reads one JSON document, the **scene data**. The builder ([`s
 | Field | Type | Meaning |
 |---|---|---|
 | `format` | string | Always `"process-navigator-scenes"` |
-| `format_version` | string | `"1.2"` |
+| `format_version` | string | `"1.3"` |
 | `generated_at` | string | UTC time of the build, `YYYY-MM-DDTHH:MM:SSZ`; the only field that changes when the orgModel has not |
-| `sources` | array | `{kind, path}` for each file read: `index`, `collaboration`, `domain-model` or `settings`; paths relative to the repository root |
+| `sources` | array | `{kind, path}` for each file read: `index`, `collaboration`, `process`, `domain-model` or `settings`; paths relative to the repository root |
 | `processes` | array | `{id, name, scene}` in index order; `scene` is the id of the process's top scene |
 | `scenes` | array | Every scene, process by process, each process's top scene first and its sub-models in index order |
 | `organization` | object | `{domain_model, classes}`: the path of the organization's `domain-model.md` (or `null`) and the names of its master data classes (Owner `Organization`), the items every process shares |
@@ -47,6 +47,7 @@ The navigator page reads one JSON document, the **scene data**. The builder ([`s
 | `boxes` | array | `{label, participants}` in declaration order |
 | `steps` | array | The messages, see below |
 | `blocks` | array | The blocks, see below, in the order they open |
+| `documents` | object | `{flow, domain_model}`: the model's `process.md` and `domain-model.md` as `{path, text}` (the Markdown as written), or `null` when the model has none. The page shows them in its Flow and Domain model tabs |
 
 A scene whose `collaboration.md` has no sequence diagram has empty `participants`, `boxes`, `steps` and `blocks`, and a warning.
 
@@ -129,7 +130,7 @@ Playing a block is the page's concern (see the scene design): an `alt` pauses on
 ```json
 {
   "format": "process-navigator-scenes",
-  "format_version": "1.2",
+  "format_version": "1.3",
   "generated_at": "2026-12-24T12:00:00Z",
   "sources": [{"kind": "index", "path": "OrgDocument/orgModel/hierarchy-index.json"}],
   "processes": [{"id": "01", "name": "Order Handling", "scene": "01"}],
@@ -148,7 +149,9 @@ Playing a block is the page's concern (see the scene design): an `alt` pauses on
        {"n": 2, "from": "Intake", "to": "Clerk", "text": "Order taken", "arrow": "-->>", "kind": "reply", "block": null, "branch": null,
         "items": [{"entity": "OrderBook", "class": "OrderBook", "role": "carry", "written_at": 1}]}],
      "blocks": [{"id": "b1", "kind": "opt", "parent": null, "parent_branch": null,
-                 "branches": [{"label": "Order is complete", "first": 1, "last": 1}]}]}
+                 "branches": [{"label": "Order is complete", "first": 1, "last": 1}]}],
+     "documents": {"flow": {"path": "OrgDocument/orgModel/01/process.md", "text": "# 01 - Order Handling — Process Flow\n"},
+                   "domain_model": null}}
   ],
   "organization": {"domain_model": null, "classes": []},
   "verbs": {"input": ["read"], "deliverable": ["write"]},

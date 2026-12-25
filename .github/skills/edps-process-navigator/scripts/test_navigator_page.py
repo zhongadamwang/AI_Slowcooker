@@ -69,6 +69,8 @@ class PageTest(OrgModel, unittest.TestCase):
         code, err = run(["--orgmodel", str(self.orgmodel)])
         self.assertEqual(code, 0, err)
         self.assertTrue((self.orgmodel / page.PAGE_FILE).exists())
+        # the page finds model files from its own folder: the repository root is two folders up
+        self.assertIn('id="navigator-config">{"repo_base": "../.."}', (self.orgmodel / page.PAGE_FILE).read_text(encoding="utf-8"))
 
     def test_invalid_data_is_refused(self):
         bad = self.tmp / "bad.json"

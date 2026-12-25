@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check Process Navigator scene data against references/scene-data-format.md (format 1.2).
+"""Check Process Navigator scene data against references/scene-data-format.md (format 1.3).
 
 Usage:
   python3 scene_format.py FILE [FILE ...]
@@ -8,7 +8,7 @@ import json
 import sys
 
 FORMAT = "process-navigator-scenes"
-VERSION = "1.2"
+VERSION = "1.3"
 TOP = ["format", "format_version", "generated_at", "sources", "processes", "scenes", "organization", "verbs", "warnings"]
 TYPES = {"actor", "boundary", "control", "entity"}
 ARROWS = {"->>": "request", "->": "request", "-x": "request", "-->>": "reply", "-->": "reply", "--x": "reply",
@@ -16,7 +16,7 @@ ARROWS = {"->>": "request", "->": "request", "-x": "request", "-->>": "reply", "
 BLOCK_KINDS = {"alt", "opt", "loop", "par", "critical", "break"}
 FIGURES = {"person", "team", "boundary", "control", "entity"}
 ITEM_ROLES = {"in", "out", "carry"}
-SOURCE_KINDS = {"index", "collaboration", "domain-model", "settings"}
+SOURCE_KINDS = {"index", "collaboration", "process", "domain-model", "settings"}
 
 
 def _is(value, kind):
@@ -53,7 +53,7 @@ def _shape(obj, fields, where, errors):
 
 
 SCENE = {"id": "str", "name": "str", "process": "str", "level": "int", "path": "str", "parent": "odict",
-         "participants": "list", "boxes": "list", "steps": "list", "blocks": "list"}
+         "participants": "list", "boxes": "list", "steps": "list", "blocks": "list", "documents": "odict"}
 PARTICIPANT = {"id": "str", "label": "str", "type": "str", "figure": "str", "class": "ostr", "box": "ostr", "sub_scene": "ostr"}
 STEP = {"n": "int", "from": "str", "to": "str", "text": "text", "arrow": "str", "kind": "str", "block": "ostr",
         "branch": "oint", "items": "list"}
@@ -119,6 +119,14 @@ def validate(doc):
         where = f"scene {sid}"
         if sc["process"] not in process_ids:
             errors.append(f"{where}: process '{sc['process']}' is not listed in processes")
+        docs = sc["documents"]
+        if not isinstance(docs, dict) or set(docs) != {"flow", "domain_model"}:
+            errors.append(f"{where}: documents must have 'flow' and 'domain_model'")
+        else:
+            for kind, d in docs.items():
+                if d is not None and not (isinstance(d, dict) and set(d) == {"path", "text"}
+                                          and _is(d["path"], "str") and isinstance(d["text"], str)):
+                    errors.append(f"{where}: documents.{kind} must be null or {{path, text}}")
         pids, subs = set(), {}
         for j, p in enumerate(sc["participants"]):
             if not _shape(p, PARTICIPANT, f"{where} participants[{j}]", errors):

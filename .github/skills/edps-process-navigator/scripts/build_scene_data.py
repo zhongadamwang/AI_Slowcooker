@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build Process Navigator scene data (format 1.2) from the orgModel.
+"""Build Process Navigator scene data (format 1.3) from the orgModel.
 
 Reads OrgDocument/orgModel/hierarchy-index.json for every process and the models below it, each model's
 collaboration.md (participants with edps-hierarchy-management's parser; messages, in written order, with their
@@ -9,7 +9,8 @@ references/scene-data-format.md. Each participant gets its figure (an actor is a
 when the model above decomposes it into this one) and each step the items it moves: a message to an entity whose
 caption starts with an input verb (Read, Run, Check, ...) is an input from it, one with a deliverable verb (Write,
 Update, Create, Record, ...) a deliverable into it, and a reply carries what was written since its request. The
-verb lists are the defaults below, extended or replaced by the organization's navigator-settings.json.
+verb lists are the defaults below, extended or replaced by the organization's navigator-settings.json. Each scene
+also carries the text of its model's process.md (the flow) and domain-model.md, for the page to show.
 
 Usage:
   python3 build_scene_data.py [--orgmodel DIR] [--repo-root DIR] [--out FILE] [--check]
@@ -220,12 +221,24 @@ def _rel(path, root):
     return Path(os.path.relpath(path, root)).as_posix()
 
 
+DOCUMENTS = {"flow": "process.md", "domain_model": "domain-model.md"}
+
+
+def documents(folder, repo_root):
+    """{kind: {"path", "text"} or None} for the model's flow and domain model."""
+    out = {}
+    for kind, name in DOCUMENTS.items():
+        path = folder / name
+        out[kind] = {"path": _rel(path, repo_root), "text": path.read_text(encoding="utf-8")} if path.is_file() else None
+    return out
+
+
 def build_scene(sid, name, process, level, folder, repo_root, warnings):
     """One scene from a model folder, and its decomposition links {child folder: participant}."""
     path = folder / "collaboration.md"
     rel = _rel(path, repo_root)
     scene = {"id": sid, "name": name, "process": process, "level": level, "path": rel, "parent": None,
-             "participants": [], "boxes": [], "steps": [], "blocks": []}
+             "participants": [], "boxes": [], "steps": [], "blocks": [], "documents": documents(folder, repo_root)}
     if not path.exists():
         warnings.append(f"{rel}: listed in the index but missing; the scene is empty")
         return scene, {}
@@ -307,6 +320,9 @@ def build(orgmodel_dir, repo_root=None, now=None):
             classes[sid] = {participant: cls for (d, participant), cls in declared.items() if d == diagram}
             if (orgmodel_dir / sid / "collaboration.md").exists():
                 sources.append({"kind": "collaboration", "path": scene["path"]})
+            for kind, doc in scene["documents"].items():
+                if doc:
+                    sources.append({"kind": "process" if kind == "flow" else "domain-model", "path": doc["path"]})
 
     for sid, decompositions in links.items():
         scene = scenes[sid]

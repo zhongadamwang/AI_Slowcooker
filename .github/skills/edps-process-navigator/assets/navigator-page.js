@@ -35,11 +35,43 @@
     return path;
   }
 
-  function start(data, figures, doc) {
+  /* {model folder (repository-relative): scene id}, from each scene's collaboration.md path. */
+  function sceneByFolder(data) {
+    const out = {};
+    for (const s of data.scenes) out[s.path.replace(/\/collaboration\.md$/, "")] = s.id;
+    return out;
+  }
+
+  /* HTML for a tab other than the scene: the model's flow, its domain model, or its sub-processes. */
+  function docsMarkup(scene, tab, scenes, ctx, Docs) {
+    const links = [["scene", "Scene"], ["flow", "Flow"], ["domain", "Domain model"], ["subs", "Sub-processes"]]
+      .filter(([t]) => t !== tab).map(([t, w]) => `<a href="#" data-scene="${esc(scene.id)}" data-tab="${t}">${w}</a>`).join(" · ");
+    const see = `<span>See also: ${links}</span>`;
+    if (tab === "subs") {
+      const subs = scene.participants.filter(p => p.sub_scene && scenes[p.sub_scene]);
+      const up = scene.parent && scenes[scene.parent.scene]
+        ? `<p>Part of <a href="#" data-scene="${esc(scene.parent.scene)}" data-tab="scene">${esc(scenes[scene.parent.scene].name)}</a>, ` +
+          `where it is ${esc((scenes[scene.parent.scene].participants.find(p => p.id === scene.parent.participant) || {}).label || scene.parent.participant)}.</p>` : "";
+      const list = subs.length
+        ? `<ul class="subs">${subs.map(p => { const s = scenes[p.sub_scene];
+            return `<li><a href="#" data-scene="${esc(s.id)}" data-tab="scene">▶ ${esc(p.label)}</a><small>${esc(s.name)} · ` +
+              `${s.participants.length} participants · ${s.steps.length} steps</small></li>`; }).join("")}</ul>`
+        : `<p>No sub-processes: no participant of this model has a model of its own.</p>`;
+      return `<div class="meta">${see}</div><h2>Sub-processes of ${esc(scene.name)}</h2>${up}${list}`;
+    }
+    const d = scene.documents && scene.documents[tab === "flow" ? "flow" : "domain_model"];
+    if (!d) return `<div class="meta">${see}</div><p>This model has no ${tab === "flow" ? "process.md" : "domain-model.md"}.</p>`;
+    const href = (ctx.repoBase ? `${ctx.repoBase}/` : "") + d.path;
+    return `<div class="meta"><span>Source: <a href="${esc(href)}" target="_blank" rel="noopener">${esc(d.path)}</a></span>${see}</div>` +
+      Docs.render(d.text, d.path, ctx);
+  }
+
+  function start(data, figures, doc, config) {
     const $ = id => doc.getElementById(id);
     const scenes = sceneIndex(data);
+    const ctx = { repoBase: (config && config.repo_base) || "", sceneByFolder: sceneByFolder(data) };
     const shared = new Set((data.organization && data.organization.classes) || []);
-    const state = { scene: null, player: null, saved: {} };  // saved: where each scene above was left, by scene id
+    const state = { scene: null, tab: "scene", player: null, saved: {} };  // saved: where each scene above was left, by scene id
     $("figure-tokens").textContent = figures.tokenCss();
 
     const picker = $("process");
@@ -60,16 +92,40 @@
         : root.matchMedia && root.matchMedia("(prefers-color-scheme: dark)").matches;
       html.dataset.theme = dark ? "light" : "dark";
     };
+    doc.querySelectorAll("#tabs button").forEach(b => { b.onclick = () => showTab(b.dataset.tab); });
+    $("docs").addEventListener("click", e => {
+      const a = e.target.closest && e.target.closest("a[data-scene]");
+      if (!a) return;
+      e.preventDefault();
+      if (a.dataset.scene === state.scene) showTab(a.dataset.tab);
+      else { if (a.dataset.tab === "scene" && scenes[a.dataset.scene] && scenes[a.dataset.scene].parent &&
+                 scenes[a.dataset.scene].parent.scene === state.scene) enter(a.dataset.scene, "scene");
+             else show(a.dataset.scene, a.dataset.tab); }
+    });
+
+    /* Show one tab of the current scene: the playing scene, or one of its model's documents. */
+    function showTab(tab) {
+      state.tab = tab;
+      doc.querySelectorAll("#tabs button").forEach(b => b.setAttribute("aria-selected", b.dataset.tab === tab ? "true" : "false"));
+      const onScene = tab === "scene";
+      $("scenepane").hidden = !onScene;
+      $("docs").hidden = onScene;
+      if (!onScene) {
+        if (state.player) state.player.pause();
+        $("docs").innerHTML = docsMarkup(scenes[state.scene], tab, scenes, ctx, root.NavigatorDocs);
+      }
+    }
+
     $("footer").textContent = `${data.processes.length} processes · ${data.scenes.length} scenes · figures: ${figures.name}` +
       ` · built ${data.generated_at}`;
 
     /* Step into a sub-scene, remembering the step and choices of the scene being left. */
-    function enter(child) {
+    function enter(child, tab) {
       if (state.player) state.saved[state.scene] = { i: state.player.state.i, choices: Object.assign({}, state.player.state.choices) };
-      show(child);
+      show(child, tab);
     }
 
-    function show(id) {
+    function show(id, tab) {
       const scene = scenes[id];
       if (!scene) return;
       state.scene = id;
@@ -102,6 +158,7 @@
         state.player.restore(state.saved[id]);
         delete state.saved[id];
       }
+      showTab(tab || "scene");
     }
 
     show(data.processes.length ? data.processes[0].scene : null);
@@ -381,7 +438,7 @@
     return { layout, player: play(scene, layout, figures, doc, shared) };
   }
 
-  const api = { sceneIndex, reachable, pathTo, start, stageMarkup, frameMarkup, play, renderScene };
+  const api = { sceneIndex, reachable, pathTo, sceneByFolder, docsMarkup, start, stageMarkup, frameMarkup, play, renderScene };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.NavigatorPage = api;
 })(typeof window !== "undefined" ? window : globalThis);

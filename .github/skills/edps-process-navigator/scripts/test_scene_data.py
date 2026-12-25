@@ -154,6 +154,14 @@ class BuildTest(OrgModel, unittest.TestCase):
         org = self.build()["organization"]
         self.assertEqual(org, {"domain_model": "OrgDocument/orgModel/domain-model.md", "classes": ["Customer"]})
 
+    def test_scene_carries_its_models_documents(self):
+        self.write("01/process.md", "# Flow\n")
+        doc = self.build()
+        self.assertEqual(self.scene(doc, "01")["documents"],
+                         {"flow": {"path": "OrgDocument/orgModel/01/process.md", "text": "# Flow\n"}, "domain_model": None})
+        self.assertIn({"kind": "process", "path": "OrgDocument/orgModel/01/process.md"}, doc["sources"])
+        self.assertEqual(scene_format.validate(doc), [])
+
     def test_rebuild_is_stable(self):
         a, b = self.build(), self.build()
         self.assertTrue(build_scene_data.same_content(a, b))
