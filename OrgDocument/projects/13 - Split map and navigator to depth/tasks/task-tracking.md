@@ -3,9 +3,9 @@
 **Project**: 13 - Split map and navigator to depth
 **Last Updated**: 2026-12-25
 **Total Tasks**: 15
-**Completed**: 8
+**Completed**: 9
 **In Progress**: 0
-**Not Started**: 7
+**Not Started**: 6
 **Blocked**: 0
 
 ## Task List
@@ -20,7 +20,7 @@
 | [T06](T06-per-level-map-page.md) | Map page for one level | 3 | P0 | Complete | T02, T04 |
 | [T07](T07-per-level-navigator-page.md) | Navigator page for one level | 3 | P0 | Complete | T03, T04 |
 | [T08](T08-organization-level-pages.md) | Organization-level pages at the root | 3 | P1 | Complete | T06, T07 |
-| [T09](T09-orgmodel-update-build.md) | edps-orgmodel-update runs the incremental build | 4 | P1 | Not Started | T05 |
+| [T09](T09-orgmodel-update-build.md) | edps-orgmodel-update runs the incremental build | 4 | P1 | Complete | T05 |
 | [T10](T10-model-folder-links.md) | Link each model folder to its pages | 4 | P1 | Not Started | T01 |
 | [T11](T11-move-the-pages.md) | Build this organization's pages and retire the root pages | 4 | P1 | Not Started | T05, T06, T07, T08 |
 | [T12](T12-tests-and-gates.md) | Tests and gates for the per-level pages | 5 | P0 | Not Started | T05, T06, T07, T08 |
@@ -41,6 +41,7 @@ Schedule set 2026-12-25 ([schedule](../artifacts/Analysis/project-schedule.md)),
 | 2026-12-25 | T06 | 3.33 | about 1.25 hours |
 | 2026-12-25 | T07 | 2.75 | about 1 hour |
 | 2026-12-25 | T08 | 1.67 | about 30 minutes |
+| 2026-12-25 | T09 | 0.54 | about 10 minutes |
 
 ## Blockers
 - None

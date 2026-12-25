@@ -4,7 +4,7 @@
 **Phase**: Phase 4 - Integration  
 **Priority**: P1-High  
 **Estimated Effort**: 0.54 person-days (PERT; calibrated 0.2–0.3 h)  
-**Status**: Not Started  
+**Status**: Complete  
 **Assigned**: Developer  
 **Created**: 2026-12-25  
 **Last Updated**: 2026-12-25
@@ -27,8 +27,15 @@ Covers R-002, R-025 (goals SC-004).
 
 ## Acceptance Criteria
 
-- [ ] The refresh step names one command and no root pages
-- [ ] The skill's checks pass
+- [x] The refresh step names one command and no root pages
+- [x] The skill's checks pass (run_suite.py 122 of 122)
+
+## Result
+
+- `edps-orgmodel-update` 1.5.0: its metadata refresh step runs `edps-model-navigation`'s `build_navigation.py --refresh` (which does the same refresh first), lists the files it wrote in `orgmodel-update-summary.md`, and names `--folder` for rebuilding a level by hand
+- The figure-set check stays, now noting that the next build copies the set to every page
+- One sentence keeps the single-page rebuild for an organization that still keeps those pages
+- No other skill instructs rebuilding the root pages; the map and navigator skills' own SKILL.md files are updated in T15
 
 ## Dependencies
 
