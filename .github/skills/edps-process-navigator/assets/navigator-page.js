@@ -2,8 +2,9 @@
  *
  * Starts the page from the scene data (references/scene-data-format.md) and a loaded figure set
  * (figure-core.js `load`): applies the set's colour tokens, fills the process picker, and shows the chosen
- * scene's path and stage, laid out by navigator-stage.js. `sceneIndex`, `pathTo` and `stageMarkup` are pure and
- * tested with Node; `start` and `renderScene` need a DOM.
+ * scene's path and stage, laid out by navigator-stage.js, and plays it frame by frame as navigator-play.js
+ * decides. `sceneIndex`, `pathTo`, `stageMarkup` and `frameMarkup` are pure and tested with Node; `start`,
+ * `renderScene` and `play` need a DOM.
  */
 (function (root) {
   "use strict";
@@ -100,6 +101,8 @@
     for (const l of L.lanes) {
       svg += `<line class="lifeline" x1="${l.x}" y1="64" x2="${l.x}" y2="${L.floor - 4}" stroke="var(--line)" stroke-width="2" stroke-dasharray="4 6"/>`;
     }
+    svg = `<defs>${["in", "out", "call"].map(k => `<marker id="ah-${k}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" ` +
+      `markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="var(--${k === "in" ? "input" : k === "out" ? "deliv" : "ink"})"/></marker>`).join("")}</defs>` + svg;
     svg += `<rect class="floor" x="0" y="${L.floor}" width="${L.width}" height="14" fill="var(--floor)"/><g id="spots"></g>`;
     const chars = Math.max(6, Math.floor(L.lane / (L.fontSize * 0.56)));
     for (const p of scene.participants) {
@@ -129,6 +132,136 @@
     return { svg, layout: L };
   }
 
+  /* SVG markup for what moves at a frame: the spotlights under the two participants, and the arrow with its item. */
+  function frameMarkup(v, layout, figures, scene) {
+    if (v.kind === "none" || v.kind === "choice") return { spots: "", msg: "" };
+    const lane = {};
+    for (const l of layout.lanes) lane[l.id] = l;
+    const byId = {};
+    for (const p of scene.participants) byId[p.id] = p;
+    const spots = [...new Set([v.from, v.to])].map(id =>
+      `<ellipse cx="${lane[id].x}" cy="${layout.floor + 2}" rx="${Math.min(46, lane[id].width / 2)}" ry="12" fill="var(--spot)"/>`).join("");
+    const colour = v.kind === "in" ? "var(--input)" : v.kind === "out" ? "var(--deliv)" : "var(--ink)";
+    const marker = v.kind === "in" || v.kind === "out" ? v.kind : "call";
+    const y = layout.floor - 140 * layout.scale;
+    const [a, b] = v.travel.map(id => lane[id].x);
+    let d, px, py;
+    if (a === b) {  // a message to itself: a small loop above the figure
+      d = `M${a - 14} ${y} C${a - 40} ${y - 70} ${a + 40} ${y - 70} ${a + 14} ${y}`;
+      px = a; py = y - 54;
+    } else {
+      const dir = b > a ? 1 : -1;
+      const x1 = a + dir * 14, x2 = b - dir * 14;
+      const h = Math.min(y - 92, Math.max(64, 34 + Math.abs(x2 - x1) * 0.22));  // high enough for the item to clear the arrowhead
+      d = `M${x1} ${y} Q${(x1 + x2) / 2} ${y - 2 * h} ${x2} ${y}`;
+      px = (x1 + x2) / 2; py = y - h;
+    }
+    let msg = `<path d="${d}" fill="none" stroke="${colour}" stroke-width="3.5"${v.reply ? ' stroke-dasharray="9 7"' : ""} marker-end="url(#ah-${marker})"/>`;
+    const shown = v.items.slice(0, 3);
+    if (shown.length) {
+      shown.forEach((it, k) => {
+        const dx = (k - (shown.length - 1) / 2) * 40;
+        const role = it.role === "carry" ? "carry" : it.role;
+        msg += `<g transform="translate(${px + dx} ${py - (shown.length > 1 ? 26 : 0)})">${figures.itemBadge(figures.iconFor(byId[it.entity].label), role)}</g>`;
+      });
+    } else {
+      msg += `<g transform="translate(${px} ${py})">${figures.messageToken(v.reply ? "reply" : "request")}</g>`;
+    }
+    return { spots, msg };
+  }
+
+  /* Play a drawn scene: Back, Next, Restart, the step dots, the arrow keys, and the cards of a choice frame. */
+  function play(scene, layout, figures, doc) {
+    const $ = id => doc.getElementById(id);
+    const Play = root.NavigatorPlay;
+    const st = { choices: {}, i: 0 };
+    const byId = {};
+    for (const p of scene.participants) byId[p.id] = p;
+
+    function draw() {
+      const v = Play.view(scene, st.choices, st.i);
+      const active = new Set(v.kind === "none" || v.kind === "choice" ? [] : [v.from, v.to]);
+      doc.querySelectorAll("#stage .fig").forEach(g => {
+        const id = g.getAttribute("data-id");
+        const lit = !active.size || active.has(id);
+        g.setAttribute("opacity", lit ? 1 : 0.42);
+        g.querySelectorAll(".name").forEach(t => t.setAttribute("font-weight", active.has(id) ? 800 : 700));
+        const badge = g.querySelector(".newdoc");
+        if (badge) badge.setAttribute("visibility", v.written.includes(id) ? "visible" : "hidden");
+      });
+      const m = frameMarkup(v, layout, figures, scene);
+      $("spots").innerHTML = m.spots;
+      $("msg").innerHTML = m.msg;
+      $("badges").innerHTML = v.loops.map(l => `<span class="badge">⟳ Repeats: ${esc(l)}</span>`).join("");
+      const item = $("item");
+      item.className = "item none";
+      item.textContent = "";
+      $("choices").innerHTML = "";
+      if (v.kind === "none") {
+        $("stepno").textContent = "";
+        $("say").textContent = scene.name;
+        $("who").textContent = scene.participants.length ? "No messages" : "This model has no flow yet";
+      } else if (v.kind === "choice") {
+        $("stepno").textContent = v.blockKind === "alt" ? "Choose a way" : "Optional";
+        $("say").textContent = v.question;
+        $("who").textContent = "Pick one, or press Next for the highlighted one";
+        v.options.forEach(o => {
+          const b = doc.createElement("button");
+          b.type = "button";
+          b.className = "choice" + (o.chosen ? " on" : "");
+          b.innerHTML = `<span class="mark"></span><span>${esc(o.label)}<small>${o.steps ? `${o.steps} step${o.steps > 1 ? "s" : ""}` : "goes straight on"}` +
+            `${o.chosen ? " · taken if you press Next" : ""}</small></span>`;
+          b.onclick = () => { st.choices[v.block] = o.branch; go(st.i + 1); };
+          $("choices").appendChild(b);
+        });
+      } else {
+        $("stepno").textContent = `Step ${v.stepNumber} of ${v.steps}`;
+        $("say").textContent = v.text || "(no caption)";
+        $("who").textContent = v.who;
+        if (v.kind === "in" || v.kind === "out") {
+          item.className = "item " + v.kind;
+          item.innerHTML = `<span class="tag">${v.kind === "in" ? "Input" : "Deliverable"}</span>${esc(byId[v.items[0].entity].label)}`;
+        } else if (v.items.length) {
+          item.textContent = "Carries: " + v.items.map(it => byId[it.entity].label).join(", ");
+        } else {
+          item.textContent = v.reply ? "An answer" : "A request";
+        }
+      }
+      const fs = Play.frames(scene, st.choices);
+      const dots = $("dots");
+      dots.textContent = "";
+      fs.forEach((f, k) => {
+        const b = doc.createElement("button");
+        b.type = "button";
+        b.className = (f.type === "choice" ? "ask " : "") + (k === st.i ? "on" : k < st.i ? "done" : "");
+        b.title = f.type === "choice" ? "A choice" : `Step: ${scene.steps[f.n].text}`;
+        b.setAttribute("aria-label", b.title);
+        b.onclick = () => go(k);
+        dots.appendChild(b);
+      });
+      $("back").disabled = $("restart").disabled = st.i <= 0;
+      $("next").disabled = st.i >= fs.length - 1;
+    }
+
+    function go(i) {
+      const n = Play.frames(scene, st.choices).length;
+      st.i = Math.max(0, Math.min(n - 1, i));
+      draw();
+    }
+
+    $("next").onclick = () => go(st.i + 1);
+    $("back").onclick = () => go(st.i - 1);
+    $("restart").onclick = () => go(0);
+    doc.onkeydown = e => {
+      if (e.target && /^(SELECT|INPUT|TEXTAREA)$/.test(e.target.tagName)) return;
+      if (e.key === "ArrowRight") { e.preventDefault(); go(st.i + 1); }
+      else if (e.key === "ArrowLeft") { e.preventDefault(); go(st.i - 1); }
+      else if (e.key === "Home") { e.preventDefault(); go(0); }
+    };
+    go(0);
+    return { go, state: st };
+  }
+
   /* Draw a scene on the stage; `open` shows another scene (a sub-scene's sign calls it). */
   function renderScene(scene, figures, doc, open) {
     const $ = id => doc.getElementById(id);
@@ -143,16 +276,10 @@
       sign.addEventListener("click", enter);
       sign.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); enter(); } });
     });
-    $("stepno").textContent = "";
-    $("say").textContent = scene.name;
-    $("who").textContent = scene.steps.length
-      ? `${scene.participants.length} participants · ${scene.steps.length} steps`
-      : "This model has no flow yet";
-    $("item").textContent = "";
-    return layout;
+    return { layout, player: play(scene, layout, figures, doc) };
   }
 
-  const api = { sceneIndex, pathTo, start, stageMarkup, renderScene };
+  const api = { sceneIndex, pathTo, start, stageMarkup, frameMarkup, play, renderScene };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.NavigatorPage = api;
 })(typeof window !== "undefined" ? window : globalThis);

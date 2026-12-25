@@ -46,7 +46,7 @@ class PageTest(OrgModel, unittest.TestCase):
         html, _ = self.html()
         self.assertNotRegex(html, r"<script[^>]+\bsrc=")
         self.assertNotRegex(html, r"<link\b")
-        self.assertNotRegex(html, r"@import|url\((?!data:)")
+        self.assertNotRegex(html, r"@import|url\((?!data:|#)")  # url(#id) points inside the page
         self.assertNotRegex(html, r"\bfetch\(|XMLHttpRequest|\bimport\(")
         self.assertNotRegex(html, r'\b(?:src|href)="(?:https?:)?//')
 
