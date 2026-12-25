@@ -6,11 +6,13 @@ repository's orgModel.
 import contextlib
 import io
 import json
+import re
 import shutil
 import sys
 import tempfile
 import unittest
 from pathlib import Path
+from urllib.parse import unquote
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -123,6 +125,18 @@ class BuildTest(unittest.TestCase):
         report = self.run_build()
         self.assertIn("shared/navigator-figure-set.js", report["written"])
         self.assertFalse([w for w in report["written"] if w.endswith(bn.LEVEL_FILE)])  # no level changed
+
+    def test_every_page_loads_only_files_inside_the_folder_that_exist(self):
+        self.run_build()
+        pages = sorted(self.nav.rglob("*.html"))
+        self.assertEqual(len(pages), 10)  # two pages for each of the five levels
+        for page in pages:
+            srcs = re.findall(r'<script src="([^"]+)"', page.read_text(encoding="utf-8"))
+            self.assertTrue(srcs, page)
+            for src in srcs:
+                target = (page.parent / unquote(src)).resolve()
+                self.assertTrue(target.is_file(), f"{page}: {src}")
+                self.assertIn(self.nav.resolve(), target.parents, f"{page}: {src} is outside the folder")
 
     def test_never_writes_inside_the_orgmodel(self):
         before = sorted(p for p in self.org.rglob("*"))
