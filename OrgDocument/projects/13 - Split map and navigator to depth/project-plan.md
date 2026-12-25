@@ -7,7 +7,7 @@
 **Status**: Planning Phase — Awaiting Requirements Analysis  
 
 ## Executive Summary
-Today the org model map and the process navigator are each one page at the orgModel root, rebuilt in full whenever any model changes. This project builds a map and a navigator in each model folder, covering only that level, linked to the parent's and children's pages, so a change rebuilds only what it touches and browsing can start at any level. To be refined from the requirements.
+Today the org model map and the process navigator are each one page at the orgModel root, rebuilt in full whenever any model changes. This project builds a map and a navigator for each model level, in a separate Model navigation folder that mirrors the model hierarchy, covering only that level, linked to the parent's and children's pages, so a change rebuilds only what it touches and browsing can start at any level. To be refined from the requirements.
 
 ## Project Phases
 

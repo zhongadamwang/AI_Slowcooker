@@ -6,8 +6,8 @@
   "collaboration_mode": "solo",
   "created": "2026-12-25",
   "last_updated": "2026-12-25",
-  "status": "Initialized",
-  "version": "1.0.0",
+  "status": "Requirements",
+  "version": "1.4.0",
   "evolution_history": [
     {
       "version": "1.0.0",
@@ -16,10 +16,35 @@
       "archetype": "flat",
       "collaboration_mode": "solo",
       "changed_by": "edps-project-document-management"
+    },
+    {
+      "version": "1.1.0",
+      "date": "2026-12-25",
+      "change": "Requirements R-001 to R-015 and open questions OQ-1 to OQ-8 ingested from the owner's description",
+      "changed_by": "edps-requirements-ingest"
+    },
+    {
+      "version": "1.2.0",
+      "date": "2026-12-25",
+      "change": "Owner answered OQ-1 to OQ-8; requirements R-016 to R-027 added",
+      "changed_by": "edps-requirements-ingest"
+    },
+    {
+      "version": "1.3.0",
+      "date": "2026-12-25",
+      "change": "Owner decided to build the pages in a separate Model navigation folder mirroring the model hierarchy; R-017 to R-019 revised, R-028 to R-030 added",
+      "changed_by": "edps-requirements-ingest"
+    },
+    {
+      "version": "1.4.0",
+      "date": "2026-12-25",
+      "change": "Owner decided each model folder links to its map and navigator; R-031 to R-033 added",
+      "changed_by": "edps-requirements-ingest"
     }
   ],
   "linked_orgmodel": null,
   "skills_used": [
-    "edps-project-document-management"
+    "edps-project-document-management",
+    "edps-requirements-ingest"
   ]
 }
