@@ -31,6 +31,11 @@ Covers R-006, R-016, R-017, R-027 (goals SC-001, SC-006).
 - [ ] An entity whose class lives in an ancestor or in the organization's master data references its home
 - [ ] Building one level reads only that level's inputs and the shared class catalogue
 
+## From the Design (T01)
+
+- Every entity in the level's diagram is in its data, including those defined at another level, with their home (the class's home: the organization for master data).
+- An entity defined elsewhere keeps only its relationships within this level.
+
 ## Dependencies
 
 - T01 (Design the per-level pages and the Model navigation folder)

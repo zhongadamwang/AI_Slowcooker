@@ -31,6 +31,10 @@ Covers R-019, R-020, R-030 (goals SC-005).
 - [ ] Rebuilding with unchanged inputs leaves the shared files untouched
 - [ ] Nothing is written under the orgModel
 
+## From the Design (T01)
+
+- The figure set is copied into `shared/` (owner's decision D-2); nothing outside Model navigation is referenced.
+
 ## Dependencies
 
 - T01 (Design the per-level pages and the Model navigation folder)

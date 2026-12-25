@@ -34,6 +34,11 @@ Covers R-002, R-004, R-005, R-024, R-025, R-028, R-029 (goals SC-001, SC-004, SC
 - [ ] A second run with no change writes nothing
 - [ ] Nothing is written under the orgModel
 
+## From the Design (T01)
+
+- Owner's decision D-1: the build command lives in a new skill, `edps-model-navigation` (catalogue entry, SKILL.md, gate), which calls the map and navigator skills' per-level builders; about 0.5 person-days more than estimated.
+- Names come from `shared/model-index.js`, so a rename rewrites the index and the renamed model's data, not its descendants' pages; the fingerprint is the first line of each `level-data.js` ([design §8](../artifacts/Design/per-level-design.md#8-fingerprint-and-the-build)).
+
 ## Dependencies
 
 - T02 (Build map data for one level)

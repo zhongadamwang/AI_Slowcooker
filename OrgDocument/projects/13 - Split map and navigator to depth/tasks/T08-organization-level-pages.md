@@ -30,6 +30,10 @@ Covers R-017, R-018 (goals SC-001, SC-002).
 - [ ] Both root pages open from file:// and lead to every top process
 - [ ] Master data entities show their properties
 
+## From the Design (T01)
+
+- Today's map never draws the master data itself; the root map adds an "Organization master data" box with one entity per master-data class.
+
 ## Dependencies
 
 - T06 (Map page for one level)

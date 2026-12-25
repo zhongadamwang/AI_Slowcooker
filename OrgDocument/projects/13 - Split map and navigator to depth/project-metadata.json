@@ -6,8 +6,8 @@
   "collaboration_mode": "solo",
   "created": "2026-12-25",
   "last_updated": "2026-12-25",
-  "status": "Planning",
-  "version": "1.6.0",
+  "status": "Development",
+  "version": "1.7.0",
   "evolution_history": [
     {
       "version": "1.0.0",
@@ -52,6 +52,12 @@
       "date": "2026-12-25",
       "change": "Effort estimates (27.71 person-days PERT; about 8-17 hours at PRJ-12's recorded pace) and schedule with milestones M1-M5",
       "changed_by": "edps-plan-buildschedule"
+    },
+    {
+      "version": "1.7.0",
+      "date": "2026-12-25",
+      "change": "T01 per-level design and mock approved (D-1 new skill edps-model-navigation, D-2 copy the figure set, D-3 keep sibling rings); milestone M1 reached",
+      "changed_by": "owner"
     }
   ],
   "linked_orgmodel": null,

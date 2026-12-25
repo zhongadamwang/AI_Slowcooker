@@ -34,6 +34,12 @@ Covers R-008, R-009, R-013, R-015, R-016, R-023, R-027 (goals SC-001, SC-002, SC
 - [ ] An entity from another level shows its properties and opens its home
 - [ ] The map's existing tests are carried over or replaced
 
+## From the Design (T01)
+
+- Sibling rings stay (owner's decision D-3), named from the shared model index.
+- The tree panel stays, showing only the path down to this level; the level tabs go.
+- An entity defined at another level is marked on the map and its card links to its home; its properties load from the home's data.
+
 ## Dependencies
 
 - T02 (Build map data for one level)

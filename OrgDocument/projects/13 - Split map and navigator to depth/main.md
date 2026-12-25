@@ -7,7 +7,7 @@ Build the [org model map](../../orgModel/org-model-map.html) and the [process na
 
 **Archetype**: flat  
 **Collaboration Mode**: Solo  
-**Status**: Planning — Scheduled  
+**Status**: Development — M1 Reached  
 **Created**: 2026-12-25  
 **Branch**: `split-map-navigator` (started from `main` at `32eacff`)  
 
@@ -35,6 +35,6 @@ SC-001 to SC-007 in [goals.md](artifacts/Analysis/goals.md): per-level pages in 
 27.71 person-days on the conventional estimates (one person, calendar uncommitted); about 8–17 hours of work at PRJ-12's recorded pace. Milestones M1–M5 in the [milestone plan](artifacts/Analysis/milestone-plan.md); [schedule](artifacts/Analysis/project-schedule.md).
 
 ---
-**Project Status**: Planning — Scheduled  
+**Project Status**: Development — M1 Reached  
 **Last Updated**: 2026-12-25  
-**Next Steps**: T01 — design the per-level pages with the owner
+**Next Steps**: T02-T04 — per-level map data, scene data and shared files

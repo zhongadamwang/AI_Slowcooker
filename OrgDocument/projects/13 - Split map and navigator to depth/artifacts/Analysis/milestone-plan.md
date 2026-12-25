@@ -10,6 +10,8 @@
 
 **Criteria**: The owner has approved the per-level design and mock.
 
+**Reached**: 2026-12-25 (T01 approved), against a target of working day 2.17.
+
 ## M2 - Per-level build works
 
 **Target**: working day 11.01  
