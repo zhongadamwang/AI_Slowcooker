@@ -29,13 +29,13 @@ From top to bottom:
 
 - **Lanes in diagram order.** Each participant gets one lane, in the order its `participant` line appears. A dashed lifeline runs down each lane to the floor, and the figure stands on the floor at the foot of its lane.
 - **Boxes are rooms.** Each `box` is drawn as a room (a back wall with its name on a sign) around its lanes. Participants outside every box (the callers) stand outside, to the left. Two boxes, as in 01/01 (its own room and GitHub), are two rooms side by side.
-- **Lane width.** Outside lanes are 100 units wide; the rooms share the rest of a 1,200-unit stage equally. The stage is SVG with a fixed `viewBox`, so it scales to the window.
+- **Lane width.** Every lane has the same width: the 1,200-unit stage, less margins and the gaps around rooms, divided by the number of participants, and at most 120 units so a small scene does not spread out. The stage is SVG with a `viewBox`, so it scales to the window. *(Changed in T18: the first rule gave outside lanes 100 units, which left 62 units for room lanes in a 17-participant scene; equal lanes fit more evenly.)*
 
-| Participants in a scene | Lane width in the rooms | Rule |
-|---|---|---|
-| 4 to 11 | 85 units and more | Figures at full size, names on up to two lines |
-| 12 to 17 | 55 to 85 units | Figures at 80 %; names on up to two lines in 12-point type, alternate names a line lower so neighbours do not touch |
-| More than 17 | under 55 units | The stage scrolls sideways and keeps the two active lanes in view (none of today's 14 diagrams needs this; the largest have 17) |
+| Lane width | Rule |
+|---|---|
+| 85 units and more (up to about 13 participants) | Figures up to full size (they scale to the lane), names on up to two lines in 14-point type |
+| 62 to 85 units (up to about 18 participants) | Figures scale to the lane, from 60 % to 85 %, so no two figures overlap; names in 12-point type, alternate names two lines lower so neighbours do not touch |
+| Under 62 units | Lanes stay at 62 units and the stage grows wider than the window and scrolls sideways (none of today's 14 diagrams needs this; the largest, 17 participants, gets 67-unit lanes and figures at 65 %) |
 
 - **A diagram with no messages** (model 02 today) shows its room and figures and the caption "This model has no flow yet".
 

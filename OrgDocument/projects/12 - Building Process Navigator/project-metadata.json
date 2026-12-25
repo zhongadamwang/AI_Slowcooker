@@ -7,7 +7,7 @@
   "created": "2026-12-16",
   "last_updated": "2026-12-24",
   "status": "Initialized",
-  "version": "1.14.0",
+  "version": "1.15.0",
   "evolution_history": [
     {
       "version": "1.0.0",
@@ -99,6 +99,12 @@
       "version": "1.14.0",
       "date": "2026-12-24",
       "change": "T17 complete: page builder (edps-process-navigator 0.7.0); OrgDocument/orgModel/process-navigator.html built with the process picker and an empty stage",
+      "changed_by": "edps-project-document-management"
+    },
+    {
+      "version": "1.15.0",
+      "date": "2026-12-24",
+      "change": "T18 complete: stage layout and drawing (edps-process-navigator 0.8.0); equal lanes with figures scaled to the lane replace the design's fixed outside lanes",
       "changed_by": "edps-project-document-management"
     }
   ],

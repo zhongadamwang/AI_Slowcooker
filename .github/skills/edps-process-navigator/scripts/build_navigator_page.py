@@ -65,6 +65,7 @@ def render_page(doc, figure_set):
     parts = {"__SCENE_DATA__": data,
              "/*__FIGURE_CORE__*/": script(check_figures.CORE),
              "/*__FIGURE_SET__*/": script(figure_set),
+             "/*__NAVIGATOR_STAGE__*/": script(ASSETS / "navigator-stage.js"),
              "/*__NAVIGATOR_PAGE__*/": script(ASSETS / "navigator-page.js")}
     for marker, text in parts.items():
         if template.count(marker) != 1:

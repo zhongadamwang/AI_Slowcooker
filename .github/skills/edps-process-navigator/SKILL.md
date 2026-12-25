@@ -3,7 +3,7 @@ name: edps-process-navigator
 description: Build the Process Navigator for an organization - one self-contained HTML page that plays each process level in OrgDocument/orgModel as a scene for people who do not read sequence diagrams. Each collaboration diagram becomes a stage of flat, game-style SVG figures, played message by message with next/back controls, a caption, and the input or deliverable each step moves (entity Read is an input, Write/Update/Create a deliverable). Stepping into a decomposed control plays its sub-model's scene. The figures and item icons are designed for each organization from its own context and model, kept with its org model as navigator-figure-set.js and checked against a contract; a neutral default set is used until then. Covers every process in hierarchy-index.json, opens from disk with no server, and links both ways with the Org Model Map. Use when the user wants a process explained or presented as a story, wants the navigator built or refreshed, or wants the organization's figure set designed or updated.
 license: MIT
 metadata:
-  version: 0.7.0
+  version: 0.8.0
   last-updated: "2026-12-24"
 ---
 
@@ -11,7 +11,7 @@ metadata:
 
 Play an organization's processes as scenes. Where the Org Model Map is the structural overview of every model, the navigator tells the story of one process level: who takes part, which messages pass between them, and which inputs and deliverables move at each step. The scenes come from the organization's model, and the figures are designed for the organization itself.
 
-> **Status**: in development. The figure sets, the figure sheet, the scene data builder and the page builder exist. The page so far has the process picker, the scene path and an empty stage; drawing and playing the scene come in later versions.
+> **Status**: in development. The figure sets, the figure sheet, the scene data builder and the page builder exist. The page so far has the process picker, the scene path and each scene drawn on the stage; playing the scene step by step comes in a later version.
 
 ## Inputs
 
@@ -139,7 +139,12 @@ python3 .github/skills/edps-process-navigator/scripts/build_navigator_page.py --
 
 The scene data is checked with `scene_format.py` and the figure set with `check_figures.py` before they are embedded; if either is invalid, or the refresh fails, nothing is written and the exit code is 1. Without Node.js the figure set is embedded unchecked, with a warning.
 
-The page is assembled from [assets/navigator-page.html](assets/navigator-page.html), [assets/figure-core.js](assets/figure-core.js), the figure set and [assets/navigator-page.js](assets/navigator-page.js). It applies the figure set's colour tokens, lists every process in a picker, shows the path from the process to the current scene, and has the stage, caption and controls the scene is played in.
+The page is assembled from [assets/navigator-page.html](assets/navigator-page.html), [assets/figure-core.js](assets/figure-core.js), the figure set, [assets/navigator-stage.js](assets/navigator-stage.js) and [assets/navigator-page.js](assets/navigator-page.js). It applies the figure set's colour tokens, lists every process in a picker, shows the path from the process to the current scene, and draws the scene on the stage:
+
+- **Lanes** in declaration order, all the same width (at most 120 units); participants outside every box stand in the open, each box is a room with its name on a sign, and rooms stand side by side.
+- **Figures** from the figure set, scaled to the lane so no two overlap (down to 60 %; below that the stage grows wider and scrolls). Names wrap to two lines; in crowded scenes alternate names sit lower.
+- Each figure can take keyboard focus and has a text alternative ("Domain Analysis, the parent process"); a decomposed participant carries a **Step inside** sign that opens its sub-scene.
+- A model with no diagram shows "This model has no flow yet".
 
 ### 5. Gate
 
