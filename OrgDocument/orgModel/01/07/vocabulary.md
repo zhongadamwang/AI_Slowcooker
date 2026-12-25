@@ -9,9 +9,9 @@ Terms used in this folder. Terms shared across the stages (Developer, AI Assista
 | **Developer** | Runs the iteration project |  | Actor; see model 01 |
 | **Compliance and Validation** | The parent skill group (participant `ComplianceValidation` in 01), which passes the Developer's requests to this level |  | Actor; HV-2, DD-008 |
 | **AI Assistant** | The role that runs the skills for the Developer |  | Boundary; DD-003 |
-| **Hierarchy Validation Check** | Checking the model hierarchy with `hierarchy-validation` | Hierarchy Validation | Control |
+| **Hierarchy Validation Check** | Checking the model hierarchy with `edps-hierarchy-validation` | Hierarchy Validation | Control |
 | **Compliance Check** | Scoring EDPS compliance with `edps-compliance` | EDPS Compliance | Control |
-| **Suite Testing** | Running the skill suite's checks with `integration-testing` |  | Control |
+| **Suite Testing** | Running the skill suite's checks with `edps-integration-testing` |  | Control |
 | **Org Model** | The organization's process models |  | Class OrgModel; model 01 |
 | **AI Agent Skill** | One skill of the suite |  | Class AIAgentSkill; model 01 |
 | **Check Report** | The result of a gate, test or model check |  | Class CheckReport; model 01 |

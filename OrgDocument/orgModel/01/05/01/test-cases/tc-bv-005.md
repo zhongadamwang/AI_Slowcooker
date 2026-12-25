@@ -7,7 +7,7 @@
 |---|---|
 | Category | Functional |
 | Process step | [2. Validate boundaries](../process.md) |
-| Skill | diagram-generatecollaboration |
+| Skill | edps-diagram-generatecollaboration |
 | Status | Passed |
 | Origin | Carried from model 01's test case list (before PRJ-10); status as recorded there |
 
@@ -18,4 +18,4 @@ A project with requirements and domain concepts, and a model folder to work in.
 
 | # | Action | Expected result |
 |---|---|---|
-| 1 | Run `diagram-generatecollaboration` on a case where: vR-2: Fail when actor sends directly to control inside box (bypasses boundary). | VR-2: Fail when actor sends directly to control inside box (bypasses boundary). |
+| 1 | Run `edps-diagram-generatecollaboration` on a case where: vR-2: Fail when actor sends directly to control inside box (bypasses boundary). | VR-2: Fail when actor sends directly to control inside box (bypasses boundary). |

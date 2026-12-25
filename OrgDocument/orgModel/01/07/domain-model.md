@@ -4,23 +4,20 @@
 
 **Hierarchy Level**: 1
 
-OrgModel, AIAgentSkill and CheckReport are summaries of the classes in [model 01](../domain-model.md); the three reports here are kinds of CheckReport. They replace model 01's EDPSComplianceChecker and HierarchyValidator skill classes (DD-002); ComplianceGroup and ValidationGroup are kept.
+OrgModel and AIAgentSkill are organization master data, defined in [the organization's domain model](../../domain-model.md) and referenced here by name. CheckReport is defined here, since only this stage writes it; the three reports here are kinds of CheckReport. They replace model 01's EDPSComplianceChecker and HierarchyValidator skill classes (DD-002); ComplianceGroup and ValidationGroup are kept.
 
 ## Domain Class Diagram
 
 ```mermaid
 classDiagram
-    class OrgModel:::entity {
-        +rootPath: path
-    }
-    class AIAgentSkill:::ai {
-        +skillId: string
-        +gateFile: path
-    }
+    class OrgModel:::entity
+    class AIAgentSkill:::ai
     class CheckReport:::entity {
         +checkType: string
         +result: string
         +findings: list
+        +target: string
+        +checkedOn: date
     }
     class HierarchyValidationReport:::entity {
         +groups: ValidationGroup[]
@@ -50,13 +47,15 @@ classDiagram
         GROUP_B_HIERARCHY
         GROUP_C_EVOLUTIONARY
     }
+    CheckReport --> AIAgentSkill : checks
+    CheckReport --> OrgModel : checks
+    HierarchyValidationReport --> OrgModel : checks
+    ComplianceReport --> OrgModel : checks
+    IntegrationTestReport --> AIAgentSkill : checks
     CheckReport <|-- HierarchyValidationReport
     CheckReport <|-- ComplianceReport
     CheckReport <|-- IntegrationTestReport
-    HierarchyValidationReport --> OrgModel : checks
-    ComplianceReport --> OrgModel : checks
     ComplianceReport --> HierarchyValidationReport : uses
-    IntegrationTestReport --> AIAgentSkill : checks
     HierarchyValidationReport --> ValidationGroup : grouped by
     ComplianceReport --> ComplianceGroup : grouped by
 
@@ -68,21 +67,18 @@ classDiagram
 
 ## Entities
 
-| Class | What it is | Defined |
-|---|---|---|
-| OrgModel | The organization's models (summary) | [model 01](../domain-model.md) |
-| AIAgentSkill | One skill (summary) | [model 01](../domain-model.md) |
-| CheckReport | Any check result (summary) | [model 01](../domain-model.md) |
-| HierarchyValidationReport | Hierarchy check results | here |
-| ComplianceReport | EDPS compliance score and failures | here |
-| IntegrationTestReport | Suite results | here |
-| ValidationGroup | HV, HX, HN (kept from model 01) | here |
-| ComplianceGroup | Groups A, B, C (kept from model 01) | here |
+| Class | What it is | Defined | Owner |
+|---|---|---|---|
+| CheckReport | The result of a gate, test or model check: gate output, `integration-test-report.*`, validation reports | here | ComplianceCheck |
+| HierarchyValidationReport | Hierarchy check results | here | HierarchyValidationCheck |
+| ComplianceReport | EDPS compliance score and failures | here | ComplianceCheck |
+| IntegrationTestReport | Suite results | here | SuiteTesting |
+| ValidationGroup | HV, HX, HN (kept from model 01) | here | HierarchyValidationReport |
+| ComplianceGroup | Groups A, B, C (kept from model 01) | here | ComplianceReport |
 
 ## Relationships to Other Models
 
-- ComplianceReport and HierarchyValidationReport **check** OrgModel ([model 01](../domain-model.md)).
-- All three reports **are** CheckReports ([model 01](../domain-model.md)).
+- ComplianceReport and HierarchyValidationReport **check** OrgModel ([the organization's domain model](../../domain-model.md)).
 - Group A reads the boundary validation results written by [05/01](../05/01/main.md).
 
 ## Business Rules

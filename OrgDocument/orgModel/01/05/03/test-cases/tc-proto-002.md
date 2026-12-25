@@ -7,7 +7,7 @@
 |---|---|
 | Category | Functional |
 | Process step | [2. Specify each screen's layout](../process.md) |
-| Skill | screen-generatelayout |
+| Skill | edps-screen-generatelayout |
 | Status | Planned |
 | Origin | Written by PRJ-10 T06 |
 
@@ -18,4 +18,4 @@ A screen inventory.
 
 | # | Action | Expected result |
 |---|---|---|
-| 1 | Run `screen-generatelayout` for each screen. | `SCR-###/layout-spec.md` per screen with embedded HTML/CSS, a changelog and the design rationale. |
+| 1 | Run `edps-screen-generatelayout` for each screen. | `SCR-###/layout-spec.md` per screen with embedded HTML/CSS, a changelog and the design rationale. |

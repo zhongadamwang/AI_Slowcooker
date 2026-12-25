@@ -182,7 +182,7 @@ _**Agent (gpt-6-luna 2026-11-01 19:37:30Z)**_
 ```
 [grep-paths: 52 path(s) under E:/GitHub_zhongadamwang/AI_Slowcooker/.github/skills; grouped by directory]
 
-E:/GitHub_zhongadamwang/AI_Slowcooker/.github/skills/requirements-ingest/ (6 path(s))
+E:/GitHub_zhongadamwang/AI_Slowcooker/.github/skills/edps-requirements-ingest/ (6 path(s))
   README.md
   demo_file_output.py
   requirements.txt
@@ -190,7 +190,7 @@ E:/GitHub_zhongadamwang/AI_Slowcooker/.github/skills/requirements-ingest/ (6 pat
   src/requirements_ingest.py
   test_skill.py
 
-E:/GitHub_zhongadamwang/AI_Slowcooker/.github/skills/process-w5h/ (5 path(s))
+E:/GitHub_zhongadamwang/AI_Slowcooker/.github/skills/edps-process-w5h/ (5 path(s))
   README.md
   SKILL.md
   gate.json
@@ -203,7 +203,7 @@ E:/GitHub_zhongadamwang/AI_Slowcooker/.github/skills/examples/ (4 path(s))
   requirements-processing-examples.md
   workflow-integration-examples.md
 
-E:/GitHub_zhongadamwang/AI_Slowcooker/.github/skills/screen-generatemockup/ (4 path(s))
+E:/GitHub_zhongadamwang/AI_Slowcooker/.github/skills/edps-screen-generatemockup/ (4 path(s))
   SKILL.md
   assets/professional-starter/SCR-001/mockup.html
   gate.json
@@ -218,15 +218,15 @@ E:/GitHub_zhongadamwang/AI_Slowcooker/.github/skills/ (2 path(s))
   INDEX.md
   README.md
 
-E:/GitHub_zhongadamwang/AI_Slowcooker/.github/skills/integration-testing/ (2 path(s))
+E:/GitHub_zhongadamwang/AI_Slowcooker/.github/skills/edps-integration-testing/ (2 path(s))
   SKILL.md
   gate.json
 
-E:/GitHub_zhongadamwang/AI_Slowcooker/.github/skills/screen-assembledocument/ (2 path(s))
+E:/GitHub_zhongadamwang/AI_Slowcooker/.github/skills/edps-screen-assembledocument/ (2 path(s))
   SKILL.md
   gate.json
 
-E:/GitHub_zhongadamwang/AI_Slowcooker/.github/skills/screen-generateflow/ (2 path(s))
+E:/GitHub_zhongadamwang/AI_Slowcooker/.github/skills/edps-screen-generateflow/ (2 path(s))
   SKILL.md
   gate.json
 
@@ -234,10 +234,10 @@ E:/GitHub_zhongadamwang/AI_Slowcooker/.github/skills/skill-creator/ (2 path(s))
   SKILL.md
   scripts/init_skill.py
 
-E:/GitHub_zhongadamwang/AI_Slowcooker/.github/skills/change-management/ (1 path(s))
+E:/GitHub_zhongadamwang/AI_Slowcooker/.github/skills/edps-change-management/ (1 path(s))
   SKILL.md
 
-E:/GitHub_zhongadamwang/AI_Slowcooker/.github/skills/documentation-automation/ (1 path(s))
+E:/GitHub_zhongadamwang/AI_Slowcooker/.github/skills/edps-documentation-automation/ (1 path(s))
   SKILL.md
 
 E:/GitHub_zhongadamwang/AI_Slowcooker/.github/skills/edps-compliance/ (1 path(s))
@@ -472,7 +472,7 @@ _**Agent (gpt-6-luna 2026-11-01 19:37:30Z)**_
 
 ```
 Page Title: Order #10234 | Northstar prototype
-URL: file:///E:/GitHub_zhongadamwang/AI_Slowcooker/.github/skills/screen-generatemockup/assets/professional-starter/SCR-001/mockup.html
+URL: file:///E:/GitHub_zhongadamwang/AI_Slowcooker/.github/skills/edps-screen-generatemockup/assets/professional-starter/SCR-001/mockup.html
 Snapshot: 
 - generic [active] [ref=e1]:
   - banner [ref=e2]:
@@ -533,7 +533,7 @@ _**Agent (gpt-6-luna 2026-11-01 19:37:30Z)**_
 
 ```
 Page Title: Order #10234 | Northstar prototype
-URL: file:///E:/GitHub_zhongadamwang/AI_Slowcooker/.github/skills/screen-generatemockup/assets/professional-starter/SCR-001/mockup.html
+URL: file:///E:/GitHub_zhongadamwang/AI_Slowcooker/.github/skills/edps-screen-generatemockup/assets/professional-starter/SCR-001/mockup.html
 Snapshot: 
 - generic [ref=e1]:
   - banner [ref=e2]:
@@ -661,7 +661,7 @@ _**Agent (gpt-6-luna 2026-11-01 19:37:30Z)**_
 **Result:**
 
 ```
-[grep content: 31 matches across 1 file(s) under E:/GitHub_zhongadamwang/AI_Slowcooker/.github/skills/screen-generatemockup/assets/professional-starter/SCR-001]
+[grep content: 31 matches across 1 file(s) under E:/GitHub_zhongadamwang/AI_Slowcooker/.github/skills/edps-screen-generatemockup/assets/professional-starter/SCR-001]
 
 mockup.html (31 match(es)):
   75:     .status { color: var(--brand-hover); min-height: 24px; margin-top: var(--space-4); }
@@ -703,7 +703,7 @@ _**Agent (gpt-6-luna 2026-11-01 19:37:30Z)**_
 **Result:**
 
 ```
-[grep content: 17 matches across 1 file(s) under E:/GitHub_zhongadamwang/AI_Slowcooker/.github/skills/screen-generatemockup/assets/professional-starter/SCR-002]
+[grep content: 17 matches across 1 file(s) under E:/GitHub_zhongadamwang/AI_Slowcooker/.github/skills/edps-screen-generatemockup/assets/professional-starter/SCR-002]
 
 mockup.html (17 match(es)):
   44:     .filters { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: var(--space-4); margin-bottom: var(--space-6); }
@@ -763,7 +763,7 @@ _**Agent (gpt-6-luna 2026-11-01 19:37:30Z)**_
 **Result:**
 
 ```
-[grep content: 29 matches across 1 file(s) under E:/GitHub_zhongadamwang/AI_Slowcooker/.github/skills/screen-generatemockup/assets/professional-starter/SCR-001]
+[grep content: 29 matches across 1 file(s) under E:/GitHub_zhongadamwang/AI_Slowcooker/.github/skills/edps-screen-generatemockup/assets/professional-starter/SCR-001]
 
 mockup.html (29 match(es)):
   137-           <p class="muted" style="margin-top: 8px">Estimated arrival: October 29, 2026</p>
@@ -838,7 +838,7 @@ if (await rows.count() !== 1 || !(await rows.first().innerText()).includes('1019
 await page.locator('#order-search').fill('no-match');
 if (await rows.count() !== 0 || !(await page.locator('#empty-state').isVisible())) throw new Error('No-results state did not appear');
 results.push('status/search filters and empty state');
-await page.goto('file:///E:/GitHub_zhongadamwang/AI_Slowcooker/.github/skills/screen-generatemockup/assets/professional-starter/SCR-001/mockup.html');
+await page.goto('file:///E:/GitHub_zhongadamwang/AI_Slowcooker/.github/skills/edps-screen-generatemockup/assets/professional-starter/SCR-001/mockup.html');
 return results;
 ```
 
@@ -920,7 +920,7 @@ _**Agent (gpt-6-luna 2026-11-01 19:37:30Z)**_
 ```
 Result: {"visible":true,"enabled":true,"box":{"x":185,"y":776.5625,"width":680.65625,"height":48},"viewport":null}
 Page Title: Order #10234 | Northstar prototype
-URL: file:///E:/GitHub_zhongadamwang/AI_Slowcooker/.github/skills/screen-generatemockup/assets/professional-starter/SCR-001/mockup.html
+URL: file:///E:/GitHub_zhongadamwang/AI_Slowcooker/.github/skills/edps-screen-generatemockup/assets/professional-starter/SCR-001/mockup.html
 Snapshot: <unchanged>
 ```
 </details></tool-use>
@@ -961,7 +961,7 @@ if (await rows.count() !== 1 || !(await rows.first().innerText()).includes('1019
 await page.locator('#order-search').fill('no-match');
 if (await rows.count() !== 0 || !(await page.locator('#empty-state').isVisible())) throw new Error('No-results state did not appear');
 results.push('status/search filters and empty state');
-await page.goto('file:///E:/GitHub_zhongadamwang/AI_Slowcooker/.github/skills/screen-generatemockup/assets/professional-starter/SCR-001/mockup.html');
+await page.goto('file:///E:/GitHub_zhongadamwang/AI_Slowcooker/.github/skills/edps-screen-generatemockup/assets/professional-starter/SCR-001/mockup.html');
 return results;
 ```
 
@@ -996,7 +996,7 @@ _**Agent (gpt-6-luna 2026-11-01 19:37:30Z)**_
 
 ```
 const results = [];
-await page.goto('file:///E:/GitHub_zhongadamwang/AI_Slowcooker/.github/skills/screen-generatemockup/assets/professional-starter/SCR-001/mockup.html');
+await page.goto('file:///E:/GitHub_zhongadamwang/AI_Slowcooker/.github/skills/edps-screen-generatemockup/assets/professional-starter/SCR-001/mockup.html');
 await page.locator('#toggle-delivery').click({ force: true });
 if (!(await page.locator('text=NS-2048-10234').isVisible())) throw new Error('Shipment details did not expand');
 results.push('shipment details expand');
@@ -1021,7 +1021,7 @@ if (await rows.count() !== 1 || !(await rows.first().innerText()).includes('1019
 await page.locator('#order-search').fill('no-match');
 if (await rows.count() !== 0 || !(await page.locator('#empty-state').isVisible())) throw new Error('No-results state did not appear');
 results.push('status/search filters and empty state');
-await page.goto('file:///E:/GitHub_zhongadamwang/AI_Slowcooker/.github/skills/screen-generatemockup/assets/professional-starter/SCR-001/mockup.html');
+await page.goto('file:///E:/GitHub_zhongadamwang/AI_Slowcooker/.github/skills/edps-screen-generatemockup/assets/professional-starter/SCR-001/mockup.html');
 return results;
 ```
 
@@ -1053,7 +1053,7 @@ _**Agent (gpt-6-luna 2026-11-01 19:37:30Z)**_
 - code:
 
 ```
-await page.goto('file:///E:/GitHub_zhongadamwang/AI_Slowcooker/.github/skills/screen-generatemockup/assets/professional-starter/SCR-002/mockup.html');
+await page.goto('file:///E:/GitHub_zhongadamwang/AI_Slowcooker/.github/skills/edps-screen-generatemockup/assets/professional-starter/SCR-002/mockup.html');
 const rows = page.locator('#orders-table tbody tr:not([hidden])');
 await page.locator('#status-filter').selectOption('delivered');
 if (await rows.count() !== 2) throw new Error('Delivered filter should show two orders; visible count=' + await rows.count());
@@ -1062,7 +1062,7 @@ await page.locator('#order-search').fill('10198');
 if (await rows.count() !== 1 || !(await rows.first().innerText()).includes('10198')) throw new Error('Search did not isolate #10198');
 await page.locator('#order-search').fill('no-match');
 if (await rows.count() !== 0 || !(await page.locator('#empty-state').isVisible())) throw new Error('No-results state did not appear');
-await page.goto('file:///E:/GitHub_zhongadamwang/AI_Slowcooker/.github/skills/screen-generatemockup/assets/professional-starter/SCR-001/mockup.html');
+await page.goto('file:///E:/GitHub_zhongadamwang/AI_Slowcooker/.github/skills/edps-screen-generatemockup/assets/professional-starter/SCR-001/mockup.html');
 return ['Delivered status filter returns 2', 'Order search isolates #10198', 'No-results state appears'];
 ```
 
@@ -1074,7 +1074,7 @@ return ['Delivered status filter returns 2', 'Order search isolates #10198', 'No
 ```
 Result: ["Delivered status filter returns 2","Order search isolates #10198","No-results state appears"]
 Page Title: Order #10234 | Northstar prototype
-URL: file:///E:/GitHub_zhongadamwang/AI_Slowcooker/.github/skills/screen-generatemockup/assets/professional-starter/SCR-001/mockup.html
+URL: file:///E:/GitHub_zhongadamwang/AI_Slowcooker/.github/skills/edps-screen-generatemockup/assets/professional-starter/SCR-001/mockup.html
 Snapshot: 
 - generic [active] [ref=e1]:
   - banner [ref=e2]:
@@ -1123,7 +1123,7 @@ Snapshot:
 
 _**Agent (gpt-6-luna 2026-11-01 19:37:30Z)**_
 
-Reran the prototype checks: **7/7 static tests passed** in [test_prototype_contract.py](E:/GitHub_zhongadamwang/AI_Slowcooker/.github/skills/screen-generatemockup/scripts/test_prototype_contract.py). Browser checks also passed for shipment details, contact form validation and save, order filtering/search, and the empty-results state.
+Reran the prototype checks: **7/7 static tests passed** in [test_prototype_contract.py](E:/GitHub_zhongadamwang/AI_Slowcooker/.github/skills/edps-screen-generatemockup/scripts/test_prototype_contract.py). Browser checks also passed for shipment details, contact form validation and save, order filtering/search, and the empty-results state.
 
 One initial browser assertion counted hidden rows; checking visible rows confirmed the filter behaves as expected.
 

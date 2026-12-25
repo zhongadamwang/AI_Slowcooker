@@ -53,7 +53,7 @@ Wire the `collaboration_mode` field (defined in T01) into `project-document-mana
 
 ### Changes Made
 
-- **`.github/skills/project-document-management/SKILL.md`** (v2.0.0 → v2.1.0):
+- **`.github/skills/edps-project-document-management/SKILL.md`** (v2.0.0 → v2.1.0):
   - Added `collaboration_mode` as an optional input (default `solo`), cross-referencing `collaboration-mode-reference.md`
   - `project-metadata.json` template (Step 3) now includes `collaboration_mode` at both the top level and inside each `evolution_history` entry
   - New **Reading Legacy Metadata** subsection: absence of the field is read as `traditional`, never inferred as `solo`
@@ -62,7 +62,7 @@ Wire the `collaboration_mode` field (defined in T01) into `project-document-mana
   - **Initialize New Project** quick command updated to accept and apply `collaboration_mode`
   - Added Best Practice #8: never infer `collaboration_mode` as a side effect of another operation
 
-- **`.github/skills/project-document-management/gate.json`** (new `collaboration_mode_present` check):
+- **`.github/skills/edps-project-document-management/gate.json`** (new `collaboration_mode_present` check):
   - Soft `json_schema` check requiring the `collaboration_mode` field
   - Explicitly non-blocking (absence = `traditional`, not a failure) — nudges new projects to set it explicitly without breaking any existing project's gate evaluation
   - Remediation points to the new Change Collaboration Mode operation

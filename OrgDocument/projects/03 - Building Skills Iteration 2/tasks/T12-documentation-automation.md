@@ -70,7 +70,7 @@ Automate generation of process documentation at each hierarchy level following o
 
 ## Implementation Summary
 
-- Created `.github/skills/documentation-automation/SKILL.md` as a new standalone skill:
+- Created `.github/skills/edps-documentation-automation/SKILL.md` as a new standalone skill:
   - **§1 Determine Hierarchy Level and Process Name**: detects level from `hierarchy-metadata.json` or folder-path depth; derives friendly process name from PascalCase folder name stripping ordinal prefix and `Boundary` suffix (FR-T12.1).
   - **§2 Extract Participant Inventory**: parses `sequenceDiagram` block to build a participant registry with `alias`, `type`, `label`, `box_name`, and `involvement_count` per participant (FR-T12.1–FR-T12.4).
   - **§3 Generate `main.md`**: template includes breadcrumb navigation, parent process link, participant summary table, boundary rule evaluation (VR-1, VR-2, VR-3 compliance), and decomposition status table per control-type participant (FR-T12.1).

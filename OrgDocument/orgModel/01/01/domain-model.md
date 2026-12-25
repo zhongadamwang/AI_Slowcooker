@@ -4,21 +4,14 @@
 
 **Hierarchy Level**: 1
 
-ProjectRecord and TaskBreakdown are summaries of the classes in [model 01](../domain-model.md). TaskFile replaces model 01's GitHubIntegration and ProjectManagementSkill classes, which described skills rather than artifacts (PRJ-10 DD-002). SyncDirection is kept from model 01.
+ProjectRecord and TaskBreakdown are organization master data, defined in [the organization's domain model](../../domain-model.md) and referenced here by name. TaskFile replaces model 01's GitHubIntegration and ProjectManagementSkill classes, which described skills rather than artifacts (PRJ-10 DD-002). SyncDirection is kept from model 01.
 
 ## Domain Class Diagram
 
 ```mermaid
 classDiagram
-    class ProjectRecord:::entity {
-        +projectId: string
-        +status: string
-        +collaborationMode: string
-    }
-    class TaskBreakdown:::entity {
-        +tasks: list
-        +schedule: path
-    }
+    class ProjectRecord:::entity
+    class TaskBreakdown:::entity
     class TaskFile:::entity {
         +taskId: string
         +title: string
@@ -48,9 +41,9 @@ classDiagram
     }
     ProjectRecord "1" *-- "1..*" TaskFile : tasks
     TaskFile --> TaskBreakdown : generated from
+    StatusReport --> ProjectRecord : reports on
     TaskFile "1" --> "0..1" GitHubIssue : published as
     TaskFile --> SyncDirection : synced
-    StatusReport --> ProjectRecord : reports on
 
     classDef actor fill:#e1f5fe
     classDef entity fill:#f3e5f5
@@ -60,19 +53,17 @@ classDiagram
 
 ## Entities
 
-| Class | What it is | Defined |
-|---|---|---|
-| ProjectRecord | A project's folder, plan, tracking and metadata (summary) | [model 01](../domain-model.md) |
-| TaskBreakdown | Tasks, estimates and schedule (summary) | [model 01](../domain-model.md) |
-| TaskFile | One task's file | here |
-| StatusReport | A status report | here |
-| GitHubIssue | An issue on GitHub | here |
-| SyncDirection | Which way a sync goes (kept from model 01) | here |
+| Class | What it is | Defined | Owner |
+|---|---|---|---|
+| TaskFile | One task's file | here | PlanningTracking |
+| StatusReport | A status report | here | StatusReporting |
+| GitHubIssue | An issue on GitHub | here | GitHubIssue |
+| SyncDirection | Which way a sync goes (kept from model 01) | here | IssueSync |
 
 ## Relationships to Other Models
 
-- TaskFile **is generated from** TaskBreakdown ([model 01](../domain-model.md)), which [04 Planning](../04/main.md) writes.
-- StatusReport **reports on** ProjectRecord ([model 01](../domain-model.md)).
+- TaskFile **is generated from** TaskBreakdown ([the organization's domain model](../../domain-model.md)), which [04 Planning](../04/main.md) writes.
+- StatusReport **reports on** ProjectRecord ([the organization's domain model](../../domain-model.md)).
 
 ## Business Rules
 

@@ -11,11 +11,11 @@
 ## Participants
 
 - **Developer** (actor): Runs the iteration project and asks for this work through Domain Analysis.
-- **Domain Analysis** (actor): The parent skill group in [01](../collaboration.md). It passes the Developer's requests to the AI Assistant and the results back (hierarchy-validation HV-2; PRJ-10 DD-008).
+- **Domain Analysis** (actor): The parent skill group in [01](../collaboration.md). It passes the Developer's requests to the AI Assistant and the results back (edps-hierarchy-validation HV-2; PRJ-10 DD-008).
 - **AI Assistant** (boundary): The role that runs the skills for the Developer (DD-003).
-- **Concept Extraction** (control): `domain-extractconcepts`.
-- **Entity Alignment** (control): `domain-alignentities`.
-- **Concept Proposal** (control): `domain-proposenewconcepts`.
+- **Concept Extraction** (control): `edps-domain-extractconcepts`.
+- **Entity Alignment** (control): `edps-domain-alignentities`.
+- **Concept Proposal** (control): `edps-domain-proposenewconcepts`.
 - **Requirements Set** (entity): The project's requirements and goals.
 - **Org Model** (entity): The organization's models, read for comparison.
 - **Domain Concepts** (entity): `domain-concepts.json/.md`.
@@ -27,15 +27,17 @@
 ```mermaid
 sequenceDiagram
     %% Stereotypes: Developer=actor, DomainAnalysis=actor | AIAssistant=boundary | ConceptExtraction=control, EntityAlignment=control, ConceptProposal=control | RequirementsSet=entity, OrgModel=entity, DomainConcepts=entity, DomainAlignment=entity, NewConceptProposal=entity
-    %% Not decomposed: ConceptExtraction, EntityAlignment, ConceptProposal (each is one skill; PRJ-10 DD-005)
     participant Developer@{ "type": "actor", "label": "Developer" }
     participant DomainAnalysis@{ "type": "actor", "label": "Domain Analysis" }
 
     box Domain Analysis
         participant AIAssistant@{ "type": "boundary", "label": "AI Assistant" }
         participant ConceptExtraction@{ "type": "control", "label": "Concept Extraction" }
+        %% Disposition: ConceptExtraction → leaf-by-decision — one skill; not decomposed further (PRJ-10 DD-005)
         participant EntityAlignment@{ "type": "control", "label": "Entity Alignment" }
+        %% Disposition: EntityAlignment → leaf-by-decision — one skill; not decomposed further (PRJ-10 DD-005)
         participant ConceptProposal@{ "type": "control", "label": "Concept Proposal" }
+        %% Disposition: ConceptProposal → leaf-by-decision — one skill; not decomposed further (PRJ-10 DD-005)
         participant RequirementsSet@{ "type": "entity", "label": "Requirements Set" }
         participant OrgModel@{ "type": "entity", "label": "Org Model" }
         participant DomainConcepts@{ "type": "entity", "label": "Domain Concepts" }

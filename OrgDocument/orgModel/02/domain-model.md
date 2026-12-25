@@ -172,7 +172,7 @@ classDiagram
 - **Embedded HTML/CSS**: Literal markup/styling, implementation-ready, not placeholder text
 - **Changelog**: In-document version history (see Changelog entity)
 - **Design Rationale**: Captured reasoning behind design decisions
-- **Prototype Design Metadata**: Visual Design (shared tokens and responsive/component styling), Interaction Specification (control IDs and outcomes), Open Issues, and observed Prototype Verification are sections of the existing Markdown spec, not new standalone domain entities. See the [Prototype Quality Contract](../../../.github/skills/screen-generatelayout/references/prototype-quality.md).
+- **Prototype Design Metadata**: Visual Design (shared tokens and responsive/component styling), Interaction Specification (control IDs and outcomes), Open Issues, and observed Prototype Verification are sections of the existing Markdown spec, not new standalone domain entities. See the [Prototype Quality Contract](../../../.github/skills/edps-screen-generatelayout/references/prototype-quality.md).
 
 ### InteractiveMockup
 - **Mockup ID**: Unique identifier
@@ -182,7 +182,7 @@ classDiagram
 
 ### InteractionFlow
 - **Flow ID**: Unique identifier
-- **Mermaid Diagram**: The flow's Mermaid source, following `diagram-generatecollaboration`'s conventions
+- **Mermaid Diagram**: The flow's Mermaid source, following `edps-diagram-generatecollaboration`'s conventions
 - **Edges**: Screen-to-screen navigation and meaningful screen-local state transitions, including dialog open, cancel, validation, and save paths
 - **Consistency Status**: Result of observed mockup/flow verification (manual or browser-assisted currently; automated consistency gates remain a separate enhancement)
 
@@ -219,7 +219,7 @@ classDiagram
 - **Screen Reference**: The Screen this feedback concerns
 - **Feedback Text**: Structured stakeholder feedback statement
 - **Source Mode**: `real` or `role-played` (per `collaboration_mode`)
-- **Change Management Reference**: Link to the resulting `change-management` structured change document
+- **Change Management Reference**: Link to the resulting `edps-change-management` structured change document
 
 ### DesignSpecification
 - **Spec ID**: Unique identifier
@@ -239,11 +239,11 @@ classDiagram
 - Derived UIModel **derives from** exactly one base UIModel
 - Screen **has** one LayoutSpec and one InteractiveMockup
 - InteractionFlow **is consistency-checked against** InteractiveMockup (via GateCheck)
-- FeedbackItem **concerns** a Screen and **routes to** `change-management` (external skill, referenced not owned)
+- FeedbackItem **concerns** a Screen and **routes to** `edps-change-management` (external skill, referenced not owned)
 - DesignSpecification **is the origin of** zero or more Screens
 - ScreenInventory **contains** all Screens for the project
 - DesignDocument **summarizes** Screens, InteractionFlows, and ComponentInventory (without being their sole storage — see ScreenInventory's standalone-artifact status)
-- UIModel **co-evolves with** the project's `domain-model.md`, coordinated through `domain-alignentities`/`model-integration` (external skills, referenced not owned)
+- UIModel **co-evolves with** the project's `domain-model.md`, coordinated through `edps-domain-alignentities`/`edps-model-integration` (external skills, referenced not owned)
 
 ## Business Rules
 

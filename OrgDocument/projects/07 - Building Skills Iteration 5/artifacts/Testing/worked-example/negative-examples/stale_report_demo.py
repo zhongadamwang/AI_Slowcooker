@@ -1,5 +1,5 @@
 import sys
-sys.path.insert(0, "/Users/adamwang/.openclaw/workspace/organizations/ai-slowcooker/projects/01 - AI_Slowcooker/src/.github/skills/model-validatealignment/scripts")
+sys.path.insert(0, "/Users/adamwang/.openclaw/workspace/organizations/ai-slowcooker/projects/01 - AI_Slowcooker/src/.github/skills/edps-model-validatealignment/scripts")
 from alignment_report import RoundState, is_stale, resolve_round_for_resume
 
 # Scenario: BND-CHILD-SW had a round that PASSED, recorded at domain_model v1.

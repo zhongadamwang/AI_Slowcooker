@@ -51,7 +51,7 @@
 ### Completed
 - [x] **T5: Create Hierarchy Management Skill**
   - **Priority**: High | **Effort**: 3-4 days | **Completed**: March 14, 2026
-  - Created new `hierarchy-management` skill at `.github/skills/hierarchy-management/SKILL.md`
+  - Created new `hierarchy-management` skill at `.github/skills/edps-hierarchy-management/SKILL.md`
   - Implements: eligibility validation, Level N+1 sub-process generation, folder naming, `main.md` generation, parent navigation updates, `hierarchy-metadata.json` management, rollback, statistics, and tree visualization
   - Added `references/hierarchy-metadata-schema.md` (JSON schema, node model, worked example) and `references/decomposition-patterns.md` (inference heuristics, Patterns A/B/C, level-by-level examples)
   - Created 24 test cases across 9 categories in `T5-test-cases.md`
@@ -106,7 +106,7 @@
 
 - [x] **T10: Create Hierarchy Validation Tools**
   - **Priority**: High | **Effort**: 2-3 days | **Completed**: March 14, 2026
-  - Created new `hierarchy-validation` skill at `.github/skills/hierarchy-validation/SKILL.md`
+  - Created new `hierarchy-validation` skill at `.github/skills/edps-hierarchy-validation/SKILL.md`
   - Implements 14 validation rules across 3 groups: Group HV (HV-1 through HV-5, cross-level type consistency), Group HX (HX-1 through HX-5, cross-reference integrity), Group HN (HN-1 through HN-4, naming and structure rules)
   - Supports full-tree and incremental (`--mode incremental`) single-branch validation
   - Auto-fix (`--fix`) for path-reconstruction and metadata issues (HX-1/2/3/4/5, HN-4); structural ERRORs (HV-*, HN-1/2/3) require human review
@@ -118,7 +118,7 @@
 
 - [x] **T11: Add Change Impact Analysis Across Levels**
   - **Priority**: Medium | **Effort**: 2-3 days | **Completed**: March 14, 2026
-  - Created new `change-impact-analysis` skill at `.github/skills/change-impact-analysis/SKILL.md`
+  - Created new `change-impact-analysis` skill at `.github/skills/edps-change-impact-analysis/SKILL.md`
   - Implements 8 rules across 2 groups: Group CI (CI-1–CI-5, artifact-level impact tracing) and Group CR (CR-1–CR-3, requirement change tracing)
   - Supports `--mode what-if` (default) and `--mode apply` (auto-repairs navigational artifacts); 5-level risk classification (NONE/LOW/MEDIUM/HIGH/CRITICAL)
   - Output `change-impact-report.json` is directly compatible with `change-management` skill's `affected_documents` format
@@ -128,7 +128,7 @@
 
 - [x] **T12: Build Documentation Automation**
   - **Priority**: Medium | **Effort**: 2-3 days | **Completed**: March 14, 2026
-  - Created new `documentation-automation` skill at `.github/skills/documentation-automation/SKILL.md`
+  - Created new `documentation-automation` skill at `.github/skills/edps-documentation-automation/SKILL.md`
   - Implements 6 workflow steps: §1 hierarchy level/process name detection (metadata or folder depth; acronym-aware PascalCase expansion), §2 participant inventory extraction, §3 `main.md` generation (breadcrumb, participant summary, VR-1/2/3 compliance table, decomposition status), §4 `process.md` generation (level-appropriate flowchart from message groups; loop/alt inference rules), §5 `collaboration.md` annotation and synthesis (missing stereotypes, boundary summary comments, level-appropriate box colors, new diagram synthesis from parent context), §6 `domain-model.md` generation (one class per participant, attributes from message labels, relationship arrows)
   - Includes Level Content Guide (calibrate depth by Level 0–3+), Template Customization (org-specific templates via `doc-templates/` with `{{placeholder}}` syntax), Integration table, and Validation Checklist
   - **Test results**: 32/32 test cases passed; 2 defects found and fixed (D-T12-01: acronym PascalCase expansion rule; D-T12-02: Level 0 omission of Relationships to Parent Domain in domain-model.md)
@@ -194,7 +194,7 @@ Skill conflict review (March 14, 2026) identified 5 conflicts between new Projec
 ### Completed
 - [x] **T13: Create Project 1 Migration Tools**
   - **Priority**: Medium | **Effort**: 2-3 days | **Completed**: March 15, 2026
-  - Created new `migration-tools` skill at `.github/skills/migration-tools/SKILL.md`
+  - Created new `migration-tools` skill at `.github/skills/edps-migration-tools/SKILL.md`
   - Implements 7-step workflow: source loading → stereotype inference (6 priority rules) → boundary detection (4 grouping rules) → enhanced diagram block generation → requirement traceability preservation → enhanced JSON generation → migration log
   - Supports `--mode preview/apply` and `--scope batch/diagram=<id>`; non-destructive (originals unchanged)
   - Registered in `INDEX.md` under Domain Modeling
@@ -319,7 +319,7 @@ T1 ──┬──► T2 ──┐
 - **Next Step**: Begin T3 (Mermaid Box Syntax Generation) or T4 (Boundary Validation Rules)
 
 ### March 14, 2026 - T5 Completed
-- Created new skill `hierarchy-management` at `.github/skills/hierarchy-management/SKILL.md`
+- Created new skill `hierarchy-management` at `.github/skills/edps-hierarchy-management/SKILL.md`
   - Full workflow: eligibility validation (control-only), level and folder name determination, Level N+1 diagram generation, `main.md` generation with parent/child navigation, parent file annotation, `hierarchy-metadata.json` management
   - Additional capabilities: hierarchy tree visualization (Mermaid `flowchart TD`), decomposition rollback, hierarchy statistics
   - Skill follows EDPS boundary rules (VR-1–VR-4) and integrates with `diagram-generatecollaboration` stereotype model
@@ -358,7 +358,7 @@ T1 ──┬──► T2 ──┐
 - **Next Step**: Begin T6 (Sub-Folder Generation)
 
 ### March 14, 2026 - T10 Completed
-- Created new skill `hierarchy-validation` at `.github/skills/hierarchy-validation/SKILL.md`
+- Created new skill `hierarchy-validation` at `.github/skills/edps-hierarchy-validation/SKILL.md`
   - 14 validation rules across 3 groups: Group HV (HV-1–HV-5, cross-level type consistency), Group HX (HX-1–HX-5, cross-reference integrity), Group HN (HN-1–HN-4, naming and structure)
   - Full-tree and incremental (`--mode incremental`) single-branch validation modes
   - Auto-fix (`--fix`) for path-reconstruction and metadata issues (HX-1/2/3/4/5, HN-4); structural ERRORs (HV-*, HN-1/2/3) generate remediation guidance requiring human review
@@ -373,7 +373,7 @@ T1 ──┬──► T2 ──┐
 - **Next Step**: Begin T11 (Change Impact Analysis) or T12 (Documentation Automation)
 
 ### March 14, 2026 - T12 Completed
-- Created new skill `documentation-automation` at `.github/skills/documentation-automation/SKILL.md`
+- Created new skill `documentation-automation` at `.github/skills/edps-documentation-automation/SKILL.md`
   - §1: Level and process name detection from `hierarchy-metadata.json` or folder path depth; acronym-aware PascalCase expansion (consecutive uppercase treated as single word unit)
   - §2: Participant inventory extraction (alias, type, label, box_name, involvement_count; message list with async flag)
   - §3: `main.md` generation with breadcrumb, participant summary table, VR-1/2/3 boundary rule compliance evaluation, decomposition status per control participant
@@ -402,7 +402,7 @@ T1 ──┬──► T2 ──┐
 
 ### March 15, 2026 — T13 and T14 Completed (Phase 4 In Progress)
 - **T13: Create Project 1 Migration Tools** ✅
-  - Created `migration-tools` skill at `.github/skills/migration-tools/SKILL.md`
+  - Created `migration-tools` skill at `.github/skills/edps-migration-tools/SKILL.md`
   - 7-step non-destructive migration workflow: source loading → 6-rule stereotype inference → 4-rule boundary grouping → enhanced diagram block generation → requirement traceability preservation → enhanced JSON generation → migration log
   - Flags: `--mode preview|apply`, `--scope batch|diagram=<id>`
   - Stereotype inference delegates rules from `diagram-generatecollaboration`; boundary box color palette aligned with §Box Syntax Generation

@@ -3,7 +3,7 @@
 **Task ID**: T5  
 **Test Case Author**: GitHub Copilot  
 **Test Date**: March 14, 2026  
-**References**: [T5 Task](../../tasks/T5-hierarchy-management.md), [SKILL.md](../../../../../.github/skills/hierarchy-management/SKILL.md)
+**References**: [T5 Task](../../tasks/T5-hierarchy-management.md), [SKILL.md](../../../../../.github/skills/edps-hierarchy-management/SKILL.md)
 
 ---
 

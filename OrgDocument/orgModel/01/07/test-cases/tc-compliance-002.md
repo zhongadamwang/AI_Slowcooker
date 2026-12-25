@@ -1,7 +1,7 @@
 <!-- Identifier: tc-compliance-002 -->
 <!-- Last Updated: 2026-12-13 -->
 
-# tc-compliance-002: Group B/C evaluation blocked and status BLOCKED when hierarchy-validation returns INVALID
+# tc-compliance-002: Group B/C evaluation blocked and status BLOCKED when edps-hierarchy-validation returns INVALID
 
 | Field | Value |
 |---|---|
@@ -18,4 +18,4 @@ A model tree and its hierarchy metadata.
 
 | # | Action | Expected result |
 |---|---|---|
-| 1 | Run `edps-compliance` on a case where: group B/C evaluation blocked and status BLOCKED when hierarchy-validation returns INVALID. | Group B/C evaluation blocked and status BLOCKED when hierarchy-validation returns INVALID. |
+| 1 | Run `edps-compliance` on a case where: group B/C evaluation blocked and status BLOCKED when edps-hierarchy-validation returns INVALID. | Group B/C evaluation blocked and status BLOCKED when edps-hierarchy-validation returns INVALID. |

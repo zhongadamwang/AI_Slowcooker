@@ -43,7 +43,7 @@ Bring the other skills that read or write hierarchy-metadata.json in line with s
 
 ## Outcome
 
-- **hierarchy-validation**: new rule HX-6 Box Boundary Consistency (ERROR) in SKILL.md, implemented by `.github/skills/hierarchy-validation/scripts/check_box_boundaries.py`. It reuses the build/refresh parser. Its 6 tests cover the pass case, a wrong box, a null box for a boxed participant, a diagram edited without refresh, a 1.2 file, and the real orgModel. The rule count is now 15 (README, process 01 main.md).
+- **hierarchy-validation**: new rule HX-6 Box Boundary Consistency (ERROR) in SKILL.md, implemented by `.github/skills/edps-hierarchy-validation/scripts/check_box_boundaries.py`. It reuses the build/refresh parser. Its 6 tests cover the pass case, a wrong box, a null box for a boxed participant, a diagram edited without refresh, a 1.2 file, and the real orgModel. The rule count is now 15 (README, process 01 main.md).
 - **orgmodel-update**: the EDPS-Hierarchy Guard previously triggered on the mere presence of `hierarchy-metadata.json`. After T05 that would have blocked direct updates to every process. It now triggers only for a boundary folder, or when a decomposition is recorded. The guard also gains step 5, which refreshes the metadata and orgModel index after writing a collaboration.md.
 - **documentation-automation**: Step 1 now reads `root_process` and the node for its folder (the old text named fields the schema does not have). The new Step 7 refreshes the metadata after writing a collaboration.md.
 - **edps-compliance**: HR-6 Metadata Currency now uses `build_metadata.py --check`, a content comparison, instead of file timestamps, which a fresh clone resets. It accepts 1.2 and 1.3.

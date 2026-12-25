@@ -7,7 +7,7 @@
 |---|---|
 | Category | Functional |
 | Process step | [3. Generate the UI model](../process.md) |
-| Skill | ui-generatemodel |
+| Skill | edps-ui-generatemodel |
 | Status | Planned |
 | Origin | Written by PRJ-10 T06 |
 

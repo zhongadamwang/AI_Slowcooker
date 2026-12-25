@@ -11,15 +11,15 @@
 ## Participants
 
 - **Developer** (actor): Runs the iteration project and asks for this work through Requirements Processing.
-- **Requirements Processing** (actor): The parent skill group in [01](../collaboration.md). It passes the Developer's requests to the AI Assistant and the results back (hierarchy-validation HV-2; PRJ-10 DD-008).
+- **Requirements Processing** (actor): The parent skill group in [01](../collaboration.md). It passes the Developer's requests to the AI Assistant and the results back (edps-hierarchy-validation HV-2; PRJ-10 DD-008).
 - **Requirement Source** (actor): A stakeholder or document that supplies requirements, through the Developer.
 - **AI Assistant** (boundary): The role that runs the skills for the Developer (DD-003).
-- **Requirements Sanitize** (control): `requirements-sanitize`.
-- **Requirements Ingest** (control): `requirements-ingest`.
-- **Requirements Merge** (control): `requirements-merge`.
-- **Goals Extraction** (control): `goals-extract`.
-- **W5H Analysis Step** (control): `process-w5h`.
-- **Scope Minimization** (control): `process-scopemin`.
+- **Requirements Sanitize** (control): `edps-requirements-sanitize`.
+- **Requirements Ingest** (control): `edps-requirements-ingest`.
+- **Requirements Merge** (control): `edps-requirements-merge`.
+- **Goals Extraction** (control): `edps-goals-extract`.
+- **W5H Analysis Step** (control): `edps-process-w5h`.
+- **Scope Minimization** (control): `edps-process-scopemin`.
 - **Source Material** (entity): The original documents in `artifacts/Source Materials/`.
 - **Sanitized Requirements** (entity): `sanitized-requirements.md` and its report.
 - **Requirements Set** (entity): `requirements.json/.md` and `goals.json/.md`.
@@ -31,7 +31,6 @@
 ```mermaid
 sequenceDiagram
     %% Stereotypes: Developer=actor, RequirementSource=actor, RequirementsProcessing=actor | AIAssistant=boundary | Sanitize=control, Ingest=control, Merge=control, GoalsExtraction=control, W5HAnalysisStep=control, ScopeMinimization=control | SourceMaterial=entity, SanitizedRequirements=entity, RequirementsSet=entity, W5HAnalysis=entity, ScopeAnalysis=entity
-    %% Not decomposed: Sanitize, Ingest, Merge, GoalsExtraction, W5HAnalysisStep, ScopeMinimization (each is one skill; PRJ-10 DD-005)
     participant Developer@{ "type": "actor", "label": "Developer" }
     participant RequirementSource@{ "type": "actor", "label": "Requirement Source" }
     participant RequirementsProcessing@{ "type": "actor", "label": "Requirements Processing" }
@@ -39,11 +38,17 @@ sequenceDiagram
     box Requirements Processing
         participant AIAssistant@{ "type": "boundary", "label": "AI Assistant" }
         participant Sanitize@{ "type": "control", "label": "Requirements Sanitize" }
+        %% Disposition: Sanitize → leaf-by-decision — one skill; not decomposed further (PRJ-10 DD-005)
         participant Ingest@{ "type": "control", "label": "Requirements Ingest" }
+        %% Disposition: Ingest → leaf-by-decision — one skill; not decomposed further (PRJ-10 DD-005)
         participant Merge@{ "type": "control", "label": "Requirements Merge" }
+        %% Disposition: Merge → leaf-by-decision — one skill; not decomposed further (PRJ-10 DD-005)
         participant GoalsExtraction@{ "type": "control", "label": "Goals Extraction" }
+        %% Disposition: GoalsExtraction → leaf-by-decision — one skill; not decomposed further (PRJ-10 DD-005)
         participant W5HAnalysisStep@{ "type": "control", "label": "W5H Analysis Step" }
+        %% Disposition: W5HAnalysisStep → leaf-by-decision — one skill; not decomposed further (PRJ-10 DD-005)
         participant ScopeMinimization@{ "type": "control", "label": "Scope Minimization" }
+        %% Disposition: ScopeMinimization → leaf-by-decision — one skill; not decomposed further (PRJ-10 DD-005)
         participant SourceMaterial@{ "type": "entity", "label": "Source Material" }
         participant SanitizedRequirements@{ "type": "entity", "label": "Sanitized Requirements" }
         participant RequirementsSet@{ "type": "entity", "label": "Requirements Set" }

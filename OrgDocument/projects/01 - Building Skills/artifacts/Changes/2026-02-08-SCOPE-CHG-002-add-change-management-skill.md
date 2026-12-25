@@ -32,7 +32,7 @@ Project scope expanded to 14 skills with addition of Change Management skill tha
 ## Impact Analysis
 ### Affected Documents
 - [x] [Task Tracking](../../tasks/task-tracking.md) - Added T16 task to Phase 2
-- [x] [Skill Specification](../../../../.github/skills/change-management/SKILL.md) - Created new skill
+- [x] [Skill Specification](../../../../.github/skills/edps-change-management/SKILL.md) - Created new skill
 - [ ] [Project Plan](../../project-plan.md) - May need timeline adjustment
 
 ### Affected Tasks  

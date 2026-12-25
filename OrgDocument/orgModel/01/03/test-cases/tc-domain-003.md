@@ -7,7 +7,7 @@
 |---|---|
 | Category | Functional |
 | Process step | [3. Propose new concepts](../process.md) |
-| Skill | domain-proposenewconcepts |
+| Skill | edps-domain-proposenewconcepts |
 | Status | Planned |
 | Origin | Written by PRJ-10 T04 |
 
@@ -18,4 +18,4 @@ Domain concepts and their alignment.
 
 | # | Action | Expected result |
 |---|---|---|
-| 1 | Run `domain-proposenewconcepts`. | `domain-newconcepts.json/.md` propose each missing concept with the requirements it covers and where it would fit. |
+| 1 | Run `edps-domain-proposenewconcepts`. | `domain-newconcepts.json/.md` propose each missing concept with the requirements it covers and where it would fit. |

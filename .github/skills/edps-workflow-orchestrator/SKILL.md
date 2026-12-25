@@ -1,15 +1,15 @@
 ---
 name: edps-workflow-orchestrator
-description: Run an EDPS workflow end to end across sessions - choose the standard, rapid, or compliance archetype, resolve which skills are available or blocked from the skill catalogue's prerequisites, run each skill's completion gate before marking it complete, track modeling rounds and their alignment status, and keep progress in project-state.json so work resumes where it stopped. Holds the Skill Catalogue (skill IDs S00-S42 and prerequisites). Use when the user wants to start, continue, or resume a full EDPS project workflow, asks for progress or the next step across a project, wants a skill skipped or marked complete, or needs the prerequisite order of skills.
+description: Run an EDPS workflow end to end across sessions - choose the standard, rapid, or compliance archetype, resolve which skills are available or blocked from the skill catalogue's prerequisites, run each skill's completion gate before marking it complete, track modeling rounds and their alignment status, and keep progress in project-state.json so work resumes where it stopped. Holds the Skill Catalogue (skill IDs S00-S43 and prerequisites). Use when the user wants to start, continue, or resume a full EDPS project workflow, asks for progress or the next step across a project, wants a skill skipped or marked complete, or needs the prerequisite order of skills.
 license: MIT
 metadata:
-  version: 2.0.0
-  last-updated: "2026-11-17"
+  version: 2.1.0
+  last-updated: "2026-12-24"
 ---
 
 # EDPS Workflow Orchestrator
 
-The central coordination hub for end-to-end EDPS methodology execution. Sits above `edps-skill-navigator` to provide workflow lifecycle management, prerequisite enforcement, and persistent project state across every EDPS skill in the catalogue below (skill IDs S00–S42).
+The central coordination hub for end-to-end EDPS methodology execution. Sits above `edps-skill-navigator` to provide workflow lifecycle management, prerequisite enforcement, and persistent project state across every EDPS skill in the catalogue below (skill IDs S00–S43).
 
 ## Intent
 
@@ -46,55 +46,56 @@ Every EDPS skill is registered below with its skill ID, category, and prerequisi
 
 | ID | Skill Name | Category | Prerequisite Skill IDs |
 |----|-----------|----------|-----------------------|
-| S00 | `requirements-sanitize` | Requirements | *(none — optional pre-step before S01)* |
-| S01 | `requirements-ingest` | Requirements | *(none; use S00 output when source is mixed-perspective)* |
-| S02 | `requirements-merge` | Requirements | S01 |
-| S03 | `goals-extract` | Requirements | S01 |
-| S04 | `process-w5h` | Requirements | S01 |
-| S05 | `process-scopemin` | Planning | S03 |
-| S06 | `domain-extractconcepts` | Domain | S01 |
-| S07 | `domain-alignentities` | Domain | S06 |
-| S08 | `domain-proposenewconcepts` | Domain | S07 |
-| S09 | `diagram-generatecollaboration` | Visualization | S06 |
-| S10 | `hierarchy-management` | Hierarchy | S09 |
-| S11 | `documentation-automation` | Documentation | S10 |
-| S12 | `hierarchy-validation` | Compliance | S10 |
+| S00 | `edps-requirements-sanitize` | Requirements | *(none — optional pre-step before S01)* |
+| S01 | `edps-requirements-ingest` | Requirements | *(none; use S00 output when source is mixed-perspective)* |
+| S02 | `edps-requirements-merge` | Requirements | S01 |
+| S03 | `edps-goals-extract` | Requirements | S01 |
+| S04 | `edps-process-w5h` | Requirements | S01 |
+| S05 | `edps-process-scopemin` | Planning | S03 |
+| S06 | `edps-domain-extractconcepts` | Domain | S01 |
+| S07 | `edps-domain-alignentities` | Domain | S06 |
+| S08 | `edps-domain-proposenewconcepts` | Domain | S07 |
+| S09 | `edps-diagram-generatecollaboration` | Visualization | S06 |
+| S10 | `edps-hierarchy-management` | Hierarchy | S09 |
+| S11 | `edps-documentation-automation` | Documentation | S10 |
+| S12 | `edps-hierarchy-validation` | Compliance | S10 |
 | S13 | `edps-compliance` | Compliance | S12 |
-| S14 | `migration-tools` | Hierarchy | S09 |
-| S15 | `plan-derivetasks` | Planning | S03, S05 |
-| S16 | `plan-estimateeffort` | Planning | S15 |
-| S17 | `plan-buildschedule` | Planning | S15, S16 |
-| S18 | `project-document-management` | Documentation | *(none)* |
-| S19 | `project-planning-tracking` | Planning | S17 |
-| S20 | `project-status-reporting` | Planning | S19 |
-| S21 | `change-management` | Change | S01 |
-| S22 | `change-impact-analysis` | Change | S21, S10 |
-| S23 | `process-merge` | Integration | S04, S09 |
-| S24 | `process-findtopandupdate` | Integration | S23 |
-| S25 | `model-integration` | Integration | S24 |
-| S26 | `orgmodel-update` | Integration | S11, S25 |
-| S27 | `integration-testing` | Validation | S26 |
-| S28 | `github-issue-create-update` | GitHub | S15 |
-| S29 | `github-issue-sync-status` | GitHub | S28 |
+| S14 | `edps-migration-tools` | Hierarchy | S09 |
+| S15 | `edps-plan-derivetasks` | Planning | S03, S05 |
+| S16 | `edps-plan-estimateeffort` | Planning | S15 |
+| S17 | `edps-plan-buildschedule` | Planning | S15, S16 |
+| S18 | `edps-project-document-management` | Documentation | *(none)* |
+| S19 | `edps-project-planning-tracking` | Planning | S17 |
+| S20 | `edps-project-status-reporting` | Planning | S19 |
+| S21 | `edps-change-management` | Change | S01 |
+| S22 | `edps-change-impact-analysis` | Change | S21, S10 |
+| S23 | `edps-process-merge` | Integration | S04, S09 |
+| S24 | `edps-process-findtopandupdate` | Integration | S23 |
+| S25 | `edps-model-integration` | Integration | S24 |
+| S26 | `edps-orgmodel-update` | Integration | S11, S25 |
+| S27 | `edps-integration-testing` | Validation | S26 |
+| S28 | `edps-github-issue-create-update` | GitHub | S15 |
+| S29 | `edps-github-issue-sync-status` | GitHub | S28 |
 | S30 | `edps-skill-navigator` | Meta | *(none — invokes others)* |
 | S31 | `edps-workflow-orchestrator` | Meta | *(none — this skill; not a DAG node)* |
-| S32 | `usecase-generatemodel` | Design & Visualization | S09, S10 *(boundary_type declared)* |
-| S33 | `screen-generateinventory` | Design & Visualization | S40 *(UI Model)*, S01 |
-| S34 | `screen-generatelayout` | Design & Visualization | S33 |
-| S35 | `screen-generatemockup` | Design & Visualization | S34 |
-| S36 | `screen-generateflow` | Design & Visualization | S33, S35 |
-| S37 | `screen-assembledocument` | Design & Visualization | S34, S35, S36 |
-| S38 | `screen-discussfeedback` | Design & Visualization | S35 |
-| S39 | `model-validatealignment` | Design & Visualization | S32 *(round-scoped; validates whichever of S32/S40 are in round scope)* |
-| S40 | `ui-generatemodel` | Design & Visualization | S32 *(software boundary only)* |
+| S32 | `edps-usecase-generatemodel` | Design & Visualization | S09, S10 *(boundary_type declared)* |
+| S33 | `edps-screen-generateinventory` | Design & Visualization | S40 *(UI Model)*, S01 |
+| S34 | `edps-screen-generatelayout` | Design & Visualization | S33 |
+| S35 | `edps-screen-generatemockup` | Design & Visualization | S34 |
+| S36 | `edps-screen-generateflow` | Design & Visualization | S33, S35 |
+| S37 | `edps-screen-assembledocument` | Design & Visualization | S34, S35, S36 |
+| S38 | `edps-screen-discussfeedback` | Design & Visualization | S35 |
+| S39 | `edps-model-validatealignment` | Design & Visualization | S32 *(round-scoped; validates whichever of S32/S40 are in round scope)* |
+| S40 | `edps-ui-generatemodel` | Design & Visualization | S32 *(software boundary only)* |
 | S41 | `skill-creator` | Meta | *(none — create-only; not a DAG node)* |
-| S42 | `org-model-map` | Visualization | S10 *(hierarchy metadata and index; a utility run on demand, not part of an archetype workflow)* |
+| S42 | `edps-org-model-map` | Visualization | S10 *(hierarchy metadata and index; a utility run on demand, not part of an archetype workflow)* |
+| S43 | `edps-process-navigator` | Visualization | S10 *(hierarchy metadata and index; a utility run on demand, not part of an archetype workflow)* |
 
-> **Note**: `skill-creator` (S41, meta, create-only) and `migration-tools` (deprecated, use `hierarchy-management --op migrate`) are catalogued but excluded from archetype workflows by default. Include them explicitly with the `--include-deprecated` flag. `requirements-sanitize` (S00) is an optional pre-step; it is included automatically when the orchestrator detects that the source document is not already a clean business requirements document.
+> **Note**: `skill-creator` (S41, meta, create-only) and `edps-migration-tools` (deprecated, use `edps-hierarchy-management --op migrate`) are catalogued but excluded from archetype workflows by default. Include them explicitly with the `--include-deprecated` flag. `edps-requirements-sanitize` (S00) is an optional pre-step; it is included automatically when the orchestrator detects that the source document is not already a clean business requirements document.
 >
 > **Category labels are names, not numbers.** `.github/skills/README.md` previously numbered its categories S1–S10 (and briefly "S11 — UI Prototyping"), which collided with skill IDs. Those labels are retired: where older project documents say "S5", read **Design & Visualization**; S33–S38 belong to that category alongside S32/S39/S40. No skill ID was renumbered by that change.
 >
-> **UI Prototyping skills (S32–S40) and Design & Visualization membership (PRJ-07, T06)**: `usecase-generatemodel` (S32) and `model-validatealignment` (S39) apply to *every* boundary identified during S09/S10, software or not — they are unconditionally part of the Design & Visualization phase, exactly like `diagram-generatecollaboration`/`hierarchy-management`. `ui-generatemodel` (S40) and the six `screen-*` skills (S33–S38) only ever produce output for a boundary whose `main.md` `## System Boundary` section declares `boundary_type: software` (see `hierarchy-management`'s stub template, T05) — a project with no software boundary completes S32/S39 against its non-software boundaries and simply never reaches S40/S33–S38, rather than being forced through an irrelevant UI phase. **The former S06-only UI-Model-readiness proxy is removed**: `screen-generateinventory` (S33) now has a real, auto-verifiable prerequisite on **S40** (`ui-generatemodel`), closing the gap this catalogue previously documented as "UI Model generation has no dedicated orchestrated skill of its own." See the [Modeling Rounds](#modeling-rounds-s32s39s40-lifecycle) section below for round/report lifecycle and non-bypassable alignment semantics.
+> **UI Prototyping skills (S32–S40) and Design & Visualization membership (PRJ-07, T06)**: `edps-usecase-generatemodel` (S32) and `edps-model-validatealignment` (S39) apply to *every* boundary identified during S09/S10, software or not — they are unconditionally part of the Design & Visualization phase, exactly like `edps-diagram-generatecollaboration`/`edps-hierarchy-management`. `edps-ui-generatemodel` (S40) and the six `screen-*` skills (S33–S38) only ever produce output for a boundary whose `main.md` `## System Boundary` section declares `boundary_type: software` (see `edps-hierarchy-management`'s stub template, T05) — a project with no software boundary completes S32/S39 against its non-software boundaries and simply never reaches S40/S33–S38, rather than being forced through an irrelevant UI phase. **The former S06-only UI-Model-readiness proxy is removed**: `edps-screen-generateinventory` (S33) now has a real, auto-verifiable prerequisite on **S40** (`edps-ui-generatemodel`), closing the gap this catalogue previously documented as "UI Model generation has no dedicated orchestrated skill of its own." See the [Modeling Rounds](#modeling-rounds-s32s39s40-lifecycle) section below for round/report lifecycle and non-bypassable alignment semantics.
 
 ---
 
@@ -110,45 +111,45 @@ Three canonical archetypes cover the most common EDPS project goals. Each is a n
 
 ```
 Phase 0 — Project Initialization
-  [S18] project-document-management        (parallel start point)
+  [S18] edps-project-document-management        (parallel start point)
 
 Phase 1 — Requirements Analysis
-  [S00] requirements-sanitize              (optional; recommended when source is a conversation, IT spec, or operational doc)
-  [S01] requirements-ingest                (requires: S18 OR project folder exists; input from S00 if executed)
-  [S02] requirements-merge                 (optional; requires: S01 + multiple sources)
-  [S03] goals-extract                      (requires: S01)
-  [S04] process-w5h                        (requires: S01)
-  [S05] process-scopemin                   (requires: S03)
+  [S00] edps-requirements-sanitize              (optional; recommended when source is a conversation, IT spec, or operational doc)
+  [S01] edps-requirements-ingest                (requires: S18 OR project folder exists; input from S00 if executed)
+  [S02] edps-requirements-merge                 (optional; requires: S01 + multiple sources)
+  [S03] edps-goals-extract                      (requires: S01)
+  [S04] edps-process-w5h                        (requires: S01)
+  [S05] edps-process-scopemin                   (requires: S03)
 
 Phase 2 — Domain Modeling
-  [S06] domain-extractconcepts             (requires: S01)
-  [S07] domain-alignentities               (requires: S06)
-  [S08] domain-proposenewconcepts          (requires: S07)   [optional]
+  [S06] edps-domain-extractconcepts             (requires: S01)
+  [S07] edps-domain-alignentities               (requires: S06)
+  [S08] edps-domain-proposenewconcepts          (requires: S07)   [optional]
 
 Phase 3 — Visualization & Hierarchy
-  [S09] diagram-generatecollaboration      (requires: S06)
-  [S10] hierarchy-management               (requires: S09)
-  [S11] documentation-automation           (requires: S10)
+  [S09] edps-diagram-generatecollaboration      (requires: S06)
+  [S10] edps-hierarchy-management               (requires: S09)
+  [S11] edps-documentation-automation           (requires: S10)
 
 Phase 4 — Compliance Validation
-  [S12] hierarchy-validation               (requires: S10)
+  [S12] edps-hierarchy-validation               (requires: S10)
   [S13] edps-compliance                    (requires: S12)
 
 Phase 5 — Planning
-  [S15] plan-derivetasks                   (requires: S03, S05)
-  [S16] plan-estimateeffort                (requires: S15)
-  [S17] plan-buildschedule                 (requires: S15, S16)
-  [S19] project-planning-tracking          (requires: S17)
+  [S15] edps-plan-derivetasks                   (requires: S03, S05)
+  [S16] edps-plan-estimateeffort                (requires: S15)
+  [S17] edps-plan-buildschedule                 (requires: S15, S16)
+  [S19] edps-project-planning-tracking          (requires: S17)
 
 Phase 6 — Integration
-  [S23] process-merge                      (requires: S04, S09)
-  [S24] process-findtopandupdate           (requires: S23)
-  [S25] model-integration                  (requires: S24)
-  [S26] orgmodel-update                    (requires: S11, S25)
+  [S23] edps-process-merge                      (requires: S04, S09)
+  [S24] edps-process-findtopandupdate           (requires: S23)
+  [S25] edps-model-integration                  (requires: S24)
+  [S26] edps-orgmodel-update                    (requires: S11, S25)
 
 Phase 7 — Final Validation
-  [S27] integration-testing               (requires: S26)
-  [S20] project-status-reporting          (requires: S19)
+  [S27] edps-integration-testing               (requires: S26)
+  [S20] edps-project-status-reporting          (requires: S19)
 ```
 
 **Parallel execution opportunities** (skills safe to run simultaneously within a phase):
@@ -164,19 +165,19 @@ Phase 7 — Final Validation
 **Duration estimate**: 4–8 hours for a focused sprint.
 
 ```
-[S03] goals-extract                        (requires: S01 already done)
-[S05] process-scopemin                     (requires: S03)
-[S06] domain-extractconcepts               (requires: S01 already done)
-[S09] diagram-generatecollaboration        (requires: S06)
-[S15] plan-derivetasks                     (requires: S03, S05)
-[S16] plan-estimateeffort                  (requires: S15)
-[S12] hierarchy-validation                 (requires: S09 via S10 implied)
+[S03] edps-goals-extract                        (requires: S01 already done)
+[S05] edps-process-scopemin                     (requires: S03)
+[S06] edps-domain-extractconcepts               (requires: S01 already done)
+[S09] edps-diagram-generatecollaboration        (requires: S06)
+[S15] edps-plan-derivetasks                     (requires: S03, S05)
+[S16] edps-plan-estimateeffort                  (requires: S15)
+[S12] edps-hierarchy-validation                 (requires: S09 via S10 implied)
 [S13] edps-compliance                      (requires: S12)
 ```
 
 **Parallel execution**: S06 ∥ S03 (after S01 verified complete); S15 ∥ S09 (after S03/S05 and S06 respectively).
 
-**Prerequisites**: S01 (`requirements-ingest`) must already be complete in project state. If not, orchestrator inserts S01 before the sprint.
+**Prerequisites**: S01 (`edps-requirements-ingest`) must already be complete in project state. If not, orchestrator inserts S01 before the sprint.
 
 ---
 
@@ -185,17 +186,17 @@ Phase 7 — Final Validation
 **Duration estimate**: 2–4 hours.
 
 ```
-[S10] hierarchy-management (--op validate)  (requires: S09 already done)
-[S12] hierarchy-validation                  (requires: S10)
+[S10] edps-hierarchy-management (--op validate)  (requires: S09 already done)
+[S12] edps-hierarchy-validation                  (requires: S10)
 [S13] edps-compliance                       (requires: S12)
-[S22] change-impact-analysis                (requires: S21 or skip if no changes)
-[S11] documentation-automation              (requires: S10)
-[S26] orgmodel-update                       (requires: S11)
-[S27] integration-testing                   (requires: S26)
-[S20] project-status-reporting              (requires: S19 or standalone)
+[S22] edps-change-impact-analysis                (requires: S21 or skip if no changes)
+[S11] edps-documentation-automation              (requires: S10)
+[S26] edps-orgmodel-update                       (requires: S11)
+[S27] edps-integration-testing                   (requires: S26)
+[S20] edps-project-status-reporting              (requires: S19 or standalone)
 ```
 
-**Prerequisites**: S09 (`diagram-generatecollaboration`) output must exist. If `hierarchy-metadata.json` is absent, S10 must run in full decomposition mode first.
+**Prerequisites**: S09 (`edps-diagram-generatecollaboration`) output must exist. If `hierarchy-metadata.json` is absent, S10 must run in full decomposition mode first.
 
 ---
 
@@ -207,39 +208,39 @@ Phase 7 — Final Validation
 
 ```
 Design & Visualization — Unconditional (every boundary, software or not)
-  [S09] diagram-generatecollaboration        (requires: S06)
-  [S10] hierarchy-management                  (requires: S09; declares boundary_type per boundary)
-  [S11] documentation-automation               (requires: S10)
-  [S32] usecase-generatemodel                  (requires: S09, S10 with boundary_type declared — not 'unknown')
-  [S39] model-validatealignment                (requires: S32; end-of-round, see Modeling Rounds below)
+  [S09] edps-diagram-generatecollaboration        (requires: S06)
+  [S10] edps-hierarchy-management                  (requires: S09; declares boundary_type per boundary)
+  [S11] edps-documentation-automation               (requires: S10)
+  [S32] edps-usecase-generatemodel                  (requires: S09, S10 with boundary_type declared — not 'unknown')
+  [S39] edps-model-validatealignment                (requires: S32; end-of-round, see Modeling Rounds below)
 
 Design & Visualization — Conditional on boundary_type: software (per boundary)
-  [S40] ui-generatemodel                       (requires: S32, boundary_type == software)
-  [S33] screen-generateinventory               (requires: S40, S01)
-  [S34] screen-generatelayout                  (requires: S33)
-  [S35] screen-generatemockup                  (requires: S34)
-  [S36] screen-generateflow                    (requires: S33, S35)
-  [S37] screen-assembledocument                (requires: S34, S35, S36)
-  [S38] screen-discussfeedback                 (requires: S35)
+  [S40] edps-ui-generatemodel                       (requires: S32, boundary_type == software)
+  [S33] edps-screen-generateinventory               (requires: S40, S01)
+  [S34] edps-screen-generatelayout                  (requires: S33)
+  [S35] edps-screen-generatemockup                  (requires: S34)
+  [S36] edps-screen-generateflow                    (requires: S33, S35)
+  [S37] edps-screen-assembledocument                (requires: S34, S35, S36)
+  [S38] edps-screen-discussfeedback                 (requires: S35)
 ```
 
 **Parallel execution opportunities**: S36 and S37 both only require S34/S35 (plus S33 for S36) and can run in either order or in parallel once their shared prerequisites are satisfied; S38 can begin as soon as S35 produces at least one screen's mockup, independent of whether S36/S37 have run yet. S32/S39 can run per-boundary in parallel across independent, non-overlapping boundaries.
 
-**S32/S39 are unconditional Design & Visualization members; S40/S33–S38 remain conditional on boundary_type.** Every EDPS project that reaches this phase runs `usecase-generatemodel` and `model-validatealignment` against every identified boundary — these are not an optional extension, unlike the removed "UI Prototyping Extension" framing. What remains genuinely conditional is **UI execution**: `ui-generatemodel` (S40) and the six `screen-*` skills only ever engage for a boundary whose `main.md` declares `boundary_type: software`. A project with zero software boundaries completes S32/S39 for all its boundaries and simply never reaches S40/S33–S38 — this is the correct, documented outcome (R-011), not an incomplete workflow.
+**S32/S39 are unconditional Design & Visualization members; S40/S33–S38 remain conditional on boundary_type.** Every EDPS project that reaches this phase runs `edps-usecase-generatemodel` and `edps-model-validatealignment` against every identified boundary — these are not an optional extension, unlike the removed "UI Prototyping Extension" framing. What remains genuinely conditional is **UI execution**: `edps-ui-generatemodel` (S40) and the six `screen-*` skills only ever engage for a boundary whose `main.md` declares `boundary_type: software`. A project with zero software boundaries completes S32/S39 for all its boundaries and simply never reaches S40/S33–S38 — this is the correct, documented outcome (R-011), not an incomplete workflow.
 
-**The former S06-only UI-Model-readiness proxy is removed.** `screen-generateinventory` (S33) now has a real, orchestrator-verifiable prerequisite on **S40** (`ui-generatemodel`'s completion), not merely "S06 has run" as a necessary-but-insufficient stand-in. The orchestrator can now mark S33 `available` only once S40 has actually produced a non-empty `ui-model.json` for at least one software boundary — closing the gap this catalogue previously had to document as a manual pre-condition workaround.
+**The former S06-only UI-Model-readiness proxy is removed.** `edps-screen-generateinventory` (S33) now has a real, orchestrator-verifiable prerequisite on **S40** (`edps-ui-generatemodel`'s completion), not merely "S06 has run" as a necessary-but-insufficient stand-in. The orchestrator can now mark S33 `available` only once S40 has actually produced a non-empty `ui-model.json` for at least one software boundary — closing the gap this catalogue previously had to document as a manual pre-condition workaround.
 
 #### Modeling Rounds (S32/S39/S40 lifecycle)
 
-A **modeling round** (full definition: [cross-model-alignment-contract.md](../model-validatealignment/references/cross-model-alignment-contract.md) Section 4) is a bounded creation/revision of the domain/process/use-case/UI models for one or more boundaries, concluding in an **Alignment Report** (`PASS` / `NEEDS_CLARIFICATION` / `INVALID_INPUT`). This is layered on top of the existing linear DAG above — it is **not** a cyclic DAG node; refinement is represented as a **new round**, not a new graph edge back to an earlier skill.
+A **modeling round** (full definition: [cross-model-alignment-contract.md](../edps-model-validatealignment/references/cross-model-alignment-contract.md) Section 4) is a bounded creation/revision of the domain/process/use-case/UI models for one or more boundaries, concluding in an **Alignment Report** (`PASS` / `NEEDS_CLARIFICATION` / `INVALID_INPUT`). This is layered on top of the existing linear DAG above — it is **not** a cyclic DAG node; refinement is represented as a **new round**, not a new graph edge back to an earlier skill.
 
-**Project state additions** (see [Project State Schema](#project-state-schema) below for the full `modeling_rounds` field): each round records its `round_id`, `boundary_scope`, `source_model_versions` (as they stood when the round ran), and its `status`. `S39`'s own `completed` state in the `skills` map means "at least one round has reached a terminal status" — it does **not** by itself mean every round is `PASS`; the orchestrator must inspect `modeling_rounds` for the actual per-boundary status, exactly as `model-validatealignment`'s own `resolve_round_for_resume()` does (see its `scripts/alignment_report.py`).
+**Project state additions** (see [Project State Schema](#project-state-schema) below for the full `modeling_rounds` field): each round records its `round_id`, `boundary_scope`, `source_model_versions` (as they stood when the round ran), and its `status`. `S39`'s own `completed` state in the `skills` map means "at least one round has reached a terminal status" — it does **not** by itself mean every round is `PASS`; the orchestrator must inspect `modeling_rounds` for the actual per-boundary status, exactly as `edps-model-validatealignment`'s own `resolve_round_for_resume()` does (see its `scripts/alignment_report.py`).
 
-**Running a round's validation.** Run `python3 .github/skills/model-validatealignment/scripts/validate_alignment.py --round-id <id> --root <process or boundary folder> --output-dir "<project>/artifacts/Analysis"` from the repository root. It writes the round report and `alignment-status.json` (the latest round's status and model versions), which is what the S39 completion gate reads. Copy that file's `status` and `source_model_versions` into `modeling_rounds` for each boundary in scope.
+**Running a round's validation.** Run `python3 .github/skills/edps-model-validatealignment/scripts/validate_alignment.py --round-id <id> --root <process or boundary folder> --output-dir "<project>/artifacts/Analysis"` from the repository root. It writes the round report and `alignment-status.json` (the latest round's status and model versions), which is what the S39 completion gate reads. Copy that file's `status` and `source_model_versions` into `modeling_rounds` for each boundary in scope.
 
-**Non-bypassable alignment, across every mode and archetype.** A round's `PASS` status can only be set by `model-validatealignment`'s own validator actually running against current artifacts (contract Section 4.4). This is explicitly **not** subject to:
+**Non-bypassable alignment, across every mode and archetype.** A round's `PASS` status can only be set by `edps-model-validatealignment`'s own validator actually running against current artifacts (contract Section 4.4). This is explicitly **not** subject to:
 - `collaboration_mode` (`solo` vs. `traditional`) — unlike `stakeholder_confirmation` gate checks, whose severity depends on collaboration mode (see Skill Completion Gates below), alignment-round status has no severity-resolution step at all. There is no code path, solo or traditional, that converts a `NEEDS_CLARIFICATION`/`INVALID_INPUT` round into `PASS` without an actual revalidation.
-- Workflow archetype (`standard`/`rapid`/`compliance`) — `rapid`'s generally more lenient gate severities (see each skill's `gate.json` `workflow_archetypes` field) do not apply to round status; `model-validatealignment`'s own `gate.json` keeps `workflow_archetypes.rapid: "hard"` specifically so a rapid-archetype project cannot soften this check the way other skills' soft checks are allowed to relax.
+- Workflow archetype (`standard`/`rapid`/`compliance`) — `rapid`'s generally more lenient gate severities (see each skill's `gate.json` `workflow_archetypes` field) do not apply to round status; `edps-model-validatealignment`'s own `gate.json` keeps `workflow_archetypes.rapid: "hard"` specifically so a rapid-archetype project cannot soften this check the way other skills' soft checks are allowed to relax.
 - `orchestrate skip` — skipping `S39` is logged to `skip_audit` exactly like skipping any other skill, but a skipped `S39` means the round was never validated, not that it passed. The orchestrator must never report a boundary as "aligned" on the strength of a skipped validation.
 
 **Revision invalidates prior rounds.** If `orchestrate resume` finds that any model document within a prior round's `boundary_scope` has a newer version than that round's recorded `source_model_versions`, the prior round's `PASS` (if it was `PASS`) is **stale** — the orchestrator must not report that boundary as currently aligned; it must surface "revalidation required" and treat `S39` as `available` again for that boundary, not `completed`. This mirrors `resolve_round_for_resume()`'s `'stale'` return value exactly.
@@ -283,18 +284,18 @@ When a user attempts to invoke a blocked skill, the orchestrator returns:
 ```json
 {
   "event": "skill_blocked",
-  "skill": "hierarchy-validation",
+  "skill": "edps-hierarchy-validation",
   "skill_id": "S12",
   "reason": "Prerequisites not satisfied",
   "blocking_prerequisites": [
     {
-      "skill": "hierarchy-management",
+      "skill": "edps-hierarchy-management",
       "skill_id": "S10",
       "state": "not_started",
-      "resolution": "Run hierarchy-management to decompose control-type participants before running hierarchy-validation."
+      "resolution": "Run edps-hierarchy-management to decompose control-type participants before running edps-hierarchy-validation."
     }
   ],
-  "suggested_action": "Invoke hierarchy-management first, then return to hierarchy-validation."
+  "suggested_action": "Invoke edps-hierarchy-management first, then return to edps-hierarchy-validation."
 }
 ```
 
@@ -324,7 +325,7 @@ The project state object is the single source of truth for where a project stand
   },
   "skills": {
     "S01": {
-      "skill_name": "requirements-ingest",
+      "skill_name": "edps-requirements-ingest",
       "state": "not_started | available | in_progress | completed | skipped",
       "started_at": "ISO-8601 or null",
       "completed_at": "ISO-8601 or null",
@@ -336,7 +337,7 @@ The project state object is the single source of truth for where a project stand
   "skip_audit": [
     {
       "skill_id": "S08",
-      "skill_name": "domain-proposenewconcepts",
+      "skill_name": "edps-domain-proposenewconcepts",
       "skipped_at": "ISO-8601",
       "justification": "string — required",
       "session_id": "uuid"
@@ -384,7 +385,7 @@ The project state object is the single source of truth for where a project stand
 }
 ```
 
-**`modeling_rounds` and `resume` staleness checking**: on `orchestrate resume`, for every boundary present in `modeling_rounds`, the orchestrator re-reads that boundary's actual current `domain-model.md`/`process.md`/`use-case-model.json`/`ui-model.json` and compares against the recorded `source_model_versions` by running `python3 .github/skills/model-validatealignment/scripts/validate_alignment.py --check-stale <round report .json>` (exit code 0 = still valid, 3 = stale). If stale, the orchestrator sets that boundary's `status` to `"stale"` in the resumption summary (not silently left as the old `"PASS"`) and marks `S39` `available` again for that boundary, regardless of whether `S39`'s overall `skills` map entry still shows `completed` from an earlier, now-superseded round.
+**`modeling_rounds` and `resume` staleness checking**: on `orchestrate resume`, for every boundary present in `modeling_rounds`, the orchestrator re-reads that boundary's actual current `domain-model.md`/`process.md`/`use-case-model.json`/`ui-model.json` and compares against the recorded `source_model_versions` by running `python3 .github/skills/edps-model-validatealignment/scripts/validate_alignment.py --check-stale <round report .json>` (exit code 0 = still valid, 3 = stale). If stale, the orchestrator sets that boundary's `status` to `"stale"` in the resumption summary (not silently left as the old `"PASS"`) and marks `S39` `available` again for that boundary, regardless of whether `S39`'s overall `skills` map entry still shows `completed` from an earlier, now-superseded round.
 
 ### Serialization and Resumption
 
@@ -395,7 +396,7 @@ The project state object is the single source of truth for where a project stand
 2. Validates the schema version; if mismatched, runs migration
 3. Rebuilds the DAG from the current `skills` states
 4. Surfaces the `available` skills as the next steps
-5. Generates a resumption summary: "Session resumed. 5/12 skills complete. Next available: hierarchy-management, goals-extract (parallel)."
+5. Generates a resumption summary: "Session resumed. 5/12 skills complete. Next available: edps-hierarchy-management, edps-goals-extract (parallel)."
 
 ---
 
@@ -432,10 +433,10 @@ Events: `workflow_started`, `skill_completed`, `skill_skipped`, `skill_failed`, 
 ║  Phase 7 — Validation    ║  ⬜ 0/2                          ║
 ╠══════════════════════════╩═══════════════════════════════════╣
 ║  ▶ AVAILABLE NOW (2):                                       ║
-║    1. domain-alignentities    [S07]  ~30 min  ← NEXT       ║
-║    2. plan-derivetasks        [S15]  ~45 min  (parallel ✓) ║
+║    1. edps-domain-alignentities    [S07]  ~30 min  ← NEXT       ║
+║    2. edps-plan-derivetasks        [S15]  ~45 min  (parallel ✓) ║
 ╠══════════════════════════════════════════════════════════════╣
-║  🔒 BLOCKED (waiting on S07):  diagram-generatecollaboration║
+║  🔒 BLOCKED (waiting on S07):  edps-diagram-generatecollaboration║
 ╚══════════════════════════════════════════════════════════════╝
 ```
 
@@ -444,23 +445,23 @@ Events: `workflow_started`, `skill_completed`, `skill_skipped`, `skill_failed`, 
 ### Full dependency tree (shown with `orchestrate status --verbose`)
 
 ```
-requirements-ingest [S01] ✅
-├── goals-extract [S03] ✅
-│   └── process-scopemin [S05] ✅
-│       └── plan-derivetasks [S15] ▶  ← available
-│           ├── plan-estimateeffort [S16] ⬜
-│           └── plan-buildschedule [S17] ⬜
-├── process-w5h [S04] ✅
-├── domain-extractconcepts [S06] ✅
-│   └── domain-alignentities [S07] ▶  ← available
-│       ├── domain-proposenewconcepts [S08] ⬜ (optional)
-│       └── diagram-generatecollaboration [S09] ⬜
-│           └── hierarchy-management [S10] ⬜
-│               ├── documentation-automation [S11] ⬜
-│               │   └── orgmodel-update [S26] ⬜
-│               └── hierarchy-validation [S12] ⬜
+edps-requirements-ingest [S01] ✅
+├── edps-goals-extract [S03] ✅
+│   └── edps-process-scopemin [S05] ✅
+│       └── edps-plan-derivetasks [S15] ▶  ← available
+│           ├── edps-plan-estimateeffort [S16] ⬜
+│           └── edps-plan-buildschedule [S17] ⬜
+├── edps-process-w5h [S04] ✅
+├── edps-domain-extractconcepts [S06] ✅
+│   └── edps-domain-alignentities [S07] ▶  ← available
+│       ├── edps-domain-proposenewconcepts [S08] ⬜ (optional)
+│       └── edps-diagram-generatecollaboration [S09] ⬜
+│           └── edps-hierarchy-management [S10] ⬜
+│               ├── edps-documentation-automation [S11] ⬜
+│               │   └── edps-orgmodel-update [S26] ⬜
+│               └── edps-hierarchy-validation [S12] ⬜
 │                   └── edps-compliance [S13] ⬜
-└── requirements-merge [S02] ⊘ (skipped — single source)
+└── edps-requirements-merge [S02] ⊘ (skipped — single source)
 ```
 
 ---
@@ -480,7 +481,7 @@ python3 .github/skills/edps-workflow-orchestrator/scripts/run_gate.py <skill-nam
     [--archetype standard|rapid|compliance] [--json]
 ```
 
-Pass `--process` for skills that write into an orgModel process folder (S09, S10, S11) and `--boundary` for skills that work on one boundary (S32, S40); run those gates once per folder. The collaboration mode is read from `project-metadata.json`.
+Pass `--process` for skills that write into an orgModel process folder (S09, S10, S11) and `--boundary` for skills that work on one boundary (S32, S40); run those gates once per folder. The collaboration mode is read from `project-metadata.json`. S10's gate needs every control in the process to be decomposed or to have a recorded disposition (`edps-hierarchy-validation` HC-1, check type `hierarchy_rules`); one decomposition is not enough. Under `rapid`, where S10's gate is soft, a missing disposition is a warning.
 
 | Runner status | Exit code | What the orchestrator does |
 |---|---|---|
@@ -494,7 +495,7 @@ Pass `--process` for skills that write into an orgModel process folder (S09, S10
 How severity resolves (full detail in [references/gate-schema.md](references/gate-schema.md)):
 
 - A check is `hard` or `soft` as declared. The only exception is `stakeholder_confirmation`, which is hard in `traditional` mode and soft (self-attested) in `solo` mode. No other check type is affected by collaboration mode.
-- Each gate states, per archetype, whether its hard failures block (`hard`), only warn (`soft`), or whether the gate is skipped (`bypass`). `model-validatealignment` (S39) is `hard` in every archetype, and none of its checks is a stakeholder confirmation, so neither archetype nor collaboration mode can soften it.
+- Each gate states, per archetype, whether its hard failures block (`hard`), only warn (`soft`), or whether the gate is skipped (`bypass`). `edps-model-validatealignment` (S39) is `hard` in every archetype, and none of its checks is a stakeholder confirmation, so neither archetype nor collaboration mode can soften it.
 - In the `compliance` archetype a quality score below 0.80 also blocks.
 
 When a `stakeholder_confirmation` check passes by solo self-attestation, append the confirmation record (shape in the gate schema reference) to `project-state.json`.
@@ -507,7 +508,7 @@ The gate check types, path scopes, `applies_when` conditions, and the quality sc
 
 ```json
 {
-  "skill": "requirements-ingest",
+  "skill": "edps-requirements-ingest",
   "skill_id": "S01",
   "archetype": "standard",
   "collaboration_mode": "solo",
@@ -570,7 +571,7 @@ Commands are requests to this skill in the conversation (for example "orchestrat
 
 **Gate integration example**:
 ```bash
-> orchestrate complete requirements-ingest
+> orchestrate complete edps-requirements-ingest
 
 ⏳ Evaluating skill completion gates...
 
@@ -583,9 +584,9 @@ Commands are requests to this skill in the conversation (for example "orchestrat
 
 Continue with completion? (Y/n) y
 
-🎯 requirements-ingest marked complete
+🎯 edps-requirements-ingest marked complete
 📊 Dashboard: 1/12 skills complete (8% progress)
-🔄 Next available: goals-extract, process-w5h (can run in parallel)
+🔄 Next available: edps-goals-extract, edps-process-w5h (can run in parallel)
 ```
 
 ### `orchestrate skip [skill-id-or-name] --justification "..."`
@@ -601,7 +602,7 @@ Continue with completion? (Y/n) y
 
 ### `orchestrate add-skill [skill-name] --after [skill-id]`
 **Purpose**: Insert an ad-hoc skill execution into the current workflow at a specified position.  
-**Use case**: Adding `change-management` mid-workflow after a requirements change.
+**Use case**: Adding `edps-change-management` mid-workflow after a requirements change.
 
 ---
 
@@ -635,10 +636,11 @@ Both skills read the same Skill Catalogue. The navigator answers single requests
 ---
 
 **Version History**:
+- **2.1.0** (2026-12-24): Catalogued `edps-process-navigator` (S43, Visualization), a utility run on demand like `edps-org-model-map`.
 - **2.0.0** (2026-11-17): Removed descriptions of components that do not exist (a separate `skill-completion-gates` consumer of emitted events, an NLP engine, latency targets); events are a history log in `project-state.json`; gate evaluation is by `scripts/run_gate.py`.
-- **1.4.0** (2026-11-15): Gate evaluation is now executable — `scripts/run_gate.py` evaluates any skill's `gate.json` against real files and `--lint` validates the gate definitions; the JavaScript pseudo-code that previously stood in for it is removed and the gate schema is documented in `references/gate-schema.md`. Round validation and staleness checks now name `model-validatealignment`'s `validate_alignment.py`.
+- **1.4.0** (2026-11-15): Gate evaluation is now executable — `scripts/run_gate.py` evaluates any skill's `gate.json` against real files and `--lint` validates the gate definitions; the JavaScript pseudo-code that previously stood in for it is removed and the gate schema is documented in `references/gate-schema.md`. Round validation and staleness checks now name `edps-model-validatealignment`'s `validate_alignment.py`.
 - **1.3.1** (2026-11-15): Review fixes — removed the code fence that wrapped this file (its frontmatter did not parse); moved `version`/`last-updated` under `metadata`; added catalogue rows for `edps-workflow-orchestrator` (S31) and `skill-creator` (S41) and aligned every `gate.json` `skill_id` with this catalogue; retired the numbered category labels (S1–S10) in favour of category names; removed hard-coded skill counts.
-- **1.3.0** (2026-11-08): PRJ-07/T06 — Removed the standalone "S11 — UI Prototyping" category; S33–S38 are now catalogued as members of **S5 — Design & Visualization**, no skill IDs renumbered. Registered `usecase-generatemodel` (S32, filling the one existing catalogue gap), `model-validatealignment` (S39), and `ui-generatemodel` (S40). Replaced the former S06-only UI-Model-readiness proxy with a real prerequisite: S33 now requires S40's completion. Added the `modeling_rounds` project-state field and round/revision staleness-checking on `orchestrate resume`. Documented that alignment-round (S39) completion is non-bypassable across `collaboration_mode` and workflow archetype — its gate checks are never `stakeholder_confirmation` type, so `resolveCheckSeverity()` cannot soften them.
-- **1.2.0** (2026-10-27): Registered UI Prototyping extension skills S33–S38 (`screen-generateinventory`, `screen-generatelayout`, `screen-generatemockup`, `screen-generateflow`, `screen-assembledocument`, `screen-discussfeedback`) per Project 06 T10. Added as an optional extension, not folded into the three named archetypes, since not every project has a UI component. Documented the UI Model dependency gap (no dedicated orchestrated skill yet for UI Model generation itself).
+- **1.3.0** (2026-11-08): PRJ-07/T06 — Removed the standalone "S11 — UI Prototyping" category; S33–S38 are now catalogued as members of **S5 — Design & Visualization**, no skill IDs renumbered. Registered `edps-usecase-generatemodel` (S32, filling the one existing catalogue gap), `edps-model-validatealignment` (S39), and `edps-ui-generatemodel` (S40). Replaced the former S06-only UI-Model-readiness proxy with a real prerequisite: S33 now requires S40's completion. Added the `modeling_rounds` project-state field and round/revision staleness-checking on `orchestrate resume`. Documented that alignment-round (S39) completion is non-bypassable across `collaboration_mode` and workflow archetype — its gate checks are never `stakeholder_confirmation` type, so `resolveCheckSeverity()` cannot soften them.
+- **1.2.0** (2026-10-27): Registered UI Prototyping extension skills S33–S38 (`edps-screen-generateinventory`, `edps-screen-generatelayout`, `edps-screen-generatemockup`, `edps-screen-generateflow`, `edps-screen-assembledocument`, `edps-screen-discussfeedback`) per Project 06 T10. Added as an optional extension, not folded into the three named archetypes, since not every project has a UI component. Documented the UI Model dependency gap (no dedicated orchestrated skill yet for UI Model generation itself).
 - **1.1.0** (2026-10-22): Prior update (see git history for details).
 - **1.0.0** (2026-03-16): Initial release.

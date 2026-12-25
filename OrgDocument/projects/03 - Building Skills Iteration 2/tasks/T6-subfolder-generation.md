@@ -77,7 +77,7 @@ Implement automatic folder structure creation for decomposed processes. Each tim
 
 ## Implementation Notes
 
-- Extended `.github/skills/hierarchy-management/SKILL.md` with:
+- Extended `.github/skills/edps-hierarchy-management/SKILL.md` with:
   - §2a Special Character Sanitization rules and regex contract
   - §2b Naming Collision Resolution (exact/name/ordinal variants)
   - §4b `process.md` template with inferred flowchart from collaboration messages

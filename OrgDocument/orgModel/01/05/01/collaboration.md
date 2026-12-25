@@ -11,19 +11,19 @@
 ## Participants
 
 - **Developer** (actor): Runs the iteration project and asks for this work through Process Modeling and Hierarchy.
-- **Process Modeling and Hierarchy** (actor): The parent skill group in [01/05](../collaboration.md). It passes the Developer's requests to the AI Assistant and the results back (hierarchy-validation HV-2; PRJ-10 DD-008).
+- **Process Modeling and Hierarchy** (actor): The parent skill group in [01/05](../collaboration.md). It passes the Developer's requests to the AI Assistant and the results back (edps-hierarchy-validation HV-2; PRJ-10 DD-008).
 - **AI Assistant** (boundary): The role that runs the skills for the Developer (DD-003).
-- **Diagram Generation** (control): `diagram-generatecollaboration`: draws collaboration and class diagrams and checks boundaries.
-- **Hierarchy Management** (control): `hierarchy-management`: decomposes a control participant into a sub-model folder and refreshes the metadata.
-- **Documentation Automation** (control): `documentation-automation`: writes a level's main, process, collaboration and domain-model documents.
-- **Migration Tools** (control): `migration-tools`: converts trees made with earlier skill versions.
-- **Org Model Map Build** (control): `org-model-map`: builds the single-file map page.
+- **Diagram Generation** (control): `edps-diagram-generatecollaboration`: draws collaboration and class diagrams and checks boundaries.
+- **Hierarchy Management** (control): `edps-hierarchy-management`: decomposes a control participant into a sub-model folder and refreshes the metadata.
+- **Documentation Automation** (control): `edps-documentation-automation`: writes a level's main, process, collaboration and domain-model documents.
+- **Migration Tools** (control): `edps-migration-tools`: converts trees made with earlier skill versions.
+- **Org Model Map Build** (control): `edps-org-model-map`: builds the single-file map page.
 - **Domain Concepts** (entity): The project's extracted concepts, read as input.
 - **Collaboration Diagram** (entity): A model folder's `collaboration.md`.
 - **Boundary Validation Report** (entity): `boundary-validation-report.json`: results of VR-1 to VR-4.
 - **Model Folder** (entity): A numbered model folder and its documents.
 - **Hierarchy Metadata** (entity): `hierarchy-metadata.json` and the hierarchy index.
-- **Migration Report** (entity): The preview or conversion report of `migration-tools`.
+- **Migration Report** (entity): The preview or conversion report of `edps-migration-tools`.
 - **Org Model Map Page** (entity): The `org-model-map.html` page.
 
 ## Interaction Diagram
@@ -31,17 +31,21 @@
 ```mermaid
 sequenceDiagram
     %% Stereotypes: Developer=actor, ProcessModeling=actor | AIAssistant=boundary | DiagramGeneration=control, HierarchyManagement=control, DocumentationAutomation=control, MigrationTools=control, OrgModelMapBuild=control | DomainConcepts=entity, CollaborationDiagram=entity, BoundaryValidationReport=entity, ModelFolder=entity, HierarchyMetadata=entity, MigrationReport=entity, OrgModelMapPage=entity
-    %% Not decomposed: DiagramGeneration, HierarchyManagement, DocumentationAutomation, MigrationTools, OrgModelMapBuild (each is one skill; PRJ-10 DD-005)
     participant Developer@{ "type": "actor", "label": "Developer" }
     participant ProcessModeling@{ "type": "actor", "label": "Process Modeling and Hierarchy" }
 
     box Process Modeling
         participant AIAssistant@{ "type": "boundary", "label": "AI Assistant" }
         participant DiagramGeneration@{ "type": "control", "label": "Diagram Generation" }
+        %% Disposition: DiagramGeneration → leaf-by-decision — one skill; not decomposed further (PRJ-10 DD-005)
         participant HierarchyManagement@{ "type": "control", "label": "Hierarchy Management" }
+        %% Disposition: HierarchyManagement → leaf-by-decision — one skill; not decomposed further (PRJ-10 DD-005)
         participant DocumentationAutomation@{ "type": "control", "label": "Documentation Automation" }
+        %% Disposition: DocumentationAutomation → leaf-by-decision — one skill; not decomposed further (PRJ-10 DD-005)
         participant MigrationTools@{ "type": "control", "label": "Migration Tools" }
+        %% Disposition: MigrationTools → leaf-by-decision — one skill; not decomposed further (PRJ-10 DD-005)
         participant OrgModelMapBuild@{ "type": "control", "label": "Org Model Map Build" }
+        %% Disposition: OrgModelMapBuild → leaf-by-decision — one skill; not decomposed further (PRJ-10 DD-005)
         participant DomainConcepts@{ "type": "entity", "label": "Domain Concepts" }
         participant CollaborationDiagram@{ "type": "entity", "label": "Collaboration Diagram" }
         participant BoundaryValidationReport@{ "type": "entity", "label": "Boundary Validation Report" }

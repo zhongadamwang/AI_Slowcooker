@@ -1,0 +1,321 @@
+{
+  "project_id": "PRJ-12",
+  "generated_at": "2026-12-24T00:00:00Z",
+  "schedule_version": "1.0",
+  "calendar_status": "uncommitted: no start date given; working days from day 0",
+  "staffing_assumption": "one person (the developer, with an AI assistant); the owner reviews T15, T16 and T25",
+  "project_duration": {
+    "one_person_working_days": 34.88,
+    "unconstrained_critical_path_days": 20.95,
+    "buffer_days": 3.98,
+    "with_buffer_days": 38.86,
+    "calibrated_calendar_days": {
+      "low": 4.0,
+      "high": 7.0
+    }
+  },
+  "critical_path": {
+    "tasks": [
+      "T12",
+      "T15",
+      "T16",
+      "T18",
+      "T19",
+      "T20",
+      "T24",
+      "T25",
+      "T26"
+    ],
+    "duration_days": 20.95,
+    "sd_days": 1.61
+  },
+  "resource_allocation": {
+    "Developer": {
+      "tasks": [
+        "T12",
+        "T15",
+        "T16",
+        "T13",
+        "T14",
+        "T17",
+        "T18",
+        "T19",
+        "T20",
+        "T21",
+        "T22",
+        "T23",
+        "T24",
+        "T25",
+        "T26"
+      ],
+      "load_days": 34.88
+    }
+  },
+  "milestones": [
+    {
+      "id": "M1",
+      "name": "Scene data ready",
+      "tasks": [
+        "T13",
+        "T14"
+      ],
+      "criteria": "Every scene, role and item is in the validated scene data",
+      "target_working_day": 11.8
+    },
+    {
+      "id": "M2",
+      "name": "Design approved",
+      "tasks": [
+        "T15",
+        "T16"
+      ],
+      "criteria": "The owner has approved the scene design and accepted the figure set",
+      "target_working_day": 6.21
+    },
+    {
+      "id": "M3",
+      "name": "Navigator playable",
+      "tasks": [
+        "T17",
+        "T18",
+        "T19",
+        "T21"
+      ],
+      "criteria": "Every scene of every process can be opened, stepped through and entered level by level",
+      "target_working_day": 25.21
+    },
+    {
+      "id": "M4",
+      "name": "Feature complete",
+      "tasks": [
+        "T20",
+        "T22",
+        "T23"
+      ],
+      "criteria": "Animation, model access and the map links work",
+      "target_working_day": 29.13
+    },
+    {
+      "id": "M5",
+      "name": "Release",
+      "tasks": [
+        "T24",
+        "T25",
+        "T26"
+      ],
+      "criteria": "Suite passes, the owner has walked through it and signed off",
+      "target_working_day": 34.88
+    }
+  ],
+  "schedule_tasks": [
+    {
+      "task_id": "T12",
+      "title": "Create the edps-process-navigator skill",
+      "phase": "Phase 1 - Scene Data",
+      "duration_days": 0.54,
+      "start_day": 0.0,
+      "finish_day": 0.54,
+      "early_start": 0.0,
+      "late_start": 0.0,
+      "slack_days": 0.0,
+      "critical": true,
+      "resource": "Developer"
+    },
+    {
+      "task_id": "T15",
+      "title": "Design the scene with the owner",
+      "phase": "Phase 2 - Look and Feel",
+      "duration_days": 2.75,
+      "start_day": 0.54,
+      "finish_day": 3.29,
+      "early_start": 0.54,
+      "late_start": 0.54,
+      "slack_days": 0.0,
+      "critical": true,
+      "resource": "Developer"
+    },
+    {
+      "task_id": "T16",
+      "title": "Figure sets: core, contract, default and this organization's set",
+      "phase": "Phase 2 - Look and Feel",
+      "duration_days": 2.92,
+      "start_day": 3.29,
+      "finish_day": 6.21,
+      "early_start": 3.29,
+      "late_start": 3.29,
+      "slack_days": 0.0,
+      "critical": true,
+      "resource": "Developer"
+    },
+    {
+      "task_id": "T13",
+      "title": "Build scene data from every process",
+      "phase": "Phase 1 - Scene Data",
+      "duration_days": 3.92,
+      "start_day": 6.21,
+      "finish_day": 10.13,
+      "early_start": 0.54,
+      "late_start": 0.62,
+      "slack_days": 0.08,
+      "critical": false,
+      "resource": "Developer"
+    },
+    {
+      "task_id": "T14",
+      "title": "Derive participant roles and the items passed",
+      "phase": "Phase 1 - Scene Data",
+      "duration_days": 1.67,
+      "start_day": 10.13,
+      "finish_day": 11.8,
+      "early_start": 4.46,
+      "late_start": 4.54,
+      "slack_days": 0.08,
+      "critical": false,
+      "resource": "Developer"
+    },
+    {
+      "task_id": "T17",
+      "title": "Assemble the single-page navigator",
+      "phase": "Phase 3 - The Page",
+      "duration_days": 1.67,
+      "start_day": 11.8,
+      "finish_day": 13.47,
+      "early_start": 4.46,
+      "late_start": 4.54,
+      "slack_days": 0.08,
+      "critical": false,
+      "resource": "Developer"
+    },
+    {
+      "task_id": "T18",
+      "title": "Render a scene on the stage",
+      "phase": "Phase 3 - The Page",
+      "duration_days": 3.33,
+      "start_day": 13.47,
+      "finish_day": 16.8,
+      "early_start": 6.21,
+      "late_start": 6.21,
+      "slack_days": 0.0,
+      "critical": true,
+      "resource": "Developer"
+    },
+    {
+      "task_id": "T19",
+      "title": "Step through a scene",
+      "phase": "Phase 3 - The Page",
+      "duration_days": 3.33,
+      "start_day": 16.8,
+      "finish_day": 20.13,
+      "early_start": 9.54,
+      "late_start": 9.54,
+      "slack_days": 0.0,
+      "critical": true,
+      "resource": "Developer"
+    },
+    {
+      "task_id": "T20",
+      "title": "Animate a scene",
+      "phase": "Phase 3 - The Page",
+      "duration_days": 2.33,
+      "start_day": 20.13,
+      "finish_day": 22.46,
+      "early_start": 12.87,
+      "late_start": 12.87,
+      "slack_days": 0.0,
+      "critical": true,
+      "resource": "Developer"
+    },
+    {
+      "task_id": "T21",
+      "title": "Move between levels and processes",
+      "phase": "Phase 3 - The Page",
+      "duration_days": 2.75,
+      "start_day": 22.46,
+      "finish_day": 25.21,
+      "early_start": 9.54,
+      "late_start": 10.2,
+      "slack_days": 0.66,
+      "critical": false,
+      "resource": "Developer"
+    },
+    {
+      "task_id": "T22",
+      "title": "Open a model's flow, domain model and sub-processes",
+      "phase": "Phase 3 - The Page",
+      "duration_days": 2.25,
+      "start_day": 25.21,
+      "finish_day": 27.46,
+      "early_start": 12.29,
+      "late_start": 12.95,
+      "slack_days": 0.66,
+      "critical": false,
+      "resource": "Developer"
+    },
+    {
+      "task_id": "T23",
+      "title": "Link the navigator and the org model map both ways",
+      "phase": "Phase 3 - The Page",
+      "duration_days": 1.67,
+      "start_day": 27.46,
+      "finish_day": 29.13,
+      "early_start": 12.29,
+      "late_start": 13.53,
+      "slack_days": 1.24,
+      "critical": false,
+      "resource": "Developer"
+    },
+    {
+      "task_id": "T24",
+      "title": "Test the navigator and complete its gate",
+      "phase": "Phase 4 - Verify and Release",
+      "duration_days": 2.25,
+      "start_day": 29.13,
+      "finish_day": 31.38,
+      "early_start": 15.2,
+      "late_start": 15.2,
+      "slack_days": 0.0,
+      "critical": true,
+      "resource": "Developer"
+    },
+    {
+      "task_id": "T25",
+      "title": "Walk through the navigator with the owner",
+      "phase": "Phase 4 - Verify and Release",
+      "duration_days": 1.83,
+      "start_day": 31.38,
+      "finish_day": 33.21,
+      "early_start": 17.45,
+      "late_start": 17.45,
+      "slack_days": 0.0,
+      "critical": true,
+      "resource": "Developer"
+    },
+    {
+      "task_id": "T26",
+      "title": "Document the navigator and close the project",
+      "phase": "Phase 4 - Verify and Release",
+      "duration_days": 1.67,
+      "start_day": 33.21,
+      "finish_day": 34.88,
+      "early_start": 19.28,
+      "late_start": 19.28,
+      "slack_days": 0.0,
+      "critical": true,
+      "resource": "Developer"
+    }
+  ],
+  "schedule_optimization": [
+    "With one person the parallel tracks do not shorten the schedule; a second person on T15/T16 while T13/T14 run would bring the finish towards the critical path",
+    "T20 (animation, P1) and T22/T23 (P1) can be deferred if time is short; the navigator is playable at M3"
+  ],
+  "what_if_scenarios": [
+    {
+      "scenario": "Second person on the look-and-feel track",
+      "effect": "finish near the critical path, about 20.95 working days"
+    },
+    {
+      "scenario": "Defer T20, T22, T23 to a later release",
+      "effect": "saves 6.25 days of effort"
+    }
+  ]
+}

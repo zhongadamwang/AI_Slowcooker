@@ -9,7 +9,7 @@
 ## System Boundary
 
 - **Boundary ID**: `BND-03-PackageCoord`
-- **Boundary Type**: `unknown` — **[ACTION REQUIRED]** confirm whether this boundary is `software` or `non-software`. The owner chose to leave it unclassified during this restructuring; its type is not inferred from its parent. See the [cross-model alignment contract](../../../../../../../.github/skills/edps/model-validatealignment/references/cross-model-alignment-contract.md#21-explicit-declaration-never-inferred).
+- **Boundary Type**: `unknown` — **[ACTION REQUIRED]** confirm whether this boundary is `software` or `non-software`. The owner chose to leave it unclassified during this restructuring; its type is not inferred from its parent. See the [cross-model alignment contract](../../../../../../../.github/skills/edps-model-validatealignment/references/cross-model-alignment-contract.md#21-explicit-declaration-never-inferred).
 - **Hierarchy Path**: `01/01/01/01`
 - **Parent Boundary ID**: `BND-01-RecipeWorkflow`
 - **Corresponds To Participant**: `PackageCoord` (control-type, decomposed per HV-1 in the parent collaboration)

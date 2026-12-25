@@ -11,15 +11,15 @@
 ## Participants
 
 - **Developer** (actor): Runs the iteration project and asks for this work through UI Prototyping.
-- **UI Prototyping** (actor): The parent skill group in [01/05](../collaboration.md). It passes the Developer's requests to the AI Assistant and the results back (hierarchy-validation HV-2; PRJ-10 DD-008).
+- **UI Prototyping** (actor): The parent skill group in [01/05](../collaboration.md). It passes the Developer's requests to the AI Assistant and the results back (edps-hierarchy-validation HV-2; PRJ-10 DD-008).
 - **Project Owner** (actor): Reviews the mockup and gives feedback through the Developer; role-played in solo mode.
 - **AI Assistant** (boundary): The role that runs the skills for the Developer (DD-003).
-- **Inventory Generation** (control): `screen-generateinventory`.
-- **Layout Generation** (control): `screen-generatelayout`.
-- **Mockup Generation** (control): `screen-generatemockup`.
-- **Flow Generation** (control): `screen-generateflow`.
-- **Document Assembly** (control): `screen-assembledocument`.
-- **Feedback Discussion** (control): `screen-discussfeedback`.
+- **Inventory Generation** (control): `edps-screen-generateinventory`.
+- **Layout Generation** (control): `edps-screen-generatelayout`.
+- **Mockup Generation** (control): `edps-screen-generatemockup`.
+- **Flow Generation** (control): `edps-screen-generateflow`.
+- **Document Assembly** (control): `edps-screen-assembledocument`.
+- **Feedback Discussion** (control): `edps-screen-discussfeedback`.
 - **UI Model** (entity): The boundary's UI model (05/02).
 - **Screen Inventory** (entity): `screen-inventory.md/.json`.
 - **Layout Spec** (entity): `SCR-###/layout-spec.md`.
@@ -33,7 +33,6 @@
 ```mermaid
 sequenceDiagram
     %% Stereotypes: Developer=actor, ProjectOwner=actor, UIPrototyping=actor | AIAssistant=boundary | InventoryGeneration=control, LayoutGeneration=control, MockupGeneration=control, FlowGeneration=control, DocumentAssembly=control, FeedbackDiscussion=control | UIModel=entity, ScreenInventory=entity, LayoutSpec=entity, InteractiveMockup=entity, InteractionFlow=entity, DesignDocument=entity, FeedbackItem=entity
-    %% Not decomposed: InventoryGeneration, LayoutGeneration, MockupGeneration, FlowGeneration, DocumentAssembly, FeedbackDiscussion (each is one skill; PRJ-10 DD-005)
     participant Developer@{ "type": "actor", "label": "Developer" }
     participant ProjectOwner@{ "type": "actor", "label": "Project Owner" }
     participant UIPrototyping@{ "type": "actor", "label": "UI Prototyping" }
@@ -41,11 +40,17 @@ sequenceDiagram
     box UI Prototyping
         participant AIAssistant@{ "type": "boundary", "label": "AI Assistant" }
         participant InventoryGeneration@{ "type": "control", "label": "Inventory Generation" }
+        %% Disposition: InventoryGeneration → leaf-by-decision — one skill; not decomposed further (PRJ-10 DD-005)
         participant LayoutGeneration@{ "type": "control", "label": "Layout Generation" }
+        %% Disposition: LayoutGeneration → leaf-by-decision — one skill; not decomposed further (PRJ-10 DD-005)
         participant MockupGeneration@{ "type": "control", "label": "Mockup Generation" }
+        %% Disposition: MockupGeneration → leaf-by-decision — one skill; not decomposed further (PRJ-10 DD-005)
         participant FlowGeneration@{ "type": "control", "label": "Flow Generation" }
+        %% Disposition: FlowGeneration → leaf-by-decision — one skill; not decomposed further (PRJ-10 DD-005)
         participant DocumentAssembly@{ "type": "control", "label": "Document Assembly" }
+        %% Disposition: DocumentAssembly → leaf-by-decision — one skill; not decomposed further (PRJ-10 DD-005)
         participant FeedbackDiscussion@{ "type": "control", "label": "Feedback Discussion" }
+        %% Disposition: FeedbackDiscussion → leaf-by-decision — one skill; not decomposed further (PRJ-10 DD-005)
         participant UIModel@{ "type": "entity", "label": "UI Model" }
         participant ScreenInventory@{ "type": "entity", "label": "Screen Inventory" }
         participant LayoutSpec@{ "type": "entity", "label": "Layout Spec" }
@@ -86,5 +91,5 @@ sequenceDiagram
 
 - The Developer's requests reach this level through **UI Prototyping**, the parent skill group, which hands them to the AI Assistant (HV-2).
 - The screens trace to **UI model entries**, never to domain entities directly.
-- **Feedback** goes to `change-management` and, once accepted, the affected screens are regenerated with a changelog entry.
+- **Feedback** goes to `edps-change-management` and, once accepted, the affected screens are regenerated with a changelog entry.
 - The Project Owner never talks to the AI Assistant directly; the Developer relays the walkthrough (VR-1).

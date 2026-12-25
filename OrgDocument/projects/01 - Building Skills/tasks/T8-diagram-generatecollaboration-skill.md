@@ -43,7 +43,7 @@ Successfully created the `diagram-generatecollaboration` skill with the followin
 - **VS Code Integration**: Compatible with Mermaid preview capabilities and document workflows
 
 **Files Created:**
-- `.github/skills/diagram-generatecollaboration/SKILL.md` - Main skill definition with complete workflows and standards
+- `.github/skills/edps-diagram-generatecollaboration/SKILL.md` - Main skill definition with complete workflows and standards
 
 **Key Capabilities:**
 - User-system interaction diagrams (authentication flows, user journeys)

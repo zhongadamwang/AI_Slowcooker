@@ -47,7 +47,7 @@ Prerequisite: T01. Blocks T05. Implement against T01 fixtures independently of T
 
 Skill instructions, hard/non-bypassable alignment gate, validator script, fixture suite, report Markdown/JSON, and clarification procedure.
 
-**Delivered**, extending T01's existing `.github/skills/model-validatealignment/` (contract, fixtures, and validator skeleton all already in place from T01):
+**Delivered**, extending T01's existing `.github/skills/edps-model-validatealignment/` (contract, fixtures, and validator skeleton all already in place from T01):
 
 - `scripts/alignment_report.py` (new) — `report_to_json`/`report_to_markdown` rendering the exact contract Section 4.2 schema; `write_report` persisting both files with a hard refusal to silently overwrite an existing round's report under the same `round_id` with different content (idempotent re-write of identical content is allowed); `RoundState`/`is_stale`/`resolve_round_for_resume` implementing contract Section 4.4's revision-invalidation and staleness-aware resume logic
 - `scripts/test_alignment_report.py` (new) — 10 tests, detailed above

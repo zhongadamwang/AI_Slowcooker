@@ -11,19 +11,19 @@
 ## Participants
 
 - **Developer** (actor): Runs the iteration project and asks for this work through Process, Change and Model Integration.
-- **Process, Change and Model Integration** (actor): The parent skill group in [01](../collaboration.md). It passes the Developer's requests to the AI Assistant and the results back (hierarchy-validation HV-2; PRJ-10 DD-008).
+- **Process, Change and Model Integration** (actor): The parent skill group in [01](../collaboration.md). It passes the Developer's requests to the AI Assistant and the results back (edps-hierarchy-validation HV-2; PRJ-10 DD-008).
 - **Project Owner** (actor): Approves or rejects changes, through the Developer.
 - **AI Assistant** (boundary): The role that runs the skills for the Developer (DD-003).
-- **Change Recording** (control): `change-management`: records and classifies a change.
-- **Impact Analysis** (control): `change-impact-analysis`: traces a change through the hierarchy.
-- **Process Merge Planning** (control): `process-merge`: plans where new processes fit.
-- **Top Requirements Update** (control): `process-findtopandupdate`: finds top-level requirements and proposes model updates.
-- **Integration Planning** (control): `model-integration`: plans how concepts integrate into the models.
-- **Org Model Update** (control): `orgmodel-update`: applies accepted changes to the model documents.
+- **Change Recording** (control): `edps-change-management`: records and classifies a change.
+- **Impact Analysis** (control): `edps-change-impact-analysis`: traces a change through the hierarchy.
+- **Process Merge Planning** (control): `edps-process-merge`: plans where new processes fit.
+- **Top Requirements Update** (control): `edps-process-findtopandupdate`: finds top-level requirements and proposes model updates.
+- **Integration Planning** (control): `edps-model-integration`: plans how concepts integrate into the models.
+- **Org Model Update** (control): `edps-orgmodel-update`: applies accepted changes to the model documents.
 - **Domain Concepts** (entity): The project's concepts, alignment and proposals.
 - **Change Record** (entity): A change document in `artifacts/Changes/`.
 - **Impact Report** (entity): `change-impact-report.json/.md`.
-- **Process Merge Plan** (entity): The process-merge output.
+- **Process Merge Plan** (entity): The edps-process-merge output.
 - **Org Model Update Plan** (entity): `orgmodel-update-plan.md`.
 - **Integration Plan** (entity): `model-integration.json/.md`.
 - **Org Model** (entity): The organization's model documents.
@@ -33,7 +33,6 @@
 ```mermaid
 sequenceDiagram
     %% Stereotypes: Developer=actor, ProjectOwner=actor, ChangeIntegration=actor | AIAssistant=boundary | ChangeRecording=control, ImpactAnalysis=control, ProcessMergePlanning=control, TopRequirementsUpdate=control, IntegrationPlanning=control, OrgModelUpdate=control | DomainConcepts=entity, ChangeRecord=entity, ImpactReport=entity, ProcessMergePlan=entity, OrgModelUpdatePlan=entity, IntegrationPlan=entity, OrgModel=entity
-    %% Not decomposed: ChangeRecording, ImpactAnalysis, ProcessMergePlanning, TopRequirementsUpdate, IntegrationPlanning, OrgModelUpdate (each is one skill; PRJ-10 DD-005)
     participant Developer@{ "type": "actor", "label": "Developer" }
     participant ProjectOwner@{ "type": "actor", "label": "Project Owner" }
     participant ChangeIntegration@{ "type": "actor", "label": "Process, Change and Model Integration" }
@@ -41,11 +40,17 @@ sequenceDiagram
     box Process, Change and Model Integration
         participant AIAssistant@{ "type": "boundary", "label": "AI Assistant" }
         participant ChangeRecording@{ "type": "control", "label": "Change Recording" }
+        %% Disposition: ChangeRecording → leaf-by-decision — one skill; not decomposed further (PRJ-10 DD-005)
         participant ImpactAnalysis@{ "type": "control", "label": "Impact Analysis" }
+        %% Disposition: ImpactAnalysis → leaf-by-decision — one skill; not decomposed further (PRJ-10 DD-005)
         participant ProcessMergePlanning@{ "type": "control", "label": "Process Merge Planning" }
+        %% Disposition: ProcessMergePlanning → leaf-by-decision — one skill; not decomposed further (PRJ-10 DD-005)
         participant TopRequirementsUpdate@{ "type": "control", "label": "Top Requirements Update" }
+        %% Disposition: TopRequirementsUpdate → leaf-by-decision — one skill; not decomposed further (PRJ-10 DD-005)
         participant IntegrationPlanning@{ "type": "control", "label": "Integration Planning" }
+        %% Disposition: IntegrationPlanning → leaf-by-decision — one skill; not decomposed further (PRJ-10 DD-005)
         participant OrgModelUpdate@{ "type": "control", "label": "Org Model Update" }
+        %% Disposition: OrgModelUpdate → leaf-by-decision — one skill; not decomposed further (PRJ-10 DD-005)
         participant DomainConcepts@{ "type": "entity", "label": "Domain Concepts" }
         participant ChangeRecord@{ "type": "entity", "label": "Change Record" }
         participant ImpactReport@{ "type": "entity", "label": "Impact Report" }

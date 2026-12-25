@@ -1,0 +1,894 @@
+diff --git a/.github/skills/edps-documentation-automation/SKILL.md b/.github/skills/edps-documentation-automation/SKILL.md
+index 3eaf00b..3bd8b99 100644
+--- a/.github/skills/edps-documentation-automation/SKILL.md
++++ b/.github/skills/edps-documentation-automation/SKILL.md
+@@ -239,6 +239,8 @@ If `collaboration.md` already exists, validate and annotate:
+ 
+ ### 6. Generate `domain-model.md`
+ 
++> **Superseded, 2026-12-23.** The carry-down rule in this step is replaced by the self-contained rule in [entity placement](../hierarchy-management/references/entity-placement.md): move a class into its home model instead of copying it, and show it above its home only in an `Exposed from Sub-Domains` table. Follow that rule wherever this skill still says *carry down* or `Carry-Down Exclusions`; `hierarchy-validation` HE-3 to HE-5 fail copied classes.
++
+ ```markdown
+ <!-- Identifier: D-[NN] -->
+ 
+diff --git a/.github/skills/edps-compliance/SKILL.md b/.github/skills/edps-compliance/SKILL.md
+index 7a90ea2..be7a7f4 100644
+--- a/.github/skills/edps-compliance/SKILL.md
++++ b/.github/skills/edps-compliance/SKILL.md
+@@ -3,8 +3,8 @@ name: edps-compliance
+ description: Validate EDPS (Evolutionary Development Process System) methodology compliance across process hierarchies. Checks evolutionary decomposition patterns, boundary validation rules (VR-1 through VR-4), requirements traceability at each hierarchy level, change history metadata, incremental model refinement adherence, and decomposition coverage and entity allocation (hierarchy-validation's HC and HE rules, scored here, with EP-5 coverage metrics per model and level). Generates item-level pass/fail compliance reports in both JSON and Markdown formats. Use when a user wants to validate EDPS compliance, check hierarchy conformance, generate a compliance report, or get remediation suggestions for violations.
+ license: MIT
+ metadata:
+-  version: 1.2.0
+-  last-updated: "2026-12-15"
++  version: 1.3.0
++  last-updated: "2026-12-23"
+ ---
+ 
+ # EDPS Compliance Checking
+@@ -13,9 +13,11 @@ Validate that process hierarchy artifacts conform to EDPS methodology principles
+ 
+ ## Intent
+ 
+-Validate that process hierarchy artifacts conform to EDPS methodology principles. Delegates structural checks to `hierarchy-validation` (via mandatory pre-condition gate) and boundary validation to `diagram-generatecollaboration`, then applies evolutionary principle rules (EP-1 through EP-4), imports `hierarchy-validation`'s decomposition coverage and entity allocation rules (HC-1, HC-2, HE-1 to HE-3) into the score, and reports EP-5 coverage metrics, to produce a scored compliance report with per-rule remediation guidance.
++Validate that process hierarchy artifacts conform to EDPS methodology principles. Delegates structural checks to `hierarchy-validation` (via mandatory pre-condition gate) and boundary validation to `diagram-generatecollaboration`, then applies evolutionary principle rules (EP-1 through EP-4), imports `hierarchy-validation`'s decomposition coverage and entity allocation rules (HC-1, HC-2, HE-1 to HE-5) into the score, and reports EP-5 coverage metrics, to produce a scored compliance report with per-rule remediation guidance.
+ 
+-> **Scoring change, 2026-12-15 (version 1.2.0).** Group D (HC and HE) is now part of the score's denominator, and `COMPLIANT` needs HC-1, HE-1 and HE-3 to pass. A tree with undecided controls that scored `COMPLIANT` in an earlier report can now score lower without any change to the tree. Compare scores across this date with care; the report's `schema_version` 1.1 marks the new scoring.
++> **Scoring change, 2026-12-15 (version 1.2.0).** Group D (HC and HE) is now part of the score's denominator, and `COMPLIANT` needed HC-1, HE-1 and HE-3 to pass. A tree with undecided controls that scored `COMPLIANT` in an earlier report can now score lower without any change to the tree. Compare scores across this date with care; the report's `schema_version` 1.1 marks the new scoring.
++
++> **Scoring change, 2026-12-23 (version 1.3.0).** HE-3 changed from Entity Carry-Down to Single Home, and HE-4 and HE-5 were added, following the self-contained rule in `hierarchy-management`'s [entity placement](../hierarchy-management/references/entity-placement.md). A tree that copied classes into its sub-models passed before and fails now. The report's `schema_version` 1.2 marks the new scoring.
+ 
+ ## Inputs
+ 
+@@ -78,7 +80,9 @@ These rules are defined and implemented in `hierarchy-validation` (Groups HC and
+ | HC-2 | Disposition Rationale | WARNING | Every disposition other than decomposed has a rationale |
+ | HE-1 | Entity Participant Resolves | ERROR | Every entity participant names a class of its model's `domain-model.md` |
+ | HE-2 | Entity Ownership | WARNING | Every business class has an owner in the same model |
+-| HE-3 | Entity Carry-Down | ERROR | Every class a decomposed control owns is in the child model or excluded with a reason; classes of a planned owner are pending allocation, not failures |
++| HE-3 | Single Home | ERROR | Every business class is defined in exactly one model; classes of a planned owner are pending allocation, not failures |
++| HE-4 | Justified Exposure | ERROR | A model shows a sub-domain's class only when a relationship crosses that sub-domain's boundary |
++| HE-5 | Cross-Boundary Relationship | ERROR | A relationship between classes with different homes is stated in the lowest model containing both |
+ 
+ ---
+ 
+@@ -198,7 +202,7 @@ For each `collaboration.md` in scope:
+ - Per model and per level, compute disposition coverage = (decomposed + planned + leaf-by-decision + out-of-scope) ÷ controls, and depth coverage = decomposed ÷ (decomposed + planned), or `n/a` when that is 0. Also give the totals for the scope.
+ - Report them under `metrics.ep5`. They do not change `total_checks`, the score or the status; HC-1 is the check that fails on a control with no disposition.
+ 
+-### Step 4b — Import Group D Rules (HC-1, HC-2, HE-1 to HE-3)
++### Step 4b — Import Group D Rules (HC-1, HC-2, HE-1 to HE-5)
+ - Run `python3 .github/skills/edps-hierarchy-validation/scripts/check_decomposition_coverage.py --json [--relaxed] [process-folder ...]`, passing `--relaxed` when this run is in relaxed mode, so HC-1 is an ERROR in strict mode and a WARNING in relaxed mode.
+ - Map each rule in `rules` to a rule result: `group` `"D"`; `status` `PASS` or `FAIL` from the script; `severity` from the findings (HC-1 by mode); `violations` from `findings` (location, message, and the rule's fix from `hierarchy-validation`'s Remediation Reference). INFO findings (pending allocation, skipped pointer models) are listed under the rule but never make it fail.
+ - Every Group D rule counts in `total_checks` (one check per rule per scope, like the other groups), so missing work lowers the score.
+@@ -218,7 +222,7 @@ severity_counts:
+ overall_status (evaluated top-to-bottom; first match wins):
+   BLOCKED          → pre-condition-not-met (hierarchy-validation has not been run or did not achieve VALID/MOSTLY_VALID on the same target scope)
+   COMPLIANT        → errors = 0 AND compliance_score ≥ 90
+-                     AND HC-1, HE-1 and HE-3 all PASS (in either mode; a relaxed-mode HC-1 warning still prevents COMPLIANT)
++                     AND HC-1, HE-1, HE-3, HE-4 and HE-5 all PASS (in either mode; a relaxed-mode HC-1 warning still prevents COMPLIANT)
+   MOSTLY_COMPLIANT → errors = 0 AND compliance_score ≥ 70
+   NON_COMPLIANT    → errors > 3
+   NEEDS_ATTENTION  → all other cases
+@@ -230,20 +234,20 @@ EP-5 metrics are reported beside the score, never in it.
+ 
+ #### Worked example: one of four controls decomposed
+ 
+-A process with two controls at the root: `Orders` is decomposed into `01/`, `Billing` has no disposition. The sub-model `01/` has two controls, `Pricing` and `Stock`, with no disposition either. Entities resolve and classes have owners; every Group A, B and C rule passes.
++A process with two controls at the root: `Orders` is decomposed into `01/`, `Billing` has no disposition. The sub-model `01/` has two controls, `Pricing` and `Stock`, with no disposition either. Entities resolve, and classes have owners and one home each; every Group A, B and C rule passes.
+ 
+ | Group | Rules | Passed |
+ |---|---|---|
+ | A (VR-1 to VR-4) | 4 | 4 |
+ | B (HR-2, HR-6) | 2 | 2 |
+ | C (EP-1 to EP-4) | 4 | 4 |
+-| D (HC-1, HC-2, HE-1 to HE-3) | 5 | 4 (HC-1 fails: `Billing`, `Pricing`, `Stock`) |
+-| **Total** | **15** | **14** |
++| D (HC-1, HC-2, HE-1 to HE-5) | 7 | 6 (HC-1 fails: `Billing`, `Pricing`, `Stock`) |
++| **Total** | **17** | **16** |
+ 
+-- Relaxed mode: HC-1 is a warning, so errors = 0 and the score is 14 ÷ 15 = 93.3 %. Before 1.2.0 this tree scored 10 ÷ 10 = 100 % `COMPLIANT`; now HC-1 fails, so it is **`MOSTLY_COMPLIANT`**.
++- Relaxed mode: HC-1 is a warning, so errors = 0 and the score is 16 ÷ 17 = 94.1 %. Before 1.2.0 this tree scored 10 ÷ 10 = 100 % `COMPLIANT`; now HC-1 fails, so it is **`MOSTLY_COMPLIANT`**.
+ - Strict mode: HC-1 is an error, so errors = 1 and the status is **`NEEDS_ATTENTION`**.
+ - EP-5: disposition coverage is 1 ÷ 4 = 25 % (root 1 ÷ 2 = 50 %, level 1 0 ÷ 2 = 0 %). Depth coverage is 1 ÷ (1 + 0) = 100 % at the root and `n/a` at level 1: nothing is planned, so depth coverage alone looks complete, which is why disposition coverage is reported beside it.
+-- Recording `Billing`, `Pricing` and `Stock` as `planned` makes HC-1 pass (15 ÷ 15, `COMPLIANT`), disposition coverage 100 %, and depth coverage 1 ÷ 4 = 25 %: the work still to do shows in the metric instead of the status.
++- Recording `Billing`, `Pricing` and `Stock` as `planned` makes HC-1 pass (17 ÷ 17, `COMPLIANT`), disposition coverage 100 %, and depth coverage 1 ÷ 4 = 25 %: the work still to do shows in the metric instead of the status.
+ 
+ ### Step 6 — Generate Reports
+ 
+@@ -255,7 +259,7 @@ A process with two controls at the root: `Orders` is decomposed into `01/`, `Bil
+     "generated": "ISO8601 timestamp",
+     "scope": "path to target folder or file",
+     "mode": "strict | relaxed",
+-    "schema_version": "1.1"
++    "schema_version": "1.2"
+   },
+   "summary": {
+     "overall_status": "COMPLIANT | MOSTLY_COMPLIANT | NEEDS_ATTENTION | NON_COMPLIANT | BLOCKED",
+@@ -401,7 +405,7 @@ A process with two controls at the root: `Orders` is decomposed into `01/`, `Bil
+ | EP-3 | Add `**Status**: Active` and `<!-- Last Updated: YYYY-MM-DD -->` to the `main.md` header |
+ | EP-4 | Add `%% Decomposition: [ParticipantId] → [NN]/collaboration.md` after the participant declaration in the parent `collaboration.md` |
+ | EP-5 | A metric: raise disposition coverage by recording a disposition for each control (HC-1); depth coverage rises as planned controls are decomposed |
+-| HC-1, HC-2, HE-1, HE-2, HE-3 | See `hierarchy-validation`'s Remediation Reference; record dispositions with `%% Disposition:` comments, owners in the `Owner` column, exclusions in the `Carry-Down Exclusions` table |
++| HC-1, HC-2, HE-1 to HE-5 | See `hierarchy-validation`'s Remediation Reference; record dispositions with `%% Disposition:` comments, owners in the `Owner` column, and classes shown from a sub-domain in the `Exposed from Sub-Domains` table |
+ 
+ ---
+ 
+diff --git a/.github/skills/edps-workflow-orchestrator/references/gate-schema.md b/.github/skills/edps-workflow-orchestrator/references/gate-schema.md
+index 3e37be4..b04b93e 100644
+--- a/.github/skills/edps-workflow-orchestrator/references/gate-schema.md
++++ b/.github/skills/edps-workflow-orchestrator/references/gate-schema.md
+@@ -79,7 +79,7 @@ With a `json_path`, the first selected value is compared using `equals` or `not_
+ | `json_query` / `threshold` | `file`, `json_path` | `expected_value`, `min_value`, `max_value` | Every selected value satisfies the stated comparisons; selecting nothing fails |
+ | `field_completeness` | `file`, `json_path` ending in `[*].field`, `min_percent_complete` | | At least that percentage of items have a non-empty `field` |
+ | `stakeholder_confirmation` | `role`, `confirmation_statement` | | A confirmation for `role` is recorded in `project-state.json` (see below) |
+-| `hierarchy_rules` | `base_path` (an orgModel process folder, usually `{process}`), `rules` (list of `HC-1`, `HC-2`, `HE-1`, `HE-2`, `HE-3`) | | `hierarchy-validation`'s `check_decomposition_coverage.py` reports no ERROR or WARNING for any listed rule in each folder (HC-1 in strict mode; INFO notes such as pending allocation never fail). Lint rejects an empty list or an unknown rule |
++| `hierarchy_rules` | `base_path` (an orgModel process folder, usually `{process}`), `rules` (list of `HC-1`, `HC-2`, `HE-1`, `HE-2`, `HE-3`, `HE-4`, `HE-5`) | | `hierarchy-validation`'s `check_decomposition_coverage.py` reports no ERROR or WARNING for any listed rule in each folder (HC-1 in strict mode; INFO notes such as pending allocation never fail). Lint rejects an empty list or an unknown rule |
+ 
+ A missing file fails the check. A `json_path` that selects an empty array under `[*]` passes `json_schema`, `content_pattern`, and `field_completeness` vacuously: there is nothing to be wrong.
+ 
+diff --git a/.github/skills/edps-workflow-orchestrator/scripts/run_gate.py b/.github/skills/edps-workflow-orchestrator/scripts/run_gate.py
+index 18fade5..642cbc7 100644
+--- a/.github/skills/edps-workflow-orchestrator/scripts/run_gate.py
++++ b/.github/skills/edps-workflow-orchestrator/scripts/run_gate.py
+@@ -60,7 +60,7 @@ CHECK_TYPES = {
+ PATH_KEYS = ("file", "artifacts", "pattern", "base_path")
+ # hierarchy_rules runs hierarchy-validation's rule scripts in-process (read-only).
+ VALIDATION_SCRIPTS = Path(__file__).resolve().parents[2] / "hierarchy-validation" / "scripts"
+-HIERARCHY_RULES = ("HC-1", "HC-2", "HE-1", "HE-2", "HE-3")  # check_decomposition_coverage.py
++HIERARCHY_RULES = ("HC-1", "HC-2", "HE-1", "HE-2", "HE-3", "HE-4", "HE-5")  # check_decomposition_coverage.py
+ 
+ 
+ class ScopeMissing(Exception):
+diff --git a/.github/skills/edps-hierarchy-management/SKILL.md b/.github/skills/edps-hierarchy-management/SKILL.md
+index 344dc22..cb3beeb 100644
+--- a/.github/skills/edps-hierarchy-management/SKILL.md
++++ b/.github/skills/edps-hierarchy-management/SKILL.md
+@@ -305,6 +305,7 @@ python3 .github/skills/edps-hierarchy-management/scripts/backfill.py --apply backfill
+ - [scripts/build_metadata.py](scripts/build_metadata.py) — builds or refreshes `hierarchy-metadata.json` from a process folder (tests: `scripts/test_build_metadata.py`)
+ - [scripts/metadata_schema.py](scripts/metadata_schema.py) — validates a root `hierarchy-metadata.json` against schema 1.2/1.3/1.4 (tests: `scripts/test_metadata_schema.py`)
+ - [scripts/backfill.py](scripts/backfill.py) — backfill preview and apply for dispositions and domain classes (tests: `scripts/test_backfill.py`)
++- **[Entity Placement](references/entity-placement.md)** — the self-contained rule: each class has one home, and is shown above it only when a relationship crosses its boundary
+ - **[Decomposition Patterns](references/decomposition-patterns.md)** — Participant inference heuristics, multi-boundary patterns, and worked examples at each hierarchy level
+ - [references/stub-files.md](references/stub-files.md) — the four stub file templates
+ - [references/navigation.md](references/navigation.md) — breadcrumbs, link maintenance, hierarchy index, tree visualization
+diff --git a/.github/skills/edps-hierarchy-management/references/entity-placement.md b/.github/skills/edps-hierarchy-management/references/entity-placement.md
+new file mode 100644
+index 0000000..365f0b3
+--- /dev/null
++++ b/.github/skills/edps-hierarchy-management/references/entity-placement.md
+@@ -0,0 +1,61 @@
++# Entity Placement: the Self-Contained Rule
++
++Where a business class is defined in a process hierarchy, and when another model may show it. This file is the authority for the rule; `hierarchy-validation` checks it as HE-3, HE-4 and HE-5.
++
++## The Rule
++
++1. **One home.** Every business class is defined in exactly one model of its process: the lowest boundary that contains everything that uses it. Only the home has the class's row in its entities table, its owner and its attributes.
++2. **Self-contained.** A sub-domain keeps its classes to itself. A parent shows a sub-domain's class only when that class has a relationship to a class outside the sub-domain. A class with no such relationship does not appear in any model above its home.
++3. **Crossing relationships are stated where they cross.** A relationship between classes with different homes is drawn in the lowest model that contains both homes.
++
++Class names are unique within one process. Different processes are separate: the same name in two processes is not checked.
++
++## Finding the Home
++
++Start at the highest model that uses the class and step down while only one sub-domain uses it:
++
++| In this model, the class is | Then |
++|---|---|
++| Used by one control only, and that control is decomposed | Step into its sub-model and ask again |
++| Used by two or more controls, by a leaf control, or by the entry boundary | This model is the home |
++| Owned by a control with a `planned` disposition | This model is the home until the sub-model exists, then ask again |
++
++The home's owner is a leaf control or an entity participant of that model, never a decomposed control. If a class belongs in a model whose controls are decomposed, because several of them use it, give it an entity participant there.
++
++## Showing a Class from a Sub-Domain
++
++A model that shows a class whose home is below it lists the class in this table, after its entities table:
++
++```markdown
++## Exposed from Sub-Domains
++
++| Class | Home | Exposed because |
++|-------|------|-----------------|
++| Order | [01 - Order Handling Boundary](01/domain-model.md) | Invoice and Shipment relate to it |
++```
++
++- **Home** links to the `domain-model.md` that defines the class, not to a model in between.
++- **Exposed because** names the related class or classes outside the sub-domain.
++- In the class diagram, draw it without attributes or methods: `class Order:::entity`.
++- Do not add it to the entities table and do not give it an owner.
++
++Models between the home and the crossing point may show the class on the same terms, but need not.
++
++A class whose home is above or beside a model may be drawn there for context, also without attributes. It needs no table row.
++
++## When a Control Is Decomposed
++
++Move, do not copy. For each class the control alone used, move its row, attributes, internal relationships and entity participant into the sub-model. Then keep in the parent only the classes that rule 2 allows, as references.
++
++## Replaced Rule
++
++Until 2026-12-23 a decomposed control's classes were *carried down*: copied into the sub-model while staying in the parent, with a `Carry-Down Exclusions` table for those left out. That is no longer valid. Do not add new `Carry-Down Exclusions` tables; existing ones have no effect on HE-3 to HE-5.
++
++## Checking
++
++```bash
++python3 .github/skills/edps-hierarchy-validation/scripts/check_decomposition_coverage.py --relaxed [process-folder]
++python3 .github/skills/edps-hierarchy-validation/scripts/check_decomposition_coverage.py --homes [process-folder]
++```
++
++`--homes` lists every class under its home. A `*` marks a home that is only suggested, because the class is defined more than once or sits above its home. Suggestions come from owners and from the messages in the collaboration diagrams, so a missing or wrong message gives a wrong suggestion: the model's owner decides.
+diff --git a/.github/skills/edps-hierarchy-validation/SKILL.md b/.github/skills/edps-hierarchy-validation/SKILL.md
+index d4d0893..94669a8 100644
+--- a/.github/skills/edps-hierarchy-validation/SKILL.md
++++ b/.github/skills/edps-hierarchy-validation/SKILL.md
+@@ -1,6 +1,6 @@
+ ---
+ name: hierarchy-validation
+-description: Authoritative structural integrity checker for EDPS process hierarchies. Checks cross-level participant type consistency (control-type participants at Level N must appear as external actors at Level N+1), boundary rule compliance at every level, cross-reference link integrity through the full tree, participant label/type propagation, decomposition coverage (every control has a recorded disposition) and entity allocation (every business class resolves, has an owner and is carried down when its owner is decomposed). Owns all file/link integrity and structural naming rules; other skills (e.g., edps-compliance) delegate to it via a pre-condition gate instead of re-implementing them. Supports full-tree and incremental single-branch validation, with per-level, per-rule reports, severity classification, and auto-fix suggestions. Use when a user wants to validate hierarchy structural integrity, check cross-level type consistency, verify navigation links, or validate a specific branch of the hierarchy.
++description: Authoritative structural integrity checker for EDPS process hierarchies. Checks cross-level participant type consistency (control-type participants at Level N must appear as external actors at Level N+1), boundary rule compliance at every level, cross-reference link integrity through the full tree, participant label/type propagation, decomposition coverage (every control has a recorded disposition) and entity allocation (every business class resolves and has an owner and one home, shown above it only when a relationship crosses its boundary). Owns all file/link integrity and structural naming rules; other skills (e.g., edps-compliance) delegate to it via a pre-condition gate instead of re-implementing them. Supports full-tree and incremental single-branch validation, with per-level, per-rule reports, severity classification, and auto-fix suggestions. Use to validate hierarchy structural integrity, check cross-level type consistency, verify navigation links, or validate a specific branch of the hierarchy.
+ license: MIT
+ ---
+ 
+@@ -65,13 +65,15 @@ A control is never left undecided. Each one is decomposed (it has a sub-model fo
+ 
+ ### Group HE — Entity Allocation Rules
+ 
+-The business classes of a model are the rows of the entities table in its `domain-model.md` (the first table whose first column is `Class` under a heading containing "Entities" or "Business Classes"); a model without such a table uses its class-diagram classes not styled `actor`, `boundary` or `control`. Owners come from that table's `Owner` column, and recorded exclusions from a `Carry-Down Exclusions` table (`Class`, `Reason`) in the child model's `domain-model.md`. Diagrams list individual entities; there is no aggregate or list mapping.
++The business classes of a model are the rows of the entities table in its `domain-model.md` (the first table whose first column is `Class` under a heading containing "Entities" or "Business Classes"); a model without such a table uses its class-diagram classes not styled `actor`, `boundary` or `control`. Owners come from that table's `Owner` column. Classes shown from a sub-domain come from the `Exposed from Sub-Domains` table (`Class`, `Home`, `Exposed because`). HE-3 to HE-5 check the self-contained rule, defined in `hierarchy-management`'s [entity placement](../hierarchy-management/references/entity-placement.md). Diagrams list individual entities; there is no aggregate or list mapping.
+ 
+ | Rule ID | Rule Name | Severity | Description |
+ |---------|-----------|----------|-------------|
+ | HE-1 | Entity Participant Resolves | ERROR | Every `entity` participant names a class of its own model's `domain-model.md` (entities table or class diagram), by its id or through the node's `domain_class`. A model with entity participants and no `domain-model.md` fails for each of them. |
+ | HE-2 | Entity Ownership | WARNING | Every business class has an owner that is a `control` or `entity` participant of the same model. A class with no Owner column, an empty cell, or an owner from another model is reported. A model whose diagram has no participants (a pointer model) is skipped with an INFO note. |
+-| HE-3 | Entity Carry-Down | ERROR | Every class owned by a decomposed control is in the child model's `domain-model.md` or listed with a reason in its `Carry-Down Exclusions` table. A class owned by a `planned` control is reported as **pending allocation** (INFO, not a failure) until its sub-model exists. |
++| HE-3 | Single Home | ERROR / WARNING | Every business class is defined in exactly one model of the process, and its owner there is not a decomposed control. Other models show it without attributes. WARNING when a class is drawn but defined in no model, or when only the collaboration messages suggest a lower home. A class owned by a `planned` control is reported as **pending allocation** (INFO, not a failure) until its sub-model exists. |
++| HE-4 | Justified Exposure | ERROR | A model shows a class from one of its sub-domains only when the class relates to a class outside that sub-domain, and lists it in its `Exposed from Sub-Domains` table with a link to its home and the reason. |
++| HE-5 | Cross-Boundary Relationship | ERROR | A relationship between classes with different homes is stated in the class diagram of the lowest model that contains both homes. |
+ 
+ ### Group HN — Naming and Structure Rules
+ 
+@@ -189,9 +191,10 @@ For each parent `collaboration.md` that has one or more child sub-folders:
+ ### Step 4b — Apply Groups HC and HE (per process folder)
+ 
+ - Run `python3 .github/skills/edps-hierarchy-validation/scripts/check_decomposition_coverage.py [--relaxed] [process-folder ...]` (add `--json` for machine-readable output). It reads the tree with `hierarchy-management`'s build/refresh parser (diagrams, `domain-model.md` files and the existing `hierarchy-metadata.json`), so the result is current even when the metadata has not been refreshed.
+-- It prints PASS or FAIL for each of HC-1, HC-2, HE-1, HE-2 and HE-3 with the counts, then each finding with its location (`01/02/collaboration.md: OrderService`, `01/domain-model.md: Order`). INFO findings never fail a rule. The exit status is 1 when any ERROR is found.
+-- **FAIL** HC-1 (ERROR, or WARNING with `--relaxed`), HE-1 and HE-3 for each reported finding; **WARN** for HC-2 and HE-2.
+-- No auto-fix: a disposition, an owner and an exclusion are decisions for the model's owner. `hierarchy-management`'s backfill preview proposes dispositions for review.
++- It prints PASS or FAIL for each of HC-1, HC-2 and HE-1 to HE-5 with the counts, then each finding with its location (`01/02/collaboration.md: OrderService`, `01/domain-model.md: Order`). INFO findings never fail a rule. The exit status is 1 when any ERROR is found.
++- **FAIL** HC-1 (ERROR, or WARNING with `--relaxed`), HE-1, HE-3, HE-4 and HE-5 for each reported ERROR; **WARN** for HC-2, HE-2 and an HE-3 warning.
++- `--homes` lists each class under its home instead of checking. A `*` marks a suggested home, for the model's owner to confirm.
++- No auto-fix: a disposition, an owner and a class's home are decisions for the model's owner. `hierarchy-management`'s backfill preview proposes dispositions for review.
+ 
+ ### Step 5 — Score and Aggregate
+ 
+@@ -365,7 +368,9 @@ Hierarchy Validation — [scope path]
+ |------|------|--------|------------|
+ | HE-1 | Entity Participant Resolves | ✅/❌ | [n] |
+ | HE-2 | Entity Ownership | ✅/⚠️ | [n] |
+-| HE-3 | Entity Carry-Down | ✅/❌ | [n] (+ [n] pending allocation) |
++| HE-3 | Single Home | ✅/⚠️/❌ | [n] (+ [n] pending allocation) |
++| HE-4 | Justified Exposure | ✅/❌ | [n] |
++| HE-5 | Cross-Boundary Relationship | ✅/❌ | [n] |
+ 
+ ## Violations Detail
+ 
+@@ -423,7 +428,9 @@ This enables fast validation after making changes to a single sub-tree without r
+ | HC-2 | Write the rationale after the dash in the `%% Disposition:` comment |
+ | HE-1 | Add the class to the model's `domain-model.md`, or set the entity node's `domain_class` to the class it stands for |
+ | HE-2 | Add an `Owner` column to the entities table and name the control or entity of the same model that holds each class |
+-| HE-3 | Add the class to the child model's `domain-model.md`, or list it in that file's `Carry-Down Exclusions` table with the reason it is left out |
++| HE-3 | Keep the class's row, attributes and owner in its home model only; delete the other definitions, or reduce them to references |
++| HE-4 | Remove the class from the model when it is internal to a sub-domain; otherwise move it from the entities table to `Exposed from Sub-Domains` |
++| HE-5 | Draw the relationship in the class diagram of the model the finding names |
+ | HN-1 | Convert the tree with `migration-tools` (old-form names), or rename the folder to its two-digit number and update all references |
+ | HN-2 | Create the missing `collaboration.md` or `main.md` using `hierarchy-management` templates |
+ | HN-3 | Renumber sub-folders to eliminate ordinal conflicts (assign unique two-digit prefixes in order) and update all references |
+diff --git a/.github/skills/edps-hierarchy-validation/scripts/check_decomposition_coverage.py b/.github/skills/edps-hierarchy-validation/scripts/check_decomposition_coverage.py
+index d5be639..790ae89 100644
+--- a/.github/skills/edps-hierarchy-validation/scripts/check_decomposition_coverage.py
++++ b/.github/skills/edps-hierarchy-validation/scripts/check_decomposition_coverage.py
+@@ -9,15 +9,24 @@
+   HE-2 Entity Ownership              every business class has an owner that is a control or
+                                      entity participant of the same model (WARNING); a model whose
+                                      diagram has no participants is skipped (INFO)
+-  HE-3 Entity Carry-Down             every class a decomposed control owns is in the child
+-                                     domain-model.md or has a recorded exclusion (ERROR); a class
+-                                     owned by a planned control is pending allocation (INFO)
++  HE-3 Single Home                   every class is defined in exactly one model of the process, the lowest
++                                     one that contains everything using it (ERROR; WARNING when it is drawn but
++                                     defined nowhere, or only the messages suggest it sits too high; INFO while its owner
++                                     is a planned control)
++  HE-4 Justified Exposure            a model shows a sub-domain's class only when the class relates to a class
++                                     outside that sub-domain, and lists it under Exposed from Sub-Domains (ERROR)
++  HE-5 Cross-Boundary Relationship   a relationship between classes with different homes is stated in the lowest
++                                     model containing both (ERROR)
++
++HE-3 to HE-5 implement hierarchy-management/references/entity-placement.md. Where a class is defined
++more than once, its home is a suggestion derived from owners and collaboration messages.
+ 
+ The model is read the way hierarchy-management's build_metadata.py reads it, from the diagrams,
+ the domain-model.md files and the existing hierarchy-metadata.json, so the check is current even
+ when the metadata has not been refreshed.
+ 
+ Usage: python3 check_decomposition_coverage.py [--relaxed] [--json] PROCESS_FOLDER [PROCESS_FOLDER ...]
++       python3 check_decomposition_coverage.py --homes PROCESS_FOLDER ...   list each class with its home
+ Exit status 1 when any ERROR is found.
+ """
+ import argparse
+@@ -27,7 +36,8 @@ import sys
+ from pathlib import Path
+ 
+ sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "hierarchy-management" / "scripts"))
+-from build_metadata import DISPOSITION, FENCE, build, markdown_tables, parse_domain_model  # noqa: E402  (shared parsers)
++from build_metadata import (DISPOSITION, FENCE, build, markdown_tables, parse_collaboration,  # noqa: E402  (shared parsers)
++                            parse_domain_model)
+ from metadata_schema import disposition_of  # noqa: E402
+ 
+ RULES = {
+@@ -35,10 +45,15 @@ RULES = {
+     "HC-2": "Disposition Rationale",
+     "HE-1": "Entity Participant Resolves",
+     "HE-2": "Entity Ownership",
+-    "HE-3": "Entity Carry-Down",
++    "HE-3": "Single Home",
++    "HE-4": "Justified Exposure",
++    "HE-5": "Cross-Boundary Relationship",
+ }
+ CLASS_LINE = re.compile(r"^\s*class\s+([A-Za-z_][\w]*)(?:\s*:::\s*(\w+))?", re.M)
+ ROLE_STYLES = {"actor", "boundary", "control"}
++EXPOSED_HEADING = re.compile(r"exposed from sub-?domains", re.I)
++RELATION = re.compile(r'^\s*(\w+)\s*(?:"[^"]*")?\s*(?:<\|--|<\|\.\.|\*--|o--|<--|<\.\.|--|\.\.)'
++                      r'(?:\|>|>|\*|o(?=[\s"]))?\s*(?:"[^"]*")?\s*(\w+)\s*(?::.*)?$')
+ 
+ 
+ def model_path(rel, name):
+@@ -67,8 +82,214 @@ def domain_classes(path):
+     return set(n for n, _ in diagram) | set(table or []), list(dict.fromkeys(business))
+ 
+ 
++def inside(folder, model):
++    """True when folder is model or below it ("" is the process root)."""
++    return model == "" or folder == model or folder.startswith(model + "/")
++
++
++def show_model(rel):
++    return rel or "the process root"
++
++
++def exposed_rows(text, rel):
++    """{class: (home folder or None, reason)} from the 'Exposed from Sub-Domains' table of a domain-model.md."""
++    rows = {}
++    for heading, header, body in markdown_tables(text):
++        cols = [h.lower() for h in header]
++        if not EXPOSED_HEADING.search(heading) or not cols or cols[0] != "class":
++            continue
++        for r in body:
++            cell = dict(zip(cols, r))
++            name = re.sub(r"[`*_]", "", cell.get("class", "")).strip()
++            link = re.search(r"\]\(([^)#]+?)/domain-model\.md[^)]*\)", cell.get("home", ""))
++            if name:
++                rows[name] = (model_path(rel, link.group(1).strip()) if link else None,
++                              cell.get("exposed because", "").strip(" -—–"))
++    return rows
++
++
++class Placement:
++    """Where each business class of a process is defined, drawn, related and used."""
++
++    def __init__(self, process_dir, nodes, models, owners):
++        self.nodes, self.models, self.owners = nodes, sorted(models), owners
++        self.rows, self.drawn, self.detailed, self.exposed = {}, {}, {}, {}
++        self.edges = {}  # frozenset of two classes -> {model: line}
++        self.children = {}  # (model, control id) -> sub-model folder
++        self.users = {}  # (model, class) -> participants that exchange messages with its entity participant
++        tableless = []
++        for rel in self.models:
++            path = process_dir / model_path(rel, "domain-model.md")
++            text = path.read_text(encoding="utf-8") if path.is_file() else ""
++            self.rows[rel] = domain_classes(path)[1] or []
++            self.exposed[rel] = exposed_rows(text, rel)
++            self.drawn[rel], self.detailed[rel] = set(), set()
++            for block in FENCE.findall(text):
++                if block.lstrip().startswith("classDiagram"):
++                    self._read_diagram(rel, block)
++            if not any(re.search(r"entit|business class", h, re.I) and c and c[0].lower() == "class"
++                       for h, c, _ in markdown_tables(text)):
++                tableless.append(rel)
++        # without an entities table a drawn class is a definition only when no other model defines it
++        defined = {c for rel in self.models if rel not in tableless for c in self.rows[rel]}
++        for rel in tableless:
++            self.rows[rel] = [c for c in self.rows[rel] if c not in defined]
++        for key, n in nodes.items():
++            if n.get("status") == "decomposed" and n.get("folder"):
++                self.children[(self._model_of(n), key.split(".")[-1])] = n["folder"]
++        self._read_messages(process_dir)
++        self.defined_in = {}
++        for rel in self.models:
++            for c in self.rows[rel]:
++                self.defined_in.setdefault(c, []).append(rel)
++        self.homes = {c: self._home(c, where) for c, where in self.defined_in.items()}
++
++    @staticmethod
++    def _model_of(node):
++        return node["source_diagram"][: -len("collaboration.md")].rstrip("/")
++
++    def _read_diagram(self, rel, block):
++        styles, current = {}, None
++        for line in block.splitlines():
++            if line.lstrip().startswith("%%"):
++                continue
++            m = CLASS_LINE.match(line)
++            if m:
++                styles[m.group(1)] = (m.group(2) or "").lower()
++                current = m.group(1) if "{" in line and "}" not in line else None
++                continue
++            if current:
++                if "}" in line:
++                    current = None
++                elif line.strip() and "<<" not in line:
++                    self.detailed[rel].add(current)
++                continue
++            m = RELATION.match(line)
++            if m and m.group(1) != m.group(2):
++                self.edges.setdefault(frozenset(m.groups()), {}).setdefault(rel, f"{m.group(1)} → {m.group(2)}")
++        self.drawn[rel] |= {c for c, style in styles.items() if style not in ROLE_STYLES | {"enum"}}
++
++    def _read_messages(self, process_dir):
++        classes = {(self._model_of(n), k.split(".")[-1]): n.get("domain_class") or k.split(".")[-1]
++                   for k, n in self.nodes.items() if n["type"] == "entity"}
++        self.participants = {(rel, c) for (rel, _), c in classes.items()}
++        for rel in self.models:
++            types = {k.split(".")[-1]: n["type"] for k, n in self.nodes.items() if self._model_of(n) == rel}
++            for ends in parse_collaboration(process_dir / model_path(rel, "collaboration.md"))[2]:
++                for entity, other in (ends, ends[::-1]):
++                    if (rel, entity) in classes and types.get(other) in ("control", "boundary"):
++                        self.users.setdefault((rel, classes[(rel, entity)]), set()).add(other)
++
++    def step_down(self, rel, name):
++        """The sub-model that alone uses the class in this model, or None when the class belongs here."""
++        if (rel, name) in self.participants:
++            users = self.users.get((rel, name), set())
++            return self.children.get((rel, next(iter(users)))) if len(users) == 1 else None
++        owner = self.owners.get((rel, name))
++        return self.children.get((rel, owner.split(".")[-1])) if owner else None
++
++    def _home(self, name, where):
++        """The one model that defines the class; when several do, or its owner is decomposed, the suggested one."""
++        rel = min(where, key=lambda r: (len(r), r))
++        if len(where) == 1 and (rel, name) in self.participants:
++            return rel
++        while True:
++            below = self.step_down(rel, name)
++            if below is None:
++                return rel
++            rel = below
++
++    def outward(self, name, model):
++        """Classes that justify showing `name` in `model`: related classes homed outside the sub-domain holding it."""
++        home = self.homes[name]
++        branch = next(f for f in self.children.values() if inside(home, f) and f != model and inside(f, model)
++                      and "/" not in f[len(model):].strip("/"))
++        out = set()
++        for pair in self.edges:
++            if name in pair:
++                other = next(iter(pair - {name}))
++                if other in self.homes:
++                    if not inside(self.homes[other], branch):
++                        out.add(other)
++                elif any(other in names for names in self.drawn.values()):  # undefined: HE-3 reports it
++                    out.add(other)
++        return sorted(out)
++
++
++def placement_findings(p, nodes, add):
++    """HE-3, HE-4 and HE-5."""
++    for name, where in sorted(p.defined_in.items()):
++        home = p.homes[name]
++        if len(where) > 1:
++            add("HE-3", "ERROR", f"{model_path(home, 'domain-model.md')}: {name}",
++                f"defined in {len(where)} models ({', '.join(r or 'root' for r in where)}); keep one definition, "
++                f"suggested home {show_model(home)}", home)
++            continue
++        rel = where[0]
++        owner = nodes.get(p.owners.get((rel, name)), {})
++        location = f"{model_path(rel, 'domain-model.md')}: {name}"
++        if home != rel:
++            add("HE-3", "ERROR", location, f"its owner {owner.get('label')!r} is decomposed, so the class belongs in a "
++                f"sub-model; suggested home {show_model(home)}", home)
++        elif owner.get("type") == "control" and disposition_of(owner) == "planned":
++            add("HE-3", "INFO", location, f"pending allocation: owner {owner['label']!r} is planned for decomposition", home)
++        elif (rel, name) in p.participants and p.step_down(rel, name):
++            below = p.step_down(rel, name)
++            add("HE-3", "WARNING", location, f"only the control decomposed into {below} uses it in the collaboration "
++                f"diagram; move the class and its participant to {below}, or show who else uses it here", below)
++    for rel in p.models:
++        for name in sorted(set(p.rows[rel]) | p.drawn[rel] | set(p.exposed[rel])):
++            location = f"{model_path(rel, 'domain-model.md')}: {name}"
++            listed = name in p.exposed[rel]
++            if name not in p.homes:
++                add("HE-3", "WARNING", location, "drawn here but defined in no entities table of this process; define it in its home", None)
++                continue
++            home = p.homes[name]
++            if home == rel or not inside(home, rel):
++                if listed:
++                    add("HE-4", "ERROR", location, f"listed as exposed from a sub-domain, but its home is {show_model(home)}", home)
++                if home != rel and name in p.detailed[rel] and name not in p.rows[rel]:
++                    add("HE-3", "ERROR", location, f"drawn with attributes, but its home is {show_model(home)}; "
++                        "a reference shows the name only", home)
++                continue
++            reasons = p.outward(name, rel)
++            if not reasons:
++                add("HE-4", "ERROR", location, f"internal to {home}: nothing outside that sub-domain relates to it; "
++                    "remove it from this model", home)
++            elif name in p.rows[rel]:
++                add("HE-4", "ERROR", location, f"home is {home}; it may be shown here because it relates to "
++                    f"{', '.join(reasons)}, but as a reference in the Exposed from Sub-Domains table", home)
++            elif not listed:
++                add("HE-4", "ERROR", location, f"drawn here but not listed in the Exposed from Sub-Domains table "
++                    f"(home {home}; relates to {', '.join(reasons)})", home)
++            else:
++                stated, reason = p.exposed[rel][name]
++                if stated != home:
++                    add("HE-4", "ERROR", location, f"its Home cell links to {stated or 'no domain-model.md'}; the home is {home}", home)
++                if not reason:
++                    add("HE-4", "ERROR", location, "its Exposed because cell names no relationship", home)
++                if name in p.detailed[rel]:
++                    add("HE-3", "ERROR", location, f"drawn with attributes, but its home is {home}; "
++                        "a reference shows the name only", home)
++    for pair, stated in sorted(p.edges.items(), key=lambda e: sorted(e[0])):
++        if not all(c in p.homes for c in pair):
++            continue
++        a, b = sorted(pair)
++        meet = max((m for m in p.models if inside(p.homes[a], m) and inside(p.homes[b], m)), key=len)
++        if meet not in stated:
++            add("HE-5", "ERROR", f"{model_path(meet, 'domain-model.md')}: {next(iter(stated.values()))}",
++                f"stated only in {', '.join(r or 'root' for r in sorted(stated))}; this is the lowest model that contains "
++                f"both homes ({p.homes[a] or 'root'}, {p.homes[b] or 'root'}), so state it here", meet)
++
++
+ def check(process_dir, relaxed=False):
+-    """Return findings for one process folder: dicts with rule, severity, location, message."""
++    """Return findings for one process folder: dicts with rule, severity, location, message; HE-3 to HE-5
++    findings also have model, the folder ("" is the root) that is the class's home or should state the relationship."""
++    return analyse(process_dir, relaxed)[0]
++
++
++def analyse(process_dir, relaxed=False):
++    """(findings, Placement) for one process folder."""
+     process_dir = Path(process_dir)
+     meta = process_dir / "hierarchy-metadata.json"
+     existing = json.loads(meta.read_text(encoding="utf-8")) if meta.exists() else None
+@@ -76,8 +297,9 @@ def check(process_dir, relaxed=False):
+     nodes, owned_map = doc["nodes"], doc.get("domain_classes", {})
+     findings = []
+ 
+-    def add(rule, severity, location, message):
+-        findings.append({"rule": rule, "severity": severity, "location": location, "message": message})
++    def add(rule, severity, location, message, model=None):
++        findings.append({"rule": rule, "severity": severity, "location": location, "message": message,
++                         **({"model": model} if model is not None else {})})
+ 
+     models = {""} | {n["folder"] for n in nodes.values() if n.get("status") == "decomposed" and n.get("folder")}
+     classes = {rel: domain_classes(process_dir / model_path(rel, "domain-model.md")) for rel in models}
+@@ -142,25 +364,10 @@ def check(process_dir, relaxed=False):
+             else:
+                 owners[(rel, name)] = owner
+ 
+-    # HE-3: classes owned by a decomposed control are carried down, or excluded with a reason
+-    for (rel, name), owner in sorted(owners.items()):
+-        node = nodes.get(owner, {})
+-        path = model_path(rel, "domain-model.md")
+-        state = disposition_of(node) if node.get("type") == "control" else None
+-        if state == "planned":
+-            add("HE-3", "INFO", f"{path}: {name}", f"pending allocation: owner {owner!r} is planned for decomposition")
+-        if state != "decomposed":
+-            continue
+-        excluded = {x["class"] for x in node.get("carry_down_exclusions", [])}
+-        child_classes, _ = classes.get(node["folder"], (None, None))
+-        if name in excluded:
+-            continue
+-        if child_classes is None or name not in child_classes:
+-            child = model_path(node["folder"], "domain-model.md")
+-            add("HE-3", "ERROR", f"{path}: {name}",
+-                f"owned by decomposed control {owner!r} but not in {child}; carry it down, or list it in that file's "
+-                "Carry-Down Exclusions table with a reason")
+-    return findings
++    # HE-3 to HE-5: placement of classes across the models
++    placement = Placement(process_dir, nodes, models, owners)
++    placement_findings(placement, nodes, add)
++    return findings, placement
+ 
+ 
+ def summary(findings):
+@@ -180,7 +387,18 @@ def main(argv=None):
+     parser.add_argument("folders", nargs="+", help="orgModel process folders")
+     parser.add_argument("--relaxed", action="store_true", help="report HC-1 as a WARNING instead of an ERROR")
+     parser.add_argument("--json", action="store_true", help="print findings and per-rule results as JSON")
++    parser.add_argument("--homes", action="store_true", help="list each class with its home instead of checking")
+     args = parser.parse_args(argv)
++    if args.homes:
++        for folder in args.folders:
++            placement = analyse(folder)[1]
++            print(folder)
++            for rel in placement.models:
++                names = sorted(c for c, home in placement.homes.items() if home == rel)
++                print(f"  {rel or 'root'} ({len(names)}): "
++                      + ", ".join(c if placement.defined_in[c] == [rel] else c + "*" for c in names))
++        print("* suggested: defined more than once, or not yet in this model")
++        return 0
+     report, failed = {}, False
+     for folder in args.folders:
+         findings = check(folder, relaxed=args.relaxed)
+diff --git a/.github/skills/edps-hierarchy-validation/scripts/test_check_decomposition_coverage.py b/.github/skills/edps-hierarchy-validation/scripts/test_check_decomposition_coverage.py
+index 3d169d6..62c9cf5 100644
+--- a/.github/skills/edps-hierarchy-validation/scripts/test_check_decomposition_coverage.py
++++ b/.github/skills/edps-hierarchy-validation/scripts/test_check_decomposition_coverage.py
+@@ -10,7 +10,7 @@ from pathlib import Path
+ from check_decomposition_coverage import check, main, summary
+ 
+ sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "hierarchy-management" / "scripts"))
+-from test_build_metadata import CHILD_DIAGRAM, GRANDCHILD_DIAGRAM, make_process  # noqa: E402
++from test_build_metadata import CHILD_DIAGRAM, GRANDCHILD_DIAGRAM, ROOT_DIAGRAM, make_process  # noqa: E402
+ 
+ REPO_ROOT = Path(__file__).resolve().parents[4]
+ 
+@@ -18,13 +18,18 @@ REPO_ROOT = Path(__file__).resolve().parents[4]
+ #   01        Orders (control, decomposed → 01), Catalog (entity)
+ #   01/01     Pricing (control, decomposed → 01/01), Payments (control), OrderRecord (entity)
+ #   01/01/01  Calc (control), RuleSet (entity)
++# Homes: Catalog 01; Order, OrderRecord 01/01; Price, RuleSet 01/01/01.
++# Order relates to Catalog and Price to Order, so each is exposed one level above its home. RuleSet is internal.
+ ROOT_DOMAIN = """# Domain Model
+ 
+ ```mermaid
+ classDiagram
+     class Customer:::actor
+-    class Catalog:::entity
++    class Catalog:::entity {
++        +Name: String
++    }
+     class Order:::entity
++    Order "*" --> "1..*" Catalog : reserves
+ ```
+ 
+ ## Entities
+@@ -32,22 +37,51 @@ classDiagram
+ | Class | What it is | Owner |
+ |---|---|---|
+ | Catalog | Products for sale | Catalog |
+-| Order | A customer order | Orders |
++
++## Exposed from Sub-Domains
++
++| Class | Home | Exposed because |
++|---|---|---|
++| Order | [01 - Order Handling](01/domain-model.md) | Relates to Catalog |
+ """
+ 
+ CHILD_DOMAIN = """# Domain Model
+ 
++```mermaid
++classDiagram
++    class Order:::entity {
++        +Number: String
++    }
++    class OrderRecord:::entity
++    class Price:::entity
++    Price --> Order : is charged for
++```
++
+ ## Entities
+ 
+ | Class | Owner |
+ |---|---|
+ | OrderRecord | OrderRecord |
+ | Order | OrderRecord |
+-| Price | Pricing |
++
++## Exposed from Sub-Domains
++
++| Class | Home | Exposed because |
++|---|---|---|
++| Price | [01 - Pricing Engine](01/domain-model.md) | Relates to Order |
+ """
+ 
+ GRANDCHILD_DOMAIN = """# Domain Model
+ 
++```mermaid
++classDiagram
++    class Price:::entity {
++        +Amount: Decimal
++    }
++    class RuleSet:::entity
++    RuleSet --> Price : sets
++```
++
+ ## Entities
+ 
+ | Class | Owner |
+@@ -69,6 +103,9 @@ class CoverageTest(unittest.TestCase):
+         self.tmp = tempfile.TemporaryDirectory()
+         self.proc = make_process(self.tmp.name)
+         self.child, self.grandchild = self.proc / "01", self.proc / "01" / "01"
++        # a second user keeps Catalog and OrderRecord at home in their own models
++        self.write(self.proc, "collaboration.md",
++                   ROOT_DIAGRAM.replace("    Web->>Orders: Place", "    Web->>Catalog: Search\n    Web->>Orders: Place"))
+         self.write(self.proc, "domain-model.md", ROOT_DOMAIN)
+         self.write(self.child, "domain-model.md", CHILD_DOMAIN)
+         self.write(self.grandchild, "domain-model.md", GRANDCHILD_DOMAIN)
+@@ -84,7 +121,7 @@ class CoverageTest(unittest.TestCase):
+ 
+     def set_child(self, comments):
+         self.write(self.child, "collaboration.md",
+-                   CHILD_DIAGRAM.replace("    Web->>OrderApi: Submit", comments + "    Web->>OrderApi: Submit"))
++                   CHILD_DIAGRAM.replace("    Web->>OrderApi: Submit", comments + "    Web->>OrderApi: Submit\n    OrderApi->>OrderRecord: Read"))
+ 
+     def set_grandchild(self, comments):
+         self.write(self.grandchild, "collaboration.md",
+@@ -123,13 +160,15 @@ class CoverageTest(unittest.TestCase):
+ 
+     # HE-1
+     def test_entity_with_no_class_is_an_error(self):
+-        self.write(self.child, "domain-model.md", CHILD_DOMAIN.replace("| OrderRecord | OrderRecord |\n", ""))
++        self.write(self.child, "domain-model.md", CHILD_DOMAIN.replace("| OrderRecord | OrderRecord |\n", "")
++                   .replace("    class OrderRecord:::entity\n", ""))
+         findings = check(self.proc)
+         self.assertEqual(rules(findings), [("HE-1", "ERROR")])
+         self.assertIn("OrderRecord", findings[0]["location"])
+ 
+     def test_domain_class_maps_an_entity_to_its_class(self):
+-        self.write(self.child, "domain-model.md", CHILD_DOMAIN.replace("| OrderRecord | OrderRecord |\n", ""))
++        self.write(self.child, "domain-model.md", CHILD_DOMAIN.replace("| OrderRecord | OrderRecord |\n", "")
++                   .replace("    class OrderRecord:::entity\n", ""))
+         meta = self.proc / "hierarchy-metadata.json"
+         from build_metadata import refresh
+         refresh(self.proc, now="2026-12-15T00:00:00Z")
+@@ -147,14 +186,14 @@ class CoverageTest(unittest.TestCase):
+     def test_class_diagram_class_resolves_an_entity(self):
+         text = ROOT_DOMAIN.replace("| Catalog | Products for sale | Catalog |\n", "")
+         self.write(self.proc, "domain-model.md", text)
+-        self.assertEqual(rules(check(self.proc), "ERROR"), [])  # Catalog is still in the class diagram
++        self.assertNotIn(("HE-1", "ERROR"), rules(check(self.proc)))  # Catalog is still in the class diagram
+ 
+     # HE-2
+     def test_table_without_owner_column_warns_per_class(self):
+-        self.write(self.proc, "domain-model.md", ROOT_DOMAIN.replace(" Owner |", "").replace("|---|---|---|", "|---|---|")
+-                   .replace(" Catalog |\n", "\n").replace(" Orders |\n", "\n"))
++        self.write(self.proc, "domain-model.md", ROOT_DOMAIN.replace("| Class | What it is | Owner |\n|---|---|---|", "| Class | What it is |\n|---|---|")
++                   .replace("sale | Catalog |", "sale |"))
+         findings = check(self.proc)
+-        self.assertEqual(rules(findings), [("HE-2", "WARNING"), ("HE-2", "WARNING")])
++        self.assertEqual(rules(findings), [("HE-2", "WARNING")])
+         self.assertIn("add an Owner column", findings[0]["message"])
+ 
+     def test_empty_owner_warns(self):
+@@ -178,26 +217,92 @@ class CoverageTest(unittest.TestCase):
+         self.assertEqual(rules(findings), [("HE-2", "INFO")])
+         self.assertEqual(summary(findings)["HE-2"]["status"], "PASS")
+ 
++    def only(self, rule, severity, location):
++        """The single finding, with this rule, severity and location."""
++        findings = check(self.proc)
++        self.assertEqual([(f["rule"], f["severity"], f["location"]) for f in findings], [(rule, severity, location)])
++        return findings[0]
++
++    def edit(self, folder, text, *pairs):
++        for old, new in pairs:
++            self.assertIn(old, text)
++            text = text.replace(old, new)
++        self.write(folder, "domain-model.md", text)
++
+     # HE-3
+-    def test_class_not_carried_down_is_an_error(self):
+-        self.write(self.grandchild, "domain-model.md", GRANDCHILD_DOMAIN.replace("| Price | Calc |\n", ""))
++    def test_class_defined_in_two_models_is_an_error(self):
++        self.edit(self.child, CHILD_DOMAIN, ("| Order | OrderRecord |\n", "| Order | OrderRecord |\n| Price | Pricing |\n"))
++        findings = check(self.proc)
++        he3 = [f for f in findings if f["rule"] == "HE-3"]
++        self.assertEqual([(f["location"], f["model"]) for f in he3], [("01/01/domain-model.md: Price", "01/01")])
++        self.assertIn("defined in 2 models (01, 01/01)", he3[0]["message"])
++
++    def test_class_owned_by_a_decomposed_control_belongs_below(self):
++        self.edit(self.proc, ROOT_DOMAIN, ("| Catalog | Products for sale | Catalog |\n",
++                                          "| Catalog | Products for sale | Catalog |\n| Coupon | A discount | Orders |\n"))
++        found = [f for f in check(self.proc) if f["rule"] == "HE-3"]
++        self.assertEqual([(f["severity"], f["location"], f["model"]) for f in found],
++                         [("ERROR", "domain-model.md: Coupon", "01")])
++
++    def test_entity_used_only_by_a_decomposed_control_warns(self):
++        self.write(self.proc, "collaboration.md", ROOT_DIAGRAM)
++        self.assertEqual(self.only("HE-3", "WARNING", "domain-model.md: Catalog")["model"], "01")
++
++    def test_reference_with_attributes_is_a_second_definition(self):
++        self.edit(self.proc, ROOT_DOMAIN, ("class Order:::entity\n", "class Order:::entity {\n        +Number: String\n    }\n"))
++        self.assertIn("drawn with attributes", self.only("HE-3", "ERROR", "domain-model.md: Order")["message"])
++
++    def test_undefined_class_is_reported_once_per_model_without_side_effects(self):
++        self.edit(self.child, CHILD_DOMAIN, ("| Order | OrderRecord |\n", ""))
++        self.edit(self.proc, ROOT_DOMAIN, ("| Order | [01 - Order Handling](01/domain-model.md) | Relates to Catalog |\n", ""))
+         findings = check(self.proc)
+         self.assertEqual([(f["rule"], f["severity"], f["location"]) for f in findings],
+-                         [("HE-3", "ERROR", "01/domain-model.md: Price")])
+-        self.assertIn("Carry-Down Exclusions", findings[0]["message"])
+-
+-    def test_recorded_exclusion_satisfies_carry_down(self):
+-        self.write(self.grandchild, "domain-model.md", GRANDCHILD_DOMAIN.replace("| Price | Calc |\n", "") +
+-                   "\n## Carry-Down Exclusions\n\n| Class | Reason |\n|---|---|\n| Price | Stored by the order record |\n")
+-        self.assertEqual(check(self.proc), [])
++                         [("HE-3", "WARNING", "domain-model.md: Order"), ("HE-3", "WARNING", "01/domain-model.md: Order")])
+ 
+     def test_class_owned_by_a_planned_control_is_pending(self):
+         self.set_child("    %% Disposition: Payments → planned — Card payments next release\n")
+-        self.write(self.child, "domain-model.md", CHILD_DOMAIN + "| Charge | Payments |\n")
+-        findings = check(self.proc)
+-        self.assertEqual(rules(findings), [("HE-3", "INFO")])
+-        self.assertIn("pending allocation", findings[0]["message"])
+-        self.assertEqual(summary(findings)["HE-3"]["status"], "PASS")
++        self.edit(self.child, CHILD_DOMAIN, ("| Order | OrderRecord |\n", "| Order | OrderRecord |\n| Charge | Payments |\n"))
++        self.assertIn("pending allocation", self.only("HE-3", "INFO", "01/domain-model.md: Charge")["message"])
++        self.assertEqual(summary(check(self.proc))["HE-3"]["status"], "PASS")
++
++    # HE-4
++    def test_internal_class_shown_in_a_parent_is_an_error(self):
++        self.edit(self.child, CHILD_DOMAIN, ("    class Price:::entity\n", "    class Price:::entity\n    class RuleSet:::entity\n"))
++        self.assertIn("internal to 01/01", self.only("HE-4", "ERROR", "01/domain-model.md: RuleSet")["message"])
++
++    def test_justified_class_not_in_the_exposed_table_is_an_error(self):
++        self.write(self.child, "domain-model.md", CHILD_DOMAIN[:CHILD_DOMAIN.index("## Exposed")])
++        self.assertIn("relates to Order", self.only("HE-4", "ERROR", "01/domain-model.md: Price")["message"])
++
++    def test_exposed_row_needs_the_right_home_and_a_reason(self):
++        self.edit(self.child, CHILD_DOMAIN, ("(01/domain-model.md)", "(../domain-model.md)"), ("| Relates to Order |", "| — |"))
++        self.assertEqual(rules(check(self.proc)), [("HE-4", "ERROR"), ("HE-4", "ERROR")])
++
++    def test_class_of_this_model_cannot_be_listed_as_exposed(self):
++        self.write(self.grandchild, "domain-model.md", GRANDCHILD_DOMAIN +
++                   "\n## Exposed from Sub-Domains\n\n| Class | Home | Exposed because |\n|---|---|---|\n| Order | [x](../domain-model.md) | Price |\n")
++        self.only("HE-4", "ERROR", "01/01/domain-model.md: Order")
++
++    def test_context_class_from_above_needs_no_row(self):
++        self.edit(self.grandchild, GRANDCHILD_DOMAIN, ("    class RuleSet:::entity\n", "    class RuleSet:::entity\n    class Order:::entity\n    Price --> Order : is charged for\n"))
++        self.assertEqual(check(self.proc), [])
++
++    # HE-5
++    def test_crossing_relationship_must_be_stated_where_it_crosses(self):
++        self.edit(self.grandchild, GRANDCHILD_DOMAIN, ("    RuleSet --> Price : sets\n", "    RuleSet --> Price : sets\n    class Catalog:::entity\n    Price --> Catalog : applies to\n"))
++        self.assertEqual(self.only("HE-5", "ERROR", "domain-model.md: Price → Catalog")["model"], "")
++
++    def test_relationship_arrows_are_all_read(self):
++        for arrow in ("-->", "..>", "--|>", "<|--", "*--", "o--", "--", '"1" *-- "0..1"', "--*"):
++            with self.subTest(arrow=arrow):
++                self.edit(self.child, CHILD_DOMAIN, ("Price --> Order", f"Price {arrow} Order"))
++                self.assertEqual(check(self.proc), [])
++
++    def test_homes_lists_each_class_once(self):
++        out = io.StringIO()
++        with redirect_stdout(out):
++            self.assertEqual(main(["--homes", str(self.proc)]), 0)
++        self.assertIn("  root (1): Catalog\n  01 (2): Order, OrderRecord\n  01/01 (2): Price, RuleSet\n", out.getvalue())
+ 
+     def test_json_output(self):
+         self.set_child("")
+diff --git a/.github/skills/edps-orgmodel-update/SKILL.md b/.github/skills/edps-orgmodel-update/SKILL.md
+index 787cb15..2ae6931 100644
+--- a/.github/skills/edps-orgmodel-update/SKILL.md
++++ b/.github/skills/edps-orgmodel-update/SKILL.md
+@@ -172,6 +172,8 @@ When updating `domain-model.md`, this skill now integrates with diagram generati
+ 5. **Sync diagram with textual descriptions** to ensure consistency
+ 
+ #### domain-model.md Enhanced Structure
++
++> **Superseded, 2026-12-23.** The carry-down rule below is replaced by the self-contained rule in [entity placement](../hierarchy-management/references/entity-placement.md): move a class into its home model instead of copying it, and show it above its home only in an `Exposed from Sub-Domains` table. Follow that rule wherever this skill still says *carry down* or `Carry-Down Exclusions`; `hierarchy-validation` HE-3 to HE-5 fail copied classes.
+ ```markdown
+ <!-- Identifier: D-[NN] -->
+ 
+@@ -250,7 +252,7 @@ The checks are `hierarchy-validation`'s HE-1 (Entity Participant Resolves) and H
+ 1. After writing, for each orgModel process folder whose `collaboration.md` or `domain-model.md` this run changed, refresh the metadata (`python3 .github/skills/edps-hierarchy-management/scripts/build_metadata.py [process-folder]`), then run `python3 .github/skills/edps-hierarchy-validation/scripts/check_decomposition_coverage.py --json --relaxed [process-folder]`.
+ 2. **HE-1 — ERROR.** An `entity` participant in a `collaboration.md` names no class in its own model's `domain-model.md`, by its id or through the node's `domain_class`. When the participant comes from this run, fix it before finishing: add the class to the domain model (or set `domain_class` to the class it stands for). Otherwise report it.
+ 3. **HE-2 — WARNING.** A business class has no owner, or its owner is not a control or entity participant of the same model. Add the owner when this run added the class and the owner is clear from the accepted change; otherwise report it for the model's owner to decide.
+-4. Write every finding (process, rule, severity, location, message, fix) to the `### Entity References` section of `orgmodel-update-summary.md`, and list unresolved HE-1 errors under Next Steps. HC and HE-3 findings in the same output are left to `hierarchy-management` and `documentation-automation`; mention their counts only.
++4. Write every finding (process, rule, severity, location, message, fix) to the `### Entity References` section of `orgmodel-update-summary.md`, and list unresolved HE-1 errors under Next Steps. HC and HE-3 to HE-5 findings in the same output are left to `hierarchy-management` and `documentation-automation`; mention their counts only.
+ 
+ **Structure Integrity**:
+ - Confirm file naming conventions compliance

@@ -24,29 +24,29 @@ flowchart TD
 ### 1. Generate the screen inventory
 List the screens, each traced to a UI model entry and its requirements.
 
-**Skill**: screen-generateinventory. **Test cases**: [tc-proto-001](test-cases/tc-proto-001.md)
+**Skill**: edps-screen-generateinventory. **Test cases**: [tc-proto-001](test-cases/tc-proto-001.md)
 
 ### 2. Specify each screen's layout
 Write a layout spec with literal HTML and CSS, shared design tokens and the rationale.
 
-**Skill**: screen-generatelayout. **Test cases**: [tc-proto-002](test-cases/tc-proto-002.md)
+**Skill**: edps-screen-generatelayout. **Test cases**: [tc-proto-002](test-cases/tc-proto-002.md)
 
 ### 3. Build each screen's mockup
 Write a standalone clickable page with working navigation and dialogs.
 
-**Skill**: screen-generatemockup. **Test cases**: [tc-proto-003](test-cases/tc-proto-003.md)
+**Skill**: edps-screen-generatemockup. **Test cases**: [tc-proto-003](test-cases/tc-proto-003.md)
 
 ### 4. Draw the interaction flows
 Draw the navigation and dialog transitions and check them against the mockup.
 
-**Skill**: screen-generateflow. **Test cases**: [tc-proto-004](test-cases/tc-proto-004.md)
+**Skill**: edps-screen-generateflow. **Test cases**: [tc-proto-004](test-cases/tc-proto-004.md)
 
 ### 5. Assemble the design document
 Summarize the screens, flows and components, with a guide to the prototype.
 
-**Skill**: screen-assembledocument. **Test cases**: [tc-proto-005](test-cases/tc-proto-005.md)
+**Skill**: edps-screen-assembledocument. **Test cases**: [tc-proto-005](test-cases/tc-proto-005.md)
 
 ### 6. Walk through and capture feedback
 Review the mockup with the Project Owner and log each piece of feedback with its change record.
 
-**Skill**: screen-discussfeedback. **Test cases**: [tc-proto-006](test-cases/tc-proto-006.md)
+**Skill**: edps-screen-discussfeedback. **Test cases**: [tc-proto-006](test-cases/tc-proto-006.md)

@@ -10,8 +10,8 @@ At least one test case per process step ([process.md](process.md)). The tc-hv an
 | [tc-hv-002](test-cases/tc-hv-002.md) | HX-group: detect broken breadcrumb link and auto-fix with correct relative path | 1. Validate the hierarchy | Functional | Planned |
 | [tc-hv-003](test-cases/tc-hv-003.md) | HN-group: detect missing required file (process.md) in sub-folder | 1. Validate the hierarchy | Functional | Planned |
 | [tc-hv-004](test-cases/tc-hv-004.md) | Auto-fix for HN-4 metadata inconsistency applied; structural HV errors not auto-fixed | 1. Validate the hierarchy | Process | Planned |
-| [tc-compliance-001](test-cases/tc-compliance-001.md) | Group A delegation invokes diagram-generatecollaboration boundary-validation-only mode | 2. Score EDPS compliance | Integration | Planned |
-| [tc-compliance-002](test-cases/tc-compliance-002.md) | Group B/C evaluation blocked and status BLOCKED when hierarchy-validation returns INVALID | 2. Score EDPS compliance | Functional | Planned |
+| [tc-compliance-001](test-cases/tc-compliance-001.md) | Group A delegation invokes edps-diagram-generatecollaboration boundary-validation-only mode | 2. Score EDPS compliance | Integration | Planned |
+| [tc-compliance-002](test-cases/tc-compliance-002.md) | Group B/C evaluation blocked and status BLOCKED when edps-hierarchy-validation returns INVALID | 2. Score EDPS compliance | Functional | Planned |
 | [tc-compliance-003](test-cases/tc-compliance-003.md) | Group C EP-2 traceability check passes when all hierarchy nodes have source requirement references | 2. Score EDPS compliance | Functional | Planned |
 | [tc-compliance-004](test-cases/tc-compliance-004.md) | Compliance score decreases proportionally per failed rule; classification matches score bands | 2. Score EDPS compliance | Data | Planned |
 | [tc-compliance-005](test-cases/tc-compliance-005.md) | Strict mode blocks compliance report generation on critical rule failure | 2. Score EDPS compliance | Process | Planned |

@@ -28,7 +28,7 @@ The main.md file should focus on business content rather than documentation conv
 
 ### Affected Documents
 - [x] [instructions.md](../../instructions.md) - Update main.md definition
-- [x] [project-document-management SKILL.md](../../../../.github/skills/project-document-management/SKILL.md) - Update template guidance
+- [x] [project-document-management SKILL.md](../../../../.github/skills/edps-project-document-management/SKILL.md) - Update template guidance
 
 ### Affected Tasks  
 - [x] [T17-orgmodel-update-skill.md](../../tasks/T17-orgmodel-update-skill.md) - Update skill requirements for main.md generation

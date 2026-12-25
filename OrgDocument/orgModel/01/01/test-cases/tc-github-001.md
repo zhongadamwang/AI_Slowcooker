@@ -7,7 +7,7 @@
 |---|---|
 | Category | Functional |
 | Process step | [3. Publish tasks as issues](../process.md) |
-| Skill | github-issue-create-update |
+| Skill | edps-github-issue-create-update |
 | Status | Planned |
 | Origin | Carried from model 01's test case list (before PRJ-10); status as recorded there |
 
@@ -18,4 +18,4 @@ A project with task files and a GitHub repository configured in `github-config.j
 
 | # | Action | Expected result |
 |---|---|---|
-| 1 | Run `github-issue-create-update` on a case where: create GitHub Issue from new local task file. | Create GitHub Issue from new local task file. |
+| 1 | Run `edps-github-issue-create-update` on a case where: create GitHub Issue from new local task file. | Create GitHub Issue from new local task file. |

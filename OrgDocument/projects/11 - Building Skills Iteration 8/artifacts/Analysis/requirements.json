@@ -1,0 +1,768 @@
+{
+  "project_id": "PRJ-11",
+  "generated_at": "2026-12-14T18:00:00Z",
+  "total_requirements": 53,
+  "requirements": [
+    {
+      "id": "R-001",
+      "source_file": "SKILL-REQ-001-decomposition-coverage-and-entity-allocation.md",
+      "location_hint": "4. R1 Decomposition disposition, R1.1",
+      "section": "4. R1 Decomposition disposition",
+      "text": "Every control participant in every collaboration.md shall have exactly one decomposition disposition: decomposed, planned, leaf-by-decision or out-of-scope.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.95,
+      "priority": "must",
+      "owner_skill": "hierarchy-management",
+      "acceptance_criteria": "On this branch's model 03, 03/main.md `## Sub-Processes` lists three rows, ModelUpdate, MetadataRefresh and MapBuild, each with a disposition and rationale, and HC-1 passes for model 03 only when all three have one. 01/main.md lists its eight decomposed controls with links."
+    },
+    {
+      "id": "R-002",
+      "source_file": "SKILL-REQ-001-decomposition-coverage-and-entity-allocation.md",
+      "location_hint": "4. R1 Decomposition disposition, R1.2",
+      "section": "4. R1 Decomposition disposition",
+      "text": "hierarchy-metadata.json schema 1.4 shall add nodes.[id].disposition, holding one of decomposed, planned, leaf-by-decision or out-of-scope.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.95,
+      "priority": "must",
+      "owner_skill": "hierarchy-management",
+      "acceptance_criteria": "On this branch's model 03, 03/main.md `## Sub-Processes` lists three rows, ModelUpdate, MetadataRefresh and MapBuild, each with a disposition and rationale, and HC-1 passes for model 03 only when all three have one. 01/main.md lists its eight decomposed controls with links."
+    },
+    {
+      "id": "R-003",
+      "source_file": "SKILL-REQ-001-decomposition-coverage-and-entity-allocation.md",
+      "location_hint": "4. R1 Decomposition disposition, R1.2",
+      "section": "4. R1 Decomposition disposition",
+      "text": "hierarchy-metadata.json schema 1.4 shall add nodes.[id].disposition_rationale, a string that is required unless the disposition is decomposed.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.95,
+      "priority": "must",
+      "owner_skill": "hierarchy-management",
+      "acceptance_criteria": "On this branch's model 03, 03/main.md `## Sub-Processes` lists three rows, ModelUpdate, MetadataRefresh and MapBuild, each with a disposition and rationale, and HC-1 passes for model 03 only when all three have one. 01/main.md lists its eight decomposed controls with links."
+    },
+    {
+      "id": "R-004",
+      "source_file": "SKILL-REQ-001-decomposition-coverage-and-entity-allocation.md",
+      "location_hint": "4. R1 Decomposition disposition, R1.2",
+      "section": "4. R1 Decomposition disposition",
+      "text": "The node status value \"available\" shall stay for backward compatibility and shall mean that no disposition is recorded.",
+      "tags": [
+        "functional",
+        "constraint"
+      ],
+      "confidence": 0.9,
+      "priority": "must",
+      "owner_skill": "hierarchy-management",
+      "acceptance_criteria": "On this branch's model 03, 03/main.md `## Sub-Processes` lists three rows, ModelUpdate, MetadataRefresh and MapBuild, each with a disposition and rationale, and HC-1 passes for model 03 only when all three have one. 01/main.md lists its eight decomposed controls with links."
+    },
+    {
+      "id": "R-005",
+      "source_file": "SKILL-REQ-001-decomposition-coverage-and-entity-allocation.md",
+      "location_hint": "4. R1 Decomposition disposition, R1.3",
+      "section": "4. R1 Decomposition disposition",
+      "text": "build_metadata.py shall keep disposition and disposition_rationale across metadata refreshes, as it keeps domain_class.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.95,
+      "priority": "must",
+      "owner_skill": "hierarchy-management",
+      "acceptance_criteria": "On this branch's model 03, 03/main.md `## Sub-Processes` lists three rows, ModelUpdate, MetadataRefresh and MapBuild, each with a disposition and rationale, and HC-1 passes for model 03 only when all three have one. 01/main.md lists its eight decomposed controls with links."
+    },
+    {
+      "id": "R-006",
+      "source_file": "SKILL-REQ-001-decomposition-coverage-and-entity-allocation.md",
+      "location_hint": "4. R1 Decomposition disposition, R1.4",
+      "section": "4. R1 Decomposition disposition",
+      "text": "A control's disposition other than decomposed shall also appear in its collaboration diagram as the comment `%% Disposition: [ParticipantId] → planned | leaf-by-decision | out-of-scope — [rationale]`, next to the existing `%% Decomposition:` comments.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.9,
+      "priority": "must",
+      "owner_skill": "hierarchy-management, documentation-automation",
+      "acceptance_criteria": "On this branch's model 03, 03/main.md `## Sub-Processes` lists three rows, ModelUpdate, MetadataRefresh and MapBuild, each with a disposition and rationale, and HC-1 passes for model 03 only when all three have one. 01/main.md lists its eight decomposed controls with links."
+    },
+    {
+      "id": "R-007",
+      "source_file": "SKILL-REQ-001-decomposition-coverage-and-entity-allocation.md",
+      "location_hint": "4. R1 Decomposition disposition, R1.5",
+      "section": "4. R1 Decomposition disposition",
+      "text": "After any decomposition, hierarchy-management shall list the sibling controls in the same diagram that have no disposition and ask the user to choose one for each, rather than finish silently.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.95,
+      "priority": "must",
+      "owner_skill": "hierarchy-management",
+      "acceptance_criteria": "On this branch's model 03, 03/main.md `## Sub-Processes` lists three rows, ModelUpdate, MetadataRefresh and MapBuild, each with a disposition and rationale, and HC-1 passes for model 03 only when all three have one. 01/main.md lists its eight decomposed controls with links."
+    },
+    {
+      "id": "R-008",
+      "source_file": "SKILL-REQ-001-decomposition-coverage-and-entity-allocation.md",
+      "location_hint": "4. R1 Decomposition disposition, R1.6",
+      "section": "4. R1 Decomposition disposition",
+      "text": "At Level 0 and Level 1, every control shall be a decomposition candidate whatever its interaction count.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.9,
+      "priority": "should",
+      "owner_skill": "hierarchy-management (scale-management)",
+      "acceptance_criteria": "On this branch's model 03, 03/main.md `## Sub-Processes` lists three rows, ModelUpdate, MetadataRefresh and MapBuild, each with a disposition and rationale, and HC-1 passes for model 03 only when all three have one. 01/main.md lists its eight decomposed controls with links."
+    },
+    {
+      "id": "R-009",
+      "source_file": "SKILL-REQ-001-decomposition-coverage-and-entity-allocation.md",
+      "location_hint": "4. R1 Decomposition disposition, R1.6",
+      "section": "4. R1 Decomposition disposition",
+      "text": "The message-count threshold for decomposition candidates (decomposition_candidate_min_interactions) shall apply only from Level 2 down.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.9,
+      "priority": "should",
+      "owner_skill": "hierarchy-management (scale-management)",
+      "acceptance_criteria": "On this branch's model 03, 03/main.md `## Sub-Processes` lists three rows, ModelUpdate, MetadataRefresh and MapBuild, each with a disposition and rationale, and HC-1 passes for model 03 only when all three have one. 01/main.md lists its eight decomposed controls with links."
+    },
+    {
+      "id": "R-010",
+      "source_file": "SKILL-REQ-001-decomposition-coverage-and-entity-allocation.md",
+      "location_hint": "4. R1 Decomposition disposition, R1.7",
+      "section": "4. R1 Decomposition disposition",
+      "text": "A parent model's main.md `## Sub-Processes` section shall list every control in its diagram: decomposed controls with a link to their sub-model, and the others with their disposition and rationale.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.95,
+      "priority": "must",
+      "owner_skill": "documentation-automation, hierarchy-management",
+      "acceptance_criteria": "On this branch's model 03, 03/main.md `## Sub-Processes` lists three rows, ModelUpdate, MetadataRefresh and MapBuild, each with a disposition and rationale, and HC-1 passes for model 03 only when all three have one. 01/main.md lists its eight decomposed controls with links."
+    },
+    {
+      "id": "R-011",
+      "source_file": "SKILL-REQ-001-decomposition-coverage-and-entity-allocation.md",
+      "location_hint": "4. R2 Entity resolution and allocation, R2.1 (as narrowed by decision 4)",
+      "section": "4. R2 Entity resolution and allocation",
+      "text": "Every entity participant in a collaboration.md shall resolve to one business class in the same model's domain-model.md, by identical name or through domain_class in the metadata.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.85,
+      "priority": "must",
+      "owner_skill": "hierarchy-management (schema), documentation-automation",
+      "acceptance_criteria": "On this branch, all 73 entity participants in models 01 and 03 resolve to a class of the same name (HE-1 passes). Every business class in 01, its children and 03 has an Owner that is a participant of the same model (HE-2 passes). For each of the 11 decompositions in model 01, every class owned by the decomposed control is in the child domain-model.md or has a recorded exclusion (HE-3 passes)."
+    },
+    {
+      "id": "R-012",
+      "source_file": "SKILL-REQ-001-decomposition-coverage-and-entity-allocation.md",
+      "location_hint": "4. R2 Entity resolution and allocation, R2.2",
+      "section": "4. R2 Entity resolution and allocation",
+      "text": "Every business class in a model's domain-model.md shall record its owning participant (the control or entity participant of that model's collaboration whose scope holds it) in a new Owner column of the entities table.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.9,
+      "priority": "must",
+      "owner_skill": "documentation-automation, orgmodel-update",
+      "acceptance_criteria": "On this branch, all 73 entity participants in models 01 and 03 resolve to a class of the same name (HE-1 passes). Every business class in 01, its children and 03 has an Owner that is a participant of the same model (HE-2 passes). For each of the 11 decompositions in model 01, every class owned by the decomposed control is in the child domain-model.md or has a recorded exclusion (HE-3 passes)."
+    },
+    {
+      "id": "R-013",
+      "source_file": "SKILL-REQ-001-decomposition-coverage-and-entity-allocation.md",
+      "location_hint": "4. R2 Entity resolution and allocation, R2.2; decision 3",
+      "section": "4. R2 Entity resolution and allocation",
+      "text": "A business class's owning participant shall also be recorded in the metadata (and in domain-model.json where one exists), generated from the Owner column.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.85,
+      "priority": "must",
+      "owner_skill": "documentation-automation, orgmodel-update",
+      "acceptance_criteria": "On this branch, all 73 entity participants in models 01 and 03 resolve to a class of the same name (HE-1 passes). Every business class in 01, its children and 03 has an Owner that is a participant of the same model (HE-2 passes). For each of the 11 decompositions in model 01, every class owned by the decomposed control is in the child domain-model.md or has a recorded exclusion (HE-3 passes)."
+    },
+    {
+      "id": "R-014",
+      "source_file": "SKILL-REQ-001-decomposition-coverage-and-entity-allocation.md",
+      "location_hint": "4. R2 Entity resolution and allocation, R2.3",
+      "section": "4. R2 Entity resolution and allocation",
+      "text": "When a control is decomposed, documentation-automation shall carry every business class owned by that control down into the child domain-model.md, keeping the class name and entity ID; it may refine the attributes.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.95,
+      "priority": "must",
+      "owner_skill": "documentation-automation",
+      "acceptance_criteria": "On this branch, all 73 entity participants in models 01 and 03 resolve to a class of the same name (HE-1 passes). Every business class in 01, its children and 03 has an Owner that is a participant of the same model (HE-2 passes). For each of the 11 decompositions in model 01, every class owned by the decomposed control is in the child domain-model.md or has a recorded exclusion (HE-3 passes)."
+    },
+    {
+      "id": "R-015",
+      "source_file": "SKILL-REQ-001-decomposition-coverage-and-entity-allocation.md",
+      "location_hint": "4. R2 Entity resolution and allocation, R2.3",
+      "section": "4. R2 Entity resolution and allocation",
+      "text": "A business class owned by a decomposed control may be left out of the child domain-model.md only with a recorded reason, such as \"out of scope for this boundary\".",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.9,
+      "priority": "must",
+      "owner_skill": "documentation-automation",
+      "acceptance_criteria": "On this branch, all 73 entity participants in models 01 and 03 resolve to a class of the same name (HE-1 passes). Every business class in 01, its children and 03 has an Owner that is a participant of the same model (HE-2 passes). For each of the 11 decompositions in model 01, every class owned by the decomposed control is in the child domain-model.md or has a recorded exclusion (HE-3 passes)."
+    },
+    {
+      "id": "R-016",
+      "source_file": "SKILL-REQ-001-decomposition-coverage-and-entity-allocation.md",
+      "location_hint": "4. R2 Entity resolution and allocation, R2.4",
+      "section": "4. R2 Entity resolution and allocation",
+      "text": "documentation-automation Step 6 shall keep the domain class diagram (business entities and their relationships) separate from the participant summary (actor, boundary, control and entity roles).",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.9,
+      "priority": "must",
+      "owner_skill": "documentation-automation",
+      "acceptance_criteria": "On this branch, all 73 entity participants in models 01 and 03 resolve to a class of the same name (HE-1 passes). Every business class in 01, its children and 03 has an Owner that is a participant of the same model (HE-2 passes). For each of the 11 decompositions in model 01, every class owned by the decomposed control is in the child domain-model.md or has a recorded exclusion (HE-3 passes)."
+    },
+    {
+      "id": "R-017",
+      "source_file": "SKILL-REQ-001-decomposition-coverage-and-entity-allocation.md",
+      "location_hint": "4. R2 Entity resolution and allocation, R2.4",
+      "section": "4. R2 Entity resolution and allocation",
+      "text": "The documentation-automation checklist item \"class count equals participant count\" shall be replaced by the entity-resolution (R-011) and carry-down (R-014, R-015) checks.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.9,
+      "priority": "must",
+      "owner_skill": "documentation-automation",
+      "acceptance_criteria": "On this branch, all 73 entity participants in models 01 and 03 resolve to a class of the same name (HE-1 passes). Every business class in 01, its children and 03 has an Owner that is a participant of the same model (HE-2 passes). For each of the 11 decompositions in model 01, every class owned by the decomposed control is in the child domain-model.md or has a recorded exclusion (HE-3 passes)."
+    },
+    {
+      "id": "R-018",
+      "source_file": "SKILL-REQ-001-decomposition-coverage-and-entity-allocation.md",
+      "location_hint": "4. R2 Entity resolution and allocation, R2.5",
+      "section": "4. R2 Entity resolution and allocation",
+      "text": "A business class owned by a control with disposition planned shall be reported as \"pending allocation\" until its sub-model exists, not as missing.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.9,
+      "priority": "should",
+      "owner_skill": "hierarchy-validation, edps-compliance",
+      "acceptance_criteria": "On this branch, all 73 entity participants in models 01 and 03 resolve to a class of the same name (HE-1 passes). Every business class in 01, its children and 03 has an Owner that is a participant of the same model (HE-2 passes). For each of the 11 decompositions in model 01, every class owned by the decomposed control is in the child domain-model.md or has a recorded exclusion (HE-3 passes)."
+    },
+    {
+      "id": "R-019",
+      "source_file": "SKILL-REQ-001-decomposition-coverage-and-entity-allocation.md",
+      "location_hint": "4. R2 Entity resolution and allocation, R2.6",
+      "section": "4. R2 Entity resolution and allocation",
+      "text": "orgmodel-update §4 \"Validate entity references between domain model and collaborations\" shall be defined as the entity-resolution (R-011) and ownership (R-012) checks, with its findings written to the update report.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.85,
+      "priority": "should",
+      "owner_skill": "orgmodel-update",
+      "acceptance_criteria": "On this branch, all 73 entity participants in models 01 and 03 resolve to a class of the same name (HE-1 passes). Every business class in 01, its children and 03 has an Owner that is a participant of the same model (HE-2 passes). For each of the 11 decompositions in model 01, every class owned by the decomposed control is in the child domain-model.md or has a recorded exclusion (HE-3 passes)."
+    },
+    {
+      "id": "R-020",
+      "source_file": "SKILL-REQ-001-decomposition-coverage-and-entity-allocation.md",
+      "location_hint": "4. R2 Entity resolution and allocation, R2.7",
+      "section": "4. R2 Entity resolution and allocation",
+      "text": "A participant labelled as a device or system (for example PLC or HMI) and typed entity shall raise an advisory asking to confirm the classification.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.75,
+      "priority": "could",
+      "owner_skill": "diagram-generatecollaboration",
+      "acceptance_criteria": "On this branch, all 73 entity participants in models 01 and 03 resolve to a class of the same name (HE-1 passes). Every business class in 01, its children and 03 has an Owner that is a participant of the same model (HE-2 passes). For each of the 11 decompositions in model 01, every class owned by the decomposed control is in the child domain-model.md or has a recorded exclusion (HE-3 passes)."
+    },
+    {
+      "id": "R-021",
+      "source_file": "SKILL-REQ-001-decomposition-coverage-and-entity-allocation.md",
+      "location_hint": "4. R3 Validation and compliance rules, R3.1 HC-1",
+      "section": "4. R3 Validation and compliance rules",
+      "text": "Rule HC-1 Control Disposition Coverage shall report each control participant that has no disposition, as an ERROR in strict mode and a WARNING in relaxed mode.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.95,
+      "owner_skill": "hierarchy-validation",
+      "acceptance_criteria": "Rerunning hierarchy-validation and edps-compliance on this branch's orgModel before the remediation, without changing the models, reports HC-1 for the 46 controls that have no disposition (01/01–01/04, 01/05/01–01/05/03, 01/06–01/08 and 03) and HE-2 for every business class that has no owner; the overall status is not COMPLIANT. HE-1 reports no failure, because every entity participant already resolves by name, so its failure case is shown by unit-test fixture (b)."
+    },
+    {
+      "id": "R-022",
+      "source_file": "SKILL-REQ-001-decomposition-coverage-and-entity-allocation.md",
+      "location_hint": "4. R3 Validation and compliance rules, R3.2 HC-2",
+      "section": "4. R3 Validation and compliance rules",
+      "text": "Rule HC-2 Disposition Rationale shall report, as a WARNING, each disposition other than decomposed that has an empty rationale.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.95,
+      "owner_skill": "hierarchy-validation",
+      "acceptance_criteria": "Rerunning hierarchy-validation and edps-compliance on this branch's orgModel before the remediation, without changing the models, reports HC-1 for the 46 controls that have no disposition (01/01–01/04, 01/05/01–01/05/03, 01/06–01/08 and 03) and HE-2 for every business class that has no owner; the overall status is not COMPLIANT. HE-1 reports no failure, because every entity participant already resolves by name, so its failure case is shown by unit-test fixture (b)."
+    },
+    {
+      "id": "R-023",
+      "source_file": "SKILL-REQ-001-decomposition-coverage-and-entity-allocation.md",
+      "location_hint": "4. R3 Validation and compliance rules, R3.3 HE-1",
+      "section": "4. R3 Validation and compliance rules",
+      "text": "Rule HE-1 Entity Participant Resolves shall report, as an ERROR, each entity participant that does not resolve to a business class (R-011).",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.95,
+      "owner_skill": "hierarchy-validation",
+      "acceptance_criteria": "Rerunning hierarchy-validation and edps-compliance on this branch's orgModel before the remediation, without changing the models, reports HC-1 for the 46 controls that have no disposition (01/01–01/04, 01/05/01–01/05/03, 01/06–01/08 and 03) and HE-2 for every business class that has no owner; the overall status is not COMPLIANT. HE-1 reports no failure, because every entity participant already resolves by name, so its failure case is shown by unit-test fixture (b)."
+    },
+    {
+      "id": "R-024",
+      "source_file": "SKILL-REQ-001-decomposition-coverage-and-entity-allocation.md",
+      "location_hint": "4. R3 Validation and compliance rules, R3.4 HE-2",
+      "section": "4. R3 Validation and compliance rules",
+      "text": "Rule HE-2 Entity Ownership shall report, as a WARNING, each business class in a domain-model.md that has no owner, or whose owner is not a participant of the same model.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.95,
+      "owner_skill": "hierarchy-validation",
+      "acceptance_criteria": "Rerunning hierarchy-validation and edps-compliance on this branch's orgModel before the remediation, without changing the models, reports HC-1 for the 46 controls that have no disposition (01/01–01/04, 01/05/01–01/05/03, 01/06–01/08 and 03) and HE-2 for every business class that has no owner; the overall status is not COMPLIANT. HE-1 reports no failure, because every entity participant already resolves by name, so its failure case is shown by unit-test fixture (b)."
+    },
+    {
+      "id": "R-025",
+      "source_file": "SKILL-REQ-001-decomposition-coverage-and-entity-allocation.md",
+      "location_hint": "4. R3 Validation and compliance rules, R3.5 HE-3",
+      "section": "4. R3 Validation and compliance rules",
+      "text": "Rule HE-3 Entity Carry-Down shall report, as an ERROR, each business class owned by a decomposed control that is neither in the child domain-model.md nor covered by a recorded exclusion.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.95,
+      "owner_skill": "hierarchy-validation",
+      "acceptance_criteria": "Rerunning hierarchy-validation and edps-compliance on this branch's orgModel before the remediation, without changing the models, reports HC-1 for the 46 controls that have no disposition (01/01–01/04, 01/05/01–01/05/03, 01/06–01/08 and 03) and HE-2 for every business class that has no owner; the overall status is not COMPLIANT. HE-1 reports no failure, because every entity participant already resolves by name, so its failure case is shown by unit-test fixture (b)."
+    },
+    {
+      "id": "R-026",
+      "source_file": "SKILL-REQ-001-decomposition-coverage-and-entity-allocation.md",
+      "location_hint": "4. R3 Validation and compliance rules, R3.6 EP-5",
+      "section": "4. R3 Validation and compliance rules",
+      "text": "edps-compliance check EP-5 shall report disposition coverage (controls with any disposition ÷ all controls) per model and per level, as a metric rather than a pass/fail check.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.9,
+      "owner_skill": "edps-compliance",
+      "acceptance_criteria": "Rerunning hierarchy-validation and edps-compliance on this branch's orgModel before the remediation, without changing the models, reports HC-1 for the 46 controls that have no disposition (01/01–01/04, 01/05/01–01/05/03, 01/06–01/08 and 03) and HE-2 for every business class that has no owner; the overall status is not COMPLIANT. HE-1 reports no failure, because every entity participant already resolves by name, so its failure case is shown by unit-test fixture (b)."
+    },
+    {
+      "id": "R-027",
+      "source_file": "SKILL-REQ-001-decomposition-coverage-and-entity-allocation.md",
+      "location_hint": "4. R3 Validation and compliance rules, R3.6 EP-5",
+      "section": "4. R3 Validation and compliance rules",
+      "text": "edps-compliance check EP-5 shall report decomposition depth coverage (decomposed ÷ (decomposed + planned)) per model and per level.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.9,
+      "owner_skill": "edps-compliance",
+      "acceptance_criteria": "Rerunning hierarchy-validation and edps-compliance on this branch's orgModel before the remediation, without changing the models, reports HC-1 for the 46 controls that have no disposition (01/01–01/04, 01/05/01–01/05/03, 01/06–01/08 and 03) and HE-2 for every business class that has no owner; the overall status is not COMPLIANT. HE-1 reports no failure, because every entity participant already resolves by name, so its failure case is shown by unit-test fixture (b)."
+    },
+    {
+      "id": "R-028",
+      "source_file": "SKILL-REQ-001-decomposition-coverage-and-entity-allocation.md",
+      "location_hint": "4. R3 Validation and compliance rules, R3.7",
+      "section": "4. R3 Validation and compliance rules",
+      "text": "edps-compliance shall not report COMPLIANT while HC-1, HE-1 or HE-3 has any failure.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.95,
+      "priority": "must",
+      "owner_skill": "edps-compliance",
+      "acceptance_criteria": "Rerunning hierarchy-validation and edps-compliance on this branch's orgModel before the remediation, without changing the models, reports HC-1 for the 46 controls that have no disposition (01/01–01/04, 01/05/01–01/05/03, 01/06–01/08 and 03) and HE-2 for every business class that has no owner; the overall status is not COMPLIANT. HE-1 reports no failure, because every entity participant already resolves by name, so its failure case is shown by unit-test fixture (b)."
+    },
+    {
+      "id": "R-029",
+      "source_file": "SKILL-REQ-001-decomposition-coverage-and-entity-allocation.md",
+      "location_hint": "4. R3 Validation and compliance rules, R3.7",
+      "section": "4. R3 Validation and compliance rules",
+      "text": "The edps-compliance score's denominator shall include the HC and HE rules, so that missing work lowers the score.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.9,
+      "priority": "must",
+      "owner_skill": "edps-compliance",
+      "acceptance_criteria": "Rerunning hierarchy-validation and edps-compliance on this branch's orgModel before the remediation, without changing the models, reports HC-1 for the 46 controls that have no disposition (01/01–01/04, 01/05/01–01/05/03, 01/06–01/08 and 03) and HE-2 for every business class that has no owner; the overall status is not COMPLIANT. HE-1 reports no failure, because every entity participant already resolves by name, so its failure case is shown by unit-test fixture (b)."
+    },
+    {
+      "id": "R-030",
+      "source_file": "SKILL-REQ-001-decomposition-coverage-and-entity-allocation.md",
+      "location_hint": "4. R3 Validation and compliance rules, R3.8",
+      "section": "4. R3 Validation and compliance rules",
+      "text": "build_metadata.py --check (HR-6) shall report STALE when a control's disposition comment in the diagram and its disposition in the metadata disagree.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.95,
+      "priority": "must",
+      "owner_skill": "hierarchy-management",
+      "acceptance_criteria": "Rerunning hierarchy-validation and edps-compliance on this branch's orgModel before the remediation, without changing the models, reports HC-1 for the 46 controls that have no disposition (01/01–01/04, 01/05/01–01/05/03, 01/06–01/08 and 03) and HE-2 for every business class that has no owner; the overall status is not COMPLIANT. HE-1 reports no failure, because every entity participant already resolves by name, so its failure case is shown by unit-test fixture (b)."
+    },
+    {
+      "id": "R-031",
+      "source_file": "SKILL-REQ-001-decomposition-coverage-and-entity-allocation.md",
+      "location_hint": "4. R4 Workflow and reporting, R4.1",
+      "section": "4. R4 Workflow and reporting",
+      "text": "The orchestrator's S10 (hierarchy-management) completion gate shall require HC-1 to pass for the process; a single decomposition shall not be enough.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.95,
+      "priority": "must",
+      "owner_skill": "edps-workflow-orchestrator"
+    },
+    {
+      "id": "R-032",
+      "source_file": "SKILL-REQ-001-decomposition-coverage-and-entity-allocation.md",
+      "location_hint": "4. R4 Workflow and reporting, R4.2",
+      "section": "4. R4 Workflow and reporting",
+      "text": "hierarchy-index.md shall show, for each model, the counts of decomposed, planned, leaf-by-decision and out-of-scope controls.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.9,
+      "priority": "should",
+      "owner_skill": "hierarchy-management"
+    },
+    {
+      "id": "R-033",
+      "source_file": "SKILL-REQ-001-decomposition-coverage-and-entity-allocation.md",
+      "location_hint": "4. R4 Workflow and reporting, R4.2",
+      "section": "4. R4 Workflow and reporting",
+      "text": "hierarchy-index.md shall list the planned controls as pending sub-models.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.9,
+      "priority": "should",
+      "owner_skill": "hierarchy-management"
+    },
+    {
+      "id": "R-034",
+      "source_file": "SKILL-REQ-001-decomposition-coverage-and-entity-allocation.md",
+      "location_hint": "4. R4 Workflow and reporting, R4.3",
+      "section": "4. R4 Workflow and reporting",
+      "text": "The org model map shall show a planned control as a placeholder node.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.9,
+      "priority": "should",
+      "owner_skill": "org-model-map"
+    },
+    {
+      "id": "R-035",
+      "source_file": "SKILL-REQ-001-decomposition-coverage-and-entity-allocation.md",
+      "location_hint": "4. R4 Workflow and reporting, R4.3",
+      "section": "4. R4 Workflow and reporting",
+      "text": "The org model map shall draw business entities under their owning sub-model.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.8,
+      "priority": "should",
+      "owner_skill": "org-model-map"
+    },
+    {
+      "id": "R-036",
+      "source_file": "SKILL-REQ-001-decomposition-coverage-and-entity-allocation.md",
+      "location_hint": "4. R4 Workflow and reporting, R4.4",
+      "section": "4. R4 Workflow and reporting",
+      "text": "edps-skill-navigator shall suggest \"decompose [control]\" as the next step for each planned control.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.85,
+      "priority": "could",
+      "owner_skill": "edps-skill-navigator"
+    },
+    {
+      "id": "R-037",
+      "source_file": "SKILL-REQ-001-decomposition-coverage-and-entity-allocation.md",
+      "location_hint": "4. R5 Migration and backward compatibility, R5.1",
+      "section": "4. R5 Migration and backward compatibility",
+      "text": "hierarchy-metadata.json files at schema 1.3 shall stay valid.",
+      "tags": [
+        "functional",
+        "constraint"
+      ],
+      "confidence": 0.95,
+      "priority": "must",
+      "owner_skill": "hierarchy-management",
+      "acceptance_criteria": "Schema 1.3 metadata on this branch still validates; the backfill preview on 01 and 03 proposes decomposed for the 11 controls with a sub-model folder and planned for the other 46, and writes nothing until confirmed."
+    },
+    {
+      "id": "R-038",
+      "source_file": "SKILL-REQ-001-decomposition-coverage-and-entity-allocation.md",
+      "location_hint": "4. R5 Migration and backward compatibility, R5.1",
+      "section": "4. R5 Migration and backward compatibility",
+      "text": "A missing disposition shall read as \"not recorded\", which fails HC-1 in strict mode and only warns in relaxed mode.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.95,
+      "priority": "must",
+      "owner_skill": "hierarchy-validation",
+      "acceptance_criteria": "Schema 1.3 metadata on this branch still validates; the backfill preview on 01 and 03 proposes decomposed for the 11 controls with a sub-model folder and planned for the other 46, and writes nothing until confirmed."
+    },
+    {
+      "id": "R-039",
+      "source_file": "SKILL-REQ-001-decomposition-coverage-and-entity-allocation.md",
+      "location_hint": "4. R5 Migration and backward compatibility, R5.2",
+      "section": "4. R5 Migration and backward compatibility",
+      "text": "A backfill preview shall propose a disposition for each control: decomposed where a sub-model folder exists, otherwise planned.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.9,
+      "priority": "must",
+      "owner_skill": "migration-tools or build_metadata.py --op backfill",
+      "acceptance_criteria": "Schema 1.3 metadata on this branch still validates; the backfill preview on 01 and 03 proposes decomposed for the 11 controls with a sub-model folder and planned for the other 46, and writes nothing until confirmed."
+    },
+    {
+      "id": "R-040",
+      "source_file": "SKILL-REQ-001-decomposition-coverage-and-entity-allocation.md",
+      "location_hint": "4. R5 Migration and backward compatibility, R5.2",
+      "section": "4. R5 Migration and backward compatibility",
+      "text": "The backfill preview shall propose a domain_class for each entity participant, matched by name or label.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.85,
+      "priority": "must",
+      "owner_skill": "migration-tools or build_metadata.py --op backfill",
+      "acceptance_criteria": "Schema 1.3 metadata on this branch still validates; the backfill preview on 01 and 03 proposes decomposed for the 11 controls with a sub-model folder and planned for the other 46, and writes nothing until confirmed."
+    },
+    {
+      "id": "R-041",
+      "source_file": "SKILL-REQ-001-decomposition-coverage-and-entity-allocation.md",
+      "location_hint": "4. R5 Migration and backward compatibility, R5.2",
+      "section": "4. R5 Migration and backward compatibility",
+      "text": "The backfill shall write nothing until the user confirms the preview.",
+      "tags": [
+        "functional",
+        "constraint"
+      ],
+      "confidence": 0.95,
+      "priority": "must",
+      "owner_skill": "migration-tools or build_metadata.py --op backfill",
+      "acceptance_criteria": "Schema 1.3 metadata on this branch still validates; the backfill preview on 01 and 03 proposes decomposed for the 11 controls with a sub-model folder and planned for the other 46, and writes nothing until confirmed."
+    },
+    {
+      "id": "R-042",
+      "source_file": "SKILL-REQ-001-decomposition-coverage-and-entity-allocation.md",
+      "location_hint": "4. R5 Migration and backward compatibility, R5.3 (a)–(c)",
+      "section": "4. R5 Migration and backward compatibility",
+      "text": "Unit-test fixtures shall be added for (a) a diagram with a control that has no disposition, (b) an entity participant with no class, and (c) a class dropped in carry-down.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.95,
+      "priority": "must",
+      "owner_skill": "hierarchy-management, hierarchy-validation",
+      "acceptance_criteria": "Schema 1.3 metadata on this branch still validates; the backfill preview on 01 and 03 proposes decomposed for the 11 controls with a sub-model folder and planned for the other 46, and writes nothing until confirmed."
+    },
+    {
+      "id": "R-043",
+      "source_file": "SKILL-REQ-001-decomposition-coverage-and-entity-allocation.md",
+      "location_hint": "4. R5 Migration and backward compatibility, R5.3 (d); decision 4",
+      "section": "4. R5 Migration and backward compatibility",
+      "text": "A unit-test fixture for domain_class holding a list of classes is not needed, because decision 4 removes list mapping.",
+      "tags": [
+        "out-of-scope"
+      ],
+      "confidence": 0.8,
+      "priority": "must",
+      "owner_skill": "—",
+      "acceptance_criteria": "Schema 1.3 metadata on this branch still validates; the backfill preview on 01 and 03 proposes decomposed for the 11 controls with a sub-model folder and planned for the other 46, and writes nothing until confirmed."
+    },
+    {
+      "id": "R-044",
+      "source_file": "SKILL-REQ-001-decomposition-coverage-and-entity-allocation.md",
+      "location_hint": "4. R5 Migration and backward compatibility, R5.3",
+      "section": "4. R5 Migration and backward compatibility",
+      "text": "test_build_metadata.py and test_metadata_schema.py shall be extended to cover the new fields and rules.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.95,
+      "priority": "must",
+      "owner_skill": "hierarchy-management",
+      "acceptance_criteria": "Schema 1.3 metadata on this branch still validates; the backfill preview on 01 and 03 proposes decomposed for the 11 controls with a sub-model folder and planned for the other 46, and writes nothing until confirmed."
+    },
+    {
+      "id": "R-045",
+      "source_file": "SKILL-REQ-001-decomposition-coverage-and-entity-allocation.md",
+      "location_hint": "4. R5 Migration and backward compatibility, R5.3",
+      "section": "4. R5 Migration and backward compatibility",
+      "text": "The new rules shall be added to integration-testing's gate lint.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.9,
+      "priority": "must",
+      "owner_skill": "integration-testing",
+      "acceptance_criteria": "Schema 1.3 metadata on this branch still validates; the backfill preview on 01 and 03 proposes decomposed for the 11 controls with a sub-model folder and planned for the other 46, and writes nothing until confirmed."
+    },
+    {
+      "id": "R-046",
+      "source_file": "SKILL-REQ-001-decomposition-coverage-and-entity-allocation.md",
+      "location_hint": "5. Open Decisions, Decision 1",
+      "section": "5. Open Decisions",
+      "text": "Full decomposition is not the target: a control may stay leaf-by-decision at any level. A control can stand for an organization or a system, which may be decomposed only to the level that is useful (for example an ERP system only to its general functions).",
+      "tags": [
+        "constraint"
+      ],
+      "confidence": 0.95,
+      "owner_skill": "—"
+    },
+    {
+      "id": "R-047",
+      "source_file": "SKILL-REQ-001-decomposition-coverage-and-entity-allocation.md",
+      "location_hint": "5. Open Decisions, Decision 4",
+      "section": "5. Open Decisions",
+      "text": "Collaboration diagrams shall list individual entities: an entity participant that stands for several business classes is not allowed.",
+      "tags": [
+        "constraint"
+      ],
+      "confidence": 0.9,
+      "owner_skill": "—"
+    },
+    {
+      "id": "R-048",
+      "source_file": "SKILL-REQ-001-decomposition-coverage-and-entity-allocation.md",
+      "location_hint": "5. Open Decisions, R2.1; decision 4",
+      "section": "5. Open Decisions",
+      "text": "Mapping one entity participant to a list of classes through domain_class (the source's R2.1 list mapping) is not part of this work.",
+      "tags": [
+        "out-of-scope"
+      ],
+      "confidence": 0.85,
+      "owner_skill": "—"
+    },
+    {
+      "id": "R-049",
+      "source_file": "SKILL-REQ-001-decomposition-coverage-and-entity-allocation.md",
+      "location_hint": "6. Model Remediation, Preamble",
+      "section": "6. Model Remediation",
+      "text": "The model remediation shall be done only after the skill changes have landed.",
+      "tags": [
+        "constraint"
+      ],
+      "confidence": 0.95,
+      "owner_skill": "—"
+    },
+    {
+      "id": "R-050",
+      "source_file": "SKILL-REQ-001-decomposition-coverage-and-entity-allocation.md",
+      "location_hint": "6. Model Remediation, Step 1, adapted to this branch",
+      "section": "6. Model Remediation",
+      "text": "The backfill preview shall be run on this branch's orgModel (01 and 03; 02 has no diagram of its own), and a disposition shall be confirmed for each of the 46 controls that have none.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.8,
+      "owner_skill": "hierarchy-management"
+    },
+    {
+      "id": "R-051",
+      "source_file": "SKILL-REQ-001-decomposition-coverage-and-entity-allocation.md",
+      "location_hint": "6. Model Remediation, Step 2",
+      "section": "6. Model Remediation",
+      "text": "The controls marked planned shall be decomposed with hierarchy-management, and documentation-automation shall then be run with entity carry-down.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.85,
+      "owner_skill": "hierarchy-management, documentation-automation"
+    },
+    {
+      "id": "R-052",
+      "source_file": "SKILL-REQ-001-decomposition-coverage-and-entity-allocation.md",
+      "location_hint": "6. Model Remediation, Step 3, adapted to this branch",
+      "section": "6. Model Remediation",
+      "text": "An owner shall be recorded for every business class in this branch's domain models, and a domain_class mapping added for any entity participant whose name differs from its class.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.75,
+      "owner_skill": "documentation-automation, orgmodel-update"
+    },
+    {
+      "id": "R-053",
+      "source_file": "SKILL-REQ-001-decomposition-coverage-and-entity-allocation.md",
+      "location_hint": "6. Model Remediation, Step 4, adapted to this branch",
+      "section": "6. Model Remediation",
+      "text": "hierarchy-validation and then edps-compliance shall be rerun on this branch's orgModel, and the result shall replace the current compliance report (PRJ-10 artifacts/Testing/compliance-report.md) as the latest one.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.75,
+      "owner_skill": "hierarchy-validation, edps-compliance"
+    }
+  ],
+  "glossary_suspects": [
+    "EDPS",
+    "control participant",
+    "entity participant",
+    "decomposition disposition",
+    "leaf-by-decision",
+    "carry-down",
+    "domain_class",
+    "hierarchy-metadata.json",
+    "schema 1.3 / 1.4",
+    "HC-1, HC-2",
+    "HE-1, HE-2, HE-3",
+    "EP-5",
+    "HR-6",
+    "S10 completion gate",
+    "strict / relaxed mode",
+    "backfill preview",
+    "org-model-map"
+  ],
+  "acceptance_baseline": {
+    "evidence_note": "The source's evidence (commit b1b01bc, branch update-existing-models, models '02 Operations Variable Pay' and '03 Cementing Service Operations') is not in this repository. At the owner's direction (2026-12-14), acceptance uses this branch's orgModel instead.",
+    "audited_at": "2026-12-14",
+    "branch": "fix-decomposition-allocation",
+    "commit": "db0cbcf",
+    "models_with_diagrams": 13,
+    "model_without_diagram": "02 (pointer to 01/05/03 and 01/05/02)",
+    "controls": 57,
+    "decomposed": 11,
+    "no_disposition": 46,
+    "entity_participants": 73,
+    "entity_participants_unresolved": 0,
+    "business_classes_with_owner": 0,
+    "metadata_status_counts": {
+      "leaf": 57,
+      "available": 46,
+      "decomposed": 11
+    },
+    "domain_class_set": 0
+  },
+  "decisions_in_source": [
+    "1: full decomposition is not the target",
+    "2: HC-1 is a WARNING in relaxed mode",
+    "3: entity ownership in a domain-model.md column and in metadata generated from it",
+    "4: diagrams list individual entities (no aggregate entity participants)"
+  ]
+}

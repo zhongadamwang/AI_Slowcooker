@@ -7,7 +7,7 @@
 |---|---|
 | Category | Functional |
 | Process step | [2. Refresh the metadata and index](../process.md) |
-| Skill | hierarchy-management |
+| Skill | edps-hierarchy-management |
 | Status | Planned |
 | Origin | Written by PRJ-10 T08 |
 
@@ -18,4 +18,4 @@ A model tree just updated, including a renamed model whose old metadata file was
 
 | # | Action | Expected result |
 |---|---|---|
-| 1 | Run `python3 .github/skills/hierarchy-management/scripts/build_metadata.py --index OrgDocument/orgModel`. | Each process's `hierarchy-metadata.json` and the index are written; the renamed model appears under its new heading name; no INVALID or OLD-NAMING report. |
+| 1 | Run `python3 .github/skills/edps-hierarchy-management/scripts/build_metadata.py --index OrgDocument/orgModel`. | Each process's `hierarchy-metadata.json` and the index are written; the renamed model appears under its new heading name; no INVALID or OLD-NAMING report. |

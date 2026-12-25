@@ -31,7 +31,7 @@ Implement the Plan.BuildSchedule skill that generates project schedules with tas
 - T13: Plan.EstimateEffort Skill
 
 ## Implementation Notes
-- Created comprehensive skill at `.github/skills/plan-buildschedule/SKILL.md`
+- Created comprehensive skill at `.github/skills/edps-plan-buildschedule/SKILL.md`
 - Implements Critical Path Method (CPM) for schedule analysis
 - Supports resource leveling and constraint management
 - Generates both JSON structured data and human-readable markdown output

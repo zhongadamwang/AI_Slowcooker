@@ -9,11 +9,11 @@ Terms used in this folder. Terms shared across the stages (Developer, AI Assista
 | **Developer** | Runs the iteration project |  | Actor; see model 01 |
 | **Process Modeling and Hierarchy** | The parent skill group (participant `ProcessModeling` in 01/05), which passes the Developer's requests to this level |  | Actor; HV-2, DD-008 |
 | **AI Assistant** | The role that runs the skills for the Developer |  | Boundary; DD-003 |
-| **Diagram Generation** | Drawing collaboration and class diagrams with `diagram-generatecollaboration` |  | Control |
-| **Hierarchy Management** | Decomposing control participants into sub-model folders with `hierarchy-management` |  | Control |
-| **Documentation Automation** | Writing a level's documents with `documentation-automation` |  | Control |
-| **Migration Tools** | Converting older model trees with `migration-tools` |  | Control |
-| **Org Model Map Build** | Building the map page with `org-model-map` |  | Control |
+| **Diagram Generation** | Drawing collaboration and class diagrams with `edps-diagram-generatecollaboration` |  | Control |
+| **Hierarchy Management** | Decomposing control participants into sub-model folders with `edps-hierarchy-management` |  | Control |
+| **Documentation Automation** | Writing a level's documents with `edps-documentation-automation` |  | Control |
+| **Migration Tools** | Converting older model trees with `edps-migration-tools` |  | Control |
+| **Org Model Map Build** | Building the map page with `edps-org-model-map` |  | Control |
 | **Domain Concepts** | The project's extracted concepts |  | Class DomainConcepts; model 01 |
 | **Collaboration Diagram** | A sequence diagram of a level's participants and messages |  | Class CollaborationDiagram |
 | **Boundary Validation Report** | The VR-1 to VR-4 results for a diagram |  | Class BoundaryValidationReport |

@@ -2,7 +2,7 @@
 
 **Task ID**: T12  
 **Executed**: March 14, 2026 (Rerun: March 14, 2026)  
-**Skill Under Test**: `.github/skills/documentation-automation/SKILL.md`  
+**Skill Under Test**: `.github/skills/edps-documentation-automation/SKILL.md`  
 **Overall Result**: ✓ ALL PASSED — 32/32
 
 ---

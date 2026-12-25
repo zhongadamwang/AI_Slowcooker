@@ -23,7 +23,7 @@ flowchart TD
 ### 1. Validate the hierarchy
 Check type consistency, cross-references and naming across levels; auto-fix only metadata and links.
 
-**Skill**: hierarchy-validation. **Test cases**: [tc-hv-001](test-cases/tc-hv-001.md), [tc-hv-002](test-cases/tc-hv-002.md), [tc-hv-003](test-cases/tc-hv-003.md), [tc-hv-004](test-cases/tc-hv-004.md)
+**Skill**: edps-hierarchy-validation. **Test cases**: [tc-hv-001](test-cases/tc-hv-001.md), [tc-hv-002](test-cases/tc-hv-002.md), [tc-hv-003](test-cases/tc-hv-003.md), [tc-hv-004](test-cases/tc-hv-004.md)
 
 ### 2. Score EDPS compliance
 Score groups A, B and C, block B and C on an invalid hierarchy, and give remediation for each failure.
@@ -33,4 +33,4 @@ Score groups A, B and C, block B and C on an invalid hierarchy, and give remedia
 ### 3. Run the suite
 Run the frontmatter, gate, script and cross-reference checks of every skill.
 
-**Skill**: integration-testing. **Test cases**: [tc-suite-001](test-cases/tc-suite-001.md)
+**Skill**: edps-integration-testing. **Test cases**: [tc-suite-001](test-cases/tc-suite-001.md)

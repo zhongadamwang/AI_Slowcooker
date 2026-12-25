@@ -1927,10 +1927,10 @@ Searched for regex `Mermaid|mermaid|diagram` (`**/.github/skills/**/SKILL.md`), 
 ````
 Found 401 matches in 18 files for "Mermaid|mermaid|diagram" (showing 80 matches in 18 files)
 
-.github/skills/change-impact-analysis/SKILL.md
+.github/skills/edps-change-impact-analysis/SKILL.md
 225:| CI-3 | Participant renames may affect diagram semantics and boundary definitions |
 
-.github/skills/diagram-generatecollaboration/SKILL.md
+.github/skills/edps-diagram-generatecollaboration/SKILL.md
 2:name: diagram-generatecollaboration
 3:description: Generate Mermaid collaboration diagrams embedded in markdown, visualizing system interactions and workflows from domain concepts and requirements. Creates sequence diagrams, flowcharts, class diagrams, and interaction patterns with traceability links to source requirements. This skill is the single authoritative source for boundary validation rules VR-1 through VR-4 and their check algorithms; other skills (e.g., edps-compliance) delegate VR checking to this skill rather than reimplementing it.
 7:# Diagram Generate Collaboration
@@ -1968,10 +1968,10 @@ Searched for regex `Mermaid|mermaid|diagram` (`**/skills/**/SKILL.md`), 401 resu
 ````
 Found 401 matches in 18 files for "Mermaid|mermaid|diagram" (showing 80 matches in 18 files)
 
-.github/skills/change-impact-analysis/SKILL.md
+.github/skills/edps-change-impact-analysis/SKILL.md
 225:| CI-3 | Participant renames may affect diagram semantics and boundary definitions |
 
-.github/skills/diagram-generatecollaboration/SKILL.md
+.github/skills/edps-diagram-generatecollaboration/SKILL.md
 2:name: diagram-generatecollaboration
 3:description: Generate Mermaid collaboration diagrams embedded in markdown, visualizing system interactions and workflows from domain concepts and requirements. Creates sequence diagrams, flowcharts, class diagrams, and interaction patterns with traceability links to source requirements. This skill is the single authoritative source for boundary validation rules VR-1 through VR-4 and their check algorithms; other skills (e.g., edps-compliance) delegate VR checking to this skill rather than reimplementing it.
 7:# Diagram Generate Collaboration
@@ -2194,11 +2194,11 @@ _**Agent (copilot/auto)**_
 <tool-use data-tool-type="search" data-tool-name="grep_search"><details>
 <summary>Tool use: **grep_search**</summary>
 
-Searched for regex `Quality|Validation|validate|render|syntax|Final|Checklist|mermaid` (`**/.github/skills/diagram-generatecollaboration/SKILL.md`), 90 results
+Searched for regex `Quality|Validation|validate|render|syntax|Final|Checklist|mermaid` (`**/.github/skills/edps-diagram-generatecollaboration/SKILL.md`), 90 results
 
 **Input:**
 
-- includePattern: `.github/skills/diagram-generatecollaboration/SKILL.md`
+- includePattern: `.github/skills/edps-diagram-generatecollaboration/SKILL.md`
 - isRegexp: `true`
 - maxResults: `80`
 - query: `Quality|Validation|validate|render|syntax|Final|Checklist|mermaid`
@@ -2208,7 +2208,7 @@ Searched for regex `Quality|Validation|validate|render|syntax|Final|Checklist|me
 ````
 Found 90 matches in 1 file for "Quality|Validation|validate|render|syntax|Final|Checklist|mermaid" (showing 80 matches in 1 file)
 
-.github/skills/diagram-generatecollaboration/SKILL.md
+.github/skills/edps-diagram-generatecollaboration/SKILL.md
 3:description: Generate Mermaid collaboration diagrams embedded in markdown, visualizing system interactions and workflows from domain concepts and requirements. Creates sequence diagrams, flowcharts, class diagrams, and interaction patterns with traceability links to source requirements. This skill is the single authoritative source for boundary validation rules VR-1 through VR-4 and their check algorithms; other skills (e.g., edps-compliance) delegate VR checking to this skill rather than reimplementing it.
 9:Generate visual collaboration diagrams from domain analysis to illustrate system interactions, user workflows, entity relationships, and domain models using Mermaid syntax embedded in markdown.
 23:- `projects/[project-name]/artifacts/Analysis/collaboration-diagrams.md` - Markdown with embedded Mermaid diagrams
@@ -2238,11 +2238,11 @@ _**Agent (copilot/auto)**_
 <tool-use data-tool-type="search" data-tool-name="grep_search"><details>
 <summary>Tool use: **grep_search**</summary>
 
-Searched for regex `Quality Checks|Validation|validate|render|syntax|final|mermaid|flowchart` (`**/.github/skills/documentation-automation/SKILL.md`), 16 results
+Searched for regex `Quality Checks|Validation|validate|render|syntax|final|mermaid|flowchart` (`**/.github/skills/edps-documentation-automation/SKILL.md`), 16 results
 
 **Input:**
 
-- includePattern: `.github/skills/documentation-automation/SKILL.md`
+- includePattern: `.github/skills/edps-documentation-automation/SKILL.md`
 - isRegexp: `true`
 - maxResults: `80`
 - query: `Quality Checks|Validation|validate|render|syntax|final|mermaid|flowchart`
@@ -2252,7 +2252,7 @@ Searched for regex `Quality Checks|Validation|validate|render|syntax|final|merma
 ````
 Found 16 matches in 1 file for "Quality Checks|Validation|validate|render|syntax|final|mermaid|flowchart"
 
-.github/skills/documentation-automation/SKILL.md
+.github/skills/edps-documentation-automation/SKILL.md
 49:| `collaboration.md` | EDPS-compliant sequence diagram with box syntax and stereotypes |
 62:   - `02-ValidationEngineBoundary` → `Validation Engine`
 87:- Contains only Mermaid comment markers (`%%`) or opening/closing code-block fences
@@ -2277,11 +2277,11 @@ _**Agent (copilot/auto)**_
 <tool-use data-tool-type="search" data-tool-name="grep_search"><details>
 <summary>Tool use: **grep_search**</summary>
 
-Searched for regex `Quality Checks|Validation|validate|render|syntax|final|mermaid` (`**/.github/skills/screen-generateflow/SKILL.md`), 13 results
+Searched for regex `Quality Checks|Validation|validate|render|syntax|final|mermaid` (`**/.github/skills/edps-screen-generateflow/SKILL.md`), 13 results
 
 **Input:**
 
-- includePattern: `.github/skills/screen-generateflow/SKILL.md`
+- includePattern: `.github/skills/edps-screen-generateflow/SKILL.md`
 - isRegexp: `true`
 - maxResults: `80`
 - query: `Quality Checks|Validation|validate|render|syntax|final|mermaid`
@@ -2291,7 +2291,7 @@ Searched for regex `Quality Checks|Validation|validate|render|syntax|final|merma
 ```
 Found 13 matches in 1 file for "Quality Checks|Validation|validate|render|syntax|final|mermaid"
 
-.github/skills/screen-generateflow/SKILL.md
+.github/skills/edps-screen-generateflow/SKILL.md
 3:description: Generate Mermaid interaction-flow diagrams across a project's screen set, reusing diagram-generatecollaboration's existing conventions, and manually verify the diagram's edges match the actual navigation implemented in generated mockups. Fourth skill in the UI Prototyping pipeline (Project 06); gives the screen set a connective narrative for stakeholder discussion.
 11:Generate Mermaid interaction-flow diagrams showing navigation between a project's screens, verified against the actual clickable mockups.
 15:Produce the **Interaction Flow** (`InteractionFlow`, R-603) for a project's screen set: a Mermaid diagram showing navigation/interaction between screens (e.g., "Login → Dashboard → Order Detail"), reusi [match at col 91 · line truncated, 623 chars]

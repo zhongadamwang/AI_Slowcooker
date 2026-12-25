@@ -4,21 +4,14 @@
 
 **Hierarchy Level**: 1
 
-RequirementsSet and TaskBreakdown are summaries of the classes in [model 01](../domain-model.md). Model 01 had no content for this stage before PRJ-10.
+RequirementsSet and TaskBreakdown are organization master data, defined in [the organization's domain model](../../domain-model.md) and referenced here by name. Model 01 had no content for this stage before PRJ-10.
 
 ## Domain Class Diagram
 
 ```mermaid
 classDiagram
-    class RequirementsSet:::entity {
-        +requirements: list
-        +goals: list
-    }
-    class TaskBreakdown:::entity {
-        +tasks: list
-        +dependencies: list
-        +phases: list
-    }
+    class RequirementsSet:::entity
+    class TaskBreakdown:::entity
     class EffortEstimate:::entity {
         +taskEstimates: list
         +totalExpectedDays: float
@@ -32,7 +25,6 @@ classDiagram
         +milestones: list
         +calendarCommitted: bool
     }
-    TaskBreakdown --> RequirementsSet : traces to
     EffortEstimate --> TaskBreakdown : estimates
     ProjectSchedule --> TaskBreakdown : schedules
     ProjectSchedule --> EffortEstimate : uses
@@ -45,16 +37,15 @@ classDiagram
 
 ## Entities
 
-| Class | What it is | Defined |
-|---|---|---|
-| RequirementsSet | Requirements and goals (summary) | [model 01](../domain-model.md) |
-| TaskBreakdown | Tasks and dependencies (summary) | [model 01](../domain-model.md) |
-| EffortEstimate | Task and project estimates | here |
-| ProjectSchedule | Schedule, critical path and milestones | here |
+| Class | What it is | Defined | Owner |
+|---|---|---|---|
+| EffortEstimate | Task and project estimates | here | EffortEstimation |
+| ProjectSchedule | Schedule, critical path and milestones | here | ScheduleBuilding |
 
 ## Relationships to Other Models
 
-- EffortEstimate **estimates** TaskBreakdown ([model 01](../domain-model.md)).
+- TaskBreakdown **traces to** RequirementsSet ([the organization's domain model](../../domain-model.md)).
+- EffortEstimate **estimates** TaskBreakdown ([the organization's domain model](../../domain-model.md)).
 - [01](../01/main.md)'s task files are generated from TaskBreakdown, and its project plan is written from all three.
 
 ## Business Rules

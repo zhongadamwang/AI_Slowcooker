@@ -27,7 +27,7 @@
 
 Plans the work of an iteration project: breaks the requirements into tasks with testable acceptance criteria, estimates each task's effort, and builds the schedule with its critical path, buffer and milestones. The project plan written from these outputs belongs to [01](../01/main.md).
 
-**Skills**: plan-derivetasks, plan-estimateeffort, plan-buildschedule.
+**Skills**: edps-plan-derivetasks, edps-plan-estimateeffort, edps-plan-buildschedule.
 
 ## Requirements Source
 
@@ -57,7 +57,13 @@ See [domain-model.md](domain-model.md) for the artifacts this process works with
 
 ## Sub-Processes
 
-None. The diagram has three control participants, each a single skill, so none is decomposed (PRJ-10 DD-005).
+None of the 3 controls is decomposed: each is a single skill (PRJ-10 DD-005), recorded as `leaf-by-decision`.
+
+| Control | Sub-Process | Collaboration | Process Flow | Domain Model |
+|---|---|---|---|---|
+| `TaskDerivation` | leaf-by-decision — one skill; not decomposed further (PRJ-10 DD-005) | | | |
+| `EffortEstimation` | leaf-by-decision — one skill; not decomposed further (PRJ-10 DD-005) | | | |
+| `ScheduleBuilding` | leaf-by-decision — one skill; not decomposed further (PRJ-10 DD-005) | | | |
 
 ## Test Coverage
 See [test-case-list.md](test-case-list.md); the files are in [test-cases/](test-cases/main.md).

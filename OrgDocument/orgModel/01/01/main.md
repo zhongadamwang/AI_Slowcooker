@@ -27,7 +27,7 @@
 
 Starts each iteration project and keeps its record: creates the project folders and metadata, writes the project plan and the task tracking document and keeps them current, reports status to the Project Owner, and keeps task files and GitHub issues in step.
 
-**Skills**: project-document-management, project-planning-tracking, project-status-reporting, github-issue-create-update, github-issue-sync-status.
+**Skills**: edps-project-document-management, edps-project-planning-tracking, edps-project-status-reporting, edps-github-issue-create-update, edps-github-issue-sync-status.
 
 ## Requirements Source
 
@@ -58,7 +58,15 @@ See [domain-model.md](domain-model.md) for the artifacts this process works with
 
 ## Sub-Processes
 
-None. The diagram has five control participants, each a single skill, so none is decomposed (PRJ-10 DD-005).
+None of the 5 controls is decomposed: each is a single skill (PRJ-10 DD-005), recorded as `leaf-by-decision`.
+
+| Control | Sub-Process | Collaboration | Process Flow | Domain Model |
+|---|---|---|---|---|
+| `ProjectSetup` | leaf-by-decision — one skill; not decomposed further (PRJ-10 DD-005) | | | |
+| `PlanningTracking` | leaf-by-decision — one skill; not decomposed further (PRJ-10 DD-005) | | | |
+| `StatusReporting` | leaf-by-decision — one skill; not decomposed further (PRJ-10 DD-005) | | | |
+| `IssueCreateUpdate` | leaf-by-decision — one skill; not decomposed further (PRJ-10 DD-005) | | | |
+| `IssueSync` | leaf-by-decision — one skill; not decomposed further (PRJ-10 DD-005) | | | |
 
 ## Test Coverage
 See [test-case-list.md](test-case-list.md); the files are in [test-cases/](test-cases/main.md).

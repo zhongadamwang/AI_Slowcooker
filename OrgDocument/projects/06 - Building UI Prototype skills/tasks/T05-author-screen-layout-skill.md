@@ -52,7 +52,7 @@ Implements R-602 (Layout Specification with Embedded Implementation Code) — on
 
 ### Changes Made
 
-- **`.github/skills/screen-generatelayout/SKILL.md`** (new, v1.0.0, skill_id S34): the core "hard problem" skill — first point in the pipeline where abstract requirements/UI-Model data becomes a concrete, renderable design. Key design points:
+- **`.github/skills/edps-screen-generatelayout/SKILL.md`** (new, v1.0.0, skill_id S34): the core "hard problem" skill — first point in the pipeline where abstract requirements/UI-Model data becomes a concrete, renderable design. Key design points:
   - LayoutSpec's output is **Markdown with embedded HTML/CSS directly**, not a separate JSON companion — unlike ScreenInventory/UIModel, R-602 calls for a Markdown artifact and HTML/CSS naturally embeds as fenced code blocks, so a parallel JSON representation would be redundant for this entity type specifically
   - Step 1 explicitly uses the referenced `UIModelEntry`'s `domain_entity_refs`/`aggregation_description` to determine *what content* a screen needs (e.g., a screen aggregating Order+Customer+LineItem needs sections for each), rather than generating a generic layout
   - Step 4 (Design Rationale) explicitly marked **best-effort** in MVP, consistent with `scope-analysis.md`'s classification of R-609 as an Enhancement (Phase 2) feature, not Core — a LayoutSpec without rich rationale is still valid; this step must not block generation
@@ -60,7 +60,7 @@ Implements R-602 (Layout Specification with Embedded Implementation Code) — on
   - Quality Checks include an explicit **literalness scan** for placeholder language (TODO, "content here", Lorem ipsum, "[insert...]") and a **framework-leakage check** (no JSX/Vue SFC/Angular directives), both made concrete and checkable rather than left as prose guidance
   - Mockup portability explicitly noted as **not applicable** to this skill's own output (layout-spec.md isn't itself `file://`-opened) — correctly scoped to T06 instead, avoiding a checklist item this skill can't actually satisfy
 
-- **`.github/skills/screen-generatelayout/gate.json`** (new, skill_id S34, confirmed unique): 6 checks — 4 hard (`layout_spec_exists`, `no_placeholder_content`, `no_framework_leakage`, `changelog_present`, `traceability_preserved` — 5 actually, all hard except the last), 1 soft (`id_format_valid`). The `no_placeholder_content` and `no_framework_leakage` checks directly encode the SKILL.md's own literalness/framework-leakage quality checks as automatable gate patterns, not just prose guidance left to the author's discretion.
+- **`.github/skills/edps-screen-generatelayout/gate.json`** (new, skill_id S34, confirmed unique): 6 checks — 4 hard (`layout_spec_exists`, `no_placeholder_content`, `no_framework_leakage`, `changelog_present`, `traceability_preserved` — 5 actually, all hard except the last), 1 soft (`id_format_valid`). The `no_placeholder_content` and `no_framework_leakage` checks directly encode the SKILL.md's own literalness/framework-leakage quality checks as automatable gate patterns, not just prose guidance left to the author's discretion.
 
 - **`.github/skills/README.md`**: S11 section extended with `screen-generatelayout`'s row
 - **`.github/skills/INDEX.md`**: skill count 33→34, version 2.2.0→2.3.0, new changelog entry

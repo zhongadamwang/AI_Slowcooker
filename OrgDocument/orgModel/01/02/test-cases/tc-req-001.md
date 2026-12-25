@@ -7,7 +7,7 @@
 |---|---|
 | Category | Functional |
 | Process step | [1. Sanitize the source](../process.md) |
-| Skill | requirements-sanitize |
+| Skill | edps-requirements-sanitize |
 | Status | Planned |
 | Origin | Written by PRJ-10 T04 |
 
@@ -18,4 +18,4 @@ A source that mixes business needs with server names and past implementation cho
 
 | # | Action | Expected result |
 |---|---|---|
-| 1 | Run `requirements-sanitize`. | `sanitized-requirements.md` keeps the business needs; `sanitization-report.md` lists each removed or reclassified item with its reason. |
+| 1 | Run `edps-requirements-sanitize`. | `sanitized-requirements.md` keeps the business needs; `sanitization-report.md` lists each removed or reclassified item with its reason. |

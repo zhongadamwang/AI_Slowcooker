@@ -11,11 +11,11 @@
 ## Participants
 
 - **Developer** (actor): Runs the iteration project and asks for this work through Planning.
-- **Planning** (actor): The parent skill group in [01](../collaboration.md). It passes the Developer's requests to the AI Assistant and the results back (hierarchy-validation HV-2; PRJ-10 DD-008).
+- **Planning** (actor): The parent skill group in [01](../collaboration.md). It passes the Developer's requests to the AI Assistant and the results back (edps-hierarchy-validation HV-2; PRJ-10 DD-008).
 - **AI Assistant** (boundary): The role that runs the skills for the Developer (DD-003).
-- **Task Derivation** (control): `plan-derivetasks`.
-- **Effort Estimation** (control): `plan-estimateeffort`.
-- **Schedule Building** (control): `plan-buildschedule`.
+- **Task Derivation** (control): `edps-plan-derivetasks`.
+- **Effort Estimation** (control): `edps-plan-estimateeffort`.
+- **Schedule Building** (control): `edps-plan-buildschedule`.
 - **Requirements Set** (entity): The project's requirements, goals and scope.
 - **Task Breakdown** (entity): `task-breakdown.json/.md` and the task files.
 - **Effort Estimate** (entity): `effort-estimates.json/.md` and `estimation-confidence.md`.
@@ -26,15 +26,17 @@
 ```mermaid
 sequenceDiagram
     %% Stereotypes: Developer=actor, Planning=actor | AIAssistant=boundary | TaskDerivation=control, EffortEstimation=control, ScheduleBuilding=control | RequirementsSet=entity, TaskBreakdown=entity, EffortEstimate=entity, ProjectSchedule=entity
-    %% Not decomposed: TaskDerivation, EffortEstimation, ScheduleBuilding (each is one skill; PRJ-10 DD-005)
     participant Developer@{ "type": "actor", "label": "Developer" }
     participant Planning@{ "type": "actor", "label": "Planning" }
 
     box Planning
         participant AIAssistant@{ "type": "boundary", "label": "AI Assistant" }
         participant TaskDerivation@{ "type": "control", "label": "Task Derivation" }
+        %% Disposition: TaskDerivation → leaf-by-decision — one skill; not decomposed further (PRJ-10 DD-005)
         participant EffortEstimation@{ "type": "control", "label": "Effort Estimation" }
+        %% Disposition: EffortEstimation → leaf-by-decision — one skill; not decomposed further (PRJ-10 DD-005)
         participant ScheduleBuilding@{ "type": "control", "label": "Schedule Building" }
+        %% Disposition: ScheduleBuilding → leaf-by-decision — one skill; not decomposed further (PRJ-10 DD-005)
         participant RequirementsSet@{ "type": "entity", "label": "Requirements Set" }
         participant TaskBreakdown@{ "type": "entity", "label": "Task Breakdown" }
         participant EffortEstimate@{ "type": "entity", "label": "Effort Estimate" }

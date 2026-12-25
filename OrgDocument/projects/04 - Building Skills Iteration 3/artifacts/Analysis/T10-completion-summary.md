@@ -55,7 +55,7 @@ Successfully completed the Integration Testing Framework (T10) with comprehensiv
 - Integration and constraint specifications
 
 ### 4. Enhanced Integration Testing Skill
-**Location**: `.github/skills/integration-testing/SKILL.md`  
+**Location**: `.github/skills/edps-integration-testing/SKILL.md`  
 **Enhancement**: T10-specific focus added to existing skill  
 **Improvements**:
 - Enhanced test execution methodology for T07+T08+T09

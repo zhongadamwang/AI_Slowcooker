@@ -1,0 +1,53 @@
+{
+  "$schema": "https://edps.dev/schemas/gate/v1.0.0",
+  "skill_id": "S27",
+  "skill_name": "edps-integration-testing",
+  "version": "1.0.0",
+  "gate_type": "completion",
+  "severity": "hard",
+  "description": "Validates end-to-end integration testing has been completed",
+  "checks": [
+    {
+      "id": "test_report_exists",
+      "type": "artifact_existence",
+      "severity": "hard",
+      "description": "The integration test report must exist",
+      "artifacts": [
+        "artifacts/Testing/integration-test-report.md",
+        "artifacts/Testing/integration-test-results.json"
+      ],
+      "remediation": "Run edps-integration-testing/scripts/run_suite.py with --report-dir set to the project's artifacts/Testing"
+    },
+    {
+      "id": "suite_passed",
+      "type": "json_query",
+      "severity": "hard",
+      "description": "Every suite check must have passed",
+      "file": "artifacts/Testing/integration-test-results.json",
+      "json_path": "$.suite_passed",
+      "expected_value": true,
+      "remediation": "Fix each failed check listed in the report, then re-run the suite"
+    },
+    {
+      "id": "project_gates_recorded",
+      "type": "json_schema",
+      "severity": "soft",
+      "description": "The report should include the project's gate results",
+      "file": "artifacts/Testing/integration-test-results.json",
+      "required_fields": [
+        "project_gates"
+      ],
+      "non_empty_fields": [
+        "project_gates"
+      ],
+      "remediation": "Run the suite with --project so the report covers this project's gates"
+    }
+  ],
+  "quality_score_weight": 0.12,
+  "bypass_allowed": true,
+  "workflow_archetypes": {
+    "standard": "hard",
+    "rapid": "soft",
+    "compliance": "hard"
+  }
+}

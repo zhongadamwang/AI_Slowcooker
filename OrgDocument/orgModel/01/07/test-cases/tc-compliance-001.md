@@ -1,7 +1,7 @@
 <!-- Identifier: tc-compliance-001 -->
 <!-- Last Updated: 2026-12-13 -->
 
-# tc-compliance-001: Group A delegation invokes diagram-generatecollaboration boundary-validation-only mode
+# tc-compliance-001: Group A delegation invokes edps-diagram-generatecollaboration boundary-validation-only mode
 
 | Field | Value |
 |---|---|
@@ -18,4 +18,4 @@ A model tree and its hierarchy metadata.
 
 | # | Action | Expected result |
 |---|---|---|
-| 1 | Run `edps-compliance` on a case where: group A delegation invokes diagram-generatecollaboration boundary-validation-only mode. | Group A delegation invokes diagram-generatecollaboration boundary-validation-only mode. |
+| 1 | Run `edps-compliance` on a case where: group A delegation invokes edps-diagram-generatecollaboration boundary-validation-only mode. | Group A delegation invokes edps-diagram-generatecollaboration boundary-validation-only mode. |

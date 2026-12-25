@@ -27,7 +27,7 @@
 
 Keeps the organization's models in step with its projects: records each change and traces its impact through the model hierarchy, plans how new processes and concepts fit the existing models, and applies the accepted changes to the org model. It is the only stage that writes to `OrgDocument/orgModel`.
 
-**Skills**: change-management, change-impact-analysis, process-merge, process-findtopandupdate, model-integration, orgmodel-update.
+**Skills**: edps-change-management, edps-change-impact-analysis, edps-process-merge, edps-process-findtopandupdate, edps-model-integration, edps-orgmodel-update.
 
 ## Requirements Source
 
@@ -39,7 +39,7 @@ In scope: from a described change or a project's analysis to updated model docum
 
 ## Business Context
 
-Changes arrive during a project (scope, requirements, feedback from prototypes) and at its end (new processes and concepts). Planning skills never edit the org model; `orgmodel-update` applies only what the Project Owner has accepted. Incremental requirements from [02](../02/main.md) enter here as change records.
+Changes arrive during a project (scope, requirements, feedback from prototypes) and at its end (new processes and concepts). Planning skills never edit the org model; `edps-orgmodel-update` applies only what the Project Owner has accepted. Incremental requirements from [02](../02/main.md) enter here as change records.
 
 ## Key Stakeholders
 
@@ -58,7 +58,16 @@ See [domain-model.md](domain-model.md) for the artifacts this process works with
 
 ## Sub-Processes
 
-None. The diagram has six control participants, each a single skill, so none is decomposed (PRJ-10 DD-005).
+None of the 6 controls is decomposed: each is a single skill (PRJ-10 DD-005), recorded as `leaf-by-decision`.
+
+| Control | Sub-Process | Collaboration | Process Flow | Domain Model |
+|---|---|---|---|---|
+| `ChangeRecording` | leaf-by-decision — one skill; not decomposed further (PRJ-10 DD-005) | | | |
+| `ImpactAnalysis` | leaf-by-decision — one skill; not decomposed further (PRJ-10 DD-005) | | | |
+| `ProcessMergePlanning` | leaf-by-decision — one skill; not decomposed further (PRJ-10 DD-005) | | | |
+| `TopRequirementsUpdate` | leaf-by-decision — one skill; not decomposed further (PRJ-10 DD-005) | | | |
+| `IntegrationPlanning` | leaf-by-decision — one skill; not decomposed further (PRJ-10 DD-005) | | | |
+| `OrgModelUpdate` | leaf-by-decision — one skill; not decomposed further (PRJ-10 DD-005) | | | |
 
 ## Test Coverage
 See [test-case-list.md](test-case-list.md); the files are in [test-cases/](test-cases/main.md).

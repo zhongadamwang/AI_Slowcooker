@@ -3,7 +3,7 @@
 **Task**: T19 — Resolve C-2  
 **Created**: March 14, 2026  
 **Executed**: March 14, 2026  
-**Method**: Static specification verification against `.github/skills/edps-compliance/SKILL.md` and `.github/skills/hierarchy-validation/SKILL.md`  
+**Method**: Static specification verification against `.github/skills/edps-compliance/SKILL.md` and `.github/skills/edps-hierarchy-validation/SKILL.md`  
 **Result**: ✅ 7/7 PASS  
 **Skill Under Test**: `edps-compliance` (pre-condition gate + reduced Group B) and `hierarchy-validation` (updated description)
 

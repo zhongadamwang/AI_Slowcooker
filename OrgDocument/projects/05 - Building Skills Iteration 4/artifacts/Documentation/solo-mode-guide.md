@@ -151,8 +151,8 @@ This logs the switch in `evolution_history` with a timestamp and reason. **It is
 
 - [`collaboration-mode-reference.md`](collaboration-mode-reference.md) — Full conceptual definitions, defaults, backward compatibility, and the Real External Stakeholder Flag
 - [`migration-guide.md`](migration-guide.md) — If you're picking up an existing (pre-feature) project
-- `.github/skills/process-w5h/SKILL.md` — Mode-Conditional Stakeholder Engagement
-- `.github/skills/requirements-sanitize/SKILL.md` — Mode-conditional validation in Quality Checks
-- `.github/skills/change-management/SKILL.md` — Mode-Conditional Stakeholder Communication, Real External Stakeholder Flag
-- `.github/skills/project-planning-tracking/SKILL.md` — Mode-conditional re-baselining communication
+- `.github/skills/edps-process-w5h/SKILL.md` — Mode-Conditional Stakeholder Engagement
+- `.github/skills/edps-requirements-sanitize/SKILL.md` — Mode-conditional validation in Quality Checks
+- `.github/skills/edps-change-management/SKILL.md` — Mode-Conditional Stakeholder Communication, Real External Stakeholder Flag
+- `.github/skills/edps-project-planning-tracking/SKILL.md` — Mode-conditional re-baselining communication
 - `.github/skills/edps-workflow-orchestrator/SKILL.md` — `stakeholder_confirmation` gate check evaluation logic

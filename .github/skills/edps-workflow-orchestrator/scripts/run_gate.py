@@ -55,8 +55,12 @@ CHECK_TYPES = {
     "threshold": ({"file", "json_path"}, {"min_value", "max_value"}),
     "field_completeness": ({"file", "json_path", "min_percent_complete"}, set()),
     "stakeholder_confirmation": ({"role", "confirmation_statement"}, set()),
+    "hierarchy_rules": ({"base_path", "rules"}, set()),
 }
 PATH_KEYS = ("file", "artifacts", "pattern", "base_path")
+# hierarchy_rules runs edps-hierarchy-validation's rule scripts in-process (read-only).
+VALIDATION_SCRIPTS = Path(__file__).resolve().parents[2] / "edps-hierarchy-validation" / "scripts"
+HIERARCHY_RULES = ("HC-1", "HC-2", "HE-1", "HE-2", "HE-3", "HE-4", "HE-5", "HT-1")  # check_decomposition_coverage.py
 
 
 class ScopeMissing(Exception):
@@ -301,6 +305,35 @@ def check_stakeholder_confirmation(check, ctx):
     return False, f"no confirmation on file for role '{check['role']}'"
 
 
+def _coverage_check():
+    if str(VALIDATION_SCRIPTS) not in sys.path:
+        sys.path.insert(0, str(VALIDATION_SCRIPTS))
+    from check_decomposition_coverage import check  # noqa: E402  (edps-hierarchy-validation)
+    return check
+
+
+def check_hierarchy_rules(check, ctx):
+    """Pass when edps-hierarchy-validation reports no ERROR or WARNING for the listed rules in each folder.
+
+    HC-1 is evaluated in strict mode; an archetype whose gate entry is soft reports the failure as a warning."""
+    folders = [p for p in resolve(check["base_path"], ctx) if p.is_dir()]
+    if not folders:
+        raise FileNotFoundError(check["base_path"])
+    unknown = sorted(set(check["rules"]) - set(HIERARCHY_RULES))
+    if unknown:
+        raise ValueError(f"unknown hierarchy rule(s) {unknown}")
+    run = _coverage_check()
+    problems = []
+    for folder in folders:
+        hits = [f for f in run(folder) if f["rule"] in check["rules"] and f["severity"] != "INFO"]
+        for rule in check["rules"]:
+            mine = [f for f in hits if f["rule"] == rule]
+            if mine:
+                first = mine[0]
+                problems.append(f"{show(folder, ctx)}: {rule} {len(mine)} finding(s), e.g. {first['location']}")
+    return (not problems, "; ".join(problems) or f"{', '.join(check['rules'])} pass")
+
+
 RUNNERS = {
     "artifact_existence": check_artifact_existence,
     "content_pattern": check_content_pattern,
@@ -312,6 +345,7 @@ RUNNERS = {
     "threshold": check_json_query,
     "field_completeness": check_field_completeness,
     "stakeholder_confirmation": check_stakeholder_confirmation,
+    "hierarchy_rules": check_hierarchy_rules,
 }
 
 
@@ -474,6 +508,13 @@ def lint_gate(skill: str) -> list:
                     re.compile(check[key])
                 except re.error as exc:
                     problems.append(f"{cid}: {key} does not compile: {exc}")
+        if ctype == "hierarchy_rules":
+            rules = check.get("rules")
+            if not isinstance(rules, list) or not rules:
+                problems.append(f"{cid}: rules must be a non-empty list")
+            else:
+                for rule in sorted(set(rules) - set(HIERARCHY_RULES)):
+                    problems.append(f"{cid}: unknown hierarchy rule '{rule}' (known: {', '.join(HIERARCHY_RULES)})")
         specs = [s for key in PATH_KEYS for s in ([check[key]] if isinstance(check.get(key), str) else check.get(key, []))]
         cond = check.get("applies_when")
         if cond is not None:

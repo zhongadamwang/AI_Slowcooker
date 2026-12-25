@@ -7,7 +7,7 @@
 |---|---|
 | Category | Functional |
 | Process step | [3. Decompose a control participant](../process.md) |
-| Skill | hierarchy-management |
+| Skill | edps-hierarchy-management |
 | Status | Planned |
 | Origin | Carried from model 01's test case list (before PRJ-10); status as recorded there |
 
@@ -18,4 +18,4 @@ A project with requirements and domain concepts, and a model folder to work in.
 
 | # | Action | Expected result |
 |---|---|---|
-| 1 | Run `hierarchy-management` on a case where: hierarchy-index.md regenerated after decomposition. | hierarchy-index.md regenerated after decomposition. |
+| 1 | Run `edps-hierarchy-management` on a case where: hierarchy-index.md regenerated after decomposition. | hierarchy-index.md regenerated after decomposition. |

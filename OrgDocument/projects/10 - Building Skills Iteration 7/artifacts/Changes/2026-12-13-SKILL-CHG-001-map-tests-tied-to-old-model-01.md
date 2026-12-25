@@ -32,7 +32,7 @@ R-042 puts skill changes out of scope unless decided here, and R-043 puts PRJ-08
 
 | Affected | Impact |
 |---|---|
-| `.github/skills/org-model-map/scripts/test_map_page.py` | Options A and B: two tests rewritten |
+| `.github/skills/edps-org-model-map/scripts/test_map_page.py` | Options A and B: two tests rewritten |
 | `org-model-map` page layout code | Option A: sub-model name spacing in a box |
 | PRJ-10 checks (R-035 to R-040) | The suite is one of the project's checks; until fixed it reports 101/102 |
 | PRJ-08 | Option A touches its skill's code (R-043); B and C leave it for PRJ-08 |

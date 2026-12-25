@@ -10,7 +10,7 @@
 
 - **Boundary ID**: `BND-02-EServiceExpress`
 - **Boundary Type**: `software`
-- **Rationale**: Declared by the project owner on 2026-11-27. eService Express is the field application on the unit's computer where the supervisor reviews, confirms, locks and unlocks the recipe package. See the [cross-model alignment contract](../../../../../.github/skills/edps/model-validatealignment/references/cross-model-alignment-contract.md#21-explicit-declaration-never-inferred).
+- **Rationale**: Declared by the project owner on 2026-11-27. eService Express is the field application on the unit's computer where the supervisor reviews, confirms, locks and unlocks the recipe package. See the [cross-model alignment contract](../../../../../.github/skills/edps-model-validatealignment/references/cross-model-alignment-contract.md#21-explicit-declaration-never-inferred).
 - **Hierarchy Path**: `01/01`
 - **Parent Boundary ID**: `BND-00-eServiceExpressOperations`
 - **Corresponds To Participant**: `EServiceExpress` (control-type, decomposed per HV-1 in the parent collaboration)

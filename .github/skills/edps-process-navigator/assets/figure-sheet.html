@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Navigator Figure Sheet</title>
+<style>
+/*__TOKENS__*/
+  :root { --bg: #F5F7FF; --muted: #6E7499; --line: #C9CEEA; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #171A2B; --muted: #9EA4C8; --line: #3B4163; } }
+  :root[data-theme="dark"] { --bg: #171A2B; --muted: #9EA4C8; --line: #3B4163; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 1180px; margin: 0 auto; padding: 16px; }
+  h1 { font-size: 22px; margin: 4px 0 2px; }
+  .sub { color: var(--muted); margin-bottom: 8px; }
+  .theme { border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 999px; padding: 4px 12px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+  h2 { font-size: 13px; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); margin: 24px 4px 10px; }
+  .panel { background: var(--panel); border-radius: 20px; box-shadow: 0 4px 18px rgba(40, 50, 120, .08); padding: 16px 18px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px 18px; }
+  .cell { display: flex; align-items: center; gap: 10px; }
+  .cell svg { flex: none; }
+  .cell b { display: block; }
+  .cell span.d { color: var(--muted); font-size: 14px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th { text-align: left; color: var(--muted); font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: .6px; padding: 6px 8px; }
+  td { padding: 4px 8px; border-top: 1px solid var(--line); vertical-align: middle; }
+  td.how { color: var(--muted); }
+  td.warn { font-weight: 700; color: var(--deliv); }
+  .tablewrap { overflow-x: auto; }
+</style>
+</head>
+<body>
+<main>
+  <h1 id="title"></h1>
+  <div class="sub" id="desc"></div>
+  <button class="theme" type="button" id="theme">Switch light / dark</button>
+
+  <h2>Figures, full size and at 80 %</h2>
+  <div class="panel grid" id="figures"></div>
+  <h2>Item icons: input, deliverable, carried by a reply</h2>
+  <div class="panel grid" id="icons"></div>
+  <h2>Shared marks</h2>
+  <div class="panel grid" id="marks"></div>
+  <h2 id="entities-h">Entities in the model and their icons</h2>
+  <div class="panel tablewrap" id="entities"></div>
+</main>
+<script>
+/*__CORE__*/
+</script>
+<script>
+/*__SET__*/
+</script>
+<script>
+const ENTITIES = /*__ENTITIES__*/;
+const F = FigureCore.load(NavigatorFigureSet);
+const FIG_WORDS = { person: ["Person", "an actor who is a person"], team: ["Team or office", "the parent process calling down"],
+  boundary: ["Boundary", "where requests enter"], control: ["Control", "a worker doing one job"], entity: ["Entity", "what is read and written"] };
+
+const svg = (markup, viewBox, w, h) => `<svg width="${w}" height="${h}" viewBox="${viewBox}" aria-hidden="true">${markup}</svg>`;
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+const cell = (art, title, desc) => `<div class="cell">${art}<span><b>${esc(title)}</b><span class="d">${esc(desc || "")}</span></span></div>`;
+
+document.getElementById("title").textContent = NavigatorFigureSet.name;
+document.getElementById("desc").textContent = NavigatorFigureSet.description || "";
+const box = "-50 -132 100 136";
+document.getElementById("figures").innerHTML = F.FIGURE_KINDS.map(k =>
+  cell(svg(F.figure(k, F.defaultIcon), box, 66, 90) + svg(F.figure(k, F.defaultIcon), box, 53, 72), ...FIG_WORDS[k])).join("");
+document.getElementById("icons").innerHTML = F.ICON_KINDS.map(k =>
+  cell(F.ROLES.map(r => svg(F.itemBadge(k, r), "-22 -22 44 44", 44, 44)).join(""), k + (k === F.defaultIcon ? " (default)" : ""),
+       ENTITIES.filter(e => F.iconFor(e) === k).slice(0, 4).join(", "))).join("");
+document.getElementById("marks").innerHTML = [
+  cell(svg(F.messageToken("request"), "-20 -20 40 40", 40, 40), "A request", "a call that moves no item"),
+  cell(svg(F.messageToken("reply"), "-20 -20 40 40", 40, 40), "A reply", "with nothing written yet"),
+  cell(svg(F.newBadge(), "-20 -12 40 24", 40, 24), "New", "an entity that has received a deliverable"),
+  cell(svg(F.stepInsideSign(), "-32 -13 64 26", 64, 26), "Step inside", "over a control with its own sub-model"),
+].join("");
+if (ENTITIES.length) {
+  document.getElementById("entities").innerHTML = "<table><tr><th>Entity</th><th>Icon</th><th></th><th>Chosen</th></tr>" +
+    ENTITIES.map(e => {
+      const c = F.iconChoice(e);
+      return `<tr><td>${esc(e)}</td><td>${svg(F.icon(c.kind), "-14 -14 28 28", 28, 28)}</td><td>${esc(c.kind)}</td>` +
+        `<td class="${c.by === "listed" ? "how" : "warn"}">${c.by === "listed" ? "listed in the set" : c.by === "rule" ? "by a rule: not listed" : "default: not listed"}</td></tr>`;
+    }).join("") + "</table>";
+} else {
+  document.getElementById("entities-h").remove();
+  document.getElementById("entities").remove();
+}
+document.getElementById("theme").onclick = () => {
+  const dark = document.documentElement.dataset.theme
+    ? document.documentElement.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  document.documentElement.dataset.theme = dark ? "light" : "dark";
+};
+</script>
+</body>
+</html>

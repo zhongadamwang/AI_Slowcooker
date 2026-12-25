@@ -1,0 +1,380 @@
+{
+  "project_id": "PRJ-12",
+  "generated_at": "2026-12-16T00:00:00Z",
+  "source_files": [
+    "process-navigator-description.md",
+    "open-question-answers.md",
+    "item-verb-answers.md"
+  ],
+  "total_requirements": 22,
+  "requirements": [
+    {
+      "id": "R-001",
+      "source_file": "process-navigator-description.md",
+      "location_hint": "1. Description, sentence 1",
+      "section": "Collaboration view",
+      "text": "The navigator shall show the collaborations among the participants of a process: people, software and business entities.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.9
+    },
+    {
+      "id": "R-002",
+      "source_file": "process-navigator-description.md",
+      "location_hint": "1. Description, sentence 1",
+      "section": "Collaboration view",
+      "text": "The navigator shall present the collaborations in a vivid way, rather than as a plain diagram.",
+      "tags": [
+        "nonfunctional"
+      ],
+      "confidence": 0.6
+    },
+    {
+      "id": "R-003",
+      "source_file": "process-navigator-description.md",
+      "location_hint": "1. Description, sentence 2",
+      "section": "Visual style",
+      "text": "The navigator's user interface shall have a game-like style.",
+      "tags": [
+        "nonfunctional"
+      ],
+      "confidence": 0.65
+    },
+    {
+      "id": "R-004",
+      "source_file": "process-navigator-description.md",
+      "location_hint": "1. Description, sentence 2",
+      "section": "Participants",
+      "text": "Each participant shall be presented as a figure.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.9
+    },
+    {
+      "id": "R-005",
+      "source_file": "process-navigator-description.md",
+      "location_hint": "1. Description, sentence 2",
+      "section": "Participants",
+      "text": "The figure used for a participant shall be chosen according to the participant's stereotype.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.85
+    },
+    {
+      "id": "R-006",
+      "source_file": "process-navigator-description.md",
+      "location_hint": "1. Description, sentence 3",
+      "section": "Inputs and deliverables",
+      "text": "The inputs passed between participants shall be presented as a figure or icon instead of text.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.85
+    },
+    {
+      "id": "R-007",
+      "source_file": "process-navigator-description.md",
+      "location_hint": "1. Description, sentence 3",
+      "section": "Inputs and deliverables",
+      "text": "The deliverables returned between participants shall be presented as a figure or icon instead of text.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.85
+    },
+    {
+      "id": "R-008",
+      "source_file": "process-navigator-description.md",
+      "location_hint": "1. Description, sentence 4",
+      "section": "Audience experience",
+      "text": "The presentation shall give the audience a real-life feel of the process as it runs.",
+      "tags": [
+        "nonfunctional"
+      ],
+      "confidence": 0.55
+    },
+    {
+      "id": "R-009",
+      "source_file": "process-navigator-description.md",
+      "location_hint": "1. Description, sentence 5",
+      "section": "Showing the process running",
+      "text": "For certain scenarios, the navigator may use animation to show how the process runs.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.55
+    },
+    {
+      "id": "R-010",
+      "source_file": "process-navigator-description.md",
+      "location_hint": "1. Description, sentence 6",
+      "section": "Showing the process running",
+      "text": "Ways other than animation of showing how the process runs may be proposed.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.5
+    },
+    {
+      "id": "R-011",
+      "source_file": "process-navigator-description.md",
+      "location_hint": "2. Intake decisions, first item",
+      "section": "Process source",
+      "text": "The navigator shall show every process listed in OrgDocument/orgModel/hierarchy-index.json, so a new process appears without changes to the navigator, and the organization's domain model (OrgDocument/orgModel/domain-model.md) as the shared items every process uses.",
+      "tags": [
+        "functional",
+        "constraint"
+      ],
+      "confidence": 0.95,
+      "revised_on": "2026-12-24",
+      "revision_source": "open-question-answers.md",
+      "original_text": "The navigator shall show the organization's process models in OrgDocument/orgModel (processes 01, 02 and 03)."
+    },
+    {
+      "id": "R-012",
+      "source_file": "process-navigator-description.md",
+      "location_hint": "2. Intake decisions, first item",
+      "section": "Navigation",
+      "text": "The navigator shall let the user explore the processes level by level, moving from a process to its sub-processes.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.75
+    },
+    {
+      "id": "R-013",
+      "source_file": "process-navigator-description.md",
+      "location_hint": "2. Intake decisions, first item",
+      "section": "Navigation",
+      "text": "For each process, the navigator shall give access to its flow, collaborations, sub-processes and domain model, with links between them.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.7
+    },
+    {
+      "id": "R-014",
+      "source_file": "process-navigator-description.md",
+      "location_hint": "2. Intake decisions, first item",
+      "section": "Relation to the org model map",
+      "text": "The navigator shall complement the org model map built in PRJ-08 rather than replace it.",
+      "tags": [
+        "constraint"
+      ],
+      "confidence": 0.7
+    },
+    {
+      "id": "R-015",
+      "source_file": "open-question-answers.md",
+      "location_hint": "answer to OQ-1",
+      "section": "Participants",
+      "text": "Each participant's figure shall follow its stereotype: a person actor as a person, an actor that is the parent process calling down as a team or office, a boundary as a front desk or device, a control as a worker, and an entity as an object or document.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.95
+    },
+    {
+      "id": "R-016",
+      "source_file": "open-question-answers.md",
+      "location_hint": "answer to OQ-5",
+      "section": "Delivery",
+      "text": "The navigator shall be one self-contained HTML page that opens in a browser with no server, written for stakeholders, newcomers and reviewers who do not read sequence diagrams.",
+      "tags": [
+        "nonfunctional",
+        "constraint"
+      ],
+      "confidence": 0.95
+    },
+    {
+      "id": "R-017",
+      "source_file": "open-question-answers.md",
+      "location_hint": "answer to OQ-6",
+      "section": "Relation to the org model map",
+      "text": "The org model map shall remain the structural overview of every model and the navigator shall play one process level as a scene; each shall link to the other for the same model.",
+      "tags": [
+        "functional",
+        "constraint"
+      ],
+      "confidence": 0.95
+    },
+    {
+      "id": "R-018",
+      "source_file": "open-question-answers.md",
+      "location_hint": "answer to OQ-7",
+      "section": "Inputs and deliverables",
+      "text": "The items shown moving shall be derived from the collaboration diagrams as they are: a message to an entity whose caption starts with an input verb (Read, Run, Check, Explore and the like) is an input from that entity, one that starts with a deliverable verb (Write, Update, Create, Record, Store, Save, Add and the like) is a deliverable into it, and a reply carries what was written since its request; each item is drawn with its entity's icon, and the models are not changed for the navigator.",
+      "tags": [
+        "functional",
+        "constraint"
+      ],
+      "confidence": 0.95,
+      "revised": "2026-12-24, item-verb-answers.md: more verbs, default list with organization override"
+    },
+    {
+      "id": "R-019",
+      "source_file": "open-question-answers.md",
+      "location_hint": "answer to OQ-2",
+      "section": "Showing the process running",
+      "text": "A scene shall be one model's collaboration diagram, played message by message; stepping into a decomposed control shall play its sub-model's scene, and stepping back shall return to the parent scene.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.95
+    },
+    {
+      "id": "R-020",
+      "source_file": "open-question-answers.md",
+      "location_hint": "answer to OQ-3",
+      "section": "Showing the process running",
+      "text": "Besides animation, the navigator shall offer step-through playback: next and back controls, one message per step, with the moving item and a caption.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.95
+    },
+    {
+      "id": "R-021",
+      "source_file": "open-question-answers.md",
+      "location_hint": "answer to OQ-4",
+      "section": "Visual style",
+      "text": "Figures and item icons shall be a small set of flat, game-style SVG drawings designed for each organization from its own context and model, kept with its org model and built into the page; the skill shall check a set against a contract and use a neutral default set until the organization has its own.",
+      "tags": [
+        "nonfunctional",
+        "constraint"
+      ],
+      "confidence": 0.95,
+      "revised": "2026-12-24, CHG-003: per-organization figure sets"
+    },
+    {
+      "id": "R-022",
+      "source_file": "item-verb-answers.md",
+      "location_hint": "answer on where the verb lists live",
+      "section": "Inputs and deliverables",
+      "text": "The input and deliverable verbs shall be a general default list in the skill, which an organization can extend or replace in a settings file beside its figure set (OrgDocument/orgModel/navigator-settings.json); a message to an entity with a verb in neither list shall be shown without an item and reported.",
+      "tags": [
+        "functional",
+        "constraint"
+      ],
+      "confidence": 0.95
+    }
+  ],
+  "glossary_suspects": [
+    "orgModel",
+    "Participant",
+    "Stereotype (actor, boundary, control, entity)",
+    "Collaboration",
+    "Deliverable",
+    "Sub-process",
+    "Domain model",
+    "Org model map (PRJ-08)",
+    "Game-style UI"
+  ],
+  "open_questions": [
+    {
+      "id": "OQ-1",
+      "source_refs": [
+        "R-004",
+        "R-005"
+      ],
+      "question": "The orgModel stereotypes are actor, boundary, control and entity; the description speaks of people, software and business entities. How do the two map? An actor can be a person or a parent skill group, a boundary can be the AI Assistant or an external API, and a control is a skill.",
+      "status": "answered",
+      "answered_on": "2026-12-24",
+      "answer": "Stereotype plus role: a figure per stereotype; actors split into a person and the parent process calling down.",
+      "resolved_by": [
+        "R-015"
+      ],
+      "answer_source": "open-question-answers.md"
+    },
+    {
+      "id": "OQ-2",
+      "source_refs": [
+        "R-009"
+      ],
+      "question": "Which scenarios should be animated, and what does one scenario consist of (one collaboration diagram, one flow, one test case)?",
+      "status": "answered",
+      "answered_on": "2026-12-24",
+      "answer": "One collaboration diagram is one scene, played message by message; a decomposed control opens its sub-model's scene.",
+      "resolved_by": [
+        "R-019"
+      ],
+      "answer_source": "open-question-answers.md"
+    },
+    {
+      "id": "OQ-3",
+      "source_refs": [
+        "R-010"
+      ],
+      "question": "Which alternatives to animation should be proposed, and who decides between them?",
+      "status": "answered",
+      "answered_on": "2026-12-24",
+      "answer": "Step-through playback (next/back) alongside animation; storyboard, item tracing and timeline lanes not chosen.",
+      "resolved_by": [
+        "R-020"
+      ],
+      "answer_source": "open-question-answers.md"
+    },
+    {
+      "id": "OQ-4",
+      "source_refs": [
+        "R-003",
+        "R-004"
+      ],
+      "question": "Where do the figures and icons come from (drawn for the project, an icon set, generated), and how detailed should they be?",
+      "status": "answered",
+      "answered_on": "2026-12-24",
+      "answer": "Flat, game-style SVG figures and icons drawn for the project and built into the page.",
+      "resolved_by": [
+        "R-021"
+      ],
+      "answer_source": "open-question-answers.md"
+    },
+    {
+      "id": "OQ-5",
+      "source_refs": [
+        "R-011"
+      ],
+      "question": "Where does the navigator run (a single HTML page like the org model map, or something else), and who is the audience?",
+      "status": "answered",
+      "answered_on": "2026-12-24",
+      "answer": "One self-contained HTML page, no server, for stakeholders, newcomers and reviewers.",
+      "resolved_by": [
+        "R-016"
+      ],
+      "answer_source": "open-question-answers.md"
+    },
+    {
+      "id": "OQ-6",
+      "source_refs": [
+        "R-014"
+      ],
+      "question": "What exactly divides the navigator from the org model map, and should they link to each other?",
+      "status": "answered",
+      "answered_on": "2026-12-24",
+      "answer": "The map is the structural overview, the navigator plays one level as a scene; they link both ways.",
+      "resolved_by": [
+        "R-017"
+      ],
+      "answer_source": "open-question-answers.md"
+    },
+    {
+      "id": "OQ-7",
+      "source_refs": [
+        "R-006",
+        "R-007"
+      ],
+      "question": "The collaboration diagrams label messages with text; how is an input or deliverable recognised in them so it can be drawn as an icon?",
+      "status": "answered",
+      "answered_on": "2026-12-24",
+      "answer": "Messages to entity participants are the items: Read = input, Write = deliverable; replies carry what earlier steps wrote; models unchanged.",
+      "resolved_by": [
+        "R-018"
+      ],
+      "answer_source": "open-question-answers.md"
+    }
+  ],
+  "updated_at": "2026-12-24T00:00:00Z"
+}

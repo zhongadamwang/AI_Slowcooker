@@ -19,14 +19,14 @@ flowchart TD
 ### 1. Extract the concepts
 Extract entities with attributes and operations, concepts, terms and relationships, grouped by domain area.
 
-**Skill**: domain-extractconcepts. **Test cases**: [tc-domain-001](test-cases/tc-domain-001.md)
+**Skill**: edps-domain-extractconcepts. **Test cases**: [tc-domain-001](test-cases/tc-domain-001.md)
 
 ### 2. Align with the org model
 Match each concept to the existing models and vocabularies and record conflicts.
 
-**Skill**: domain-alignentities. **Test cases**: [tc-domain-002](test-cases/tc-domain-002.md)
+**Skill**: edps-domain-alignentities. **Test cases**: [tc-domain-002](test-cases/tc-domain-002.md)
 
 ### 3. Propose new concepts
 Propose the concepts the models are missing, with the requirements each covers.
 
-**Skill**: domain-proposenewconcepts. **Test cases**: [tc-domain-003](test-cases/tc-domain-003.md)
+**Skill**: edps-domain-proposenewconcepts. **Test cases**: [tc-domain-003](test-cases/tc-domain-003.md)

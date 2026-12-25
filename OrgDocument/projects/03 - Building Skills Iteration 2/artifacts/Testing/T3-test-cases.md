@@ -3,7 +3,7 @@
 **Task ID**: T3  
 **Test Case Author**: GitHub Copilot  
 **Test Date**: March 14, 2026  
-**References**: [T3 Task](../../tasks/T3-mermaid-box-generation.md), [SKILL.md – Box Syntax Generation](../../../../../.github/skills/diagram-generatecollaboration/SKILL.md)
+**References**: [T3 Task](../../tasks/T3-mermaid-box-generation.md), [SKILL.md – Box Syntax Generation](../../../../../.github/skills/edps-diagram-generatecollaboration/SKILL.md)
 
 ---
 

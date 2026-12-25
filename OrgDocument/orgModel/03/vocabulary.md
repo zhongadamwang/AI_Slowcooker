@@ -8,9 +8,9 @@ Terms used in this folder. Terms shared across the stages (Developer, AI Assista
 |---|---|---|---|
 | **Developer** | Runs the maintenance after a project |  | Actor |
 | **AI Assistant** | The role that runs the skills for the Developer |  | Boundary; PRJ-10 DD-003 |
-| **Org Model Update** | Applying accepted changes with `orgmodel-update` |  | Control |
+| **Org Model Update** | Applying accepted changes with `edps-orgmodel-update` |  | Control |
 | **Metadata Refresh** | Rebuilding the metadata and index with `build_metadata.py --index` | Refresh | Control |
-| **Map Build** | Building the map page with `org-model-map` |  | Control |
+| **Map Build** | Building the map page with `edps-org-model-map` |  | Control |
 | **Project Analysis** | A finished project's alignment, integration plans and accepted changes |  | Class ProjectAnalysis |
 | **Org Model** | The organization's process models | orgModel | Class OrgModel |
 | **Hierarchy Metadata** | A process's machine-readable record of its models and participants |  | Class HierarchyMetadata |

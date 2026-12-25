@@ -27,7 +27,7 @@
 
 Turns a software boundary's UI model into a connected, clickable prototype that stakeholders can discuss: the screen inventory, a layout spec and mockup per screen, the interaction flows, a design document, and the feedback from walkthroughs. This was model 02's subject before PRJ-10 (D-2).
 
-**Skills**: screen-generateinventory, screen-generatelayout, screen-generatemockup, screen-generateflow, screen-assembledocument, screen-discussfeedback.
+**Skills**: edps-screen-generateinventory, edps-screen-generatelayout, edps-screen-generatemockup, edps-screen-generateflow, edps-screen-assembledocument, edps-screen-discussfeedback.
 
 ## Requirements Source
 
@@ -58,7 +58,16 @@ See [domain-model.md](domain-model.md) for the artifacts this process works with
 
 ## Sub-Processes
 
-None. The diagram has six control participants, each a single skill, so none is decomposed (PRJ-10 DD-005).
+None of the 6 controls is decomposed: each is a single skill (PRJ-10 DD-005), recorded as `leaf-by-decision`.
+
+| Control | Sub-Process | Collaboration | Process Flow | Domain Model |
+|---|---|---|---|---|
+| `InventoryGeneration` | leaf-by-decision — one skill; not decomposed further (PRJ-10 DD-005) | | | |
+| `LayoutGeneration` | leaf-by-decision — one skill; not decomposed further (PRJ-10 DD-005) | | | |
+| `MockupGeneration` | leaf-by-decision — one skill; not decomposed further (PRJ-10 DD-005) | | | |
+| `FlowGeneration` | leaf-by-decision — one skill; not decomposed further (PRJ-10 DD-005) | | | |
+| `DocumentAssembly` | leaf-by-decision — one skill; not decomposed further (PRJ-10 DD-005) | | | |
+| `FeedbackDiscussion` | leaf-by-decision — one skill; not decomposed further (PRJ-10 DD-005) | | | |
 
 ## Test Coverage
 See [test-case-list.md](test-case-list.md); the files are in [test-cases/](test-cases/main.md).

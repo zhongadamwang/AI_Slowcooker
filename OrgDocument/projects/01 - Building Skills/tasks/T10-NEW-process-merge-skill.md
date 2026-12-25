@@ -100,7 +100,7 @@ This task directly addresses the user's expectation: *"merge the identified mini
 **Completed:** February 19, 2026
 
 **Deliverables:**
-- ✅ Comprehensive Process-Merge skill implemented in `.github/skills/process-merge/SKILL.md`
+- ✅ Comprehensive Process-Merge skill implemented in `.github/skills/edps-process-merge/SKILL.md`
 - ✅ Full EDP methodology compliance with minimal disruption integration
 - ✅ Sophisticated overlap analysis using domain entity matching algorithms
 - ✅ Stakeholder validation workflow with multiple checkpoints and rollback capabilities

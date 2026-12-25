@@ -7,7 +7,7 @@
 |---|---|
 | Category | Functional |
 | Process step | [4. Extract the goals](../process.md) |
-| Skill | goals-extract |
+| Skill | edps-goals-extract |
 | Status | Planned |
 | Origin | Written by PRJ-10 T04 |
 
@@ -18,4 +18,4 @@ A project with `requirements.json`.
 
 | # | Action | Expected result |
 |---|---|---|
-| 1 | Run `goals-extract`, then its gate. | Every item in `goals.json` cites a requirement id; a goal with no stated number has an open question instead of a made-up target. |
+| 1 | Run `edps-goals-extract`, then its gate. | Every item in `goals.json` cites a requirement id; a goal with no stated number has an open question instead of a made-up target. |

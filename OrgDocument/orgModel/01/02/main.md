@@ -27,7 +27,7 @@
 
 Turns the project's source material into numbered, traceable requirements and goals: cleans sources of implementation detail, ingests them into atomic requirements, merges overlapping sources, extracts goals, analyses the requirements along six dimensions, and finds the minimum viable scope.
 
-**Skills**: requirements-sanitize, requirements-ingest, requirements-merge, goals-extract, process-w5h, process-scopemin.
+**Skills**: edps-requirements-sanitize, edps-requirements-ingest, edps-requirements-merge, edps-goals-extract, edps-process-w5h, edps-process-scopemin.
 
 ## Requirements Source
 
@@ -58,7 +58,16 @@ See [domain-model.md](domain-model.md) for the artifacts this process works with
 
 ## Sub-Processes
 
-None. The diagram has six control participants, each a single skill, so none is decomposed (PRJ-10 DD-005).
+None of the 6 controls is decomposed: each is a single skill (PRJ-10 DD-005), recorded as `leaf-by-decision`.
+
+| Control | Sub-Process | Collaboration | Process Flow | Domain Model |
+|---|---|---|---|---|
+| `Sanitize` | leaf-by-decision — one skill; not decomposed further (PRJ-10 DD-005) | | | |
+| `Ingest` | leaf-by-decision — one skill; not decomposed further (PRJ-10 DD-005) | | | |
+| `Merge` | leaf-by-decision — one skill; not decomposed further (PRJ-10 DD-005) | | | |
+| `GoalsExtraction` | leaf-by-decision — one skill; not decomposed further (PRJ-10 DD-005) | | | |
+| `W5HAnalysisStep` | leaf-by-decision — one skill; not decomposed further (PRJ-10 DD-005) | | | |
+| `ScopeMinimization` | leaf-by-decision — one skill; not decomposed further (PRJ-10 DD-005) | | | |
 
 ## Test Coverage
 See [test-case-list.md](test-case-list.md); the files are in [test-cases/](test-cases/main.md).

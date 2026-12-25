@@ -7,7 +7,7 @@
 |---|---|
 | Category | Functional |
 | Process step | [6. Build the org model map](../process.md) |
-| Skill | org-model-map |
+| Skill | edps-org-model-map |
 | Status | Planned |
 | Origin | Written by PRJ-10 T06 |
 
@@ -18,4 +18,4 @@ A model tree whose metadata has been refreshed with `build_metadata.py --index`.
 
 | # | Action | Expected result |
 |---|---|---|
-| 1 | Run `python3 .github/skills/org-model-map/scripts/build_map_page.py --refresh --out org-model-map.html`. | The page opens from the file system; the build reports every model and level, and no 'no domain-model class' warnings. |
+| 1 | Run `python3 .github/skills/edps-org-model-map/scripts/build_map_page.py --refresh --out org-model-map.html`. | The page opens from the file system; the build reports every model and level, and no 'no domain-model class' warnings. |

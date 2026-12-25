@@ -1,0 +1,99 @@
+{
+  "$schema": "https://edps.dev/schemas/gate/v1.0.0",
+  "skill_id": "S10",
+  "skill_name": "edps-hierarchy-management",
+  "version": "1.3.0",
+  "gate_type": "completion",
+  "severity": "hard",
+  "description": "Validates hierarchical decomposition has been completed correctly",
+  "checks": [
+    {
+      "id": "boundary_folders_created",
+      "type": "folder_structure",
+      "severity": "hard",
+      "description": "Sub-model folders (named by two-digit number only) must exist for decomposed control participants; not applicable when no control is decomposed (every control leaf-by-decision, out-of-scope or planned, checked by control_dispositions_recorded)",
+      "base_path": "{process}",
+      "folder_pattern": "[0-9][0-9]/",
+      "min_folders": 1,
+      "remediation": "Create the sub-model folder for each decomposed control, or record a disposition instead of decomposing it",
+      "applies_when": {
+        "file": "{process}/hierarchy-metadata.json",
+        "json_path": "$.hierarchy_statistics.decomposed_count",
+        "not_equals": 0
+      }
+    },
+    {
+      "id": "hierarchy_metadata_exists",
+      "type": "artifact_existence",
+      "severity": "hard",
+      "description": "Hierarchy metadata and the number-to-name index must be created",
+      "artifacts": [
+        "{process}/hierarchy-metadata.json",
+        "{process}/hierarchy-index.md"
+      ],
+      "remediation": "Run scripts/build_metadata.py on the process folder; it writes both files"
+    },
+    {
+      "id": "boundary_files_complete",
+      "type": "artifact_existence",
+      "severity": "hard",
+      "description": "Each sub-model folder must have required files",
+      "artifacts": [
+        "{process}/[0-9][0-9]/collaboration.md",
+        "{process}/[0-9][0-9]/main.md",
+        "{process}/[0-9][0-9]/process.md",
+        "{process}/[0-9][0-9]/domain-model.md"
+      ],
+      "remediation": "Run edps-documentation-automation after hierarchy decomposition",
+      "applies_when": {
+        "file": "{process}/hierarchy-metadata.json",
+        "json_path": "$.hierarchy_statistics.decomposed_count",
+        "not_equals": 0
+      }
+    },
+    {
+      "id": "metadata_structure_valid",
+      "type": "json_schema",
+      "severity": "hard",
+      "description": "Hierarchy metadata must carry the root process, the node map, and hierarchy statistics (see references/hierarchy-metadata-schema.md)",
+      "file": "{process}/hierarchy-metadata.json",
+      "required_fields": [
+        "root_process",
+        "nodes",
+        "hierarchy_statistics"
+      ],
+      "remediation": "Check edps-hierarchy-management completed successfully"
+    },
+    {
+      "id": "control_dispositions_recorded",
+      "type": "hierarchy_rules",
+      "severity": "hard",
+      "description": "Every control participant at every level is decomposed or has a recorded disposition (edps-hierarchy-validation HC-1); one decomposition is not enough",
+      "base_path": "{process}",
+      "rules": ["HC-1"],
+      "remediation": "Add '%% Disposition: <Id> → planned | leaf-by-decision | out-of-scope — <rationale>' for each control the check lists, or decompose it; then run scripts/build_metadata.py. See edps-hierarchy-validation's HC-1"
+    },
+    {
+      "id": "parent_links_updated",
+      "type": "content_pattern",
+      "severity": "soft",
+      "description": "Parent main.md should link to sub-model folders with the link text '[NN] - [Name]'",
+      "file": "{process}/main.md",
+      "must_contain_pattern": "\\[\\d{2} - [^\\]]+\\]\\(\\d{2}/main\\.md\\)",
+      "min_matches": 1,
+      "remediation": "Update the Sub-Processes table in the parent main.md (references/navigation.md §7a)",
+      "applies_when": {
+        "file": "{process}/hierarchy-metadata.json",
+        "json_path": "$.hierarchy_statistics.decomposed_count",
+        "not_equals": 0
+      }
+    }
+  ],
+  "quality_score_weight": 0.2,
+  "bypass_allowed": false,
+  "workflow_archetypes": {
+    "standard": "hard",
+    "rapid": "soft",
+    "compliance": "hard"
+  }
+}

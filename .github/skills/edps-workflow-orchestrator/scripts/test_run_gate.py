@@ -141,6 +141,95 @@ class CheckTypeTests(GateTestCase):
         self.assertEqual(self.status({"type": "telepathy"}), "failed")
 
 
+class HierarchyRulesTests(GateTestCase):
+    """hierarchy_rules runs edps-hierarchy-validation's coverage rules on a process folder."""
+
+    def setUp(self):
+        super().setUp()
+        sys.path.insert(0, str(run_gate.VALIDATION_SCRIPTS.parents[1] / "edps-hierarchy-management" / "scripts"))
+        from test_build_metadata import CHILD_DIAGRAM, GRANDCHILD_DIAGRAM, make_process
+        self.process = make_process(self.tmp)  # controls Orders, Pricing (decomposed), Payments, Calc (no disposition)
+        self.child_diagram, self.grandchild_diagram = CHILD_DIAGRAM, GRANDCHILD_DIAGRAM
+        self.check = {"type": "hierarchy_rules", "base_path": "{process}", "rules": ["HC-1"]}
+
+    def record_dispositions(self):
+        (self.process / "01" / "collaboration.md").write_text(self.child_diagram.replace(
+            "    Web->>OrderApi", "    %% Disposition: Payments → leaf-by-decision — The bank charges the card\n    Web->>OrderApi"),
+            encoding="utf-8")
+        (self.process / "01" / "01" / "collaboration.md").write_text(self.grandchild_diagram.replace(
+            "    OrderApi->>Calc", "    %% Disposition: Calc → planned — Rule engine next release\n    OrderApi->>Calc"),
+            encoding="utf-8")
+
+    def test_control_without_disposition_fails(self):
+        result = run_check({"id": "c", "severity": "hard", **self.check}, {**self.ctx, "process": self.process})
+        self.assertEqual(result["status"], "failed")
+        self.assertIn("HC-1 2 finding(s)", result["detail"])
+
+    def test_every_control_recorded_passes(self):
+        self.record_dispositions()
+        self.assertEqual(self.status(self.check, process=self.process), "passed")
+
+    def test_other_rules_are_not_checked_unless_listed(self):
+        self.record_dispositions()  # no domain-model.md files: HE-1 would fail
+        self.assertEqual(self.status(self.check, process=self.process), "passed")
+        self.assertEqual(self.status({**self.check, "rules": ["HE-1"]}, process=self.process), "failed")
+
+    def test_needs_the_process_scope(self):
+        self.assertEqual(self.status(self.check), "skipped")
+
+    def test_unknown_rule_cannot_be_evaluated(self):
+        self.assertEqual(self.status({**self.check, "rules": ["HZ-9"]}, process=self.process), "failed")
+
+    def test_s10_gate_requires_hc1(self):
+        gate = json.loads((run_gate.SKILLS_DIR / "edps-hierarchy-management" / "gate.json").read_text(encoding="utf-8"))
+        checks = [c for c in gate["checks"] if c["type"] == "hierarchy_rules"]
+        self.assertEqual([(c["rules"], c["severity"]) for c in checks], [(["HC-1"], "hard")])
+        # With no metadata yet, the folder checks (conditional on decomposed_count, DD-009) cannot be evaluated.
+        result = evaluate_gate("edps-hierarchy-management", {**self.ctx, "process": self.process}, "rapid")
+        self.assertEqual(result["status"], "incomplete")
+        from build_metadata import refresh
+        refresh(self.process)
+        result = evaluate_gate("edps-hierarchy-management", {**self.ctx, "process": self.process})
+        failed = [c["id"] for c in result["checks"] if c["status"] == "failed"]
+        self.assertIn("control_dispositions_recorded", failed)
+        self.assertFalse(result["allowed"])
+        self.assertTrue(evaluate_gate("edps-hierarchy-management", {**self.ctx, "process": self.process}, "rapid")["allowed"])
+
+    FOLDER_CHECKS = ("boundary_folders_created", "boundary_files_complete", "parent_links_updated")
+
+    def test_s10_passes_with_no_decomposed_control(self):
+        """DD-009: every control leaf-by-decision and no sub-model folder passes S10; HC-1 still applies."""
+        from build_metadata import refresh
+        proc = Path(self.tmp) / "02"
+        proc.mkdir()
+        (proc / "main.md").write_text("# 02 - Billing\n", encoding="utf-8")
+        diagram = ('```mermaid\nsequenceDiagram\n'
+                   '    participant Clerk@{ "type": "actor", "label": "Clerk" }\n'
+                   '    participant Desk@{ "type": "boundary", "label": "Billing Desk" }\n'
+                   '    participant Invoicing@{ "type": "control", "label": "Invoicing" }\n'
+                   '{disposition}'
+                   '    Clerk->>Desk: Bill\n    Desk->>Invoicing: Issue\n```\n')
+        (proc / "collaboration.md").write_text(diagram.replace("{disposition}", ""), encoding="utf-8")
+        refresh(proc)
+        result = evaluate_gate("edps-hierarchy-management", {**self.ctx, "process": proc})
+        status = {c["id"]: c["status"] for c in result["checks"]}
+        self.assertEqual({k: status[k] for k in self.FOLDER_CHECKS}, dict.fromkeys(self.FOLDER_CHECKS, "not_applicable"))
+        self.assertEqual(status["control_dispositions_recorded"], "failed")
+        self.assertFalse(result["allowed"])
+        (proc / "collaboration.md").write_text(diagram.replace(
+            "{disposition}", "    %% Disposition: Invoicing → leaf-by-decision — One skill\n"), encoding="utf-8")
+        refresh(proc)
+        self.assertTrue(evaluate_gate("edps-hierarchy-management", {**self.ctx, "process": proc})["allowed"])
+
+    def test_s10_folder_checks_apply_once_a_control_is_decomposed(self):
+        from build_metadata import refresh
+        refresh(self.process)
+        result = evaluate_gate("edps-hierarchy-management", {**self.ctx, "process": self.process})
+        status = {c["id"]: c["status"] for c in result["checks"]}
+        self.assertEqual(status["boundary_folders_created"], "passed")
+        self.assertNotEqual(status["boundary_files_complete"], "not_applicable")
+
+
 class ScopeAndConditionTests(GateTestCase):
     def test_scoped_path_without_its_folder_is_skipped_not_passed(self):
         check = {"type": "artifact_existence", "artifacts": ["{boundary}/use-case-model.json"]}
@@ -246,6 +335,14 @@ class GateOutcomeTests(GateTestCase):
         for expected in ("no rule to check", "looks repo-relative", "duplicate check id", "missing ['required_fields']",
                          "severity must be", "does not compile", "applies_when must be an object"):
             self.assertIn(expected, problems)
+
+    def test_lint_checks_hierarchy_rules(self):
+        self.gate([{"id": "r", "type": "hierarchy_rules", "severity": "hard", "base_path": "{process}", "rules": ["HC-1", "HZ-9"]},
+                   {"id": "e", "type": "hierarchy_rules", "severity": "hard", "base_path": "{process}", "rules": []}])
+        problems = "\n".join(lint_gate("demo"))
+        self.assertIn("unknown hierarchy rule 'HZ-9'", problems)
+        self.assertIn("e: rules must be a non-empty list", problems)
+        self.assertNotIn("'HC-1'", problems)
 
 
 class RepositoryGatesTests(unittest.TestCase):

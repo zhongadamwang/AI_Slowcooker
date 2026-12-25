@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.3",
+  "schema_version": "1.5",
   "root_process": {
     "name": "EDPS Skill Development Process",
     "id": "edps-skill-development-process",
@@ -7,7 +7,7 @@
     "level": 0
   },
   "generated_at": "2026-12-14T04:50:37Z",
-  "last_updated": "2026-12-14T05:43:11Z",
+  "last_updated": "2026-12-23T20:19:14Z",
   "complexity_thresholds": {
     "level_0_max_interactions": 7,
     "level_n_max_interactions": 12,
@@ -79,13 +79,11 @@
       "decomposition_link": "01/collaboration.md",
       "box_boundary": "EDPS Skill Development",
       "complexity_metrics": {
-        "interaction_count": 3,
-        "participant_count": 18,
+        "interaction_count": 6,
+        "participant_count": 17,
         "nesting_depth": 1,
-        "complexity_warning": "none",
-        "decomposition_candidates": [
-          "PlanningTracking"
-        ]
+        "complexity_warning": "advisory",
+        "decomposition_candidates": []
       }
     },
     "RequirementsProcessing": {
@@ -114,7 +112,7 @@
       "box_boundary": "EDPS Skill Development",
       "complexity_metrics": {
         "interaction_count": 2,
-        "participant_count": 18,
+        "participant_count": 17,
         "nesting_depth": 1,
         "complexity_warning": "none",
         "decomposition_candidates": []
@@ -139,8 +137,8 @@
       "decomposition_link": "03/collaboration.md",
       "box_boundary": "EDPS Skill Development",
       "complexity_metrics": {
-        "interaction_count": 3,
-        "participant_count": 18,
+        "interaction_count": 4,
+        "participant_count": 17,
         "nesting_depth": 1,
         "complexity_warning": "none",
         "decomposition_candidates": []
@@ -165,8 +163,8 @@
       "decomposition_link": "04/collaboration.md",
       "box_boundary": "EDPS Skill Development",
       "complexity_metrics": {
-        "interaction_count": 2,
-        "participant_count": 18,
+        "interaction_count": 3,
+        "participant_count": 17,
         "nesting_depth": 1,
         "complexity_warning": "none",
         "decomposition_candidates": []
@@ -185,15 +183,14 @@
         "UseCaseUIModeling",
         "UIPrototyping",
         "ModelFolder",
-        "UIModel",
-        "UIPrototype"
+        "UIModel"
       ],
       "source_diagram": "collaboration.md",
       "decomposition_link": "05/collaboration.md",
       "box_boundary": "EDPS Skill Development",
       "complexity_metrics": {
-        "interaction_count": 2,
-        "participant_count": 18,
+        "interaction_count": 4,
+        "participant_count": 17,
         "nesting_depth": 1,
         "complexity_warning": "none",
         "decomposition_candidates": []
@@ -224,8 +221,8 @@
       "decomposition_link": "06/collaboration.md",
       "box_boundary": "EDPS Skill Development",
       "complexity_metrics": {
-        "interaction_count": 2,
-        "participant_count": 18,
+        "interaction_count": 3,
+        "participant_count": 17,
         "nesting_depth": 1,
         "complexity_warning": "none",
         "decomposition_candidates": []
@@ -251,8 +248,8 @@
       "decomposition_link": "07/collaboration.md",
       "box_boundary": "EDPS Skill Development",
       "complexity_metrics": {
-        "interaction_count": 2,
-        "participant_count": 18,
+        "interaction_count": 3,
+        "participant_count": 17,
         "nesting_depth": 1,
         "complexity_warning": "none",
         "decomposition_candidates": []
@@ -277,8 +274,8 @@
       "decomposition_link": "08/collaboration.md",
       "box_boundary": "EDPS Skill Development",
       "complexity_metrics": {
-        "interaction_count": 3,
-        "participant_count": 18,
+        "interaction_count": 4,
+        "participant_count": 17,
         "nesting_depth": 1,
         "complexity_warning": "none",
         "decomposition_candidates": []
@@ -368,26 +365,12 @@
       "box_boundary": "EDPS Skill Development",
       "complexity_metrics": null
     },
-    "CheckReport": {
-      "id": "CheckReport",
-      "label": "Check Report",
-      "type": "entity",
-      "level": 0,
-      "status": "leaf",
-      "folder": null,
-      "parent_id": null,
-      "children": [],
-      "source_diagram": "collaboration.md",
-      "decomposition_link": null,
-      "box_boundary": "EDPS Skill Development",
-      "complexity_metrics": null
-    },
     "ProjectSetup": {
       "id": "ProjectSetup",
       "label": "Project Setup",
       "type": "control",
       "level": 1,
-      "status": "available",
+      "status": "leaf",
       "folder": null,
       "parent_id": "ProjectTracking",
       "children": [],
@@ -400,14 +383,16 @@
         "nesting_depth": 1,
         "complexity_warning": "none",
         "decomposition_candidates": []
-      }
+      },
+      "disposition": "leaf-by-decision",
+      "disposition_rationale": "one skill; not decomposed further (PRJ-10 DD-005)"
     },
     "PlanningTracking": {
       "id": "PlanningTracking",
       "label": "Planning and Tracking",
       "type": "control",
       "level": 1,
-      "status": "available",
+      "status": "leaf",
       "folder": null,
       "parent_id": "ProjectTracking",
       "children": [],
@@ -420,14 +405,16 @@
         "nesting_depth": 1,
         "complexity_warning": "none",
         "decomposition_candidates": []
-      }
+      },
+      "disposition": "leaf-by-decision",
+      "disposition_rationale": "one skill; not decomposed further (PRJ-10 DD-005)"
     },
     "StatusReporting": {
       "id": "StatusReporting",
       "label": "Status Reporting",
       "type": "control",
       "level": 1,
-      "status": "available",
+      "status": "leaf",
       "folder": null,
       "parent_id": "ProjectTracking",
       "children": [],
@@ -440,14 +427,16 @@
         "nesting_depth": 1,
         "complexity_warning": "none",
         "decomposition_candidates": []
-      }
+      },
+      "disposition": "leaf-by-decision",
+      "disposition_rationale": "one skill; not decomposed further (PRJ-10 DD-005)"
     },
     "IssueCreateUpdate": {
       "id": "IssueCreateUpdate",
       "label": "Issue Create and Update",
       "type": "control",
       "level": 1,
-      "status": "available",
+      "status": "leaf",
       "folder": null,
       "parent_id": "ProjectTracking",
       "children": [],
@@ -460,14 +449,16 @@
         "nesting_depth": 1,
         "complexity_warning": "none",
         "decomposition_candidates": []
-      }
+      },
+      "disposition": "leaf-by-decision",
+      "disposition_rationale": "one skill; not decomposed further (PRJ-10 DD-005)"
     },
     "IssueSync": {
       "id": "IssueSync",
       "label": "Issue Sync",
       "type": "control",
       "level": 1,
-      "status": "available",
+      "status": "leaf",
       "folder": null,
       "parent_id": "ProjectTracking",
       "children": [],
@@ -480,7 +471,9 @@
         "nesting_depth": 1,
         "complexity_warning": "none",
         "decomposition_candidates": []
-      }
+      },
+      "disposition": "leaf-by-decision",
+      "disposition_rationale": "one skill; not decomposed further (PRJ-10 DD-005)"
     },
     "TaskFile": {
       "id": "TaskFile",
@@ -557,7 +550,7 @@
       "label": "Requirements Sanitize",
       "type": "control",
       "level": 1,
-      "status": "available",
+      "status": "leaf",
       "folder": null,
       "parent_id": "RequirementsProcessing",
       "children": [],
@@ -570,14 +563,16 @@
         "nesting_depth": 1,
         "complexity_warning": "none",
         "decomposition_candidates": []
-      }
+      },
+      "disposition": "leaf-by-decision",
+      "disposition_rationale": "one skill; not decomposed further (PRJ-10 DD-005)"
     },
     "Ingest": {
       "id": "Ingest",
       "label": "Requirements Ingest",
       "type": "control",
       "level": 1,
-      "status": "available",
+      "status": "leaf",
       "folder": null,
       "parent_id": "RequirementsProcessing",
       "children": [],
@@ -590,14 +585,16 @@
         "nesting_depth": 1,
         "complexity_warning": "none",
         "decomposition_candidates": []
-      }
+      },
+      "disposition": "leaf-by-decision",
+      "disposition_rationale": "one skill; not decomposed further (PRJ-10 DD-005)"
     },
     "Merge": {
       "id": "Merge",
       "label": "Requirements Merge",
       "type": "control",
       "level": 1,
-      "status": "available",
+      "status": "leaf",
       "folder": null,
       "parent_id": "RequirementsProcessing",
       "children": [],
@@ -610,14 +607,16 @@
         "nesting_depth": 1,
         "complexity_warning": "none",
         "decomposition_candidates": []
-      }
+      },
+      "disposition": "leaf-by-decision",
+      "disposition_rationale": "one skill; not decomposed further (PRJ-10 DD-005)"
     },
     "GoalsExtraction": {
       "id": "GoalsExtraction",
       "label": "Goals Extraction",
       "type": "control",
       "level": 1,
-      "status": "available",
+      "status": "leaf",
       "folder": null,
       "parent_id": "RequirementsProcessing",
       "children": [],
@@ -630,14 +629,16 @@
         "nesting_depth": 1,
         "complexity_warning": "none",
         "decomposition_candidates": []
-      }
+      },
+      "disposition": "leaf-by-decision",
+      "disposition_rationale": "one skill; not decomposed further (PRJ-10 DD-005)"
     },
     "W5HAnalysisStep": {
       "id": "W5HAnalysisStep",
       "label": "W5H Analysis Step",
       "type": "control",
       "level": 1,
-      "status": "available",
+      "status": "leaf",
       "folder": null,
       "parent_id": "RequirementsProcessing",
       "children": [],
@@ -650,14 +651,16 @@
         "nesting_depth": 1,
         "complexity_warning": "none",
         "decomposition_candidates": []
-      }
+      },
+      "disposition": "leaf-by-decision",
+      "disposition_rationale": "one skill; not decomposed further (PRJ-10 DD-005)"
     },
     "ScopeMinimization": {
       "id": "ScopeMinimization",
       "label": "Scope Minimization",
       "type": "control",
       "level": 1,
-      "status": "available",
+      "status": "leaf",
       "folder": null,
       "parent_id": "RequirementsProcessing",
       "children": [],
@@ -670,7 +673,9 @@
         "nesting_depth": 1,
         "complexity_warning": "none",
         "decomposition_candidates": []
-      }
+      },
+      "disposition": "leaf-by-decision",
+      "disposition_rationale": "one skill; not decomposed further (PRJ-10 DD-005)"
     },
     "SourceMaterial": {
       "id": "SourceMaterial",
@@ -733,7 +738,7 @@
       "label": "Concept Extraction",
       "type": "control",
       "level": 1,
-      "status": "available",
+      "status": "leaf",
       "folder": null,
       "parent_id": "DomainAnalysis",
       "children": [],
@@ -746,14 +751,16 @@
         "nesting_depth": 1,
         "complexity_warning": "none",
         "decomposition_candidates": []
-      }
+      },
+      "disposition": "leaf-by-decision",
+      "disposition_rationale": "one skill; not decomposed further (PRJ-10 DD-005)"
     },
     "EntityAlignment": {
       "id": "EntityAlignment",
       "label": "Entity Alignment",
       "type": "control",
       "level": 1,
-      "status": "available",
+      "status": "leaf",
       "folder": null,
       "parent_id": "DomainAnalysis",
       "children": [],
@@ -766,14 +773,16 @@
         "nesting_depth": 1,
         "complexity_warning": "none",
         "decomposition_candidates": []
-      }
+      },
+      "disposition": "leaf-by-decision",
+      "disposition_rationale": "one skill; not decomposed further (PRJ-10 DD-005)"
     },
     "ConceptProposal": {
       "id": "ConceptProposal",
       "label": "Concept Proposal",
       "type": "control",
       "level": 1,
-      "status": "available",
+      "status": "leaf",
       "folder": null,
       "parent_id": "DomainAnalysis",
       "children": [],
@@ -786,7 +795,9 @@
         "nesting_depth": 1,
         "complexity_warning": "none",
         "decomposition_candidates": []
-      }
+      },
+      "disposition": "leaf-by-decision",
+      "disposition_rationale": "one skill; not decomposed further (PRJ-10 DD-005)"
     },
     "DomainAlignment": {
       "id": "DomainAlignment",
@@ -821,7 +832,7 @@
       "label": "Task Derivation",
       "type": "control",
       "level": 1,
-      "status": "available",
+      "status": "leaf",
       "folder": null,
       "parent_id": "Planning",
       "children": [],
@@ -834,14 +845,16 @@
         "nesting_depth": 1,
         "complexity_warning": "none",
         "decomposition_candidates": []
-      }
+      },
+      "disposition": "leaf-by-decision",
+      "disposition_rationale": "one skill; not decomposed further (PRJ-10 DD-005)"
     },
     "EffortEstimation": {
       "id": "EffortEstimation",
       "label": "Effort Estimation",
       "type": "control",
       "level": 1,
-      "status": "available",
+      "status": "leaf",
       "folder": null,
       "parent_id": "Planning",
       "children": [],
@@ -854,14 +867,16 @@
         "nesting_depth": 1,
         "complexity_warning": "none",
         "decomposition_candidates": []
-      }
+      },
+      "disposition": "leaf-by-decision",
+      "disposition_rationale": "one skill; not decomposed further (PRJ-10 DD-005)"
     },
     "ScheduleBuilding": {
       "id": "ScheduleBuilding",
       "label": "Schedule Building",
       "type": "control",
       "level": 1,
-      "status": "available",
+      "status": "leaf",
       "folder": null,
       "parent_id": "Planning",
       "children": [],
@@ -874,7 +889,9 @@
         "nesting_depth": 1,
         "complexity_warning": "none",
         "decomposition_candidates": []
-      }
+      },
+      "disposition": "leaf-by-decision",
+      "disposition_rationale": "one skill; not decomposed further (PRJ-10 DD-005)"
     },
     "EffortEstimate": {
       "id": "EffortEstimate",
@@ -929,7 +946,7 @@
       "box_boundary": "Design and Visualization",
       "complexity_metrics": {
         "interaction_count": 4,
-        "participant_count": 13,
+        "participant_count": 12,
         "nesting_depth": 1,
         "complexity_warning": "none",
         "decomposition_candidates": []
@@ -956,12 +973,10 @@
       "box_boundary": "Design and Visualization",
       "complexity_metrics": {
         "interaction_count": 4,
-        "participant_count": 13,
+        "participant_count": 12,
         "nesting_depth": 1,
         "complexity_warning": "none",
-        "decomposition_candidates": [
-          "UseCaseModeling"
-        ]
+        "decomposition_candidates": []
       }
     },
     "UIPrototyping": {
@@ -990,8 +1005,8 @@
       "decomposition_link": "05/03/collaboration.md",
       "box_boundary": "Design and Visualization",
       "complexity_metrics": {
-        "interaction_count": 4,
-        "participant_count": 13,
+        "interaction_count": 3,
+        "participant_count": 12,
         "nesting_depth": 1,
         "complexity_warning": "none",
         "decomposition_candidates": []
@@ -1025,26 +1040,12 @@
       "box_boundary": "Design and Visualization",
       "complexity_metrics": null
     },
-    "UIPrototype": {
-      "id": "UIPrototype",
-      "label": "UI Prototype",
-      "type": "entity",
-      "level": 1,
-      "status": "leaf",
-      "folder": null,
-      "parent_id": "DesignVisualization",
-      "children": [],
-      "source_diagram": "05/collaboration.md",
-      "decomposition_link": null,
-      "box_boundary": "Design and Visualization",
-      "complexity_metrics": null
-    },
     "DiagramGeneration": {
       "id": "DiagramGeneration",
       "label": "Diagram Generation",
       "type": "control",
       "level": 2,
-      "status": "available",
+      "status": "leaf",
       "folder": null,
       "parent_id": "ProcessModeling",
       "children": [],
@@ -1057,14 +1058,16 @@
         "nesting_depth": 1,
         "complexity_warning": "none",
         "decomposition_candidates": []
-      }
+      },
+      "disposition": "leaf-by-decision",
+      "disposition_rationale": "one skill; not decomposed further (PRJ-10 DD-005)"
     },
     "HierarchyManagement": {
       "id": "HierarchyManagement",
       "label": "Hierarchy Management",
       "type": "control",
       "level": 2,
-      "status": "available",
+      "status": "leaf",
       "folder": null,
       "parent_id": "ProcessModeling",
       "children": [],
@@ -1077,14 +1080,16 @@
         "nesting_depth": 1,
         "complexity_warning": "none",
         "decomposition_candidates": []
-      }
+      },
+      "disposition": "leaf-by-decision",
+      "disposition_rationale": "one skill; not decomposed further (PRJ-10 DD-005)"
     },
     "DocumentationAutomation": {
       "id": "DocumentationAutomation",
       "label": "Documentation Automation",
       "type": "control",
       "level": 2,
-      "status": "available",
+      "status": "leaf",
       "folder": null,
       "parent_id": "ProcessModeling",
       "children": [],
@@ -1097,14 +1102,16 @@
         "nesting_depth": 1,
         "complexity_warning": "none",
         "decomposition_candidates": []
-      }
+      },
+      "disposition": "leaf-by-decision",
+      "disposition_rationale": "one skill; not decomposed further (PRJ-10 DD-005)"
     },
     "MigrationTools": {
       "id": "MigrationTools",
       "label": "Migration Tools",
       "type": "control",
       "level": 2,
-      "status": "available",
+      "status": "leaf",
       "folder": null,
       "parent_id": "ProcessModeling",
       "children": [],
@@ -1117,14 +1124,16 @@
         "nesting_depth": 1,
         "complexity_warning": "none",
         "decomposition_candidates": []
-      }
+      },
+      "disposition": "leaf-by-decision",
+      "disposition_rationale": "one skill; not decomposed further (PRJ-10 DD-005)"
     },
     "OrgModelMapBuild": {
       "id": "OrgModelMapBuild",
       "label": "Org Model Map Build",
       "type": "control",
       "level": 2,
-      "status": "available",
+      "status": "leaf",
       "folder": null,
       "parent_id": "ProcessModeling",
       "children": [],
@@ -1137,7 +1146,9 @@
         "nesting_depth": 1,
         "complexity_warning": "none",
         "decomposition_candidates": []
-      }
+      },
+      "disposition": "leaf-by-decision",
+      "disposition_rationale": "one skill; not decomposed further (PRJ-10 DD-005)"
     },
     "CollaborationDiagram": {
       "id": "CollaborationDiagram",
@@ -1214,7 +1225,7 @@
       "label": "Use-Case Modeling",
       "type": "control",
       "level": 2,
-      "status": "available",
+      "status": "leaf",
       "folder": null,
       "parent_id": "UseCaseUIModeling",
       "children": [],
@@ -1227,14 +1238,16 @@
         "nesting_depth": 1,
         "complexity_warning": "none",
         "decomposition_candidates": []
-      }
+      },
+      "disposition": "leaf-by-decision",
+      "disposition_rationale": "one skill; not decomposed further (PRJ-10 DD-005)"
     },
     "UIModeling": {
       "id": "UIModeling",
       "label": "UI Modeling",
       "type": "control",
       "level": 2,
-      "status": "available",
+      "status": "leaf",
       "folder": null,
       "parent_id": "UseCaseUIModeling",
       "children": [],
@@ -1247,14 +1260,16 @@
         "nesting_depth": 1,
         "complexity_warning": "none",
         "decomposition_candidates": []
-      }
+      },
+      "disposition": "leaf-by-decision",
+      "disposition_rationale": "one skill; not decomposed further (PRJ-10 DD-005)"
     },
     "AlignmentValidation": {
       "id": "AlignmentValidation",
       "label": "Alignment Validation",
       "type": "control",
       "level": 2,
-      "status": "available",
+      "status": "leaf",
       "folder": null,
       "parent_id": "UseCaseUIModeling",
       "children": [],
@@ -1267,7 +1282,9 @@
         "nesting_depth": 1,
         "complexity_warning": "none",
         "decomposition_candidates": []
-      }
+      },
+      "disposition": "leaf-by-decision",
+      "disposition_rationale": "one skill; not decomposed further (PRJ-10 DD-005)"
     },
     "UseCaseModel": {
       "id": "UseCaseModel",
@@ -1316,7 +1333,7 @@
       "label": "Inventory Generation",
       "type": "control",
       "level": 2,
-      "status": "available",
+      "status": "leaf",
       "folder": null,
       "parent_id": "UIPrototyping",
       "children": [],
@@ -1329,14 +1346,16 @@
         "nesting_depth": 1,
         "complexity_warning": "none",
         "decomposition_candidates": []
-      }
+      },
+      "disposition": "leaf-by-decision",
+      "disposition_rationale": "one skill; not decomposed further (PRJ-10 DD-005)"
     },
     "LayoutGeneration": {
       "id": "LayoutGeneration",
       "label": "Layout Generation",
       "type": "control",
       "level": 2,
-      "status": "available",
+      "status": "leaf",
       "folder": null,
       "parent_id": "UIPrototyping",
       "children": [],
@@ -1349,14 +1368,16 @@
         "nesting_depth": 1,
         "complexity_warning": "none",
         "decomposition_candidates": []
-      }
+      },
+      "disposition": "leaf-by-decision",
+      "disposition_rationale": "one skill; not decomposed further (PRJ-10 DD-005)"
     },
     "MockupGeneration": {
       "id": "MockupGeneration",
       "label": "Mockup Generation",
       "type": "control",
       "level": 2,
-      "status": "available",
+      "status": "leaf",
       "folder": null,
       "parent_id": "UIPrototyping",
       "children": [],
@@ -1369,14 +1390,16 @@
         "nesting_depth": 1,
         "complexity_warning": "none",
         "decomposition_candidates": []
-      }
+      },
+      "disposition": "leaf-by-decision",
+      "disposition_rationale": "one skill; not decomposed further (PRJ-10 DD-005)"
     },
     "FlowGeneration": {
       "id": "FlowGeneration",
       "label": "Flow Generation",
       "type": "control",
       "level": 2,
-      "status": "available",
+      "status": "leaf",
       "folder": null,
       "parent_id": "UIPrototyping",
       "children": [],
@@ -1389,14 +1412,16 @@
         "nesting_depth": 1,
         "complexity_warning": "none",
         "decomposition_candidates": []
-      }
+      },
+      "disposition": "leaf-by-decision",
+      "disposition_rationale": "one skill; not decomposed further (PRJ-10 DD-005)"
     },
     "DocumentAssembly": {
       "id": "DocumentAssembly",
       "label": "Document Assembly",
       "type": "control",
       "level": 2,
-      "status": "available",
+      "status": "leaf",
       "folder": null,
       "parent_id": "UIPrototyping",
       "children": [],
@@ -1409,14 +1434,16 @@
         "nesting_depth": 1,
         "complexity_warning": "none",
         "decomposition_candidates": []
-      }
+      },
+      "disposition": "leaf-by-decision",
+      "disposition_rationale": "one skill; not decomposed further (PRJ-10 DD-005)"
     },
     "FeedbackDiscussion": {
       "id": "FeedbackDiscussion",
       "label": "Feedback Discussion",
       "type": "control",
       "level": 2,
-      "status": "available",
+      "status": "leaf",
       "folder": null,
       "parent_id": "UIPrototyping",
       "children": [],
@@ -1429,7 +1456,9 @@
         "nesting_depth": 1,
         "complexity_warning": "none",
         "decomposition_candidates": []
-      }
+      },
+      "disposition": "leaf-by-decision",
+      "disposition_rationale": "one skill; not decomposed further (PRJ-10 DD-005)"
     },
     "ScreenInventory": {
       "id": "ScreenInventory",
@@ -1520,7 +1549,7 @@
       "label": "Change Recording",
       "type": "control",
       "level": 1,
-      "status": "available",
+      "status": "leaf",
       "folder": null,
       "parent_id": "ChangeIntegration",
       "children": [],
@@ -1533,14 +1562,16 @@
         "nesting_depth": 1,
         "complexity_warning": "none",
         "decomposition_candidates": []
-      }
+      },
+      "disposition": "leaf-by-decision",
+      "disposition_rationale": "one skill; not decomposed further (PRJ-10 DD-005)"
     },
     "ImpactAnalysis": {
       "id": "ImpactAnalysis",
       "label": "Impact Analysis",
       "type": "control",
       "level": 1,
-      "status": "available",
+      "status": "leaf",
       "folder": null,
       "parent_id": "ChangeIntegration",
       "children": [],
@@ -1553,14 +1584,16 @@
         "nesting_depth": 1,
         "complexity_warning": "none",
         "decomposition_candidates": []
-      }
+      },
+      "disposition": "leaf-by-decision",
+      "disposition_rationale": "one skill; not decomposed further (PRJ-10 DD-005)"
     },
     "ProcessMergePlanning": {
       "id": "ProcessMergePlanning",
       "label": "Process Merge Planning",
       "type": "control",
       "level": 1,
-      "status": "available",
+      "status": "leaf",
       "folder": null,
       "parent_id": "ChangeIntegration",
       "children": [],
@@ -1573,14 +1606,16 @@
         "nesting_depth": 1,
         "complexity_warning": "none",
         "decomposition_candidates": []
-      }
+      },
+      "disposition": "leaf-by-decision",
+      "disposition_rationale": "one skill; not decomposed further (PRJ-10 DD-005)"
     },
     "TopRequirementsUpdate": {
       "id": "TopRequirementsUpdate",
       "label": "Top Requirements Update",
       "type": "control",
       "level": 1,
-      "status": "available",
+      "status": "leaf",
       "folder": null,
       "parent_id": "ChangeIntegration",
       "children": [],
@@ -1593,14 +1628,16 @@
         "nesting_depth": 1,
         "complexity_warning": "none",
         "decomposition_candidates": []
-      }
+      },
+      "disposition": "leaf-by-decision",
+      "disposition_rationale": "one skill; not decomposed further (PRJ-10 DD-005)"
     },
     "IntegrationPlanning": {
       "id": "IntegrationPlanning",
       "label": "Integration Planning",
       "type": "control",
       "level": 1,
-      "status": "available",
+      "status": "leaf",
       "folder": null,
       "parent_id": "ChangeIntegration",
       "children": [],
@@ -1613,14 +1650,16 @@
         "nesting_depth": 1,
         "complexity_warning": "none",
         "decomposition_candidates": []
-      }
+      },
+      "disposition": "leaf-by-decision",
+      "disposition_rationale": "one skill; not decomposed further (PRJ-10 DD-005)"
     },
     "OrgModelUpdate": {
       "id": "OrgModelUpdate",
       "label": "Org Model Update",
       "type": "control",
       "level": 1,
-      "status": "available",
+      "status": "leaf",
       "folder": null,
       "parent_id": "ChangeIntegration",
       "children": [],
@@ -1633,7 +1672,9 @@
         "nesting_depth": 1,
         "complexity_warning": "none",
         "decomposition_candidates": []
-      }
+      },
+      "disposition": "leaf-by-decision",
+      "disposition_rationale": "one skill; not decomposed further (PRJ-10 DD-005)"
     },
     "ChangeRecord": {
       "id": "ChangeRecord",
@@ -1710,7 +1751,7 @@
       "label": "Hierarchy Validation Check",
       "type": "control",
       "level": 1,
-      "status": "available",
+      "status": "leaf",
       "folder": null,
       "parent_id": "ComplianceValidation",
       "children": [],
@@ -1723,14 +1764,16 @@
         "nesting_depth": 1,
         "complexity_warning": "none",
         "decomposition_candidates": []
-      }
+      },
+      "disposition": "leaf-by-decision",
+      "disposition_rationale": "one skill; not decomposed further (PRJ-10 DD-005)"
     },
     "ComplianceCheck": {
       "id": "ComplianceCheck",
       "label": "Compliance Check",
       "type": "control",
       "level": 1,
-      "status": "available",
+      "status": "leaf",
       "folder": null,
       "parent_id": "ComplianceValidation",
       "children": [],
@@ -1743,14 +1786,16 @@
         "nesting_depth": 1,
         "complexity_warning": "none",
         "decomposition_candidates": []
-      }
+      },
+      "disposition": "leaf-by-decision",
+      "disposition_rationale": "one skill; not decomposed further (PRJ-10 DD-005)"
     },
     "SuiteTesting": {
       "id": "SuiteTesting",
       "label": "Suite Testing",
       "type": "control",
       "level": 1,
-      "status": "available",
+      "status": "leaf",
       "folder": null,
       "parent_id": "ComplianceValidation",
       "children": [],
@@ -1763,7 +1808,9 @@
         "nesting_depth": 1,
         "complexity_warning": "none",
         "decomposition_candidates": []
-      }
+      },
+      "disposition": "leaf-by-decision",
+      "disposition_rationale": "one skill; not decomposed further (PRJ-10 DD-005)"
     },
     "HierarchyValidationReport": {
       "id": "HierarchyValidationReport",
@@ -1812,7 +1859,7 @@
       "label": "Skill Navigation",
       "type": "control",
       "level": 1,
-      "status": "available",
+      "status": "leaf",
       "folder": null,
       "parent_id": "OrchestrationMeta",
       "children": [],
@@ -1825,14 +1872,16 @@
         "nesting_depth": 1,
         "complexity_warning": "none",
         "decomposition_candidates": []
-      }
+      },
+      "disposition": "leaf-by-decision",
+      "disposition_rationale": "one skill; not decomposed further (PRJ-10 DD-005)"
     },
     "WorkflowOrchestration": {
       "id": "WorkflowOrchestration",
       "label": "Workflow Orchestration",
       "type": "control",
       "level": 1,
-      "status": "available",
+      "status": "leaf",
       "folder": null,
       "parent_id": "OrchestrationMeta",
       "children": [],
@@ -1845,14 +1894,16 @@
         "nesting_depth": 1,
         "complexity_warning": "none",
         "decomposition_candidates": []
-      }
+      },
+      "disposition": "leaf-by-decision",
+      "disposition_rationale": "one skill; not decomposed further (PRJ-10 DD-005)"
     },
     "SkillCreation": {
       "id": "SkillCreation",
       "label": "Skill Creation",
       "type": "control",
       "level": 1,
-      "status": "available",
+      "status": "leaf",
       "folder": null,
       "parent_id": "OrchestrationMeta",
       "children": [],
@@ -1865,7 +1916,9 @@
         "nesting_depth": 1,
         "complexity_warning": "none",
         "decomposition_candidates": []
-      }
+      },
+      "disposition": "leaf-by-decision",
+      "disposition_rationale": "one skill; not decomposed further (PRJ-10 DD-005)"
     },
     "SkillRegistry": {
       "id": "SkillRegistry",
@@ -1916,8 +1969,7 @@
           "DomainConcepts",
           "TaskBreakdown",
           "OrgModel",
-          "AIAgentSkill",
-          "CheckReport"
+          "AIAgentSkill"
         ]
       }
     ],
@@ -1997,8 +2049,7 @@
           "UseCaseUIModeling",
           "UIPrototyping",
           "ModelFolder",
-          "UIModel",
-          "UIPrototype"
+          "UIModel"
         ]
       }
     ],
@@ -2101,30 +2152,251 @@
       }
     ]
   },
+  "domain_classes": {
+    "01/domain-model.md": [
+      {
+        "name": "TaskFile",
+        "owner": "PlanningTracking"
+      },
+      {
+        "name": "StatusReport",
+        "owner": "StatusReporting"
+      },
+      {
+        "name": "GitHubIssue",
+        "owner": "GitHubIssue"
+      },
+      {
+        "name": "SyncDirection",
+        "owner": "IssueSync"
+      }
+    ],
+    "02/domain-model.md": [
+      {
+        "name": "SourceMaterial",
+        "owner": "SourceMaterial"
+      },
+      {
+        "name": "SanitizedRequirements",
+        "owner": "Sanitize"
+      },
+      {
+        "name": "Requirement",
+        "owner": "Ingest"
+      },
+      {
+        "name": "W5HAnalysis",
+        "owner": "W5HAnalysisStep"
+      },
+      {
+        "name": "ScopeAnalysis",
+        "owner": "ScopeMinimization"
+      }
+    ],
+    "03/domain-model.md": [
+      {
+        "name": "DomainAlignment",
+        "owner": "EntityAlignment"
+      },
+      {
+        "name": "NewConceptProposal",
+        "owner": "ConceptProposal"
+      }
+    ],
+    "04/domain-model.md": [
+      {
+        "name": "EffortEstimate",
+        "owner": "EffortEstimation"
+      },
+      {
+        "name": "ProjectSchedule",
+        "owner": "ScheduleBuilding"
+      }
+    ],
+    "05/01/domain-model.md": [
+      {
+        "name": "CollaborationDiagram",
+        "owner": "DiagramGeneration"
+      },
+      {
+        "name": "BoundaryValidationReport",
+        "owner": "DiagramGeneration"
+      },
+      {
+        "name": "ProcessNode",
+        "owner": "HierarchyMetadata"
+      },
+      {
+        "name": "MigrationReport",
+        "owner": "MigrationTools"
+      },
+      {
+        "name": "ParticipantStereotype",
+        "owner": "CollaborationDiagram"
+      }
+    ],
+    "05/02/domain-model.md": [
+      {
+        "name": "UseCaseModel",
+        "owner": "UseCaseModeling"
+      },
+      {
+        "name": "UseCaseScript",
+        "owner": "UseCaseModeling"
+      },
+      {
+        "name": "AlignmentReport",
+        "owner": "AlignmentValidation"
+      }
+    ],
+    "05/03/domain-model.md": [
+      {
+        "name": "UIPrototype",
+        "owner": "InventoryGeneration"
+      }
+    ],
+    "05/domain-model.md": [
+      {
+        "name": "ModelFolder",
+        "owner": "ProcessModeling"
+      },
+      {
+        "name": "UIModel",
+        "owner": "UseCaseUIModeling"
+      }
+    ],
+    "06/domain-model.md": [
+      {
+        "name": "ChangeRecord",
+        "owner": "ChangeRecording"
+      },
+      {
+        "name": "ImpactReport",
+        "owner": "ImpactAnalysis"
+      },
+      {
+        "name": "ProcessMergePlan",
+        "owner": "ProcessMergePlanning"
+      },
+      {
+        "name": "OrgModelUpdatePlan",
+        "owner": "TopRequirementsUpdate"
+      },
+      {
+        "name": "IntegrationPlan",
+        "owner": "IntegrationPlanning"
+      },
+      {
+        "name": "RiskLevel",
+        "owner": "ImpactReport"
+      }
+    ],
+    "07/domain-model.md": [
+      {
+        "name": "CheckReport",
+        "owner": "ComplianceCheck"
+      },
+      {
+        "name": "HierarchyValidationReport",
+        "owner": "HierarchyValidationCheck"
+      },
+      {
+        "name": "ComplianceReport",
+        "owner": "ComplianceCheck"
+      },
+      {
+        "name": "IntegrationTestReport",
+        "owner": "SuiteTesting"
+      },
+      {
+        "name": "ValidationGroup",
+        "owner": "HierarchyValidationReport"
+      },
+      {
+        "name": "ComplianceGroup",
+        "owner": "ComplianceReport"
+      }
+    ],
+    "08/domain-model.md": [
+      {
+        "name": "SkillRegistry",
+        "owner": "SkillCreation"
+      },
+      {
+        "name": "ProjectState",
+        "owner": "WorkflowOrchestration"
+      },
+      {
+        "name": "WorkflowArchetype",
+        "owner": "WorkflowOrchestration"
+      }
+    ],
+    "domain-model.md": []
+  },
+  "domain_exposed": {
+    "05/domain-model.md": [
+      {
+        "name": "AlignmentReport",
+        "home": "05/02",
+        "reason": "Relates to ModelFolder"
+      },
+      {
+        "name": "CollaborationDiagram",
+        "home": "05/01",
+        "reason": "Relates to ModelFolder"
+      },
+      {
+        "name": "MigrationReport",
+        "home": "05/01",
+        "reason": "Relates to ModelFolder"
+      },
+      {
+        "name": "ProcessNode",
+        "home": "05/01",
+        "reason": "Relates to ModelFolder"
+      },
+      {
+        "name": "UIPrototype",
+        "home": "05/03",
+        "reason": "Relates to UIModel"
+      },
+      {
+        "name": "UseCaseModel",
+        "home": "05/02",
+        "reason": "Relates to ModelFolder"
+      }
+    ]
+  },
   "hierarchy_statistics": {
-    "total_nodes": 104,
+    "total_nodes": 102,
     "max_depth": 2,
-    "leaf_count": 93,
+    "leaf_count": 91,
     "decomposed_count": 11,
-    "available_count": 43,
+    "available_count": 0,
     "boundary_count": 2,
     "box_boundary_count": 13,
+    "disposition_counts": {
+      "decomposed": 11,
+      "planned": 0,
+      "leaf-by-decision": 43,
+      "out-of-scope": 0,
+      "not-recorded": 0
+    },
     "nodes_by_level": {
-      "0": 18,
-      "1": 58,
+      "0": 17,
+      "1": 57,
       "2": 28
     },
     "breadth_at_deepest_level": 28,
     "scale_management": {
       "critical_warnings": [],
-      "advisory_warnings": [],
-      "decomposition_candidates": [
-        "PlanningTracking",
-        "UseCaseModeling"
+      "advisory_warnings": [
+        "ProjectTracking"
       ],
+      "decomposition_candidates": [],
       "total_interactions_by_level": {
-        "0": 27,
-        "1": 156,
+        "0": 38,
+        "1": 155,
         "2": 61
       }
     }

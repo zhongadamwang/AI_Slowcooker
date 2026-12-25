@@ -31,7 +31,7 @@ Implement the Domain.ProposeNewConcepts skill that suggests new domain concepts 
 ## Implementation Summary
 
 **Skill Created**: `domain-proposenewconcepts`
-**Location**: `.github/skills/domain-proposenewconcepts/`
+**Location**: `.github/skills/edps-domain-proposenewconcepts/`
 
 **Key Features Implemented**:
 - **Gap Analysis Framework**: Systematic identification of coverage, pattern, and relationship gaps

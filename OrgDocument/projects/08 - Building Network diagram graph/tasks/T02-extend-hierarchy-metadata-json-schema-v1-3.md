@@ -42,6 +42,6 @@ Add the model information the map needs to the hierarchy-metadata.json schema in
 
 ## Outcome
 
-- Schema reference: [hierarchy-metadata-schema.md](../../../../.github/skills/hierarchy-management/references/hierarchy-metadata-schema.md) at v1.3, with a root convention and no root node (G-04), node `box_boundary` and top-level `box_boundaries` (G-01), `domain_class` on entity nodes (G-06), and `box_boundary_count` plus the boundary-count note (G-07). The example document is at 1.3 and its statistics are consistent.
-- Validator: `.github/skills/hierarchy-management/scripts/metadata_schema.py`; tests: `test_metadata_schema.py` (12 tests, including a 1.2 document validating under 1.3). The integration suite passes 93/93.
+- Schema reference: [hierarchy-metadata-schema.md](../../../../.github/skills/edps-hierarchy-management/references/hierarchy-metadata-schema.md) at v1.3, with a root convention and no root node (G-04), node `box_boundary` and top-level `box_boundaries` (G-01), `domain_class` on entity nodes (G-06), and `box_boundary_count` plus the boundary-count note (G-07). The example document is at 1.3 and its statistics are consistent.
+- Validator: `.github/skills/edps-hierarchy-management/scripts/metadata_schema.py`; tests: `test_metadata_schema.py` (12 tests, including a 1.2 document validating under 1.3). The integration suite passes 93/93.
 - Not covered: scoped sub-folder copies of the file (for example the project 03 T22 fixtures) have a different shape, which the schema does not define; they are left outside the validator.

@@ -7,7 +7,7 @@
 |---|---|
 | Category | Functional |
 | Process step | [4. Draw the interaction flows](../process.md) |
-| Skill | screen-generateflow |
+| Skill | edps-screen-generateflow |
 | Status | Planned |
 | Origin | Written by PRJ-10 T06 |
 
@@ -18,4 +18,4 @@ A complete mockup.
 
 | # | Action | Expected result |
 |---|---|---|
-| 1 | Run `screen-generateflow` and follow each edge in the mockup. | `interaction-flows.md` has one edge for each observed navigation and dialog transition, and no edge the mockup lacks. |
+| 1 | Run `edps-screen-generateflow` and follow each edge in the mockup. | `interaction-flows.md` has one edge for each observed navigation and dialog transition, and no edge the mockup lacks. |

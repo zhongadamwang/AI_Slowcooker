@@ -16,7 +16,7 @@ Implements R-601 (Screen Inventory Generation, standalone artifact). This is the
 
 ## Objectives
 
-- Author `.github/skills/screen-generateinventory/SKILL.md` (confirm final skill name during authoring)
+- Author `.github/skills/edps-screen-generateinventory/SKILL.md` (confirm final skill name during authoring)
 - Generate `screen-inventory.md`/`.json` in `artifacts/UI Prototype/` from requirements + UI Model input
 
 ## Detailed Requirements
@@ -51,7 +51,7 @@ Implements R-601 (Screen Inventory Generation, standalone artifact). This is the
 
 ### Changes Made
 
-- **`.github/skills/screen-generateinventory/SKILL.md`** (new, v1.0.0, skill_id S33): authored following the standard EDPS skill template (Intent, Inputs, Outputs, Core Function, Usage, processing steps, Quality Checks, Integration, Example Prompt). Key design points:
+- **`.github/skills/edps-screen-generateinventory/SKILL.md`** (new, v1.0.0, skill_id S33): authored following the standard EDPS skill template (Intent, Inputs, Outputs, Core Function, Usage, processing steps, Quality Checks, Integration, Example Prompt). Key design points:
   - Explicit pre-condition: a UI Model must already exist before this skill can run (nothing to generate a screen inventory from otherwise)
   - `ui_model_ref` documented as singular (never an array) in both the JSON schema and prose, enforcing R-606/R-628's one-to-one Screen→UIModelEntry cardinality
   - `import_origin` field included now (value always `"generated"` in MVP) specifically so T04's schema doesn't need a breaking change when the Phase 2 import capability (R-615) adds `"imported"` as a second value
@@ -60,7 +60,7 @@ Implements R-601 (Screen Inventory Generation, standalone artifact). This is the
   - Explicitly scoped which of T02's hard-constraints checklist items apply to this skill (text-only output, no direct domain reference) vs. which don't (mockup portability, design-tool/framework constraints, changelog) — since this skill produces no HTML/CSS/JS and its own output is a derived index, not an authored document requiring its own changelog
   - Derived-model screen generation explicitly deferred to Phase 3; MVP operates against the base UI Model only
 
-- **`.github/skills/screen-generateinventory/gate.json`** (new, skill_id S33, confirmed unique against all 32 existing skill_ids): 5 checks — 3 hard (`screen_inventory_exists`, `screens_traced_to_ui_model`, `screens_traced_to_requirements`), 1 hard structural check (`standalone_artifact`, guarding against T08 ever inlining the inventory into the design document), 1 soft (`id_format_valid`)
+- **`.github/skills/edps-screen-generateinventory/gate.json`** (new, skill_id S33, confirmed unique against all 32 existing skill_ids): 5 checks — 3 hard (`screen_inventory_exists`, `screens_traced_to_ui_model`, `screens_traced_to_requirements`), 1 hard structural check (`standalone_artifact`, guarding against T08 ever inlining the inventory into the design document), 1 soft (`id_format_valid`)
 
 - **`.github/skills/README.md`**: new **S11 — UI Prototyping** section added to the skills table (first entry in a new category, distinct from S1–S10)
 - **`.github/skills/INDEX.md`**: skill count bumped 32→33, version 2.1.0→2.2.0, new changelog entry announcing the skill

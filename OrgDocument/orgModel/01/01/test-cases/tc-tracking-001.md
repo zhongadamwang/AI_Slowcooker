@@ -7,7 +7,7 @@
 |---|---|
 | Category | Process |
 | Process step | [2. Write the plan and track the tasks](../process.md) |
-| Skill | project-planning-tracking |
+| Skill | edps-project-planning-tracking |
 | Status | Planned |
 | Origin | Written by PRJ-10 T04 |
 

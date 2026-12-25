@@ -44,7 +44,7 @@ Prerequisites: none. Blocks T02, T03, T04.
 
 Shared modeling contract reference under the responsible skill, schema/examples, applicability table, and compatibility notes. No new generic modeling repository or gate service.
 
-**Delivered** under `.github/skills/model-validatealignment/`:
+**Delivered** under `.github/skills/edps-model-validatealignment/`:
 
 - `references/cross-model-alignment-contract.md` — the shared contract itself: Scoped Entity Reference, System Boundary Reference, Actor Reference (Section 1); boundary typing with explicit-never-inferred declaration and the UI applicability gate (Section 2); use-case model/script schema (Section 3); the modeling-round contract with PASS/NEEDS_CLARIFICATION/INVALID_INPUT semantics and non-bypassable completion (Section 4); additive file/folder layout (Section 5); compatibility notes for `ui-generatemodel` (Section 6) and the six existing `screen-*` skills (Section 7); the Skill ID Ledger (S32/S39/S40, preserving S11 and S33-S38)
 - `fixtures/three-level-valid/` — non-software root → software child → software grandchild, with a deliberate `E-002` entity-ID collision between root and child resolved via `(scope, entity_id)` identity

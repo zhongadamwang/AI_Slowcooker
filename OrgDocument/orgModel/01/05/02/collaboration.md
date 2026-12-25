@@ -11,11 +11,11 @@
 ## Participants
 
 - **Developer** (actor): Runs the iteration project and asks for this work through Use-Case and UI Models.
-- **Use-Case and UI Models** (actor): The parent skill group in [01/05](../collaboration.md). It passes the Developer's requests to the AI Assistant and the results back (hierarchy-validation HV-2; PRJ-10 DD-008).
+- **Use-Case and UI Models** (actor): The parent skill group in [01/05](../collaboration.md). It passes the Developer's requests to the AI Assistant and the results back (edps-hierarchy-validation HV-2; PRJ-10 DD-008).
 - **AI Assistant** (boundary): The role that runs the skills for the Developer (DD-003).
-- **Use-Case Modeling** (control): `usecase-generatemodel`: writes a boundary's use-case model and scripts.
-- **UI Modeling** (control): `ui-generatemodel`: writes a software boundary's UI model.
-- **Alignment Validation** (control): `model-validatealignment`: checks that the boundary's models agree.
+- **Use-Case Modeling** (control): `edps-usecase-generatemodel`: writes a boundary's use-case model and scripts.
+- **UI Modeling** (control): `edps-ui-generatemodel`: writes a software boundary's UI model.
+- **Alignment Validation** (control): `edps-model-validatealignment`: checks that the boundary's models agree.
 - **Model Folder** (entity): The boundary's folder, with its main.md, domain model and diagrams.
 - **Requirements Set** (entity): The project's requirements.
 - **Use-Case Model** (entity): `use-case-model.md/.json`.
@@ -28,15 +28,17 @@
 ```mermaid
 sequenceDiagram
     %% Stereotypes: Developer=actor, UseCaseUIModeling=actor | AIAssistant=boundary | UseCaseModeling=control, UIModeling=control, AlignmentValidation=control | ModelFolder=entity, RequirementsSet=entity, UseCaseModel=entity, UseCaseScript=entity, UIModel=entity, AlignmentReport=entity
-    %% Not decomposed: UseCaseModeling, UIModeling, AlignmentValidation (each is one skill; PRJ-10 DD-005)
     participant Developer@{ "type": "actor", "label": "Developer" }
     participant UseCaseUIModeling@{ "type": "actor", "label": "Use-Case and UI Models" }
 
     box Use-Case and UI Modeling
         participant AIAssistant@{ "type": "boundary", "label": "AI Assistant" }
         participant UseCaseModeling@{ "type": "control", "label": "Use-Case Modeling" }
+        %% Disposition: UseCaseModeling → leaf-by-decision — one skill; not decomposed further (PRJ-10 DD-005)
         participant UIModeling@{ "type": "control", "label": "UI Modeling" }
+        %% Disposition: UIModeling → leaf-by-decision — one skill; not decomposed further (PRJ-10 DD-005)
         participant AlignmentValidation@{ "type": "control", "label": "Alignment Validation" }
+        %% Disposition: AlignmentValidation → leaf-by-decision — one skill; not decomposed further (PRJ-10 DD-005)
         participant ModelFolder@{ "type": "entity", "label": "Model Folder" }
         participant RequirementsSet@{ "type": "entity", "label": "Requirements Set" }
         participant UseCaseModel@{ "type": "entity", "label": "Use-Case Model" }

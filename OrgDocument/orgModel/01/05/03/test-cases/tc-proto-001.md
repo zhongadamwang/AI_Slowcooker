@@ -7,7 +7,7 @@
 |---|---|
 | Category | Functional |
 | Process step | [1. Generate the screen inventory](../process.md) |
-| Skill | screen-generateinventory |
+| Skill | edps-screen-generateinventory |
 | Status | Planned |
 | Origin | Written by PRJ-10 T06 |
 
@@ -18,4 +18,4 @@ A software boundary with a UI model and requirements.
 
 | # | Action | Expected result |
 |---|---|---|
-| 1 | Run `screen-generateinventory`. | `screen-inventory.md/.json` in `artifacts/UI Prototype/`; every screen cites one UI model entry and its requirements, never a domain entity directly. |
+| 1 | Run `edps-screen-generateinventory`. | `screen-inventory.md/.json` in `artifacts/UI Prototype/`; every screen cites one UI model entry and its requirements, never a domain entity directly. |

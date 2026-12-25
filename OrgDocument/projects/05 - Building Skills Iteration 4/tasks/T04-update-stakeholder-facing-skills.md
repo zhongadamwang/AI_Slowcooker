@@ -55,18 +55,18 @@ Several skills assume a live stakeholder interview or sign-off loop baked into t
 
 ### Changes Made
 
-- **`.github/skills/process-w5h/SKILL.md`**:
+- **`.github/skills/edps-process-w5h/SKILL.md`**:
   - "Dependencies and Constraints" — "Must complete stakeholder interviews before assessment" rewritten as mode-conditional: traditional keeps the interview requirement; solo has the developer role-play each stakeholder perspective and document the role lens used per assumption inline
   - "Quality Assurance" — "Regular checkpoint reviews with stakeholders" made mode-conditional, cross-referencing the `stakeholder_confirmation` gate check from T03
   - New **Mode-Conditional Stakeholder Engagement** section (after the WHO Analysis Prompt): clarifies stakeholders are always identified by role in both modes (unchanged), and describes the solo-mode role-play + inline assumption documentation pattern, with a worked example
   - New **When to Break Out of Solo Mode** subsection: three concrete triggers (genuine ambiguity, real external authority, high-stakes/irreversible decisions) plus how to document an escalation when it happens
 
-- **`.github/skills/requirements-sanitize/SKILL.md`**:
+- **`.github/skills/edps-requirements-sanitize/SKILL.md`**:
   - Step 5 (sanitization report) — "Recommended follow-up actions" example made mode-conditional: solo mode has the developer self-validate directly and log it as a self-attestation; only genuinely uncertain items still get recommended for real-stakeholder follow-up
   - Quality Checks Definition-of-Done — the "validated by a business stakeholder" item and the `FLAG` resolution item both made mode-conditional (FR-04.2)
   - New **When to Break Out of Solo Mode** subsection: three triggers specific to this skill's context (genuinely ambiguous `FLAG` items, statements with real financial/legal/compliance consequences, and sanitization-report follow-ups that already call for stakeholder validation)
 
-- **`.github/skills/requirements-ingest/SKILL.md`**:
+- **`.github/skills/edps-requirements-ingest/SKILL.md`**:
   - Reviewed per FR-04.3/DoD item 3 — **no changes made**. Grepped for stakeholder/interview/approval/confirm language; none found. This skill's inputs/outputs are purely about document normalization and traceability, with no stakeholder-confirmation assumption baked into its instructions. Noted here rather than silently skipped so the "reviewed and updated if needed" criterion is traceable.
 
 ### Key Decisions

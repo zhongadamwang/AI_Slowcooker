@@ -1170,10 +1170,10 @@ From the repository root:
 
 ```bash
 # the suite only
-python3 .github/skills/integration-testing/scripts/run_suite.py
+python3 .github/skills/edps-integration-testing/scripts/run_suite.py
 
 # the suite, plus every gate of an archetype against a project, with a written report
-python3 .github/skills/integration-testing/scripts/run_suite.py \
+python3 .github/skills/edps-integration-testing/scripts/run_suite.py \
     --project "OrgDocument/projects/[NN] - [Project Name]" --archetype standard \
     --report-dir "OrgDocument/projects/[NN] - [Project Name]/artifacts/Testing"
 ```
@@ -2376,13 +2376,13 @@ git --no-pager diff --check; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; gi
 ```text
  .../skills/diagram-generatecollaboration/SKILL.md  | 26 ++++++++---------
  .../references/output-format.md                    | 34 +++++++++++-----------
- .github/skills/documentation-automation/SKILL.md   |  9 ++++--
- .github/skills/hierarchy-management/SKILL.md       |  1 +
+ .github/skills/edps-documentation-automation/SKILL.md   |  9 ++++--
+ .github/skills/edps-hierarchy-management/SKILL.md       |  1 +
  .../hierarchy-management/references/navigation.md  |  2 ++
- .github/skills/migration-tools/SKILL.md            | 14 ++++-----
- .github/skills/orgmodel-update/SKILL.md            | 10 ++++---
- .github/skills/plan-buildschedule/SKILL.md         |  2 +-
- .github/skills/screen-generateflow/SKILL.md        |  2 +-
+ .github/skills/edps-migration-tools/SKILL.md            | 14 ++++-----
+ .github/skills/edps-orgmodel-update/SKILL.md            | 10 ++++---
+ .github/skills/edps-plan-buildschedule/SKILL.md         |  2 +-
+ .github/skills/edps-screen-generateflow/SKILL.md        |  2 +-
  9 files changed, 53 insertions(+), 47 deletions(-)
 <shellId: 7 completed with exit code 0>
 ```
@@ -2557,10 +2557,10 @@ Output too large to read at once (26.7 KB). Saved to: C:\Users\ADAM~1.WAN\AppDat
 Consider using tools like rg (for searching), head/tail (for viewing start/end), view with view_range (for specific sections), or jq (for JSON) to examine portions of the output.
 
 Preview (first 500 chars):
-diff --git a/.github/skills/diagram-generatecollaboration/SKILL.md b/.github/skills/diagram-generatecollaboration/SKILL.md
+diff --git a/.github/skills/edps-diagram-generatecollaboration/SKILL.md b/.github/skills/edps-diagram-generatecollaboration/SKILL.md
 index ef4dd01..98d40c1 100644
---- a/.github/skills/diagram-generatecollaboration/SKILL.md
-+++ b/.github/skills/diagram-generatecollaboration/SKILL.md
+--- a/.github/skills/edps-diagram-generatecollaboration/SKILL.md
++++ b/.github/skills/edps-diagram-generatecollaboration/SKILL.md
 @@ -79,14 +79,19 @@ The complete templates are in [references/output-format.md](references/output-fo
  
  ### 3. Mermaid Generation Rules
@@ -2600,17 +2600,17 @@ _**Agent (gpt-6.2-sol 2026-12-09 19:31:32Z)**_
 [grep content: 45 matches across 1 file(s) under C:/Users/ADAM~1.WAN/AppData/Local/Temp; delimited groups]
 
 1796844676135-copilot-tool-output-40932-699f3505-a886-490e-a477-f8ba501186e5.txt (45 match(es)):
-  1: diff --git a/.github/skills/diagram-generatecollaboration/SKILL.md b/.github/skills/diagram-generatecollaboration/SKILL.md
-  63: diff --git a/.github/skills/diagram-generatecollaboration/references/output-format.md b/.github/skills/diagram-generatecollaboration/references/output-format.md
-  121: diff --git a/.github/skills/documentation-automation/SKILL.md b/.github/skills/documentation-automation/SKILL.md
-  154: diff --git a/.github/skills/hierarchy-management/SKILL.md b/.github/skills/hierarchy-management/SKILL.md
+  1: diff --git a/.github/skills/edps-diagram-generatecollaboration/SKILL.md b/.github/skills/edps-diagram-generatecollaboration/SKILL.md
+  63: diff --git a/.github/skills/edps-diagram-generatecollaboration/references/output-format.md b/.github/skills/edps-diagram-generatecollaboration/references/output-format.md
+  121: diff --git a/.github/skills/edps-documentation-automation/SKILL.md b/.github/skills/edps-documentation-automation/SKILL.md
+  154: diff --git a/.github/skills/edps-hierarchy-management/SKILL.md b/.github/skills/edps-hierarchy-management/SKILL.md
   162: +   - Escape literal semicolons in enhanced Mermaid text as `#59;` per the shared [Mermaid generation rules](../diagram-generatecollaboration/SKILL.md#3-mermaid-generation-rules); preserve message content and order.
-  166: diff --git a/.github/skills/hierarchy-management/references/navigation.md b/.github/skills/hierarchy-management/references/navigation.md
+  166: diff --git a/.github/skills/edps-hierarchy-management/references/navigation.md b/.github/skills/edps-hierarchy-management/references/navigation.md
   174: +For both the hierarchy index and tree visualization, escape semicolons in Mermaid node labels as `#59;` per the shared [Mermaid generation rules](../../diagram-generatecollaboration/SKILL.md#3-mermaid-generation-rules). Leave link targets unchanged.
-  179: diff --git a/.github/skills/migration-tools/SKILL.md b/.github/skills/migration-tools/SKILL.md
+  179: diff --git a/.github/skills/edps-migration-tools/SKILL.md b/.github/skills/edps-migration-tools/SKILL.md
   188: +For each source diagram, produce an enhanced `sequenceDiagram` block. Apply the shared [Mermaid generation rules](../diagram-generatecollaboration/SKILL.md#3-mermaid-generation-rules): escape literal semicolons in visible diagram text as `#59;` without changing the original files or the structured JSON message records.
   218: +3. No message lines are missing, reordered, or altered in content beyond escaping semicolons in enhanced Mermaid text.
-  222: diff --git a/.github/skills/model-validatealignment/fixtures/manifest-source-d
+  222: diff --git a/.github/skills/edps-model-validatealignment/fixtures/manifest-source-d
 … (output truncated)
 ```
 </details></tool-use>
@@ -2657,10 +2657,10 @@ view the file at C:\Users\ADAM~1.WAN\AppData\Local\Temp\1796844676135-copilot-to
 **Result:**
 
 ```
-diff --git a/.github/skills/model-validatealignment/fixtures/manifest-source-disagreement/generated-report.json b/.github/skills/model-validatealignment/fixtures/manifest-source-disagreement/generated-report.json
+diff --git a/.github/skills/edps-model-validatealignment/fixtures/manifest-source-disagreement/generated-report.json b/.github/skills/edps-model-validatealignment/fixtures/manifest-source-disagreement/generated-report.json
 index da86a86..1b4af50 100644
---- a/.github/skills/model-validatealignment/fixtures/manifest-source-disagreement/generated-report.json
-+++ b/.github/skills/model-validatealignment/fixtures/manifest-source-disagreement/generated-report.json
+--- a/.github/skills/edps-model-validatealignment/fixtures/manifest-source-disagreement/generated-report.json
++++ b/.github/skills/edps-model-validatealignment/fixtures/manifest-source-disagreement/generated-report.json
 @@ -12,10 +12,10 @@
    ],
    "source_model_versions": {
@@ -2675,10 +2675,10 @@ index da86a86..1b4af50 100644
        "ui_model": null
      }
    },
-diff --git a/.github/skills/model-validatealignment/fixtures/manifest-source-disagreement/generated-report.md b/.github/skills/model-validatealignment/fixtures/manifest-source-disagreement/generated-report.md
+diff --git a/.github/skills/edps-model-validatealignment/fixtures/manifest-source-disagreement/generated-report.md b/.github/skills/edps-model-validatealignment/fixtures/manifest-source-disagreement/generated-report.md
 index 32d4477..a60c175 100644
---- a/.github/skills/model-validatealignment/fixtures/manifest-source-disagreement/generated-report.md
-+++ b/.github/skills/model-validatealignment/fixtures/manifest-source-disagreement/generated-report.md
+--- a/.github/skills/edps-model-validatealignment/fixtures/manifest-source-disagreement/generated-report.md
++++ b/.github/skills/edps-model-validatealignment/fixtures/manifest-source-disagreement/generated-report.md
 @@ -9,7 +9,7 @@
  
  ## Source Model Versions
@@ -2688,9 +2688,9 @@ index 32d4477..a60c175 100644
  
  ## Findings
  
-diff --git a/.github/skills/model-validatealignment/fixtures/missing-applicable-model/generated-report.json b/.github/skills/model-validatealignment/fixtures/missing-applicable-model/generated-report.json
+diff --git a/.github/skills/edps-model-validatealignment/fixtures/missing-applicable-model/generated-report.json b/.github/skills/edps-model-validatealignment/fixtures/missing-applicable-model/generated-report.json
 index a408e0d..4315963 100644
---- a/.github/skills/model-validatealignment/fixtures/missing-applicable-model/generated-report.json
+--- a/.github/skills/edps-model-validatealignment/fixtures/missing-applicable-model/generated-report.json
 +++ b/
 … (output truncated)
 ```
@@ -2869,24 +2869,24 @@ git --no-pager diff --check; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; gi
 **Result:**
 
 ```text
-.github/skills/diagram-generatecollaboration/SKILL.md
-.github/skills/diagram-generatecollaboration/references/output-format.md
-.github/skills/documentation-automation/SKILL.md
-.github/skills/hierarchy-management/SKILL.md
-.github/skills/hierarchy-management/references/navigation.md
-.github/skills/migration-tools/SKILL.md
-.github/skills/orgmodel-update/SKILL.md
-.github/skills/plan-buildschedule/SKILL.md
-.github/skills/screen-generateflow/SKILL.md
- M .github/skills/diagram-generatecollaboration/SKILL.md
- M .github/skills/diagram-generatecollaboration/references/output-format.md
- M .github/skills/documentation-automation/SKILL.md
- M .github/skills/hierarchy-management/SKILL.md
- M .github/skills/hierarchy-management/references/navigation.md
- M .github/skills/migration-tools/SKILL.md
- M .github/skills/orgmodel-update/SKILL.md
- M .github/skills/plan-buildschedule/SKILL.md
- M .github/skills/screen-generateflow/SKILL.md
+.github/skills/edps-diagram-generatecollaboration/SKILL.md
+.github/skills/edps-diagram-generatecollaboration/references/output-format.md
+.github/skills/edps-documentation-automation/SKILL.md
+.github/skills/edps-hierarchy-management/SKILL.md
+.github/skills/edps-hierarchy-management/references/navigation.md
+.github/skills/edps-migration-tools/SKILL.md
+.github/skills/edps-orgmodel-update/SKILL.md
+.github/skills/edps-plan-buildschedule/SKILL.md
+.github/skills/edps-screen-generateflow/SKILL.md
+ M .github/skills/edps-diagram-generatecollaboration/SKILL.md
+ M .github/skills/edps-diagram-generatecollaboration/references/output-format.md
+ M .github/skills/edps-documentation-automation/SKILL.md
+ M .github/skills/edps-hierarchy-management/SKILL.md
+ M .github/skills/edps-hierarchy-management/references/navigation.md
+ M .github/skills/edps-migration-tools/SKILL.md
+ M .github/skills/edps-orgmodel-update/SKILL.md
+ M .github/skills/edps-plan-buildschedule/SKILL.md
+ M .github/skills/edps-screen-generateflow/SKILL.md
 <shellId: 12 completed with exit code 0>
 ```
 </details></tool-use>
@@ -2913,7 +2913,7 @@ Memory stored successfully.
 
 _**Agent (gpt-6.2-sol 2026-12-09 19:32:26Z)**_
 
-Updated the [shared Mermaid rules](E:/GitHub_zhongadamwang/AI_Slowcooker/.github/skills/diagram-generatecollaboration/SKILL.md:80), dependent skills, and examples:
+Updated the [shared Mermaid rules](E:/GitHub_zhongadamwang/AI_Slowcooker/.github/skills/edps-diagram-generatecollaboration/SKILL.md:80), dependent skills, and examples:
 
 - Escape semicolons in visible diagram text as `#59;` so they render as `;`.
 - Use PascalCase for class names, properties, and methods: `UserProfile`, `UserId`, `UpdateProfile()`.
@@ -2952,15 +2952,15 @@ git --no-pager status --short; git --no-pager diff --check; git --no-pager diff 
 **Result:**
 
 ```text
-M  .github/skills/diagram-generatecollaboration/SKILL.md
-M  .github/skills/diagram-generatecollaboration/references/output-format.md
-M  .github/skills/documentation-automation/SKILL.md
-M  .github/skills/hierarchy-management/SKILL.md
-M  .github/skills/hierarchy-management/references/navigation.md
-M  .github/skills/migration-tools/SKILL.md
-M  .github/skills/orgmodel-update/SKILL.md
-M  .github/skills/plan-buildschedule/SKILL.md
-M  .github/skills/screen-generateflow/SKILL.md
+M  .github/skills/edps-diagram-generatecollaboration/SKILL.md
+M  .github/skills/edps-diagram-generatecollaboration/references/output-format.md
+M  .github/skills/edps-documentation-automation/SKILL.md
+M  .github/skills/edps-hierarchy-management/SKILL.md
+M  .github/skills/edps-hierarchy-management/references/navigation.md
+M  .github/skills/edps-migration-tools/SKILL.md
+M  .github/skills/edps-orgmodel-update/SKILL.md
+M  .github/skills/edps-plan-buildschedule/SKILL.md
+M  .github/skills/edps-screen-generateflow/SKILL.md
 A  .specstory/history/2026-11-01_18-08-07Z-install-ui-ux-pro.md
 A  .specstory/history/2026-11-01_18-10-52Z-the-generated-ui-prototype.md
 A  .specstory/history/2026-11-01_19-00-10Z-review-and-improve-ui.md
@@ -2999,28 +2999,28 @@ git --no-pager diff --cached --stat; git --no-pager diff --cached --name-only; g
 ```text
  .../skills/diagram-generatecollaboration/SKILL.md  |   26 +-
  .../references/output-format.md                    |   34 +-
- .github/skills/documentation-automation/SKILL.md   |    9 +-
- .github/skills/hierarchy-management/SKILL.md       |    1 +
+ .github/skills/edps-documentation-automation/SKILL.md   |    9 +-
+ .github/skills/edps-hierarchy-management/SKILL.md       |    1 +
  .../hierarchy-management/references/navigation.md  |    2 +
- .github/skills/migration-tools/SKILL.md            |   14 +-
- .github/skills/orgmodel-update/SKILL.md            |   10 +-
- .github/skills/plan-buildschedule/SKILL.md         |    2 +-
- .github/skills/screen-generateflow/SKILL.md        |    2 +-
+ .github/skills/edps-migration-tools/SKILL.md            |   14 +-
+ .github/skills/edps-orgmodel-update/SKILL.md            |   10 +-
+ .github/skills/edps-plan-buildschedule/SKILL.md         |    2 +-
+ .github/skills/edps-screen-generateflow/SKILL.md        |    2 +-
  .../2026-11-01_18-08-07Z-install-ui-ux-pro.md      |   81 +
  ...6-11-01_18-10-52Z-the-generated-ui-prototype.md | 6047 ++++++++++++++
  .../2026-11-01_19-00-10Z-review-and-improve-ui.md  | 1125 +++
  .../2026-11-01_19-35-14Z-run-the-test-again.md     | 8230 ++++++++++++++++++++
  .../2026-12-09_19-23-32Z-fix-two-things-in.md      | 2921 +++++++
  14 files changed, 18457 insertions(+), 47 deletions(-)
-.github/skills/diagram-generatecollaboration/SKILL.md
-.github/skills/diagram-generatecollaboration/references/output-format.md
-.github/skills/documentation-automation/SKILL.md
-.github/skills/hierarchy-management/SKILL.md
-.github/skills/hierarchy-management/references/navigation.md
-.github/skills/migration-tools/SKILL.md
-.github/skills/orgmodel-update/SKILL.md
-.github/skills/plan-buildschedule/SKILL.md
-.github/skills/screen-generateflow/SKILL.md
+.github/skills/edps-diagram-generatecollaboration/SKILL.md
+.github/skills/edps-diagram-generatecollaboration/references/output-format.md
+.github/skills/edps-documentation-automation/SKILL.md
+.github/skills/edps-hierarchy-management/SKILL.md
+.github/skills/edps-hierarchy-management/references/navigation.md
+.github/skills/edps-migration-tools/SKILL.md
+.github/skills/edps-orgmodel-update/SKILL.md
+.github/skills/edps-plan-buildschedule/SKILL.md
+.github/skills/edps-screen-generateflow/SKILL.md
 .specstory/history/2026-11-01_18-08-07Z-install-ui-ux-pro.md
 .specstory/history/2026-11-01_18-10-52Z-the-generated-ui-prototype.md
 .specstory/history/2026-11-01_19-00-10Z-review-and-improve-ui.md
@@ -3040,7 +3040,7 @@ _**Agent (gpt-6-luna 2026-12-09 19:35:21Z)**_
 Commit only the Mermaid skill changes
 
 ```powershell
-git -c core.editor=true commit --only -m "fix: update Mermaid diagram conventions" -m "Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>" -- .github/skills/diagram-generatecollaboration/SKILL.md .github/skills/diagram-generatecollaboration/references/output-format.md .github/skills/documentation-automation/SKILL.md .github/skills/hierarchy-management/SKILL.md .github/skills/hierarchy-management/references/navigation.md .github/skills/migration-tools/SKILL.md .github/skills/orgmodel-update/SKILL.md .github/skills/plan-buildschedule/SKILL.md .github/skills/screen-generateflow/SKILL.md; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; git --no-pager log -1 --format="%h %s%n%b"; git --no-pager status --short
+git -c core.editor=true commit --only -m "fix: update Mermaid diagram conventions" -m "Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>" -- .github/skills/edps-diagram-generatecollaboration/SKILL.md .github/skills/edps-diagram-generatecollaboration/references/output-format.md .github/skills/edps-documentation-automation/SKILL.md .github/skills/edps-hierarchy-management/SKILL.md .github/skills/edps-hierarchy-management/references/navigation.md .github/skills/edps-migration-tools/SKILL.md .github/skills/edps-orgmodel-update/SKILL.md .github/skills/edps-plan-buildschedule/SKILL.md .github/skills/edps-screen-generateflow/SKILL.md; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; git --no-pager log -1 --format="%h %s%n%b"; git --no-pager status --short
 ```
 
 **Result:**

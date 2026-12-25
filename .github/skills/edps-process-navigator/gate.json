@@ -1,0 +1,72 @@
+{
+  "$schema": "https://edps.dev/schemas/gate/v1.0.0",
+  "skill_id": "S43",
+  "skill_name": "edps-process-navigator",
+  "version": "1.0.0",
+  "gate_type": "completion",
+  "severity": "soft",
+  "description": "Validates that the Process Navigator's scene data and page were built for the project from the orgModel",
+  "checks": [
+    {
+      "id": "hierarchy_index_exists",
+      "type": "artifact_existence",
+      "severity": "hard",
+      "description": "The orgModel index the navigator reads must exist",
+      "artifacts": ["{repo}/OrgDocument/orgModel/hierarchy-index.json"],
+      "remediation": "Run edps-hierarchy-management: build_metadata.py --index OrgDocument/orgModel"
+    },
+    {
+      "id": "scene_data_exists",
+      "type": "artifact_existence",
+      "severity": "hard",
+      "description": "A scene data file must have been written into the project's artifacts",
+      "artifacts": ["{project}/artifacts/**/scene-data.json"],
+      "remediation": "Run build_scene_data.py --out \"<project>/artifacts/<folder>/scene-data.json\""
+    },
+    {
+      "id": "scene_data_format",
+      "type": "json_query",
+      "severity": "hard",
+      "description": "The scene data must declare format 1.3",
+      "file": "{project}/artifacts/**/scene-data.json",
+      "json_path": "$.format_version",
+      "expected_value": "1.3",
+      "remediation": "Rebuild with the current build_scene_data.py; check it with scene_format.py"
+    },
+    {
+      "id": "scene_data_top_level",
+      "type": "json_schema",
+      "severity": "hard",
+      "description": "The scene data must carry every top-level section (see references/scene-data-format.md)",
+      "file": "{project}/artifacts/**/scene-data.json",
+      "required_fields": ["format", "generated_at", "sources", "processes", "scenes", "organization", "verbs", "warnings"],
+      "non_empty_fields": ["processes", "scenes", "sources"],
+      "remediation": "Rebuild with build_scene_data.py; empty processes mean the index lists none"
+    },
+    {
+      "id": "navigator_page_exists",
+      "type": "artifact_existence",
+      "severity": "hard",
+      "description": "A navigator page must have been written into the project's artifacts",
+      "artifacts": ["{project}/artifacts/**/process-navigator.html"],
+      "remediation": "Run build_navigator_page.py --out \"<project>/artifacts/<folder>/process-navigator.html\""
+    },
+    {
+      "id": "navigator_page_self_contained",
+      "type": "content_pattern",
+      "severity": "hard",
+      "description": "The page must embed its scene data, figure set and scripts, and load nothing from elsewhere",
+      "file": "{project}/artifacts/**/process-navigator.html",
+      "must_contain": ["id=\"navigator-scene-data\"", "NavigatorFigureSet", "NavigatorPage.start"],
+      "must_not_contain_pattern": "<script[^>]+\\bsrc=|<link\\b",
+      "remediation": "Rebuild with build_navigator_page.py; do not edit the page by hand"
+    }
+  ],
+  "quality_score_weight": 0.1,
+  "bypass_allowed": true,
+  "workflow_archetypes": {
+    "standard": "soft",
+    "rapid": "soft",
+    "compliance": "soft"
+  }
+}

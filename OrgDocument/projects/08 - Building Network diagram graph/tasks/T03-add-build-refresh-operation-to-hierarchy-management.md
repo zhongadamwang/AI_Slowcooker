@@ -45,7 +45,7 @@ Add an operation to hierarchy-management that builds hierarchy-metadata.json for
 
 ## Outcome
 
-- Operation: `--op refresh` in [hierarchy-management SKILL.md](../../../../.github/skills/hierarchy-management/SKILL.md). Rules are in [build-refresh.md](../../../../.github/skills/hierarchy-management/references/build-refresh.md); the script is `.github/skills/hierarchy-management/scripts/build_metadata.py`.
+- Operation: `--op refresh` in [hierarchy-management SKILL.md](../../../../.github/skills/edps-hierarchy-management/SKILL.md). Rules are in [build-refresh.md](../../../../.github/skills/edps-hierarchy-management/references/build-refresh.md); the script is `.github/skills/edps-hierarchy-management/scripts/build_metadata.py`.
 - Tests: `test_build_metadata.py`, 10 tests. They cover an undecomposed process, a three-level fixture with folders linked by a `%% Decomposition:` comment and by folder name, byte-identical reruns, an added entity appearing with the right box, manual fields kept, statistics, an unmatched folder reported, and a valid in-memory build for every real orgModel process. The integration suite passes 94/94.
 - Gate: the hierarchy-management gate PASSED on a decomposed fixture built by the script. No real orgModel process is decomposed yet, so the gate's boundary-folder checks cannot pass on real data.
 - Dry run on the real orgModel, writing nothing yet (that is T05):

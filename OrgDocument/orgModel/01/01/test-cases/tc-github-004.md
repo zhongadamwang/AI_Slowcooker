@@ -7,7 +7,7 @@
 |---|---|
 | Category | Data |
 | Process step | [4. Sync status from GitHub](../process.md) |
-| Skill | github-issue-sync-status |
+| Skill | edps-github-issue-sync-status |
 | Status | Planned |
 | Origin | Carried from model 01's test case list (before PRJ-10); status as recorded there |
 
@@ -18,4 +18,4 @@ A project with task files and a GitHub repository configured in `github-config.j
 
 | # | Action | Expected result |
 |---|---|---|
-| 1 | Run `github-issue-sync-status` on a case where: preserve local task frontmatter format during sync. | Preserve local task frontmatter format during sync. |
+| 1 | Run `edps-github-issue-sync-status` on a case where: preserve local task frontmatter format during sync. | Preserve local task frontmatter format during sync. |

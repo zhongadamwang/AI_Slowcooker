@@ -68,7 +68,8 @@ def package_skill(skill_path, output_dir=None):
         with zipfile.ZipFile(skill_filename, 'w', zipfile.ZIP_DEFLATED) as zipf:
             # Walk through the skill directory
             for file_path in skill_path.rglob('*'):
-                if file_path.is_file():
+                # compiled Python is a local build product, not part of the skill
+                if file_path.is_file() and '__pycache__' not in file_path.parts and file_path.suffix != '.pyc':
                     # Calculate the relative path within the zip
                     arcname = file_path.relative_to(skill_path.parent)
                     zipf.write(file_path, arcname)

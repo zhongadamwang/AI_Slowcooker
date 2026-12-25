@@ -115,7 +115,7 @@ No new terms are introduced in this document beyond what `vocabulary.md` already
 ## 6. Professional Interactive Prototypes (2026-11-01)
 
 The six screen skills now use the shared
-[Prototype Quality Contract](../../../../../.github/skills/screen-generatelayout/references/prototype-quality.md).
+[Prototype Quality Contract](../../../../../.github/skills/edps-screen-generatelayout/references/prototype-quality.md).
 Treat professional, responsive visual design and complete control behavior as
 required UI-design foundations, not deferred polish. Keep original ID,
 traceability, file-layout, framework-free, and text-only conventions.
@@ -130,7 +130,7 @@ traceability, file-layout, framework-free, and text-only conventions.
 - Browser checks require observed behavior. Launching a browser, source
   inspection, or self-attestation alone does not establish portability or
   interaction success. Missing browser access leaves checks Not run / blocked.
-- The [two-page starter](../../../../../.github/skills/screen-generatemockup/assets/professional-starter/SCR-001/mockup.html)
+- The [two-page starter](../../../../../.github/skills/edps-screen-generatemockup/assets/professional-starter/SCR-001/mockup.html)
   demonstrates the new standard; the toy-order-domain MVP artifacts and their
   2026-10-27 report remain historical evidence, not certification of this revision.
 

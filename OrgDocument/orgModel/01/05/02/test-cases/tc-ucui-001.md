@@ -7,7 +7,7 @@
 |---|---|
 | Category | Functional |
 | Process step | [1. Check the boundary type](../process.md) |
-| Skill | usecase-generatemodel |
+| Skill | edps-usecase-generatemodel |
 | Status | Planned |
 | Origin | Written by PRJ-10 T06 |
 

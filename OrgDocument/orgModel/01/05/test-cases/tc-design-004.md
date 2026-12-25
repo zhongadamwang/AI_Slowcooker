@@ -7,7 +7,7 @@
 |---|---|
 | Category | Process |
 | Process step | [4. Build the org model map](../process.md) |
-| Skill | org-model-map |
+| Skill | edps-org-model-map |
 | Status | Planned |
 | Origin | Written by PRJ-10 T06 |
 

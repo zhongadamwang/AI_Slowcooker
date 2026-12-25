@@ -38,6 +38,6 @@ Implement the Requirements.Merge skill that combines multiple requirement source
 **February 18, 2026 - Task Clarification:**
 This task was completed as Requirements.Merge skill (requirements document processing). The user expectation of "merge identified minimum process overlap from new requirements and existing model" requires a different skill - see T10-NEW-process-merge-skill.md for true process model integration requirements.
 
-**Skill Location:** `.github/skills/requirements-merge/SKILL.md`
+**Skill Location:** `.github/skills/edps-requirements-merge/SKILL.md`
 
 <!-- Team feedback and discussion will appear here when exported from GitHub -->

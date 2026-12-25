@@ -65,4 +65,4 @@ Updated skill instructions/gates, source-reference handoffs, initialization/inde
 ## References
 
 - [Impact surfaces](../artifacts/Analysis/implementation-analysis.md)
-- [Existing prototype tests](../../../../.github/skills/screen-generatemockup/scripts/test_prototype_contract.py)
+- [Existing prototype tests](../../../../.github/skills/edps-screen-generatemockup/scripts/test_prototype_contract.py)

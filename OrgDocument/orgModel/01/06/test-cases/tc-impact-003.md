@@ -7,7 +7,7 @@
 |---|---|
 | Category | Functional |
 | Process step | [2. Analyse the impact](../process.md) |
-| Skill | change-impact-analysis |
+| Skill | edps-change-impact-analysis |
 | Status | Planned |
 | Origin | Carried from model 01's test case list (before PRJ-10); status as recorded there |
 
@@ -18,4 +18,4 @@ A model tree with a proposed change at one level.
 
 | # | Action | Expected result |
 |---|---|---|
-| 1 | Run `change-impact-analysis` on a case where: apply mode auto-repairs broken navigational link identified in CI-group analysis. | Apply mode auto-repairs broken navigational link identified in CI-group analysis. |
+| 1 | Run `edps-change-impact-analysis` on a case where: apply mode auto-repairs broken navigational link identified in CI-group analysis. | Apply mode auto-repairs broken navigational link identified in CI-group analysis. |

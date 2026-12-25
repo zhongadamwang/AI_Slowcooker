@@ -167,10 +167,10 @@ The following SKILL.md files open with a 4-backtick code fence (`````skill`) ins
 
 | Skill | File |
 |-------|------|
-| hierarchy-management | `.github/skills/hierarchy-management/SKILL.md` |
-| hierarchy-validation | `.github/skills/hierarchy-validation/SKILL.md` |
-| documentation-automation | `.github/skills/documentation-automation/SKILL.md` |
-| change-impact-analysis | `.github/skills/change-impact-analysis/SKILL.md` |
+| hierarchy-management | `.github/skills/edps-hierarchy-management/SKILL.md` |
+| hierarchy-validation | `.github/skills/edps-hierarchy-validation/SKILL.md` |
+| documentation-automation | `.github/skills/edps-documentation-automation/SKILL.md` |
+| change-impact-analysis | `.github/skills/edps-change-impact-analysis/SKILL.md` |
 
 **Fix**: Change line 1 from `````skill → ` ```skill` and update the matching closing fence.
 

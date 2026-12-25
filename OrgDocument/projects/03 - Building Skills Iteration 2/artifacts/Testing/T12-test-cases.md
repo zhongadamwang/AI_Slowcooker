@@ -2,7 +2,7 @@
 
 **Task ID**: T12  
 **Created**: March 14, 2026  
-**Skill Under Test**: `.github/skills/documentation-automation/SKILL.md`  
+**Skill Under Test**: `.github/skills/edps-documentation-automation/SKILL.md`  
 **Status**: All 32 test cases executed and passed (March 14, 2026)
 
 ---

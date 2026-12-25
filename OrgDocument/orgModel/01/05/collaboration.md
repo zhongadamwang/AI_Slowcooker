@@ -11,7 +11,7 @@
 ## Participants
 
 - **Developer** (actor): Runs the iteration project and asks for this work through Design and Visualization.
-- **Design and Visualization** (actor): The parent skill group in [01](../collaboration.md). It passes the Developer's requests to the AI Assistant and the results back (hierarchy-validation HV-2; PRJ-10 DD-008).
+- **Design and Visualization** (actor): The parent skill group in [01](../collaboration.md). It passes the Developer's requests to the AI Assistant and the results back (edps-hierarchy-validation HV-2; PRJ-10 DD-008).
 - **Project Owner** (actor): Reviews the prototype through the Developer.
 - **AI Assistant** (boundary): The role that runs the skills for the Developer (DD-003).
 - **Process Modeling and Hierarchy** (control): Draws diagrams, decomposes and documents models, builds the map.
@@ -22,13 +22,12 @@
 - **Org Model** (entity): The organization's models, where the new folders are written.
 - **Model Folder** (entity): A numbered model folder, written in 05/01 and read in 05/02.
 - **UI Model** (entity): A software boundary's UI model, written in 05/02 and read in 05/03.
-- **UI Prototype** (entity): The project's `artifacts/UI Prototype/` folder.
 
 ## Interaction Diagram
 
 ```mermaid
 sequenceDiagram
-    %% Stereotypes: Developer=actor, ProjectOwner=actor, DesignVisualization=actor | AIAssistant=boundary | ProcessModeling=control, UseCaseUIModeling=control, UIPrototyping=control | RequirementsSet=entity, DomainConcepts=entity, OrgModel=entity, ModelFolder=entity, UIModel=entity, UIPrototype=entity
+    %% Stereotypes: Developer=actor, ProjectOwner=actor, DesignVisualization=actor | AIAssistant=boundary | ProcessModeling=control, UseCaseUIModeling=control, UIPrototyping=control | RequirementsSet=entity, DomainConcepts=entity, OrgModel=entity, ModelFolder=entity, UIModel=entity
     participant Developer@{ "type": "actor", "label": "Developer" }
     participant ProjectOwner@{ "type": "actor", "label": "Project Owner" }
     participant DesignVisualization@{ "type": "actor", "label": "Design and Visualization" }
@@ -46,7 +45,6 @@ sequenceDiagram
         participant OrgModel@{ "type": "entity", "label": "Org Model" }
         participant ModelFolder@{ "type": "entity", "label": "Model Folder" }
         participant UIModel@{ "type": "entity", "label": "UI Model" }
-        participant UIPrototype@{ "type": "entity", "label": "UI Prototype" }
     end
 
     Developer->>DesignVisualization: Design the work for this task
@@ -62,7 +60,6 @@ sequenceDiagram
     opt Software boundary with a UI model
         AIAssistant->>UIPrototyping: Build the prototype
         UIPrototyping->>UIModel: Read the UI model
-        UIPrototyping->>UIPrototype: Write screens, flows and design document
         AIAssistant-->>DesignVisualization: Prototype ready
         DesignVisualization-->>Developer: Prototype ready
         Developer->>ProjectOwner: Walk through the prototype

@@ -4,20 +4,14 @@
 
 **Hierarchy Level**: 1
 
-DomainConcepts and OrgModel are summaries of the classes in [model 01](../domain-model.md). ChangeRecord replaces model 01's ChangeManagementProcess and ImpactReport its ChangeImpactAnalyzer skill class (DD-002); RiskLevel is kept.
+DomainConcepts and OrgModel are organization master data, defined in [the organization's domain model](../../domain-model.md) and referenced here by name. ChangeRecord replaces model 01's ChangeManagementProcess and ImpactReport its ChangeImpactAnalyzer skill class (DD-002); RiskLevel is kept.
 
 ## Domain Class Diagram
 
 ```mermaid
 classDiagram
-    class DomainConcepts:::entity {
-        +entities: list
-        +alignment: path
-    }
-    class OrgModel:::entity {
-        +rootPath: path
-        +processes: list
-    }
+    class DomainConcepts:::entity
+    class OrgModel:::entity
     class ChangeRecord:::entity {
         +changeId: string
         +changeType: string
@@ -54,13 +48,13 @@ classDiagram
         HIGH
         CRITICAL
     }
-    ImpactReport --> ChangeRecord : assesses
-    ImpactReport --> RiskLevel : rated
     ImpactReport --> OrgModel : traces through
     ProcessMergePlan --> DomainConcepts : places
     IntegrationPlan --> DomainConcepts : integrates
     IntegrationPlan --> OrgModel : targets
     OrgModelUpdatePlan --> OrgModel : changes
+    ImpactReport --> ChangeRecord : assesses
+    ImpactReport --> RiskLevel : rated
 
     classDef actor fill:#e1f5fe
     classDef entity fill:#f3e5f5
@@ -70,27 +64,25 @@ classDiagram
 
 ## Entities
 
-| Class | What it is | Defined |
-|---|---|---|
-| DomainConcepts | Concepts, alignment and proposals (summary) | [model 01](../domain-model.md) |
-| OrgModel | The organization's models (summary) | [model 01](../domain-model.md) |
-| ChangeRecord | A recorded change | here |
-| ImpactReport | A change's traced impact | here |
-| ProcessMergePlan | Where new processes fit | here |
-| OrgModelUpdatePlan | Model changes for top requirements | here |
-| IntegrationPlan | Where concepts go in the models | here |
-| RiskLevel | Impact severity (kept from model 01) | here |
+| Class | What it is | Defined | Owner |
+|---|---|---|---|
+| ChangeRecord | A recorded change | here | ChangeRecording |
+| ImpactReport | A change's traced impact | here | ImpactAnalysis |
+| ProcessMergePlan | Where new processes fit | here | ProcessMergePlanning |
+| OrgModelUpdatePlan | Model changes for top requirements | here | TopRequirementsUpdate |
+| IntegrationPlan | Where concepts go in the models | here | IntegrationPlanning |
+| RiskLevel | Impact severity (kept from model 01) | here | ImpactReport |
 
 ## Relationships to Other Models
 
-- IntegrationPlan **integrates** DomainConcepts ([model 01](../domain-model.md)), which [03 Domain Analysis](../03/main.md) writes.
-- ImpactReport and IntegrationPlan **target** OrgModel ([model 01](../domain-model.md)).
+- IntegrationPlan **integrates** DomainConcepts ([the organization's domain model](../../domain-model.md)), which [03 Domain Analysis](../03/main.md) writes.
+- ImpactReport and IntegrationPlan **target** OrgModel ([the organization's domain model](../../domain-model.md)).
 - Feedback items from [05/03](../05/03/main.md) become ChangeRecords here.
 
 ## Business Rules
 
-1. Only `orgmodel-update` writes to `OrgDocument/orgModel`; the other skills plan.
+1. Only `edps-orgmodel-update` writes to `OrgDocument/orgModel`; the other skills plan.
 2. No change is applied before the Project Owner accepts it.
 3. Impact analysis runs in what-if mode before any repair.
-4. A CRITICAL risk sets the critical flag and is reported as HIGH for change-management.
+4. A CRITICAL risk sets the critical flag and is reported as HIGH for edps-change-management.
 5. Every change record keeps its id; a rejected change stays recorded.

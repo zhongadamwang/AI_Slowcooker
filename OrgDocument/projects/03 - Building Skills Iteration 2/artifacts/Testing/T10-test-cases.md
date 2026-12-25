@@ -4,7 +4,7 @@
 **Test Case Author**: GitHub Copilot  
 **Test Date**: March 14, 2026  
 **Status**: All 34 test cases executed and passed (March 14, 2026) — 1 defect found and fixed during execution  
-**References**: [T10 Task](../../tasks/T10-hierarchy-validation.md), [SKILL.md — hierarchy-validation](../../../../../.github/skills/hierarchy-validation/SKILL.md), [T10 Test Results](T10-test-results.md)
+**References**: [T10 Task](../../tasks/T10-hierarchy-validation.md), [SKILL.md — hierarchy-validation](../../../../../.github/skills/edps-hierarchy-validation/SKILL.md), [T10 Test Results](T10-test-results.md)
 
 ---
 

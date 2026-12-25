@@ -7,7 +7,7 @@
 |---|---|
 | Category | Functional |
 | Process step | [5. Analyse W5H](../process.md) |
-| Skill | process-w5h |
+| Skill | edps-process-w5h |
 | Status | Planned |
 | Origin | Written by PRJ-10 T04 |
 
@@ -18,4 +18,4 @@ A project with requirements and goals.
 
 | # | Action | Expected result |
 |---|---|---|
-| 1 | Run `process-w5h`. | `w5h-analysis.json/.md` cover Who, What, When, Where, Why and How, each traced to requirements, with gaps listed. |
+| 1 | Run `edps-process-w5h`. | `w5h-analysis.json/.md` cover Who, What, When, Where, Why and How, each traced to requirements, with gaps listed. |

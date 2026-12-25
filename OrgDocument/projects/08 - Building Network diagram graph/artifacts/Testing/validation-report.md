@@ -22,7 +22,7 @@ When the owner has run the update step and reviewed the guide, record both below
 
 | Evidence | What it covers | Result |
 |---|---|---|
-| **A** Automated tests, `org-model-map/scripts` (`python3 -m unittest discover -s .github/skills/org-model-map/scripts -p "test_*.py"`) | Data builder, format checker, page assembly, and the page's layout and card logic run under Node.js on four data sets: the real orgModel, the eService Express test models, the invented sample data and a test fixture | 35 tests pass, none skipped (Node.js 26.1.0) |
+| **A** Automated tests, `org-model-map/scripts` (`python3 -m unittest discover -s .github/skills/edps-org-model-map/scripts -p "test_*.py"`) | Data builder, format checker, page assembly, and the page's layout and card logic run under Node.js on four data sets: the real orgModel, the eService Express test models, the invented sample data and a test fixture | 35 tests pass, none skipped (Node.js 26.1.0) |
 | **B** Map data from the real orgModel | `build_map_data` on `OrgDocument/orgModel`, checked with `map_format.validate` | Valid. 4 models (Organisation and 3 processes), 2 levels, 8 boundaries, 12 entities, 9 relationships (1 joining two entities, crossing a boundary), 9 warnings |
 | **C** Map data from the eService Express test models | Same, on `artifacts/Sample Data/test-orgModel` | Valid. 8 models, 6 levels (0 to 5), 8 boundaries, 11 entities, 20 relationships, 0 warnings |
 | **D** Browser walkthrough of the built pages, 2026-12-13 | `artifacts/Testing/org-model-map.html` and `org-model-map-test.html`, opened from disk in a browser | See the checks below; no console errors |

@@ -4,7 +4,7 @@
 **Executed By**: GitHub Copilot  
 **Execution Date**: March 14, 2026 (Rerun: March 14, 2026)  
 **Execution Method**: Static analysis of `hierarchy-validation` SKILL.md against each test criterion  
-**References**: [T10-test-cases.md](T10-test-cases.md), [SKILL.md](../../../../../.github/skills/hierarchy-validation/SKILL.md)
+**References**: [T10-test-cases.md](T10-test-cases.md), [SKILL.md](../../../../../.github/skills/edps-hierarchy-validation/SKILL.md)
 
 ---
 

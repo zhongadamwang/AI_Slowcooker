@@ -7,7 +7,7 @@
 |---|---|
 | Category | Functional |
 | Process step | [3. Build each screen's mockup](../process.md) |
-| Skill | screen-generatemockup |
+| Skill | edps-screen-generatemockup |
 | Status | Planned |
 | Origin | Written by PRJ-10 T06 |
 
@@ -18,4 +18,4 @@ Layout specs for every screen.
 
 | # | Action | Expected result |
 |---|---|---|
-| 1 | Run `screen-generatemockup`, then open the entry page in a browser. | Every page opens with no build step; each navigation and dialog control does what its interaction specification says. |
+| 1 | Run `edps-screen-generatemockup`, then open the entry page in a browser. | Every page opens with no build step; each navigation and dialog control does what its interaction specification says. |
