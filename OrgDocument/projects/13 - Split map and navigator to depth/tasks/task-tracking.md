@@ -3,9 +3,9 @@
 **Project**: 13 - Split map and navigator to depth
 **Last Updated**: 2026-12-25
 **Total Tasks**: 15
-**Completed**: 10
+**Completed**: 11
 **In Progress**: 0
-**Not Started**: 5
+**Not Started**: 4
 **Blocked**: 0
 
 ## Task List
@@ -22,7 +22,7 @@
 | [T08](T08-organization-level-pages.md) | Organization-level pages at the root | 3 | P1 | Complete | T06, T07 |
 | [T09](T09-orgmodel-update-build.md) | edps-orgmodel-update runs the incremental build | 4 | P1 | Complete | T05 |
 | [T10](T10-model-folder-links.md) | Link each model folder to its pages | 4 | P1 | Complete | T01 |
-| [T11](T11-move-the-pages.md) | Build this organization's pages and retire the root pages | 4 | P1 | Not Started | T05, T06, T07, T08 |
+| [T11](T11-move-the-pages.md) | Build this organization's pages and retire the root pages | 4 | P1 | Complete | T05, T06, T07, T08 |
 | [T12](T12-tests-and-gates.md) | Tests and gates for the per-level pages | 5 | P0 | Not Started | T05, T06, T07, T08 |
 | [T13](T13-measure-the-cost.md) | Measure the rebuild cost against a full rebuild | 5 | P1 | Not Started | T05 |
 | [T14](T14-owner-walkthrough.md) | Walk through the per-level pages with the owner | 5 | P1 | Not Started | T11, T12 |
@@ -43,6 +43,7 @@ Schedule set 2026-12-25 ([schedule](../artifacts/Analysis/project-schedule.md)),
 | 2026-12-25 | T08 | 1.67 | about 30 minutes |
 | 2026-12-25 | T09 | 0.54 | about 10 minutes |
 | 2026-12-25 | T10 | 1.08 | about 30 minutes |
+| 2026-12-25 | T11 | 1.08 | about 30 minutes |
 
 ## Blockers
 - None

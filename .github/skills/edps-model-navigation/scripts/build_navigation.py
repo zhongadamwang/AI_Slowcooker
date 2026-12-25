@@ -136,12 +136,13 @@ def build(orgmodel_dir, nav_dir=None, repo_root=None, force=(), log=print):
     procs = [p["folder"] for p in index.get("processes", [])]
     to_read = set(procs) if whole else {p for p in procs if old.get(p) != hashes[p] or p in forced_procs}
     report = {"written": [], "removed": [], "levels": 0, "read": sorted(to_read), "skipped": sorted(set(procs) - to_read),
-              "problems": []}
+              "problems": [], "warnings": []}
 
     if whole or to_read:
         with contextlib.redirect_stderr(sys.stderr):
-            map_doc, _ = build_map(org, repo_root, now="-", only=None if whole else to_read)
+            map_doc, map_warnings = build_map(org, repo_root, now="-", only=None if whole else to_read)
             scene_doc = build_scenes(org, repo_root, only=None if whole else to_read)
+        report["warnings"] = list(dict.fromkeys(map_warnings + scene_doc["warnings"]))
         folders = model_folders(map_doc)
         shells = page_shells()
         repo = Path(repo_root).resolve() if repo_root else org.resolve().parents[1]
@@ -233,6 +234,8 @@ def main(argv=None):
     except (OSError, ValueError, SettingsError) as exc:
         print(f"ERROR {exc}", file=sys.stderr)
         return 1
+    for w in report["warnings"]:
+        print(f"WARNING {w}", file=sys.stderr)
     for p in report["problems"]:
         print(f"INVALID {p}", file=sys.stderr)
     print(f"{len(report['written'])} files written, {len(report['removed'])} removed; "

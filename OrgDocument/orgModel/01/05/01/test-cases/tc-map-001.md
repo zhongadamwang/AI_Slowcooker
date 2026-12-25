@@ -18,4 +18,4 @@ A model tree whose metadata has been refreshed with `build_metadata.py --index`.
 
 | # | Action | Expected result |
 |---|---|---|
-| 1 | Run `python3 .github/skills/edps-org-model-map/scripts/build_map_page.py --refresh --out org-model-map.html`. | The page opens from the file system; the build reports every model and level, and no 'no domain-model class' warnings. |
+| 1 | Run `python3 .github/skills/edps-model-navigation/scripts/build_navigation.py --refresh`. | Every level's map opens from the file system; the build lists the files it wrote and prints no 'no domain-model class' warnings. |

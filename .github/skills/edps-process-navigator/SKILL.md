@@ -14,14 +14,14 @@ Play an organization's processes as scenes. Where the Org Model Map is the struc
 ## Quick Start
 
 ```bash
-# 1. Bring the hierarchy metadata up to date and build the page (OrgDocument/orgModel/process-navigator.html)
-python3 .github/skills/edps-process-navigator/scripts/build_navigator_page.py --refresh
+# 1. Bring the hierarchy metadata up to date and build a navigator page (and a map) for every model level
+python3 .github/skills/edps-model-navigation/scripts/build_navigation.py --refresh
 
-# 2. Open it in a browser: no server is needed
-open OrgDocument/orgModel/process-navigator.html          # macOS; xdg-open on Linux, start on Windows
+# 2. Open any level in a browser: no server is needed
+open "OrgDocument/Model navigation/process-navigator.html"        # macOS; xdg-open on Linux, start on Windows
 ```
 
-The page uses the organization's figure set when `OrgDocument/orgModel/navigator-figure-set.js` exists, and the neutral default otherwise; step 1 of the [Workflow](#workflow) designs the organization's own set. Rebuild the Org Model Map afterwards (`edps-org-model-map`'s `build_map_page.py --refresh --out OrgDocument/orgModel/org-model-map.html`) so the two pages link to each other.
+The per-level pages are built by `edps-model-navigation` into `OrgDocument/Model navigation`, beside the orgModel; this skill provides the navigator page, its scene data and its figures. The pages use the organization's figure set when `OrgDocument/orgModel/navigator-figure-set.js` exists, and the neutral default otherwise; step 1 of the [Workflow](#workflow) designs the organization's own set. A single page of every process can still be built with `build_navigator_page.py --out FILE`.
 
 ## Inputs
 
@@ -140,7 +140,7 @@ python3 .github/skills/edps-process-navigator/scripts/build_navigator_page.py --
 
 | Option | Default | Meaning |
 |---|---|---|
-| `--out FILE` | `process-navigator.html` in the orgModel folder | HTML file to write |
+| `--out FILE` | required | HTML file to write; never inside the orgModel |
 | `--orgmodel DIR` | `OrgDocument/orgModel` | orgModel folder to build the scene data from |
 | `--refresh` | off | First run `edps-hierarchy-management`'s `build_metadata.py --index`, so one command brings the page up to date after an orgModel edit. Cannot be combined with `--data` |
 | `--data FILE` | build from the orgModel | Embed an existing scene data file |

@@ -4,7 +4,7 @@
 **Phase**: Phase 4 - Integration  
 **Priority**: P1-High  
 **Estimated Effort**: 1.08 person-days (PERT; calibrated 0.3–0.6 h)  
-**Status**: Not Started  
+**Status**: Complete  
 **Assigned**: Developer  
 **Created**: 2026-12-25  
 **Last Updated**: 2026-12-25
@@ -27,9 +27,18 @@ Covers R-004, R-005, R-018, R-028, R-029 (goals SC-001, SC-005).
 
 ## Acceptance Criteria
 
-- [ ] Every model folder has its two pages in Model navigation
-- [ ] No page is left in the orgModel
-- [ ] No live reference points to the old pages; closed projects' records are left as they are
+- [x] Every model folder has its two pages in Model navigation (15 levels, 56 files, 880 KB)
+- [x] No page is left in the orgModel (it holds the models, the index, the organization's domain model and its figure set)
+- [x] No live reference points to the old pages; closed projects' records are left as they are
+
+## Result
+
+- `OrgDocument/Model navigation` built by `build_navigation.py`: 15 levels, each with `org-model-map.html`, `process-navigator.html` and `level-data.js`, plus `shared/` and `build-state.json`; a second build writes nothing
+- `OrgDocument/orgModel/org-model-map.html` and `process-navigator.html` removed
+- Live references updated: orgModel 03 `main.md` (The Current Map), the `OrgModelMapPage` row of the organization's `domain-model.md`, test cases `tc-maint-003` and `tc-map-001`; the collaboration diagrams' "`org-model-map.html` page" stays true (each level's page has that name)
+- Every Browse link (36, from the 14 model folders and the index) resolves
+- Skills: `build_navigator_page.py` no longer writes into the orgModel by default (`--out` is required, like the map's); the navigator's quick start builds the per-level pages; `build_navigation.py` prints the data builders' warnings
+- The `edps-model-navigation` gate passes on this project; run_suite.py 123 of 123
 
 ## Dependencies
 

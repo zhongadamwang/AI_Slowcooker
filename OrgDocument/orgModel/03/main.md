@@ -56,10 +56,10 @@ See [test-case-list.md](test-case-list.md); the files are in [test-cases/](test-
 
 ## The Current Map
 
-The map of the whole org model is saved at [`../org-model-map.html`](../org-model-map.html), a single file that opens from disk in a browser. Rebuild it after every change to the models (step 3 of this cycle):
+The map and the navigator are built for every model level into [`Model navigation`](../../Model%20navigation/org-model-map.html), beside the orgModel: one folder per model folder, each page showing its own level and linking up, down and across. Start at the [organization level](../../Model%20navigation/org-model-map.html), or open a model's pages from the **Browse** line of its `main.md`. Rebuild after every change to the models (step 3 of this cycle); only the levels that changed are rewritten:
 
 ```bash
-python3 .github/skills/edps-org-model-map/scripts/build_map_page.py --refresh --out OrgDocument/orgModel/org-model-map.html
+python3 .github/skills/edps-model-navigation/scripts/build_navigation.py --refresh
 ```
 
 ## Folder Contents

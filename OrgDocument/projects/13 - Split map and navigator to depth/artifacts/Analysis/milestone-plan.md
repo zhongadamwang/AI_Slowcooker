@@ -37,6 +37,8 @@
 
 **Criteria**: The update workflow runs the build, model folders link to their pages, and this organization's pages are in Model navigation.
 
+**Reached**: 2026-12-25 (T09 to T11), against a target of working day 21.46.
+
 ## M5 - Verified and signed off
 
 **Target**: working day 27.71  

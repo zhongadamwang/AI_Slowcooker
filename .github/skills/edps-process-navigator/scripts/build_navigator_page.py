@@ -2,10 +2,11 @@
 """Write the Process Navigator page: one self-contained HTML file with the scene data and figure set embedded.
 
 Usage:
-  python3 build_navigator_page.py [--out FILE] [--data FILE | --orgmodel DIR [--refresh] [--repo-root DIR]]
+  python3 build_navigator_page.py --out FILE [--data FILE | --orgmodel DIR [--refresh] [--repo-root DIR]]
                                   [--figures FILE] [--map HREF | --no-map]
 
-  --out       HTML file to write (default: process-navigator.html in the orgModel folder, beside the map)
+  --out       HTML file to write (required; the orgModel holds model data only, so the page goes elsewhere, for
+              example a project's artifacts; the per-level pages are edps-model-navigation's)
   --data      embed this scene data file instead of building it from the orgModel
   --orgmodel  orgModel folder (default: OrgDocument/orgModel)
   --refresh   first refresh every process's hierarchy-metadata.json and the orgModel index
@@ -131,7 +132,7 @@ def check_figure_set(path):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    ap.add_argument("--out")
+    ap.add_argument("--out", required=True)
     ap.add_argument("--data")
     ap.add_argument("--orgmodel", default="OrgDocument/orgModel")
     ap.add_argument("--repo-root")
@@ -168,7 +169,7 @@ def main(argv=None):
         for p in found:
             print(f"INVALID figure set {figure_set}: {p}", file=sys.stderr)
         return 1
-    out = Path(args.out) if args.out else Path(args.orgmodel) / PAGE_FILE
+    out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)
     repo_root = Path(args.repo_root) if args.repo_root else Path(args.orgmodel).resolve().parents[1]
     repo_base = Path(os.path.relpath(repo_root.resolve(), out.parent.resolve())).as_posix()

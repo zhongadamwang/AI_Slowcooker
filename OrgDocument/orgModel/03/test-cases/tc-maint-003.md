@@ -18,4 +18,4 @@ A refreshed model tree.
 
 | # | Action | Expected result |
 |---|---|---|
-| 1 | Run `build_map_page.py --refresh --out org-model-map.html`. | The page is written; the build reports every model and level and no 'no domain-model class' warning. |
+| 1 | Run `build_navigation.py --refresh` (edps-model-navigation). | Each level's map and navigator are written into `Model navigation`; the build lists the files it wrote and prints no 'no domain-model class' warning. |
