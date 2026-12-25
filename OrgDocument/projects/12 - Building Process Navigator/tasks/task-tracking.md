@@ -3,9 +3,9 @@
 **Project**: 12 - Building Process Navigator
 **Last Updated**: 2026-12-24
 **Total Tasks**: 26
-**Completed**: 23
+**Completed**: 24
 **In Progress**: 0
-**Not Started**: 3
+**Not Started**: 2
 **Blocked**: 0
 
 ## Task List
@@ -35,7 +35,7 @@
 | [T21](T21-level-navigation.md) | Move between levels and processes | 3 | P0 | Complete | T18 |
 | [T22](T22-model-access.md) | Open a model's flow, domain model and sub-processes | 3 | P1 | Complete | T21 |
 | [T23](T23-map-links.md) | Link the navigator and the org model map both ways | 3 | P1 | Complete | T21 |
-| [T24](T24-tests-and-gate.md) | Test the navigator and complete its gate | 4 | P0 | Not Started | T19, T20, T21, T22, T23 |
+| [T24](T24-tests-and-gate.md) | Test the navigator and complete its gate | 4 | P0 | Complete | T19, T20, T21, T22, T23 |
 | [T25](T25-owner-walkthrough.md) | Walk through the navigator with the owner | 4 | P1 | Not Started | T24 |
 | [T26](T26-docs-and-closeout.md) | Document the navigator and close the project | 4 | P0 | Not Started | T25 |
 
@@ -58,6 +58,7 @@ Schedule set 2026-12-24 ([schedule](../artifacts/Analysis/project-schedule.md)),
 | 2026-12-24 | T20 | 2.33 | about 45 minutes |
 | 2026-12-24 | T22 | 2.25 | about 1 hour |
 | 2026-12-24 | T23 | 1.67 | about 45 minutes |
+| 2026-12-24 | T24 | 2.25 | about 45 minutes |
 
 ## Blockers
 None

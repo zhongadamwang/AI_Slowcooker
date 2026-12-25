@@ -3,7 +3,7 @@ name: edps-process-navigator
 description: Build the Process Navigator for an organization - one self-contained HTML page that plays each process level in OrgDocument/orgModel as a scene for people who do not read sequence diagrams. Each collaboration diagram becomes a stage of flat, game-style SVG figures, played message by message with next/back controls, a caption, and the input or deliverable each step moves (entity Read is an input, Write/Update/Create a deliverable). Stepping into a decomposed control plays its sub-model's scene. The figures and item icons are designed for each organization from its own context and model, kept with its org model as navigator-figure-set.js and checked against a contract; a neutral default set is used until then. Covers every process in hierarchy-index.json, opens from disk with no server, and links both ways with the Org Model Map. Use when the user wants a process explained or presented as a story, wants the navigator built or refreshed, or wants the organization's figure set designed or updated.
 license: MIT
 metadata:
-  version: 0.13.0
+  version: 0.14.0
   last-updated: "2026-12-24"
 ---
 
@@ -170,7 +170,28 @@ python3 .github/skills/edps-workflow-orchestrator/scripts/run_gate.py edps-proce
     --project "OrgDocument/projects/[NN] - [Project Name]"
 ```
 
-The gate looks for a `process-navigator.html` under the project's `artifacts/`.
+The gate checks the project's `artifacts/` for a `scene-data.json` in format 1.3 with every top-level section (and processes, scenes and sources not empty), and a `process-navigator.html` that embeds its scene data, figure set and scripts and loads nothing from elsewhere. Build both there:
+
+```bash
+python3 .github/skills/edps-process-navigator/scripts/build_scene_data.py --out "<project>/artifacts/<folder>/scene-data.json"
+python3 .github/skills/edps-process-navigator/scripts/build_navigator_page.py --out "<project>/artifacts/<folder>/process-navigator.html"
+```
+
+## Tests
+
+Every test builds its own small orgModel in a temporary folder, so none depends on the repository's orgModel. `edps-integration-testing`'s `run_suite.py` runs them all.
+
+| File | Checks |
+|---|---|
+| `test_scene_data.py` | Scene data: scenes from the index, participants, steps, blocks, sub-scene links, figures, items, verbs and settings, documents, warnings, and the validator |
+| `test_figures.py` | Figure core, the neutral default set, `check_figures.py` and the figure sheet |
+| `test_navigator_stage.py` | Stage layout (no overlap from 1 to 31 participants, rooms, scaling) and drawing (text alternatives, focus, shared tags) |
+| `test_navigator_play.py` | Frames and choices, what each frame shows, travel and timing |
+| `test_navigator_docs.py` | Markdown, links into the navigator and to files, the model tabs |
+| `test_navigator_page.py` | The page builder: embedding, no network reference, figure set, repository root, map link, refusals |
+| `test_navigator_browser.py` | The built page in a headless Chrome or Chromium: picker, stepping, choices, step inside and back, play to the end, reduced motion, address and tabs. Skips when no browser is found; set `NAVIGATOR_BROWSER` to choose one |
+
+The JavaScript tests run under Node.js and skip when `node` is not installed.
 
 ## Integration
 

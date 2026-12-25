@@ -7,7 +7,7 @@
   "created": "2026-12-16",
   "last_updated": "2026-12-24",
   "status": "Initialized",
-  "version": "1.20.0",
+  "version": "1.21.0",
   "evolution_history": [
     {
       "version": "1.0.0",
@@ -136,6 +136,12 @@
       "date": "2026-12-24",
       "change": "T23 complete: navigator and Org Model Map link both ways by model folder (edps-process-navigator 0.13.0, edps-org-model-map 2.8.0); milestone M4 (feature complete) reached",
       "changed_by": "edps-project-document-management"
+    },
+    {
+      "version": "1.21.0",
+      "date": "2026-12-24",
+      "change": "T24 complete: navigator gate 1.0.0 passed on this project; browser tests; tests pass without the orgModel; run_suite.py 114/114",
+      "changed_by": "edps-project-document-management"
     }
   ],
   "linked_orgmodel": null,
@@ -145,6 +151,7 @@
     "edps-goals-extract",
     "edps-plan-derivetasks",
     "edps-plan-estimateeffort",
-    "edps-plan-buildschedule"
+    "edps-plan-buildschedule",
+    "edps-process-navigator"
   ]
 }
