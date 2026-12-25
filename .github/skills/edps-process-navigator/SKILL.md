@@ -3,7 +3,7 @@ name: edps-process-navigator
 description: Build the Process Navigator for an organization - one self-contained HTML page that plays each process level in OrgDocument/orgModel as a scene for people who do not read sequence diagrams. Each collaboration diagram becomes a stage of flat, game-style SVG figures, played message by message with next/back controls, a caption, and the input or deliverable each step moves (entity Read is an input, Write/Update/Create a deliverable). Stepping into a decomposed control plays its sub-model's scene. The figures and item icons are designed for each organization from its own context and model, kept with its org model as navigator-figure-set.js and checked against a contract; a neutral default set is used until then. Covers every process in hierarchy-index.json, opens from disk with no server, and links both ways with the Org Model Map. Use when the user wants a process explained or presented as a story, wants the navigator built or refreshed, or wants the organization's figure set designed or updated.
 license: MIT
 metadata:
-  version: 0.6.0
+  version: 0.7.0
   last-updated: "2026-12-24"
 ---
 
@@ -11,7 +11,7 @@ metadata:
 
 Play an organization's processes as scenes. Where the Org Model Map is the structural overview of every model, the navigator tells the story of one process level: who takes part, which messages pass between them, and which inputs and deliverables move at each step. The scenes come from the organization's model, and the figures are designed for the organization itself.
 
-> **Status**: in development. The figure sets, the figure sheet and the scene data builder exist; the page builder is added in a later version. Until then step 4 of the workflow describes the intended command.
+> **Status**: in development. The figure sets, the figure sheet, the scene data builder and the page builder exist. The page so far has the process picker, the scene path and an empty stage; drawing and playing the scene come in later versions.
 
 ## Inputs
 
@@ -24,7 +24,7 @@ Play an organization's processes as scenes. Where the Org Model Map is the struc
 ## Outputs
 
 - The scene data: one JSON document in [scene data format 1.2](references/scene-data-format.md) with every process, every scene, its participants (with figure and class), boxes, steps (with the items they move) and blocks, the sub-scene links, the organization's master data classes and warnings.
-- One self-contained HTML page (`process-navigator.html`) with the scene data and figure set embedded. It opens from disk with no server.
+- One self-contained HTML page (`process-navigator.html`, by default in `OrgDocument/orgModel/` beside the Org Model Map) with the scene data, the figure set and the page script embedded. It opens from disk with no server and loads nothing from the network.
 - The organization's figure set, `OrgDocument/orgModel/navigator-figure-set.js`, and a figure sheet for the owner to review.
 
 ## How the orgModel Becomes a Scene
@@ -125,10 +125,21 @@ Check a file with `python3 .github/skills/edps-process-navigator/scripts/scene_f
 ### 4. Build the page
 
 ```bash
-python3 .github/skills/edps-process-navigator/scripts/build_navigator_page.py --out "<folder>/process-navigator.html"
+python3 .github/skills/edps-process-navigator/scripts/build_navigator_page.py --refresh
 ```
 
-The page uses `OrgDocument/orgModel/navigator-figure-set.js` when it exists, and the neutral default otherwise.
+| Option | Default | Meaning |
+|---|---|---|
+| `--out FILE` | `process-navigator.html` in the orgModel folder | HTML file to write |
+| `--orgmodel DIR` | `OrgDocument/orgModel` | orgModel folder to build the scene data from |
+| `--refresh` | off | First run `edps-hierarchy-management`'s `build_metadata.py --index`, so one command brings the page up to date after an orgModel edit. Cannot be combined with `--data` |
+| `--data FILE` | build from the orgModel | Embed an existing scene data file |
+| `--figures FILE` | `OrgDocument/orgModel/navigator-figure-set.js`, else the neutral default | Figure set to embed |
+| `--repo-root DIR` | two levels above `--orgmodel` | Paths in the data are relative to it |
+
+The scene data is checked with `scene_format.py` and the figure set with `check_figures.py` before they are embedded; if either is invalid, or the refresh fails, nothing is written and the exit code is 1. Without Node.js the figure set is embedded unchecked, with a warning.
+
+The page is assembled from [assets/navigator-page.html](assets/navigator-page.html), [assets/figure-core.js](assets/figure-core.js), the figure set and [assets/navigator-page.js](assets/navigator-page.js). It applies the figure set's colour tokens, lists every process in a picker, shows the path from the process to the current scene, and has the stage, caption and controls the scene is played in.
 
 ### 5. Gate
 

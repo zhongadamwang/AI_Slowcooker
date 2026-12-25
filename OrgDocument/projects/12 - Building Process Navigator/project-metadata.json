@@ -7,7 +7,7 @@
   "created": "2026-12-16",
   "last_updated": "2026-12-24",
   "status": "Initialized",
-  "version": "1.13.0",
+  "version": "1.14.0",
   "evolution_history": [
     {
       "version": "1.0.0",
@@ -93,6 +93,12 @@
       "version": "1.13.0",
       "date": "2026-12-24",
       "change": "Owner's answers on item verbs: more input and deliverable verbs, default list in the skill with organization override in navigator-settings.json (R-018 revised, R-022 added); edps-process-navigator 0.6.0, scene data format 1.2",
+      "changed_by": "edps-project-document-management"
+    },
+    {
+      "version": "1.14.0",
+      "date": "2026-12-24",
+      "change": "T17 complete: page builder (edps-process-navigator 0.7.0); OrgDocument/orgModel/process-navigator.html built with the process picker and an empty stage",
       "changed_by": "edps-project-document-management"
     }
   ],

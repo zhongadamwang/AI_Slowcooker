@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Process Navigator</title>
+<style>
+  :root {
+    --bg: #F5F7FF; --muted: #6E7499; --line: #C9CEEA; --wall: #EEF1FF; --wall-edge: #C3CAF2; --floor: #DCE1F7;
+    --spot: rgba(255, 196, 77, .35); --accent: #8E9BFF;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #171A2B; --muted: #9EA4C8; --line: #3B4163; --wall: #262B45; --wall-edge: #414A7A; --floor: #30365A;
+      --spot: rgba(255, 196, 77, .22);
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #171A2B; --muted: #9EA4C8; --line: #3B4163; --wall: #262B45; --wall-edge: #414A7A; --floor: #30365A;
+    --spot: rgba(255, 196, 77, .22);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 1240px; margin: 0 auto; padding: 16px; }
+  header { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-bottom: 12px; }
+  header h1 { margin: 0; font-size: 18px; }
+  .picker { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--muted); }
+  .picker select { font: inherit; font-weight: 600; color: var(--ink); background: var(--panel); border: 1px solid var(--line);
+                   border-radius: 10px; padding: 6px 10px; max-width: 100%; }
+  header .links { margin-left: auto; display: flex; gap: 8px; }
+  .chipbtn { border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 999px; padding: 4px 12px;
+             font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+  .chipbtn:disabled { opacity: .4; cursor: default; }
+  .crumbs { font-weight: 700; font-size: 15px; margin: 0 0 10px; }
+  .crumbs button { border: 0; background: none; padding: 0; font: inherit; color: var(--muted); font-weight: 600; cursor: pointer; }
+  .crumbs .sep { color: var(--muted); margin: 0 6px; }
+  .panel { background: var(--panel); border-radius: 20px; box-shadow: 0 4px 18px rgba(40, 50, 120, .08); }
+  .stagewrap { padding: 8px 8px 0; overflow-x: auto; }
+  #stage { display: block; width: 100%; height: auto; min-height: 120px; }
+  .caption { display: grid; grid-template-columns: auto 1fr auto; gap: 16px; align-items: center; padding: 14px 20px;
+             border-top: 1px solid var(--line); min-height: 64px; }
+  .stepno { font-size: 13px; font-weight: 800; color: var(--muted); white-space: nowrap; }
+  .say { font-size: 22px; font-weight: 700; line-height: 1.25; }
+  .who { font-size: 14px; color: var(--muted); margin-top: 2px; }
+  .item { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 14px; }
+  .controls { display: flex; align-items: center; gap: 12px; padding: 12px 20px 16px; flex-wrap: wrap; }
+  .controls button.big { border: 0; border-radius: 14px; padding: 10px 22px; font: inherit; font-size: 16px; font-weight: 800;
+                         cursor: pointer; background: var(--accent); color: #fff; }
+  .controls button.big.ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 2px var(--line); }
+  .controls button.big:disabled { opacity: .35; cursor: default; }
+  .dots { display: flex; gap: 6px; flex-wrap: wrap; flex: 1; justify-content: center; }
+  .empty { color: var(--muted); font-style: italic; }
+  footer { margin-top: 14px; font-size: 12px; color: var(--muted); }
+  @media (max-width: 720px) {
+    .caption { grid-template-columns: 1fr; gap: 6px; }
+    .say { font-size: 18px; }
+    header .links { margin-left: 0; }
+    .dots { order: 5; flex-basis: 100%; }
+  }
+</style>
+<style id="figure-tokens"></style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Process Navigator</h1>
+    <label class="picker">Process <select id="process"></select></label>
+    <div class="links">
+      <button class="chipbtn" id="up" type="button" disabled>↑ Back to parent</button>
+      <button class="chipbtn" id="theme" type="button">Light / dark</button>
+    </div>
+  </header>
+  <nav class="crumbs" id="crumbs" aria-label="Scene path"></nav>
+
+  <section class="panel" aria-label="Scene">
+    <div class="stagewrap"><svg id="stage" viewBox="0 0 1200 420" role="img" aria-label="Scene stage"></svg></div>
+    <div class="caption" aria-live="polite">
+      <div class="stepno" id="stepno"></div>
+      <div><div class="say" id="say"></div><div class="who" id="who"></div></div>
+      <div class="item" id="item"></div>
+    </div>
+    <div class="controls">
+      <button class="big ghost" id="back" type="button" disabled>◀ Back</button>
+      <div class="dots" id="dots"></div>
+      <button class="big" id="next" type="button" disabled>Next ▶</button>
+    </div>
+  </section>
+  <footer id="footer"></footer>
+</main>
+
+<script type="application/json" id="navigator-scene-data">__SCENE_DATA__</script>
+<script>
+/*__FIGURE_CORE__*/
+</script>
+<script>
+/*__FIGURE_SET__*/
+</script>
+<script>
+/*__NAVIGATOR_PAGE__*/
+</script>
+<script>
+  NavigatorPage.start(JSON.parse(document.getElementById("navigator-scene-data").textContent),
+                      FigureCore.load(NavigatorFigureSet), document);
+</script>
+</body>
+</html>
