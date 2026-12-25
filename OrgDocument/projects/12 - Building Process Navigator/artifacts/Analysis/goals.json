@@ -13,12 +13,13 @@
     },
     {
       "id": "SC-002",
-      "criteria": "Every message of a scene can be stepped through, forward and back, with its caption and, for a read or write, the moving item drawn with its entity's icon.",
+      "criteria": "Every message of a scene can be stepped through, forward and back, with its caption and, for an input or deliverable, the moving item drawn with its entity's icon.",
       "source_refs": [
         "R-006",
         "R-007",
         "R-018",
-        "R-020"
+        "R-020",
+        "R-022"
       ]
     },
     {
@@ -131,7 +132,8 @@
       "R-018",
       "R-019",
       "R-020",
-      "R-021"
+      "R-021",
+      "R-022"
     ],
     "extraction_timestamp": "2026-12-24T00:00:00Z",
     "confidence_scores": {

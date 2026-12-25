@@ -5,7 +5,7 @@
 - **Generated**: 2026-12-24
 - **Tasks**: 15 (T12-T26), in 4 phases
 - **Before these**: Phase 0 (T01-T11, entity placement fixes), complete and signed off 2026-12-24
-- **Sources**: [requirements](requirements.md) R-001 to R-021, [goals](goals.md) SC-001 to SC-006
+- **Sources**: [requirements](requirements.md) R-001 to R-022, [goals](goals.md) SC-001 to SC-006
 - **Estimates**: not yet; `edps-plan-estimateeffort` fills them
 
 ## Phase Breakdown
@@ -18,7 +18,7 @@ Read every process into scenes: participants, messages, levels, roles and the it
 |---|---|---|---|---|---|
 | [T12](../../tasks/T12-navigator-skill-scaffold.md) | Create the edps-process-navigator skill | integration | P0 | — | R-016, R-011 |
 | [T13](../../tasks/T13-scene-data-builder.md) | Build scene data from every process | development | P0 | T12 | R-001, R-011, R-012, R-019 |
-| [T14](../../tasks/T14-roles-and-items.md) | Derive participant roles and the items passed | development | P0 | T13 | R-006, R-007, R-015, R-018 |
+| [T14](../../tasks/T14-roles-and-items.md) | Derive participant roles and the items passed | development | P0 | T13 | R-006, R-007, R-015, R-018, R-022 |
 
 ### Phase 2 - Look and Feel
 
@@ -84,6 +84,7 @@ Parallel tracks: scene data (T13, T14) runs beside the design and art (T15, T16)
 | R-019 | T13, T19, T21, T24 |
 | R-020 | T19, T24 |
 | R-021 | T16 |
+| R-022 | T14 |
 
 ## Risk Assessment
 

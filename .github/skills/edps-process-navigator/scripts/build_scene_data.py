@@ -1,14 +1,15 @@
 #!/usr/bin/env python3
-"""Build Process Navigator scene data (format 1.1) from the orgModel.
+"""Build Process Navigator scene data (format 1.2) from the orgModel.
 
 Reads OrgDocument/orgModel/hierarchy-index.json for every process and the models below it, each model's
 collaboration.md (participants with edps-hierarchy-management's parser; messages, in written order, with their
 caption, arrow and the alt/opt/loop block and branch they sit in), each process's hierarchy-metadata.json (an
 entity's domain_class) and the organization's domain-model.md, and writes one JSON document in the format of
 references/scene-data-format.md. Each participant gets its figure (an actor is a person, or the parent process
-when the model above decomposes it into this one) and each step the items it moves: Read to an entity is an
-input from it; Write, Update and Create are deliverables into it; a reply carries what was written since its
-request.
+when the model above decomposes it into this one) and each step the items it moves: a message to an entity whose
+caption starts with an input verb (Read, Run, Check, ...) is an input from it, one with a deliverable verb (Write,
+Update, Create, Record, ...) a deliverable into it, and a reply carries what was written since its request. The
+verb lists are the defaults below, extended or replaced by the organization's navigator-settings.json.
 
 Usage:
   python3 build_scene_data.py [--orgmodel DIR] [--repo-root DIR] [--out FILE] [--check]
@@ -44,9 +45,61 @@ RECT = re.compile(r"^\s*rect\b")
 QUIET = re.compile(r"^\s*(sequenceDiagram|autonumber|activate|deactivate|title|accTitle|accDescr|create|destroy|"
                    r"links?\s|properties\s|details\s)\b", re.I)
 NOTE = re.compile(r"^\s*note\b", re.I)
-INPUT_VERBS = ("read",)
-DELIVERABLE_VERBS = ("write", "update", "create")
+# Default verbs, matched on a caption's first word ignoring case. An organization extends or replaces them in
+# navigator-settings.json beside its index (references/scene-data-format.md, Settings).
+INPUT_VERBS = ("read", "run", "check", "explore", "review", "inspect", "view", "open", "load", "fetch", "query",
+               "consult", "use", "look")
+DELIVERABLE_VERBS = ("write", "update", "create", "record", "store", "save", "log", "add", "replace", "rename", "mark",
+                     "refresh", "draft", "register", "append", "set", "put", "post", "publish", "generate", "produce",
+                     "fill", "edit")
 VERB = re.compile(r"^\s*([A-Za-z]+)")
+SETTINGS_FILE = "navigator-settings.json"
+SETTINGS_FORMAT = "navigator-settings"
+SETTINGS_KEYS = {"format", "format_version", "description", "input_verbs", "deliverable_verbs", "replace_default_verbs"}
+
+
+class SettingsError(ValueError):
+    """The organization's navigator-settings.json cannot be used."""
+
+
+def load_verbs(orgmodel_dir):
+    """({"input": [...], "deliverable": [...]}, settings path or None) from the defaults and the settings file."""
+    path = Path(orgmodel_dir) / SETTINGS_FILE
+    verbs = {"input": list(INPUT_VERBS), "deliverable": list(DELIVERABLE_VERBS)}
+    if not path.exists():
+        return verbs, None
+    try:
+        doc = json.loads(path.read_text(encoding="utf-8"))
+    except ValueError as exc:
+        raise SettingsError(f"{path}: not valid JSON ({exc})")
+    problems = []
+    if not isinstance(doc, dict):
+        raise SettingsError(f"{path}: must be a JSON object")
+    if doc.get("format") != SETTINGS_FORMAT or doc.get("format_version") != "1.0":
+        problems.append(f'format must be "{SETTINGS_FORMAT}" and format_version "1.0"')
+    unknown = set(doc) - SETTINGS_KEYS
+    if unknown:
+        problems.append(f"unknown keys {sorted(unknown)}")
+    for key in ("input_verbs", "deliverable_verbs"):
+        if not all(isinstance(v, str) and re.fullmatch(r"[A-Za-z]+", v) for v in doc.get(key, []) or []) \
+                or not isinstance(doc.get(key, []), list):
+            problems.append(f"{key} must be a list of single words")
+    if not isinstance(doc.get("replace_default_verbs", False), bool):
+        problems.append("replace_default_verbs must be true or false")
+    if problems:
+        raise SettingsError(f"{path}: " + "; ".join(problems))
+    own = {"input": [v.lower() for v in doc.get("input_verbs", [])],
+           "deliverable": [v.lower() for v in doc.get("deliverable_verbs", [])]}
+    both = set(own["input"]) & set(own["deliverable"])
+    if both:
+        raise SettingsError(f"{path}: {sorted(both)} listed as both input and deliverable verbs")
+    if doc.get("replace_default_verbs"):
+        verbs = own
+    else:
+        # the organization's own choice wins when it moves a default verb to the other list
+        verbs = {"input": [v for v in verbs["input"] if v not in own["deliverable"]] + own["input"],
+                 "deliverable": [v for v in verbs["deliverable"] if v not in own["input"]] + own["deliverable"]}
+    return {k: sorted(set(v)) for k, v in verbs.items()}, path
 
 
 def read_messages(body, where):
@@ -117,7 +170,7 @@ def read_messages(body, where):
     return steps, blocks, warnings
 
 
-def add_roles_and_items(scene, classes, warnings):
+def add_roles_and_items(scene, classes, warnings, verbs):
     """Give each participant its figure and entity class, and each step the items it moves."""
     parent = scene["parent"]["participant"] if scene["parent"] else None
     by_id = {p["id"]: p for p in scene["participants"]}
@@ -131,14 +184,14 @@ def add_roles_and_items(scene, classes, warnings):
         if target["type"] == "entity" and st["kind"] != "reply":
             m = VERB.match(st["text"])
             verb = m.group(1).lower() if m else ""
-            role = "in" if verb in INPUT_VERBS else "out" if verb in DELIVERABLE_VERBS else None
+            role = "in" if verb in verbs["input"] else "out" if verb in verbs["deliverable"] else None
             if role:
                 st["items"].append({"entity": target["id"], "class": target["class"], "role": role, "written_at": None})
                 if role == "out":
                     written.append((st["n"], target["id"]))
             else:
-                warnings.append(f"{scene['path']}: step {st['n']} '{st['text']}' goes to entity {target['id']} but does "
-                                f"not start with Read, Write, Update or Create; shown with its caption and no item")
+                warnings.append(f"{scene['path']}: step {st['n']} '{st['text']}' goes to entity {target['id']} but "
+                                f"'{verb or st['text']}' is neither an input nor a deliverable verb; shown with its caption and no item")
         elif st["kind"] == "reply":
             request = next((r for r in reversed(scene["steps"][:st["n"]])
                             if r["kind"] == "request" and r["from"] == st["to"] and r["to"] == st["from"]), None)
@@ -234,6 +287,7 @@ def build(orgmodel_dir, repo_root=None, now=None):
     orgmodel_dir = Path(orgmodel_dir).resolve()
     repo_root = Path(repo_root).resolve() if repo_root else orgmodel_dir.parents[1]
     warnings, sources = [], []
+    verbs, settings = load_verbs(orgmodel_dir)
     index_path = orgmodel_dir / INDEX_FILE
     index = json.loads(index_path.read_text(encoding="utf-8"))
     sources.append({"kind": "index", "path": _rel(index_path, repo_root)})
@@ -270,7 +324,7 @@ def build(orgmodel_dir, repo_root=None, now=None):
                 by_id[participant]["sub_scene"] = child
                 scenes[child]["parent"] = {"scene": sid, "participant": participant}
     for sid, scene in scenes.items():
-        add_roles_and_items(scene, classes[sid], warnings)
+        add_roles_and_items(scene, classes[sid], warnings, verbs)
     roots = {p["scene"] for p in processes}
     for sid, scene in scenes.items():
         if sid not in roots and scene["parent"] is None:
@@ -282,12 +336,14 @@ def build(orgmodel_dir, repo_root=None, now=None):
                     "classes": sorted(organization_master_data(orgmodel_dir)) if org_path.exists() else []}
     if org_path.exists():
         sources.append({"kind": "domain-model", "path": organization["domain_model"]})
+    if settings:
+        sources.append({"kind": "settings", "path": _rel(settings, repo_root)})
 
     now = now or datetime.now(timezone.utc)
     return {"format": FORMAT, "format_version": VERSION,
             "generated_at": now.strftime("%Y-%m-%dT%H:%M:%SZ"), "sources": sources,
             "processes": processes, "scenes": list(scenes.values()), "organization": organization,
-            "warnings": warnings}
+            "verbs": verbs, "warnings": warnings}
 
 
 def same_content(a, b):
@@ -311,7 +367,11 @@ def main(argv=None):
     args = parser.parse_args(argv)
     if args.check and not args.out:
         parser.error("--check needs --out")
-    doc = build(args.orgmodel, args.repo_root)
+    try:
+        doc = build(args.orgmodel, args.repo_root)
+    except SettingsError as exc:
+        print(f"ERROR {exc}", file=sys.stderr)
+        return 1
     for w in doc["warnings"]:
         print(f"WARNING {w}", file=sys.stderr)
     problems = validate(doc)

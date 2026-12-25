@@ -192,14 +192,54 @@ class RolesAndItemsTest(OrgModel, unittest.TestCase):
         self.assertEqual(got["Ask for the missing part"], [("OrderBook", "carry", 3)])
 
     def test_entity_message_with_another_verb_has_no_item_and_is_reported(self):
-        self.write("01/collaboration.md", TOP.replace("Read the line", "Check the line"))
+        self.write("01/collaboration.md", TOP.replace("Read the line", "Ponder the line"))
         doc = self.build()
-        self.assertEqual(dict(self.items(doc, "01"))["Check the line"], [])
-        self.assertTrue(any("'Check the line' goes to entity OrderBook but does not start with Read, Write, Update or Create" in w
+        self.assertEqual(dict(self.items(doc, "01"))["Ponder the line"], [])
+        self.assertTrue(any("'Ponder the line' goes to entity OrderBook but 'ponder' is neither an input nor a deliverable verb" in w
                             for w in doc["warnings"]))
 
+    def test_default_verbs_cover_common_words(self):
+        self.write("01/collaboration.md", TOP.replace("Read the line", "Check the line").replace("Write the order", "Record the order"))
+        got = dict(self.items(self.build(), "01"))
+        self.assertEqual(got["Check the line"], [("OrderBook", "in", None)])
+        self.assertEqual(got["Record the order"], [("OrderBook", "out", None)])
+
+    def settings(self, **fields):
+        self.write("navigator-settings.json", json.dumps(dict({"format": "navigator-settings", "format_version": "1.0"}, **fields)))
+
+    def test_organization_adds_verbs(self):
+        self.write("01/collaboration.md", TOP.replace("Read the line", "Ponder the line").replace("Write the order", "Ship the order"))
+        self.settings(input_verbs=["Ponder"], deliverable_verbs=["ship"])
+        doc = self.build()
+        got = dict(self.items(doc, "01"))
+        self.assertEqual(got["Ponder the line"], [("OrderBook", "in", None)])
+        self.assertEqual(got["Ship the order"], [("OrderBook", "out", None)])
+        self.assertIn({"kind": "settings", "path": "OrgDocument/orgModel/navigator-settings.json"}, doc["sources"])
+        self.assertIn("ship", doc["verbs"]["deliverable"])
+        self.assertEqual(scene_format.validate(doc), [])
+
+    def test_organization_moves_a_default_verb(self):
+        self.write("01/collaboration.md", TOP.replace("Read the line", "Check the line"))
+        self.settings(deliverable_verbs=["check"])
+        got = dict(self.items(self.build(), "01"))
+        self.assertEqual(got["Check the line"], [("OrderBook", "out", None)])
+
+    def test_organization_replaces_the_defaults(self):
+        self.settings(input_verbs=["read"], deliverable_verbs=["ship"], replace_default_verbs=True)
+        doc = self.build()
+        self.assertEqual(doc["verbs"], {"input": ["read"], "deliverable": ["ship"]})
+        self.assertEqual(dict(self.items(doc, "01"))["Write the order"], [])
+
+    def test_bad_settings_are_refused(self):
+        for fields in ({"input_verbs": ["check"], "deliverable_verbs": ["check"]}, {"input_verbs": "read"},
+                       {"verbs": []}, {"format": "other"}):
+            with self.subTest(fields):
+                self.settings(**fields)
+                with self.assertRaises(build_scene_data.SettingsError):
+                    self.build()
+
     def test_every_entity_message_yields_an_item_or_a_warning(self):
-        self.write("01/collaboration.md", TOP.replace("Read the line", "Log the line"))
+        self.write("01/collaboration.md", TOP.replace("Read the line", "Ponder the line"))
         doc = self.build()
         for sc in doc["scenes"]:
             types = {p["id"]: p["type"] for p in sc["participants"]}

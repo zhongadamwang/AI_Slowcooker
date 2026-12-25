@@ -1,7 +1,7 @@
-# Process Navigator — Scene Data Format 1.1
+# Process Navigator — Scene Data Format 1.2
 
 **Status**: Normative for `build_scene_data.py` and `scene_format.py`
-**Versions**: 1.0 scenes, steps and blocks; 1.1 adds each participant's figure and class and each step's items
+**Versions**: 1.0 scenes, steps and blocks; 1.1 adds each participant's figure and class and each step's items; 1.2 adds the verb lists and the organization's settings
 **Last Updated**: 2026-12-24
 
 The navigator page reads one JSON document, the **scene data**. The builder ([`scripts/build_scene_data.py`](../scripts/build_scene_data.py)) writes it from the orgModel, [`scripts/scene_format.py`](../scripts/scene_format.py) checks it, and the page never reads orgModel files itself.
@@ -16,7 +16,7 @@ The navigator page reads one JSON document, the **scene data**. The builder ([`s
 | Block | An `alt`, `opt`, `loop`, `par`, `critical` or `break` block; `else`, `and` and `option` start its further branches |
 | Sub-scene | A `%% Decomposition: <participant> → <folder>/collaboration.md` line in the model above |
 | Figure | The participant's stereotype; an actor is a `person`, or a `team` when it is the participant the model above decomposes into this one (the parent process calling down) |
-| Item | A message to an entity starting with Read (an input from it) or Write, Update or Create (a deliverable into it); a reply carries what was written since its request |
+| Item | A message to an entity whose caption starts with an input verb (an input from it) or a deliverable verb (a deliverable into it); a reply carries what was written since its request. See [Verbs and Settings](#verbs-and-settings) |
 | Class | An entity's `domain_class` in `hierarchy-metadata.json`, else its participant id |
 
 ## Top Level
@@ -24,12 +24,13 @@ The navigator page reads one JSON document, the **scene data**. The builder ([`s
 | Field | Type | Meaning |
 |---|---|---|
 | `format` | string | Always `"process-navigator-scenes"` |
-| `format_version` | string | `"1.1"` |
+| `format_version` | string | `"1.2"` |
 | `generated_at` | string | UTC time of the build, `YYYY-MM-DDTHH:MM:SSZ`; the only field that changes when the orgModel has not |
-| `sources` | array | `{kind, path}` for each file read: `index`, `collaboration` or `domain-model`; paths relative to the repository root |
+| `sources` | array | `{kind, path}` for each file read: `index`, `collaboration`, `domain-model` or `settings`; paths relative to the repository root |
 | `processes` | array | `{id, name, scene}` in index order; `scene` is the id of the process's top scene |
 | `scenes` | array | Every scene, process by process, each process's top scene first and its sub-models in index order |
 | `organization` | object | `{domain_model, classes}`: the path of the organization's `domain-model.md` (or `null`) and the names of its master data classes (Owner `Organization`), the items every process shares |
+| `verbs` | object | `{input, deliverable}`: the lower-case verbs the build used, sorted; no verb is in both |
 | `warnings` | array of strings | Everything the builder could not read or link; nothing is dropped silently |
 
 ## Scene
@@ -65,11 +66,35 @@ A scene whose `collaboration.md` has no sequence diagram has empty `participants
 
 | Role | When | `entity` | `written_at` |
 |---|---|---|---|
-| `in` | A request to an entity whose caption starts with Read | The entity, the one item of the step | `null` |
-| `out` | A request to an entity whose caption starts with Write, Update or Create | The entity, the one item of the step | `null` |
+| `in` | A request to an entity whose caption starts with an input verb | The entity, the one item of the step | `null` |
+| `out` | A request to an entity whose caption starts with a deliverable verb | The entity, the one item of the step | `null` |
 | `carry` | A reply: every entity that received a deliverable after the reply's request (the last earlier request from the reply's receiver to its sender) and before the reply, each once, in order | The entity written | The step of its first deliverable in that span |
 
-`written_at` lets the page drop what a reply carries from a branch the viewer did not play. A request to an entity with another verb has no item and a warning; so does a reply with no request before it. The verbs are matched on the caption's first word, ignoring case; the models are read as they are.
+`written_at` lets the page drop what a reply carries from a branch the viewer did not play. A request to an entity with another verb has no item and a warning; so does a reply with no request before it. The models are read as they are.
+
+## Verbs and Settings
+
+A caption's first word, ignoring case, is matched against two lists.
+
+| List | Default verbs |
+|---|---|
+| Input | read, run, check, explore, review, inspect, view, open, load, fetch, query, consult, use, look |
+| Deliverable | write, update, create, record, store, save, log, add, replace, rename, mark, refresh, draft, register, append, set, put, post, publish, generate, produce, fill, edit |
+
+An organization changes them in `OrgDocument/orgModel/navigator-settings.json`, beside `hierarchy-index.json`:
+
+```json
+{
+  "format": "navigator-settings",
+  "format_version": "1.0",
+  "description": "Verbs our diagrams use",
+  "input_verbs": ["inspect", "weigh"],
+  "deliverable_verbs": ["ship", "check"],
+  "replace_default_verbs": false
+}
+```
+
+Listed verbs are added to the defaults; a default verb listed under the other role moves there (`check` above becomes a deliverable verb). With `replace_default_verbs: true`, only the listed verbs count. A verb in both lists, an unknown key, or anything but single words stops the build with an error. The verbs the build used are written to `verbs`.
 
 A message naming a participant that is not declared is not played, and is warned.
 
@@ -96,6 +121,7 @@ Playing a block is the page's concern (see the scene design): an `alt` pauses on
 - a participant's `sub_scene` and that scene's `parent` do not point at each other, or a parent lies in another process;
 - an actor's figure is `team` but it is not the participant the scene above decomposes, or the reverse;
 - an entity has no class, or another participant has one;
+- `verbs` lists a verb as both input and deliverable;
 - an input or deliverable is not the entity its step goes to, a non-reply carries items, or a carried item's `written_at` is not an earlier deliverable into that entity.
 
 ## Example
@@ -103,7 +129,7 @@ Playing a block is the page's concern (see the scene design): an `alt` pauses on
 ```json
 {
   "format": "process-navigator-scenes",
-  "format_version": "1.1",
+  "format_version": "1.2",
   "generated_at": "2026-12-24T12:00:00Z",
   "sources": [{"kind": "index", "path": "OrgDocument/orgModel/hierarchy-index.json"}],
   "processes": [{"id": "01", "name": "Order Handling", "scene": "01"}],
@@ -125,6 +151,7 @@ Playing a block is the page's concern (see the scene design): an `alt` pauses on
                  "branches": [{"label": "Order is complete", "first": 1, "last": 1}]}]}
   ],
   "organization": {"domain_model": null, "classes": []},
+  "verbs": {"input": ["read"], "deliverable": ["write"]},
   "warnings": []
 }
 ```

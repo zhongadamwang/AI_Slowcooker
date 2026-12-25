@@ -1,12 +1,12 @@
 # Requirements Analysis Report
 
 **Project**: PRJ-12
-**Sources**: [process-navigator-description.md](../Source%20Materials/process-navigator-description.md); [open-question-answers.md](../Source%20Materials/open-question-answers.md)
+**Sources**: [process-navigator-description.md](../Source%20Materials/process-navigator-description.md); [open-question-answers.md](../Source%20Materials/open-question-answers.md); [item-verb-answers.md](../Source%20Materials/item-verb-answers.md)
 **Generated**: 2026-12-16T00:00:00Z
-**Updated**: 2026-12-24 (open questions answered)
-**Total Requirements**: 21
+**Updated**: 2026-12-24 (open questions answered; item verbs answered)
+**Total Requirements**: 22
 
-R-001 to R-010 come from the owner's description (section 1). R-011 to R-014 come from the option the owner chose at initialization (section 2), so they are scored a little lower: the owner picked them rather than wrote them. R-015 to R-021 come from the owner's answers to the open questions (2026-12-24), and R-011 was widened by the last of them.
+R-001 to R-010 come from the owner's description (section 1). R-011 to R-014 come from the option the owner chose at initialization (section 2), so they are scored a little lower: the owner picked them rather than wrote them. R-015 to R-021 come from the owner's answers to the open questions (2026-12-24), and R-011 was widened by the last of them. R-022 comes from the owner's answers on item verbs (2026-12-24), which also revised R-018.
 
 ## Requirements
 
@@ -29,10 +29,11 @@ R-001 to R-010 come from the owner's description (section 1). R-011 to R-014 com
 | R-015 | Participants | Each participant's figure shall follow its stereotype: a person actor as a person, an actor that is the parent process calling down as a team or office, a boundary as a front desk or device, a control as a worker, and an entity as an object or document. | functional | high |
 | R-016 | Delivery | The navigator shall be one self-contained HTML page that opens in a browser with no server, written for stakeholders, newcomers and reviewers who do not read sequence diagrams. | nonfunctional, constraint | high |
 | R-017 | Relation to the org model map | The org model map shall remain the structural overview of every model and the navigator shall play one process level as a scene; each shall link to the other for the same model. | functional, constraint | high |
-| R-018 | Inputs and deliverables | The items shown moving shall be derived from the collaboration diagrams as they are: a message from a control to an entity that reads it is an input from that entity, one that writes it is a deliverable into it, and a reply carries what the steps before it wrote; each item is drawn with its entity's icon, and the models are not changed for the navigator. | functional, constraint | high |
+| R-018 | Inputs and deliverables | The items shown moving shall be derived from the collaboration diagrams as they are: a message to an entity whose caption starts with an input verb (Read, Run, Check, Explore and the like) is an input from that entity, one that starts with a deliverable verb (Write, Update, Create, Record, Store, Save, Add and the like) is a deliverable into it, and a reply carries what was written since its request; each item is drawn with its entity's icon, and the models are not changed for the navigator. *(revised 2026-12-24, [item-verb-answers.md](../Source%20Materials/item-verb-answers.md))* | functional, constraint | high |
 | R-019 | Showing the process running | A scene shall be one model's collaboration diagram, played message by message; stepping into a decomposed control shall play its sub-model's scene, and stepping back shall return to the parent scene. | functional | high |
 | R-020 | Showing the process running | Besides animation, the navigator shall offer step-through playback: next and back controls, one message per step, with the moving item and a caption. | functional | high |
 | R-021 | Visual style | Figures and item icons shall be a small set of flat, game-style SVG drawings designed for each organization from its own context and model, kept with its org model and built into the page; the skill shall check a set against a contract and use a neutral default set until the organization has its own. *(revised 2026-12-24, [CHG-003](../Changes/CHG-003-figure-sets-per-organization.md))* | nonfunctional, constraint | high |
+| R-022 | Inputs and deliverables | The input and deliverable verbs shall be a general default list in the skill, which an organization can extend or replace in a settings file beside its figure set (OrgDocument/orgModel/navigator-settings.json); a message to an entity with a verb in neither list shall be shown without an item and reported. | functional, constraint | high |
 
 ## Open Questions
 

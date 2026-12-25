@@ -1,7 +1,7 @@
 {
   "format": "process-navigator-scenes",
-  "format_version": "1.1",
-  "generated_at": "2026-12-25T01:38:53Z",
+  "format_version": "1.2",
+  "generated_at": "2026-12-25T01:47:58Z",
   "sources": [
     {
       "kind": "index",
@@ -657,7 +657,14 @@
           "block": "b1",
           "branch": 0,
           "n": 25,
-          "items": []
+          "items": [
+            {
+              "entity": "OrgModel",
+              "class": "OrgModel",
+              "role": "out",
+              "written_at": null
+            }
+          ]
         },
         {
           "from": "AIAssistant",
@@ -726,7 +733,14 @@
           "block": "b1",
           "branch": 0,
           "n": 30,
-          "items": []
+          "items": [
+            {
+              "entity": "OrgModel",
+              "class": "OrgModel",
+              "role": "in",
+              "written_at": null
+            }
+          ]
         },
         {
           "from": "ComplianceValidation",
@@ -737,7 +751,14 @@
           "block": "b1",
           "branch": 0,
           "n": 31,
-          "items": []
+          "items": [
+            {
+              "entity": "AIAgentSkill",
+              "class": "AIAgentSkill",
+              "role": "in",
+              "written_at": null
+            }
+          ]
         },
         {
           "from": "AIAssistant",
@@ -808,16 +829,16 @@
           "n": 36,
           "items": [
             {
+              "entity": "OrgModel",
+              "class": "OrgModel",
+              "role": "carry",
+              "written_at": 25
+            },
+            {
               "entity": "AIAgentSkill",
               "class": "AIAgentSkill",
               "role": "carry",
               "written_at": 28
-            },
-            {
-              "entity": "OrgModel",
-              "class": "OrgModel",
-              "role": "carry",
-              "written_at": 35
             }
           ]
         },
@@ -1179,7 +1200,14 @@
           "block": "b1",
           "branch": 0,
           "n": 11,
-          "items": []
+          "items": [
+            {
+              "entity": "GitHubIssue",
+              "class": "GitHubIssue",
+              "role": "out",
+              "written_at": null
+            }
+          ]
         },
         {
           "from": "IssueCreateUpdate",
@@ -1190,7 +1218,14 @@
           "block": "b1",
           "branch": 0,
           "n": 12,
-          "items": []
+          "items": [
+            {
+              "entity": "TaskFile",
+              "class": "TaskFile",
+              "role": "out",
+              "written_at": null
+            }
+          ]
         },
         {
           "from": "Developer",
@@ -2904,7 +2939,14 @@
           "block": null,
           "branch": null,
           "n": 5,
-          "items": []
+          "items": [
+            {
+              "entity": "OrgModel",
+              "class": "OrgModel",
+              "role": "out",
+              "written_at": null
+            }
+          ]
         },
         {
           "from": "AIAssistant",
@@ -3017,6 +3059,12 @@
               "written_at": 4
             },
             {
+              "entity": "OrgModel",
+              "class": "OrgModel",
+              "role": "carry",
+              "written_at": 5
+            },
+            {
               "entity": "UIModel",
               "class": "UIModel",
               "role": "carry",
@@ -3039,6 +3087,12 @@
               "class": "ModelFolder",
               "role": "carry",
               "written_at": 4
+            },
+            {
+              "entity": "OrgModel",
+              "class": "OrgModel",
+              "role": "carry",
+              "written_at": 5
             },
             {
               "entity": "UIModel",
@@ -3435,7 +3489,14 @@
           "block": "b1",
           "branch": 0,
           "n": 8,
-          "items": []
+          "items": [
+            {
+              "entity": "HierarchyMetadata",
+              "class": "HierarchyMetadata",
+              "role": "out",
+              "written_at": null
+            }
+          ]
         },
         {
           "from": "AIAssistant",
@@ -3475,7 +3536,14 @@
           "block": "b1",
           "branch": 0,
           "n": 11,
-          "items": []
+          "items": [
+            {
+              "entity": "ModelFolder",
+              "class": "ModelFolder",
+              "role": "out",
+              "written_at": null
+            }
+          ]
         },
         {
           "from": "AIAssistant",
@@ -3497,7 +3565,14 @@
           "block": "b2",
           "branch": 0,
           "n": 13,
-          "items": []
+          "items": [
+            {
+              "entity": "ModelFolder",
+              "class": "ModelFolder",
+              "role": "out",
+              "written_at": null
+            }
+          ]
         },
         {
           "from": "MigrationTools",
@@ -3593,6 +3668,12 @@
               "written_at": 7
             },
             {
+              "entity": "HierarchyMetadata",
+              "class": "HierarchyMetadata",
+              "role": "carry",
+              "written_at": 8
+            },
+            {
               "entity": "MigrationReport",
               "class": "MigrationReport",
               "role": "carry",
@@ -3633,6 +3714,12 @@
               "class": "ModelFolder",
               "role": "carry",
               "written_at": 7
+            },
+            {
+              "entity": "HierarchyMetadata",
+              "class": "HierarchyMetadata",
+              "role": "carry",
+              "written_at": 8
             },
             {
               "entity": "MigrationReport",
@@ -4718,7 +4805,14 @@
           "block": null,
           "branch": null,
           "n": 22,
-          "items": []
+          "items": [
+            {
+              "entity": "FeedbackItem",
+              "class": "FeedbackItem",
+              "role": "out",
+              "written_at": null
+            }
+          ]
         }
       ],
       "blocks": [
@@ -5293,7 +5387,14 @@
           "block": null,
           "branch": null,
           "n": 24,
-          "items": []
+          "items": [
+            {
+              "entity": "ChangeRecord",
+              "class": "ChangeRecord",
+              "role": "out",
+              "written_at": null
+            }
+          ]
         },
         {
           "from": "AIAssistant",
@@ -5328,6 +5429,12 @@
               "class": "OrgModel",
               "role": "carry",
               "written_at": 23
+            },
+            {
+              "entity": "ChangeRecord",
+              "class": "ChangeRecord",
+              "role": "carry",
+              "written_at": 24
             }
           ]
         },
@@ -5364,6 +5471,12 @@
               "class": "OrgModel",
               "role": "carry",
               "written_at": 23
+            },
+            {
+              "entity": "ChangeRecord",
+              "class": "ChangeRecord",
+              "role": "carry",
+              "written_at": 24
             }
           ]
         }
@@ -5652,7 +5765,14 @@
           "block": null,
           "branch": null,
           "n": 10,
-          "items": []
+          "items": [
+            {
+              "entity": "AIAgentSkill",
+              "class": "AIAgentSkill",
+              "role": "in",
+              "written_at": null
+            }
+          ]
         },
         {
           "from": "SuiteTesting",
@@ -5986,7 +6106,14 @@
           "block": "b1",
           "branch": 0,
           "n": 10,
-          "items": []
+          "items": [
+            {
+              "entity": "AIAgentSkill",
+              "class": "AIAgentSkill",
+              "role": "in",
+              "written_at": null
+            }
+          ]
         },
         {
           "from": "WorkflowOrchestration",
@@ -5997,7 +6124,14 @@
           "block": "b1",
           "branch": 0,
           "n": 11,
-          "items": []
+          "items": [
+            {
+              "entity": "ProjectState",
+              "class": "ProjectState",
+              "role": "out",
+              "written_at": null
+            }
+          ]
         },
         {
           "from": "Developer",
@@ -6059,7 +6193,14 @@
           "block": "b2",
           "branch": 0,
           "n": 16,
-          "items": []
+          "items": [
+            {
+              "entity": "SkillRegistry",
+              "class": "SkillRegistry",
+              "role": "out",
+              "written_at": null
+            }
+          ]
         },
         {
           "from": "AIAssistant",
@@ -6076,6 +6217,12 @@
               "class": "AIAgentSkill",
               "role": "carry",
               "written_at": 15
+            },
+            {
+              "entity": "SkillRegistry",
+              "class": "SkillRegistry",
+              "role": "carry",
+              "written_at": 16
             }
           ]
         },
@@ -6094,6 +6241,12 @@
               "class": "AIAgentSkill",
               "role": "carry",
               "written_at": 15
+            },
+            {
+              "entity": "SkillRegistry",
+              "class": "SkillRegistry",
+              "role": "carry",
+              "written_at": 16
             }
           ]
         }
@@ -6488,7 +6641,14 @@
           "block": null,
           "branch": null,
           "n": 13,
-          "items": []
+          "items": [
+            {
+              "entity": "OrgModelMapPage",
+              "class": "OrgModelMapPage",
+              "role": "in",
+              "written_at": null
+            }
+          ]
         }
       ],
       "blocks": []
@@ -6508,23 +6668,50 @@
       "TaskBreakdown"
     ]
   },
+  "verbs": {
+    "input": [
+      "read",
+      "run",
+      "check",
+      "explore",
+      "review",
+      "inspect",
+      "view",
+      "open",
+      "load",
+      "fetch",
+      "query",
+      "consult",
+      "use",
+      "look"
+    ],
+    "deliverable": [
+      "write",
+      "update",
+      "create",
+      "record",
+      "store",
+      "save",
+      "log",
+      "add",
+      "replace",
+      "rename",
+      "mark",
+      "refresh",
+      "draft",
+      "register",
+      "append",
+      "set",
+      "put",
+      "post",
+      "publish",
+      "generate",
+      "produce",
+      "fill",
+      "edit"
+    ]
+  },
   "warnings": [
-    "OrgDocument/orgModel/02/collaboration.md: no sequence diagram; the scene is empty",
-    "OrgDocument/orgModel/01/collaboration.md: step 25 'Draft diagrams and model folders' goes to entity OrgModel but does not start with Read, Write, Update or Create; shown with its caption and no item",
-    "OrgDocument/orgModel/01/collaboration.md: step 30 'Check the models' goes to entity OrgModel but does not start with Read, Write, Update or Create; shown with its caption and no item",
-    "OrgDocument/orgModel/01/collaboration.md: step 31 'Run each skill's checks' goes to entity AIAgentSkill but does not start with Read, Write, Update or Create; shown with its caption and no item",
-    "OrgDocument/orgModel/01/01/collaboration.md: step 11 'Store the issue' goes to entity GitHubIssue but does not start with Read, Write, Update or Create; shown with its caption and no item",
-    "OrgDocument/orgModel/01/01/collaboration.md: step 12 'Record the issue number' goes to entity TaskFile but does not start with Read, Write, Update or Create; shown with its caption and no item",
-    "OrgDocument/orgModel/01/05/collaboration.md: step 5 'Refresh metadata and build the map' goes to entity OrgModel but does not start with Read, Write, Update or Create; shown with its caption and no item",
-    "OrgDocument/orgModel/01/05/01/collaboration.md: step 8 'Record the node and refresh the index' goes to entity HierarchyMetadata but does not start with Read, Write, Update or Create; shown with its caption and no item",
-    "OrgDocument/orgModel/01/05/01/collaboration.md: step 11 'Replace the stubs' goes to entity ModelFolder but does not start with Read, Write, Update or Create; shown with its caption and no item",
-    "OrgDocument/orgModel/01/05/01/collaboration.md: step 13 'Rename folders and rewrite links' goes to entity ModelFolder but does not start with Read, Write, Update or Create; shown with its caption and no item",
-    "OrgDocument/orgModel/01/05/03/collaboration.md: step 22 'Log each item with its screen' goes to entity FeedbackItem but does not start with Read, Write, Update or Create; shown with its caption and no item",
-    "OrgDocument/orgModel/01/06/collaboration.md: step 24 'Mark implemented' goes to entity ChangeRecord but does not start with Read, Write, Update or Create; shown with its caption and no item",
-    "OrgDocument/orgModel/01/07/collaboration.md: step 10 'Run each skill's checks' goes to entity AIAgentSkill but does not start with Read, Write, Update or Create; shown with its caption and no item",
-    "OrgDocument/orgModel/01/08/collaboration.md: step 10 'Run the skill and its gate' goes to entity AIAgentSkill but does not start with Read, Write, Update or Create; shown with its caption and no item",
-    "OrgDocument/orgModel/01/08/collaboration.md: step 11 'Save progress' goes to entity ProjectState but does not start with Read, Write, Update or Create; shown with its caption and no item",
-    "OrgDocument/orgModel/01/08/collaboration.md: step 16 'Add it to the catalogue' goes to entity SkillRegistry but does not start with Read, Write, Update or Create; shown with its caption and no item",
-    "OrgDocument/orgModel/03/collaboration.md: step 13 'Explore the updated model' goes to entity OrgModelMapPage but does not start with Read, Write, Update or Create; shown with its caption and no item"
+    "OrgDocument/orgModel/02/collaboration.md: no sequence diagram; the scene is empty"
   ]
 }

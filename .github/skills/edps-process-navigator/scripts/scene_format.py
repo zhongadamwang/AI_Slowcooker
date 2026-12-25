@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check Process Navigator scene data against references/scene-data-format.md (format 1.1).
+"""Check Process Navigator scene data against references/scene-data-format.md (format 1.2).
 
 Usage:
   python3 scene_format.py FILE [FILE ...]
@@ -8,15 +8,15 @@ import json
 import sys
 
 FORMAT = "process-navigator-scenes"
-VERSION = "1.1"
-TOP = ["format", "format_version", "generated_at", "sources", "processes", "scenes", "organization", "warnings"]
+VERSION = "1.2"
+TOP = ["format", "format_version", "generated_at", "sources", "processes", "scenes", "organization", "verbs", "warnings"]
 TYPES = {"actor", "boundary", "control", "entity"}
 ARROWS = {"->>": "request", "->": "request", "-x": "request", "-->>": "reply", "-->": "reply", "--x": "reply",
           "-)": "async", "--)": "async"}
 BLOCK_KINDS = {"alt", "opt", "loop", "par", "critical", "break"}
 FIGURES = {"person", "team", "boundary", "control", "entity"}
 ITEM_ROLES = {"in", "out", "carry"}
-SOURCE_KINDS = {"index", "collaboration", "domain-model"}
+SOURCE_KINDS = {"index", "collaboration", "domain-model", "settings"}
 
 
 def _is(value, kind):
@@ -90,6 +90,12 @@ def validate(doc):
     if _shape(org, {"domain_model": "ostr", "classes": "list"}, "organization", errors):
         if not all(isinstance(c, str) and c for c in org["classes"]):
             errors.append("organization.classes must be an array of class names")
+    verbs = doc["verbs"]
+    if _shape(verbs, {"input": "list", "deliverable": "list"}, "verbs", errors):
+        if not all(isinstance(v, str) and v.isalpha() and v == v.lower() for v in verbs["input"] + verbs["deliverable"]):
+            errors.append("verbs must list lower-case single words")
+        elif set(verbs["input"]) & set(verbs["deliverable"]):
+            errors.append(f"verbs {sorted(set(verbs['input']) & set(verbs['deliverable']))} are both input and deliverable")
     if not isinstance(doc["scenes"], list) or not isinstance(doc["processes"], list):
         errors.append("processes and scenes must be arrays")
         return errors

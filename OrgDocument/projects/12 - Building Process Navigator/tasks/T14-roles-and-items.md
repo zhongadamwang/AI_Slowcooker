@@ -64,6 +64,8 @@ Covers R-006, R-007, R-015, R-018 (goals SC-002, SC-003).
 | 01/08 | 16 | Skill Creation | Skill Registry | Add it to the catalogue |
 | 03 | 13 | Developer | Org Model Map Page | Explore the updated model |
 
-  Whether verbs such as Record, Store, Save, Log, Add, Replace, Rename, Mark or Refresh should also count as deliverables (and Run, Check or Explore as inputs) is left to the owner; the models are not changed.
+  Whether verbs such as Record, Store, Save, Log, Add, Replace, Rename, Mark or Refresh should also count as deliverables (and Run, Check or Explore as inputs) was left to the owner; the models are not changed.
+
+**Owner's answers (2026-12-24, [item-verb-answers.md](../artifacts/Source%20Materials/item-verb-answers.md))**: the change verbs are deliverables, Run, Check and Explore are inputs, and the verb lists are a general default in the skill that an organization extends or replaces in `OrgDocument/orgModel/navigator-settings.json` (R-018 revised, R-022 added). Applied in `edps-process-navigator` 0.6.0, scene data format 1.2 (top-level `verbs`, source kind `settings`; 37 tests). The question counted 10 change verbs and 6 use verbs; the data has 11 (Record twice, Store, Save, Log, Add, Replace, Rename, Mark, Refresh, Draft) and 5 (Run three times, Check, Explore). All 16 now give an item: 53 inputs, 66 deliverables and 94 carried items, and the only warning left is model 02's missing diagram. This organization needs no settings file, since the defaults cover its verbs.
 - `run_suite.py`: 109 of 109.
 

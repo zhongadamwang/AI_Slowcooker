@@ -3,9 +3,10 @@
   "generated_at": "2026-12-16T00:00:00Z",
   "source_files": [
     "process-navigator-description.md",
-    "open-question-answers.md"
+    "open-question-answers.md",
+    "item-verb-answers.md"
   ],
-  "total_requirements": 21,
+  "total_requirements": 22,
   "requirements": [
     {
       "id": "R-001",
@@ -205,12 +206,13 @@
       "source_file": "open-question-answers.md",
       "location_hint": "answer to OQ-7",
       "section": "Inputs and deliverables",
-      "text": "The items shown moving shall be derived from the collaboration diagrams as they are: a message from a control to an entity that reads it is an input from that entity, one that writes it is a deliverable into it, and a reply carries what the steps before it wrote; each item is drawn with its entity's icon, and the models are not changed for the navigator.",
+      "text": "The items shown moving shall be derived from the collaboration diagrams as they are: a message to an entity whose caption starts with an input verb (Read, Run, Check, Explore and the like) is an input from that entity, one that starts with a deliverable verb (Write, Update, Create, Record, Store, Save, Add and the like) is a deliverable into it, and a reply carries what was written since its request; each item is drawn with its entity's icon, and the models are not changed for the navigator.",
       "tags": [
         "functional",
         "constraint"
       ],
-      "confidence": 0.95
+      "confidence": 0.95,
+      "revised": "2026-12-24, item-verb-answers.md: more verbs, default list with organization override"
     },
     {
       "id": "R-019",
@@ -246,6 +248,18 @@
       ],
       "confidence": 0.95,
       "revised": "2026-12-24, CHG-003: per-organization figure sets"
+    },
+    {
+      "id": "R-022",
+      "source_file": "item-verb-answers.md",
+      "location_hint": "answer on where the verb lists live",
+      "section": "Inputs and deliverables",
+      "text": "The input and deliverable verbs shall be a general default list in the skill, which an organization can extend or replace in a settings file beside its figure set (OrgDocument/orgModel/navigator-settings.json); a message to an entity with a verb in neither list shall be shown without an item and reported.",
+      "tags": [
+        "functional",
+        "constraint"
+      ],
+      "confidence": 0.95
     }
   ],
   "glossary_suspects": [

@@ -3,7 +3,7 @@ name: edps-process-navigator
 description: Build the Process Navigator for an organization - one self-contained HTML page that plays each process level in OrgDocument/orgModel as a scene for people who do not read sequence diagrams. Each collaboration diagram becomes a stage of flat, game-style SVG figures, played message by message with next/back controls, a caption, and the input or deliverable each step moves (entity Read is an input, Write/Update/Create a deliverable). Stepping into a decomposed control plays its sub-model's scene. The figures and item icons are designed for each organization from its own context and model, kept with its org model as navigator-figure-set.js and checked against a contract; a neutral default set is used until then. Covers every process in hierarchy-index.json, opens from disk with no server, and links both ways with the Org Model Map. Use when the user wants a process explained or presented as a story, wants the navigator built or refreshed, or wants the organization's figure set designed or updated.
 license: MIT
 metadata:
-  version: 0.5.0
+  version: 0.6.0
   last-updated: "2026-12-24"
 ---
 
@@ -19,10 +19,11 @@ Play an organization's processes as scenes. Where the Org Model Map is the struc
 - Each model's `collaboration.md`: its participants, stereotypes and messages, in order, with `alt`/`opt`/`loop` blocks.
 - The `domain-model.md` beside each collaboration diagram, and the organization's `OrgDocument/orgModel/domain-model.md`: the items (entities) shared by every process.
 - `OrgDocument/orgModel/navigator-figure-set.js`, the organization's figure set, when it has one (see [Figure Sets](#figure-sets)).
+- `OrgDocument/orgModel/navigator-settings.json`, when the organization's diagrams use verbs the defaults do not know (see [Verbs and Settings](references/scene-data-format.md#verbs-and-settings)).
 
 ## Outputs
 
-- The scene data: one JSON document in [scene data format 1.1](references/scene-data-format.md) with every process, every scene, its participants (with figure and class), boxes, steps (with the items they move) and blocks, the sub-scene links, the organization's master data classes and warnings.
+- The scene data: one JSON document in [scene data format 1.2](references/scene-data-format.md) with every process, every scene, its participants (with figure and class), boxes, steps (with the items they move) and blocks, the sub-scene links, the organization's master data classes and warnings.
 - One self-contained HTML page (`process-navigator.html`) with the scene data and figure set embedded. It opens from disk with no server.
 - The organization's figure set, `OrgDocument/orgModel/navigator-figure-set.js`, and a figure sheet for the owner to review.
 
@@ -98,9 +99,11 @@ Each participant gets its figure: an actor is a `person`, or a `team` when it is
 
 | Message | Item |
 |---|---|
-| To an entity, caption starting with Read | `in`: an input from that entity |
-| To an entity, caption starting with Write, Update or Create | `out`: a deliverable into that entity |
+| To an entity, caption starting with an input verb (Read, Run, Check, Explore, Review, ...) | `in`: an input from that entity |
+| To an entity, caption starting with a deliverable verb (Write, Update, Create, Record, Store, Save, Add, ...) | `out`: a deliverable into that entity |
 | A reply | `carry`: each entity written since the reply's request, with the step that wrote it |
+
+The verb lists are general English defaults. When the organization's diagrams use other verbs, add them (or move a default to the other list, or replace the defaults) in `OrgDocument/orgModel/navigator-settings.json`; the format is in [Verbs and Settings](references/scene-data-format.md#verbs-and-settings). An invalid settings file stops the build with `ERROR`.
 
 The builder validates its result with `scene_format.py` and exits 1 if it breaks the format.
 
@@ -114,7 +117,7 @@ Each problem is printed as `WARNING ...` and kept in `warnings`; nothing is drop
 | `note is not played` / `could not be read` | A line the navigator does not play |
 | `which the index does not list; no sub-scene` | A decomposition link to a folder the index does not have; refresh the index |
 | `no participant of the model above decomposes into it` | A sub-model with no `%% Decomposition:` line above it |
-| `goes to entity X but does not start with Read, Write, Update or Create` | The step is shown with its caption and no item; reword the caption if it moves something |
+| `goes to entity X but 'verb' is neither an input nor a deliverable verb` | The step is shown with its caption and no item; add the verb to `navigator-settings.json`, or reword the caption |
 | `reply ... has no request ... before it` | A reply that answers no earlier request; it carries no items |
 
 Check a file with `python3 .github/skills/edps-process-navigator/scripts/scene_format.py "<folder>/scene-data.json"`.

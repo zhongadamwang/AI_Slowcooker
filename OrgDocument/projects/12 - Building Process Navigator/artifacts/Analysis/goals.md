@@ -5,7 +5,7 @@ Let people who do not read sequence diagrams see how the organization's processe
 
 ## Success Criteria
 - SC-001: Every process listed in hierarchy-index.json, at every level, can be opened and played as a scene, and the organization's domain model supplies the shared items. *(Ref: R-011, R-012, R-019)*
-- SC-002: Every message of a scene can be stepped through, forward and back, with its caption and, for a read or write, the moving item drawn with its entity's icon. *(Ref: R-006, R-007, R-018, R-020)*
+- SC-002: Every message of a scene can be stepped through, forward and back, with its caption and, for an input or deliverable, the moving item drawn with its entity's icon. *(Ref: R-006, R-007, R-018, R-020, R-022)*
 - SC-003: Each participant is drawn with the figure for its stereotype and role, from the organization's own set of SVG drawings, designed from its context and model. *(Ref: R-004, R-005, R-015, R-021)*
 - SC-004: The navigator is one HTML page that opens in a browser with no server. *(Ref: R-016)*
 - SC-005: From any scene the user reaches the model's flow, domain model and sub-processes, and the same model on the org model map; the map links back to the scene. *(Ref: R-013, R-014, R-017)*
@@ -29,5 +29,5 @@ Let people who do not read sequence diagrams see how the organization's processe
 None. The one open question (how alt/else, opt and loop blocks are played) was answered on 2026-12-24 in T15: the viewer picks a branch, with defaults; see the [scene design note](../Design/scene-design.md#branches-and-repeats). *(Ref: R-019, R-020)*
 
 ---
-**Traceability:** Extracted from requirements: R-001 to R-021
+**Traceability:** Extracted from requirements: R-001 to R-022
 **Generated:** 2026-12-24T00:00:00Z
