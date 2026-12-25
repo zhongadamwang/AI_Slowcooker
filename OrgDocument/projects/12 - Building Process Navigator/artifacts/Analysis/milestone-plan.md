@@ -17,6 +17,8 @@
 
 **Criteria**: The owner has approved the scene design and accepted the figure set.
 
+**Reached**: 2026-12-24 (T15 approved, T16 accepted), on the first working day against a target of working day 6.21.
+
 ## M3 - Navigator playable
 
 **Target**: working day 25.21  
