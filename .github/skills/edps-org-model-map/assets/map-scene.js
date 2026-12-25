@@ -455,7 +455,33 @@
     };
   }
 
-  const api = { modelFolders, modelForFolder, PALETTE, words, typeWords, ghostCard, placeholderCard, index, interior, levelBubbles, sceneFor, levelScene, treeRows, ancestors,
+  /* The map data (2.2 shape) a level page draws, from that level's data (level data format 3.0) and the model index
+   * (every model's folder, id, name, level, parent and children). Other models become stubs with a name and a place
+   * in the tree but no inside, so the focus view draws them as rings; entities at the far end of a relationship are
+   * stubs in their own model, so a line to them ends at that model's ring. */
+  function levelDocument(level, modelIndex) {
+    const byFolder = {};
+    for (const m of modelIndex.models) byFolder[m.folder] = m;
+    const idOf = folder => (folder === null || folder === undefined || !byFolder[folder] ? null : byFolder[folder].id);
+    const own = level.model, childBoxes = own.child_boundaries || {};
+    const models = modelIndex.models.map(m => (m.id === own.id ? Object.assign({}, own) : {
+      id: m.id, name: m.name, process: m.parent === null ? null : m.id.split("/")[0], level: m.level, parent: idOf(m.parent),
+      children: m.children.map(idOf).filter(Boolean), boundary: childBoxes[m.id] || null, diagram: null, domain_model: null,
+      boundaries: [], entities: [], placeholders: [], linked_models: [],
+    }));
+    const far = level.far_entities.map(f => ({ id: f.id, model: f.model, boundary: null, name: f.name, participant: f.id.split("/").pop(),
+      class: f.class, class_source: null, properties: [], operations: [], owner: null, placed_under: null, home: null, far: true }));
+    const levels = {};
+    for (const m of models) (levels[m.level] = levels[m.level] || []).push(m.id);
+    return {
+      format: "org-model-map", format_version: "2.2", generated_at: "", sources: [], models,
+      levels: Object.keys(levels).map(Number).sort((a, b) => a - b).map(l => ({ level: l, models: levels[l] })),
+      boundaries: level.boundaries, entities: level.entities.concat(far), relationships: level.relationships,
+      placeholders: level.placeholders, class_homes: level.class_homes || [], warnings: level.warnings,
+    };
+  }
+
+  const api = { levelDocument, modelFolders, modelForFolder, PALETTE, words, typeWords, ghostCard, placeholderCard, index, interior, levelBubbles, sceneFor, levelScene, treeRows, ancestors,
                 targetFor, ringsFor, focusBubbles, focusScene, highlightFor, relTexts, entityCard, lineCard };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.MapScene = api;

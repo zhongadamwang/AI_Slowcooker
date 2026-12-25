@@ -93,15 +93,19 @@ class BuildTest(unittest.TestCase):
         (self.org / "01" / "01" / "folder-creation.log").unlink()  # the fixture's record of that decomposition
         self.refresh()
         report = self.run_build()
-        self.assertEqual(report["removed"], ["01/01/01/level-data.js"])
+        self.assertIn("01/01/01/level-data.js", report["removed"])  # and its page files
+        self.assertTrue(all(r.startswith("01/01/01/") for r in report["removed"]), report["removed"])
         self.assertFalse((self.nav / "01" / "01" / "01").exists())
         self.assertIn("01/01/level-data.js", report["written"])  # its sub-model box is gone
 
     def test_named_folder_is_rebuilt_whatever_its_inputs(self):
         self.run_build()
-        report = self.run_build(force=["01/01"])
-        self.assertEqual(report["written"], ["01/01/level-data.js"])
-        self.assertEqual(self.run_build(force=["."])["written"], ["level-data.js"])
+        report = self.run_build(force=["01/01"])  # every file of that level, and nothing else
+        self.assertIn("01/01/level-data.js", report["written"])
+        self.assertTrue(all(w.startswith("01/01/") and w.count("/") == 2 for w in report["written"]), report["written"])
+        root = self.run_build(force=["."])["written"]
+        self.assertIn("level-data.js", root)
+        self.assertTrue(all("/" not in w for w in root), root)
 
     def test_change_to_the_organization_reads_everything_but_writes_only_what_changed(self):
         self.run_build()

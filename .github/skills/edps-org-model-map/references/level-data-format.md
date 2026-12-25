@@ -21,6 +21,7 @@ A **level** is a model folder relative to the orgModel (`"01"`, `"01/05"`), or `
 | `relationships` | array of Relationship | Relationships with at least one end drawn here (2.2 Relationship), sorted by `id` |
 | `placeholders` | array of Placeholder | The model's planned controls (2.2 Placeholder), sorted by `id` |
 | `classes` | array of Class | Classes whose home is this level, with their members, sorted by `class` |
+| `class_homes` | array of ClassHome | Where the classes of this level's single-ended relationships are defined (2.2 ClassHome), so a ghost chip can name its home; sorted by class |
 | `warnings` | array of string | The whole build's warnings that concern this level |
 
 There is no timestamp: building an unchanged level gives identical text, which lets a build compare a level's inputs with what it last wrote.
@@ -31,6 +32,7 @@ The 2.2 Model, except:
 
 - `entities` lists every entity in `entities`, including those declared in another diagram.
 - `linked_models` lists the **folders** of the levels holding a far entity.
+- `child_boundaries` (object) gives, for each child model id, the box of this level it sits in, or null when it is outside every box; the page draws the sub-model's icon there.
 - For the organization level, `boundaries` holds one box, `organisation#Organization master data`, and `children` the processes.
 
 ## Entity
@@ -79,6 +81,7 @@ Listed at the class's home: the model whose `domain-model.md` entities table def
 - An entity with a `home` carries no members; `home` is never the level's own folder.
 - Every relationship has an end drawn here, and every end is an entity or a far entity.
 - `far_entities`, `relationships`, `placeholders` and `classes` are sorted and do not repeat.
+- `model.child_boundaries` names every child, and each box it names is a box of this level.
 
 ## Building
 

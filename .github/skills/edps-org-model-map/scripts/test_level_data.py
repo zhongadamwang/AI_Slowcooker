@@ -69,6 +69,7 @@ class LevelDataTest(unittest.TestCase):
         self.assertEqual(child["model"]["id"], "order-process/Orders")
         self.assertEqual([b["label"] for b in child["boundaries"]], ["Order Intake"])
         self.assertEqual(child["model"]["children"], ["order-process/Pricing"])
+        self.assertEqual(child["model"]["child_boundaries"], {"order-process/Pricing": "order-process/Orders#Order Intake"})
         self.assertNotIn("Ledger", json.dumps(child))  # nothing of the other process
 
     def test_entity_declared_at_another_level_is_drawn_here_with_its_home(self):

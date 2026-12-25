@@ -1,5 +1,6 @@
 """The shared files of the Model navigation folder: what every level's pages load from `shared/`.
 
+  model-navigation.js                  where a page sits, links to other levels, loading another level's data
   map-scene.js, map-page.js            the Org Model Map's page scripts (edps-org-model-map)
   figure-core.js, navigator-*.js       the Process Navigator's page scripts (edps-process-navigator)
   navigator-figure-set.js              the organization's figure set, copied from the orgModel (the skill's neutral
@@ -30,6 +31,7 @@ FIGURE_SET_FILE = "navigator-figure-set.js"
 INDEX_FILE = "model-index.js"
 INDEX_FORMAT, INDEX_VERSION = "model-navigation-index", "1.0"
 PAGE_SCRIPTS = {
+    "model-navigation.js": HERE.parent / "assets" / "model-navigation.js",
     "map-scene.js": MAP_SKILL / "assets" / "map-scene.js",
     "map-page.js": MAP_SKILL / "assets" / "map-page.js",
     "figure-core.js": check_figures.CORE,

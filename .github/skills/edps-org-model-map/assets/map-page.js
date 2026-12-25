@@ -1,8 +1,17 @@
-/* Org Model Map — page: reads the embedded map data and renders scenes from map-scene.js to SVG. */
+/* Org Model Map — page: reads the map data and renders scenes from map-scene.js to SVG.
+ *
+ * Two modes. The single page embeds the whole map data. A level page (Model navigation: <body data-folder>) draws
+ * one model level from its level-data.js and the shared model index; moving to another model opens that level's
+ * page, and an entity defined at another level loads its properties from its home level's data. */
 (function () {
   "use strict";
-  const DATA = JSON.parse(document.getElementById("org-model-map-data").textContent);
-  const CONFIG = JSON.parse((document.getElementById("org-model-map-config") || {}).textContent || "{}");
+  const MN = window.ModelNavigation, HERE = MN && MN.here ? MN.here() : null;
+  const LEVEL = HERE !== null && MN.levels[HERE] ? MN.levels[HERE].map : null;  // this level's data, on a level page
+  const DATA = LEVEL ? MapScene.levelDocument(LEVEL, MN.index)
+    : JSON.parse(document.getElementById("org-model-map-data").textContent);
+  const CONFIG = LEVEL ? { navigator: "process-navigator.html" }
+    : JSON.parse((document.getElementById("org-model-map-config") || {}).textContent || "{}");
+  const FOLDER_OF = LEVEL ? Object.fromEntries(MN.index.models.map(m => [m.id, m.folder])) : null;
   const IX = MapScene.index(DATA);
   const FOLDERS = MapScene.modelFolders(DATA);  // shared with the Process Navigator's scene ids
   const NS = "http://www.w3.org/2000/svg";
@@ -13,7 +22,8 @@
   const REDUCED = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   let current = [];   // bubbles last drawn: {model, x, y, r, role}
   let anim = null;
-  const open = new Set(DATA.models.map(m => m.id));  // tree rows whose submodels are shown
+  // tree rows whose submodels are shown: all of them, or on a level page the path down to the level
+  const open = new Set(LEVEL ? MapScene.ancestors(IX, LEVEL.model.id) : DATA.models.map(m => m.id));
 
   function el(tag, attrs, parent, text) {
     const n = document.createElementNS(NS, tag);
@@ -106,8 +116,10 @@
       if (e.dot) {
         el("circle", { cx: e.x, cy: e.y, r: e.dotR, fill: stroke }, g);
       } else {
+        const elsewhere = LEVEL && IX.E.get(e.id).home !== null && IX.E.get(e.id).home !== undefined;  // defined at another level
         el("rect", { x: e.x - e.w / 2, y: e.y - e.h / 2, width: e.w, height: e.h, rx: e.h / 2, fill: "#fff",
-                     stroke: sel ? "#FF6B8B" : stroke, "stroke-width": sel ? 3.5 : 1.8 }, g);
+                     stroke: sel ? "#FF6B8B" : stroke, "stroke-width": sel ? 3.5 : 1.8, "stroke-dasharray": elsewhere ? "5 3" : null,
+                     "data-elsewhere": elsewhere ? "true" : null }, g);
         el("text", { x: e.x, y: e.y + 4, "text-anchor": "middle", "font-size": 12, "font-weight": 700, fill: "#2B2F4A" }, g, fit(e.name, e.w - 10));
       }
       const ownerName = e.under ? (IX.M.get(e.under) || IX.P.get(e.under)).name : null;
@@ -205,6 +217,20 @@
     h += c.properties.length
       ? "<table>" + c.properties.map(p => `<tr><td>${esc(p.name)}</td><td class="t">${esc(p.typeLabel)}</td></tr>`).join("") + "</table>"
       : `<div class="empty">No properties recorded yet.</div>`;
+    const e = IX.E.get(eid);
+    if (LEVEL && e.home !== null && e.home !== undefined) {
+      const home = MN.byFolder(MN.index)[e.home];
+      h += `<h2>Defined at</h2><div class="rel"><a href="${esc(MN.href(HERE, e.home, "org-model-map.html"))}">${esc(home ? home.name : e.home)}</a>` +
+           ` · this level uses it</div>`;
+      if (!e.loaded) {  // its members are at its home: load that level's data once
+        e.loaded = true;
+        MN.load(e.home, d => {
+          const cls = d && d.map.classes.find(x => x.class === e.class);
+          if (cls) { e.properties = cls.properties; e.operations = cls.operations; }
+          if (state.entity === eid) pickEntity(eid);
+        });
+      }
+    }
     if (c.relationships.length) h += "<h2>Relationships</h2>" + c.relationships.map(relRow).join("");
     showCard(h);
     redraw();
@@ -255,7 +281,7 @@
     const f = state.selected;
     document.getElementById("hint").textContent = !f ? `Level ${state.level} · click a model to explore, or a line for its details`
       : picked() ? "Esc or click empty space to clear the selection"
-      : `${IX.M.get(f).name} · click an entity, a line or a ring · Esc for the level overview`;
+      : `${IX.M.get(f).name} · click an entity, a line or a ring · ${LEVEL ? (IX.M.get(f).parent ? "Esc to go up a level" : "a ring opens its level") : "Esc for the level overview"}`;
   }
 
   const size = () => ({ w: Math.max(320, svg.clientWidth || 800), h: Math.max(320, svg.clientHeight || 600) });
@@ -296,6 +322,7 @@
 
   /* The address names the focused model (#model=<folder>), and the navigator link plays it. */
   function syncLinks() {
+    if (LEVEL) return;  // a level page's links are fixed: its navigator sits beside it
     const folder = state.selected ? FOLDERS[state.selected] : null;
     if (history.replaceState) history.replaceState(null, "", folder ? `#model=${folder}` : location.pathname + location.search);
     const link = document.getElementById("navlink");
@@ -311,6 +338,10 @@
   /* Select (focus) a model from either view: the tree highlights it, expanding its ancestors, and
    * the relationship view moves it to the centre. */
   function select(mid) {
+    if (LEVEL && mid !== LEVEL.model.id) {  // another model: open its level's map
+      if (FOLDER_OF[mid] !== undefined) location.href = MN.href(HERE, FOLDER_OF[mid], "org-model-map.html");
+      return;
+    }
     if (state.selected === mid) return;
     clearPick();
     state.selected = mid;
@@ -333,6 +364,24 @@
     show();
   }
 
+  /* A level page's header: the path from the organization (every level a link), Up, and the level's navigator. */
+  function levelHeader() {
+    const trail = MN.trail(MN.index, HERE), crumbs = document.getElementById("crumbs");
+    document.title = `Org Model Map · ${trail[trail.length - 1].name}`;
+    crumbs.hidden = false;
+    crumbs.replaceChildren(...trail.flatMap((m, i) => {
+      const node = i < trail.length - 1 ? Object.assign(document.createElement("a"), { href: MN.href(HERE, m.folder, "org-model-map.html") })
+        : document.createElement("b");
+      node.textContent = m.name;
+      return i ? [Object.assign(document.createElement("span"), { className: "sep", textContent: "›" }), node] : [node];
+    }));
+    const up = document.getElementById("uplink");
+    if (trail.length > 1) { up.hidden = false; up.href = MN.href(HERE, trail[trail.length - 2].folder, "org-model-map.html"); }
+    document.getElementById("levels").style.display = "none";
+    const nav = document.getElementById("navlink");
+    if (nav) { nav.hidden = false; nav.href = CONFIG.navigator; }
+  }
+
   window.__orgModelMap = { data: DATA, state, select, goLevel, showLevel: goLevel, pickEntity, pickPlaceholder, scene: null, drawn: null };
   // entity, line and submodel clicks stop here; any other click clears the card
   svg.addEventListener("click", () => { if (picked()) { clearPick(); redraw(); } });
@@ -341,11 +390,17 @@
   document.addEventListener("keydown", ev => {
     if (ev.key !== "Escape") return;
     if (picked()) { clearPick(); redraw(); }
+    else if (LEVEL) { if (IX.M.get(LEVEL.model.id).parent) select(IX.M.get(LEVEL.model.id).parent); }
     else if (state.selected) goLevel(IX.M.get(state.selected).level);
   });
   document.getElementById("treeRoot").setAttribute("role", "tree");
   window.addEventListener("hashchange", () => { const mid = modelInAddress(); if (mid) select(mid); });
   renderTree();
-  const asked = modelInAddress();
-  if (asked) select(asked); else goLevel(0);
+  if (LEVEL) {
+    levelHeader();
+    select(LEVEL.model.id);
+  } else {
+    const asked = modelInAddress();
+    if (asked) select(asked); else goLevel(0);
+  }
 })();

@@ -19,7 +19,7 @@ SOURCE_KINDS = {"index", "hierarchy-metadata", "domain-model"}
 VISIBILITY = {"public", "private", "protected", "package"}
 KINDS = {"association", "dependency", "inheritance", "realization", "composition", "aggregation", "link"}
 
-STR, OSTR, INT, BOOL, LIST = "string", "string|null", "integer", "boolean", "array"
+STR, OSTR, INT, BOOL, LIST, OBJ = "string", "string|null", "integer", "boolean", "array", "object"
 FIELDS = {
     "sources": {"path": STR, "kind": STR, "process": OSTR, "last_updated": OSTR},
     "models": {"id": STR, "name": STR, "process": OSTR, "level": INT, "parent": OSTR, "children": LIST,
@@ -55,6 +55,8 @@ def _type_ok(value, kind):
         return isinstance(value, int) and not isinstance(value, bool)
     if kind == BOOL:
         return isinstance(value, bool)
+    if kind == OBJ:
+        return isinstance(value, dict)
     return isinstance(value, list)
 
 
@@ -308,7 +310,7 @@ def validate(doc):
 LEVEL_FORMAT = "org-model-map-level"
 LEVEL_VERSION = "3.0"
 LEVEL_TOP = ["format", "format_version", "folder", "model", "boundaries", "entities", "far_entities",
-             "relationships", "placeholders", "classes", "warnings"]
+             "relationships", "placeholders", "classes", "class_homes", "warnings"]
 LEVEL_FIELDS = {
     "boundaries": FIELDS["boundaries"],
     "entities": {**FIELDS["entities"], **FIELDS_21["entities"], "home": OSTR},
@@ -316,6 +318,7 @@ LEVEL_FIELDS = {
     "relationships": FIELDS["relationships"],
     "placeholders": FIELDS_21["placeholders"],
     "classes": {"class": STR, "properties": LIST, "operations": LIST},
+    "class_homes": CLASS_HOME,
 }
 
 
@@ -334,7 +337,7 @@ def validate_level(doc):
         errors.append("folder must be a string")
     if not isinstance(doc["warnings"], list) or not all(isinstance(w, str) for w in doc["warnings"]):
         errors.append("warnings must be an array of strings")
-    model_fields = {**FIELDS["models"], **FIELDS_21["models"]}
+    model_fields = {**FIELDS["models"], **FIELDS_21["models"], "child_boundaries": OBJ}
     if not _shape(doc["model"], model_fields, "model", errors):
         return errors
     for name, fields in LEVEL_FIELDS.items():
@@ -384,6 +387,11 @@ def validate_level(doc):
         for x in ends:
             if x not in E and x not in F:
                 errors.append(f"relationship {r['id']}: end {x} is neither an entity nor a far entity")
+    if sorted(m["child_boundaries"]) != sorted(m["children"]):
+        errors.append("model.child_boundaries must name the box of every child, and only the children")
+    for child, box in m["child_boundaries"].items():
+        if box is not None and box not in B:
+            errors.append(f"model.child_boundaries: {child} is in {box}, which is not a box of this level")
     for p in doc["placeholders"]:
         if p["model"] != m["id"] or p["id"] not in m["placeholders"]:
             errors.append(f"placeholder {p['id']}: must belong to this level's model")

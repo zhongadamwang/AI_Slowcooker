@@ -133,12 +133,18 @@ def level_data(doc, folder, orgmodel_dir):
     classes = [{"class": c, "properties": defined[c]["properties"], "operations": defined[c]["operations"]}
                for (p, c), h in sorted(homes.items()) if p == pkey and h == mid and c in defined]
     # linked models: the folders of the levels at the far end of a relationship
-    model = dict(me, entities=order, linked_models=sorted({folders[f["model"]] for f in far.values()} - {folder}))
+    model = dict(me, entities=order, linked_models=sorted({folders[f["model"]] for f in far.values()} - {folder}),
+                 child_boundaries={c: M[c]["boundary"] for c in me["children"]})
+    # where the classes of single-ended relationships (ghost chips) are defined, for the page to say so
+    related = {r["source_class"] for r in rels if r.get("source_entity") is None} | \
+              {r["target_class"] for r in rels if r.get("target_entity") is None}
+    class_homes = [{"class": c, "process": pkey, "model": h} for (p, c), h in sorted(homes.items())
+                   if p == pkey and c in related]
     warnings = [w for w in doc["warnings"] if w.startswith(tuple(order)) or w.startswith(mid + ":")
                 or (me["diagram"] and me["diagram"].rsplit("/", 1)[0] + "/" in w)]
     box_list = sorted(boxes.values(), key=lambda x: me["boundaries"].index(x["id"]))  # the diagram's order
     return _finish(folder, model, box_list, [entities[i] for i in order], far, rels,
-                   [p for p in doc.get("placeholders", []) if p["model"] == mid], classes, warnings)
+                   [p for p in doc.get("placeholders", []) if p["model"] == mid], classes, warnings, class_homes)
 
 
 def _organization_level(doc, me, org):
@@ -168,8 +174,9 @@ def _organization_level(doc, me, org):
                          target_entity=ids[r["target_class"]], cross_boundary=False, cross_model=False))
     classes = [{"class": c, "properties": defined[c]["properties"], "operations": defined[c]["operations"]}
                for c in master if c in defined]
-    model = dict(me, boundaries=[b["id"] for b in boxes], entities=[e["id"] for e in entities], linked_models=[])
-    return _finish("", model, boxes, entities, {}, rels, [], classes, [])
+    model = dict(me, boundaries=[b["id"] for b in boxes], entities=[e["id"] for e in entities], linked_models=[],
+                 child_boundaries={c: None for c in me["children"]})
+    return _finish("", model, boxes, entities, {}, rels, [], classes, [], [])
 
 
 def _words(cls):
@@ -177,7 +184,7 @@ def _words(cls):
     return re.sub(r"([A-Z]{2,})([A-Z][a-z])", r"\1 \2", re.sub(r"([a-z0-9])([A-Z])", r"\1 \2", cls))
 
 
-def _finish(folder, model, boxes, entities, far, rels, placeholders, classes, warnings):
+def _finish(folder, model, boxes, entities, far, rels, placeholders, classes, warnings, class_homes):
     return {
         "format": LEVEL_FORMAT, "format_version": LEVEL_VERSION, "folder": folder, "model": model,
         "boundaries": boxes, "entities": entities,
@@ -185,6 +192,7 @@ def _finish(folder, model, boxes, entities, far, rels, placeholders, classes, wa
         "relationships": sorted(rels, key=lambda r: r["id"]),
         "placeholders": sorted(placeholders, key=lambda p: p["id"]),
         "classes": sorted(classes, key=lambda c: c["class"]),
+        "class_homes": class_homes,
         "warnings": list(dict.fromkeys(warnings)),
     }
 
