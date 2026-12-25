@@ -6,8 +6,8 @@
   "collaboration_mode": "solo",
   "created": "2026-12-16",
   "last_updated": "2026-12-24",
-  "status": "Initialized",
-  "version": "1.22.0",
+  "status": "Complete",
+  "version": "2.0.0",
   "evolution_history": [
     {
       "version": "1.0.0",
@@ -147,6 +147,12 @@
       "version": "1.22.0",
       "date": "2026-12-24",
       "change": "T25 complete: owner walkthrough of the navigator, \"Everything looks good\"; no feedback to resolve",
+      "changed_by": "edps-project-document-management"
+    },
+    {
+      "version": "2.0.0",
+      "date": "2026-12-24",
+      "change": "T26 complete: edps-process-navigator 1.0.0 documented, edps-orgmodel-update rebuilds the navigator, change summary written; owner signed off; project Complete",
       "changed_by": "edps-project-document-management"
     }
   ],

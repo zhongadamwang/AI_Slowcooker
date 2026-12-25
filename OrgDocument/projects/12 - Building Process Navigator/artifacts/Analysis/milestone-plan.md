@@ -45,3 +45,5 @@
 **Tasks**: T24, T25, T26
 
 **Criteria**: Suite passes, the owner has walked through it and signed off.
+
+**Reached**: 2026-12-24 (T24, T25, T26): the owner signed off the project.

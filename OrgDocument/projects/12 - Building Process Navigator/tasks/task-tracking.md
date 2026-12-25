@@ -3,9 +3,9 @@
 **Project**: 12 - Building Process Navigator
 **Last Updated**: 2026-12-24
 **Total Tasks**: 26
-**Completed**: 25
+**Completed**: 26
 **In Progress**: 0
-**Not Started**: 1
+**Not Started**: 0
 **Blocked**: 0
 
 ## Task List
@@ -37,7 +37,7 @@
 | [T23](T23-map-links.md) | Link the navigator and the org model map both ways | 3 | P1 | Complete | T21 |
 | [T24](T24-tests-and-gate.md) | Test the navigator and complete its gate | 4 | P0 | Complete | T19, T20, T21, T22, T23 |
 | [T25](T25-owner-walkthrough.md) | Walk through the navigator with the owner | 4 | P1 | Complete | T24 |
-| [T26](T26-docs-and-closeout.md) | Document the navigator and close the project | 4 | P0 | Not Started | T25 |
+| [T26](T26-docs-and-closeout.md) | Document the navigator and close the project | 4 | P0 | Complete | T25 |
 
 Phase 0 fixed the entity placement issues before any navigator feature was built; the owner signed it off on 2026-12-24. Phases 1 to 4 build the navigator ([task breakdown](../artifacts/Analysis/task-breakdown.md)); estimates and the schedule are in [effort estimates](../artifacts/Analysis/effort-estimates.md) and the [schedule](../artifacts/Analysis/project-schedule.md).
 
@@ -60,6 +60,9 @@ Schedule set 2026-12-24 ([schedule](../artifacts/Analysis/project-schedule.md)),
 | 2026-12-24 | T23 | 1.67 | about 45 minutes |
 | 2026-12-24 | T24 | 2.25 | about 45 minutes |
 | 2026-12-24 | T25 | 1.83 | about 15 minutes, plus the owner's walkthrough |
+| 2026-12-24 | T26 | 1.67 | about 30 minutes |
+
+**Totals for T12–T26**: 34.88 person-days estimated (PERT); about 15 hours actual, within one calendar day, plus the owner's reviews. All 26 tasks complete; the owner signed off the project on 2026-12-24.
 
 ## Blockers
 None

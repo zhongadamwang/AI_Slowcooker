@@ -3,7 +3,7 @@ name: edps-orgmodel-update
 description: Apply accepted changes to the organization's model documents in OrgDocument/orgModel - process overviews, domain models with class diagrams, process flows, collaboration diagrams, vocabulary, and test case lists - from a project's domain analysis and the accepted plans of edps-process-merge, edps-model-integration, and edps-process-findtopandupdate, without overwriting files edps-documentation-automation owns, and record what changed in orgmodel-update-summary.md. The only skill that writes the orgModel from project analysis. Use when analysis or an accepted integration plan should now be reflected in the organizational model, or when the user asks to update the orgModel, vocabulary, or test case list.
 license: MIT
 metadata:
-  version: 1.3.1
+  version: 1.4.0
   last-updated: "2026-12-24"
 ---
 
@@ -304,6 +304,7 @@ The checks are `edps-hierarchy-validation`'s HE-1 (Entity Participant Resolves),
    ```
    Report its warnings in `orgmodel-update-summary.md`. Skip this step when the guard wrote `pending-orgmodel-updates.md` instead.
    If an Org Model Map page is kept, bring it up to date in the same step with `edps-org-model-map`'s one-command update instead (`build_map_page.py --refresh --out [page]`); it runs the same refresh before rebuilding the page.
+   If a Process Navigator page is kept, rebuild it in the same step too, after the map: `python3 .github/skills/edps-process-navigator/scripts/build_navigator_page.py --refresh` (default page `OrgDocument/orgModel/process-navigator.html`). When the update added participants or entities, also run `edps-process-navigator`'s `check_figures.py OrgDocument/orgModel/navigator-figure-set.js --orgmodel OrgDocument/orgModel` and give each newly reported entity an icon in the organization's figure set.
 
 #### `pending-orgmodel-updates.md` Format
 

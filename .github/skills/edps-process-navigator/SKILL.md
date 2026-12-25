@@ -3,7 +3,7 @@ name: edps-process-navigator
 description: Build the Process Navigator for an organization - one self-contained HTML page that plays each process level in OrgDocument/orgModel as a scene for people who do not read sequence diagrams. Each collaboration diagram becomes a stage of flat, game-style SVG figures, played message by message with next/back controls, a caption, and the input or deliverable each step moves (entity Read is an input, Write/Update/Create a deliverable). Stepping into a decomposed control plays its sub-model's scene. The figures and item icons are designed for each organization from its own context and model, kept with its org model as navigator-figure-set.js and checked against a contract; a neutral default set is used until then. Covers every process in hierarchy-index.json, opens from disk with no server, and links both ways with the Org Model Map. Use when the user wants a process explained or presented as a story, wants the navigator built or refreshed, or wants the organization's figure set designed or updated.
 license: MIT
 metadata:
-  version: 0.14.0
+  version: 1.0.0
   last-updated: "2026-12-24"
 ---
 
@@ -11,7 +11,17 @@ metadata:
 
 Play an organization's processes as scenes. Where the Org Model Map is the structural overview of every model, the navigator tells the story of one process level: who takes part, which messages pass between them, and which inputs and deliverables move at each step. The scenes come from the organization's model, and the figures are designed for the organization itself.
 
-> **Status**: in development. The figure sets, the figure sheet, the scene data builder and the page builder exist. The page lists every process, draws each scene, plays it step by step or by itself, moves between levels, opens each model's flow, domain model and sub-processes, and links both ways with the Org Model Map.
+## Quick Start
+
+```bash
+# 1. Bring the hierarchy metadata up to date and build the page (OrgDocument/orgModel/process-navigator.html)
+python3 .github/skills/edps-process-navigator/scripts/build_navigator_page.py --refresh
+
+# 2. Open it in a browser: no server is needed
+open OrgDocument/orgModel/process-navigator.html          # macOS; xdg-open on Linux, start on Windows
+```
+
+The page uses the organization's figure set when `OrgDocument/orgModel/navigator-figure-set.js` exists, and the neutral default otherwise; step 1 of the [Workflow](#workflow) designs the organization's own set. Rebuild the Org Model Map afterwards (`edps-org-model-map`'s `build_map_page.py --refresh --out OrgDocument/orgModel/org-model-map.html`) so the two pages link to each other.
 
 ## Inputs
 
@@ -177,6 +187,14 @@ python3 .github/skills/edps-process-navigator/scripts/build_scene_data.py --out 
 python3 .github/skills/edps-process-navigator/scripts/build_navigator_page.py --out "<project>/artifacts/<folder>/process-navigator.html"
 ```
 
+## Quality Checks
+
+- `scene_format.py` reports the scene data valid, and every warning the builder prints is read: nothing it cannot read is dropped silently.
+- `check_figures.py --orgmodel --strict` passes for the organization's figure set: every entity in the model has its own icon.
+- The page opens from disk, lists every process, and every scene can be reached by stepping inside from its process.
+- The gate passes on the project (`run_gate.py edps-process-navigator`).
+- After any orgModel change, the page and the map are rebuilt (`edps-orgmodel-update` does this in its refresh step).
+
 ## Tests
 
 Every test builds its own small orgModel in a temporary folder, so none depends on the repository's orgModel. `edps-integration-testing`'s `run_suite.py` runs them all.
@@ -195,6 +213,6 @@ The JavaScript tests run under Node.js and skip when `node` is not installed.
 
 ## Integration
 
-**Upstream**: `edps-hierarchy-management` (metadata and index), `edps-diagram-generatecollaboration`, `edps-orgmodel-update` and `edps-documentation-automation` (they write the diagrams and domain models it reads)
+**Upstream**: `edps-hierarchy-management` (metadata and index), `edps-diagram-generatecollaboration`, `edps-orgmodel-update` and `edps-documentation-automation` (they write the diagrams and domain models it reads). `edps-orgmodel-update` rebuilds the page in its metadata refresh step, after the map.
 
 **Related**: `edps-org-model-map` — the map is the overview, the navigator the story; each page links to the other.

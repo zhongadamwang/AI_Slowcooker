@@ -7,7 +7,7 @@ Build software for exploring the organization's process models (orgModel 01, 02 
 
 **Archetype**: flat  
 **Collaboration Mode**: Solo  
-**Status**: Initialized — Requirements Ingested  
+**Status**: Complete — signed off by the owner 2026-12-24  
 **Created**: 2026-12-16  
 **Branch**: `process-navigator` (started from `fix-decomposition-allocation`)  
 
@@ -32,6 +32,6 @@ To be defined from the requirements.
 To be defined in [project-plan.md](project-plan.md).
 
 ---
-**Project Status**: Initialized — Requirements Ingested  
+**Project Status**: Complete — the Process Navigator skill (`edps-process-navigator` 1.0.0) is built, tested and signed off; see the [change summary](artifacts/Documentation/change-summary.md)  
 **Last Updated**: 2026-12-16  
 **Next Steps**: [14 requirements](artifacts/Analysis/requirements.md) ingested from the [owner's description](artifacts/Source%20Materials/process-navigator-description.md), with 7 open questions; next, answer the open questions, then extract goals and plan the work
