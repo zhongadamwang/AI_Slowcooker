@@ -7,7 +7,7 @@ Build the [org model map](../../orgModel/org-model-map.html) and the [process na
 
 **Archetype**: flat  
 **Collaboration Mode**: Solo  
-**Status**: Planning — Tasks Derived  
+**Status**: Planning — Scheduled  
 **Created**: 2026-12-25  
 **Branch**: `split-map-navigator` (started from `main` at `32eacff`)  
 
@@ -32,9 +32,9 @@ Build the [org model map](../../orgModel/org-model-map.html) and the [process na
 SC-001 to SC-007 in [goals.md](artifacts/Analysis/goals.md): per-level pages in a mirrored Model navigation folder; links up, down and across; step inside and back; only changed pages rebuilt, measured; nothing written into the orgModel; cross-level entities link to their home; a smooth walkthrough with the owner.
 
 ## Timeline
-To be defined in [project-plan.md](project-plan.md).
+27.71 person-days on the conventional estimates (one person, calendar uncommitted); about 8–17 hours of work at PRJ-12's recorded pace. Milestones M1–M5 in the [milestone plan](artifacts/Analysis/milestone-plan.md); [schedule](artifacts/Analysis/project-schedule.md).
 
 ---
-**Project Status**: Planning — Tasks Derived  
+**Project Status**: Planning — Scheduled  
 **Last Updated**: 2026-12-25  
-**Next Steps**: Effort estimates and schedule, then T01 (design with the owner)
+**Next Steps**: T01 — design the per-level pages with the owner

@@ -3,7 +3,7 @@
 **Task ID**: T09  
 **Phase**: Phase 4 - Integration  
 **Priority**: P1-High  
-**Estimated Effort**: TBD  
+**Estimated Effort**: 0.54 person-days (PERT; calibrated 0.2–0.3 h)  
 **Status**: Not Started  
 **Assigned**: Developer  
 **Created**: 2026-12-25  

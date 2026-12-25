@@ -1,0 +1,558 @@
+{
+  "project_id": "PRJ-13",
+  "generated_at": "2026-12-25T00:00:00Z",
+  "estimation_methods": [
+    "PERT",
+    "complexity-points",
+    "historical-analogy",
+    "risk-adjustment"
+  ],
+  "historical_data_used": true,
+  "historical_basis": {
+    "PRJ-12 T12-T26": "15 tasks estimated at 34.88 person-days (PERT) were done in about 15 hours on 2026-12-24, recorded per task in its task tracking",
+    "pace_factor": {
+      "low": 0.3,
+      "high": 0.6,
+      "measured": 0.43,
+      "meaning": "hours of work per estimated person-day"
+    }
+  },
+  "total_project_estimate": {
+    "optimistic_days": 14.75,
+    "most_likely_days": 25.0,
+    "pessimistic_days": 51.5,
+    "expected_days": 27.71,
+    "standard_deviation": 1.69,
+    "confidence_interval_80": {
+      "min": 25.55,
+      "max": 29.87
+    },
+    "confidence_interval_95": {
+      "min": 24.4,
+      "max": 31.02
+    },
+    "calibrated_hours": {
+      "low": 8.3,
+      "high": 16.6
+    }
+  },
+  "estimation_factors": {
+    "team_experience": "built both pages (PRJ-08, PRJ-12) on this codebase",
+    "technology_familiarity": "familiar: Python builders, HTML/JS pages; file:// script loading new",
+    "project_complexity": "moderate",
+    "requirements_clarity": "good: all open questions answered; T01 settles the remaining design choices",
+    "integration_complexity": "moderate: two skills change together, plus three skills' templates and the update workflow"
+  },
+  "task_estimates": [
+    {
+      "task_id": "T01",
+      "title": "Design the per-level pages and the Model navigation folder",
+      "category": "design",
+      "pert_estimate": {
+        "optimistic_days": 1,
+        "most_likely_days": 2,
+        "pessimistic_days": 4,
+        "expected_days": 2.17,
+        "variance": 0.25
+      },
+      "risk_adjusted_days": 2.17,
+      "risk_multiplier": 1.0,
+      "complexity_factors": {
+        "technical_complexity": 2,
+        "business_logic_complexity": 3,
+        "integration_complexity": 2,
+        "uncertainty_factor": 4,
+        "total_story_points": 2.75
+      },
+      "risk_factors": [
+        {
+          "risk": "The design grows into a rewrite of both pages",
+          "mitigation": "Keep each page's current scene and rendering; change what data it is given and how it links"
+        }
+      ],
+      "confidence_percent": 52,
+      "analogy": "PRJ-12 T15 (2.75 pd; about 1.5 h)",
+      "rationale": "Design note and mock built from the existing pages; the owner's review time is the main uncertainty.",
+      "calibrated_hours": {
+        "low": 0.7,
+        "high": 1.3
+      }
+    },
+    {
+      "task_id": "T02",
+      "title": "Build map data for one level",
+      "category": "development",
+      "pert_estimate": {
+        "optimistic_days": 1.5,
+        "most_likely_days": 2.5,
+        "pessimistic_days": 5,
+        "expected_days": 2.75,
+        "variance": 0.34
+      },
+      "risk_adjusted_days": 2.75,
+      "risk_multiplier": 1.0,
+      "complexity_factors": {
+        "technical_complexity": 3,
+        "business_logic_complexity": 3,
+        "integration_complexity": 3,
+        "uncertainty_factor": 3,
+        "total_story_points": 3.0
+      },
+      "risk_factors": [
+        {
+          "risk": "Level data misses relationships that cross levels",
+          "mitigation": "Relationships whose ends sit on different levels are listed with both homes and tested"
+        }
+      ],
+      "confidence_percent": 64,
+      "analogy": "PRJ-12 T13 (3.92 pd; about 1.5 h)",
+      "rationale": "Slices the existing map data by level; cross-level classes and relationships need a new reference form and a format version.",
+      "calibrated_hours": {
+        "low": 0.8,
+        "high": 1.6
+      }
+    },
+    {
+      "task_id": "T03",
+      "title": "Build scene data for one level",
+      "category": "development",
+      "pert_estimate": {
+        "optimistic_days": 1,
+        "most_likely_days": 2,
+        "pessimistic_days": 4,
+        "expected_days": 2.17,
+        "variance": 0.25
+      },
+      "risk_adjusted_days": 2.17,
+      "risk_multiplier": 1.0,
+      "complexity_factors": {
+        "technical_complexity": 3,
+        "business_logic_complexity": 2,
+        "integration_complexity": 2,
+        "uncertainty_factor": 2,
+        "total_story_points": 2.25
+      },
+      "risk_factors": [
+        {
+          "risk": "Items carried across levels (written in a child, read in the parent) lose their link",
+          "mitigation": "Carry the item's entity and home, not the child's steps; tested"
+        }
+      ],
+      "confidence_percent": 84,
+      "analogy": "PRJ-12 T13 (3.92 pd; about 1.5 h)",
+      "rationale": "The scene builder already works per scene; the change is writing one level at a time and replacing child scenes with links.",
+      "calibrated_hours": {
+        "low": 0.7,
+        "high": 1.3
+      }
+    },
+    {
+      "task_id": "T04",
+      "title": "Write the shared files once",
+      "category": "development",
+      "pert_estimate": {
+        "optimistic_days": 0.5,
+        "most_likely_days": 1,
+        "pessimistic_days": 2.5,
+        "expected_days": 1.17,
+        "variance": 0.111
+      },
+      "risk_adjusted_days": 1.17,
+      "risk_multiplier": 1.0,
+      "complexity_factors": {
+        "technical_complexity": 2,
+        "business_logic_complexity": 1,
+        "integration_complexity": 3,
+        "uncertainty_factor": 3,
+        "total_story_points": 2.25
+      },
+      "risk_factors": [
+        {
+          "risk": "Browsers block local scripts loaded from another folder",
+          "mitigation": "Use classic script tags (not modules or fetch), which load from file://; checked in the browser tests"
+        }
+      ],
+      "confidence_percent": 64,
+      "analogy": "—",
+      "rationale": "Writing scripts and data as shared files is small; the risk is browsers' file:// rules, settled by using classic script tags.",
+      "calibrated_hours": {
+        "low": 0.4,
+        "high": 0.7
+      }
+    },
+    {
+      "task_id": "T05",
+      "title": "Build only the pages whose inputs changed",
+      "category": "development",
+      "pert_estimate": {
+        "optimistic_days": 1.5,
+        "most_likely_days": 2.5,
+        "pessimistic_days": 5,
+        "expected_days": 2.75,
+        "variance": 0.34
+      },
+      "risk_adjusted_days": 2.75,
+      "risk_multiplier": 1.0,
+      "complexity_factors": {
+        "technical_complexity": 3,
+        "business_logic_complexity": 2,
+        "integration_complexity": 3,
+        "uncertainty_factor": 3,
+        "total_story_points": 2.75
+      },
+      "risk_factors": [
+        {
+          "risk": "A missed input leaves a page out of date",
+          "mitigation": "Fingerprint every file the level's builders read; a test changes each input in turn"
+        }
+      ],
+      "confidence_percent": 64,
+      "analogy": "—",
+      "rationale": "New: inputs per level, fingerprints, removals, a hand-named rebuild, and a report; correctness of the input list is the hard part.",
+      "calibrated_hours": {
+        "low": 0.8,
+        "high": 1.6
+      }
+    },
+    {
+      "task_id": "T06",
+      "title": "Map page for one level",
+      "category": "development",
+      "pert_estimate": {
+        "optimistic_days": 2,
+        "most_likely_days": 3,
+        "pessimistic_days": 6,
+        "expected_days": 3.33,
+        "variance": 0.444
+      },
+      "risk_adjusted_days": 3.33,
+      "risk_multiplier": 1.0,
+      "complexity_factors": {
+        "technical_complexity": 3,
+        "business_logic_complexity": 2,
+        "integration_complexity": 3,
+        "uncertainty_factor": 3,
+        "total_story_points": 2.75
+      },
+      "risk_factors": [
+        {
+          "risk": "The whole-hierarchy features (level tabs, tree) no longer fit",
+          "mitigation": "Replace them with the breadcrumb and child boxes, as OQ-1 decided"
+        }
+      ],
+      "confidence_percent": 64,
+      "analogy": "PRJ-12 T18 (3.33 pd; about 1 h)",
+      "rationale": "Reworks the map page around one level: child boxes, parent link, breadcrumb, cross-level cards; the hierarchy-wide features give way.",
+      "calibrated_hours": {
+        "low": 1.0,
+        "high": 2.0
+      }
+    },
+    {
+      "task_id": "T07",
+      "title": "Navigator page for one level",
+      "category": "development",
+      "pert_estimate": {
+        "optimistic_days": 1.5,
+        "most_likely_days": 2.5,
+        "pessimistic_days": 5,
+        "expected_days": 2.75,
+        "variance": 0.34
+      },
+      "risk_adjusted_days": 2.75,
+      "risk_multiplier": 1.0,
+      "complexity_factors": {
+        "technical_complexity": 3,
+        "business_logic_complexity": 2,
+        "integration_complexity": 3,
+        "uncertainty_factor": 2,
+        "total_story_points": 2.5
+      },
+      "risk_factors": [
+        {
+          "risk": "Page reloads between levels feel less smooth than today's in-page switch",
+          "mitigation": "Small pages load fast from disk; keep the stage's layout identical across levels; checked in the walkthrough"
+        }
+      ],
+      "confidence_percent": 76,
+      "analogy": "PRJ-12 T21 (2.75 pd; about 30 min)",
+      "rationale": "Stepping inside moves from an in-page switch to a page change with the return step in the address; tabs and links carried over.",
+      "calibrated_hours": {
+        "low": 0.8,
+        "high": 1.6
+      }
+    },
+    {
+      "task_id": "T08",
+      "title": "Organization-level pages at the root",
+      "category": "development",
+      "pert_estimate": {
+        "optimistic_days": 1,
+        "most_likely_days": 1.5,
+        "pessimistic_days": 3,
+        "expected_days": 1.67,
+        "variance": 0.111
+      },
+      "risk_adjusted_days": 1.67,
+      "risk_multiplier": 1.0,
+      "complexity_factors": {
+        "technical_complexity": 2,
+        "business_logic_complexity": 2,
+        "integration_complexity": 2,
+        "uncertainty_factor": 3,
+        "total_story_points": 2.25
+      },
+      "risk_factors": [
+        {
+          "risk": "The root navigator has no scene to play",
+          "mitigation": "Show the top processes as the starting choice, as T01 designs"
+        }
+      ],
+      "confidence_percent": 76,
+      "analogy": "—",
+      "rationale": "Root pages for the organization: top processes and master data; the root navigator has no scene of its own.",
+      "calibrated_hours": {
+        "low": 0.5,
+        "high": 1.0
+      }
+    },
+    {
+      "task_id": "T09",
+      "title": "edps-orgmodel-update runs the incremental build",
+      "category": "integration",
+      "pert_estimate": {
+        "optimistic_days": 0.25,
+        "most_likely_days": 0.5,
+        "pessimistic_days": 1,
+        "expected_days": 0.54,
+        "variance": 0.016
+      },
+      "risk_adjusted_days": 0.54,
+      "risk_multiplier": 1.0,
+      "complexity_factors": {
+        "technical_complexity": 1,
+        "business_logic_complexity": 1,
+        "integration_complexity": 2,
+        "uncertainty_factor": 1,
+        "total_story_points": 1.25
+      },
+      "risk_factors": [
+        {
+          "risk": "Old instructions to rebuild the root pages remain elsewhere",
+          "mitigation": "Search the skills for the old page paths"
+        }
+      ],
+      "confidence_percent": 96,
+      "analogy": "PRJ-12 T26 part (orgmodel-update 1.4.0)",
+      "rationale": "One refresh step changes to the build command.",
+      "calibrated_hours": {
+        "low": 0.2,
+        "high": 0.3
+      }
+    },
+    {
+      "task_id": "T10",
+      "title": "Link each model folder to its pages",
+      "category": "integration",
+      "pert_estimate": {
+        "optimistic_days": 0.5,
+        "most_likely_days": 1,
+        "pessimistic_days": 2,
+        "expected_days": 1.08,
+        "variance": 0.062
+      },
+      "risk_adjusted_days": 1.08,
+      "risk_multiplier": 1.0,
+      "complexity_factors": {
+        "technical_complexity": 1,
+        "business_logic_complexity": 2,
+        "integration_complexity": 2,
+        "uncertainty_factor": 2,
+        "total_story_points": 1.75
+      },
+      "risk_factors": [
+        {
+          "risk": "Model folders created by hand miss the link",
+          "mitigation": "A check lists model folders whose main.md lacks it"
+        }
+      ],
+      "confidence_percent": 84,
+      "analogy": "—",
+      "rationale": "Three skills' main.md templates, the index writer, and a one-time pass over 14 folders.",
+      "calibrated_hours": {
+        "low": 0.3,
+        "high": 0.6
+      }
+    },
+    {
+      "task_id": "T11",
+      "title": "Build this organization's pages and retire the root pages",
+      "category": "deployment",
+      "pert_estimate": {
+        "optimistic_days": 0.5,
+        "most_likely_days": 1,
+        "pessimistic_days": 2,
+        "expected_days": 1.08,
+        "variance": 0.062
+      },
+      "risk_adjusted_days": 1.08,
+      "risk_multiplier": 1.0,
+      "complexity_factors": {
+        "technical_complexity": 1,
+        "business_logic_complexity": 1,
+        "integration_complexity": 2,
+        "uncertainty_factor": 2,
+        "total_story_points": 1.5
+      },
+      "risk_factors": [
+        {
+          "risk": "A reference to the old pages is missed",
+          "mitigation": "Search the repository; only closed projects' records may keep them"
+        }
+      ],
+      "confidence_percent": 84,
+      "analogy": "—",
+      "rationale": "Build for this organization, remove the two root pages, update about six live references.",
+      "calibrated_hours": {
+        "low": 0.3,
+        "high": 0.6
+      }
+    },
+    {
+      "task_id": "T12",
+      "title": "Tests and gates for the per-level pages",
+      "category": "testing",
+      "pert_estimate": {
+        "optimistic_days": 1.5,
+        "most_likely_days": 2,
+        "pessimistic_days": 4,
+        "expected_days": 2.25,
+        "variance": 0.174
+      },
+      "risk_adjusted_days": 2.25,
+      "risk_multiplier": 1.0,
+      "complexity_factors": {
+        "technical_complexity": 2,
+        "business_logic_complexity": 2,
+        "integration_complexity": 3,
+        "uncertainty_factor": 2,
+        "total_story_points": 2.25
+      },
+      "risk_factors": [
+        {
+          "risk": "Browser tests depend on a local browser",
+          "mitigation": "Skip cleanly without one, as today"
+        }
+      ],
+      "confidence_percent": 84,
+      "analogy": "PRJ-12 T24 (2.25 pd; about 45 min)",
+      "rationale": "Browser tests across pages, build tests, and both gates changed for pages that load shared files.",
+      "calibrated_hours": {
+        "low": 0.7,
+        "high": 1.3
+      }
+    },
+    {
+      "task_id": "T13",
+      "title": "Measure the rebuild cost against a full rebuild",
+      "category": "testing",
+      "pert_estimate": {
+        "optimistic_days": 0.5,
+        "most_likely_days": 1,
+        "pessimistic_days": 2,
+        "expected_days": 1.08,
+        "variance": 0.062
+      },
+      "risk_adjusted_days": 1.08,
+      "risk_multiplier": 1.0,
+      "complexity_factors": {
+        "technical_complexity": 2,
+        "business_logic_complexity": 1,
+        "integration_complexity": 1,
+        "uncertainty_factor": 2,
+        "total_story_points": 1.5
+      },
+      "risk_factors": [
+        {
+          "risk": "The small orgModel shows little difference",
+          "mitigation": "The generated large orgModel carries the comparison"
+        }
+      ],
+      "confidence_percent": 84,
+      "analogy": "—",
+      "rationale": "Baseline and incremental runs on two orgModels, one of them generated.",
+      "calibrated_hours": {
+        "low": 0.3,
+        "high": 0.6
+      }
+    },
+    {
+      "task_id": "T14",
+      "title": "Walk through the per-level pages with the owner",
+      "category": "testing",
+      "pert_estimate": {
+        "optimistic_days": 0.5,
+        "most_likely_days": 1,
+        "pessimistic_days": 3,
+        "expected_days": 1.25,
+        "variance": 0.174
+      },
+      "risk_adjusted_days": 1.25,
+      "risk_multiplier": 1.0,
+      "complexity_factors": {
+        "technical_complexity": 1,
+        "business_logic_complexity": 2,
+        "integration_complexity": 1,
+        "uncertainty_factor": 4,
+        "total_story_points": 2.0
+      },
+      "risk_factors": [
+        {
+          "risk": "Feedback reopens the design",
+          "mitigation": "Keep refinements within the design; larger changes become new tasks"
+        }
+      ],
+      "confidence_percent": 52,
+      "analogy": "PRJ-12 T25 (1.83 pd; about 15 min plus the owner)",
+      "rationale": "The owner's time; feedback may add small fixes.",
+      "calibrated_hours": {
+        "low": 0.4,
+        "high": 0.8
+      }
+    },
+    {
+      "task_id": "T15",
+      "title": "Document the per-level pages and close the project",
+      "category": "documentation",
+      "pert_estimate": {
+        "optimistic_days": 1,
+        "most_likely_days": 1.5,
+        "pessimistic_days": 3,
+        "expected_days": 1.67,
+        "variance": 0.111
+      },
+      "risk_adjusted_days": 1.67,
+      "risk_multiplier": 1.0,
+      "complexity_factors": {
+        "technical_complexity": 1,
+        "business_logic_complexity": 1,
+        "integration_complexity": 2,
+        "uncertainty_factor": 1,
+        "total_story_points": 1.25
+      },
+      "risk_factors": [
+        {
+          "risk": "Docs drift from the scripts",
+          "mitigation": "Run the documented commands as part of the check"
+        }
+      ],
+      "confidence_percent": 96,
+      "analogy": "PRJ-12 T26 (1.67 pd; about 30 min)",
+      "rationale": "Two SKILL.md files, catalogue, change summary, sign-off.",
+      "calibrated_hours": {
+        "low": 0.5,
+        "high": 1.0
+      }
+    }
+  ]
+}

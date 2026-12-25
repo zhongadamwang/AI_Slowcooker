@@ -5,7 +5,7 @@
 - **Generated**: 2026-12-25
 - **Tasks**: 15 (T01-T15), in 5 phases
 - **Sources**: [requirements](requirements.md) R-001 to R-033, [goals](goals.md) SC-001 to SC-007
-- **Estimates**: not yet; `edps-plan-estimateeffort` fills them
+- **Estimates**: 27.71 person-days (PERT), about 8–17 hours at PRJ-12's pace; see [effort-estimates.md](effort-estimates.md)
 
 ## Phase Breakdown
 
@@ -61,9 +61,9 @@ Test, measure against today's full rebuild, walk through with the owner, documen
 
 ## Dependency Analysis
 
-**Provisional critical path**: T01 → T02 → T05 → T06 → T08 → T11 → T14 → T15
+**Critical path** (from the estimates, [schedule](project-schedule.md)): T01 → T02 → T06 → T08 → T12 → T14 → T15
 
-Parallel tracks: after the design (T01), the map data (T02), scene data (T03) and shared files (T04) run in parallel; the map page (T06) and navigator page (T07) run in parallel; the model-folder links (T10) need only the design; the update workflow (T09) and the cost measurement (T13) follow the build (T05). `edps-plan-buildschedule` computes the real critical path once estimates exist.
+Parallel tracks: after the design (T01), the map data (T02), scene data (T03) and shared files (T04) run in parallel; the map page (T06) and navigator page (T07) run in parallel; the model-folder links (T10) need only the design; the update workflow (T09) and the cost measurement (T13) follow the build (T05). Estimates are in [effort-estimates.md](effort-estimates.md).
 
 ### Requirement Coverage
 

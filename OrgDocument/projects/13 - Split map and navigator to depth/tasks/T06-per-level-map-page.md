@@ -3,7 +3,7 @@
 **Task ID**: T06  
 **Phase**: Phase 3 - The Pages  
 **Priority**: P0-Critical  
-**Estimated Effort**: TBD  
+**Estimated Effort**: 3.33 person-days (PERT; calibrated 1.0–2.0 h)  
 **Status**: Not Started  
 **Assigned**: Developer  
 **Created**: 2026-12-25  

@@ -20,7 +20,7 @@
         "T01"
       ],
       "dependencies": [],
-      "estimated_duration": "TBD"
+      "estimated_duration": "2.17 person-days"
     },
     {
       "phase_id": "P2",
@@ -35,7 +35,7 @@
       "dependencies": [
         "P1"
       ],
-      "estimated_duration": "TBD"
+      "estimated_duration": "8.84 person-days"
     },
     {
       "phase_id": "P3",
@@ -49,7 +49,7 @@
       "dependencies": [
         "P2"
       ],
-      "estimated_duration": "TBD"
+      "estimated_duration": "7.75 person-days"
     },
     {
       "phase_id": "P4",
@@ -63,7 +63,7 @@
       "dependencies": [
         "P3"
       ],
-      "estimated_duration": "TBD"
+      "estimated_duration": "2.7 person-days"
     },
     {
       "phase_id": "P5",
@@ -78,7 +78,7 @@
       "dependencies": [
         "P4"
       ],
-      "estimated_duration": "TBD"
+      "estimated_duration": "6.25 person-days"
     }
   ],
   "tasks": [
@@ -89,7 +89,7 @@
       "category": "design",
       "phase": "Phase 1 - Design",
       "priority": "P0",
-      "estimated_effort": "TBD",
+      "estimated_effort": 2.17,
       "acceptance_criteria": [
         {
           "criterion": "A design note in artifacts/Design covers each item above",
@@ -147,7 +147,7 @@
       "category": "development",
       "phase": "Phase 2 - Per-Level Data and Build",
       "priority": "P0",
-      "estimated_effort": "TBD",
+      "estimated_effort": 2.75,
       "acceptance_criteria": [
         {
           "criterion": "Level data for every model of a test orgModel passes the validator",
@@ -201,7 +201,7 @@
       "category": "development",
       "phase": "Phase 2 - Per-Level Data and Build",
       "priority": "P0",
-      "estimated_effort": "TBD",
+      "estimated_effort": 2.17,
       "acceptance_criteria": [
         {
           "criterion": "Scene data for every model of a test orgModel passes the validator",
@@ -254,7 +254,7 @@
       "category": "development",
       "phase": "Phase 2 - Per-Level Data and Build",
       "priority": "P0",
-      "estimated_effort": "TBD",
+      "estimated_effort": 1.17,
       "acceptance_criteria": [
         {
           "criterion": "A page opened from file:// loads the shared files and works offline",
@@ -305,7 +305,7 @@
       "category": "development",
       "phase": "Phase 2 - Per-Level Data and Build",
       "priority": "P0",
-      "estimated_effort": "TBD",
+      "estimated_effort": 2.75,
       "acceptance_criteria": [
         {
           "criterion": "After a change to one leaf model, only its two pages are rewritten",
@@ -375,7 +375,7 @@
       "category": "development",
       "phase": "Phase 3 - The Pages",
       "priority": "P0",
-      "estimated_effort": "TBD",
+      "estimated_effort": 3.33,
       "acceptance_criteria": [
         {
           "criterion": "Each level's map opens from file:// and shows only that level",
@@ -441,7 +441,7 @@
       "category": "development",
       "phase": "Phase 3 - The Pages",
       "priority": "P0",
-      "estimated_effort": "TBD",
+      "estimated_effort": 2.75,
       "acceptance_criteria": [
         {
           "criterion": "Each level's navigator opens from file:// and plays only that level",
@@ -502,7 +502,7 @@
       "category": "development",
       "phase": "Phase 3 - The Pages",
       "priority": "P1",
-      "estimated_effort": "TBD",
+      "estimated_effort": 1.67,
       "acceptance_criteria": [
         {
           "criterion": "Both root pages open from file:// and lead to every top process",
@@ -552,7 +552,7 @@
       "category": "integration",
       "phase": "Phase 4 - Integration",
       "priority": "P1",
-      "estimated_effort": "TBD",
+      "estimated_effort": 0.54,
       "acceptance_criteria": [
         {
           "criterion": "The refresh step names one command and no root pages",
@@ -596,7 +596,7 @@
       "category": "integration",
       "phase": "Phase 4 - Integration",
       "priority": "P1",
-      "estimated_effort": "TBD",
+      "estimated_effort": 1.08,
       "acceptance_criteria": [
         {
           "criterion": "Every model folder's main.md links to two pages that exist after the build",
@@ -648,7 +648,7 @@
       "category": "deployment",
       "phase": "Phase 4 - Integration",
       "priority": "P1",
-      "estimated_effort": "TBD",
+      "estimated_effort": 1.08,
       "acceptance_criteria": [
         {
           "criterion": "Every model folder has its two pages in Model navigation",
@@ -714,7 +714,7 @@
       "category": "testing",
       "phase": "Phase 5 - Verify and Release",
       "priority": "P0",
-      "estimated_effort": "TBD",
+      "estimated_effort": 2.25,
       "acceptance_criteria": [
         {
           "criterion": "Both skills' tests and gates pass",
@@ -783,7 +783,7 @@
       "category": "testing",
       "phase": "Phase 5 - Verify and Release",
       "priority": "P1",
-      "estimated_effort": "TBD",
+      "estimated_effort": 1.08,
       "acceptance_criteria": [
         {
           "criterion": "A report gives time, files and bytes rewritten for both builds on both orgModels",
@@ -828,7 +828,7 @@
       "category": "testing",
       "phase": "Phase 5 - Verify and Release",
       "priority": "P1",
-      "estimated_effort": "TBD",
+      "estimated_effort": 1.25,
       "acceptance_criteria": [
         {
           "criterion": "The owner confirms moving between levels feels smooth",
@@ -879,7 +879,7 @@
       "category": "documentation",
       "phase": "Phase 5 - Verify and Release",
       "priority": "P0",
-      "estimated_effort": "TBD",
+      "estimated_effort": 1.67,
       "acceptance_criteria": [
         {
           "criterion": "Every command in the SKILL.md files runs",
@@ -948,10 +948,9 @@
     "critical_path": [
       "T01",
       "T02",
-      "T05",
       "T06",
       "T08",
-      "T11",
+      "T12",
       "T14",
       "T15"
     ],

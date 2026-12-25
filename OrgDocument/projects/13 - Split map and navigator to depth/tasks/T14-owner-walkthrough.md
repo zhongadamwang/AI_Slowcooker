@@ -3,7 +3,7 @@
 **Task ID**: T14  
 **Phase**: Phase 5 - Verify and Release  
 **Priority**: P1-High  
-**Estimated Effort**: TBD  
+**Estimated Effort**: 1.25 person-days (PERT; calibrated 0.4–0.8 h)  
 **Status**: Not Started  
 **Assigned**: Developer  
 **Created**: 2026-12-25  

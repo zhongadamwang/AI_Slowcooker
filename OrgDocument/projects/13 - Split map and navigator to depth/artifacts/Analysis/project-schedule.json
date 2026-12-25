@@ -1,0 +1,283 @@
+{
+  "project_id": "PRJ-13",
+  "generated_at": "2026-12-25T00:00:00Z",
+  "schedule_version": "1.0",
+  "calendar_status": "uncommitted: no start date given; working days from day 0",
+  "staffing_assumption": "one person (the developer, with an AI assistant); the owner reviews T01 and T14 and signs off T15",
+  "project_duration": {
+    "one_person_days": 27.71,
+    "buffer_days": 3.37,
+    "with_buffer_days": 31.08,
+    "critical_path_days": 15.09,
+    "calibrated_hours": {
+      "low": 8.3,
+      "high": 16.6
+    }
+  },
+  "critical_path": {
+    "tasks": [
+      "T01",
+      "T02",
+      "T06",
+      "T08",
+      "T12",
+      "T14",
+      "T15"
+    ],
+    "duration_days": 15.09,
+    "standard_deviation": 1.27
+  },
+  "resource_allocation": {
+    "Developer": [
+      "T01",
+      "T02",
+      "T03",
+      "T04",
+      "T05",
+      "T06",
+      "T07",
+      "T08",
+      "T09",
+      "T10",
+      "T11",
+      "T12",
+      "T13",
+      "T14",
+      "T15"
+    ]
+  },
+  "milestones": [
+    {
+      "id": "M1",
+      "name": "Design approved",
+      "tasks": [
+        "T01"
+      ],
+      "criteria": "The owner has approved the per-level design and mock.",
+      "target_working_day": 2.17
+    },
+    {
+      "id": "M2",
+      "name": "Per-level build works",
+      "tasks": [
+        "T02",
+        "T03",
+        "T04",
+        "T05"
+      ],
+      "criteria": "Level data and shared files are built, and a change rebuilds only the pages whose inputs changed.",
+      "target_working_day": 11.01
+    },
+    {
+      "id": "M3",
+      "name": "Pages linked",
+      "tasks": [
+        "T06",
+        "T07",
+        "T08"
+      ],
+      "criteria": "Every level's map and navigator, and the organization's, open and lead up, down and across.",
+      "target_working_day": 18.76
+    },
+    {
+      "id": "M4",
+      "name": "Integrated and moved",
+      "tasks": [
+        "T09",
+        "T10",
+        "T11"
+      ],
+      "criteria": "The update workflow runs the build, model folders link to their pages, and this organization's pages are in Model navigation.",
+      "target_working_day": 21.46
+    },
+    {
+      "id": "M5",
+      "name": "Verified and signed off",
+      "tasks": [
+        "T12",
+        "T13",
+        "T14",
+        "T15"
+      ],
+      "criteria": "Tests, gates and measurements pass, the owner has walked through and signed off.",
+      "target_working_day": 27.71
+    }
+  ],
+  "schedule_tasks": [
+    {
+      "task_id": "T01",
+      "duration": 2.17,
+      "start": 0.0,
+      "finish": 2.17,
+      "early_start": 0,
+      "late_start": 0.0,
+      "slack": 0.0,
+      "critical": true,
+      "resource": "Developer"
+    },
+    {
+      "task_id": "T02",
+      "duration": 2.75,
+      "start": 2.17,
+      "finish": 4.92,
+      "early_start": 2.17,
+      "late_start": 2.17,
+      "slack": 0.0,
+      "critical": true,
+      "resource": "Developer"
+    },
+    {
+      "task_id": "T03",
+      "duration": 2.17,
+      "start": 4.92,
+      "finish": 7.09,
+      "early_start": 2.17,
+      "late_start": 3.33,
+      "slack": 1.16,
+      "critical": false,
+      "resource": "Developer"
+    },
+    {
+      "task_id": "T04",
+      "duration": 1.17,
+      "start": 7.09,
+      "finish": 8.26,
+      "early_start": 2.17,
+      "late_start": 3.75,
+      "slack": 1.58,
+      "critical": false,
+      "resource": "Developer"
+    },
+    {
+      "task_id": "T05",
+      "duration": 2.75,
+      "start": 8.26,
+      "finish": 11.01,
+      "early_start": 4.92,
+      "late_start": 7.17,
+      "slack": 2.25,
+      "critical": false,
+      "resource": "Developer"
+    },
+    {
+      "task_id": "T06",
+      "duration": 3.33,
+      "start": 11.01,
+      "finish": 14.34,
+      "early_start": 4.92,
+      "late_start": 4.92,
+      "slack": 0.0,
+      "critical": true,
+      "resource": "Developer"
+    },
+    {
+      "task_id": "T07",
+      "duration": 2.75,
+      "start": 14.34,
+      "finish": 17.09,
+      "early_start": 4.34,
+      "late_start": 5.5,
+      "slack": 1.16,
+      "critical": false,
+      "resource": "Developer"
+    },
+    {
+      "task_id": "T08",
+      "duration": 1.67,
+      "start": 17.09,
+      "finish": 18.76,
+      "early_start": 8.25,
+      "late_start": 8.25,
+      "slack": 0.0,
+      "critical": true,
+      "resource": "Developer"
+    },
+    {
+      "task_id": "T09",
+      "duration": 0.54,
+      "start": 18.76,
+      "finish": 19.3,
+      "early_start": 7.67,
+      "late_start": 12.88,
+      "slack": 5.21,
+      "critical": false,
+      "resource": "Developer"
+    },
+    {
+      "task_id": "T10",
+      "duration": 1.08,
+      "start": 19.3,
+      "finish": 20.38,
+      "early_start": 2.17,
+      "late_start": 12.34,
+      "slack": 10.17,
+      "critical": false,
+      "resource": "Developer"
+    },
+    {
+      "task_id": "T11",
+      "duration": 1.08,
+      "start": 20.38,
+      "finish": 21.46,
+      "early_start": 9.92,
+      "late_start": 11.09,
+      "slack": 1.17,
+      "critical": false,
+      "resource": "Developer"
+    },
+    {
+      "task_id": "T12",
+      "duration": 2.25,
+      "start": 21.46,
+      "finish": 23.71,
+      "early_start": 9.92,
+      "late_start": 9.92,
+      "slack": 0.0,
+      "critical": true,
+      "resource": "Developer"
+    },
+    {
+      "task_id": "T13",
+      "duration": 1.08,
+      "start": 23.71,
+      "finish": 24.79,
+      "early_start": 7.67,
+      "late_start": 12.34,
+      "slack": 4.67,
+      "critical": false,
+      "resource": "Developer"
+    },
+    {
+      "task_id": "T14",
+      "duration": 1.25,
+      "start": 24.79,
+      "finish": 26.04,
+      "early_start": 12.17,
+      "late_start": 12.17,
+      "slack": 0.0,
+      "critical": true,
+      "resource": "Developer"
+    },
+    {
+      "task_id": "T15",
+      "duration": 1.67,
+      "start": 26.04,
+      "finish": 27.71,
+      "early_start": 13.42,
+      "late_start": 13.42,
+      "slack": 0.0,
+      "critical": true,
+      "resource": "Developer"
+    }
+  ],
+  "schedule_optimization": {
+    "note": "With one person the order is sequential; T02-T04 and T06-T07 could run in parallel with a second person."
+  },
+  "what_if_scenarios": [
+    {
+      "scenario": "Two people after T01",
+      "duration_days": 15.09,
+      "note": "Bounded by the critical path"
+    }
+  ]
+}

@@ -3,7 +3,7 @@
 **Task ID**: T05  
 **Phase**: Phase 2 - Per-Level Data and Build  
 **Priority**: P0-Critical  
-**Estimated Effort**: TBD  
+**Estimated Effort**: 2.75 person-days (PERT; calibrated 0.8–1.6 h)  
 **Status**: Not Started  
 **Assigned**: Developer  
 **Created**: 2026-12-25  

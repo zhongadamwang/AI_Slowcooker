@@ -3,7 +3,7 @@
 **Task ID**: T08  
 **Phase**: Phase 3 - The Pages  
 **Priority**: P1-High  
-**Estimated Effort**: TBD  
+**Estimated Effort**: 1.67 person-days (PERT; calibrated 0.5–1.0 h)  
 **Status**: Not Started  
 **Assigned**: Developer  
 **Created**: 2026-12-25  
