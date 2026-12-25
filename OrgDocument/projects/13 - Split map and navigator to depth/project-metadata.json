@@ -1,0 +1,25 @@
+{
+  "project_id": "PRJ-13",
+  "project_name": "Split map and navigator to depth",
+  "project_number": "13",
+  "archetype": "flat",
+  "collaboration_mode": "solo",
+  "created": "2026-12-25",
+  "last_updated": "2026-12-25",
+  "status": "Initialized",
+  "version": "1.0.0",
+  "evolution_history": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-25",
+      "change": "Initial project structure created",
+      "archetype": "flat",
+      "collaboration_mode": "solo",
+      "changed_by": "edps-project-document-management"
+    }
+  ],
+  "linked_orgmodel": null,
+  "skills_used": [
+    "edps-project-document-management"
+  ]
+}
