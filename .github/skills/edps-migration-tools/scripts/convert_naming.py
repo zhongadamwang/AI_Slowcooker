@@ -340,9 +340,17 @@ class Converter:
                     new = self.rel(target) + ("/" if s.endswith("/") else "")
             if new is None:
                 continue
-            old_lit, new_lit = json.dumps(s, ensure_ascii=False), json.dumps(new, ensure_ascii=False)
-            if old_lit in text:
-                text = text.replace(old_lit, new_lit)
+            replacements = 0
+
+            def replace_literal(match):
+                nonlocal replacements
+                if json.loads(match.group(0)) == s:
+                    replacements += 1
+                    return json.dumps(new, ensure_ascii=False)
+                return match.group(0)
+
+            text = re.sub(r'"(?:[^"\\]|\\.)*"', replace_literal, text)
+            if replacements:
                 self.changes.append(("json path", self.rel(path), f"{s} → {new}"))
         return text
 
@@ -484,7 +492,7 @@ class Converter:
         found = {}
         for m in self.models:
             folder = m.new if after else m.old
-            found[m.number_path() or m.number] = bm.heading_name(folder / "main.md")
+            found[self.rel(m.new)] = bm.heading_name(folder / "main.md")
         return found
 
     def apply(self):

@@ -18,4 +18,4 @@ One software and one non-software boundary, each with a use-case model.
 
 | # | Action | Expected result |
 |---|---|---|
-| 1 | Run `edps-ui-generatemodel` on both. | The software boundary gets `ui-model.md/.json`; the non-software boundary is refused. |
+| 1 | Run `edps-ui-generatemodel` on both. | The software boundary gets `ui-model.md/.json`; the non-software boundary gets an empty model with `entries: []` and a `generation_note` explaining its boundary type. |
