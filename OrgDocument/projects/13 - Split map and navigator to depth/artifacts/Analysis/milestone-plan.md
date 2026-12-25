@@ -28,6 +28,8 @@
 
 **Criteria**: Every level's map and navigator, and the organization's, open and lead up, down and across.
 
+**Reached**: 2026-12-25 (T06 to T08), against a target of working day 18.76.
+
 ## M4 - Integrated and moved
 
 **Target**: working day 21.46  

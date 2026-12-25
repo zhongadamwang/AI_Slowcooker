@@ -14,7 +14,8 @@ Usage:
 
 What is rebuilt:
   - Each process's inputs (every .md and .json under its folder), the organization's (the index's processes and
-    models, the organization's domain model, navigator-settings.json) and the builder's own scripts are hashed. A
+    models, the organization's domain model, navigator-settings.json, the figure set) and the builder's scripts,
+    page scripts and page templates are hashed. A
     process whose hash matches build-state.json is not read at all. A change to the organization's inputs or the
     builder reads every process.
   - Each level read is written only when its data changed, so a change inside one model rewrites only that level's
@@ -88,7 +89,10 @@ def input_hashes(org, index):
     for name in ("domain-model.md", "navigator-settings.json"):
         if (org / name).is_file():
             org_parts.append((name, (org / name).read_bytes()))
-    org_parts += [(p.name, p.read_bytes()) for p in BUILDER_SOURCES]
+    # the builder, the page scripts and templates, and the figure set: a change to any of them rebuilds every level
+    templates = [sf.MAP_SKILL / "assets" / "org-model-map.html", sf.NAV_SKILL / "assets" / "navigator-page.html"]
+    code = BUILDER_SOURCES + list(sf.PAGE_SCRIPTS.values()) + templates + [sf.figure_set_source(org)]
+    org_parts += [(p.as_posix(), p.read_bytes()) for p in code]
     out[ORG] = _hash(org_parts)
     return out
 

@@ -70,10 +70,20 @@
     if (outside.items.length) regions.push(outside);
     const n = Math.max(regions.length, 1), cols = Math.ceil(Math.sqrt(n)), rows = Math.ceil(n / cols);
     const side = 1.44, cw = side / cols, ch = (side * (rows === 1 ? 0.62 : 0.94)) / rows, top = -(ch * rows) / 2 + 0.11;
+    // one row of regions shares the width by what each holds (a labelled entity takes more room than an icon), so a
+    // box of many entities beside a few sub-models is not squeezed into half; several rows keep equal cells
+    const weight = r => Math.max(1, r.items.reduce((s, it) => s + (it.kind === "entity" || (it.owned && it.owned.length) ? 1.6 : 1), 0));
+    const total = regions.reduce((s, r) => s + weight(r), 0);
+    const clamped = regions.map(r => Math.min(Math.max(side * weight(r) / total, side * 0.22), side * 0.78));
+    const widths = clamped.map(w => w * side / clamped.reduce((s, x) => s + x, 0));  // back to the full width
+    let left = -side / 2;
     regions.forEach((r, i) => {
       const c = i % cols, row = Math.floor(i / cols);
       const inRow = row === rows - 1 ? n - cols * (rows - 1) : cols;
       r.x = -(cw * inRow) / 2 + c * cw + 0.03; r.y = top + row * ch + 0.03; r.w = cw - 0.06; r.h = ch - 0.06;
+      if (rows === 1 && n > 1) {
+        r.x = left + 0.03; r.w = widths[i] - 0.06; left += widths[i];
+      }
       const k = Math.max(r.items.length, 1), pillish = r.items.some(x => x.kind === "entity" || (x.owned && x.owned.length)) ? 3 : 1;
       const ic = Math.min(k, Math.max(1, Math.round(Math.sqrt(k * r.w / r.h / pillish)))), ir = Math.ceil(k / ic);
       r.items.forEach((it, j) => {

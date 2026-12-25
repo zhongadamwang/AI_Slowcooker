@@ -19,7 +19,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import build_navigation as bn  # noqa: E402
-from test_level_data import make_level_orgmodel  # noqa: E402
+from test_level_data import MASTER, build_metadata, make_level_orgmodel  # noqa: E402
 from test_navigator_browser import find_browser  # noqa: E402
 
 NODE = shutil.which("node")
@@ -185,6 +185,46 @@ class NavigatorLevelPageTest(BuiltFolder):
             out.up = document.getElementById("up").disabled; done();""")
         self.assertEqual(got["cards"], ["01/process-navigator.html", "02/process-navigator.html"])
         self.assertTrue(got["up"])
+
+
+@unittest.skipUnless(BROWSER, "no headless Chrome or Chromium found")
+class OrganizationMasterDataTest(BuiltFolder):
+    """The organization level's map draws the master data; a process level loads master-data properties from it."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = tempfile.TemporaryDirectory()
+        org = make_level_orgmodel(cls.tmp.name)
+        (org / "domain-model.md").write_text(MASTER, encoding="utf-8")
+        dm = org / "01" / "domain-model.md"
+        dm.write_text(dm.read_text(encoding="utf-8").replace("| Invoice | A bill | Invoice |\n", ""), encoding="utf-8")
+        with contextlib.redirect_stdout(io.StringIO()):
+            build_metadata.refresh(org / "01")
+        cls.nav = Path(cls.tmp.name) / "OrgDocument" / "Model navigation"
+        with contextlib.redirect_stderr(io.StringIO()):
+            report = bn.build(org, cls.nav, log=lambda line: None)
+        assert not report["problems"], report["problems"]
+
+    def test_organization_map_draws_the_master_data_with_their_properties(self):
+        got = self.open("", r"""
+            out.box = [...document.querySelectorAll("[data-box]")].map(r => r.dataset.box);
+            out.entities = [...document.querySelectorAll("[data-entity]")].map(g => g.dataset.entity);
+            window.__orgModelMap.pickEntity("organisation/Invoice");
+            out.card = document.getElementById("cardBody").textContent; done();""")
+        self.assertEqual(got["box"], ["organisation#Organization master data"])
+        self.assertEqual(sorted(got["entities"]), ["organisation/Invoice", "organisation/Ledgerbook"])
+        self.assertIn("total", got["card"])
+        self.assertIn("Organization master data", got["card"])
+
+    def test_process_level_loads_master_data_from_the_organization_level(self):
+        got = self.open("01", r"""
+            window.__orgModelMap.pickEntity("order-process/Invoice");
+            setTimeout(() => { out.card = document.getElementById("cardBody").textContent;
+                               out.home = document.querySelector("#cardBody a").getAttribute("href"); done(); }, 800);""")
+        self.assertIn("Defined at", got["card"])
+        self.assertIn("Organisation", got["card"])
+        self.assertIn("total", got["card"])
+        self.assertEqual(got["home"], "../org-model-map.html")
 
 
 CDP_DRIVER = r"""

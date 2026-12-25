@@ -117,6 +117,13 @@ class BuildTest(unittest.TestCase):
         self.assertIn("level-data.js", written)  # the organization level shows the master data
         self.assertNotIn("01/01/01/level-data.js", written)  # nothing at that level uses Ledger
 
+    def test_a_new_figure_set_reaches_the_shared_folder(self):
+        self.run_build()
+        (self.org / "navigator-figure-set.js").write_text("/* the organization's own set */\n", encoding="utf-8")
+        report = self.run_build()
+        self.assertIn("shared/navigator-figure-set.js", report["written"])
+        self.assertFalse([w for w in report["written"] if w.endswith(bn.LEVEL_FILE)])  # no level changed
+
     def test_never_writes_inside_the_orgmodel(self):
         before = sorted(p for p in self.org.rglob("*"))
         with self.assertRaises(ValueError):
