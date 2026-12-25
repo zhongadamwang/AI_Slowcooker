@@ -2,7 +2,9 @@
 (function () {
   "use strict";
   const DATA = JSON.parse(document.getElementById("org-model-map-data").textContent);
+  const CONFIG = JSON.parse((document.getElementById("org-model-map-config") || {}).textContent || "{}");
   const IX = MapScene.index(DATA);
+  const FOLDERS = MapScene.modelFolders(DATA);  // shared with the Process Navigator's scene ids
   const NS = "http://www.w3.org/2000/svg";
   const svg = document.getElementById("svg");
   // One selection shared by the tree and the relationship view (DD-007). The selected model is the
@@ -269,6 +271,7 @@
     window.__orgModelMap.scene = final;
     renderLevels();
     updateHint();
+    syncLinks();
     const was = new Map(current.map(b => [b.model, b]));
     const icons = new Map(((window.__orgModelMap.drawn || {}).submodels || []).map(s => [s.model, s]));
     const from = target.map(t => was.get(t.model) || icons.get(t.model) || { x: t.x, y: t.y, r: 0 });
@@ -290,6 +293,20 @@
     requestAnimationFrame(step);
   }
   function draw(scene) { render(scene); window.__orgModelMap.drawn = scene; }
+
+  /* The address names the focused model (#model=<folder>), and the navigator link plays it. */
+  function syncLinks() {
+    const folder = state.selected ? FOLDERS[state.selected] : null;
+    if (history.replaceState) history.replaceState(null, "", folder ? `#model=${folder}` : location.pathname + location.search);
+    const link = document.getElementById("navlink");
+    if (!link) return;
+    link.hidden = !(CONFIG.navigator && folder);
+    if (!link.hidden) link.href = `${CONFIG.navigator}#scene=${folder}`;
+  }
+  function modelInAddress() {
+    const m = /(?:^#|&)model=([^&]+)/.exec(location.hash);
+    return m ? MapScene.modelForFolder(DATA, decodeURIComponent(m[1])) : null;
+  }
 
   /* Select (focus) a model from either view: the tree highlights it, expanding its ancestors, and
    * the relationship view moves it to the centre. */
@@ -327,6 +344,8 @@
     else if (state.selected) goLevel(IX.M.get(state.selected).level);
   });
   document.getElementById("treeRoot").setAttribute("role", "tree");
+  window.addEventListener("hashchange", () => { const mid = modelInAddress(); if (mid) select(mid); });
   renderTree();
-  goLevel(0);
+  const asked = modelInAddress();
+  if (asked) select(asked); else goLevel(0);
 })();

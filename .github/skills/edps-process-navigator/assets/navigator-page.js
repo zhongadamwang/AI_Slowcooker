@@ -70,6 +70,7 @@
     const $ = id => doc.getElementById(id);
     const scenes = sceneIndex(data);
     const ctx = { repoBase: (config && config.repo_base) || "", sceneByFolder: sceneByFolder(data) };
+    const mapPage = config && config.map;
     const shared = new Set((data.organization && data.organization.classes) || []);
     const state = { scene: null, tab: "scene", player: null, saved: {} };  // saved: where each scene above was left, by scene id
     $("figure-tokens").textContent = figures.tokenCss();
@@ -159,9 +160,19 @@
         delete state.saved[id];
       }
       showTab(tab || "scene");
+      // the address names the scene, and the map link shows the same model there
+      if (root.history && root.history.replaceState) root.history.replaceState(null, "", `#scene=${id}`);
+      const link = $("maplink");
+      link.hidden = !mapPage;
+      if (mapPage) link.href = `${mapPage}#model=${id}`;
     }
 
-    show(data.processes.length ? data.processes[0].scene : null);
+    const inAddress = () => {
+      const m = /(?:^#|&)scene=([^&]+)/.exec((root.location && root.location.hash) || "");
+      return m && scenes[decodeURIComponent(m[1])] ? decodeURIComponent(m[1]) : null;
+    };
+    if (root.addEventListener) root.addEventListener("hashchange", () => { const id = inAddress(); if (id && id !== state.scene) show(id); });
+    show(inAddress() || (data.processes.length ? data.processes[0].scene : null));
     return { show, enter, state };
   }
 

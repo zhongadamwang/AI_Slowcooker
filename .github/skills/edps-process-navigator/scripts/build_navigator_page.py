@@ -3,7 +3,7 @@
 
 Usage:
   python3 build_navigator_page.py [--out FILE] [--data FILE | --orgmodel DIR [--refresh] [--repo-root DIR]]
-                                  [--figures FILE]
+                                  [--figures FILE] [--map HREF | --no-map]
 
   --out       HTML file to write (default: process-navigator.html in the orgModel folder, beside the map)
   --data      embed this scene data file instead of building it from the orgModel
@@ -11,6 +11,10 @@ Usage:
   --refresh   first refresh every process's hierarchy-metadata.json and the orgModel index
               (edps-hierarchy-management build_metadata.py --index), so one command brings the page up to date
   --figures   figure set to embed (default: the orgModel's navigator-figure-set.js, else the skill's neutral set)
+  --map       the Org Model Map page relative to this page, for "Show on the map" (default: org-model-map.html when
+              it exists beside --out; --no-map leaves the link out)
+
+The page opens on the scene named in its address, #scene=<folder> ("01/03"); the map links to it that way.
 
 The scene data is checked with scene_format.validate and the figure set with check_figures before they are
 embedded; the exit code is 1 if either is invalid or the refresh fails. The page loads nothing from the
@@ -33,6 +37,7 @@ from scene_format import validate  # noqa: E402
 
 FIGURE_SET_FILE = "navigator-figure-set.js"
 PAGE_FILE = "process-navigator.html"
+MAP_PAGE = "org-model-map.html"  # edps-org-model-map's page, when it is built into the same folder
 
 
 def refresh_metadata(orgmodel):
@@ -59,12 +64,13 @@ def script(path):
     return Path(path).read_text(encoding="utf-8").replace("</", "<\\/")
 
 
-def render_page(doc, figure_set, repo_base=""):
+def render_page(doc, figure_set, repo_base="", map_page=None):
     """Return the page HTML with the scene data `doc` and the figure set file embedded. `repo_base` is the
-    repository root as a URL relative to the page, so links to model files work when the page is opened."""
+    repository root as a URL relative to the page, so links to model files work when the page is opened;
+    `map_page` is the Org Model Map's address relative to the page, for its "Show on the map" link."""
     template = (ASSETS / "navigator-page.html").read_text(encoding="utf-8")
     data = json.dumps(doc, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
-    config = json.dumps({"repo_base": repo_base}).replace("</", "<\\/")
+    config = json.dumps({"repo_base": repo_base, "map": map_page}).replace("</", "<\\/")
     parts = {"__SCENE_DATA__": data, "__PAGE_CONFIG__": config,
              "/*__FIGURE_CORE__*/": script(check_figures.CORE),
              "/*__FIGURE_SET__*/": script(figure_set),
@@ -95,6 +101,8 @@ def main(argv=None):
     ap.add_argument("--repo-root")
     ap.add_argument("--refresh", action="store_true")
     ap.add_argument("--figures")
+    ap.add_argument("--map", help=f"address of the Org Model Map page, relative to this page (default: {MAP_PAGE} when it exists beside --out)")
+    ap.add_argument("--no-map", action="store_true", help="do not link to the Org Model Map")
     args = ap.parse_args(argv)
     if args.refresh and args.data:
         ap.error("--refresh builds from the orgModel; it cannot be used with --data")
@@ -128,7 +136,8 @@ def main(argv=None):
     out.parent.mkdir(parents=True, exist_ok=True)
     repo_root = Path(args.repo_root) if args.repo_root else Path(args.orgmodel).resolve().parents[1]
     repo_base = Path(os.path.relpath(repo_root.resolve(), out.parent.resolve())).as_posix()
-    out.write_text(render_page(doc, figure_set, "" if repo_base == "." else repo_base), encoding="utf-8")
+    map_page = None if args.no_map else args.map or (MAP_PAGE if (out.parent / MAP_PAGE).exists() else None)
+    out.write_text(render_page(doc, figure_set, "" if repo_base == "." else repo_base, map_page), encoding="utf-8")
     print(f"WROTE {out} (figures: {figure_set})", file=sys.stderr)
     return 0
 

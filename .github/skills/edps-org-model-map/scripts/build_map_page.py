@@ -2,6 +2,7 @@
 
 Usage:
   python3 build_map_page.py --out FILE [--data FILE | --orgmodel DIR [--refresh] [--repo-root DIR] [--root-name NAME]]
+                            [--navigator HREF | --no-navigator]
 
   --out       HTML file to write
   --data      embed this map data file instead of building it from the orgModel
@@ -9,6 +10,11 @@ Usage:
   --refresh   first refresh every process's hierarchy-metadata.json and the orgModel index
               (edps-hierarchy-management build_metadata.py --index), so one command brings the page
               up to date after an orgModel edit (PRJ-08 T14)
+  --navigator the Process Navigator page relative to the map; a focused model then links to its scene there
+              (default: process-navigator.html when it exists beside --out; --no-navigator leaves the link out)
+
+The map opens on a model named in its address, #model=<folder>, the model's folder relative to the orgModel
+("01/03"); the Process Navigator links to it that way.
 
 The data is checked with map_format.validate before it is embedded; the exit code is 1 if it is invalid
 or if the refresh fails.
@@ -38,12 +44,17 @@ def refresh_metadata(orgmodel):
         return build_metadata.main(["--index", str(orgmodel)])
 
 
-def render_page(doc):
-    """Return the page HTML with `doc` embedded."""
+NAVIGATOR_PAGE = "process-navigator.html"  # edps-process-navigator's page, when it is built into the same folder
+
+
+def render_page(doc, navigator=None):
+    """Return the page HTML with `doc` embedded. `navigator` is the Process Navigator page's address relative to
+    the map; with it, the map links a focused model to its scene there."""
     template = (ASSETS / "org-model-map.html").read_text(encoding="utf-8")
     # "</" would end the <script> element early; "<\/" is the same JSON string
     data = json.dumps(doc, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
-    parts = {"__MAP_DATA__": data,
+    config = json.dumps({"navigator": navigator}).replace("</", "<\\/")
+    parts = {"__MAP_DATA__": data, "__MAP_CONFIG__": config,
              "/*__MAP_SCENE__*/": (ASSETS / "map-scene.js").read_text(encoding="utf-8"),
              "/*__MAP_PAGE__*/": (ASSETS / "map-page.js").read_text(encoding="utf-8")}
     for marker, text in parts.items():
@@ -61,6 +72,9 @@ def main(argv=None):
     ap.add_argument("--repo-root")
     ap.add_argument("--root-name", default="Organisation")
     ap.add_argument("--refresh", action="store_true")
+    ap.add_argument("--navigator", help="address of the Process Navigator page, relative to the map "
+                                        f"(default: {NAVIGATOR_PAGE} when it exists beside --out)")
+    ap.add_argument("--no-navigator", action="store_true", help="do not link to the Process Navigator")
     args = ap.parse_args(argv)
     if args.refresh and args.data:
         ap.error("--refresh builds from the orgModel; it cannot be used with --data")
@@ -80,7 +94,8 @@ def main(argv=None):
         return 1
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(render_page(doc), encoding="utf-8")
+    navigator = None if args.no_navigator else args.navigator or (NAVIGATOR_PAGE if (out.parent / NAVIGATOR_PAGE).exists() else None)
+    out.write_text(render_page(doc, navigator), encoding="utf-8")
     print(f"WROTE {out}", file=sys.stderr)
     return 0
 

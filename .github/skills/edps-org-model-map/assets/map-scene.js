@@ -338,6 +338,27 @@
   }
 
   /* Ids of a model and all its ancestors, the model first. */
+  /* {model id: folder} with each model's folder relative to the orgModel ("01", "01/03"), from its diagram path.
+   * The Process Navigator names its scenes by the same folders, so the two pages can link to each other. */
+  function modelFolders(data) {
+    const models = data.models || [...data.M.values()];
+    const proc = models.find(m => m.level === 1 && m.diagram);
+    const out = {};
+    if (!proc) return out;
+    const prefix = proc.diagram.split("/").slice(0, -2).join("/");  // <orgModel>/<process>/collaboration.md
+    for (const m of models) {
+      if (!m.diagram || !m.diagram.startsWith(prefix + "/")) continue;
+      out[m.id] = m.diagram.slice(prefix.length + 1).replace(/\/collaboration\.md$/, "");
+    }
+    return out;
+  }
+
+  /* The model whose folder is `folder`, or null. */
+  function modelForFolder(data, folder) {
+    const folders = modelFolders(data);
+    return Object.keys(folders).find(id => folders[id] === folder) || null;
+  }
+
   function ancestors(data, mid) {
     const ix = data.models ? index(data) : data;
     const out = [];
@@ -434,7 +455,7 @@
     };
   }
 
-  const api = { PALETTE, words, typeWords, ghostCard, placeholderCard, index, interior, levelBubbles, sceneFor, levelScene, treeRows, ancestors,
+  const api = { modelFolders, modelForFolder, PALETTE, words, typeWords, ghostCard, placeholderCard, index, interior, levelBubbles, sceneFor, levelScene, treeRows, ancestors,
                 targetFor, ringsFor, focusBubbles, focusScene, highlightFor, relTexts, entityCard, lineCard };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.MapScene = api;

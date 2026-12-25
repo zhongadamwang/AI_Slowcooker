@@ -15,6 +15,8 @@
   header { display: flex; align-items: center; gap: 16px; padding: 12px 20px; }
   header h1 { margin: 0; font-size: 20px; font-weight: 800; }
   header .levels { margin-left: auto; display: flex; gap: 6px; }
+  header .navlink { margin-left: 14px; font-weight: 700; font-size: 13px; color: #fff; background: var(--accent); border-radius: 10px;
+                    padding: 5px 12px; text-decoration: none; }
   header .levels button { border: 0; background: #E8EBFF; color: var(--ink); font: inherit; font-weight: 700; font-size: 13px;
     padding: 6px 14px; border-radius: 999px; cursor: pointer; }
   header .levels button.on { background: var(--edge); color: #fff; }
@@ -55,6 +57,7 @@
 <body>
 <header>
   <h1>Org Model Map</h1>
+  <a class="navlink" id="navlink" hidden>▶ Play in the navigator</a>
   <nav class="levels" id="levels" aria-label="Levels"></nav>
 </header>
 <main>
@@ -67,6 +70,7 @@
   </section>
 </main>
 <script type="application/json" id="org-model-map-data">__MAP_DATA__</script>
+<script type="application/json" id="org-model-map-config">__MAP_CONFIG__</script>
 <script>
 /*__MAP_SCENE__*/
 </script>

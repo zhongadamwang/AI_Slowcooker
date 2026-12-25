@@ -3,7 +3,7 @@ name: edps-process-navigator
 description: Build the Process Navigator for an organization - one self-contained HTML page that plays each process level in OrgDocument/orgModel as a scene for people who do not read sequence diagrams. Each collaboration diagram becomes a stage of flat, game-style SVG figures, played message by message with next/back controls, a caption, and the input or deliverable each step moves (entity Read is an input, Write/Update/Create a deliverable). Stepping into a decomposed control plays its sub-model's scene. The figures and item icons are designed for each organization from its own context and model, kept with its org model as navigator-figure-set.js and checked against a contract; a neutral default set is used until then. Covers every process in hierarchy-index.json, opens from disk with no server, and links both ways with the Org Model Map. Use when the user wants a process explained or presented as a story, wants the navigator built or refreshed, or wants the organization's figure set designed or updated.
 license: MIT
 metadata:
-  version: 0.12.0
+  version: 0.13.0
   last-updated: "2026-12-24"
 ---
 
@@ -11,7 +11,7 @@ metadata:
 
 Play an organization's processes as scenes. Where the Org Model Map is the structural overview of every model, the navigator tells the story of one process level: who takes part, which messages pass between them, and which inputs and deliverables move at each step. The scenes come from the organization's model, and the figures are designed for the organization itself.
 
-> **Status**: in development. The figure sets, the figure sheet, the scene data builder and the page builder exist. The page lists every process, draws each scene, plays it step by step or by itself, moves between levels and opens each model's flow, domain model and sub-processes; the map links come in a later version.
+> **Status**: in development. The figure sets, the figure sheet, the scene data builder and the page builder exist. The page lists every process, draws each scene, plays it step by step or by itself, moves between levels, opens each model's flow, domain model and sub-processes, and links both ways with the Org Model Map.
 
 ## Inputs
 
@@ -136,6 +136,7 @@ python3 .github/skills/edps-process-navigator/scripts/build_navigator_page.py --
 | `--data FILE` | build from the orgModel | Embed an existing scene data file |
 | `--figures FILE` | `OrgDocument/orgModel/navigator-figure-set.js`, else the neutral default | Figure set to embed |
 | `--repo-root DIR` | two levels above `--orgmodel` | Paths in the data are relative to it |
+| `--map HREF` | `org-model-map.html` when it exists beside `--out` | The Org Model Map page, relative to this page, for **Show on the map**. `--no-map` leaves the link out |
 
 The scene data is checked with `scene_format.py` and the figure set with `check_figures.py` before they are embedded; if either is invalid, or the refresh fails, nothing is written and the exit code is 1. Without Node.js the figure set is embedded unchecked, with a warning.
 
@@ -159,6 +160,7 @@ Moving between levels:
 - The **process picker** opens any process's top scene; from there every scene is reached by its participant's **Step inside** sign.
 - **↑ Back to parent** and each name in the **breadcrumb** (the path from the process to the current scene) return to a scene above **at the step, and with the choices, it was left at**.
 - Tabs give the rest of the model: **Flow** (its `process.md`) and **Domain model** (its `domain-model.md`), rendered from the Markdown carried in the scene data with a link to the source file, and **Sub-processes** (each decomposed participant, whose ▶ plays its scene, and the model it is part of). Each tab links to the others; a link in a document to another model's file opens that model in the navigator, and any other link opens the file. Mermaid diagrams are shown as their source, since the page carries no diagram renderer ([assets/navigator-docs.js](assets/navigator-docs.js)).
+- The address names the scene: `process-navigator.html#scene=01/03` opens model `01/03` (its folder relative to the orgModel), and the address follows as the viewer moves. **Show on the map** opens the Org Model Map on the same model (`org-model-map.html#model=01/03`); the map's **▶ Play in the navigator** comes back. Build both pages into the same folder (the default, `OrgDocument/orgModel/`) so the links work; each page links to the other only when the other's file is there at build time, so after building the navigator for the first time, rebuild the map.
 - Entities whose class is organization master data (the organization's `domain-model.md`, Owner `Organization`) carry a **shared** tag, and the caption names them "(shared)".
 
 ### 5. Gate

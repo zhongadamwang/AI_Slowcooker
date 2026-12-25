@@ -7,7 +7,7 @@
   "created": "2026-12-16",
   "last_updated": "2026-12-24",
   "status": "Initialized",
-  "version": "1.19.0",
+  "version": "1.20.0",
   "evolution_history": [
     {
       "version": "1.0.0",
@@ -129,6 +129,12 @@
       "version": "1.19.0",
       "date": "2026-12-24",
       "change": "T22 complete: Flow, Domain model and Sub-processes tabs from the model files (edps-process-navigator 0.12.0, scene data format 1.3)",
+      "changed_by": "edps-project-document-management"
+    },
+    {
+      "version": "1.20.0",
+      "date": "2026-12-24",
+      "change": "T23 complete: navigator and Org Model Map link both ways by model folder (edps-process-navigator 0.13.0, edps-org-model-map 2.8.0); milestone M4 (feature complete) reached",
       "changed_by": "edps-project-document-management"
     }
   ],

@@ -70,7 +70,19 @@ class PageTest(OrgModel, unittest.TestCase):
         self.assertEqual(code, 0, err)
         self.assertTrue((self.orgmodel / page.PAGE_FILE).exists())
         # the page finds model files from its own folder: the repository root is two folders up
-        self.assertIn('id="navigator-config">{"repo_base": "../.."}', (self.orgmodel / page.PAGE_FILE).read_text(encoding="utf-8"))
+        html = (self.orgmodel / page.PAGE_FILE).read_text(encoding="utf-8")
+        self.assertEqual(json.loads(re.search(r'id="navigator-config">(.*?)</script>', html).group(1))["repo_base"], "../..")
+
+    def test_map_link_only_when_the_map_is_beside_the_page(self):
+        out = self.tmp / "pages" / page.PAGE_FILE
+        config = lambda: re.search(r'id="navigator-config">(.*?)</script>', out.read_text(encoding="utf-8")).group(1)
+        self.assertEqual(run(["--orgmodel", str(self.orgmodel), "--out", str(out)])[0], 0)
+        self.assertIsNone(json.loads(config())["map"])
+        (out.parent / page.MAP_PAGE).write_text("<!doctype html>", encoding="utf-8")
+        self.assertEqual(run(["--orgmodel", str(self.orgmodel), "--out", str(out)])[0], 0)
+        self.assertEqual(json.loads(config())["map"], "org-model-map.html")
+        self.assertEqual(run(["--orgmodel", str(self.orgmodel), "--out", str(out), "--no-map"])[0], 0)
+        self.assertIsNone(json.loads(config())["map"])
 
     def test_invalid_data_is_refused(self):
         bad = self.tmp / "bad.json"

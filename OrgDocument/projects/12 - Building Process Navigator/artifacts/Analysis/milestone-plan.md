@@ -37,6 +37,8 @@
 
 **Criteria**: Animation, model access and the map links work.
 
+**Reached**: 2026-12-24 (T20, T22, T23), against a target of working day 29.13.
+
 ## M5 - Release
 
 **Target**: working day 34.88  

@@ -628,6 +628,54 @@ def embedded(html_path):
     return json.loads(m.group(1).replace("<\\/", "</"))
 
 
+class NavigatorLinkTest(unittest.TestCase):
+    """The map and the Process Navigator name a model by its folder relative to the orgModel ("01", "01/03")."""
+
+    FOLDERS_JS = r"""
+    const S = require(process.argv[1]);
+    const data = JSON.parse(require("fs").readFileSync(0, "utf8"));
+    const folders = S.modelFolders(data);
+    console.log(JSON.stringify({ folders, back: Object.values(folders).map(f => S.modelForFolder(data, f)),
+                                 none: S.modelForFolder(data, "99") }));
+    """
+
+    @unittest.skipUnless(NODE, "node is not installed")
+    def test_models_and_folders_map_both_ways(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            doc, _ = build(make_orgmodel(tmp), now="x")
+        res = subprocess.run([NODE, "-e", self.FOLDERS_JS, str(ASSETS / "map-scene.js")], input=json.dumps(doc),
+                             capture_output=True, text=True, check=True)
+        got = json.loads(res.stdout)
+        with_diagram = {m["id"]: m["diagram"] for m in doc["models"] if m.get("diagram")}
+        self.assertEqual(set(got["folders"]), set(with_diagram))
+        for mid, folder in got["folders"].items():
+            self.assertTrue(with_diagram[mid].endswith(f"/{folder}/collaboration.md"))
+            self.assertRegex(folder, r"^\d{2}(/\d{2})*$")
+        self.assertEqual(got["back"], list(got["folders"]))
+        self.assertIsNone(got["none"])
+
+    def test_navigator_address_is_embedded(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            doc, _ = build(make_orgmodel(tmp), now="x")
+        self.assertIn('id="org-model-map-config">{"navigator": "process-navigator.html"}', render_page(doc, "process-navigator.html"))
+        self.assertIn('id="org-model-map-config">{"navigator": null}', render_page(doc))
+
+    def test_link_only_when_the_navigator_is_beside_the_map(self):
+        import contextlib
+        import io
+        with tempfile.TemporaryDirectory() as tmp:
+            orgmodel = make_orgmodel(tmp)
+            out = Path(tmp) / "pages" / "org-model-map.html"
+            with contextlib.redirect_stderr(io.StringIO()):
+                self.assertEqual(page_main(["--orgmodel", str(orgmodel), "--out", str(out)]), 0)
+                self.assertIn('{"navigator": null}', out.read_text(encoding="utf-8"))
+                (out.parent / "process-navigator.html").write_text("<!doctype html>", encoding="utf-8")
+                self.assertEqual(page_main(["--orgmodel", str(orgmodel), "--out", str(out)]), 0)
+                self.assertIn('{"navigator": "process-navigator.html"}', out.read_text(encoding="utf-8"))
+                self.assertEqual(page_main(["--orgmodel", str(orgmodel), "--out", str(out), "--no-navigator"]), 0)
+                self.assertIn('{"navigator": null}', out.read_text(encoding="utf-8"))
+
+
 class UpdateStepTest(unittest.TestCase):
     """T14: after an entity participant is added to a collaboration.md, one command puts it on the page."""
 
