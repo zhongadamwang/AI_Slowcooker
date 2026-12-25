@@ -32,7 +32,7 @@ R-001 to R-010 come from the owner's description (section 1). R-011 to R-014 com
 | R-018 | Inputs and deliverables | The items shown moving shall be derived from the collaboration diagrams as they are: a message from a control to an entity that reads it is an input from that entity, one that writes it is a deliverable into it, and a reply carries what the steps before it wrote; each item is drawn with its entity's icon, and the models are not changed for the navigator. | functional, constraint | high |
 | R-019 | Showing the process running | A scene shall be one model's collaboration diagram, played message by message; stepping into a decomposed control shall play its sub-model's scene, and stepping back shall return to the parent scene. | functional | high |
 | R-020 | Showing the process running | Besides animation, the navigator shall offer step-through playback: next and back controls, one message per step, with the moving item and a caption. | functional | high |
-| R-021 | Visual style | Figures and item icons shall be a small set of flat, game-style SVG drawings made for the project and built into the page. | nonfunctional, constraint | high |
+| R-021 | Visual style | Figures and item icons shall be a small set of flat, game-style SVG drawings designed for each organization from its own context and model, kept with its org model and built into the page; the skill shall check a set against a contract and use a neutral default set until the organization has its own. *(revised 2026-12-24, [CHG-003](../Changes/CHG-003-figure-sets-per-organization.md))* | nonfunctional, constraint | high |
 
 ## Open Questions
 

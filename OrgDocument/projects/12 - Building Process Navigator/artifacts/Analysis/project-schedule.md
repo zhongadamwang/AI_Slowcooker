@@ -21,7 +21,7 @@ gantt
     T14 Derive participant roles and the items passed :T14, 875231, 1019519
     section Phase 2 - Look and Feel
     T15 Design the scene with the owner :crit, T15, 46656, 284256
-    T16 Draw the SVG figure and icon set :crit, T16, 284256, 536544
+    T16 Figure sets per organization :crit, T16, 284256, 536544
     section Phase 3 - The Page
     T17 Assemble the single-page navigator :T17, 1019519, 1163808
     T18 Render a scene on the stage :crit, T18, 1163808, 1451519
@@ -46,7 +46,7 @@ Critical path: T12 → T15 → T16 → T18 → T19 → T20 → T24 → T25 → T
 |---|---|---|---|---|
 | T12 | Create the edps-process-navigator skill | 0.54 | 0 | 0.54 |
 | T15 | Design the scene with the owner | 2.75 | 0.54 | 3.29 |
-| T16 | Draw the SVG figure and icon set | 2.92 | 3.29 | 6.21 |
+| T16 | Figure sets: core, contract, default and this organization's set | 2.92 | 3.29 | 6.21 |
 | T18 | Render a scene on the stage | 3.33 | 13.47 | 16.8 |
 | T19 | Step through a scene | 3.33 | 16.8 | 20.13 |
 | T20 | Animate a scene | 2.33 | 20.13 | 22.46 |

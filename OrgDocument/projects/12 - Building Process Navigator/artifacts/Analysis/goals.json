@@ -23,7 +23,7 @@
     },
     {
       "id": "SC-003",
-      "criteria": "Each participant is drawn with the figure for its stereotype and role, from one set of SVG drawings made for the project.",
+      "criteria": "Each participant is drawn with the figure for its stereotype and role, from the organization's own set of SVG drawings, designed from its context and model.",
       "source_refs": [
         "R-004",
         "R-005",
@@ -73,7 +73,7 @@
       ]
     },
     {
-      "constraint": "Figures and icons are SVG drawn for the project and built into the page.",
+      "constraint": "Figures and icons are SVG designed for each organization, kept with its org model and built into the page; a neutral default is used until then.",
       "source_refs": [
         "R-021"
       ]

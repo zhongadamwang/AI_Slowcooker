@@ -6,7 +6,7 @@ Let people who do not read sequence diagrams see how the organization's processe
 ## Success Criteria
 - SC-001: Every process listed in hierarchy-index.json, at every level, can be opened and played as a scene, and the organization's domain model supplies the shared items. *(Ref: R-011, R-012, R-019)*
 - SC-002: Every message of a scene can be stepped through, forward and back, with its caption and, for a read or write, the moving item drawn with its entity's icon. *(Ref: R-006, R-007, R-018, R-020)*
-- SC-003: Each participant is drawn with the figure for its stereotype and role, from one set of SVG drawings made for the project. *(Ref: R-004, R-005, R-015, R-021)*
+- SC-003: Each participant is drawn with the figure for its stereotype and role, from the organization's own set of SVG drawings, designed from its context and model. *(Ref: R-004, R-005, R-015, R-021)*
 - SC-004: The navigator is one HTML page that opens in a browser with no server. *(Ref: R-016)*
 - SC-005: From any scene the user reaches the model's flow, domain model and sub-processes, and the same model on the org model map; the map links back to the scene. *(Ref: R-013, R-014, R-017)*
 - SC-006: A walkthrough with the owner, as the stakeholder audience, confirms the scenes give a real-life feel of the process running. *(Ref: R-002, R-003, R-008)*
@@ -17,7 +17,7 @@ Let people who do not read sequence diagrams see how the organization's processe
 ## Constraints
 - The orgModel is the only source, read as it is; the models are not changed for the navigator. *(Ref: R-011, R-018)*
 - One self-contained HTML page, no server. *(Ref: R-016)*
-- Figures and icons are SVG drawn for the project and built into the page. *(Ref: R-021)*
+- Figures and icons are SVG designed for each organization, kept with its org model and built into the page; a neutral default is used until then. *(Ref: R-021, CHG-003)*
 - The navigator complements the org model map and does not replace it. *(Ref: R-014, R-017)*
 
 ## Assumptions

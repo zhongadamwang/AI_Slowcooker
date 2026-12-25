@@ -24,7 +24,7 @@ PRJ-08 (the org model map) was estimated the same way at 43.4 person-days and wa
 | T13 | Build scene data from every process | 2.5 / 3.5 / 7 | 3.92 | 64 % | 0.45–0.78 d | PRJ-08 T06 + T07 |
 | T14 | Derive participant roles and the items passed | 1 / 1.5 / 3 | 1.67 | 84 % | 0.19–0.33 d | — |
 | T15 | Design the scene with the owner | 1.5 / 2.5 / 5 | 2.75 | 52 % | 0.32–0.55 d | PRJ-08 T08 |
-| T16 | Draw the SVG figure and icon set | 1.5 / 2.5 / 6 | 2.92 | 52 % | 0.34–0.58 d | — |
+| T16 | Figure sets: core, contract, default and this organization's set | 1.5 / 2.5 / 6 | 2.92 | 52 % | 0.34–0.58 d | — |
 | T17 | Assemble the single-page navigator | 1 / 1.5 / 3 | 1.67 | 84 % | 0.19–0.33 d | PRJ-08 T09 |
 | T18 | Render a scene on the stage | 2 / 3 / 6 | 3.33 | 64 % | 0.38–0.67 d | PRJ-08 T10 |
 | T19 | Step through a scene | 2 / 3 / 6 | 3.33 | 64 % | 0.38–0.67 d | PRJ-08 T11 |

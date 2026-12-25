@@ -273,7 +273,7 @@
     },
     {
       "task_id": "T16",
-      "title": "Draw the SVG figure and icon set",
+      "title": "Figure sets: core, contract, default and this organization's set",
       "description": "Draw the flat, game-style SVG set the design calls for: five participant figures (person, parent-process team, front desk or device, worker, object or document) and the item icons for inputs and deliverables, with a way to vary an entity's icon. Built into the page; no external files.",
       "category": "design",
       "phase": "Phase 2 - Look and Feel",

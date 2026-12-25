@@ -239,12 +239,13 @@
       "source_file": "open-question-answers.md",
       "location_hint": "answer to OQ-4",
       "section": "Visual style",
-      "text": "Figures and item icons shall be a small set of flat, game-style SVG drawings made for the project and built into the page.",
+      "text": "Figures and item icons shall be a small set of flat, game-style SVG drawings designed for each organization from its own context and model, kept with its org model and built into the page; the skill shall check a set against a contract and use a neutral default set until the organization has its own.",
       "tags": [
         "nonfunctional",
         "constraint"
       ],
-      "confidence": 0.95
+      "confidence": 0.95,
+      "revised": "2026-12-24, CHG-003: per-organization figure sets"
     }
   ],
   "glossary_suspects": [

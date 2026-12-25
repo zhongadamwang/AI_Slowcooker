@@ -7,7 +7,7 @@
   "created": "2026-12-16",
   "last_updated": "2026-12-24",
   "status": "Initialized",
-  "version": "1.8.0",
+  "version": "1.9.0",
   "evolution_history": [
     {
       "version": "1.0.0",
@@ -63,6 +63,12 @@
       "version": "1.8.0",
       "date": "2026-12-24",
       "change": "T15 complete: scene design note and mock of model 01/03 approved by the owner; alt/opt/loop played as viewer picks with defaults; goals' open question answered",
+      "changed_by": "edps-project-document-management"
+    },
+    {
+      "version": "1.9.0",
+      "date": "2026-12-24",
+      "change": "CHG-003: figures and icons designed for each organization from its context and model (R-021 revised, T16 rescoped); edps-process-navigator 0.3.0 with figure core, contract, checker, figure sheet and neutral default; this organization's set in OrgDocument/orgModel/navigator-figure-set.js",
       "changed_by": "edps-project-document-management"
     }
   ],

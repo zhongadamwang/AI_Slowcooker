@@ -27,7 +27,7 @@ Settle the scene design with the owner and draw the figure and icon set.
 | Task | Title | Category | Priority | Depends on | Requirements |
 |---|---|---|---|---|---|
 | [T15](../../tasks/T15-scene-design.md) | Design the scene with the owner | design | P0 | T12 | R-002, R-003, R-008, R-016 |
-| [T16](../../tasks/T16-figure-and-icon-set.md) | Draw the SVG figure and icon set | design | P0 | T15 | R-004, R-005, R-006, R-007, R-015, R-021 |
+| [T16](../../tasks/T16-figure-and-icon-set.md) | Figure sets: core, contract, default and this organization's set | design | P0 | T15 | R-004, R-005, R-006, R-007, R-015, R-021 |
 
 ### Phase 3 - The Page
 

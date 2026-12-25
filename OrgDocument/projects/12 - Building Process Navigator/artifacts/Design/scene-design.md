@@ -41,7 +41,7 @@ From top to bottom:
 
 ### Figures (R-015, R-021)
 
-The final set is in the skill's `assets/navigator-figures.js` (T16) and the mock uses it.
+Figures come from the organization's own figure set, designed from its context and model and kept in `OrgDocument/orgModel/navigator-figure-set.js`; the skill ships a neutral default for organizations without one ([CHG-003](../Changes/CHG-003-figure-sets-per-organization.md)). The kinds below are fixed; what they look like belongs to the organization. The mock uses this organization's set:
 
 | Participant | Figure |
 |---|---|
@@ -51,7 +51,7 @@ The final set is in the skill's `assets/navigator-figures.js` (T16) and the mock
 | Control (one skill) | A worker in a cap at a workbench, a gear on the chest |
 | Entity | A filing cabinet with a document on top |
 
-**Item icons** follow the entity's name, so an entity's cabinet and the items it sends or receives share one icon:
+**Item icons**: the set names an icon for each entity, so an entity and the items it sends or receives share one icon. This organization's set uses these icons; its rules (the words below) only cover entities added before the set is regenerated:
 
 | Icon | Words in the entity's name (tried in this order) | Today's entities, for example |
 |---|---|---|
@@ -107,7 +107,7 @@ With the defaults, pressing Next all the way through plays every `opt`, the `els
 | Task | Takes from this note |
 |---|---|
 | T13, T14 | Scene data must keep diagram order, boxes and the participants outside them, the block tree (kind, condition, branches), and for each message its verb, item direction and the entities written before it |
-| T16 | The five figures, the item icon, the **new** badge and the Step inside sign, in the flat side-on style |
+| T16 | The figure core (badges, marks, tokens), the figure-set contract, checker and sheet, the neutral default, and this organization's set, in the flat side-on style |
 | T18 | Layout rules, spotlight, arrows and items |
 | T19 | Caption, controls, step dots, keys, branch cards and loop badge |
 | T21, T23 | Breadcrumb, Back to parent, Step inside, Open on the map |

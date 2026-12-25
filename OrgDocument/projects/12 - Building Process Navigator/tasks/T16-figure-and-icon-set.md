@@ -1,4 +1,4 @@
-# T16 - Draw the SVG figure and icon set
+# T16 - Figure sets: core, contract, default and this organization's set
 
 **Task ID**: T16  
 **Phase**: Phase 2 - Look and Feel  
@@ -11,25 +11,29 @@
 
 ## Description
 
-Draw the flat, game-style SVG set the design calls for: five participant figures (person, parent-process team, front desk or device, worker, object or document) and the item icons for inputs and deliverables, with a way to vary an entity's icon. Built into the page; no external files.
+Make figures and item icons something each organization gets for itself (CHG-003): a figure core every organization shares, a contract and checker for a figure set, a neutral default set, a figure sheet for review, and the steps for designing a set from an organization's context and model. Then design this organization's set, kept with its org model. Built into the page; no external files.
 
 ## Objectives
 
-- One consistent set of drawings for every figure and item
+- Any organization can get its own consistent set of figures and item icons, checked against one contract
+- This organization has its set, accepted by the owner
 
 ## Detailed Requirements
 
-Covers R-004, R-005, R-006, R-007, R-015, R-021 (goals SC-003).
+Covers R-004, R-005, R-006, R-007, R-015, R-021 as revised by CHG-003 (goals SC-003).
 
-- **FR-16.1**: Five figures, one per stereotype and role
-- **FR-16.2**: Input and deliverable icons, distinguishable without colour
-- **FR-16.3**: Readable at the smallest size the stage uses; works in light and dark
-- **FR-16.4**: Drawn for the project, so no licence terms apply
+- **FR-16.1**: A figure set holds five figures, one per stereotype and role, item icons and an icon for each entity; its contract is documented and checked by a script
+- **FR-16.2**: Input, deliverable and carried items are told apart by shape, not only colour (shared core)
+- **FR-16.3**: Readable at the smallest size the stage uses; works in light and dark (tokens, overridable per set)
+- **FR-16.4**: A neutral default set ships with the skill; an organization's own set lives in `OrgDocument/orgModel/navigator-figure-set.js`
+- **FR-16.5**: A figure sheet shows a set and the model's entities for the owner to review
+- **FR-16.6**: Drawn by the skill's user, so no licence terms apply
 
 ## Acceptance Criteria
 
-- [ ] Every stereotype and role in the scene data has a figure
-- [ ] The owner accepts the set on the approved mock
+- [x] Every stereotype and role in the scene data has a figure
+- [x] `check_figures.py` passes for the default set and, with `--orgmodel --strict`, for this organization's set
+- [ ] The owner accepts this organization's set on the approved mock
 
 ## Dependencies
 

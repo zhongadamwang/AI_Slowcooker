@@ -33,5 +33,5 @@ Covers R-001, R-004, R-005, R-015 (goals SC-003).
 ## Dependencies
 
 - T14 (Derive participant roles and the items passed)
-- T16 (Draw the SVG figure and icon set)
+- T16 (Figure sets: core, contract, default and this organization's set)
 - T17 (Assemble the single-page navigator)

@@ -1,64 +1,92 @@
 ---
 name: edps-process-navigator
-description: Build the Process Navigator - one self-contained HTML page that plays each process level in OrgDocument/orgModel as a scene for people who do not read sequence diagrams. Each collaboration diagram becomes a stage of game-style SVG figures (actor as a person or a calling team, boundary as a front desk or device, control as a worker, entity as an object or document), played message by message with next/back controls, a caption, and the input or deliverable each step moves (entity Read is an input, Write/Update/Create a deliverable). Stepping into a decomposed control plays its sub-model's scene; stepping back returns to the parent. Covers every process in hierarchy-index.json plus the organization's domain model, opens from disk with no server, and links both ways with the Org Model Map. Use when the user wants a process explained or presented as a story, wants the navigator page built or refreshed after orgModel edits, or needs a walkthrough of one process level.
+description: Build the Process Navigator for an organization - one self-contained HTML page that plays each process level in OrgDocument/orgModel as a scene for people who do not read sequence diagrams. Each collaboration diagram becomes a stage of flat, game-style SVG figures, played message by message with next/back controls, a caption, and the input or deliverable each step moves (entity Read is an input, Write/Update/Create a deliverable). Stepping into a decomposed control plays its sub-model's scene. The figures and item icons are designed for each organization from its own context and model, kept with its org model as navigator-figure-set.js and checked against a contract; a neutral default set is used until then. Covers every process in hierarchy-index.json, opens from disk with no server, and links both ways with the Org Model Map. Use when the user wants a process explained or presented as a story, wants the navigator built or refreshed, or wants the organization's figure set designed or updated.
 license: MIT
 metadata:
-  version: 0.2.0
+  version: 0.3.0
   last-updated: "2026-12-24"
 ---
 
 # Process Navigator
 
-Play the orgModel's processes as scenes. Where the Org Model Map is the structural overview of every model, the navigator tells the story of one process level: who takes part, which messages pass between them, and which inputs and deliverables move at each step.
+Play an organization's processes as scenes. Where the Org Model Map is the structural overview of every model, the navigator tells the story of one process level: who takes part, which messages pass between them, and which inputs and deliverables move at each step. The scenes come from the organization's model, and the figures are designed for the organization itself.
 
-> **Status**: in development. The figure and icon set exists; the scene data builder and page builder are added in later versions. Until then the workflow below describes the intended commands.
+> **Status**: in development. The figure core, the neutral default set, the figure-set checker and the figure sheet exist; the scene data builder and page builder are added in later versions. Until then step 3 of the workflow describes the intended command.
 
 ## Inputs
 
 - `OrgDocument/orgModel/hierarchy-index.json` and each process's `hierarchy-metadata.json`, written by `edps-hierarchy-management`. Every process the index lists is played, so a new process appears without changes here.
 - Each model's `collaboration.md`: its participants, stereotypes and messages, in order, with `alt`/`opt`/`loop` blocks.
 - The `domain-model.md` beside each collaboration diagram, and the organization's `OrgDocument/orgModel/domain-model.md`: the items (entities) shared by every process.
+- `OrgDocument/orgModel/navigator-figure-set.js`, the organization's figure set, when it has one (see [Figure Sets](#figure-sets)).
 
 ## Outputs
 
-One self-contained HTML page (`process-navigator.html`) with the scene data embedded. It opens from disk with no server.
+- One self-contained HTML page (`process-navigator.html`) with the scene data and figure set embedded. It opens from disk with no server.
+- The organization's figure set, `OrgDocument/orgModel/navigator-figure-set.js`, and a figure sheet for the owner to review.
 
 ## How the orgModel Becomes a Scene
 
 | Navigator | orgModel |
 |---|---|
 | Scene | One model's collaboration diagram, played message by message |
-| Figure | A participant, drawn by stereotype and role: a person actor as a person, a calling parent process as a team or office, a boundary as a front desk or device, a control as a worker, an entity as an object or document |
+| Figure | A participant, drawn by stereotype and role: `person` (an actor who is a person), `team` (an actor that is the parent process calling down), `boundary`, `control` and `entity`. What each looks like comes from the organization's figure set |
 | Step | One message, with its sender, receiver and caption |
 | Item | An entity message: `Read X` is an input coming from X; `Write X`, `Update X` and `Create X` are deliverables going into X. Each item is drawn with its entity's icon |
 | Level change | Stepping into a decomposed control plays its sub-model's scene; stepping back returns to the parent |
 
 The models are read as they are; the navigator never changes them.
 
-## Figures and Icons
+## Figure Sets
 
-[assets/navigator-figures.js](assets/navigator-figures.js) holds the whole drawing set as pure functions that return SVG markup (no DOM; tested with Node by `scripts/test_figures.py`). Colours are CSS custom properties with fallbacks, so the page's light and dark tokens apply.
+The figures and item icons are not fixed by this skill. Each organization gets its own set, designed from its context and model and kept with its org model, so a parcel depot sees couriers, a loading dock and parcels, and an office sees desks and documents. The contract, the file format and the design steps are in [references/figure-set.md](references/figure-set.md).
 
-| Function | Draws |
+| File | Holds |
 |---|---|
-| `figure(kind, icon)` | A participant standing on the floor at (0, 0): `person`, `team`, `boundary`, `control` or `entity` (with its item icon on top) |
-| `iconKind(name)` | The item icon for an entity, chosen from words in its name: `page`, `report`, `list`, `ticket`, `folder`, `skill`, `document` or `diagram`; `document` when nothing matches |
-| `icon(kind)` | An item icon in a 24-unit square |
-| `itemBadge(icon, role)` | An item on the move: `in` (input) in a circle, `out` (deliverable) in a square with a + tab, `carry` (brought back by a reply) in a dashed square. The shapes differ, so colour is never the only cue |
-| `messageToken(kind)` | A message that moves no item: `request` or `reply` |
-| `newBadge()`, `stepInsideSign()` | The badge on an entity that has received a deliverable; the sign over a control with its own sub-model |
-
-Tokens the page defines: `--actor`, `--team`, `--desk`, `--worker`, `--entity`, `--skin`, `--dark`, `--glass`, `--paper`, `--panel`, `--ink`, `--input`, `--deliv`, `--on-deliv`.
+| [assets/figure-core.js](assets/figure-core.js) | What every organization shares: drawing helpers, colour tokens (light and dark), the badges an item travels in (an input in a circle, a deliverable in a square with a + tab, what a reply carries in a dashed square, so shape and not only colour tells them apart), request and reply tokens, the **new** badge and the step-inside sign. `load(set)` checks a set and returns its drawing functions |
+| [assets/default-figure-set.js](assets/default-figure-set.js) | The neutral default set: plain figures with no organization's context, used until the organization has its own |
+| `OrgDocument/orgModel/navigator-figure-set.js` | The organization's own set: five figures, its item icons, an icon for each entity of the model, optional rules and colour overrides |
+| [assets/figure-sheet.html](assets/figure-sheet.html) | The figure sheet template |
 
 ## Workflow
 
-### 1. Build the page
+### 1. Design or update the organization's figure set
+
+When `OrgDocument/orgModel/navigator-figure-set.js` does not exist, or the owner asks for figures that fit the organization, design a set following [references/figure-set.md](references/figure-set.md): read the organization's models, choose one setting that fits its work, draw the five figures and the item icons, and list every entity. Then check it:
+
+```bash
+python3 .github/skills/edps-process-navigator/scripts/check_figures.py \
+    OrgDocument/orgModel/navigator-figure-set.js --orgmodel OrgDocument/orgModel --strict
+```
+
+| Option | Meaning |
+|---|---|
+| `SET` | The figure set file. Without it, the neutral default is checked |
+| `--orgmodel DIR` | Also report how each entity in the model gets its icon: listed, by a rule, or the default |
+| `--strict` | Exit 1 when an entity in the model is not listed in `entityIcons` |
+
+Exit status 0 means the set meets the contract; 1 lists each problem as `ERROR ...`; 2 means Node.js is missing.
+
+After the model changes, run the same check: each entity reported as `WARNING not listed in entityIcons` needs an entry, and a new kind of thing may need a new icon.
+
+### 2. Show the owner the figure sheet
+
+```bash
+python3 .github/skills/edps-process-navigator/scripts/build_figure_sheet.py \
+    --figures OrgDocument/orgModel/navigator-figure-set.js --orgmodel OrgDocument/orgModel --out "<folder>/figure-sheet.html"
+```
+
+The sheet shows each figure at full size and at 80 % (the size for scenes of 12 to 17 participants), each item icon as input, deliverable and carried item, the shared marks, and every entity with its icon and how it was chosen. A set that breaks the contract is refused. Change the set until the owner accepts it.
+
+### 3. Build the page
 
 ```bash
 python3 .github/skills/edps-process-navigator/scripts/build_navigator_page.py --out "<folder>/process-navigator.html"
 ```
 
-### 2. Gate
+The page uses `OrgDocument/orgModel/navigator-figure-set.js` when it exists, and the neutral default otherwise.
+
+### 4. Gate
 
 ```bash
 python3 .github/skills/edps-workflow-orchestrator/scripts/run_gate.py edps-process-navigator \

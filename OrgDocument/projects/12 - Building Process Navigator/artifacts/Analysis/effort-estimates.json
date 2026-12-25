@@ -209,7 +209,7 @@
     },
     {
       "task_id": "T16",
-      "title": "Draw the SVG figure and icon set",
+      "title": "Figure sets: core, contract, default and this organization's set",
       "category": "design",
       "pert_estimate": {
         "optimistic_days": 1.5,
