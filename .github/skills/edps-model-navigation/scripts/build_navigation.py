@@ -29,6 +29,7 @@ import argparse
 import contextlib
 import hashlib
 import json
+import os
 import shutil
 import sys
 from pathlib import Path
@@ -54,8 +55,9 @@ BUILDER_SOURCES = [sf.MAP_SKILL / "scripts" / n for n in ("build_map_data.py", "
 
 
 def page_shells():
-    """{file name: function(folder, index) -> text} of each page a level has. The page skills provide them; a skill
-    whose level page is not available yet adds nothing."""
+    """{file name: function(folder, context) -> text} of each page a level has. The page skills provide them; a skill
+    whose level page is not available yet adds nothing. `context` holds `repo_base`: the repository root as an address
+    relative to that level's folder, for links to the model files."""
     shells = {}
     for skill, module in ((sf.MAP_SKILL, "build_map_page"), (sf.NAV_SKILL, "build_navigator_page")):
         try:
@@ -138,6 +140,7 @@ def build(orgmodel_dir, nav_dir=None, repo_root=None, force=(), log=print):
             scene_doc = build_scenes(org, repo_root, only=None if whole else to_read)
         folders = model_folders(map_doc)
         shells = page_shells()
+        repo = Path(repo_root).resolve() if repo_root else org.resolve().parents[1]
         levels = sorted(f for f in folders.values() if f == ORG and whole or f != ORG)
         for folder in levels:
             data = {"folder": folder, "map": level_data(map_doc, folder, org)}
@@ -149,7 +152,8 @@ def build(orgmodel_dir, nav_dir=None, repo_root=None, force=(), log=print):
             report["problems"] += [f"{folder or '(organization)'}: {p}" for p in problems]
             target = nav / folder if folder else nav
             files = {LEVEL_FILE: level_script(folder, data)}
-            files.update({name: shell(folder) for name, shell in shells.items()})
+            context = {"repo_base": Path(os.path.relpath(repo, target.resolve())).as_posix()}
+            files.update({name: shell(folder, context) for name, shell in shells.items()})
             for name, text in files.items():
                 path = target / name
                 if folder in force and path.is_file():

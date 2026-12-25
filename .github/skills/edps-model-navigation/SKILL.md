@@ -3,7 +3,7 @@ name: edps-model-navigation
 description: Build the Model navigation folder - an Org Model Map page and a Process Navigator page for every model level of OrgDocument/orgModel, written into OrgDocument/Model navigation in folders that mirror the model folders, each page showing only its own level and linking to its parent, children and siblings, so a change to one model rebuilds only the pages it affects. Writes the shared page scripts, the organization's figure set and a model index once into shared/, one level-data file per level, and never writes into the orgModel. Pages open from disk with no server, and browsing can start at any level. Use when the user wants the map and navigator built or refreshed per level after orgModel edits, wants to know which pages a change rewrote, or wants to browse the org model from a particular level.
 license: MIT
 metadata:
-  version: 0.3.0
+  version: 0.4.0
   last-updated: "2026-12-25"
 ---
 
@@ -11,7 +11,7 @@ metadata:
 
 Build the org model's map and navigator one level at a time. Every model folder of the orgModel gets its own map page and navigator page in `OrgDocument/Model navigation`, in a folder with the same number, and the organization level's pages sit at its root. Each page draws only its level and links up, down and across, so a viewer can open any level and browse from there, and a change to one model rewrites only that level's files.
 
-> **Status**: the build writes the level data, the shared files and each level's map page (`edps-org-model-map`'s level shell). The navigator page per level follows in a later version.
+> **Status**: the build writes the level data, the shared files and each level's two pages (`edps-org-model-map`'s and `edps-process-navigator`'s level shells). The organization level's pages, the links from model folders and the update workflow follow in later versions.
 
 ## Inputs
 

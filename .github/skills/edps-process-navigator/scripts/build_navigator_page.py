@@ -85,6 +85,42 @@ def render_page(doc, figure_set, repo_base="", map_page=None):
     return template
 
 
+LEVEL_PAGE = PAGE_FILE  # a level's navigator page in a Model navigation folder (edps-model-navigation)
+LEVEL_START = """  NavigatorPage.start(JSON.parse(document.getElementById("navigator-scene-data").textContent),
+                      FigureCore.load(NavigatorFigureSet), document,
+                      JSON.parse(document.getElementById("navigator-config").textContent));"""
+
+
+def level_shell(folder, context=None):
+    """The navigator page of one level in a Model navigation folder: the page template with its scripts and the figure
+    set loaded from shared/ and its data from the level's level-data.js beside it, instead of embedded. `context`
+    gives `repo_base`, the repository root relative to the level's folder, for links to the model files. The page
+    depends only on the level's depth and that address, so it changes only when this skill's template changes."""
+    up = "../" * (len(folder.split("/")) if folder else 0)
+    base = json.dumps({"repo_base": (context or {}).get("repo_base", "")})
+    template = (ASSETS / "navigator-page.html").read_text(encoding="utf-8")
+
+    def src(name):
+        return f'<script src="{up}shared/{name}"></script>'
+
+    parts = {'<script type="application/json" id="navigator-scene-data">__SCENE_DATA__</script>\n': "",
+             '<script type="application/json" id="navigator-config">__PAGE_CONFIG__</script>\n':
+                 src("model-index.js") + "\n" + src("model-navigation.js") + '\n<script src="level-data.js"></script>\n',
+             "<script>\n/*__FIGURE_CORE__*/\n</script>": src("figure-core.js"),
+             "<script>\n/*__FIGURE_SET__*/\n</script>": src("navigator-figure-set.js"),
+             "<script>\n/*__NAVIGATOR_STAGE__*/\n</script>": src("navigator-stage.js"),
+             "<script>\n/*__NAVIGATOR_PLAY__*/\n</script>": src("navigator-play.js"),
+             "<script>\n/*__NAVIGATOR_DOCS__*/\n</script>": src("navigator-docs.js"),
+             "<script>\n/*__NAVIGATOR_PAGE__*/\n</script>": src("navigator-page.js"),
+             LEVEL_START: f"  NavigatorPage.startLevel(window.ModelNavigation, FigureCore.load(NavigatorFigureSet), document, {base});",
+             "<body>": f'<body data-folder="{folder}">'}
+    for marker, text in parts.items():
+        if template.count(marker) != 1:
+            raise ValueError(f"template must contain {marker!r} exactly once")
+        template = template.replace(marker, text)
+    return template
+
+
 def check_figure_set(path):
     """Contract problems with the figure set; None when Node.js is missing and the set cannot be checked."""
     try:

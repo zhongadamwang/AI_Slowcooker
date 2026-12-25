@@ -95,5 +95,27 @@ class LevelFormatCheckerTest(OrgModel, unittest.TestCase):
         self.assertTrue(any("opens scene '01/01', which does not exist" in p for p in scene_format.validate(alone)))
 
 
+class LevelShellTest(unittest.TestCase):
+    """build_navigator_page.level_shell: a level's navigator page in a Model navigation folder."""
+
+    def test_shell_loads_scripts_and_figures_from_shared_and_data_beside_it(self):
+        import build_navigator_page as page
+        html = page.level_shell("01/05", {"repo_base": "../../../.."})
+        self.assertEqual(page.LEVEL_PAGE, "process-navigator.html")
+        self.assertIn('<body data-folder="01/05">', html)
+        for name in ("model-index.js", "model-navigation.js", "figure-core.js", "navigator-figure-set.js", "navigator-page.js"):
+            self.assertIn(f'<script src="../../shared/{name}"></script>', html)
+        self.assertIn('<script src="level-data.js"></script>', html)
+        self.assertIn('NavigatorPage.startLevel(window.ModelNavigation, FigureCore.load(NavigatorFigureSet), document, {"repo_base": "../../../.."});', html)
+        self.assertNotIn("__SCENE_DATA__", html)
+        self.assertNotIn("navigator-scene-data", html)
+
+    def test_organization_level_shell(self):
+        import build_navigator_page as page
+        html = page.level_shell("")
+        self.assertIn('<body data-folder="">', html)
+        self.assertIn('<script src="shared/navigator-page.js"></script>', html)
+
+
 if __name__ == "__main__":
     unittest.main()

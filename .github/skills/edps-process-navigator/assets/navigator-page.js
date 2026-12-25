@@ -54,8 +54,8 @@
           `where it is ${esc((scenes[scene.parent.scene].participants.find(p => p.id === scene.parent.participant) || {}).label || scene.parent.participant)}.</p>` : "";
       const list = subs.length
         ? `<ul class="subs">${subs.map(p => { const s = scenes[p.sub_scene];
-            return `<li><a href="#" data-scene="${esc(s.id)}" data-tab="scene">▶ ${esc(p.label)}</a><small>${esc(s.name)} · ` +
-              `${s.participants.length} participants · ${s.steps.length} steps</small></li>`; }).join("")}</ul>`
+            return `<li><a href="#" data-scene="${esc(s.id)}" data-tab="scene">▶ ${esc(p.label)}</a><small>${esc(s.name)}` +
+              (s.stub ? "" : ` · ${s.participants.length} participants · ${s.steps.length} steps`) + `</small></li>`; }).join("")}</ul>`
         : `<p>No sub-processes: no participant of this model has a model of its own.</p>`;
       return `<div class="meta">${see}</div><h2>Sub-processes of ${esc(scene.name)}</h2>${up}${list}`;
     }
@@ -69,7 +69,9 @@
   function start(data, figures, doc, config) {
     const $ = id => doc.getElementById(id);
     const scenes = sceneIndex(data);
-    const ctx = { repoBase: (config && config.repo_base) || "", sceneByFolder: sceneByFolder(data) };
+    const lv = config && config.level;  // a level page (startLevel): the other levels are pages of their own
+    if (lv) for (const s of lv.stubs) if (!scenes[s.id]) scenes[s.id] = s;
+    const ctx = { repoBase: (config && config.repo_base) || "", sceneByFolder: lv ? lv.sceneByFolder : sceneByFolder(data) };
     const mapPage = config && config.map;
     const shared = new Set((data.organization && data.organization.classes) || []);
     const state = { scene: null, tab: "scene", player: null, saved: {} };  // saved: where each scene above was left, by scene id
@@ -83,10 +85,29 @@
       picker.appendChild(opt);
     }
     picker.onchange = () => { state.saved = {}; show(picker.value); };
+    if (lv) picker.closest("label").style.display = "none";
     $("up").onclick = () => {
       const s = scenes[state.scene];
+      if (lv) return goUp();
       if (s && s.parent) show(s.parent.scene);
     };
+    /* Up on a level page: back in the browser's history when this page was opened by stepping inside from the parent
+     * (the parent page kept its step in its address), else the parent's page. */
+    function goUp() {
+      if (lv.parent === null) return;
+      if (lv.from && lv.from.split("@")[0] === lv.parent && root.history.length > 1) root.history.back();
+      else root.location.href = lv.pageFor(lv.parent);
+    }
+    /* Leave a level page for another level, keeping this page's step and choices in its address so that the browser's
+     * back button returns to them. */
+    function leave(folder, tab) {
+      const st = state.player ? state.player.state : { i: 0, choices: {} };
+      root.history.replaceState(null, "", `#at=${st.i}&c=${encodeURIComponent(JSON.stringify(st.choices || {}))}` +
+                                          (lv.from ? `&from=${encodeURIComponent(lv.from)}` : ""));
+      const into = scenes[folder] && scenes[folder].parent && scenes[folder].parent.scene === state.scene;
+      root.location.href = lv.pageFor(folder) + (into ? `#from=${encodeURIComponent(`${lv.here}@${st.i}`)}` : "") +
+                           (tab && tab !== "scene" ? `${into ? "&" : "#"}tab=${tab}` : "");
+    }
     $("theme").onclick = () => {
       const html = doc.documentElement;
       const dark = html.dataset.theme ? html.dataset.theme === "dark"
@@ -117,26 +138,28 @@
       }
     }
 
-    $("footer").textContent = `${data.processes.length} processes · ${data.scenes.length} scenes · figures: ${figures.name}` +
-      ` · built ${data.generated_at}`;
+    $("footer").textContent = lv ? `figures: ${figures.name}`
+      : `${data.processes.length} processes · ${data.scenes.length} scenes · figures: ${figures.name} · built ${data.generated_at}`;
 
     /* Step into a sub-scene, remembering the step and choices of the scene being left. */
     function enter(child, tab) {
+      if (lv && (!scenes[child] || scenes[child].stub)) return leave(child, tab);
       if (state.player) state.saved[state.scene] = { i: state.player.state.i, choices: Object.assign({}, state.player.state.choices) };
       show(child, tab);
     }
 
     function show(id, tab) {
       const scene = scenes[id];
+      if (lv && scene && scene.stub) return leave(id, tab);
       if (!scene) return;
       state.scene = id;
       // scenes below this one are left behind; this one resumes where it was left
       for (const k of Object.keys(state.saved)) if (k !== id && k.startsWith(id + "/")) delete state.saved[k];
       picker.value = pathTo(scenes, id)[0].id;
-      $("up").disabled = !scene.parent;
+      $("up").disabled = lv ? lv.parent === null : !scene.parent;
       const crumbs = $("crumbs");
       crumbs.textContent = "";
-      pathTo(scenes, id).forEach((s, i, all) => {
+      (lv ? lv.trail : pathTo(scenes, id)).forEach((s, i, all) => {
         if (i) {
           const sep = doc.createElement("span");
           sep.className = "sep";
@@ -147,7 +170,7 @@
           const b = doc.createElement("button");
           b.type = "button";
           b.textContent = s.name;
-          b.onclick = () => show(s.id);
+          b.onclick = lv ? () => { root.location.href = s.href; } : () => show(s.id);
           crumbs.appendChild(b);
         } else {
           crumbs.appendChild(doc.createTextNode(s.name));
@@ -155,25 +178,76 @@
       });
       if (state.player) state.player.pause();
       state.player = root.NavigatorPage.renderScene(scene, figures, doc, enter, shared).player;
+      if (lv && lv.initial) { state.player.restore(lv.initial); lv.initial = null; }  // where this page was left
       if (state.saved[id]) {
         state.player.restore(state.saved[id]);
         delete state.saved[id];
       }
       showTab(tab || "scene");
       // the address names the scene, and the map link shows the same model there
-      if (root.history && root.history.replaceState) root.history.replaceState(null, "", `#scene=${id}`);
+      if (!lv && root.history && root.history.replaceState) root.history.replaceState(null, "", `#scene=${id}`);
       const link = $("maplink");
       link.hidden = !mapPage;
-      if (mapPage) link.href = `${mapPage}#model=${id}`;
+      if (mapPage) link.href = lv ? mapPage : `${mapPage}#model=${id}`;
     }
 
     const inAddress = () => {
       const m = /(?:^#|&)scene=([^&]+)/.exec((root.location && root.location.hash) || "");
       return m && scenes[decodeURIComponent(m[1])] ? decodeURIComponent(m[1]) : null;
     };
+    if (lv) {
+      if (scenes[lv.here] && !scenes[lv.here].stub) show(lv.here, lv.tab);
+      else chooser();
+      return { show, enter, state };
+    }
     if (root.addEventListener) root.addEventListener("hashchange", () => { const id = inAddress(); if (id && id !== state.scene) show(id); });
     show(inAddress() || (data.processes.length ? data.processes[0].scene : null));
     return { show, enter, state };
+
+    /* The organization level has no flow: it offers the processes, each opening its own navigator. */
+    function chooser() {
+      $("up").disabled = true;
+      $("crumbs").textContent = lv.trail.length ? lv.trail[0].name : "";
+      doc.querySelectorAll("#tabs button").forEach(b => { b.hidden = b.dataset.tab !== "scene"; });
+      $("scenepane").innerHTML = `<div class="start"><div class="say">Where do you want to start?</div>` +
+        `<div class="who">The organization's processes. Each opens its own navigator.</div><div class="cards">` +
+        lv.processes.map(p => `<a class="card" href="${esc(lv.pageFor(p.id))}"><b>${esc(p.name)}</b><small>Process ${esc(p.id)}</small></a>`).join("") +
+        `</div></div>`;
+      const link = $("maplink");
+      link.hidden = !mapPage;
+      if (mapPage) link.href = mapPage;
+    }
+  }
+
+  /* Start a level page (Model navigation): its scene comes from its level-data.js, the other levels' names from the
+   * shared model index (ModelNavigation), and where it was left from its address (#at, #c, #from, #tab). */
+  function startLevel(MN, figures, doc, base) {
+    const here = MN.here(), level = MN.levels[here].scene, F = MN.byFolder(MN.index), me = F[here];
+    const hash = {};
+    String((root.location && root.location.hash) || "").replace(/^#/, "").split("&").filter(Boolean)
+      .forEach(p => { const i = p.indexOf("="); hash[p.slice(0, i)] = decodeURIComponent(p.slice(i + 1)); });
+    const scene = level.scene;
+    const prefix = scene ? scene.path.slice(0, scene.path.length - `${here}/collaboration.md`.length) : "";
+    const sceneByFolderAll = {};
+    for (const m of MN.index.models) if (m.folder) sceneByFolderAll[prefix + m.folder] = m.folder;
+    const data = { format: "process-navigator-scenes", format_version: "1.3", generated_at: "", sources: [],
+                   processes: scene ? [{ id: here, name: me.name, scene: here }] : [], scenes: scene ? [scene] : [],
+                   organization: { domain_model: null, classes: level.shared }, verbs: { input: [], deliverable: [] }, warnings: level.warnings };
+    const pageFor = f => MN.href(here, f, "process-navigator.html");
+    const config = {
+      repo_base: (base && base.repo_base) || "", map: "org-model-map.html",
+      level: {
+        here, parent: me.parent, from: hash.from || null, tab: hash.tab || null, pageFor, sceneByFolder: sceneByFolderAll,
+        initial: hash.at !== undefined ? { i: Number(hash.at) || 0, choices: hash.c ? JSON.parse(hash.c) : {} } : null,
+        trail: MN.trail(MN.index, here).map(m => ({ id: m.folder, name: m.name, href: pageFor(m.folder) })),
+        stubs: MN.index.models.filter(m => m.folder !== here && m.folder).map(m => ({
+          id: m.folder, name: m.name, stub: true, participants: [], steps: [],
+          parent: m.parent ? { scene: m.parent, participant: null } : null })),
+        processes: (level.processes || []).map(p => ({ id: p.id, name: (F[p.id] || p).name })),
+      },
+    };
+    doc.title = `Process Navigator · ${me.name}`;
+    return start(data, figures, doc, config);
   }
 
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -449,7 +523,7 @@
     return { layout, player: play(scene, layout, figures, doc, shared) };
   }
 
-  const api = { sceneIndex, reachable, pathTo, sceneByFolder, docsMarkup, start, stageMarkup, frameMarkup, play, renderScene };
+  const api = { sceneIndex, reachable, pathTo, sceneByFolder, docsMarkup, start, startLevel, stageMarkup, frameMarkup, play, renderScene };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.NavigatorPage = api;
 })(typeof window !== "undefined" ? window : globalThis);

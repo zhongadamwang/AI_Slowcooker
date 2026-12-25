@@ -67,7 +67,7 @@ def render_page(doc, navigator=None):
 LEVEL_PAGE = "org-model-map.html"  # a level's map page in a Model navigation folder (edps-model-navigation)
 
 
-def level_shell(folder):
+def level_shell(folder, context=None):
     """The map page of one level in a Model navigation folder: the page template with its scripts loaded from shared/
     and its data from the level's level-data.js beside it, instead of embedded. It depends only on the level's depth,
     so it changes only when this skill's template changes."""
