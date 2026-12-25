@@ -150,8 +150,9 @@ def _rel(path, root):
 ROOT_ID = "organisation"
 
 
-def build(orgmodel_dir, repo_root=None, now=None, root_name="Organisation"):
-    """Return (document, warnings). The document is not validated here."""
+def build(orgmodel_dir, repo_root=None, now=None, root_name="Organisation", only=None):
+    """Return (document, warnings). The document is not validated here. With `only` (a set of process folders),
+    only those processes are read; the Organisation model then lists only them."""
     org = Path(orgmodel_dir).resolve()
     root = Path(repo_root).resolve() if repo_root else org.parent.parent
     warnings = []
@@ -185,6 +186,8 @@ def build(orgmodel_dir, repo_root=None, now=None, root_name="Organisation"):
     org_master = set(organization_master_data(org))  # classes the Organization owns, referenced by every process
 
     for entry in index["processes"]:
+        if only is not None and entry["folder"] not in only:
+            continue
         meta_path = org / entry["metadata"]
         if not meta_path.is_file():
             warnings.append(f"{_rel(meta_path, root)}: listed in the index but missing")

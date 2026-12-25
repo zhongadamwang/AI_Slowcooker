@@ -19,6 +19,8 @@
 
 **Criteria**: Level data and shared files are built, and a change rebuilds only the pages whose inputs changed.
 
+**Reached**: 2026-12-25 (T02 to T05), against a target of working day 11.01.
+
 ## M3 - Pages linked
 
 **Target**: working day 18.76  

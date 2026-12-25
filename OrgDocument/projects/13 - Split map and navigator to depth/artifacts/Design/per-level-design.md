@@ -129,6 +129,15 @@ The folder is the page's own place, so `#scene=` and `#model=` are no longer nee
   - adding, renaming or removing a model also rewrites `model-index.js` and the parent's `level-data.js` (its sub-model boxes)
   - a domain-model change rewrites the home's data only
 
+### Refined in T05: where the fingerprints live
+
+Building T05 showed that a fingerprint of a level's own files misses inputs: a level's data also depends on facts recorded elsewhere in its process (where a class is defined, which participants a diagram declares). The build therefore works on two tiers:
+
+- **Which processes to read**: a hash of each process's input files, plus one for the organization's inputs and the builder's own scripts, kept in `Model navigation/build-state.json`. An unchanged process is not read at all.
+- **Which files to write**: every level of a process that is read is rebuilt, and its `level-data.js` is written only when its text differs. Level data has no timestamp, so this comparison is exact and cannot miss an input.
+
+The hashes live in one small file rather than in each `level-data.js`. A hash of the process in each level's first line would rewrite every level of a process on any change in it. The approved goals are unchanged: a change rewrites only the levels whose data changed, and nothing is written into the orgModel.
+
 ## 9. Links from model folders (R-031 to R-033)
 
 Each model folder's `main.md` gets one line under its heading, written once by the skills that create model folders:

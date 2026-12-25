@@ -3,9 +3,9 @@
 **Project**: 13 - Split map and navigator to depth
 **Last Updated**: 2026-12-25
 **Total Tasks**: 15
-**Completed**: 4
+**Completed**: 5
 **In Progress**: 0
-**Not Started**: 11
+**Not Started**: 10
 **Blocked**: 0
 
 ## Task List
@@ -16,7 +16,7 @@
 | [T02](T02-per-level-map-data.md) | Build map data for one level | 2 | P0 | Complete | T01 |
 | [T03](T03-per-level-scene-data.md) | Build scene data for one level | 2 | P0 | Complete | T01 |
 | [T04](T04-shared-files.md) | Write the shared files once | 2 | P0 | Complete | T01 |
-| [T05](T05-incremental-build.md) | Build only the pages whose inputs changed | 2 | P0 | Not Started | T02, T03, T04 |
+| [T05](T05-incremental-build.md) | Build only the pages whose inputs changed | 2 | P0 | Complete | T02, T03, T04 |
 | [T06](T06-per-level-map-page.md) | Map page for one level | 3 | P0 | Not Started | T02, T04 |
 | [T07](T07-per-level-navigator-page.md) | Navigator page for one level | 3 | P0 | Not Started | T03, T04 |
 | [T08](T08-organization-level-pages.md) | Organization-level pages at the root | 3 | P1 | Not Started | T06, T07 |
@@ -37,6 +37,7 @@ Schedule set 2026-12-25 ([schedule](../artifacts/Analysis/project-schedule.md)),
 | 2026-12-25 | T02 | 2.75 | about 1 hour |
 | 2026-12-25 | T03 | 2.17 | about 30 minutes |
 | 2026-12-25 | T04 | 1.17 | about 45 minutes, including creating the edps-model-navigation skill |
+| 2026-12-25 | T05 | 2.75 | about 1 hour |
 
 ## Blockers
 - None
