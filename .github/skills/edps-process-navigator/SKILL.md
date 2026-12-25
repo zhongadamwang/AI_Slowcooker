@@ -3,7 +3,7 @@ name: edps-process-navigator
 description: Build the Process Navigator - one self-contained HTML page that plays each process level in OrgDocument/orgModel as a scene for people who do not read sequence diagrams. Each collaboration diagram becomes a stage of game-style SVG figures (actor as a person or a calling team, boundary as a front desk or device, control as a worker, entity as an object or document), played message by message with next/back controls, a caption, and the input or deliverable each step moves (entity Read is an input, Write/Update/Create a deliverable). Stepping into a decomposed control plays its sub-model's scene; stepping back returns to the parent. Covers every process in hierarchy-index.json plus the organization's domain model, opens from disk with no server, and links both ways with the Org Model Map. Use when the user wants a process explained or presented as a story, wants the navigator page built or refreshed after orgModel edits, or needs a walkthrough of one process level.
 license: MIT
 metadata:
-  version: 0.1.0
+  version: 0.2.0
   last-updated: "2026-12-24"
 ---
 
@@ -11,7 +11,7 @@ metadata:
 
 Play the orgModel's processes as scenes. Where the Org Model Map is the structural overview of every model, the navigator tells the story of one process level: who takes part, which messages pass between them, and which inputs and deliverables move at each step.
 
-> **Status**: scaffold. The folder layout, gate and catalogue entry exist; the scene data builder, page builder and assets are added in later versions. Until then the workflow below describes the intended commands.
+> **Status**: in development. The figure and icon set exists; the scene data builder and page builder are added in later versions. Until then the workflow below describes the intended commands.
 
 ## Inputs
 
@@ -34,6 +34,21 @@ One self-contained HTML page (`process-navigator.html`) with the scene data embe
 | Level change | Stepping into a decomposed control plays its sub-model's scene; stepping back returns to the parent |
 
 The models are read as they are; the navigator never changes them.
+
+## Figures and Icons
+
+[assets/navigator-figures.js](assets/navigator-figures.js) holds the whole drawing set as pure functions that return SVG markup (no DOM; tested with Node by `scripts/test_figures.py`). Colours are CSS custom properties with fallbacks, so the page's light and dark tokens apply.
+
+| Function | Draws |
+|---|---|
+| `figure(kind, icon)` | A participant standing on the floor at (0, 0): `person`, `team`, `boundary`, `control` or `entity` (with its item icon on top) |
+| `iconKind(name)` | The item icon for an entity, chosen from words in its name: `page`, `report`, `list`, `ticket`, `folder`, `skill`, `document` or `diagram`; `document` when nothing matches |
+| `icon(kind)` | An item icon in a 24-unit square |
+| `itemBadge(icon, role)` | An item on the move: `in` (input) in a circle, `out` (deliverable) in a square with a + tab, `carry` (brought back by a reply) in a dashed square. The shapes differ, so colour is never the only cue |
+| `messageToken(kind)` | A message that moves no item: `request` or `reply` |
+| `newBadge()`, `stepInsideSign()` | The badge on an entity that has received a deliverable; the sign over a control with its own sub-model |
+
+Tokens the page defines: `--actor`, `--team`, `--desk`, `--worker`, `--entity`, `--skin`, `--dark`, `--glass`, `--paper`, `--panel`, `--ink`, `--input`, `--deliv`, `--on-deliv`.
 
 ## Workflow
 

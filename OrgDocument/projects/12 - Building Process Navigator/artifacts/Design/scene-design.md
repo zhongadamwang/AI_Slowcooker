@@ -41,7 +41,7 @@ From top to bottom:
 
 ### Figures (R-015, R-021)
 
-Drafts in the mock; T16 draws the final set in this style.
+The final set is in the skill's `assets/navigator-figures.js` (T16) and the mock uses it.
 
 | Participant | Figure |
 |---|---|
@@ -50,6 +50,21 @@ Drafts in the mock; T16 draws the final set in this style.
 | Boundary | A front desk with a screen |
 | Control (one skill) | A worker in a cap at a workbench, a gear on the chest |
 | Entity | A filing cabinet with a document on top |
+
+**Item icons** follow the entity's name, so an entity's cabinet and the items it sends or receives share one icon:
+
+| Icon | Words in the entity's name (tried in this order) | Today's entities, for example |
+|---|---|---|
+| Page (browser window) | page, mockup, layout | Org Model Map Page, Interactive Mockup, Layout Spec |
+| Report (page with bars) | report, analysis | Status Report, Scope Analysis |
+| List (page with ticks) | task, schedule, estimate, breakdown, inventory, registry, requirements | Requirements Set, Task File, Project Schedule |
+| Ticket | issue, ticket, feedback, change, request | GitHub Issue, Feedback Item, Change Record |
+| Folder | folder, record, state, metadata, index | Project Record, Hierarchy Metadata, Model Folder |
+| Toolbox | skill, tool | AI Agent Skill |
+| Document | plan, proposal, spec, script, document; and anything not matched | Process Merge Plan, Use-Case Script, Source Material |
+| Diagram (page with linked boxes) | model, diagram, flow, concepts, alignment, map | Org Model, UI Model, Collaboration Diagram |
+
+**Badges**: an input rides in a circle, a deliverable in a square with a **+** tab, and what a reply carries in a dashed square, so the three differ by shape as well as colour.
 
 A control that is decomposed into a sub-model carries a **Step inside ▸** sign; opening it plays the sub-model's scene, and **Back to parent** returns to the same step (R-019, T21).
 

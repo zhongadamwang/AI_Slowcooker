@@ -9,21 +9,21 @@
     --bg: #F5F7FF; --panel: #FFFFFF; --ink: #2B2F4A; --muted: #6E7499; --line: #C9CEEA;
     --wall: #EEF1FF; --wall-edge: #C3CAF2; --floor: #DCE1F7;
     --actor: #FF8FA3; --team: #FFB86B; --desk: #6FC3F7; --worker: #8E9BFF; --entity: #7FD6A8;
-    --skin: #FFD9B8; --dark: #3A3F63; --glass: #DFF3FF;
+    --skin: #FFD9B8; --dark: #3A3F63; --glass: #DFF3FF; --paper: #FFFFFF; --on-deliv: #FFFFFF;
     --input: #23875A; --deliv: #C2561C; --accent: #FF6B8B; --spot: rgba(255, 196, 77, .35);
   }
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
       --bg: #171A2B; --panel: #21253A; --ink: #E8EAF8; --muted: #9EA4C8; --line: #3B4163;
       --wall: #262B45; --wall-edge: #414A7A; --floor: #30365A;
-      --skin: #F2C9A5; --dark: #11131F; --glass: #2E4D63;
+      --skin: #F2C9A5; --dark: #4E5584; --glass: #2E4D63; --paper: #E9ECFA; --on-deliv: #1B1E2E;
       --input: #5FD39A; --deliv: #FF9E6B; --spot: rgba(255, 196, 77, .22);
     }
   }
   :root[data-theme="dark"] {
     --bg: #171A2B; --panel: #21253A; --ink: #E8EAF8; --muted: #9EA4C8; --line: #3B4163;
     --wall: #262B45; --wall-edge: #414A7A; --floor: #30365A;
-    --skin: #F2C9A5; --dark: #11131F; --glass: #2E4D63;
+    --skin: #F2C9A5; --dark: #4E5584; --glass: #2E4D63; --paper: #E9ECFA; --on-deliv: #1B1E2E;
     --input: #5FD39A; --deliv: #FF9E6B; --spot: rgba(255, 196, 77, .22);
   }
   * { box-sizing: border-box; }
@@ -67,9 +67,12 @@
   .choice small { display: block; font-weight: 500; color: var(--muted); }
   .badge { display: inline-flex; align-items: center; gap: 6px; border: 2px dashed var(--worker); border-radius: 999px; padding: 4px 12px; font-weight: 700; font-size: 14px; }
   .note { font-size: 13px; color: var(--muted); margin-top: 10px; }
-  .legend { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px 16px; padding: 16px 18px; }
+  .legend { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px 16px; padding: 16px 18px; }
   .legend div { display: flex; align-items: center; gap: 10px; font-size: 14px; }
   .legend svg { flex: none; }
+  .legend h3 { grid-column: 1 / -1; margin: 10px 0 0; font-size: 13px; color: var(--muted); font-weight: 700; }
+  .legend h3:first-child { margin-top: 0; }
+  .legend .icons { gap: 6px; }
   @media (max-width: 720px) {
     .caption { grid-template-columns: 1fr; gap: 6px; }
     .say { font-size: 18px; }
@@ -82,7 +85,7 @@
 </head>
 <body>
 <main>
-  <div class="mockflag">Design mock: model 01/03, built by hand from its collaboration.md. Step through it with Next and Back, or the arrow keys. Play (animation) is not in this mock.</div>
+  <div class="mockflag">Design mock: model 01/03, built by hand from its collaboration.md. Step through it with Next and Back, or the arrow keys. Play (animation) is not in this mock. Figures and icons: the final set from the skill's navigator-figures.js.</div>
   <header>
     <div class="crumbs"><a href="#">EDPS Skill Development Process</a><span class="sep">›</span>Domain Analysis Boundary</div>
     <div class="links">
@@ -130,10 +133,199 @@
     </div>
   </div>
 
-  <h2>Who is who</h2>
+  <h2>Figure and icon set</h2>
   <div class="panel legend" id="legend"></div>
 </main>
 
+<script id="figures">
+/* Process Navigator — figure and icon set (pure functions, no DOM).
+ *
+ * Flat, side-on SVG drawings, returned as markup strings so the page can place them and tests can check them
+ * with Node. Colours are CSS custom properties with a fallback, so a figure follows the page's light or dark
+ * tokens and still renders on its own.
+ *
+ * Figures are drawn upward from (0, 0), the point where they stand on the floor: about 120 units tall and at
+ * most 96 wide. Item icons are drawn around (0, 0) in a 24-unit square; badges are 36 units across.
+ */
+(function (root) {
+  "use strict";
+
+  const C = {
+    actor: "var(--actor, #FF8FA3)", team: "var(--team, #FFB86B)", desk: "var(--desk, #6FC3F7)",
+    worker: "var(--worker, #8E9BFF)", entity: "var(--entity, #7FD6A8)", skin: "var(--skin, #FFD9B8)",
+    dark: "var(--dark, #3A3F63)", glass: "var(--glass, #DFF3FF)", paper: "var(--paper, #FFFFFF)",
+    panel: "var(--panel, #FFFFFF)", onDeliv: "var(--on-deliv, #FFFFFF)", input: "var(--input, #23875A)", deliv: "var(--deliv, #C2561C)",
+    ink: "var(--ink, #2B2F4A)",
+  };
+
+  /* Participant kinds: the stereotype, with actors split by role (person or the parent process calling down). */
+  const FIGURE_KINDS = ["person", "team", "boundary", "control", "entity"];
+
+  /* Item icon kinds, and the words in an entity's name that choose each, tried in this order. */
+  const ICON_RULES = [
+    ["page", /\b(page|mockup|layout|screen flow)\b/i],
+    ["report", /\b(report|analysis)\b/i],
+    ["list", /\b(task|tasks|schedule|estimate|breakdown|inventory|registry|requirements|backlog|checklist)\b/i],
+    ["ticket", /\b(issue|ticket|feedback|change|request)\b/i],
+    ["folder", /\b(folder|record|state|metadata|index|archive)\b/i],
+    ["skill", /\b(skill|tool|toolkit)\b/i],
+    ["document", /\b(plan|proposal|spec|script|document)\b/i],
+    ["diagram", /\b(model|diagram|flow|concepts|alignment|map)\b/i],
+  ];
+  const ICON_KINDS = ["document", "report", "list", "diagram", "page", "folder", "skill", "ticket"];
+
+  function iconKind(name) {
+    const n = String(name || "");
+    for (const [kind, re] of ICON_RULES) if (re.test(n)) return kind;
+    return "document";
+  }
+
+  const r = (x, y, w, h, rx, fill, extra) =>
+    `<rect x="${x}" y="${y}" width="${w}" height="${h}"${rx ? ` rx="${rx}"` : ""} fill="${fill}"${extra || ""}/>`;
+  const circle = (cx, cy, rad, fill, extra) => `<circle cx="${cx}" cy="${cy}" r="${rad}" fill="${fill}"${extra || ""}/>`;
+  const path = (d, fill, extra) => `<path d="${d}" fill="${fill}"${extra || ""}/>`;
+  const stroke = (w) => ` stroke="${C.dark}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"`;
+  const g = (transform, body) => `<g transform="${transform}">${body}</g>`;
+
+  function gear(cx, cy, rad, fill, hole) {
+    let teeth = "";
+    for (let a = 0; a < 8; a++) teeth += r(-2.2, -rad - 3.5, 4.4, 6, 1, fill, ` transform="rotate(${a * 45})"`);
+    return g(`translate(${cx} ${cy})`, teeth + circle(0, 0, rad, fill) + circle(0, 0, rad / 2.4, hole));
+  }
+
+  /* --- Figures ------------------------------------------------------------------------------------------ */
+
+  function personBody(shirt) {
+    return r(-12, -38, 9, 38, 4, C.dark) + r(3, -38, 9, 38, 4, C.dark) +
+      r(-29, -70, 9, 32, 4.5, shirt) + r(20, -70, 9, 32, 4.5, shirt) +
+      circle(-24.5, -37, 4.5, C.skin) + circle(24.5, -37, 4.5, C.skin) +
+      path("M-21 -32 Q-23 -76 0 -76 Q23 -76 21 -32 Z", shirt) +
+      r(-3, -76, 6, 10, 2, C.skin) +
+      circle(0, -90, 15, C.skin) +
+      circle(-5, -91, 1.8, C.dark) + circle(5, -91, 1.8, C.dark) +
+      path("M-4 -84 Q0 -81 4 -84", "none", ` stroke="${C.dark}" stroke-width="1.8" stroke-linecap="round"`);
+  }
+
+  const FIGURES = {
+    person() {
+      return personBody(C.actor) +
+        path("M-15 -92 Q-15 -108 0 -108 Q15 -108 15 -92 Q8 -99 -15 -92 Z", C.dark);
+    },
+    team() {
+      let body = r(-40, -94, 80, 94, 6, C.team) + path("M-46 -92 L0 -122 L46 -92 Z", C.dark) +
+        r(-14, -116, 28, 10, 3, C.paper) + r(-10, -112.5, 20, 3, 1.5, C.dark);
+      [-22, 0, 22].forEach(x => {
+        body += r(x - 9, -82, 18, 22, 3, C.glass) + circle(x, -72, 5, C.skin) + r(x - 6.5, -66, 13, 6, 2.5, C.dark);
+      });
+      return body + r(-11, -36, 22, 36, 3, C.dark) + circle(6, -18, 1.8, C.team) + r(-40, -48, 80, 5, 0, C.dark, ' opacity=".25"');
+    },
+    boundary() {
+      return r(-28, -96, 56, 38, 6, C.dark) + r(-24, -92, 48, 30, 4, C.glass) +
+        path("M-12 -86 h22 a4 4 0 0 1 4 4 v8 a4 4 0 0 1 -4 4 h-12 l-7 6 v-6 h-3 a4 4 0 0 1 -4 -4 v-8 a4 4 0 0 1 4 -4 Z", C.desk) +
+        circle(-5, -78, 1.6, C.paper) + circle(0, -78, 1.6, C.paper) + circle(5, -78, 1.6, C.paper) +
+        r(-4, -58, 8, 12, 0, C.dark) + r(-14, -48, 28, 4, 2, C.dark) +
+        r(-46, -44, 92, 10, 4, C.dark) + r(-42, -34, 84, 34, 3, C.desk) +
+        r(-30, -26, 24, 4, 2, C.paper, ' opacity=".6"');
+    },
+    control() {
+      return personBody(C.worker) +
+        path("M-17 -94 Q-16 -114 0 -114 Q16 -114 17 -94 Z", C.team) + r(-22, -97, 44, 6, 3, C.team) +
+        r(-38, -42, 76, 9, 3, C.dark) + r(-34, -33, 6, 33, 0, C.dark) + r(28, -33, 6, 33, 0, C.dark) +
+        gear(0, -57, 7.5, C.paper, C.worker);
+    },
+    entity(icon) {
+      let body = r(-27, -80, 54, 80, 5, C.entity);
+      [-75, -50, -25].forEach(y => {
+        body += r(-22, y, 44, 21, 3, C.paper, ' opacity=".35"') + r(-7, y + 8.5, 14, 4, 2, C.dark);
+      });
+      return body + g("translate(12 -94)", ICONS[ICON_KINDS.includes(icon) ? icon : "document"]());
+    },
+  };
+
+  /* --- Item icons (24-unit square around 0, 0) ------------------------------------------------------------ */
+
+  const PAGE = path("M-9 -12 h12 l6 6 v18 h-18 Z", C.paper, stroke(2)) + path("M3 -12 v6 h6", "none", stroke(2));
+
+  const ICONS = {
+    document() {
+      return PAGE + path("M-5 -1 h10 M-5 4 h10 M-5 -6 h5", "none", stroke(2));
+    },
+    report() {
+      return PAGE + r(-5, 1, 3, 7, 0, C.dark) + r(-1, -3, 3, 11, 0, C.dark) + r(3, 3, 3, 5, 0, C.dark);
+    },
+    list() {
+      return PAGE + path("M-6 -5 l1.5 1.5 l3 -3 M-6 1 l1.5 1.5 l3 -3 M-6 7 l1.5 1.5 l3 -3 M0 -4 h5 M0 2 h5 M0 8 h5", "none", stroke(1.6));
+    },
+    diagram() {
+      return PAGE + path("M-4 -3 L4 2 M-4 -3 L-4 7", "none", stroke(1.6)) +
+        r(-7, -6, 6, 6, 1, C.dark) + r(1, -1, 6, 6, 1, C.dark) + r(-7, 4, 6, 6, 1, C.dark);
+    },
+    page() {
+      return r(-12, -10, 24, 20, 3, C.paper, stroke(2)) + path("M-12 -4 h24", "none", stroke(2)) +
+        circle(-8, -7, 1.2, C.dark) + circle(-4.5, -7, 1.2, C.dark) + r(-8, 0, 9, 6, 1, C.dark) + path("M4 1 h4 M4 5 h4", "none", stroke(1.6));
+    },
+    folder() {
+      return path("M-12 -9 h8 l3 3 h13 v15 h-24 Z", C.paper, stroke(2)) + path("M-12 -3 h24", "none", stroke(2));
+    },
+    skill() {
+      return path("M-5 -6 v-4 h10 v4", "none", stroke(2)) + r(-12, -6, 24, 16, 3, C.paper, stroke(2)) +
+        path("M-12 1 h24", "none", stroke(2)) + r(-3, -1, 6, 5, 1, C.dark);
+    },
+    ticket() {
+      return path("M-12 -8 h24 v5 a3 3 0 0 0 0 6 v5 h-24 v-5 a3 3 0 0 0 0 -6 Z", C.paper, stroke(2)) +
+        path("M4 -8 v16", "none", ` stroke="${C.dark}" stroke-width="1.6" stroke-dasharray="2 2"`) + path("M-7 -2 h7 M-7 2 h5", "none", stroke(1.6));
+    },
+  };
+
+  /* --- Badges an item travels in ---------------------------------------------------------------------------
+   * The shape tells input from deliverable without colour: an input rides in a circle, a deliverable in a
+   * rounded square with a "+" tab (something new), and what a reply carries in a dashed rounded square. */
+
+  function itemBadge(icon, role) {
+    const ic = ICONS[ICON_KINDS.includes(icon) ? icon : "document"]();
+    if (role === "in") return circle(0, 0, 18, C.panel, ` stroke="${C.input}" stroke-width="3"`) + ic;
+    if (role === "out") {
+      return r(-17, -17, 34, 34, 8, C.panel, ` stroke="${C.deliv}" stroke-width="3"`) + ic +
+        circle(15, -15, 7, C.deliv) + path("M12 -15 h6 M15 -18 v6", "none", ` stroke="${C.onDeliv}" stroke-width="2" stroke-linecap="round"`);
+    }
+    if (role === "carry") return r(-17, -17, 34, 34, 8, C.panel, ` stroke="${C.ink}" stroke-width="2.5" stroke-dasharray="5 4"`) + ic;
+    throw new Error(`unknown item role '${role}'`);
+  }
+
+  /* A message that moves no item: a request ("!") or a reply with nothing written yet ("✓"). */
+  function messageToken(kind) {
+    const mark = kind === "reply" ? path("M-6 0 l4 4 l8 -8", "none", ` stroke="${C.ink}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"`)
+      : kind === "request" ? r(-1.75, -8, 3.5, 10, 1.5, C.ink) + circle(0, 6, 2, C.ink) : null;
+    if (!mark) throw new Error(`unknown message kind '${kind}'`);
+    return circle(0, 0, 16, C.panel, ` stroke="${C.ink}" stroke-width="3"`) + mark;
+  }
+
+  /* The "new" badge an entity keeps once it has received a deliverable. */
+  function newBadge() {
+    return r(-17, -9, 34, 18, 9, C.deliv) +
+      `<text x="0" y="4" text-anchor="middle" font-size="11" font-weight="800" fill="${C.onDeliv}" font-family="system-ui, sans-serif">new</text>`;
+  }
+
+  /* The sign over a decomposed control: its sub-model can be entered. */
+  function stepInsideSign() {
+    return r(-30, -11, 60, 22, 6, C.dark) + path("M-20 -4 h8 v-4 l7 8 l-7 8 v-4 h-8 Z", C.paper) +
+      `<text x="9" y="4" text-anchor="middle" font-size="10" font-weight="800" fill="${C.paper}" font-family="system-ui, sans-serif">inside</text>`;
+  }
+
+  function figure(kind, icon) {
+    if (!FIGURES[kind]) throw new Error(`unknown figure kind '${kind}'`);
+    return FIGURES[kind](icon);
+  }
+
+  function icon(kind) {
+    return ICONS[ICON_KINDS.includes(kind) ? kind : "document"]();
+  }
+
+  const api = { FIGURE_KINDS, ICON_KINDS, ICON_RULES, iconKind, figure, icon, itemBadge, messageToken, newBadge, stepInsideSign };
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+  else root.NavigatorFigures = api;
+})(typeof window !== "undefined" ? window : globalThis);
+</script>
 <script>
 // Real participants and messages of model 01/03 (collaboration.md), in diagram order.
 const SCENE = {
@@ -207,65 +399,13 @@ function el(name, attrs, parent) {
   return e;
 }
 
-// Draft figures (T16 draws the final set). Each is drawn upward from (0, 0) on the floor.
-const FIG = {
-  person(g, c) {
-    el("rect", { x: -12, y: -36, width: 9, height: 36, rx: 4, fill: "var(--dark)" }, g);
-    el("rect", { x: 3, y: -36, width: 9, height: 36, rx: 4, fill: "var(--dark)" }, g);
-    el("path", { d: "M-21 -30 Q-22 -74 0 -74 Q22 -74 21 -30 Z", fill: c }, g);
-    el("circle", { cx: 0, cy: -88, r: 14, fill: "var(--skin)" }, g);
-    el("path", { d: "M-14 -90 Q-13 -104 0 -104 Q13 -104 14 -90 Q7 -97 -14 -90 Z", fill: "var(--dark)" }, g);
-  },
-  team(g, c) {
-    el("rect", { x: -38, y: -92, width: 76, height: 92, rx: 6, fill: c }, g);
-    el("path", { d: "M-44 -90 L0 -118 L44 -90 Z", fill: "var(--dark)" }, g);
-    [-20, 0, 20].forEach(x => {
-      el("rect", { x: x - 8, y: -80, width: 16, height: 20, rx: 3, fill: "var(--glass)" }, g);
-      el("circle", { cx: x, cy: -70, r: 5, fill: "var(--skin)" }, g);
-      el("rect", { x: x - 6, y: -65, width: 12, height: 5, rx: 2, fill: "var(--dark)" }, g);
-    });
-    el("rect", { x: -10, y: -34, width: 20, height: 34, rx: 3, fill: "var(--dark)" }, g);
-  },
-  boundary(g, c) {
-    el("rect", { x: -26, y: -92, width: 52, height: 36, rx: 6, fill: "var(--dark)" }, g);
-    el("rect", { x: -22, y: -88, width: 44, height: 28, rx: 4, fill: "var(--glass)" }, g);
-    el("path", { d: "M-10 -80 h20 a4 4 0 0 1 4 4 v6 a4 4 0 0 1 -4 4 h-12 l-6 5 v-5 a4 4 0 0 1 -2 -4 v-6 a4 4 0 0 1 4 -4 Z", fill: c }, g);
-    el("rect", { x: -4, y: -56, width: 8, height: 12, fill: "var(--dark)" }, g);
-    el("rect", { x: -44, y: -44, width: 88, height: 10, rx: 4, fill: "var(--dark)" }, g);
-    el("rect", { x: -40, y: -34, width: 80, height: 34, rx: 3, fill: c }, g);
-  },
-  control(g, c) {
-    FIG.person(g, c);
-    el("path", { d: "M-17 -92 Q-16 -110 0 -110 Q16 -110 17 -92 Z", fill: "var(--team)" }, g);
-    el("rect", { x: -21, y: -94, width: 42, height: 5, rx: 2, fill: "var(--team)" }, g);
-    el("rect", { x: -36, y: -40, width: 72, height: 9, rx: 3, fill: "var(--dark)" }, g);
-    el("rect", { x: -32, y: -31, width: 6, height: 31, fill: "var(--dark)" }, g);
-    el("rect", { x: 26, y: -31, width: 6, height: 31, fill: "var(--dark)" }, g);
-    gear(g, 0, -55, 7, "#fff");
-  },
-  entity(g, c) {
-    el("rect", { x: -26, y: -78, width: 52, height: 78, rx: 5, fill: c }, g);
-    [-74, -50, -26].forEach(y => {
-      el("rect", { x: -21, y, width: 42, height: 20, rx: 3, fill: "rgba(255,255,255,.35)" }, g);
-      el("rect", { x: -7, y: y + 8, width: 14, height: 4, rx: 2, fill: "var(--dark)" }, g);
-    });
-    doc(g, 10, -92, 1, "var(--panel)");
-  },
-};
-function gear(g, cx, cy, r, fill) {
-  const t = el("g", { transform: `translate(${cx} ${cy})` }, g);
-  for (let a = 0; a < 8; a++) el("rect", { x: -2, y: -r - 3, width: 4, height: 5, fill, transform: `rotate(${a * 45})` }, t);
-  el("circle", { r, fill }, t);
-  el("circle", { r: r / 2.4, fill: "var(--worker)" }, t);
+const F = NavigatorFigures;
+const figKind = p => p.role === "person" || p.role === "team" ? p.role : p.type;
+function put(parent, markup, transform) {
+  const g = el("g", transform ? { transform } : {}, parent);
+  g.innerHTML = markup;
+  return g;
 }
-function doc(g, x, y, s, fill) {
-  const d = el("g", { transform: `translate(${x} ${y}) scale(${s})` }, g);
-  el("path", { d: "M-9 -12 h12 l6 6 v18 h-18 Z", fill, stroke: "var(--dark)", "stroke-width": 2, "stroke-linejoin": "round" }, d);
-  el("path", { d: "M3 -12 v6 h6", fill: "none", stroke: "var(--dark)", "stroke-width": 2 }, d);
-  el("path", { d: "M-5 0 h10 M-5 5 h10", stroke: "var(--dark)", "stroke-width": 2 }, d);
-  return d;
-}
-const COLOR = { person: "var(--actor)", team: "var(--team)", boundary: "var(--desk)", control: "var(--worker)", entity: "var(--entity)" };
 
 function wrap(label) {
   const w = label.split(" ");
@@ -298,11 +438,8 @@ function drawSet() {
   // Figures and name labels.
   Object.values(P).forEach(p => {
     const g = el("g", { id: "fig-" + p.id, transform: `translate(${p.x} ${FLOOR})`, class: "fig" }, svg);
-    FIG[p.role === "person" || p.role === "team" ? p.role : p.type](g, COLOR[p.role === "person" || p.role === "team" ? p.role : p.type]);
-    const badge = el("g", { class: "newdoc", transform: "translate(24 -84)", visibility: "hidden" }, g);
-    el("circle", { r: 14, fill: "var(--deliv)" }, badge);
-    const bt = el("text", { y: 4, "text-anchor": "middle", fill: "#fff", "font-size": 10, "font-weight": 800 }, badge);
-    bt.textContent = "new";
+    put(g, F.figure(figKind(p), F.iconKind(p.label)));
+    put(g, F.newBadge(), "translate(-16 -100)").setAttribute("class", "newdoc");
     wrap(p.label).forEach((line, k) => {
       const t = el("text", { x: 0, y: 34 + k * 17, "text-anchor": "middle", "font-size": 14, "font-weight": 700, fill: "var(--ink)", class: "name" }, g);
       t.textContent = line;
@@ -341,14 +478,11 @@ function show(n) {
   const [px, py] = arc.peak;
   if (s.items.length) {
     s.items.slice(0, 3).forEach((id, k) => {
-      const dx = (k - (Math.min(3, s.items.length) - 1) / 2) * 30;
-      el("circle", { cx: px + dx, cy: py, r: 18, fill: "var(--panel)", stroke: col, "stroke-width": 3 }, g);
-      doc(g, px + dx, py, 1, "var(--entity)");
+      const dx = (k - (Math.min(3, s.items.length) - 1) / 2) * 40;
+      put(g, F.itemBadge(F.iconKind(P[id].label), s.kind === "reply" ? "carry" : s.kind), `translate(${px + dx} ${py - (s.items.length > 1 ? 26 : 0)})`);
     });
   } else {
-    el("circle", { cx: px, cy: py, r: 16, fill: "var(--panel)", stroke: col, "stroke-width": 3 }, g);
-    const t = el("text", { x: px, y: py + 6, "text-anchor": "middle", "font-size": 17, "font-weight": 800, fill: col }, g);
-    t.textContent = s.reply ? "✓" : "!";
+    put(g, F.messageToken(s.reply ? "reply" : "request"), `translate(${px} ${py})`);
   }
   // Caption.
   const name = id => P[id].label;
@@ -381,26 +515,56 @@ function show(n) {
 
 function drawLegend() {
   const L = document.getElementById("legend");
-  [["person", "Person", "an actor who is a person"], ["team", "Team or office", "the parent process calling down"],
-   ["boundary", "Front desk or device", "a boundary"], ["control", "Worker at a bench", "a control (one skill)"],
-   ["entity", "Cabinet with a document", "an entity: what is read and written"]].forEach(([k, t, d]) => {
+  const cell = (markup, viewBox, w, h, title, sub) => {
     const row = document.createElement("div");
-    const s = el("svg", { width: 56, height: 64, viewBox: "-40 -122 80 128" });
-    FIG[k](el("g", {}, s), COLOR[k]);
+    const s = el("svg", { width: w, height: h, viewBox });
+    put(s, markup);
     const txt = document.createElement("span");
-    txt.innerHTML = `<b>${t}</b><br><span style="color:var(--muted)">${d}</span>`;
+    txt.innerHTML = `<b>${title}</b>` + (sub ? `<br><span style="color:var(--muted)">${sub}</span>` : "");
     row.append(s, txt);
+    return row;
+  };
+  const group = (title) => { const h = document.createElement("h3"); h.textContent = title; L.appendChild(h); };
+  group("Figures, full size and at 80 % (scenes of 12 to 17 participants)");
+  [["person", "Person", "an actor who is a person"], ["team", "Team or office", "the parent process calling down"],
+   ["boundary", "Front desk with a screen", "a boundary"], ["control", "Worker at a bench", "a control (one skill)"],
+   ["entity", "Cabinet with its item on top", "an entity: what is read and written"]].forEach(([k, t, d]) => {
+    const row = cell(F.figure(k), "-50 -126 100 130", 64, 84, t, d);
+    const small = el("svg", { width: 51, height: 67, viewBox: "-50 -126 100 130" });
+    put(small, F.figure(k));
+    row.insertBefore(small, row.children[1]);
     L.appendChild(row);
   });
-  [["in", "Green arrow, labelled Input", "an item taken from an entity (Read)"], ["out", "Orange arrow, labelled Deliverable", "an item put into an entity (Write, Update, Create)"],
-   ["call", "Dark arrow; dashed for a reply", "a request, or an answer carrying what was written"]].forEach(([k, t, d]) => {
+  group("Item icons, chosen from the entity's name; each as input, deliverable and carried by a reply");
+  const words = { document: "Document: plans, proposals, specs, scripts, anything else", report: "Report: reports and analyses",
+    list: "List: requirements, tasks, schedules, estimates, registries", diagram: "Diagram: models, diagrams, flows, concepts",
+    page: "Page: pages, mockups, layouts", folder: "Folder: records, folders, metadata, indexes, state",
+    skill: "Toolbox: skills and tools", ticket: "Ticket: issues, feedback, change records" };
+  F.ICON_KINDS.forEach(k => {
     const row = document.createElement("div");
-    const s = el("svg", { width: 56, height: 20, viewBox: "0 0 56 20" });
-    el("path", { d: "M4 10 H46", stroke: k === "in" ? "var(--input)" : k === "out" ? "var(--deliv)" : "var(--ink)", "stroke-width": 3.5, "stroke-dasharray": k === "call" ? "8 5" : "none", "marker-end": `url(#ah-${k})` }, s);
+    row.className = "icons";
+    ["in", "out", "carry"].forEach(role => {
+      const s = el("svg", { width: 44, height: 44, viewBox: "-22 -22 44 44" });
+      put(s, F.itemBadge(k, role));
+      row.appendChild(s);
+    });
     const txt = document.createElement("span");
-    txt.innerHTML = `<b>${t}</b><br><span style="color:var(--muted)">${d}</span>`;
-    row.append(s, txt);
+    const [head, rest] = words[k].split(": ");
+    txt.innerHTML = `<b>${head}</b><br><span style="color:var(--muted)">${rest}</span>`;
+    row.appendChild(txt);
     L.appendChild(row);
+  });
+  group("Badges, signs and arrows");
+  L.appendChild(cell(F.itemBadge("document", "in"), "-22 -22 44 44", 44, 44, "Input: a circle", "an item taken from an entity (Read)"));
+  L.appendChild(cell(F.itemBadge("document", "out"), "-22 -22 44 44", 44, 44, "Deliverable: a square with a + tab", "an item put into an entity (Write, Update, Create)"));
+  L.appendChild(cell(F.itemBadge("document", "carry"), "-22 -22 44 44", 44, 44, "Carried: a dashed square", "what a reply brings back"));
+  L.appendChild(cell(F.messageToken("request"), "-20 -20 40 40", 40, 40, "A request", "a call that moves no item"));
+  L.appendChild(cell(F.messageToken("reply"), "-20 -20 40 40", 40, 40, "A reply", "with nothing written yet"));
+  L.appendChild(cell(F.newBadge(), "-20 -12 40 24", 40, 24, "New", "an entity that has received a deliverable"));
+  L.appendChild(cell(F.stepInsideSign(), "-32 -13 64 26", 64, 26, "Step inside", "over a control that has its own sub-model"));
+  [["in", "Green arrow", "an input travels from the entity"], ["out", "Orange arrow", "a deliverable travels into the entity"],
+   ["call", "Dark arrow; dashed for a reply", "a request or an answer"]].forEach(([k, t, d]) => {
+    L.appendChild(cell(`<path d="M4 10 H46" stroke="${k === "in" ? "var(--input)" : k === "out" ? "var(--deliv)" : "var(--ink)"}" stroke-width="3.5"${k === "call" ? ' stroke-dasharray="8 5"' : ""} marker-end="url(#ah-${k})"/>`, "0 0 56 20", 56, 20, t, d));
   });
 }
 
