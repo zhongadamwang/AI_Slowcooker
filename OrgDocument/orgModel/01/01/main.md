@@ -6,6 +6,8 @@
 **Status**: Draft
 **Decomposed From**: `ProjectTracking` (type: control)
 
+**Browse**: [Map](../../../Model%20navigation/01/01/org-model-map.html) · [Navigator](../../../Model%20navigation/01/01/process-navigator.html)
+
 ## System Boundary
 
 - **Boundary ID**: `BND-01-ProjectTracking`

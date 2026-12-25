@@ -3,7 +3,7 @@ name: edps-model-navigation
 description: Build the Model navigation folder - an Org Model Map page and a Process Navigator page for every model level of OrgDocument/orgModel, written into OrgDocument/Model navigation in folders that mirror the model folders, each page showing only its own level and linking to its parent, children and siblings, so a change to one model rebuilds only the pages it affects. Writes the shared page scripts, the organization's figure set and a model index once into shared/, one level-data file per level, and never writes into the orgModel. Pages open from disk with no server, and browsing can start at any level. Use when the user wants the map and navigator built or refreshed per level after orgModel edits, wants to know which pages a change rewrote, or wants to browse the org model from a particular level.
 license: MIT
 metadata:
-  version: 0.4.0
+  version: 0.5.0
   last-updated: "2026-12-25"
 ---
 
@@ -11,7 +11,7 @@ metadata:
 
 Build the org model's map and navigator one level at a time. Every model folder of the orgModel gets its own map page and navigator page in `OrgDocument/Model navigation`, in a folder with the same number, and the organization level's pages sit at its root. Each page draws only its level and links up, down and across, so a viewer can open any level and browse from there, and a change to one model rewrites only that level's files.
 
-> **Status**: the build writes the level data, the shared files and each level's two pages (`edps-org-model-map`'s and `edps-process-navigator`'s level shells). The organization level's pages, the links from model folders and the update workflow follow in later versions.
+> **Status**: the build writes the level data, the shared files and each level's two pages (`edps-org-model-map`'s and `edps-process-navigator`'s level shells). `edps-orgmodel-update` runs the build after an orgModel change.
 
 ## Inputs
 
@@ -59,6 +59,17 @@ It prints `WROTE` and `REMOVED` for every file it changed, then a summary such a
 | A class's members at its home | the home level's `level-data.js` |
 | Renaming a model | `shared/model-index.js` and that level's `level-data.js` (not the levels below) |
 | Adding or removing a model | the index, the parent's `level-data.js`, and the new level's files (or their removal) |
+
+## Links from Model Folders
+
+Each model folder's `main.md` links to its level's pages with a **Browse** line under its heading, and the orgModel's `hierarchy-index.md` links to the organization level's ([rules](../edps-hierarchy-management/references/navigation.md#7e-links-to-the-model-navigation-pages)). The skills that create model folders write the line; for folders made before, or by hand:
+
+```bash
+python3 .github/skills/edps-model-navigation/scripts/model_links.py          # list folders without the line (exit 1 if any)
+python3 .github/skills/edps-model-navigation/scripts/model_links.py --add    # add it, once
+```
+
+`--add` is the only command of this skill that writes into the orgModel, and only that one line; the build never does. The links resolve once the build has written the pages, so a link checker skips links into `Model navigation/` before then.
 
 ## Shared Files
 

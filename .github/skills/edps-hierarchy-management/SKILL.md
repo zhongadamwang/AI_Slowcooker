@@ -3,8 +3,8 @@ name: edps-hierarchy-management
 description: Manage hierarchical process decomposition in EDPS collaboration diagrams. Decomposes control-type participants into Level N+1 sub-processes with their own collaboration diagrams, tracks parent-child relationships across unlimited hierarchy depth, manages the folder structure, and maintains hierarchy metadata, including building or refreshing hierarchy-metadata.json from an existing process folder. Use when a user wants to decompose a participant into a sub-process, move classes to their home after a decomposition, navigate a process hierarchy, roll back a decomposition, view hierarchy statistics, create or refresh hierarchy-metadata.json after orgModel edits, or generate a hierarchy tree visualization.
 license: MIT
 metadata:
-  version: 2.2.0
-  last-updated: "2026-12-24"
+  version: 2.3.0
+  last-updated: "2026-12-25"
 ---
 
 # Hierarchy Management
@@ -101,7 +101,7 @@ Create `main.md`, `process.md`, `collaboration.md`, and `domain-model.md` in the
 
 - These are **stubs only**: syntactically valid Markdown and Mermaid with no process content. Do not populate participants, messages, flowchart steps, or classes here. `edps-documentation-automation` generates the content and replaces the stubs.
 - Every stub contains the exact marker `[TO BE GENERATED - invoke edps-documentation-automation]`, which is how `edps-documentation-automation` tells a stub from a generated file.
-- In `main.md`, fill in the structural fields of the `## System Boundary` section and leave `Boundary Type` as `unknown` with its action-required note.
+- In `main.md`, fill in the structural fields of the `## System Boundary` section and leave `Boundary Type` as `unknown` with its action-required note, and write the **Browse** line's path to the folder's Model navigation pages ([references/navigation.md §7e](references/navigation.md#7e-links-to-the-model-navigation-pages)).
 - Stubs satisfy `edps-hierarchy-validation` rule HN-2 (required files present) as soon as they are written.
 
 ### 4. Append the Folder Creation Audit Log

@@ -3,8 +3,8 @@ name: edps-documentation-automation
 description: Automate generation of process documentation at each hierarchy level following organizational standards. Auto-generates main.md (with hierarchy navigation and breadcrumb), process.md (level-appropriate activity diagram and description), collaboration.md (EDPS-compliant sequencing with box boundaries and participant stereotypes), and domain-model.md (a class diagram of the classes the boundary defines and uses, each defined class with its owning participant, placed by the entity placement rule). Use when a new process folder has been created (e.g., after edps-hierarchy-management decomposition), when existing docs need to be regenerated from collaboration.md, or when a user asks to "document a process", "generate docs", "regenerate documentation", or "fill in the templates" for a hierarchy level.
 license: MIT
 metadata:
-  version: 1.3.0
-  last-updated: "2026-12-23"
+  version: 1.4.0
+  last-updated: "2026-12-25"
 ---
 
 # Documentation Automation
@@ -115,6 +115,8 @@ Because `main.md` is also the directory index for this process folder, its Overv
 **Parent Process**: [[ParentProcessName]](../main.md)  
 **Status**: [Active | Decomposed | Draft]  
 **Decomposed From**: `[DecomposedParticipantLabel]` (type: control)  <!-- omit for Level 0 -->
+
+**Browse**: [Map]([path to Model navigation]/org-model-map.html) · [Navigator]([path to Model navigation]/process-navigator.html)  <!-- per edps-hierarchy-management's references/navigation.md §7e; keep the existing line when regenerating -->
 
 ## Navigation
 

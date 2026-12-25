@@ -8,6 +8,8 @@
 **Last Updated**: 2026-12-13
 **Status**: Active  
 
+**Browse**: [Map](../../Model%20navigation/03/org-model-map.html) · [Navigator](../../Model%20navigation/03/process-navigator.html)
+
 ## Business Model Overview
 
 How the organization keeps its process models current and looks at them. After an iteration project, its accepted changes are applied to the model documents; the hierarchy metadata and index are then rebuilt from the folders; and the org model map is rebuilt from the metadata so anyone can see the models, their entities and how they relate. This is the update-then-map cycle.

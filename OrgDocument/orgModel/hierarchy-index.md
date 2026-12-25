@@ -4,6 +4,8 @@
 
 Model folders are named by number only. This index gives the name of every model in the orgModel. Level 0 is the organisation; processes are Level 1. Each process's own `hierarchy-index.md` links its models' diagrams.
 
+**Browse**: [Map](../Model%20navigation/org-model-map.html) · [Navigator](../Model%20navigation/process-navigator.html) (the organization level of the Model navigation pages; each model's `main.md` links to its own)
+
 | Path | Level | Model |
 |------|-------|-------|
 | [01](01/main.md) | 1 | EDPS Skill Development Process |

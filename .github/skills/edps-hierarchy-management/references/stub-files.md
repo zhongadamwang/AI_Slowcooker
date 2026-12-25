@@ -17,6 +17,8 @@ Full content generation is exclusively the responsibility of `edps-documentation
 **Parent Process**: [[ParentProcessName]](../main.md)  
 **Status**: Draft
 
+**Browse**: [Map]([../ per navigation.md §7e]Model%20navigation/[path]/org-model-map.html) · [Navigator]([../ per navigation.md §7e]Model%20navigation/[path]/process-navigator.html)
+
 ## System Boundary
 
 - **Boundary ID**: `BND-[path with "/" replaced by "-"]-[ParticipantId]` (e.g. `BND-01-02-OrderManagement`)

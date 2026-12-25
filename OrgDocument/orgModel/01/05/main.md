@@ -6,6 +6,8 @@
 **Status**: Draft
 **Decomposed From**: `DesignVisualization` (type: control)
 
+**Browse**: [Map](../../../Model%20navigation/01/05/org-model-map.html) · [Navigator](../../../Model%20navigation/01/05/process-navigator.html)
+
 ## System Boundary
 
 - **Boundary ID**: `BND-05-DesignVisualization`

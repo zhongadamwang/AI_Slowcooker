@@ -6,6 +6,8 @@
 **Status**: Draft
 **Decomposed From**: `ComplianceValidation` (type: control)
 
+**Browse**: [Map](../../../Model%20navigation/01/07/org-model-map.html) · [Navigator](../../../Model%20navigation/01/07/process-navigator.html)
+
 ## System Boundary
 
 - **Boundary ID**: `BND-07-ComplianceValidation`
