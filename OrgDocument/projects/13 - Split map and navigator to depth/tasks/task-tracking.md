@@ -3,9 +3,9 @@
 **Project**: 13 - Split map and navigator to depth
 **Last Updated**: 2026-12-25
 **Total Tasks**: 15
-**Completed**: 1
+**Completed**: 2
 **In Progress**: 0
-**Not Started**: 14
+**Not Started**: 13
 **Blocked**: 0
 
 ## Task List
@@ -13,7 +13,7 @@
 | Task | Title | Phase | Priority | Status | Depends On |
 |---|---|---|---|---|---|
 | [T01](T01-per-level-design.md) | Design the per-level pages and the Model navigation folder | 1 | P0 | Complete | — |
-| [T02](T02-per-level-map-data.md) | Build map data for one level | 2 | P0 | Not Started | T01 |
+| [T02](T02-per-level-map-data.md) | Build map data for one level | 2 | P0 | Complete | T01 |
 | [T03](T03-per-level-scene-data.md) | Build scene data for one level | 2 | P0 | Not Started | T01 |
 | [T04](T04-shared-files.md) | Write the shared files once | 2 | P0 | Not Started | T01 |
 | [T05](T05-incremental-build.md) | Build only the pages whose inputs changed | 2 | P0 | Not Started | T02, T03, T04 |
@@ -34,6 +34,7 @@ Schedule set 2026-12-25 ([schedule](../artifacts/Analysis/project-schedule.md)),
 | Date | Task | Estimate (person-days) | Actual |
 |---|---|---|---|
 | 2026-12-25 | T01 | 2.17 | about 2.5 hours, including rebuilding the mock from today's pages after the owner's first review |
+| 2026-12-25 | T02 | 2.75 | about 1 hour |
 
 ## Blockers
 - None

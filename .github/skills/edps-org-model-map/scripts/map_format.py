@@ -303,6 +303,93 @@ def validate(doc):
     return errors
 
 
+# ---------------------------------------------------------------- level data (format 3.0)
+
+LEVEL_FORMAT = "org-model-map-level"
+LEVEL_VERSION = "3.0"
+LEVEL_TOP = ["format", "format_version", "folder", "model", "boundaries", "entities", "far_entities",
+             "relationships", "placeholders", "classes", "warnings"]
+LEVEL_FIELDS = {
+    "boundaries": FIELDS["boundaries"],
+    "entities": {**FIELDS["entities"], **FIELDS_21["entities"], "home": OSTR},
+    "far_entities": {"id": STR, "model": STR, "name": STR, "class": OSTR},
+    "relationships": FIELDS["relationships"],
+    "placeholders": FIELDS_21["placeholders"],
+    "classes": {"class": STR, "properties": LIST, "operations": LIST},
+}
+
+
+def validate_level(doc):
+    """Problems with one level's data (references/level-data-format.md); an empty list means it is valid."""
+    if not isinstance(doc, dict):
+        return ["document must be a JSON object"]
+    errors = [f"missing top-level '{k}'" for k in LEVEL_TOP if k not in doc]
+    if errors:
+        return errors
+    if doc["format"] != LEVEL_FORMAT:
+        errors.append(f"format must be '{LEVEL_FORMAT}'")
+    if doc["format_version"] != LEVEL_VERSION:
+        errors.append(f"format_version must be '{LEVEL_VERSION}'")
+    if not isinstance(doc["folder"], str):
+        errors.append("folder must be a string")
+    if not isinstance(doc["warnings"], list) or not all(isinstance(w, str) for w in doc["warnings"]):
+        errors.append("warnings must be an array of strings")
+    model_fields = {**FIELDS["models"], **FIELDS_21["models"]}
+    if not _shape(doc["model"], model_fields, "model", errors):
+        return errors
+    for name, fields in LEVEL_FIELDS.items():
+        if not isinstance(doc[name], list):
+            errors.append(f"{name} must be an array")
+            continue
+        for i, o in enumerate(doc[name]):
+            _shape(o, fields, f"{name}[{i}]", errors)
+    if errors:
+        return errors
+    m = doc["model"]
+    B = {b["id"]: b for b in doc["boundaries"]}
+    E = {e["id"]: e for e in doc["entities"]}
+    F = {e["id"]: e for e in doc["far_entities"]}
+    for name, key in (("far_entities", "id"), ("relationships", "id"), ("placeholders", "id"), ("classes", "class")):
+        values = [o[key] for o in doc[name]]
+        if values != sorted(values) or len(set(values)) != len(values):
+            errors.append(f"{name} must be sorted by {key}, without repeats")
+    if len(E) != len(doc["entities"]):
+        errors.append("entities must not repeat")
+    if m["boundaries"] != [b["id"] for b in doc["boundaries"]]:
+        errors.append("model.boundaries must list the boundaries in order")
+    if m["entities"] != [e["id"] for e in doc["entities"]]:
+        errors.append("model.entities must list the entities in order")
+    for b in doc["boundaries"]:
+        if b["model"] != m["id"]:
+            errors.append(f"boundary {b['id']}: model must be {m['id']}")
+        for eid in b["entities"]:
+            if eid not in E or E[eid]["boundary"] != b["id"]:
+                errors.append(f"boundary {b['id']}: entity {eid} is not an entity in that box")
+    for e in doc["entities"]:
+        if e["model"] != m["id"]:
+            errors.append(f"entity {e['id']}: model must be {m['id']} (every entity is drawn on this level)")
+        if e["boundary"] is not None and e["boundary"] not in B:
+            errors.append(f"entity {e['id']}: boundary {e['boundary']} is not a box of this level")
+        if e["home"] is not None and (e["properties"] or e["operations"]):
+            errors.append(f"entity {e['id']}: an entity defined at another level carries no properties (its home has them)")
+        if e["home"] == doc["folder"]:
+            errors.append(f"entity {e['id']}: home is this level; it must be null")
+    for f in doc["far_entities"]:
+        if f["id"] in E:
+            errors.append(f"far entity {f['id']}: is drawn on this level")
+    for r in doc["relationships"]:
+        ends = [x for x in (r["source_entity"], r["target_entity"]) if x is not None]
+        if not any(x in E for x in ends):
+            errors.append(f"relationship {r['id']}: no end is drawn on this level")
+        for x in ends:
+            if x not in E and x not in F:
+                errors.append(f"relationship {r['id']}: end {x} is neither an entity nor a far entity")
+    for p in doc["placeholders"]:
+        if p["model"] != m["id"] or p["id"] not in m["placeholders"]:
+            errors.append(f"placeholder {p['id']}: must belong to this level's model")
+    return errors
+
+
 def main(argv=None):
     argv = sys.argv[1:] if argv is None else argv
     if not argv:
@@ -311,7 +398,8 @@ def main(argv=None):
     bad = 0
     for path in argv:
         with open(path, encoding="utf-8") as f:
-            problems = validate(json.load(f))
+            doc = json.load(f)
+        problems = validate_level(doc) if isinstance(doc, dict) and doc.get("format") == LEVEL_FORMAT else validate(doc)
         print(f"{path}: {'valid' if not problems else f'{len(problems)} problem(s)'}")
         for p in problems:
             print(f"  - {p}")
