@@ -3,7 +3,7 @@ name: edps-process-navigator
 description: Build the Process Navigator for an organization - one self-contained HTML page that plays each process level in OrgDocument/orgModel as a scene for people who do not read sequence diagrams. Each collaboration diagram becomes a stage of flat, game-style SVG figures, played message by message with next/back controls, a caption, and the input or deliverable each step moves (entity Read is an input, Write/Update/Create a deliverable). Stepping into a decomposed control plays its sub-model's scene. The figures and item icons are designed for each organization from its own context and model, kept with its org model as navigator-figure-set.js and checked against a contract; a neutral default set is used until then. Covers every process in hierarchy-index.json, opens from disk with no server, and links both ways with the Org Model Map. Use when the user wants a process explained or presented as a story, wants the navigator built or refreshed, or wants the organization's figure set designed or updated.
 license: MIT
 metadata:
-  version: 0.9.0
+  version: 0.10.0
   last-updated: "2026-12-24"
 ---
 
@@ -11,7 +11,7 @@ metadata:
 
 Play an organization's processes as scenes. Where the Org Model Map is the structural overview of every model, the navigator tells the story of one process level: who takes part, which messages pass between them, and which inputs and deliverables move at each step. The scenes come from the organization's model, and the figures are designed for the organization itself.
 
-> **Status**: in development. The figure sets, the figure sheet, the scene data builder and the page builder exist. The page lists every process, draws each scene and plays it step by step; animation, the model links and the map links come in later versions.
+> **Status**: in development. The figure sets, the figure sheet, the scene data builder and the page builder exist. The page lists every process, draws each scene, plays it step by step and moves between levels; animation, the model links and the map links come in later versions.
 
 ## Inputs
 
@@ -151,6 +151,12 @@ The scene is played step by step ([assets/navigator-play.js](assets/navigator-pl
 - **Next**, **Back** and **↺ Restart**, the arrow keys and Home, and one dot per frame (a dot opens it). Back shows exactly what was shown before.
 - At each step the two participants stand in a spotlight and the rest fade; an arched arrow shows where the item travels (out of the entity on an input), with the item's badge on it; the caption gives the message, a plain sentence ("Entity Alignment takes this from Org Model") and the item (**Input** or **Deliverable**, or what a reply carries). An entity that has received a deliverable keeps a **new** badge.
 - An `alt` pauses on one card per branch, and an `opt` (or `break`) on **play it** or **Skip**; Next takes the highlighted card (the last branch of an `alt`, playing an `opt`), and clicking another card plays that instead. A `loop` plays once with a "⟳ Repeats" badge; `par` and `critical` play every branch in turn. A reply carries only what was written on the path played.
+
+Moving between levels:
+
+- The **process picker** opens any process's top scene; from there every scene is reached by its participant's **Step inside** sign.
+- **↑ Back to parent** and each name in the **breadcrumb** (the path from the process to the current scene) return to a scene above **at the step, and with the choices, it was left at**.
+- Entities whose class is organization master data (the organization's `domain-model.md`, Owner `Organization`) carry a **shared** tag, and the caption names them "(shared)".
 
 ### 5. Gate
 

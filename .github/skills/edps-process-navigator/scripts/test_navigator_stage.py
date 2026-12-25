@@ -27,7 +27,8 @@ const [core, set, stage, page] = process.argv.slice(1);
 const F = require(core).load(require(set));
 const P = require(page);
 const data = JSON.parse(require("fs").readFileSync(0, "utf8"));
-console.log(JSON.stringify(data.scenes.map(s => P.stageMarkup(s, F, require(stage)).svg)));
+const shared = new Set(data.organization.classes);
+console.log(JSON.stringify(data.scenes.map(s => P.stageMarkup(s, F, require(stage), shared).svg)));
 """
 
 
@@ -134,6 +135,16 @@ class MarkupTest(OrgModel, unittest.TestCase):
         svg = self.markups(self.build())[1]
         ET.fromstring(f'<svg xmlns="http://www.w3.org/2000/svg">{svg}</svg>')
         self.assertIn("Check &amp; &lt;b&gt;Mark&lt;/b&gt;", svg)
+
+    def test_organization_master_data_is_marked_shared(self):
+        self.write("domain-model.md", "# Organization\n\n## Entities\n\n| Class | What it is | Owner |\n|---|---|---|\n"
+                                      "| OrderBook | Every order | Organization |\n")
+        top = self.markups(self.build())[0]
+        root = ET.fromstring(f'<svg xmlns="http://www.w3.org/2000/svg">{top}</svg>')
+        marked = [g.get("data-id") for g in root.iter("{http://www.w3.org/2000/svg}g")
+                  if g.get("class") == "fig" and any(x.get("class") == "shared" for x in g.iter())]
+        self.assertEqual(marked, ["OrderBook"])
+        self.assertIn("Order Book, entity, shared by the whole organization", top)
 
     def test_empty_scene_says_so(self):
         self.write("01/01/collaboration.md", "# 01 - Intake\n\nNo diagram yet.\n")

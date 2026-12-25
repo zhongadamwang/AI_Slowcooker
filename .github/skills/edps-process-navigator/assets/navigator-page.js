@@ -16,6 +16,18 @@
     return out;
   }
 
+  /* Every scene reached from the processes' top scenes by stepping into decomposed participants, in order. */
+  function reachable(data) {
+    const scenes = sceneIndex(data), seen = [];
+    const visit = id => {
+      if (!scenes[id] || seen.includes(id)) return;
+      seen.push(id);
+      for (const p of scenes[id].participants) if (p.sub_scene) visit(p.sub_scene);
+    };
+    for (const p of data.processes) visit(p.scene);
+    return seen;
+  }
+
   /* The scenes from the process's top scene down to `id`, following each scene's parent. */
   function pathTo(scenes, id) {
     const path = [];
@@ -26,7 +38,8 @@
   function start(data, figures, doc) {
     const $ = id => doc.getElementById(id);
     const scenes = sceneIndex(data);
-    const state = { scene: null };
+    const shared = new Set((data.organization && data.organization.classes) || []);
+    const state = { scene: null, player: null, saved: {} };  // saved: where each scene above was left, by scene id
     $("figure-tokens").textContent = figures.tokenCss();
 
     const picker = $("process");
@@ -36,7 +49,7 @@
       opt.textContent = `${p.id} · ${p.name}`;
       picker.appendChild(opt);
     }
-    picker.onchange = () => show(picker.value);
+    picker.onchange = () => { state.saved = {}; show(picker.value); };
     $("up").onclick = () => {
       const s = scenes[state.scene];
       if (s && s.parent) show(s.parent.scene);
@@ -50,10 +63,18 @@
     $("footer").textContent = `${data.processes.length} processes · ${data.scenes.length} scenes · figures: ${figures.name}` +
       ` · built ${data.generated_at}`;
 
+    /* Step into a sub-scene, remembering the step and choices of the scene being left. */
+    function enter(child) {
+      if (state.player) state.saved[state.scene] = { i: state.player.state.i, choices: Object.assign({}, state.player.state.choices) };
+      show(child);
+    }
+
     function show(id) {
       const scene = scenes[id];
       if (!scene) return;
       state.scene = id;
+      // scenes below this one are left behind; this one resumes where it was left
+      for (const k of Object.keys(state.saved)) if (k !== id && k.startsWith(id + "/")) delete state.saved[k];
       picker.value = pathTo(scenes, id)[0].id;
       $("up").disabled = !scene.parent;
       const crumbs = $("crumbs");
@@ -75,18 +96,22 @@
           crumbs.appendChild(doc.createTextNode(s.name));
         }
       });
-      root.NavigatorPage.renderScene(scene, figures, doc, show);
+      state.player = root.NavigatorPage.renderScene(scene, figures, doc, enter, shared).player;
+      if (state.saved[id]) {
+        state.player.restore(state.saved[id]);
+        delete state.saved[id];
+      }
     }
 
     show(data.processes.length ? data.processes[0].scene : null);
-    return { show, state };
+    return { show, enter, state };
   }
 
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
   const FIGURE_WORDS = { person: "person", team: "the parent process", boundary: "boundary", control: "control", entity: "entity" };
 
   /* SVG markup for a scene's stage, and its layout: rooms, lifelines, floor, figures with their names. */
-  function stageMarkup(scene, figures, Stage) {
+  function stageMarkup(scene, figures, Stage, shared) {
     const L = Stage.layout(scene);
     const lane = {};
     for (const l of L.lanes) lane[l.id] = l;
@@ -107,12 +132,16 @@
     const chars = Math.max(6, Math.floor(L.lane / (L.fontSize * 0.56)));
     for (const p of scene.participants) {
       const l = lane[p.id];
-      const words = `${p.label}, ${FIGURE_WORDS[p.figure]}` + (p.sub_scene ? ", has its own scene" : "");
+      const common = p.figure === "entity" && shared && shared.has(p.class);
+      const words = `${p.label}, ${FIGURE_WORDS[p.figure]}` + (common ? ", shared by the whole organization" : "") +
+        (p.sub_scene ? ", has its own scene" : "");
       svg += `<g class="fig" id="fig-${esc(p.id)}" data-id="${esc(p.id)}" tabindex="0" role="img" aria-label="${esc(words)}">` +
         `<title>${esc(words)}</title>` +
         `<g transform="translate(${l.x} ${L.floor}) scale(${L.scale})">` +
         `<rect class="ring" x="-52" y="-134" width="104" height="140" rx="14" fill="none" stroke="var(--accent)" stroke-width="4"/>` +
         figures.figure(p.figure, p.figure === "entity" ? figures.iconFor(p.label) : undefined) +
+        (common ? `<g class="shared"><rect x="-24" y="-17" width="48" height="15" rx="7.5" fill="var(--accent)"/>` +
+          `<text x="0" y="-6" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">shared</text></g>` : "") +
         `<g class="newdoc" transform="translate(-16 -100)" visibility="hidden">${figures.newBadge()}</g></g>`;
       Stage.wrap(p.label, chars).forEach((line, k) => {
         svg += `<text class="name" x="${l.x}" y="${Stage.labelY(L, l) + k * L.lineHeight}" text-anchor="middle" ` +
@@ -171,9 +200,10 @@
   }
 
   /* Play a drawn scene: Back, Next, Restart, the step dots, the arrow keys, and the cards of a choice frame. */
-  function play(scene, layout, figures, doc) {
+  function play(scene, layout, figures, doc, shared) {
     const $ = id => doc.getElementById(id);
     const Play = root.NavigatorPlay;
+    const label = id => byId[id].label + (byId[id].figure === "entity" && shared && shared.has(byId[id].class) ? " (shared)" : "");
     const st = { choices: {}, i: 0 };
     const byId = {};
     for (const p of scene.participants) byId[p.id] = p;
@@ -220,9 +250,9 @@
         $("who").textContent = v.who;
         if (v.kind === "in" || v.kind === "out") {
           item.className = "item " + v.kind;
-          item.innerHTML = `<span class="tag">${v.kind === "in" ? "Input" : "Deliverable"}</span>${esc(byId[v.items[0].entity].label)}`;
+          item.innerHTML = `<span class="tag">${v.kind === "in" ? "Input" : "Deliverable"}</span>${esc(label(v.items[0].entity))}`;
         } else if (v.items.length) {
-          item.textContent = "Carries: " + v.items.map(it => byId[it.entity].label).join(", ");
+          item.textContent = "Carries: " + v.items.map(it => label(it.entity)).join(", ");
         } else {
           item.textContent = v.reply ? "An answer" : "A request";
         }
@@ -259,14 +289,20 @@
       else if (e.key === "Home") { e.preventDefault(); go(0); }
     };
     go(0);
-    return { go, state: st };
+    /* Show the step and choices a scene was left at. */
+    function restore(saved) {
+      st.choices = Object.assign({}, saved.choices);
+      go(saved.i);
+    }
+    return { go, restore, state: st };
   }
 
-  /* Draw a scene on the stage; `open` shows another scene (a sub-scene's sign calls it). */
-  function renderScene(scene, figures, doc, open) {
+  /* Draw a scene on the stage and play it; `open` steps into another scene (a sub-scene's sign calls it), and
+   * `shared` holds the organization's master data classes. */
+  function renderScene(scene, figures, doc, open, shared) {
     const $ = id => doc.getElementById(id);
     const stage = $("stage");
-    const { svg, layout } = stageMarkup(scene, figures, root.NavigatorStage);
+    const { svg, layout } = stageMarkup(scene, figures, root.NavigatorStage, shared);
     stage.setAttribute("viewBox", `0 0 ${layout.width} ${layout.height}`);
     stage.style.width = layout.scrolls ? `${(layout.width / root.NavigatorStage.VIEW_WIDTH) * 100}%` : "100%";
     stage.innerHTML = svg;
@@ -276,10 +312,10 @@
       sign.addEventListener("click", enter);
       sign.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); enter(); } });
     });
-    return { layout, player: play(scene, layout, figures, doc) };
+    return { layout, player: play(scene, layout, figures, doc, shared) };
   }
 
-  const api = { sceneIndex, pathTo, start, stageMarkup, frameMarkup, play, renderScene };
+  const api = { sceneIndex, reachable, pathTo, start, stageMarkup, frameMarkup, play, renderScene };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.NavigatorPage = api;
 })(typeof window !== "undefined" ? window : globalThis);

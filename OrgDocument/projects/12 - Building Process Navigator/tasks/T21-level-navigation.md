@@ -4,7 +4,7 @@
 **Phase**: Phase 3 - The Page  
 **Priority**: P0-Critical  
 **Estimated Effort**: 2.75 person-days (PERT 1.5/2.5/5, confidence 84%)  
-**Status**: Not Started  
+**Status**: Complete  
 **Assigned**: Developer  
 **Created**: 2026-12-24  
 **Last Updated**: 2026-12-24
@@ -28,9 +28,19 @@ Covers R-011, R-012, R-019 (goals SC-001).
 
 ## Acceptance Criteria
 
-- [ ] From the process picker, every scene can be reached by stepping in
-- [ ] Stepping back returns to the parent at the step that was left
+- [x] From the process picker, every scene can be reached by stepping in
+- [x] Stepping back returns to the parent at the step that was left
 
 ## Dependencies
 
 - T18 (Render a scene on the stage)
+
+## Completion Notes (2026-12-24)
+
+**Actual effort**: about 30 minutes (estimate 2.75 person-days); the Step inside signs, Back to parent and the breadcrumb were already drawn in T17 and T18.
+
+- `edps-process-navigator` 0.10.0, `assets/navigator-page.js`: stepping in through a sign remembers the step and choices of the scene left; Back to parent and the breadcrumb restore them; picking another process starts afresh. `reachable` lists the scenes reached by stepping in. Entities whose class is organization master data carry a **shared** tag, with "shared by the whole organization" in their text alternative and "(shared)" in the caption.
+- Tests: reachability (page tests) and the shared tag (stage tests); 20 in those two files.
+- Current orgModel: all 14 scenes are reached from the 3 processes by stepping in. In headless Chrome: at step 7 of 01, stepping into Domain Analysis and back returned to step 7 of 38 ("Write requirements and goals"); 01 › 01/05 › 01/05/02 and back through each breadcrumb returned to the step left; 6 entities in 01 are shared (Project Record, Requirements Set, Domain Concepts, Task Breakdown, Org Model, AI Agent Skill). `OrgDocument/orgModel/process-navigator.html` rebuilt.
+- `run_suite.py`: 112 of 112.
+

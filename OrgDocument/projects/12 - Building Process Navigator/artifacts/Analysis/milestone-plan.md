@@ -28,6 +28,8 @@
 
 **Criteria**: Every scene of every process can be opened, stepped through and entered level by level.
 
+**Reached**: 2026-12-24 (T17, T18, T19, T21), against a target of working day 25.21.
+
 ## M4 - Feature complete
 
 **Target**: working day 29.13  

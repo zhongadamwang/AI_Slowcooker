@@ -103,6 +103,16 @@ class PageScriptTest(OrgModel, unittest.TestCase):
     console.log(JSON.stringify(Object.keys(scenes).map(id => P.pathTo(scenes, id).map(s => s.id))));
     """
 
+    REACH_JS = r"""
+    const P = require(process.argv[1]);
+    console.log(JSON.stringify(P.reachable(JSON.parse(require("fs").readFileSync(0, "utf8")))));
+    """
+
+    def test_every_scene_is_reached_by_stepping_in_from_the_processes(self):
+        res = subprocess.run([NODE, "-e", self.REACH_JS, str(page.ASSETS / "navigator-page.js")], input=json.dumps(self.build()),
+                             capture_output=True, text=True, timeout=60, check=True)
+        self.assertEqual(json.loads(res.stdout), ["01", "01/01"])
+
     def test_path_follows_parents_to_the_process(self):
         res = subprocess.run([NODE, "-e", self.PATH_JS, str(page.ASSETS / "navigator-page.js")], input=json.dumps(self.build()),
                              capture_output=True, text=True, timeout=60, check=True)
