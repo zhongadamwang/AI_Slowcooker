@@ -7,7 +7,7 @@
   "created": "2026-12-16",
   "last_updated": "2026-12-24",
   "status": "Initialized",
-  "version": "1.21.0",
+  "version": "1.22.0",
   "evolution_history": [
     {
       "version": "1.0.0",
@@ -141,6 +141,12 @@
       "version": "1.21.0",
       "date": "2026-12-24",
       "change": "T24 complete: navigator gate 1.0.0 passed on this project; browser tests; tests pass without the orgModel; run_suite.py 114/114",
+      "changed_by": "edps-project-document-management"
+    },
+    {
+      "version": "1.22.0",
+      "date": "2026-12-24",
+      "change": "T25 complete: owner walkthrough of the navigator, \"Everything looks good\"; no feedback to resolve",
       "changed_by": "edps-project-document-management"
     }
   ],
