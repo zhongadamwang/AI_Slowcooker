@@ -37,4 +37,4 @@ SC-001 to SC-006 in [goals.md](artifacts/Analysis/goals.md): every entity that c
 ---
 **Project Status**: Development — M1 Reached  
 **Last Updated**: 2026-12-25  
-**Next Steps**: T03 — compare lifecycles with the messages; T04 — find the entities that need a lifecycle
+**Next Steps**: T05 — propose draft lifecycles; T08 — the owner confirms which of the 11 entities need a lifecycle
