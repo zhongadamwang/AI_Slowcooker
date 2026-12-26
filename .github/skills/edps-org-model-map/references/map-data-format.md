@@ -178,7 +178,7 @@ A relationship is included only when at least one end has an entity. The relatio
 
 If an entity relates to itself, it gives `source_entity == target_entity`, which is never cross-boundary.
 
-Several entities with the same class in one process can occur, for example in two submodels. In that case the relationship is repeated once per pair of entity ends. Each copy keeps the same relationship id with an `@<n>` suffix, and a warning is added.
+Several entities with the same class in one process can occur, for example in two submodels. In that case the relationship is repeated once per pair of entity ends. Each copy keeps the same relationship id with an `@<n>` suffix, and a warning is added. A relationship of the organization's domain model holds in every process, so it is repeated once per process: each copy's id ends with `@<process key>` (and `.<n>` when it is repeated within that process too), so that an id never depends on which other processes a build read.
 
 ## Example
 

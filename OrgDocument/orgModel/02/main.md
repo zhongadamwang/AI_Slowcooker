@@ -6,6 +6,8 @@
 **Last Updated**: 2026-12-13  
 **Status**: Pointer — the process is modeled in model 01
 
+**Browse**: [Map](../../Model%20navigation/02/org-model-map.html) · [Navigator](../../Model%20navigation/02/process-navigator.html)
+
 ## Where This Process Is Modeled
 
 UI prototype skill development is now modeled in [01/05/03 UI Prototyping](../01/05/03/main.md), part of [01/05 Design and Visualization](../01/05/main.md) in the EDPS Skill Development Process (PRJ-10 decision D-2).

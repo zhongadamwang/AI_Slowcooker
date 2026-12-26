@@ -6,6 +6,8 @@
 **Status**: Draft
 **Decomposed From**: `OrchestrationMeta` (type: control)
 
+**Browse**: [Map](../../../Model%20navigation/01/08/org-model-map.html) · [Navigator](../../../Model%20navigation/01/08/process-navigator.html)
+
 ## System Boundary
 
 - **Boundary ID**: `BND-08-OrchestrationMeta`

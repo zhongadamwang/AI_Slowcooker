@@ -64,6 +64,29 @@ def render_page(doc, navigator=None):
     return template
 
 
+LEVEL_PAGE = "org-model-map.html"  # a level's map page in a Model navigation folder (edps-model-navigation)
+
+
+def level_shell(folder, context=None):
+    """The map page of one level in a Model navigation folder: the page template with its scripts loaded from shared/
+    and its data from the level's level-data.js beside it, instead of embedded. It depends only on the level's depth,
+    so it changes only when this skill's template changes."""
+    up = "../" * (len(folder.split("/")) if folder else 0)
+    template = (ASSETS / "org-model-map.html").read_text(encoding="utf-8")
+    scripts = "".join(f'<script src="{up}shared/{n}"></script>\n' for n in ("model-index.js", "model-navigation.js")) + \
+        '<script src="level-data.js"></script>\n' + f'<script src="{up}shared/map-scene.js"></script>'
+    parts = {'<script type="application/json" id="org-model-map-data">__MAP_DATA__</script>\n': "",
+             '<script type="application/json" id="org-model-map-config">__MAP_CONFIG__</script>\n': "",
+             "<script>\n/*__MAP_SCENE__*/\n</script>": scripts,
+             "<script>\n/*__MAP_PAGE__*/\n</script>": f'<script src="{up}shared/map-page.js"></script>',
+             "<body>": f"<body data-folder=\"{folder}\">"}
+    for marker, text in parts.items():
+        if template.count(marker) != 1:
+            raise ValueError(f"template must contain {marker!r} exactly once")
+        template = template.replace(marker, text)
+    return template
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--out", required=True)

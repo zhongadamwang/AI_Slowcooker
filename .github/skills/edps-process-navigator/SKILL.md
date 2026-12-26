@@ -3,8 +3,8 @@ name: edps-process-navigator
 description: Build the Process Navigator for an organization - one self-contained HTML page that plays each process level in OrgDocument/orgModel as a scene for people who do not read sequence diagrams. Each collaboration diagram becomes a stage of flat, game-style SVG figures, played message by message with next/back controls, a caption, and the input or deliverable each step moves (entity Read is an input, Write/Update/Create a deliverable). Stepping into a decomposed control plays its sub-model's scene. The figures and item icons are designed for each organization from its own context and model, kept with its org model as navigator-figure-set.js and checked against a contract; a neutral default set is used until then. Covers every process in hierarchy-index.json, opens from disk with no server, and links both ways with the Org Model Map. Use when the user wants a process explained or presented as a story, wants the navigator built or refreshed, or wants the organization's figure set designed or updated.
 license: MIT
 metadata:
-  version: 1.0.0
-  last-updated: "2026-12-24"
+  version: 2.0.0
+  last-updated: "2026-12-25"
 ---
 
 # Process Navigator
@@ -14,14 +14,14 @@ Play an organization's processes as scenes. Where the Org Model Map is the struc
 ## Quick Start
 
 ```bash
-# 1. Bring the hierarchy metadata up to date and build the page (OrgDocument/orgModel/process-navigator.html)
-python3 .github/skills/edps-process-navigator/scripts/build_navigator_page.py --refresh
+# 1. Bring the hierarchy metadata up to date and build a navigator page (and a map) for every model level
+python3 .github/skills/edps-model-navigation/scripts/build_navigation.py --refresh
 
-# 2. Open it in a browser: no server is needed
-open OrgDocument/orgModel/process-navigator.html          # macOS; xdg-open on Linux, start on Windows
+# 2. Open any level in a browser: no server is needed
+open "OrgDocument/Model navigation/process-navigator.html"        # macOS; xdg-open on Linux, start on Windows
 ```
 
-The page uses the organization's figure set when `OrgDocument/orgModel/navigator-figure-set.js` exists, and the neutral default otherwise; step 1 of the [Workflow](#workflow) designs the organization's own set. Rebuild the Org Model Map afterwards (`edps-org-model-map`'s `build_map_page.py --refresh --out OrgDocument/orgModel/org-model-map.html`) so the two pages link to each other.
+The per-level pages are built by `edps-model-navigation` into `OrgDocument/Model navigation`, beside the orgModel; this skill provides the navigator page, its scene data and its figures. The pages use the organization's figure set when `OrgDocument/orgModel/navigator-figure-set.js` exists, and the neutral default otherwise; step 1 of the [Workflow](#workflow) designs the organization's own set. A single page of every process can still be built with `build_navigator_page.py --out FILE`.
 
 ## Inputs
 
@@ -135,12 +135,14 @@ Check a file with `python3 .github/skills/edps-process-navigator/scripts/scene_f
 ### 4. Build the page
 
 ```bash
-python3 .github/skills/edps-process-navigator/scripts/build_navigator_page.py --refresh
+python3 .github/skills/edps-process-navigator/scripts/build_navigator_page.py --refresh --out "<folder>/process-navigator.html"
 ```
+
+This writes one page of every process. The per-level pages, one navigator per model level, are built by `edps-model-navigation` from this skill's page and [level scene data](references/level-scene-format.md).
 
 | Option | Default | Meaning |
 |---|---|---|
-| `--out FILE` | `process-navigator.html` in the orgModel folder | HTML file to write |
+| `--out FILE` | required | HTML file to write; never inside the orgModel |
 | `--orgmodel DIR` | `OrgDocument/orgModel` | orgModel folder to build the scene data from |
 | `--refresh` | off | First run `edps-hierarchy-management`'s `build_metadata.py --index`, so one command brings the page up to date after an orgModel edit. Cannot be combined with `--data` |
 | `--data FILE` | build from the orgModel | Embed an existing scene data file |

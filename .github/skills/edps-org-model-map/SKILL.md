@@ -3,8 +3,8 @@ name: edps-org-model-map
 description: Build the Org Model Map data - one JSON document (map data format 2.2) listing the Organisation model and every process model, level, box boundary, business entity with its domain-model properties and owner, planned decomposition (as a placeholder), and class-diagram relationship in OrgDocument/orgModel - by running the bundled build_map_data.py over hierarchy-index.json, each hierarchy-metadata.json and the domain-model.md class diagrams, check it with map_format.py, and write the self-contained map page with build_map_page.py. Lists entities with no matching class and unreadable class-diagram lines as warnings. Use when the user wants the org model map built or refreshed after orgModel edits, wants to know which entities lack a domain-model class, or needs map data checked against the format.
 license: MIT
 metadata:
-  version: 2.8.0
-  last-updated: "2026-12-24"
+  version: 2.9.0
+  last-updated: "2026-12-25"
 ---
 
 # Org Model Map
@@ -73,7 +73,11 @@ python3 .github/skills/edps-org-model-map/scripts/build_map_page.py --refresh --
 
 **Linking with the Process Navigator.** The map opens on a model named in its address, `org-model-map.html#model=01/03` (the model's folder relative to the orgModel), and keeps the address in step with the focused model. When `edps-process-navigator`'s page (`process-navigator.html`) is beside `--out` at build time, a focused model shows **▶ Play in the navigator**, which opens its scene there (`process-navigator.html#scene=01/03`); `--navigator HREF` names another address and `--no-navigator` leaves the link out.
 
-The page is assembled from [assets/org-model-map.html](assets/org-model-map.html), [assets/map-scene.js](assets/map-scene.js) (level overview, focused-model view with rings per DD-011, model tree rows, planned placeholders drawn as dashed rings, owned entities drawn beneath their owner's icon, entity, line, ghost-chip and placeholder cards, cross-boundary highlighting, and class names and types in words; no DOM; tested with Node) and [assets/map-page.js](assets/map-page.js) (SVG rendering).
+The page is assembled from [assets/org-model-map.html](assets/org-model-map.html), [assets/map-scene.js](assets/map-scene.js) (level overview, focused-model view with rings per DD-011, model tree rows, planned placeholders drawn as dashed outlines, owned entities drawn beneath their owner's icon, entity, line, ghost-chip and placeholder cards, cross-boundary highlighting, and class names and types in words; no DOM; tested with Node) and [assets/map-page.js](assets/map-page.js) (SVG rendering).
+
+**Shapes and layout.** A model is a rounded rectangle: the focused model fills the view, and its rings (parent above, the other related models in a column on each side and, when the sides are full, a row below) are small rounded rectangles holding their names. Submodel icons and planned placeholders are small rounded rectangles too; entities are rectangles. The entities and icons of a box are placed in a grid chosen so that the lines between them are short and do not run through another item or cross each other; an entity with a line to a ring is placed towards it, and each ring sits on the side, and at the height, of the entities its lines start from. Lines run between the edges of their ends.
+
+**One page per level.** `scripts/level_data.py` cuts the map data down to one model level ([level data format 3.0](references/level-data-format.md)): the model, its box boundaries and their entities, the child models drawn as icons, and every relationship of a drawn entity, whose far end at another level is drawn as that model's ring. `edps-model-navigation` writes it beside each level's map page; the page draws it with the same scripts in level mode.
 
 ### 4. Check a file
 
@@ -101,7 +105,7 @@ The gate looks for an `org-model-map-data.json` under the project's `artifacts/`
 | Entity | A participant node with `type: "entity"`; actors, boundaries and controls are not drawn |
 | Property, operation | Attributes and methods of the entity's class: `domain_class`, else the participant alias. Looked up in the entity's model's `domain-model.md`, then each ancestor's |
 | Relationship | A class-diagram relationship with an entity's class at one or both ends, in the same process. Arrows are normalised so the source is the pointing, specialised or whole end |
-| Placeholder | A control node with `disposition: "planned"` (schema 1.4), drawn as a dashed ring where its sub-model will be. Leaf-by-decision, out-of-scope and unrecorded controls are not drawn |
+| Placeholder | A control node with `disposition: "planned"` (schema 1.4), drawn as a dashed outline where its sub-model will be. Leaf-by-decision, out-of-scope and unrecorded controls are not drawn |
 | Entity owner | The `Owner` column of the model's `domain-model.md` (`domain_classes`, schema 1.4). An entity owned by a decomposed control is drawn beneath that submodel's icon; one owned by a planned control, beneath its placeholder |
 
 Full field definitions, IDs and an example: [references/map-data-format.md](references/map-data-format.md).
@@ -116,4 +120,4 @@ Full field definitions, IDs and an example: [references/map-data-format.md](refe
 
 **Upstream**: `edps-hierarchy-management` (metadata and index), `edps-orgmodel-update` and `edps-documentation-automation` (they edit the diagrams and domain models it reads)
 
-**Downstream**: the Org Model Map page (PRJ-08), which embeds the document as `<script type="application/json" id="org-model-map-data">`
+**Downstream**: the Org Model Map page, which embeds the document as `<script type="application/json" id="org-model-map-data">`; `edps-model-navigation`, which builds a map page for every model level from this skill's page scripts and [level data](references/level-data-format.md)

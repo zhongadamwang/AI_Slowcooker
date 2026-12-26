@@ -8,6 +8,8 @@
 **Last Updated**: 2026-12-13  
 **Status**: Active  
 
+**Browse**: [Map](../../Model%20navigation/01/org-model-map.html) · [Navigator](../../Model%20navigation/01/process-navigator.html)
+
 ## Business Model Overview
 
 This model describes how the organization builds, tests and releases its AI agent skills: the EDPS (Evolutionary Development Process System) skill suite in `.github/skills`. The work is done in **iteration projects**. In each one the Project Owner asks for an improvement, and the Developer works with an AI Assistant that runs the skills. The project then moves through eight stages, one child model each: from setting up the project record and processing requirements, through domain analysis, planning, design and building the skill, to checking it, updating the organization's models and releasing.

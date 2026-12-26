@@ -92,6 +92,19 @@ When rolling back a decomposition (see §Decomposition Rollback), also:
 1. Replace the sub-process link row in the parent's `## Sub-Processes` table with a disposition row for its control (`not recorded` until the user chooses one).
 2. Remove the breadcrumb reference and Navigation section from the (now deleted) child's `main.md` — this is handled implicitly by folder deletion, but confirm the parent `## Sub-Processes` table has no link to the removed folder and the parent `## Navigation` breadcrumb is unchanged.
 
+### 7e. Links to the Model Navigation Pages
+
+Each model folder's `main.md` links to that level's map and navigator in the Model navigation folder (`edps-model-navigation`), which sits beside the orgModel and mirrors its folders. The line is its own paragraph, right after the key-value lines under the heading:
+
+```markdown
+**Browse**: [Map](../../../Model%20navigation/01/05/org-model-map.html) · [Navigator](../../../Model%20navigation/01/05/process-navigator.html)
+```
+
+- The path is `../` once for each part of the folder's number path, plus once more (out of the orgModel), then `Model%20navigation/` and the folder's number path. A process folder `01` uses `../../Model%20navigation/01/`.
+- The path depends only on where the folder sits, so the line is written once, when the folder is created, and never changes. A rename does not touch it.
+- `edps-model-navigation`'s `model_links.py` lists folders whose `main.md` lacks the line, and `--add` adds it.
+- The orgModel's `hierarchy-index.md` links to the organization level's two pages the same way.
+
 ## Rebuilding Navigation Independently of a Decomposition
 
 Manage the bi-directional navigation links between all levels of the hierarchy. This section provides instructions for generating and maintaining navigation independently of a decomposition event (e.g., after a bulk import or manual folder creation).

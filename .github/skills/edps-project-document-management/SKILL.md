@@ -3,8 +3,8 @@ name: edps-project-document-management
 description: Initialize and manage project documentation structures following hierarchical folder guidelines. Creates consistent project trees with requirements, artifacts, and organizational modeling documents. Supports flat (Project 1) and EDPS-hierarchical (Project 3) archetypes, an opt-in UI Prototype artifact category for UI prototyping skills, integrates with edps-documentation-automation for stub generation, tracks project evolution metadata, and supports a solo vs. traditional collaboration mode orthogonal to archetype.
 license: MIT
 metadata:
-  version: 2.3.0
-  last-updated: "2026-10-27"
+  version: 2.4.0
+  last-updated: "2026-12-25"
 ---
 
 # Project Document Management
@@ -387,6 +387,8 @@ When generating this template, resolve `[Solo | Traditional]` from the project's
 **Parent Process**: [Parent process name or Root]  
 **Archetype**: [standard|hierarchical]  
 **Last Updated**: [Date]  
+
+**Browse**: [Map](../../Model%20navigation/[NN]/org-model-map.html) · [Navigator](../../Model%20navigation/[NN]/process-navigator.html)
 
 ## Business Model Overview
 [Description of the business model at this process level]

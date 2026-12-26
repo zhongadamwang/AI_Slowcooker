@@ -106,7 +106,7 @@ classDiagram
 | DomainConcepts | Extracted domain concepts and their alignment with the org model | `artifacts/Analysis/domain-concepts.*`, `domain-alignment.*` | Organization |
 | HierarchyMetadata | Each process's hierarchy metadata and the orgModel index | `OrgDocument/orgModel/[NN]/hierarchy-metadata.json`, `hierarchy-index.json` | Organization |
 | OrgModel | The organization's process models | `OrgDocument/orgModel/` | Organization |
-| OrgModelMapPage | The org model map page | `OrgDocument/orgModel/org-model-map.html` | Organization |
+| OrgModelMapPage | The org model map page of a model level | `OrgDocument/Model navigation/[folder]/org-model-map.html` | Organization |
 | ProjectRecord | One iteration project: folders, plan, task files, tracking, metadata | `OrgDocument/projects/[NN] - [Name]/` | Organization |
 | RequirementsSet | The project's requirements and goals | `artifacts/Analysis/requirements.*`, `goals.*` | Organization |
 | SkillCategory | The stages of the skill catalogue | `.github/skills/README.md` | Organization |

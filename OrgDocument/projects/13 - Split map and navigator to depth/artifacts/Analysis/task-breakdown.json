@@ -1,0 +1,988 @@
+{
+  "project_id": "PRJ-13",
+  "generated_at": "2026-12-25T00:00:00Z",
+  "total_tasks": 15,
+  "task_categories": [
+    "development",
+    "design",
+    "testing",
+    "documentation",
+    "integration",
+    "deployment",
+    "research"
+  ],
+  "phases": [
+    {
+      "phase_id": "P1",
+      "phase_name": "Phase 1 - Design",
+      "description": "Settle with the owner how the per-level pages, their data and the Model navigation folder fit together.",
+      "tasks": [
+        "T01"
+      ],
+      "dependencies": [],
+      "estimated_duration": "2.17 person-days"
+    },
+    {
+      "phase_id": "P2",
+      "phase_name": "Phase 2 - Per-Level Data and Build",
+      "description": "Slice the map and scene data by level, write the shared files once, and build only the pages whose inputs changed.",
+      "tasks": [
+        "T02",
+        "T03",
+        "T04",
+        "T05"
+      ],
+      "dependencies": [
+        "P1"
+      ],
+      "estimated_duration": "8.84 person-days"
+    },
+    {
+      "phase_id": "P3",
+      "phase_name": "Phase 3 - The Pages",
+      "description": "Turn the map and navigator pages into per-level pages linked up, down and across, with the organization level at the root.",
+      "tasks": [
+        "T06",
+        "T07",
+        "T08"
+      ],
+      "dependencies": [
+        "P2"
+      ],
+      "estimated_duration": "7.75 person-days"
+    },
+    {
+      "phase_id": "P4",
+      "phase_name": "Phase 4 - Integration",
+      "description": "Wire the build into the update workflow, link each model folder to its pages, and move this organization's pages out of the orgModel.",
+      "tasks": [
+        "T09",
+        "T10",
+        "T11"
+      ],
+      "dependencies": [
+        "P3"
+      ],
+      "estimated_duration": "2.7 person-days"
+    },
+    {
+      "phase_id": "P5",
+      "phase_name": "Phase 5 - Verify and Release",
+      "description": "Test, measure against today's full rebuild, walk through with the owner, document and close.",
+      "tasks": [
+        "T12",
+        "T13",
+        "T14",
+        "T15"
+      ],
+      "dependencies": [
+        "P4"
+      ],
+      "estimated_duration": "6.25 person-days"
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "T01",
+      "title": "Design the per-level pages and the Model navigation folder",
+      "description": "Decide the details the answers leave open, and show them to the owner as a design note with a mock of one level's map and navigator.",
+      "category": "design",
+      "phase": "Phase 1 - Design",
+      "priority": "P0",
+      "estimated_effort": 2.17,
+      "acceptance_criteria": [
+        {
+          "criterion": "A design note in artifacts/Design covers each item above",
+          "testable": true,
+          "definition_of_done": "A design note in artifacts/Design covers each item above"
+        },
+        {
+          "criterion": "A mock of one level's map and navigator opens from file:// and links to a mock parent and child",
+          "testable": true,
+          "definition_of_done": "A mock of one level's map and navigator opens from file:// and links to a mock parent and child"
+        },
+        {
+          "criterion": "The owner approves the design",
+          "testable": true,
+          "definition_of_done": "The owner approves the design"
+        }
+      ],
+      "dependencies": [],
+      "source_requirements": [
+        "R-016",
+        "R-017",
+        "R-019",
+        "R-020",
+        "R-021",
+        "R-022",
+        "R-023",
+        "R-024",
+        "R-027",
+        "R-028",
+        "R-029",
+        "R-030"
+      ],
+      "source_goals": [
+        "SC-001",
+        "SC-003",
+        "SC-005",
+        "SC-006"
+      ],
+      "deliverables": [
+        "artifacts/Design/per-level-design.md",
+        "artifacts/Design mock pages"
+      ],
+      "risk_factors": [
+        {
+          "risk": "The design grows into a rewrite of both pages",
+          "mitigation": "Keep each page's current scene and rendering; change what data it is given and how it links"
+        }
+      ],
+      "file": "T01-per-level-design.md"
+    },
+    {
+      "task_id": "T02",
+      "title": "Build map data for one level",
+      "description": "edps-org-model-map builds the map data for one model level instead of the whole orgModel: the model's boundaries and entities, its sub-models as boxes, its parent, and references to classes defined at other levels.",
+      "category": "development",
+      "phase": "Phase 2 - Per-Level Data and Build",
+      "priority": "P0",
+      "estimated_effort": 2.75,
+      "acceptance_criteria": [
+        {
+          "criterion": "Level data for every model of a test orgModel passes the validator",
+          "testable": true,
+          "definition_of_done": "Level data for every model of a test orgModel passes the validator"
+        },
+        {
+          "criterion": "An entity whose class lives in an ancestor or in the organization's master data references its home",
+          "testable": true,
+          "definition_of_done": "An entity whose class lives in an ancestor or in the organization's master data references its home"
+        },
+        {
+          "criterion": "Building one level reads only that level's inputs and the shared class catalogue",
+          "testable": true,
+          "definition_of_done": "Building one level reads only that level's inputs and the shared class catalogue"
+        }
+      ],
+      "dependencies": [
+        {
+          "depends_on": "T01",
+          "dependency_type": "prerequisite"
+        }
+      ],
+      "source_requirements": [
+        "R-006",
+        "R-016",
+        "R-017",
+        "R-027"
+      ],
+      "source_goals": [
+        "SC-001",
+        "SC-006"
+      ],
+      "deliverables": [
+        "build_map_data.py per-level mode",
+        "map_format.py and references/map-data-format.md updated",
+        "tests"
+      ],
+      "risk_factors": [
+        {
+          "risk": "Level data misses relationships that cross levels",
+          "mitigation": "Relationships whose ends sit on different levels are listed with both homes and tested"
+        }
+      ],
+      "file": "T02-per-level-map-data.md"
+    },
+    {
+      "task_id": "T03",
+      "title": "Build scene data for one level",
+      "description": "edps-process-navigator builds the scene data for one level: the model's own scene, its documents, and for each decomposed control the child level it opens.",
+      "category": "development",
+      "phase": "Phase 2 - Per-Level Data and Build",
+      "priority": "P0",
+      "estimated_effort": 2.17,
+      "acceptance_criteria": [
+        {
+          "criterion": "Scene data for every model of a test orgModel passes the validator",
+          "testable": true,
+          "definition_of_done": "Scene data for every model of a test orgModel passes the validator"
+        },
+        {
+          "criterion": "A decomposed control points to its child level",
+          "testable": true,
+          "definition_of_done": "A decomposed control points to its child level"
+        },
+        {
+          "criterion": "Building one level reads only that level's inputs and the shared settings",
+          "testable": true,
+          "definition_of_done": "Building one level reads only that level's inputs and the shared settings"
+        }
+      ],
+      "dependencies": [
+        {
+          "depends_on": "T01",
+          "dependency_type": "prerequisite"
+        }
+      ],
+      "source_requirements": [
+        "R-007",
+        "R-017",
+        "R-021"
+      ],
+      "source_goals": [
+        "SC-001",
+        "SC-003"
+      ],
+      "deliverables": [
+        "build_scene_data.py per-level mode",
+        "scene_format.py and references/scene-data-format.md updated",
+        "tests"
+      ],
+      "risk_factors": [
+        {
+          "risk": "Items carried across levels (written in a child, read in the parent) lose their link",
+          "mitigation": "Carry the item's entity and home, not the child's steps; tested"
+        }
+      ],
+      "file": "T03-per-level-scene-data.md"
+    },
+    {
+      "task_id": "T04",
+      "title": "Write the shared files once",
+      "description": "Write the page scripts, the organization's master data and the class catalogue once at the root of Model navigation, and let pages use the figure set and settings from the orgModel.",
+      "category": "development",
+      "phase": "Phase 2 - Per-Level Data and Build",
+      "priority": "P0",
+      "estimated_effort": 1.17,
+      "acceptance_criteria": [
+        {
+          "criterion": "A page opened from file:// loads the shared files and works offline",
+          "testable": true,
+          "definition_of_done": "A page opened from file:// loads the shared files and works offline"
+        },
+        {
+          "criterion": "Rebuilding with unchanged inputs leaves the shared files untouched",
+          "testable": true,
+          "definition_of_done": "Rebuilding with unchanged inputs leaves the shared files untouched"
+        },
+        {
+          "criterion": "Nothing is written under the orgModel",
+          "testable": true,
+          "definition_of_done": "Nothing is written under the orgModel"
+        }
+      ],
+      "dependencies": [
+        {
+          "depends_on": "T01",
+          "dependency_type": "prerequisite"
+        }
+      ],
+      "source_requirements": [
+        "R-019",
+        "R-020",
+        "R-030"
+      ],
+      "source_goals": [
+        "SC-005"
+      ],
+      "deliverables": [
+        "shared-file writer",
+        "tests"
+      ],
+      "risk_factors": [
+        {
+          "risk": "Browsers block local scripts loaded from another folder",
+          "mitigation": "Use classic script tags (not modules or fetch), which load from file://; checked in the browser tests"
+        }
+      ],
+      "file": "T04-shared-files.md"
+    },
+    {
+      "task_id": "T05",
+      "title": "Build only the pages whose inputs changed",
+      "description": "One build command walks the orgModel, works out each level's inputs, compares their fingerprint with the one recorded in the page, and rebuilds only the pages that changed.",
+      "category": "development",
+      "phase": "Phase 2 - Per-Level Data and Build",
+      "priority": "P0",
+      "estimated_effort": 2.75,
+      "acceptance_criteria": [
+        {
+          "criterion": "After a change to one leaf model, only its two pages are rewritten",
+          "testable": true,
+          "definition_of_done": "After a change to one leaf model, only its two pages are rewritten"
+        },
+        {
+          "criterion": "Renaming a model rewrites its pages, its parent's and its descendants'",
+          "testable": true,
+          "definition_of_done": "Renaming a model rewrites its pages, its parent's and its descendants'"
+        },
+        {
+          "criterion": "A second run with no change writes nothing",
+          "testable": true,
+          "definition_of_done": "A second run with no change writes nothing"
+        },
+        {
+          "criterion": "Nothing is written under the orgModel",
+          "testable": true,
+          "definition_of_done": "Nothing is written under the orgModel"
+        }
+      ],
+      "dependencies": [
+        {
+          "depends_on": "T02",
+          "dependency_type": "prerequisite"
+        },
+        {
+          "depends_on": "T03",
+          "dependency_type": "prerequisite"
+        },
+        {
+          "depends_on": "T04",
+          "dependency_type": "prerequisite"
+        }
+      ],
+      "source_requirements": [
+        "R-002",
+        "R-004",
+        "R-005",
+        "R-024",
+        "R-025",
+        "R-028",
+        "R-029"
+      ],
+      "source_goals": [
+        "SC-001",
+        "SC-004",
+        "SC-005"
+      ],
+      "deliverables": [
+        "build command",
+        "tests"
+      ],
+      "risk_factors": [
+        {
+          "risk": "A missed input leaves a page out of date",
+          "mitigation": "Fingerprint every file the level's builders read; a test changes each input in turn"
+        }
+      ],
+      "file": "T05-incremental-build.md"
+    },
+    {
+      "task_id": "T06",
+      "title": "Map page for one level",
+      "description": "The map page shows one level: the model in full, sub-models as boxes that open their own map, a link up, the breadcrumb trail, entity cards that link to a class's home, and the link to the same level's navigator.",
+      "category": "development",
+      "phase": "Phase 3 - The Pages",
+      "priority": "P0",
+      "estimated_effort": 3.33,
+      "acceptance_criteria": [
+        {
+          "criterion": "Each level's map opens from file:// and shows only that level",
+          "testable": true,
+          "definition_of_done": "Each level's map opens from file:// and shows only that level"
+        },
+        {
+          "criterion": "Every child box, parent link and breadcrumb opens the right page",
+          "testable": true,
+          "definition_of_done": "Every child box, parent link and breadcrumb opens the right page"
+        },
+        {
+          "criterion": "An entity from another level shows its properties and opens its home",
+          "testable": true,
+          "definition_of_done": "An entity from another level shows its properties and opens its home"
+        },
+        {
+          "criterion": "The map's existing tests are carried over or replaced",
+          "testable": true,
+          "definition_of_done": "The map's existing tests are carried over or replaced"
+        }
+      ],
+      "dependencies": [
+        {
+          "depends_on": "T02",
+          "dependency_type": "prerequisite"
+        },
+        {
+          "depends_on": "T04",
+          "dependency_type": "prerequisite"
+        }
+      ],
+      "source_requirements": [
+        "R-008",
+        "R-009",
+        "R-013",
+        "R-015",
+        "R-016",
+        "R-023",
+        "R-027"
+      ],
+      "source_goals": [
+        "SC-001",
+        "SC-002",
+        "SC-006"
+      ],
+      "deliverables": [
+        "map-page.js, map-scene.js, org-model-map.html and build_map_page.py updated",
+        "tests"
+      ],
+      "risk_factors": [
+        {
+          "risk": "The whole-hierarchy features (level tabs, tree) no longer fit",
+          "mitigation": "Replace them with the breadcrumb and child boxes, as OQ-1 decided"
+        }
+      ],
+      "file": "T06-per-level-map-page.md"
+    },
+    {
+      "task_id": "T07",
+      "title": "Navigator page for one level",
+      "description": "The navigator page plays one level's scene. Stepping inside a decomposed control opens the child level's page; Back, or the browser's back button, returns to the parent page at the step left. The page shows the breadcrumb trail, the model tabs and the link to the same level's map.",
+      "category": "development",
+      "phase": "Phase 3 - The Pages",
+      "priority": "P0",
+      "estimated_effort": 2.75,
+      "acceptance_criteria": [
+        {
+          "criterion": "Each level's navigator opens from file:// and plays only that level",
+          "testable": true,
+          "definition_of_done": "Each level's navigator opens from file:// and plays only that level"
+        },
+        {
+          "criterion": "Step inside, then back, lands on the step left, both with the page's Back and the browser's",
+          "testable": true,
+          "definition_of_done": "Step inside, then back, lands on the step left, both with the page's Back and the browser's"
+        },
+        {
+          "criterion": "The navigator's existing tests are carried over or replaced",
+          "testable": true,
+          "definition_of_done": "The navigator's existing tests are carried over or replaced"
+        }
+      ],
+      "dependencies": [
+        {
+          "depends_on": "T03",
+          "dependency_type": "prerequisite"
+        },
+        {
+          "depends_on": "T04",
+          "dependency_type": "prerequisite"
+        }
+      ],
+      "source_requirements": [
+        "R-010",
+        "R-011",
+        "R-012",
+        "R-014",
+        "R-015",
+        "R-021",
+        "R-022",
+        "R-023"
+      ],
+      "source_goals": [
+        "SC-002",
+        "SC-003"
+      ],
+      "deliverables": [
+        "navigator-page.js, navigator-page.html and build_navigator_page.py updated",
+        "tests"
+      ],
+      "risk_factors": [
+        {
+          "risk": "Page reloads between levels feel less smooth than today's in-page switch",
+          "mitigation": "Small pages load fast from disk; keep the stage's layout identical across levels; checked in the walkthrough"
+        }
+      ],
+      "file": "T07-per-level-navigator-page.md"
+    },
+    {
+      "task_id": "T08",
+      "title": "Organization-level pages at the root",
+      "description": "The map and navigator at the root of Model navigation show the organization: the top processes as boxes that link down, and the organization's master data.",
+      "category": "development",
+      "phase": "Phase 3 - The Pages",
+      "priority": "P1",
+      "estimated_effort": 1.67,
+      "acceptance_criteria": [
+        {
+          "criterion": "Both root pages open from file:// and lead to every top process",
+          "testable": true,
+          "definition_of_done": "Both root pages open from file:// and lead to every top process"
+        },
+        {
+          "criterion": "Master data entities show their properties",
+          "testable": true,
+          "definition_of_done": "Master data entities show their properties"
+        }
+      ],
+      "dependencies": [
+        {
+          "depends_on": "T06",
+          "dependency_type": "prerequisite"
+        },
+        {
+          "depends_on": "T07",
+          "dependency_type": "prerequisite"
+        }
+      ],
+      "source_requirements": [
+        "R-017",
+        "R-018"
+      ],
+      "source_goals": [
+        "SC-001",
+        "SC-002"
+      ],
+      "deliverables": [
+        "organization-level page support",
+        "tests"
+      ],
+      "risk_factors": [
+        {
+          "risk": "The root navigator has no scene to play",
+          "mitigation": "Show the top processes as the starting choice, as T01 designs"
+        }
+      ],
+      "file": "T08-organization-level-pages.md"
+    },
+    {
+      "task_id": "T09",
+      "title": "edps-orgmodel-update runs the incremental build",
+      "description": "edps-orgmodel-update's refresh step runs the one build command instead of rebuilding both root pages, and reports the pages it rewrote.",
+      "category": "integration",
+      "phase": "Phase 4 - Integration",
+      "priority": "P1",
+      "estimated_effort": 0.54,
+      "acceptance_criteria": [
+        {
+          "criterion": "The refresh step names one command and no root pages",
+          "testable": true,
+          "definition_of_done": "The refresh step names one command and no root pages"
+        },
+        {
+          "criterion": "The skill's checks pass",
+          "testable": true,
+          "definition_of_done": "The skill's checks pass"
+        }
+      ],
+      "dependencies": [
+        {
+          "depends_on": "T05",
+          "dependency_type": "prerequisite"
+        }
+      ],
+      "source_requirements": [
+        "R-002",
+        "R-025"
+      ],
+      "source_goals": [
+        "SC-004"
+      ],
+      "deliverables": [
+        "edps-orgmodel-update SKILL.md"
+      ],
+      "risk_factors": [
+        {
+          "risk": "Old instructions to rebuild the root pages remain elsewhere",
+          "mitigation": "Search the skills for the old page paths"
+        }
+      ],
+      "file": "T09-orgmodel-update-build.md"
+    },
+    {
+      "task_id": "T10",
+      "title": "Link each model folder to its pages",
+      "description": "Each model folder's main.md links to its level's map and navigator. The skills that create model folders write the link; a one-time pass adds it to the existing folders; the orgModel's hierarchy index links to the organization-level pages.",
+      "category": "integration",
+      "phase": "Phase 4 - Integration",
+      "priority": "P1",
+      "estimated_effort": 1.08,
+      "acceptance_criteria": [
+        {
+          "criterion": "Every model folder's main.md links to two pages that exist after the build",
+          "testable": true,
+          "definition_of_done": "Every model folder's main.md links to two pages that exist after the build"
+        },
+        {
+          "criterion": "A newly decomposed folder gets the link from the skill",
+          "testable": true,
+          "definition_of_done": "A newly decomposed folder gets the link from the skill"
+        },
+        {
+          "criterion": "hierarchy-index.md links to the organization-level pages",
+          "testable": true,
+          "definition_of_done": "hierarchy-index.md links to the organization-level pages"
+        }
+      ],
+      "dependencies": [
+        {
+          "depends_on": "T01",
+          "dependency_type": "prerequisite"
+        }
+      ],
+      "source_requirements": [
+        "R-031",
+        "R-032",
+        "R-033"
+      ],
+      "source_goals": [
+        "SC-002"
+      ],
+      "deliverables": [
+        "skill templates",
+        "build_metadata.py",
+        "orgModel main.md files"
+      ],
+      "risk_factors": [
+        {
+          "risk": "Model folders created by hand miss the link",
+          "mitigation": "A check lists model folders whose main.md lacks it"
+        }
+      ],
+      "file": "T10-model-folder-links.md"
+    },
+    {
+      "task_id": "T11",
+      "title": "Build this organization's pages and retire the root pages",
+      "description": "Build OrgDocument/Model navigation for this organization, remove the two pages from the orgModel root, and update the live references to them.",
+      "category": "deployment",
+      "phase": "Phase 4 - Integration",
+      "priority": "P1",
+      "estimated_effort": 1.08,
+      "acceptance_criteria": [
+        {
+          "criterion": "Every model folder has its two pages in Model navigation",
+          "testable": true,
+          "definition_of_done": "Every model folder has its two pages in Model navigation"
+        },
+        {
+          "criterion": "No page is left in the orgModel",
+          "testable": true,
+          "definition_of_done": "No page is left in the orgModel"
+        },
+        {
+          "criterion": "No live reference points to the old pages; closed projects' records are left as they are",
+          "testable": true,
+          "definition_of_done": "No live reference points to the old pages; closed projects' records are left as they are"
+        }
+      ],
+      "dependencies": [
+        {
+          "depends_on": "T05",
+          "dependency_type": "prerequisite"
+        },
+        {
+          "depends_on": "T06",
+          "dependency_type": "prerequisite"
+        },
+        {
+          "depends_on": "T07",
+          "dependency_type": "prerequisite"
+        },
+        {
+          "depends_on": "T08",
+          "dependency_type": "prerequisite"
+        }
+      ],
+      "source_requirements": [
+        "R-004",
+        "R-005",
+        "R-018",
+        "R-028",
+        "R-029"
+      ],
+      "source_goals": [
+        "SC-001",
+        "SC-005"
+      ],
+      "deliverables": [
+        "OrgDocument/Model navigation",
+        "orgModel updates"
+      ],
+      "risk_factors": [
+        {
+          "risk": "A reference to the old pages is missed",
+          "mitigation": "Search the repository; only closed projects' records may keep them"
+        }
+      ],
+      "file": "T11-move-the-pages.md"
+    },
+    {
+      "task_id": "T12",
+      "title": "Tests and gates for the per-level pages",
+      "description": "Unit and browser tests for the per-level data, the build and the cross-page navigation; both skills' gates check per-level pages that load only the shared files.",
+      "category": "testing",
+      "phase": "Phase 5 - Verify and Release",
+      "priority": "P0",
+      "estimated_effort": 2.25,
+      "acceptance_criteria": [
+        {
+          "criterion": "Both skills' tests and gates pass",
+          "testable": true,
+          "definition_of_done": "Both skills' tests and gates pass"
+        },
+        {
+          "criterion": "run_suite.py passes",
+          "testable": true,
+          "definition_of_done": "run_suite.py passes"
+        },
+        {
+          "criterion": "Tests pass with no orgModel present",
+          "testable": true,
+          "definition_of_done": "Tests pass with no orgModel present"
+        }
+      ],
+      "dependencies": [
+        {
+          "depends_on": "T05",
+          "dependency_type": "prerequisite"
+        },
+        {
+          "depends_on": "T06",
+          "dependency_type": "prerequisite"
+        },
+        {
+          "depends_on": "T07",
+          "dependency_type": "prerequisite"
+        },
+        {
+          "depends_on": "T08",
+          "dependency_type": "prerequisite"
+        }
+      ],
+      "source_requirements": [
+        "R-012",
+        "R-019",
+        "R-020",
+        "R-024",
+        "R-028"
+      ],
+      "source_goals": [
+        "SC-001",
+        "SC-002",
+        "SC-003",
+        "SC-004",
+        "SC-005"
+      ],
+      "deliverables": [
+        "tests",
+        "gate.json files"
+      ],
+      "risk_factors": [
+        {
+          "risk": "Browser tests depend on a local browser",
+          "mitigation": "Skip cleanly without one, as today"
+        }
+      ],
+      "file": "T12-tests-and-gates.md"
+    },
+    {
+      "task_id": "T13",
+      "title": "Measure the rebuild cost against a full rebuild",
+      "description": "Measure build time, pages and bytes rewritten, and the refresh steps, for a one-model change on this orgModel and on a generated large orgModel, against today's full rebuild.",
+      "category": "testing",
+      "phase": "Phase 5 - Verify and Release",
+      "priority": "P1",
+      "estimated_effort": 1.08,
+      "acceptance_criteria": [
+        {
+          "criterion": "A report gives time, files and bytes rewritten for both builds on both orgModels",
+          "testable": true,
+          "definition_of_done": "A report gives time, files and bytes rewritten for both builds on both orgModels"
+        },
+        {
+          "criterion": "The KPIs in goals.md have measured values",
+          "testable": true,
+          "definition_of_done": "The KPIs in goals.md have measured values"
+        }
+      ],
+      "dependencies": [
+        {
+          "depends_on": "T05",
+          "dependency_type": "prerequisite"
+        }
+      ],
+      "source_requirements": [
+        "R-001",
+        "R-003",
+        "R-026"
+      ],
+      "source_goals": [
+        "SC-004"
+      ],
+      "deliverables": [
+        "artifacts/Testing/rebuild-cost.md"
+      ],
+      "risk_factors": [
+        {
+          "risk": "The small orgModel shows little difference",
+          "mitigation": "The generated large orgModel carries the comparison"
+        }
+      ],
+      "file": "T13-measure-the-cost.md"
+    },
+    {
+      "task_id": "T14",
+      "title": "Walk through the per-level pages with the owner",
+      "description": "The owner opens pages at several levels, moves up, down and across, and steps inside and back.",
+      "category": "testing",
+      "phase": "Phase 5 - Verify and Release",
+      "priority": "P1",
+      "estimated_effort": 1.25,
+      "acceptance_criteria": [
+        {
+          "criterion": "The owner confirms moving between levels feels smooth",
+          "testable": true,
+          "definition_of_done": "The owner confirms moving between levels feels smooth"
+        },
+        {
+          "criterion": "R-015 confirmed or revised",
+          "testable": true,
+          "definition_of_done": "R-015 confirmed or revised"
+        }
+      ],
+      "dependencies": [
+        {
+          "depends_on": "T11",
+          "dependency_type": "prerequisite"
+        },
+        {
+          "depends_on": "T12",
+          "dependency_type": "prerequisite"
+        }
+      ],
+      "source_requirements": [
+        "R-012",
+        "R-013",
+        "R-014",
+        "R-015"
+      ],
+      "source_goals": [
+        "SC-002",
+        "SC-007"
+      ],
+      "deliverables": [
+        "walkthrough notes"
+      ],
+      "risk_factors": [
+        {
+          "risk": "Feedback reopens the design",
+          "mitigation": "Keep refinements within the design; larger changes become new tasks"
+        }
+      ],
+      "file": "T14-owner-walkthrough.md"
+    },
+    {
+      "task_id": "T15",
+      "title": "Document the per-level pages and close the project",
+      "description": "Update both skills' SKILL.md files, INDEX.md and README.md, raise versions, write the change summary and get the owner's sign-off.",
+      "category": "documentation",
+      "phase": "Phase 5 - Verify and Release",
+      "priority": "P0",
+      "estimated_effort": 1.67,
+      "acceptance_criteria": [
+        {
+          "criterion": "Every command in the SKILL.md files runs",
+          "testable": true,
+          "definition_of_done": "Every command in the SKILL.md files runs"
+        },
+        {
+          "criterion": "run_suite.py and gate lint pass",
+          "testable": true,
+          "definition_of_done": "run_suite.py and gate lint pass"
+        },
+        {
+          "criterion": "The owner signs off",
+          "testable": true,
+          "definition_of_done": "The owner signs off"
+        }
+      ],
+      "dependencies": [
+        {
+          "depends_on": "T09",
+          "dependency_type": "prerequisite"
+        },
+        {
+          "depends_on": "T10",
+          "dependency_type": "prerequisite"
+        },
+        {
+          "depends_on": "T13",
+          "dependency_type": "prerequisite"
+        },
+        {
+          "depends_on": "T14",
+          "dependency_type": "prerequisite"
+        }
+      ],
+      "source_requirements": [
+        "R-018",
+        "R-025",
+        "R-028"
+      ],
+      "source_goals": [
+        "SC-001",
+        "SC-002",
+        "SC-003",
+        "SC-004",
+        "SC-005",
+        "SC-006",
+        "SC-007"
+      ],
+      "deliverables": [
+        "SKILL.md files",
+        "INDEX.md",
+        "README.md",
+        "change-summary.md"
+      ],
+      "risk_factors": [
+        {
+          "risk": "Docs drift from the scripts",
+          "mitigation": "Run the documented commands as part of the check"
+        }
+      ],
+      "file": "T15-docs-and-closeout.md"
+    }
+  ],
+  "dependency_graph": {
+    "critical_path": [
+      "T01",
+      "T02",
+      "T06",
+      "T08",
+      "T12",
+      "T14",
+      "T15"
+    ],
+    "parallel_tracks": [
+      {
+        "track_name": "Per-level data",
+        "tasks": [
+          "T02",
+          "T03",
+          "T04"
+        ]
+      },
+      {
+        "track_name": "Pages",
+        "tasks": [
+          "T06",
+          "T07"
+        ]
+      },
+      {
+        "track_name": "Model folder links",
+        "tasks": [
+          "T10"
+        ]
+      },
+      {
+        "track_name": "Measuring and update workflow",
+        "tasks": [
+          "T09",
+          "T13"
+        ]
+      }
+    ]
+  }
+}

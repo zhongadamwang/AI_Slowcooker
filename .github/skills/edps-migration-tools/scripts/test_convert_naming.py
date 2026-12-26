@@ -294,12 +294,13 @@ class ConvertTest(unittest.TestCase):
         self.assertEqual(meta["root_process"]["name"], "Order Process")
         self.assertEqual({k: n["folder"] for k, n in meta["nodes"].items() if n.get("folder")},
                          {"Orders": "01", "Pricing": "01/01"})
-        # every relative link in the converted repository resolves, except the one that was broken before
+        # every relative link in the converted repository resolves, except the one that was broken before (links to the
+        # Model navigation pages resolve once edps-model-navigation has built them)
         broken = []
         for md in self.repo.rglob("*.md"):
             for m in LINK.finditer(md.read_text(encoding="utf-8")):
                 target = m.group(3).strip("<>").partition("#")[0]
-                if target and not re.match(r"^[a-z]+:", target):
+                if target and not re.match(r"^[a-z]+:", target) and "Model%20navigation/" not in target:
                     from urllib.parse import unquote
                     if not (md.parent / unquote(target)).exists():
                         broken.append(f"{md.relative_to(self.repo)}: {target}")

@@ -296,7 +296,8 @@ def recount(scene):
             bid, branch = blocks[bid]["parent"], blocks[bid]["parent_branch"]
 
 
-def build(orgmodel_dir, repo_root=None, now=None):
+def build(orgmodel_dir, repo_root=None, now=None, only=None):
+    """The scene data document. With `only` (a set of process folders), only those processes are read."""
     orgmodel_dir = Path(orgmodel_dir).resolve()
     repo_root = Path(repo_root).resolve() if repo_root else orgmodel_dir.parents[1]
     warnings, sources = [], []
@@ -308,6 +309,8 @@ def build(orgmodel_dir, repo_root=None, now=None):
     processes, scenes, links, classes = [], {}, {}, {}
     for proc in index.get("processes", []):
         pid = proc["folder"]
+        if only is not None and pid not in only:
+            continue
         declared = domain_classes(orgmodel_dir / pid)
         processes.append({"id": pid, "name": proc.get("name") or pid, "scene": pid})
         models = [(pid, proc.get("name") or pid, 1)] + [(m["path"], m.get("name") or m["path"], m["level"])

@@ -17,6 +17,12 @@
   header .levels { margin-left: auto; display: flex; gap: 6px; }
   header .navlink { margin-left: 14px; font-weight: 700; font-size: 13px; color: #fff; background: var(--accent); border-radius: 10px;
                     padding: 5px 12px; text-decoration: none; }
+  header .crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; font-size: 14px; font-weight: 700; }
+  header .crumbs[hidden], header .uplink[hidden] { display: none; }
+  header .crumbs a { color: var(--edge); text-decoration: none; }
+  header .crumbs .sep { color: var(--muted); }
+  header .uplink { font-weight: 700; font-size: 13px; color: var(--ink); background: #E8EBFF; border-radius: 10px; padding: 5px 12px;
+                   text-decoration: none; }
   header .levels button { border: 0; background: #E8EBFF; color: var(--ink); font: inherit; font-weight: 700; font-size: 13px;
     padding: 6px 14px; border-radius: 999px; cursor: pointer; }
   header .levels button.on { background: var(--edge); color: #fff; }
@@ -58,6 +64,8 @@
 <header>
   <h1>Org Model Map</h1>
   <a class="navlink" id="navlink" hidden>▶ Play in the navigator</a>
+  <nav class="crumbs" id="crumbs" aria-label="Levels from the organization" hidden></nav>
+  <a class="uplink" id="uplink" hidden>↑ Up a level</a>
   <nav class="levels" id="levels" aria-label="Levels"></nav>
 </header>
 <main>

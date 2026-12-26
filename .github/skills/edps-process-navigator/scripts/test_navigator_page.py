@@ -65,12 +65,16 @@ class PageTest(OrgModel, unittest.TestCase):
         self.assertEqual(page.figure_set_for(self.orgmodel), own)
         self.assertEqual(page.figure_set_for(self.orgmodel, "elsewhere.js").name, "elsewhere.js")
 
-    def test_default_output_is_beside_the_index(self):
-        code, err = run(["--orgmodel", str(self.orgmodel)])
+    def test_output_must_be_named_and_never_defaults_into_the_orgmodel(self):
+        with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
+            page.main(["--orgmodel", str(self.orgmodel)])
+        self.assertFalse((self.orgmodel / page.PAGE_FILE).exists())
+
+    def test_page_finds_model_files_from_its_own_folder(self):
+        out = self.tmp / "OrgDocument" / "pages" / page.PAGE_FILE  # the repository root is two folders up
+        code, err = run(["--orgmodel", str(self.orgmodel), "--out", str(out)])
         self.assertEqual(code, 0, err)
-        self.assertTrue((self.orgmodel / page.PAGE_FILE).exists())
-        # the page finds model files from its own folder: the repository root is two folders up
-        html = (self.orgmodel / page.PAGE_FILE).read_text(encoding="utf-8")
+        html = out.read_text(encoding="utf-8")
         self.assertEqual(json.loads(re.search(r'id="navigator-config">(.*?)</script>', html).group(1))["repo_base"], "../..")
 
     def test_map_link_only_when_the_map_is_beside_the_page(self):

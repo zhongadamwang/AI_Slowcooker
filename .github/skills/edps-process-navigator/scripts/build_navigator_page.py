@@ -2,10 +2,11 @@
 """Write the Process Navigator page: one self-contained HTML file with the scene data and figure set embedded.
 
 Usage:
-  python3 build_navigator_page.py [--out FILE] [--data FILE | --orgmodel DIR [--refresh] [--repo-root DIR]]
+  python3 build_navigator_page.py --out FILE [--data FILE | --orgmodel DIR [--refresh] [--repo-root DIR]]
                                   [--figures FILE] [--map HREF | --no-map]
 
-  --out       HTML file to write (default: process-navigator.html in the orgModel folder, beside the map)
+  --out       HTML file to write (required; the orgModel holds model data only, so the page goes elsewhere, for
+              example a project's artifacts; the per-level pages are edps-model-navigation's)
   --data      embed this scene data file instead of building it from the orgModel
   --orgmodel  orgModel folder (default: OrgDocument/orgModel)
   --refresh   first refresh every process's hierarchy-metadata.json and the orgModel index
@@ -85,6 +86,42 @@ def render_page(doc, figure_set, repo_base="", map_page=None):
     return template
 
 
+LEVEL_PAGE = PAGE_FILE  # a level's navigator page in a Model navigation folder (edps-model-navigation)
+LEVEL_START = """  NavigatorPage.start(JSON.parse(document.getElementById("navigator-scene-data").textContent),
+                      FigureCore.load(NavigatorFigureSet), document,
+                      JSON.parse(document.getElementById("navigator-config").textContent));"""
+
+
+def level_shell(folder, context=None):
+    """The navigator page of one level in a Model navigation folder: the page template with its scripts and the figure
+    set loaded from shared/ and its data from the level's level-data.js beside it, instead of embedded. `context`
+    gives `repo_base`, the repository root relative to the level's folder, for links to the model files. The page
+    depends only on the level's depth and that address, so it changes only when this skill's template changes."""
+    up = "../" * (len(folder.split("/")) if folder else 0)
+    base = json.dumps({"repo_base": (context or {}).get("repo_base", "")})
+    template = (ASSETS / "navigator-page.html").read_text(encoding="utf-8")
+
+    def src(name):
+        return f'<script src="{up}shared/{name}"></script>'
+
+    parts = {'<script type="application/json" id="navigator-scene-data">__SCENE_DATA__</script>\n': "",
+             '<script type="application/json" id="navigator-config">__PAGE_CONFIG__</script>\n':
+                 src("model-index.js") + "\n" + src("model-navigation.js") + '\n<script src="level-data.js"></script>\n',
+             "<script>\n/*__FIGURE_CORE__*/\n</script>": src("figure-core.js"),
+             "<script>\n/*__FIGURE_SET__*/\n</script>": src("navigator-figure-set.js"),
+             "<script>\n/*__NAVIGATOR_STAGE__*/\n</script>": src("navigator-stage.js"),
+             "<script>\n/*__NAVIGATOR_PLAY__*/\n</script>": src("navigator-play.js"),
+             "<script>\n/*__NAVIGATOR_DOCS__*/\n</script>": src("navigator-docs.js"),
+             "<script>\n/*__NAVIGATOR_PAGE__*/\n</script>": src("navigator-page.js"),
+             LEVEL_START: f"  NavigatorPage.startLevel(window.ModelNavigation, FigureCore.load(NavigatorFigureSet), document, {base});",
+             "<body>": f'<body data-folder="{folder}">'}
+    for marker, text in parts.items():
+        if template.count(marker) != 1:
+            raise ValueError(f"template must contain {marker!r} exactly once")
+        template = template.replace(marker, text)
+    return template
+
+
 def check_figure_set(path):
     """Contract problems with the figure set; None when Node.js is missing and the set cannot be checked."""
     try:
@@ -95,7 +132,7 @@ def check_figure_set(path):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    ap.add_argument("--out")
+    ap.add_argument("--out", required=True)
     ap.add_argument("--data")
     ap.add_argument("--orgmodel", default="OrgDocument/orgModel")
     ap.add_argument("--repo-root")
@@ -132,7 +169,7 @@ def main(argv=None):
         for p in found:
             print(f"INVALID figure set {figure_set}: {p}", file=sys.stderr)
         return 1
-    out = Path(args.out) if args.out else Path(args.orgmodel) / PAGE_FILE
+    out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)
     repo_root = Path(args.repo_root) if args.repo_root else Path(args.orgmodel).resolve().parents[1]
     repo_base = Path(os.path.relpath(repo_root.resolve(), out.parent.resolve())).as_posix()

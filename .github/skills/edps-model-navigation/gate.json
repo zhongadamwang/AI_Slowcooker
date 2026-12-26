@@ -1,0 +1,80 @@
+{
+  "$schema": "https://edps.dev/schemas/gate/v1.0.0",
+  "skill_id": "S44",
+  "skill_name": "edps-model-navigation",
+  "version": "0.2.0",
+  "gate_type": "completion",
+  "severity": "soft",
+  "description": "Validates that the Model navigation folder was built from the orgModel: every level's pages load only the folder's own files",
+  "checks": [
+    {
+      "id": "hierarchy_index_exists",
+      "type": "artifact_existence",
+      "severity": "hard",
+      "description": "The orgModel index the build reads must exist",
+      "artifacts": [
+        "{repo}/OrgDocument/orgModel/hierarchy-index.json"
+      ],
+      "remediation": "Run edps-hierarchy-management: build_metadata.py --index OrgDocument/orgModel"
+    },
+    {
+      "id": "model_index_exists",
+      "type": "artifact_existence",
+      "severity": "hard",
+      "description": "The Model navigation folder must hold its shared model index",
+      "artifacts": [
+        "{repo}/OrgDocument/Model navigation/shared/model-index.js"
+      ],
+      "remediation": "Run the Model navigation build (see SKILL.md)"
+    },
+    {
+      "id": "organization_level_pages",
+      "type": "artifact_existence",
+      "severity": "hard",
+      "description": "The organization level's map, navigator and data must be at the folder's root",
+      "artifacts": [
+        "{repo}/OrgDocument/Model navigation/org-model-map.html",
+        "{repo}/OrgDocument/Model navigation/process-navigator.html",
+        "{repo}/OrgDocument/Model navigation/level-data.js",
+        "{repo}/OrgDocument/Model navigation/build-state.json"
+      ],
+      "remediation": "Run build_navigation.py (see SKILL.md)"
+    },
+    {
+      "id": "map_pages_are_level_pages",
+      "type": "content_pattern",
+      "severity": "hard",
+      "description": "Every map page names its level and loads its scripts from shared/ and its data from beside it, nothing from elsewhere",
+      "file": "{repo}/OrgDocument/Model navigation/**/org-model-map.html",
+      "must_contain": [
+        "<body data-folder=",
+        "shared/map-page.js",
+        "level-data.js"
+      ],
+      "must_not_contain_pattern": "src=\"(https?:)?//|src=\"/|<link\\b",
+      "remediation": "Rebuild with build_navigation.py; do not edit the pages by hand"
+    },
+    {
+      "id": "navigator_pages_are_level_pages",
+      "type": "content_pattern",
+      "severity": "hard",
+      "description": "Every navigator page starts as a level page and loads its scripts and figures from shared/, nothing from elsewhere",
+      "file": "{repo}/OrgDocument/Model navigation/**/process-navigator.html",
+      "must_contain": [
+        "<body data-folder=",
+        "NavigatorPage.startLevel",
+        "shared/navigator-figure-set.js",
+        "level-data.js"
+      ],
+      "must_not_contain_pattern": "src=\"(https?:)?//|src=\"/|<link\\b",
+      "remediation": "Rebuild with build_navigation.py; do not edit the pages by hand"
+    }
+  ],
+  "quality_score_weight": 0.1,
+  "bypass_allowed": true,
+  "workflow_archetypes": {
+    "standard": "soft",
+    "rapid": "soft",
+    "compliance": "soft"
+  }
+}

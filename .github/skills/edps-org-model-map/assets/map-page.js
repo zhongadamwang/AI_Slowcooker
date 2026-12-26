@@ -1,8 +1,17 @@
-/* Org Model Map — page: reads the embedded map data and renders scenes from map-scene.js to SVG. */
+/* Org Model Map — page: reads the map data and renders scenes from map-scene.js to SVG.
+ *
+ * Two modes. The single page embeds the whole map data. A level page (Model navigation: <body data-folder>) draws
+ * one model level from its level-data.js and the shared model index; moving to another model opens that level's
+ * page, and an entity defined at another level loads its properties from its home level's data. */
 (function () {
   "use strict";
-  const DATA = JSON.parse(document.getElementById("org-model-map-data").textContent);
-  const CONFIG = JSON.parse((document.getElementById("org-model-map-config") || {}).textContent || "{}");
+  const MN = window.ModelNavigation, HERE = MN && MN.here ? MN.here() : null;
+  const LEVEL = HERE !== null && MN.levels[HERE] ? MN.levels[HERE].map : null;  // this level's data, on a level page
+  const DATA = LEVEL ? MapScene.levelDocument(LEVEL, MN.index)
+    : JSON.parse(document.getElementById("org-model-map-data").textContent);
+  const CONFIG = LEVEL ? { navigator: "process-navigator.html" }
+    : JSON.parse((document.getElementById("org-model-map-config") || {}).textContent || "{}");
+  const FOLDER_OF = LEVEL ? Object.fromEntries(MN.index.models.map(m => [m.id, m.folder])) : null;
   const IX = MapScene.index(DATA);
   const FOLDERS = MapScene.modelFolders(DATA);  // shared with the Process Navigator's scene ids
   const NS = "http://www.w3.org/2000/svg";
@@ -11,9 +20,10 @@
   // focused one: it is drawn large in the centre with rings for its related models (DD-011).
   const state = { level: 0, selected: null, entity: null, line: null, ghost: null, placeholder: null };
   const REDUCED = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let current = [];   // bubbles last drawn: {model, x, y, r, role}
+  let current = [];   // outlines last drawn: {model, x, y, w, h, r, role}
   let anim = null;
-  const open = new Set(DATA.models.map(m => m.id));  // tree rows whose submodels are shown
+  // tree rows whose submodels are shown: all of them, or on a level page the path down to the level
+  const open = new Set(LEVEL ? MapScene.ancestors(IX, LEVEL.model.id) : DATA.models.map(m => m.id));
 
   function el(tag, attrs, parent, text) {
     const n = document.createElementNS(NS, tag);
@@ -44,9 +54,9 @@
     const gBubbles = el("g", { "data-layer": "bubbles" }, svg), gLines = el("g", { "data-layer": "lines" }, svg),
           gItems = el("g", { "data-layer": "items" }, svg);
 
-    // large bubbles first, so rings sit on top of the focused bubble's rim
-    for (const b of [...scene.bubbles].sort((p, q) => q.r - p.r)) {
-      if (b.r < 1) continue;
+    // large outlines first, so rings sit on top of the focused model's edge
+    for (const b of [...scene.bubbles].sort((p, q) => q.w * q.h - p.w * p.h)) {
+      if (b.w < 1 || b.h < 1) continue;
       const sel = b.model === state.selected;
       const g = el("g", { "data-model": b.model, "data-role": b.role, "data-selected": sel ? "true" : null,
                           style: sel ? null : "cursor:pointer" }, gBubbles);
@@ -55,20 +65,24 @@
         el("title", {}, g, `${b.name}: click to explore`);
       }
       const on = hlModels.has(b.model);
-      el("circle", { cx: b.x, cy: b.y, r: b.r, fill: "#fff", stroke: on ? "#FF6B8B" : "#8E9BFF", "stroke-width": sel || on ? 4 : 2.5,
-                     filter: "url(#sh)", "data-highlight": on ? "true" : null }, g);
+      const top = b.y - b.h / 2, ring = scene.focus && b.model !== scene.focus;
+      el("rect", { x: b.x - b.w / 2, y: top, width: b.w, height: b.h, rx: Math.min(b.big ? 26 : 12, b.h / 2), fill: ring ? "#F7F8FF" : "#fff",
+                   stroke: on ? "#FF6B8B" : "#8E9BFF", "stroke-width": sel || on ? 4 : ring ? 2 : 2.5,
+                   filter: "url(#sh)", "data-highlight": on ? "true" : null }, g);
       if (b.big) {
-        el("text", { x: b.x, y: b.y - b.r * 0.78, "text-anchor": "middle", "font-size": 18, "font-weight": 800, fill: "#2B2F4A" }, g, b.name);
-        el("text", { x: b.x, y: b.y - b.r * 0.78 + 18, "text-anchor": "middle", "font-size": 11, "font-weight": 700, fill: "#8E9BFF" }, g, `Level ${b.level}`);
+        el("text", { x: b.x, y: top + 30, "text-anchor": "middle", "font-size": 18, "font-weight": 800, fill: "#2B2F4A" }, g, fit(b.name, b.w - 40, 18));
+        el("text", { x: b.x, y: top + 48, "text-anchor": "middle", "font-size": 11, "font-weight": 700, fill: "#8E9BFF" }, g, `Level ${b.level}`);
+      } else if (ring) {  // a ring holds its name; the parent's says it is one level up
+        el("text", { x: b.x, y: b.y + 4, "text-anchor": "middle", "font-size": 12, "font-weight": 800, fill: "#4A4F78" }, g,
+           fit((b.role === "parent" ? "↑ " : "") + b.name, b.w - 16));
       } else {
-        const room = Math.min(150, 2 * Math.min(b.x, size().w - b.x) - 12);  // keep edge labels inside the view
-        el("text", { x: b.x, y: b.y + b.r + 16, "text-anchor": "middle", "font-size": 12, "font-weight": 800, fill: "#4A4F78" }, g, fit(b.name, room));
+        el("text", { x: b.x, y: top + 17, "text-anchor": "middle", "font-size": 12, "font-weight": 800, fill: "#4A4F78" }, g, fit(b.name, b.w - 16));
       }
     }
     for (const x of scene.boxes) {
       const g = gBubbles.querySelector(`[data-model="${CSS.escape(x.model)}"]`);
       const on = hlBoxes.has(x.id);
-      el("rect", { x: x.x, y: x.y, width: x.w, height: x.h, rx: Math.min(18, x.w / 6), fill: x.color[0], stroke: on ? "#FF6B8B" : x.color[1],
+      el("rect", { x: x.x, y: x.y, width: x.w, height: x.h, rx: Math.min(12, x.w / 8), fill: x.color[0], stroke: on ? "#FF6B8B" : x.color[1],
                    "stroke-width": on ? 4.5 : 1.6, "data-box": x.id, "data-highlight": on ? "true" : null }, g);
       if (x.labelled) el("text", { x: x.x + 10, y: x.y + 17, "font-size": 12, "font-weight": 800, fill: x.color[1] }, g, fit(x.label, x.w - 16));
     }
@@ -106,8 +120,10 @@
       if (e.dot) {
         el("circle", { cx: e.x, cy: e.y, r: e.dotR, fill: stroke }, g);
       } else {
-        el("rect", { x: e.x - e.w / 2, y: e.y - e.h / 2, width: e.w, height: e.h, rx: e.h / 2, fill: "#fff",
-                     stroke: sel ? "#FF6B8B" : stroke, "stroke-width": sel ? 3.5 : 1.8 }, g);
+        const elsewhere = LEVEL && IX.E.get(e.id).home !== null && IX.E.get(e.id).home !== undefined;  // defined at another level
+        el("rect", { x: e.x - e.w / 2, y: e.y - e.h / 2, width: e.w, height: e.h, rx: 3, fill: "#fff",
+                     stroke: sel ? "#FF6B8B" : stroke, "stroke-width": sel ? 3.5 : 1.8, "stroke-dasharray": elsewhere ? "5 3" : null,
+                     "data-elsewhere": elsewhere ? "true" : null }, g);
         el("text", { x: e.x, y: e.y + 4, "text-anchor": "middle", "font-size": 12, "font-weight": 700, fill: "#2B2F4A" }, g, fit(e.name, e.w - 10));
       }
       const ownerName = e.under ? (IX.M.get(e.under) || IX.P.get(e.under)).name : null;
@@ -118,35 +134,36 @@
     for (const gh of scene.ghosts || []) {
       const sel = state.ghost === gh.key;
       const g = el("g", { "data-ghost": gh.key, "data-selected": sel ? "true" : null, style: "cursor:pointer" }, gItems);
-      el("rect", { x: gh.x - gh.w / 2, y: gh.y - gh.h / 2, width: gh.w, height: gh.h, rx: gh.h / 2, fill: "#FAFAFD",
+      el("rect", { x: gh.x - gh.w / 2, y: gh.y - gh.h / 2, width: gh.w, height: gh.h, rx: 3, fill: "#FAFAFD",
                    stroke: sel ? "#FF6B8B" : "#A9AEC8", "stroke-width": sel ? 2.5 : 1.5, "stroke-dasharray": "4 3" }, g);
       el("text", { x: gh.x, y: gh.y + 4, "text-anchor": "middle", "font-size": 11.5, "font-style": "italic", "font-weight": 600,
                    fill: "#8C91AE" }, g, gh.name);
       el("title", {}, g, `${gh.name}: related class${gh.home ? `, defined in ${gh.home}` : " with no entity on the map yet"}, click for details`);
       g.addEventListener("click", ev => { ev.stopPropagation(); pickGhost(gh); });
     }
-    for (const p of scene.placeholders || []) {  // planned decomposition: dashed ring, no model behind it yet
+    for (const p of scene.placeholders || []) {  // planned decomposition: dashed outline, no model behind it yet
       const sel = state.placeholder === p.id;
       const g = el("g", { "data-placeholder": p.id, "data-selected": sel ? "true" : null, style: "cursor:pointer" }, gItems);
       g.addEventListener("click", ev => { ev.stopPropagation(); pickPlaceholder(p.id); });
-      el("circle", { cx: p.x, cy: p.y, r: p.r, fill: "#FFFDF5", stroke: sel ? "#FF6B8B" : "#D9A93A", "stroke-width": sel ? 3 : 1.8,
-                     "stroke-dasharray": "5 4" }, g);
+      el("rect", { x: p.x - p.w / 2, y: p.y - p.h / 2, width: p.w, height: p.h, rx: Math.min(10, p.h / 2), fill: "#FFFDF5",
+                   stroke: sel ? "#FF6B8B" : "#D9A93A", "stroke-width": sel ? 3 : 1.8, "stroke-dasharray": "5 4" }, g);
       if (p.labelled) {
-        el("text", { x: p.x, y: p.y + 3.5, "text-anchor": "middle", "font-size": Math.min(9, p.r * 0.36),  // stays inside the ring
-                     "font-weight": 800, fill: "#C08F1E" }, g,
-           p.r >= 18 ? "planned" : "…");
-        el("text", { x: p.x, y: p.y + p.r + 13, "text-anchor": "middle", "font-size": 11, "font-weight": 700, "font-style": "italic",
-                     fill: "#8C7A4A" }, g, fit(p.name, p.cw));
+        el("text", { x: p.x, y: p.y - 5, "text-anchor": "middle", "font-size": 8.5, "font-weight": 800, fill: "#C08F1E",
+                     "letter-spacing": ".06em" }, g, "PLANNED");
+        el("text", { x: p.x, y: p.y + 10, "text-anchor": "middle", "font-size": 11, "font-weight": 700, "font-style": "italic",
+                     fill: "#8C7A4A" }, g, fit(p.name, p.w - 12, 11));
       }
       el("title", {}, g, `${p.name}: decomposition planned${p.rationale ? ` (${p.rationale})` : ""}, click for details`);
     }
     for (const s of scene.submodels) {
       const g = el("g", { "data-submodel": s.model, style: "cursor:pointer" }, gItems);
       g.addEventListener("click", ev => { ev.stopPropagation(); select(s.model); });
-      el("circle", { cx: s.x, cy: s.y, r: s.r, fill: "#F3F4FF", stroke: "#8E9BFF", "stroke-width": 2, "stroke-dasharray": s.labelled ? null : "3 3" }, g);
-      if (s.labelled) {
-        el("text", { x: s.x, y: s.y + 4, "text-anchor": "middle", "font-size": 10, "font-weight": 800, fill: "#8E9BFF" }, g, "L" + s.level);
-        el("text", { x: s.x, y: s.y + s.r + 13, "text-anchor": "middle", "font-size": 11, "font-weight": 700, fill: "#5A5F86" }, g, fit(s.name, s.cw));
+      el("rect", { x: s.x - s.w / 2, y: s.y - s.h / 2, width: s.w, height: s.h, rx: Math.min(10, s.h / 2), fill: "#F3F4FF", stroke: "#8E9BFF",
+                   "stroke-width": 2, "stroke-dasharray": s.labelled ? null : "3 3" }, g);
+      if (s.labelled) {  // the level badge, then the name
+        const left = s.x - s.w / 2;
+        el("text", { x: left + 9, y: s.y + 4, "font-size": 10, "font-weight": 800, fill: "#8E9BFF" }, g, "L" + s.level);
+        el("text", { x: left + 30, y: s.y + 4, "font-size": 11, "font-weight": 700, fill: "#4A4F78" }, g, fit(s.name, s.w - 36, 11));
       }
       el("title", {}, g, `${s.name} (submodel): click to dive in`);
     }
@@ -205,6 +222,20 @@
     h += c.properties.length
       ? "<table>" + c.properties.map(p => `<tr><td>${esc(p.name)}</td><td class="t">${esc(p.typeLabel)}</td></tr>`).join("") + "</table>"
       : `<div class="empty">No properties recorded yet.</div>`;
+    const e = IX.E.get(eid);
+    if (LEVEL && e.home !== null && e.home !== undefined) {
+      const home = MN.byFolder(MN.index)[e.home];
+      h += `<h2>Defined at</h2><div class="rel"><a href="${esc(MN.href(HERE, e.home, "org-model-map.html"))}">${esc(home ? home.name : e.home)}</a>` +
+           ` · this level uses it</div>`;
+      if (!e.loaded) {  // its members are at its home: load that level's data once
+        e.loaded = true;
+        MN.load(e.home, d => {
+          const cls = d && d.map.classes.find(x => x.class === e.class);
+          if (cls) { e.properties = cls.properties; e.operations = cls.operations; }
+          if (state.entity === eid) pickEntity(eid);
+        });
+      }
+    }
     if (c.relationships.length) h += "<h2>Relationships</h2>" + c.relationships.map(relRow).join("");
     showCard(h);
     redraw();
@@ -255,7 +286,7 @@
     const f = state.selected;
     document.getElementById("hint").textContent = !f ? `Level ${state.level} · click a model to explore, or a line for its details`
       : picked() ? "Esc or click empty space to clear the selection"
-      : `${IX.M.get(f).name} · click an entity, a line or a ring · Esc for the level overview`;
+      : `${IX.M.get(f).name} · click an entity, a line or a ring · ${LEVEL ? (IX.M.get(f).parent ? "Esc to go up a level" : "a ring opens its level") : "Esc for the level overview"}`;
   }
 
   const size = () => ({ w: Math.max(320, svg.clientWidth || 800), h: Math.max(320, svg.clientHeight || 600) });
@@ -274,7 +305,7 @@
     syncLinks();
     const was = new Map(current.map(b => [b.model, b]));
     const icons = new Map(((window.__orgModelMap.drawn || {}).submodels || []).map(s => [s.model, s]));
-    const from = target.map(t => was.get(t.model) || icons.get(t.model) || { x: t.x, y: t.y, r: 0 });
+    const from = target.map(t => was.get(t.model) || icons.get(t.model) || { x: t.x, y: t.y, w: 0, h: 0, r: 0 });
     const leaving = current.filter(b => !target.some(t => t.model === b.model));
     current = target;
     if (REDUCED || !from.length) { draw(final); return; }
@@ -284,8 +315,10 @@
       const p = Math.min(1, (now - t0) / 720), e = spring(p);
       if (p >= 1) { anim = null; draw(final); return; }
       const mix = (a, b) => a + (b - a) * e;
-      const frame = target.map((t, i) => ({ ...t, x: mix(from[i].x, t.x), y: mix(from[i].y, t.y), r: Math.max(0, mix(from[i].r, t.r)) }))
-        .concat(leaving.map(b => ({ ...b, r: b.r * (1 - Math.min(1, p * 2)) })));
+      const grow = (a, b) => Math.max(0, mix(a || 0, b));
+      const frame = target.map((t, i) => ({ ...t, x: mix(from[i].x, t.x), y: mix(from[i].y, t.y),
+                                            w: grow(from[i].w, t.w), h: grow(from[i].h, t.h), r: grow(from[i].r, t.r) }))
+        .concat(leaving.map(b => { const s = 1 - Math.min(1, p * 2); return { ...b, w: b.w * s, h: b.h * s, r: b.r * s }; }));
       draw(MapScene.sceneFor(IX, frame, focus, { w, h }));
       requestAnimationFrame(step);
     };
@@ -296,6 +329,7 @@
 
   /* The address names the focused model (#model=<folder>), and the navigator link plays it. */
   function syncLinks() {
+    if (LEVEL) return;  // a level page's links are fixed: its navigator sits beside it
     const folder = state.selected ? FOLDERS[state.selected] : null;
     if (history.replaceState) history.replaceState(null, "", folder ? `#model=${folder}` : location.pathname + location.search);
     const link = document.getElementById("navlink");
@@ -311,6 +345,10 @@
   /* Select (focus) a model from either view: the tree highlights it, expanding its ancestors, and
    * the relationship view moves it to the centre. */
   function select(mid) {
+    if (LEVEL && mid !== LEVEL.model.id) {  // another model: open its level's map
+      if (FOLDER_OF[mid] !== undefined) location.href = MN.href(HERE, FOLDER_OF[mid], "org-model-map.html");
+      return;
+    }
     if (state.selected === mid) return;
     clearPick();
     state.selected = mid;
@@ -333,6 +371,24 @@
     show();
   }
 
+  /* A level page's header: the path from the organization (every level a link), Up, and the level's navigator. */
+  function levelHeader() {
+    const trail = MN.trail(MN.index, HERE), crumbs = document.getElementById("crumbs");
+    document.title = `Org Model Map · ${trail[trail.length - 1].name}`;
+    crumbs.hidden = false;
+    crumbs.replaceChildren(...trail.flatMap((m, i) => {
+      const node = i < trail.length - 1 ? Object.assign(document.createElement("a"), { href: MN.href(HERE, m.folder, "org-model-map.html") })
+        : document.createElement("b");
+      node.textContent = m.name;
+      return i ? [Object.assign(document.createElement("span"), { className: "sep", textContent: "›" }), node] : [node];
+    }));
+    const up = document.getElementById("uplink");
+    if (trail.length > 1) { up.hidden = false; up.href = MN.href(HERE, trail[trail.length - 2].folder, "org-model-map.html"); }
+    document.getElementById("levels").style.display = "none";
+    const nav = document.getElementById("navlink");
+    if (nav) { nav.hidden = false; nav.href = CONFIG.navigator; }
+  }
+
   window.__orgModelMap = { data: DATA, state, select, goLevel, showLevel: goLevel, pickEntity, pickPlaceholder, scene: null, drawn: null };
   // entity, line and submodel clicks stop here; any other click clears the card
   svg.addEventListener("click", () => { if (picked()) { clearPick(); redraw(); } });
@@ -341,11 +397,17 @@
   document.addEventListener("keydown", ev => {
     if (ev.key !== "Escape") return;
     if (picked()) { clearPick(); redraw(); }
+    else if (LEVEL) { if (IX.M.get(LEVEL.model.id).parent) select(IX.M.get(LEVEL.model.id).parent); }
     else if (state.selected) goLevel(IX.M.get(state.selected).level);
   });
   document.getElementById("treeRoot").setAttribute("role", "tree");
   window.addEventListener("hashchange", () => { const mid = modelInAddress(); if (mid) select(mid); });
   renderTree();
-  const asked = modelInAddress();
-  if (asked) select(asked); else goLevel(0);
+  if (LEVEL) {
+    levelHeader();
+    select(LEVEL.model.id);
+  } else {
+    const asked = modelInAddress();
+    if (asked) select(asked); else goLevel(0);
+  }
 })();

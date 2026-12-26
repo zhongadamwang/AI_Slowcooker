@@ -1,0 +1,510 @@
+{
+  "project_id": "PRJ-13",
+  "generated_at": "2026-12-25T00:00:00Z",
+  "source_files": [
+    "split-by-depth-description.md",
+    "open-question-answers.md",
+    "navigation-folder-decision.md",
+    "model-folder-links-decision.md",
+    "walkthrough-feedback.md"
+  ],
+  "total_requirements": 36,
+  "requirements": [
+    {
+      "id": "R-001",
+      "source_file": "split-by-depth-description.md",
+      "location_hint": "1. Description, sentence 1",
+      "section": "Problem",
+      "text": "Today the org model map and the process navigator are each built once, at the orgModel root level, covering every model.",
+      "tags": [
+        "assumption"
+      ],
+      "confidence": 0.9
+    },
+    {
+      "id": "R-002",
+      "source_file": "split-by-depth-description.md",
+      "location_hint": "1. Description, sentences 1-2",
+      "section": "Rebuild cost",
+      "text": "A change in a deeper sub model shall not require regenerating the maps and navigators of levels the change does not affect.",
+      "tags": [
+        "functional",
+        "nonfunctional"
+      ],
+      "confidence": 0.85
+    },
+    {
+      "id": "R-003",
+      "source_file": "split-by-depth-description.md",
+      "location_hint": "1. Description, sentence 2",
+      "section": "Rebuild cost",
+      "text": "Rebuilding the pages after a change shall take less time and computing than rebuilding them for the whole orgModel.",
+      "tags": [
+        "nonfunctional"
+      ],
+      "confidence": 0.6
+    },
+    {
+      "id": "R-004",
+      "source_file": "split-by-depth-description.md",
+      "location_hint": "1. Description, sentence 3",
+      "section": "Pages per level",
+      "text": "An org model map shall be built in each model folder.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.85
+    },
+    {
+      "id": "R-005",
+      "source_file": "split-by-depth-description.md",
+      "location_hint": "1. Description, sentence 3",
+      "section": "Pages per level",
+      "text": "A process navigator shall be built in each model folder.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.85
+    },
+    {
+      "id": "R-006",
+      "source_file": "split-by-depth-description.md",
+      "location_hint": "1. Description, sentence 3",
+      "section": "Pages per level",
+      "text": "The map built in a model folder shall cover only the models of that level.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.7
+    },
+    {
+      "id": "R-007",
+      "source_file": "split-by-depth-description.md",
+      "location_hint": "1. Description, sentence 3",
+      "section": "Pages per level",
+      "text": "The navigator built in a model folder shall cover only the processes of that level.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.7
+    },
+    {
+      "id": "R-008",
+      "source_file": "split-by-depth-description.md",
+      "location_hint": "1. Description, sentence 4",
+      "section": "Links between levels",
+      "text": "Each level's map shall link to its parent level's map.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.9
+    },
+    {
+      "id": "R-009",
+      "source_file": "split-by-depth-description.md",
+      "location_hint": "1. Description, sentence 4",
+      "section": "Links between levels",
+      "text": "Each level's map shall link to its child levels' maps.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.9
+    },
+    {
+      "id": "R-010",
+      "source_file": "split-by-depth-description.md",
+      "location_hint": "1. Description, sentence 4",
+      "section": "Links between levels",
+      "text": "Each level's navigator shall link to its parent level's navigator.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.9
+    },
+    {
+      "id": "R-011",
+      "source_file": "split-by-depth-description.md",
+      "location_hint": "1. Description, sentence 4",
+      "section": "Links between levels",
+      "text": "Each level's navigator shall link to its child levels' navigators.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.9
+    },
+    {
+      "id": "R-012",
+      "source_file": "split-by-depth-description.md",
+      "location_hint": "1. Description, sentence 4",
+      "section": "Links between levels",
+      "text": "Moving between levels through these links shall feel smooth to the viewer.",
+      "tags": [
+        "nonfunctional"
+      ],
+      "confidence": 0.55
+    },
+    {
+      "id": "R-013",
+      "source_file": "split-by-depth-description.md",
+      "location_hint": "1. Description, sentence 5",
+      "section": "Browsing from any level",
+      "text": "The viewer shall be able to open the map at any level and start browsing from there.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.9
+    },
+    {
+      "id": "R-014",
+      "source_file": "split-by-depth-description.md",
+      "location_hint": "1. Description, sentence 5",
+      "section": "Browsing from any level",
+      "text": "The viewer shall be able to open the navigator at any level and start browsing from there.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.9
+    },
+    {
+      "id": "R-015",
+      "source_file": "split-by-depth-description.md",
+      "location_hint": "Inferred from the current pages (PRJ-12 SC-005); confirmed by the owner in the T14 walkthrough (2026-12-25)",
+      "section": "Map and navigator",
+      "text": "The map and the navigator of the same level shall keep linking to each other.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.9
+    },
+    {
+      "id": "R-016",
+      "source_file": "open-question-answers.md",
+      "location_hint": "OQ-1",
+      "section": "Map scope",
+      "text": "Each level's map shall show the model's own boundaries and entities in full, and each direct sub-model as a named box that links to that sub-model's map; no page shows the whole hierarchy at once.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.9
+    },
+    {
+      "id": "R-017",
+      "source_file": "open-question-answers.md",
+      "location_hint": "OQ-2",
+      "section": "Organization level",
+      "text": "The pages at the root of the Model navigation folder shall show the organization level: the top processes as boxes that link down, and the organization's master data.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.9,
+      "revised": "2026-12-25 by navigation-folder-decision.md"
+    },
+    {
+      "id": "R-018",
+      "source_file": "open-question-answers.md",
+      "location_hint": "OQ-2",
+      "section": "Organization level",
+      "text": "The organization level's pages shall keep today's file names (org-model-map.html and process-navigator.html), and the live references to today's pages at the orgModel root shall be updated to their new place.",
+      "tags": [
+        "constraint"
+      ],
+      "confidence": 0.9,
+      "revised": "2026-12-25 by navigation-folder-decision.md"
+    },
+    {
+      "id": "R-019",
+      "source_file": "open-question-answers.md",
+      "location_hint": "OQ-3",
+      "section": "Shared material",
+      "text": "The page scripts and the organization's master data shall be kept once at the root of the Model navigation folder and loaded by each page through a relative script reference that works when the page is opened from file://.",
+      "tags": [
+        "functional",
+        "constraint"
+      ],
+      "confidence": 0.9,
+      "revised": "2026-12-25 by navigation-folder-decision.md"
+    },
+    {
+      "id": "R-020",
+      "source_file": "open-question-answers.md",
+      "location_hint": "OQ-3",
+      "section": "Shared material",
+      "text": "A page shall no longer need to be one self-contained file; it shall load nothing beyond the shared files in the orgModel.",
+      "tags": [
+        "constraint"
+      ],
+      "confidence": 0.9
+    },
+    {
+      "id": "R-021",
+      "source_file": "open-question-answers.md",
+      "location_hint": "OQ-4",
+      "section": "Step inside",
+      "text": "Stepping inside a decomposed control in the navigator shall open the child level's navigator page.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.9
+    },
+    {
+      "id": "R-022",
+      "source_file": "open-question-answers.md",
+      "location_hint": "OQ-4",
+      "section": "Step inside",
+      "text": "Going back from a child navigator page, with its Back control or the browser's back button, shall return to the parent page at the step left, carried in the page address.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.9
+    },
+    {
+      "id": "R-023",
+      "source_file": "open-question-answers.md",
+      "location_hint": "OQ-5",
+      "section": "Breadcrumbs",
+      "text": "Each page shall show a breadcrumb trail with the full path from the root, each part a link to that level's page.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.9
+    },
+    {
+      "id": "R-024",
+      "source_file": "open-question-answers.md",
+      "location_hint": "OQ-6",
+      "section": "Rebuilding",
+      "text": "Each page shall record a fingerprint of the inputs it was built from, and the builder shall rebuild only the pages whose inputs changed.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.9
+    },
+    {
+      "id": "R-025",
+      "source_file": "open-question-answers.md",
+      "location_hint": "OQ-6",
+      "section": "Rebuilding",
+      "text": "edps-orgmodel-update shall run that builder after an orgModel change, and rebuilding named model folders by hand shall remain possible.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.9
+    },
+    {
+      "id": "R-026",
+      "source_file": "open-question-answers.md",
+      "location_hint": "OQ-7",
+      "section": "Rebuild cost",
+      "text": "The improvement shall be measured on build time for large organizations, the size of the version-control change after a small model change, and the time of the assisted refresh.",
+      "tags": [
+        "nonfunctional"
+      ],
+      "confidence": 0.9
+    },
+    {
+      "id": "R-027",
+      "source_file": "open-question-answers.md",
+      "location_hint": "OQ-8",
+      "section": "Cross-level content",
+      "text": "An entity whose class is defined at another level (an ancestor model or the organization's master data) shall appear on the map where it is used, with its properties, and link to the level that defines it; its data shall come from the shared files, so the page is not rebuilt when only the defining level changes.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.9
+    },
+    {
+      "id": "R-028",
+      "source_file": "navigation-folder-decision.md",
+      "location_hint": "1. Decision",
+      "section": "Navigation folder",
+      "text": "The maps and navigators shall be built in a folder separate from the orgModel, OrgDocument/Model navigation, so that building them never writes into the model data.",
+      "tags": [
+        "functional",
+        "constraint"
+      ],
+      "confidence": 0.9
+    },
+    {
+      "id": "R-029",
+      "source_file": "navigation-folder-decision.md",
+      "location_hint": "1. Decision",
+      "section": "Navigation folder",
+      "text": "The Model navigation folder shall mirror the model hierarchy: one folder per model folder, under the same numbers, holding that level's map and navigator.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.9
+    },
+    {
+      "id": "R-030",
+      "source_file": "navigation-folder-decision.md",
+      "location_hint": "2. How it was applied",
+      "section": "Navigation folder",
+      "text": "The organization's figure set and verb settings shall stay in the orgModel as inputs; the pages shall use them without the builder writing into the orgModel.",
+      "tags": [
+        "constraint"
+      ],
+      "confidence": 0.7
+    },
+    {
+      "id": "R-031",
+      "source_file": "model-folder-links-decision.md",
+      "location_hint": "1. Decision",
+      "section": "Links from model folders",
+      "text": "Each model folder's main.md shall link to that level's map and navigator in the Model navigation folder.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.9
+    },
+    {
+      "id": "R-032",
+      "source_file": "model-folder-links-decision.md",
+      "location_hint": "2. How it was applied",
+      "section": "Links from model folders",
+      "text": "The link shall be written when a model folder is created, by the skills that create model folders, and once for the existing model folders; the page builders shall not write it.",
+      "tags": [
+        "functional",
+        "constraint"
+      ],
+      "confidence": 0.7
+    },
+    {
+      "id": "R-033",
+      "source_file": "model-folder-links-decision.md",
+      "location_hint": "2. How it was applied",
+      "section": "Links from model folders",
+      "text": "The orgModel's hierarchy index (hierarchy-index.md) shall link to the organization level's map and navigator.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.6
+    },
+    {
+      "id": "R-034",
+      "source_file": "walkthrough-feedback.md",
+      "location_hint": "1. Feedback (verbatim)",
+      "section": "Walkthrough",
+      "text": "A level's map shall show every relationship of the entities it draws, including those declared in another diagram; a relationship to an entity at another level shall be drawn as a line to that level's ring.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.9
+    },
+    {
+      "id": "R-035",
+      "source_file": "walkthrough-feedback.md",
+      "location_hint": "1. Feedback (verbatim)",
+      "section": "Walkthrough",
+      "text": "The entities of a box shall be laid out so that the lines between them do not run through another entity or overlap, and each line can be clicked on its own.",
+      "tags": [
+        "functional",
+        "usability"
+      ],
+      "confidence": 0.9
+    },
+    {
+      "id": "R-036",
+      "source_file": "walkthrough-feedback.md",
+      "location_hint": "1. Feedback (verbatim)",
+      "section": "Walkthrough",
+      "text": "Models (the focused model, its rings, sub-model icons and placeholders) shall be drawn as rounded rectangles and entities as rectangles, so that the map uses the screen better.",
+      "tags": [
+        "functional",
+        "usability"
+      ],
+      "confidence": 0.9
+    }
+  ],
+  "open_questions": [
+    {
+      "id": "OQ-1",
+      "refs": [
+        "R-006",
+        "R-007"
+      ],
+      "question": "What does \"only the current level\" include? A model's own collaboration, boundaries and entities for certain; are its direct sub-models shown (as named boxes or placeholders that link down), and does any page, such as the root map, still give the overview of the whole hierarchy?",
+      "status": "answered 2026-12-25",
+      "answered_by": "R-016"
+    },
+    {
+      "id": "OQ-2",
+      "refs": [
+        "R-004",
+        "R-005"
+      ],
+      "question": "What is built at the orgModel root, which has no collaboration diagram of its own: an organization page listing the top processes (01, 02, 03) and the organization's master data, replacing today's two root pages under the same file names?",
+      "status": "answered 2026-12-25",
+      "answered_by": "R-017, R-018"
+    },
+    {
+      "id": "OQ-3",
+      "refs": [
+        "R-002",
+        "R-003"
+      ],
+      "question": "Shared material is needed at every level: the page scripts, the figure set, the verb settings and the organization's master data. Should each page carry its own copy (each page stays one self-contained file, as the gates check today, but a change to shared material rebuilds every page), or should the pages load shared files kept in one place (smaller pages, but no longer single files)?",
+      "status": "answered 2026-12-25",
+      "answered_by": "R-019, R-020"
+    },
+    {
+      "id": "OQ-4",
+      "refs": [
+        "R-010",
+        "R-011",
+        "R-012"
+      ],
+      "question": "In the navigator, stepping inside a decomposed control now plays its sub-process on the same page, and Back returns to the step left. With one page per level, should stepping inside open the child level's page and Back return to the parent page at the step left?",
+      "status": "answered 2026-12-25",
+      "answered_by": "R-021, R-022"
+    },
+    {
+      "id": "OQ-5",
+      "refs": [
+        "R-002"
+      ],
+      "question": "Which pages does a change affect? The changed model's own pages always; the parent's pages when what the parent shows of the child changes (its name, a new or removed sub-model); the descendants' pages when the breadcrumb trail shows ancestors' names. Should the trail show the full path from the root (renaming a top model then rebuilds everything below) or only the parent?",
+      "status": "answered 2026-12-25",
+      "answered_by": "R-023"
+    },
+    {
+      "id": "OQ-6",
+      "refs": [
+        "R-002"
+      ],
+      "question": "Who decides what to rebuild: edps-orgmodel-update working it out from what changed (which files, or which models' inputs differ from what the pages were built from), or the person naming the model folders to rebuild?",
+      "status": "answered 2026-12-25",
+      "answered_by": "R-024, R-025"
+    },
+    {
+      "id": "OQ-7",
+      "refs": [
+        "R-003"
+      ],
+      "question": "The full rebuild takes under 0.1 s for this orgModel's 14 models; each rebuild rewrites a 148 KB map and a 238 KB navigator. Is the cost to cut mainly build time in larger organizations, the size of each change in version control, the time of the assisted refresh, or all of these? The answer sets how success is measured.",
+      "status": "answered 2026-12-25",
+      "answered_by": "R-026"
+    },
+    {
+      "id": "OQ-8",
+      "refs": [
+        "R-006"
+      ],
+      "question": "Some map content crosses levels: an entity whose class is defined at an ancestor level, relationships between classes from different levels, and organization master data referenced from every process. How should a level's map show these: as links to the level that defines them, or repeated on every page that uses them?",
+      "status": "answered 2026-12-25",
+      "answered_by": "R-027"
+    }
+  ],
+  "glossary_suspects": [
+    "Org model map (edps-org-model-map)",
+    "Process navigator (edps-process-navigator)",
+    "Model folder / level",
+    "Sub model",
+    "Parent and child levels",
+    "Decomposed control",
+    "Breadcrumb trail",
+    "Self-contained page",
+    "Organization master data",
+    "Figure set"
+  ]
+}
