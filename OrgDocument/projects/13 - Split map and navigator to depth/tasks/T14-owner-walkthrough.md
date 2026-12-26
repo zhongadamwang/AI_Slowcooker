@@ -4,7 +4,7 @@
 **Phase**: Phase 5 - Verify and Release  
 **Priority**: P1-High  
 **Estimated Effort**: 1.25 person-days (PERT; calibrated 0.4–0.8 h)  
-**Status**: In Progress  
+**Status**: Complete  
 **Assigned**: Developer  
 **Created**: 2026-12-25  
 **Last Updated**: 2026-12-25
@@ -27,8 +27,8 @@ Covers R-012, R-013, R-014, R-015 (goals SC-002, SC-007).
 ## Acceptance Criteria
 
 - [x] The owner confirms moving between levels feels smooth ("All things I tried are good")
-- [ ] R-015 confirmed or revised (the owner tried the links between each level's map and navigator and found them good; awaiting an explicit confirmation)
-- [ ] The owner accepts the map as revised after the walkthrough
+- [x] R-015 confirmed: "All links are correct" (2026-12-25)
+- [x] The owner accepts the map as revised after the walkthrough: "The revised map is working as expected" (2026-12-25)
 
 ## Walkthrough (2026-12-25)
 
@@ -47,6 +47,8 @@ Checked: on every level of this orgModel, at three window sizes, no line between
 **Known limit.** A level whose entities relate to almost every other model (01/05: Domain Concepts and Org Model are organization master data) still shows many lines to the rings; they are now kept apart and each can be clicked.
 
 **Round 2.** Starting from the root, everything looked good; double-clicking a level page in a sub-folder showed an empty map. Cause: the default browser, Safari, lets a page opened from `file://` load files only from its own folder and below, and a level page loads `shared/` from above it (R-019). Chrome has no such rule, which is why the headless Chrome checks passed. Browsing down from the root works because the tab keeps the root folder's permission. Options offered: self-contained level pages, level pages that forward to the root page, or document the limit. The owner chose to document it: the `edps-model-navigation` skill now says how to open a level page directly (Chrome, Edge, Firefox, or Safari with "Disable local file restrictions"). R-013 and R-014 hold in those browsers and when browsing down from the root in Safari.
+
+**Sign-off (2026-12-25).** The owner: "The revised map is working as expected. All links are correct. I would like to sign them off". T14 complete.
 
 ## Dependencies
 

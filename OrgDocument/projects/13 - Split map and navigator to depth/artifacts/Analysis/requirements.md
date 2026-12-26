@@ -5,7 +5,7 @@
 **Generated**: 2026-12-25T00:00:00Z
 **Total Requirements**: 36
 
-R-001 to R-014 come from the owner's description. R-015 is inferred from the current pages, which link to each other, and is scored low until the owner confirms it. R-016 to R-027 come from the owner's answers to OQ-1 to OQ-8 (2026-12-25). R-028 to R-030 come from the owner's decision to build the pages in a separate Model navigation folder, which also revised R-017 to R-019 the same day. R-031 to R-033 come from the owner's decision that each model folder links to its map and navigator. R-034 to R-036 come from the owner's walkthrough of the pages (T14).
+R-001 to R-014 come from the owner's description. R-015 was inferred from the current pages, which link to each other; the owner confirmed it in the T14 walkthrough (2026-12-25). R-016 to R-027 come from the owner's answers to OQ-1 to OQ-8 (2026-12-25). R-028 to R-030 come from the owner's decision to build the pages in a separate Model navigation folder, which also revised R-017 to R-019 the same day. R-031 to R-033 come from the owner's decision that each model folder links to its map and navigator. R-034 to R-036 come from the owner's walkthrough of the pages (T14).
 
 ## Requirements
 
@@ -25,7 +25,7 @@ R-001 to R-014 come from the owner's description. R-015 is inferred from the cur
 | R-012 | Links between levels | Moving between levels through these links shall feel smooth to the viewer. | nonfunctional | medium |
 | R-013 | Browsing from any level | The viewer shall be able to open the map at any level and start browsing from there. | functional | high |
 | R-014 | Browsing from any level | The viewer shall be able to open the navigator at any level and start browsing from there. | functional | high |
-| R-015 | Map and navigator | The map and the navigator of the same level shall keep linking to each other. | assumption | low |
+| R-015 | Map and navigator | The map and the navigator of the same level shall keep linking to each other. | functional | high |
 | R-016 | Map scope | Each level's map shall show the model's own boundaries and entities in full, and each direct sub-model as a named box that links to that sub-model's map; no page shows the whole hierarchy at once. | functional | high |
 | R-017 | Organization level | The pages at the root of the Model navigation folder shall show the organization level: the top processes as boxes that link down, and the organization's master data. | functional | high |
 | R-018 | Organization level | The organization level's pages shall keep today's file names (org-model-map.html and process-navigator.html), and the live references to today's pages at the orgModel root shall be updated to their new place. | constraint | high |

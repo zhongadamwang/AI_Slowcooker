@@ -168,13 +168,13 @@
     {
       "id": "R-015",
       "source_file": "split-by-depth-description.md",
-      "location_hint": "Inferred from the current pages (PRJ-12 SC-005)",
+      "location_hint": "Inferred from the current pages (PRJ-12 SC-005); confirmed by the owner in the T14 walkthrough (2026-12-25)",
       "section": "Map and navigator",
       "text": "The map and the navigator of the same level shall keep linking to each other.",
       "tags": [
-        "assumption"
+        "functional"
       ],
-      "confidence": 0.45
+      "confidence": 0.9
     },
     {
       "id": "R-016",
