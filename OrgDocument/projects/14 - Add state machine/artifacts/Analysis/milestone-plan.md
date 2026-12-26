@@ -33,6 +33,7 @@
 **Tasks**: T08, T09
 
 **Criteria**: The owner has confirmed the entity list and every confirmed entity has a checked lifecycle.
+**Reached**: 2026-12-26 (T08, T09), against a target of working day 13.16.
 
 ## M5 - Verified and signed off
 

@@ -4,10 +4,10 @@
 **Phase**: Phase 5 - Verify and Release  
 **Priority**: P0-Critical  
 **Estimated Effort**: 1.08 person-days (PERT; calibrated 0.3–0.6 h)  
-**Status**: Not Started  
+**Status**: Complete  
 **Assigned**: Developer  
 **Created**: 2026-12-25  
-**Last Updated**: 2026-12-25
+**Last Updated**: 2026-12-26
 
 ## Description
 
@@ -26,8 +26,15 @@ Covers R-013, R-018, R-019, R-020 (goals SC-002, SC-004, SC-005).
 
 ## Acceptance Criteria
 
-- [ ] run_suite.py and gate lint pass
-- [ ] Tests pass without the orgModel
+- [x] run_suite.py and gate lint pass: suite 130/130, gate lint 46/46
+- [x] Tests pass without the orgModel: with `OrgDocument/orgModel` moved aside, the skill's 64 tests pass (1 skipped) and the suite passes 130/130
+
+## Work Done (2026-12-26)
+
+- Every check has unit tests: LC-1, LC-2 and LC-7 in test_lifecycle_format.py; LC-3 and LC-4 there and in test_check_lifecycles.py; LC-5, LC-6 and LC-8 in test_check_lifecycles.py. Every command option is tested (`--needs`, `--json`, `--report`; `--class`, `--undecided`, `--apply`).
+- edps-entity-lifecycle has 64 tests: format 23, check 21, propose 15, writing skills 3, gate 2. edps-hierarchy-management's place_classes.py has 2 tests for moving lifecycles.
+- New: test_check_lifecycles.py checks this repository's orgModel when there is one (no errors) and skips otherwise.
+- The suite was run with the orgModel moved aside and again with it in place.
 
 ## Dependencies
 

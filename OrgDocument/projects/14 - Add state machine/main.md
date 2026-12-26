@@ -7,7 +7,7 @@ Add state machines to the EDPS skill system: each business entity in the orgMode
 
 **Archetype**: flat  
 **Collaboration Mode**: Solo  
-**Status**: Development — M3 Reached  
+**Status**: Development — M4 Reached  
 **Created**: 2026-12-25  
 **Branch**: `iteration-9` (started from `main` at `119cb01`)  
 
@@ -35,6 +35,6 @@ SC-001 to SC-006 in [goals.md](artifacts/Analysis/goals.md): every entity that c
 16.07 person-days on the conventional estimates (one person, calendar uncommitted); about 5–10 hours of work at the recorded pace of PRJ-12 and PRJ-13. Milestones M1–M5 in the [milestone plan](artifacts/Analysis/milestone-plan.md); [schedule](artifacts/Analysis/project-schedule.md).
 
 ---
-**Project Status**: Development — M3 Reached  
+**Project Status**: Development — M4 Reached  
 **Last Updated**: 2026-12-25  
-**Next Steps**: T10 — tests across the skills; T11 — review the lifecycles with the owner
+**Next Steps**: T11 — review the lifecycles with the owner; then T12 — docs, versions and close-out

@@ -1,5 +1,6 @@
 """Tests for check_lifecycles.py: lifecycles against the collaboration diagrams (LC-5, LC-6), the entities that need a
-lifecycle (LC-8), and the command. Builds its own small orgModel; nothing depends on this repository's."""
+lifecycle (LC-8), and the command. Builds its own small orgModel; only RealOrgModelTest reads this repository's, and it
+skips when there is none."""
 import contextlib
 import io
 import json
@@ -11,6 +12,8 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import check_lifecycles as cl  # noqa: E402
+
+REAL = HERE.parents[3] / "OrgDocument" / "orgModel"  # this repository's orgModel, when it has one
 
 ORG_DOMAIN = """# Organization — Domain Model
 
@@ -231,6 +234,12 @@ class CommandTest(OrgModelCase):
     def test_missing_orgmodel(self):
         with contextlib.redirect_stderr(io.StringIO()):
             self.assertEqual(cl.main(["--orgmodel", str(Path(self.tmp.name) / "none")]), 1)
+
+
+@unittest.skipUnless(REAL.is_dir(), "no orgModel in this repository")
+class RealOrgModelTest(unittest.TestCase):
+    def test_no_errors(self):
+        self.assertEqual([f for f in cl.check(REAL)["findings"] if f["level"] == "error"], [])
 
 
 if __name__ == "__main__":
