@@ -4,10 +4,10 @@
 **Phase**: Phase 2 - The Lifecycle Skill  
 **Priority**: P1-High  
 **Estimated Effort**: 1.67 person-days (PERT; calibrated 0.5–1.0 h)  
-**Status**: Not Started  
+**Status**: Complete  
 **Assigned**: Developer  
 **Created**: 2026-12-25  
-**Last Updated**: 2026-12-25
+**Last Updated**: 2026-12-26
 
 ## Description
 
@@ -27,9 +27,17 @@ Covers R-017, R-021 (goals SC-003).
 
 ## Acceptance Criteria
 
-- [ ] A draft for a fixture entity passes the checks
-- [ ] Applying twice changes nothing
-- [ ] The rest of the domain-model.md is byte for byte unchanged
+- [x] A draft for a fixture entity passes the checks
+- [x] Applying twice changes nothing
+- [x] The rest of the domain-model.md is byte for byte unchanged
+
+## Work Done (2026-12-26)
+
+- `propose_lifecycle.py` (skill 0.3.0): `--class NAME` (repeatable) or `--undecided`; previews by default, `--apply` adds each draft to its class's home Lifecycles section, creating the section after Entities when missing, and leaves a class with a decision alone.
+- Drafts follow the messages in diagram order: first creating message into `Created` (or `(created elsewhere)`), one state per other changing verb (`Mark implemented` → `Implemented`), later creating messages on the "changes without a state change" line. A `%% Proposed from the model` line marks them for review.
+- 13 tests in `test_propose_lifecycle.py`: drafts, other-level messages, applied drafts pass the checks, only lines are inserted, section placement, applying twice, preview writes nothing.
+- On this orgModel the drafts are starting points, not answers: ChangeRecord gets Created → Implemented (no Accepted or Rejected, since no message records the decision); TaskFile gets Created → Recorded → Updated (task status values are not in the model); ProcessNode, with a status property and no changing message, gets only Created. T09 refines them with the owner.
+- run_suite 128/128.
 
 ## Dependencies
 

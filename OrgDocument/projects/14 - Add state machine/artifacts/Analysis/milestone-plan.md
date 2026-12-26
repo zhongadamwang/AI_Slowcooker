@@ -17,6 +17,7 @@
 **Tasks**: T02, T03, T04, T05
 
 **Criteria**: The new skill reads and checks lifecycles, compares them with the messages, lists the entities that need one and proposes drafts.
+**Reached**: 2026-12-26 (T02 to T05), against a target of working day 8.21.
 
 ## M3 - Integrated
 

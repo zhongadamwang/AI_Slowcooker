@@ -1,9 +1,9 @@
 ---
 name: edps-entity-lifecycle
-description: Read and check the lifecycles of an organization's business entities - one Mermaid stateDiagram-v2 per entity in a Lifecycles section of the domain-model.md where its class is defined in OrgDocument/orgModel, each transition labelled with the collaboration-diagram message that causes it. Reports unreadable or unsupported blocks, lifecycles for classes defined elsewhere, a missing or repeated initial state, unreachable states and unlabelled transitions; warns where a lifecycle and the messages disagree, both ways; and lists the entities that need a lifecycle (a status or state property, or changed by a message) with the owner's decision for each. Use when the user wants entity lifecycles or state machines written, checked or explained, wants to know which entities need one, or after editing a domain model or collaboration diagram that has lifecycles.
+description: Read and check the lifecycles of an organization's business entities - one Mermaid stateDiagram-v2 per entity in a Lifecycles section of the domain-model.md where its class is defined in OrgDocument/orgModel, each transition labelled with the collaboration-diagram message that causes it. Reports unreadable or unsupported blocks, lifecycles for classes defined elsewhere, a missing or repeated initial state, unreachable states and unlabelled transitions; warns where a lifecycle and the messages disagree, both ways; lists the entities that need a lifecycle (a status or state property, or changed by a message) with the owner's decision for each; and drafts a lifecycle from the messages, adding it to the class's home on request. Use when the user wants entity lifecycles or state machines written, checked or explained, wants to know which entities need one, or after editing a domain model or collaboration diagram that has lifecycles.
 license: MIT
 metadata:
-  version: 0.2.0
+  version: 0.3.0
   last-updated: "2026-12-26"
 ---
 
@@ -11,7 +11,7 @@ metadata:
 
 Describe how each business entity changes over time. An entity whose state changes gets a lifecycle: a state diagram kept beside its class in the domain model that defines it, with each transition naming the message that causes it, so the lifecycle and the collaboration diagrams can be checked against each other.
 
-> **Status**: reads and checks lifecycles (LC-1 to LC-8) and lists the entities that need one. Draft proposals are being added.
+> **Status**: reads and checks lifecycles (LC-1 to LC-8), lists the entities that need one, and drafts lifecycles.
 
 ## Inputs
 
@@ -22,7 +22,7 @@ Describe how each business entity changes over time. An entity whose state chang
 
 ## Outputs
 
-Findings with a code, level, file, line, class and message, as text or JSON (`--json`), and optionally a JSON report file (`--report`). Nothing is written into the orgModel.
+Findings with a code, level, file, line, class and message, as text or JSON (`--json`), and optionally a JSON report file (`--report`). The check writes nothing into the orgModel; only `propose_lifecycle.py --apply` does, and only into a Lifecycles section.
 
 ## Format
 
@@ -55,6 +55,22 @@ Reads every `domain-model.md` and `collaboration.md` under `--orgmodel` (default
 | `--report FILE` | Also write a JSON report: error and warning counts, counts per code, the lifecycles, the list and the findings |
 
 Exit code 1 when there is an error; warnings never fail the check. To check single files for structure only: `scripts/lifecycle_format.py FILE …`.
+
+## Propose
+
+```bash
+python3 .github/skills/edps-entity-lifecycle/scripts/propose_lifecycle.py --class Ticket            # preview
+python3 .github/skills/edps-entity-lifecycle/scripts/propose_lifecycle.py --undecided --apply       # add drafts
+```
+
+Drafts a lifecycle from the messages that change the entity, in the diagrams' order: the first message with a creating verb (`write`, `create`, `draft`, `generate`, `produce`) leads into `Created` (`(created elsewhere)` when there is none); each other changing message leads to a state named after its verb (`Update status` → `Updated`, `Mark implemented` → `Implemented`), messages with the same verb sharing one state; later creating messages go on the "changes without a state change" line. A draft passes the checks, and its first line says it was proposed: review the states and transitions, then remove that line.
+
+| Option | Meaning |
+|---|---|
+| `--class NAME` | Draft for this class; repeatable |
+| `--undecided` | Draft for every entity that needs a lifecycle and has no decision yet |
+| `--apply` | Add each draft to the Lifecycles section of its class's home `domain-model.md`, creating the section after Entities when missing; nothing else in the file changes. A class that already has a lifecycle or a `Without a lifecycle` row is left alone |
+| `--orgmodel DIR` | orgModel folder (default `OrgDocument/orgModel`) |
 
 ## Tests
 

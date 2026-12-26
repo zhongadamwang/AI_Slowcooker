@@ -3,9 +3,9 @@
 **Project**: 14 - Add state machine
 **Last Updated**: 2026-12-26
 **Total Tasks**: 12
-**Completed**: 4
+**Completed**: 5
 **In Progress**: 0
-**Not Started**: 8
+**Not Started**: 7
 **Blocked**: 0
 
 ## Task List
@@ -16,7 +16,7 @@
 | [T02](T02-read-and-check.md) | Read and check lifecycles | 2 | P0 | Complete | T01 |
 | [T03](T03-message-checks.md) | Compare lifecycles with the messages | 2 | P0 | Complete | T02 |
 | [T04](T04-which-entities.md) | Find the entities that need a lifecycle | 2 | P1 | Complete | T02 |
-| [T05](T05-propose-lifecycles.md) | Propose draft lifecycles | 2 | P1 | Not Started | T03, T04 |
+| [T05](T05-propose-lifecycles.md) | Propose draft lifecycles | 2 | P1 | Complete | T03, T04 |
 | [T06](T06-keep-lifecycles.md) | Existing skills keep lifecycles and run the check | 3 | P1 | Not Started | T02 |
 | [T07](T07-gate-and-catalogue.md) | Gate, catalogue and suite for the new skill | 3 | P1 | Not Started | T03, T04, T05 |
 | [T08](T08-confirm-entities.md) | Confirm which of this organization's entities need a lifecycle | 4 | P0 | Not Started | T04 |
@@ -34,6 +34,7 @@ Schedule set 2026-12-25 ([schedule](../artifacts/Analysis/project-schedule.md)),
 | 2026-12-25 | T02 | 2.17 | about 30 minutes, including the catalogue entry and starter gate |
 | 2026-12-26 | T03 | 1.67 | about 25 minutes, with T04 (one script) |
 | 2026-12-26 | T04 | 1.08 | with T03 |
+| 2026-12-26 | T05 | 1.67 | about 20 minutes |
 
 ## Blockers
 - None

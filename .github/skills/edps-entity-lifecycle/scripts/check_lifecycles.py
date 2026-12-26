@@ -90,17 +90,24 @@ def state_classes(text):
     return {name for name, body in CLASS_BODY.findall(text) if STATE_PROPERTY.search(body)}
 
 
+def class_homes(orgmodel):
+    """{class: path of the domain-model.md that defines it} for every class defined under the orgModel."""
+    homes = {}
+    for path in sorted(Path(orgmodel).rglob("domain-model.md")):
+        for cls in defined_classes(path.read_text(encoding="utf-8")):
+            homes.setdefault(cls, str(path))
+    return homes
+
+
 def check(orgmodel):
     """{"findings", "needs", "lifecycles"} for the orgModel at `orgmodel`."""
     orgmodel = Path(orgmodel)
     deliverable = set(load_verbs(orgmodel)[0]["deliverable"])
-    findings, homes, lifecycles, without, with_state = [], {}, {}, {}, set()
+    findings, homes, lifecycles, without, with_state = [], class_homes(orgmodel), {}, {}, set()
     for path in sorted(orgmodel.rglob("domain-model.md")):
         text = path.read_text(encoding="utf-8")
         section = read(text, path)
         findings += section["findings"]
-        for cls in defined_classes(text):
-            homes.setdefault(cls, str(path))
         with_state |= state_classes(text) & defined_classes(text)
         for life in section["lifecycles"]:
             lifecycles.setdefault(life["class"], dict(life, file=str(path)))
