@@ -232,6 +232,14 @@ classDiagram
 - **Components**: Named component entries
 - **Rigor Mode**: `evolving` (no import present) or `strict-conformance` (import present)
 
+## Lifecycles
+
+### Without a lifecycle
+
+| Class | Reason |
+|---|---|
+| FeedbackItem | Logged once and handed on as a change record; nothing in the model changes it afterwards |
+
 ## Key Relationships
 
 - Screen **traces to** exactly one UIModelEntry (never a domain entity directly)

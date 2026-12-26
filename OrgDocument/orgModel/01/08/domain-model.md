@@ -48,6 +48,15 @@ classDiagram
 | ProjectState | A workflow's saved progress | here | WorkflowOrchestration |
 | WorkflowArchetype | Standard, rapid or compliance workflow | here | WorkflowOrchestration |
 
+## Lifecycles
+
+### Without a lifecycle
+
+| Class | Reason |
+|---|---|
+| ProjectState | Workflow progress: a process's state, not a business entity's |
+| SkillRegistry | A catalogue that only grows as skills are added |
+
 ## Relationships to Other Models
 
 - SkillRegistry **lists** AIAgentSkill ([the organization's domain model](../../domain-model.md)).

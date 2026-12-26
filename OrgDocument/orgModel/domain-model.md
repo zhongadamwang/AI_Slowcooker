@@ -111,3 +111,12 @@ classDiagram
 | RequirementsSet | The project's requirements and goals | `artifacts/Analysis/requirements.*`, `goals.*` | Organization |
 | SkillCategory | The stages of the skill catalogue | `.github/skills/README.md` | Organization |
 | TaskBreakdown | Tasks, effort estimates, schedule and milestones | `artifacts/Analysis/task-breakdown.*` and the planning files | Organization |
+
+## Lifecycles
+
+### Without a lifecycle
+
+| Class | Reason |
+|---|---|
+| HierarchyMetadata | Rebuilt from the diagrams by each refresh, never edited by hand |
+| OrgModel | The whole model, a collection always being updated; the entities in it have their own lifecycles |
