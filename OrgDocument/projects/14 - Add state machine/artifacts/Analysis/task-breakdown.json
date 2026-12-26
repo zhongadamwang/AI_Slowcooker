@@ -1,0 +1,742 @@
+{
+  "project_id": "PRJ-14",
+  "generated_at": "2026-12-25T00:00:00Z",
+  "total_tasks": 12,
+  "task_categories": [
+    "development",
+    "design",
+    "testing",
+    "documentation",
+    "integration",
+    "deployment",
+    "research"
+  ],
+  "phases": [
+    {
+      "phase_id": "P1",
+      "phase_name": "Phase 1 - Design",
+      "description": "Settle with the owner how a lifecycle is written, linked to messages and checked, with worked examples.",
+      "tasks": [
+        "T01"
+      ],
+      "dependencies": [],
+      "estimated_duration": "TBD"
+    },
+    {
+      "phase_id": "P2",
+      "phase_name": "Phase 2 - The Lifecycle Skill",
+      "description": "Build the new skill: read and check lifecycles, compare them with the messages, find the entities that need one, and propose drafts.",
+      "tasks": [
+        "T02",
+        "T03",
+        "T04",
+        "T05"
+      ],
+      "dependencies": [
+        "P1"
+      ],
+      "estimated_duration": "TBD"
+    },
+    {
+      "phase_id": "P3",
+      "phase_name": "Phase 3 - Integration",
+      "description": "Keep lifecycles when the existing skills rewrite a model, and catalogue the new skill with its gate.",
+      "tasks": [
+        "T06",
+        "T07"
+      ],
+      "dependencies": [
+        "P2"
+      ],
+      "estimated_duration": "TBD"
+    },
+    {
+      "phase_id": "P4",
+      "phase_name": "Phase 4 - This Organization's Lifecycles",
+      "description": "Confirm with the owner which of this organization's entities need a lifecycle, then write and check them.",
+      "tasks": [
+        "T08",
+        "T09"
+      ],
+      "dependencies": [
+        "P3"
+      ],
+      "estimated_duration": "TBD"
+    },
+    {
+      "phase_id": "P5",
+      "phase_name": "Phase 5 - Verify and Release",
+      "description": "Test, review with the owner, document and close.",
+      "tasks": [
+        "T10",
+        "T11",
+        "T12"
+      ],
+      "dependencies": [
+        "P4"
+      ],
+      "estimated_duration": "TBD"
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "T01",
+      "title": "Design the lifecycle notation and the checks",
+      "description": "Decide the details the answers leave open and show them to the owner as a design note with worked lifecycles for two real entities.",
+      "category": "design",
+      "phase": "Phase 1 - Design",
+      "priority": "P0",
+      "estimated_effort": "TBD",
+      "acceptance_criteria": [
+        {
+          "criterion": "A design note in artifacts/Design covers each item above",
+          "testable": true,
+          "definition_of_done": "A design note in artifacts/Design covers each item above"
+        },
+        {
+          "criterion": "Worked lifecycles for TaskFile and ChangeRecord render on GitHub and pass the designed checks by hand",
+          "testable": true,
+          "definition_of_done": "Worked lifecycles for TaskFile and ChangeRecord render on GitHub and pass the designed checks by hand"
+        },
+        {
+          "criterion": "The owner approves the design, including R-008 and R-021",
+          "testable": true,
+          "definition_of_done": "The owner approves the design, including R-008 and R-021"
+        }
+      ],
+      "dependencies": [],
+      "source_requirements": [
+        "R-001",
+        "R-005",
+        "R-006",
+        "R-007",
+        "R-008",
+        "R-009",
+        "R-010",
+        "R-015",
+        "R-016",
+        "R-021"
+      ],
+      "source_goals": [
+        "SC-001",
+        "SC-002",
+        "SC-003"
+      ],
+      "deliverables": [
+        "artifacts/Design/lifecycle-design.md"
+      ],
+      "risk_factors": [
+        {
+          "risk": "Lifecycles drawn for the example become the design for all entities",
+          "mitigation": "Keep the examples as examples; the rules decide, and T09 writes the rest"
+        }
+      ],
+      "file": "T01-lifecycle-design.md"
+    },
+    {
+      "task_id": "T02",
+      "title": "Read and check lifecycles",
+      "description": "Create the new skill with a reader for the Lifecycles section of a domain-model.md and the structural checks.",
+      "category": "development",
+      "phase": "Phase 2 - The Lifecycle Skill",
+      "priority": "P0",
+      "estimated_effort": "TBD",
+      "acceptance_criteria": [
+        {
+          "criterion": "Fixtures for each check pass and fail as designed",
+          "testable": true,
+          "definition_of_done": "Fixtures for each check pass and fail as designed"
+        },
+        {
+          "criterion": "The checker runs over the whole orgModel in under a second",
+          "testable": true,
+          "definition_of_done": "The checker runs over the whole orgModel in under a second"
+        },
+        {
+          "criterion": "No mention of this project in the skill",
+          "testable": true,
+          "definition_of_done": "No mention of this project in the skill"
+        }
+      ],
+      "dependencies": [
+        {
+          "depends_on": "T01",
+          "dependency_type": "prerequisite"
+        }
+      ],
+      "source_requirements": [
+        "R-003",
+        "R-007",
+        "R-018",
+        "R-020",
+        "R-021"
+      ],
+      "source_goals": [
+        "SC-002",
+        "SC-005"
+      ],
+      "deliverables": [
+        "new skill: SKILL.md, scripts, tests"
+      ],
+      "risk_factors": [
+        {
+          "risk": "Mermaid's state diagram syntax is broad",
+          "mitigation": "Support the subset the design names and report anything else as unreadable, never silently drop it"
+        }
+      ],
+      "file": "T02-read-and-check.md"
+    },
+    {
+      "task_id": "T03",
+      "title": "Compare lifecycles with the messages",
+      "description": "Warn where the lifecycles and the collaboration diagrams disagree, in both directions.",
+      "category": "development",
+      "phase": "Phase 2 - The Lifecycle Skill",
+      "priority": "P0",
+      "estimated_effort": "TBD",
+      "acceptance_criteria": [
+        {
+          "criterion": "Fixtures cover a matched message, an unmatched one, a missing message and an entity used at another level",
+          "testable": true,
+          "definition_of_done": "Fixtures cover a matched message, an unmatched one, a missing message and an entity used at another level"
+        },
+        {
+          "criterion": "Read messages never warn",
+          "testable": true,
+          "definition_of_done": "Read messages never warn"
+        }
+      ],
+      "dependencies": [
+        {
+          "depends_on": "T02",
+          "dependency_type": "prerequisite"
+        }
+      ],
+      "source_requirements": [
+        "R-008",
+        "R-010",
+        "R-011",
+        "R-012",
+        "R-013",
+        "R-014"
+      ],
+      "source_goals": [
+        "SC-002"
+      ],
+      "deliverables": [
+        "checker extension, tests"
+      ],
+      "risk_factors": [
+        {
+          "risk": "Message text changes and breaks the links",
+          "mitigation": "The warning names the message and the closest transition, so fixing it is quick"
+        }
+      ],
+      "file": "T03-message-checks.md"
+    },
+    {
+      "task_id": "T04",
+      "title": "Find the entities that need a lifecycle",
+      "description": "List the entities that need a lifecycle and keep the owner's decisions about them.",
+      "category": "development",
+      "phase": "Phase 2 - The Lifecycle Skill",
+      "priority": "P1",
+      "estimated_effort": "TBD",
+      "acceptance_criteria": [
+        {
+          "criterion": "The list for a fixture orgModel matches the rule",
+          "testable": true,
+          "definition_of_done": "The list for a fixture orgModel matches the rule"
+        },
+        {
+          "criterion": "A recorded 'none' silences the warning",
+          "testable": true,
+          "definition_of_done": "A recorded 'none' silences the warning"
+        }
+      ],
+      "dependencies": [
+        {
+          "depends_on": "T02",
+          "dependency_type": "prerequisite"
+        }
+      ],
+      "source_requirements": [
+        "R-015",
+        "R-016"
+      ],
+      "source_goals": [
+        "SC-001",
+        "SC-003"
+      ],
+      "deliverables": [
+        "list command, tests"
+      ],
+      "risk_factors": [
+        {
+          "risk": "The rule lists almost every entity, since most are written by some message",
+          "mitigation": "Show the reason per entity so the owner can rule out many at once"
+        }
+      ],
+      "file": "T04-which-entities.md"
+    },
+    {
+      "task_id": "T05",
+      "title": "Propose draft lifecycles",
+      "description": "Draft a lifecycle for an entity from the model, to preview and then add to its class home's domain-model.md.",
+      "category": "development",
+      "phase": "Phase 2 - The Lifecycle Skill",
+      "priority": "P1",
+      "estimated_effort": "TBD",
+      "acceptance_criteria": [
+        {
+          "criterion": "A draft for a fixture entity passes the checks",
+          "testable": true,
+          "definition_of_done": "A draft for a fixture entity passes the checks"
+        },
+        {
+          "criterion": "Applying twice changes nothing",
+          "testable": true,
+          "definition_of_done": "Applying twice changes nothing"
+        },
+        {
+          "criterion": "The rest of the domain-model.md is byte for byte unchanged",
+          "testable": true,
+          "definition_of_done": "The rest of the domain-model.md is byte for byte unchanged"
+        }
+      ],
+      "dependencies": [
+        {
+          "depends_on": "T03",
+          "dependency_type": "prerequisite"
+        },
+        {
+          "depends_on": "T04",
+          "dependency_type": "prerequisite"
+        }
+      ],
+      "source_requirements": [
+        "R-017",
+        "R-021"
+      ],
+      "source_goals": [
+        "SC-003"
+      ],
+      "deliverables": [
+        "propose command, tests"
+      ],
+      "risk_factors": [
+        {
+          "risk": "Drafts look final and are accepted without thought",
+          "mitigation": "Mark drafts as proposed; the owner reviews each in T09"
+        }
+      ],
+      "file": "T05-propose-lifecycles.md"
+    },
+    {
+      "task_id": "T06",
+      "title": "Existing skills keep lifecycles and run the check",
+      "description": "edps-documentation-automation and edps-orgmodel-update keep the Lifecycles section when they write a domain model or collaboration diagram, and run the check afterwards.",
+      "category": "integration",
+      "phase": "Phase 3 - Integration",
+      "priority": "P1",
+      "estimated_effort": "TBD",
+      "acceptance_criteria": [
+        {
+          "criterion": "A test regenerates a fixture model with a Lifecycles section and keeps it",
+          "testable": true,
+          "definition_of_done": "A test regenerates a fixture model with a Lifecycles section and keeps it"
+        },
+        {
+          "criterion": "Both skills' summaries list the check's warnings",
+          "testable": true,
+          "definition_of_done": "Both skills' summaries list the check's warnings"
+        }
+      ],
+      "dependencies": [
+        {
+          "depends_on": "T02",
+          "dependency_type": "prerequisite"
+        }
+      ],
+      "source_requirements": [
+        "R-019",
+        "R-021"
+      ],
+      "source_goals": [
+        "SC-004"
+      ],
+      "deliverables": [
+        "updated SKILL.md files and templates, tests"
+      ],
+      "risk_factors": [
+        {
+          "risk": "A skill rewrites the whole domain-model.md",
+          "mitigation": "Test with a fixture that has a lifecycle, in each writing skill"
+        }
+      ],
+      "file": "T06-keep-lifecycles.md"
+    },
+    {
+      "task_id": "T07",
+      "title": "Gate, catalogue and suite for the new skill",
+      "description": "Give the new skill a completion gate, catalogue it in the workflow orchestrator, and add it to the integration suite.",
+      "category": "integration",
+      "phase": "Phase 3 - Integration",
+      "priority": "P1",
+      "estimated_effort": "TBD",
+      "acceptance_criteria": [
+        {
+          "criterion": "Gate lint passes",
+          "testable": true,
+          "definition_of_done": "Gate lint passes"
+        },
+        {
+          "criterion": "run_suite.py passes",
+          "testable": true,
+          "definition_of_done": "run_suite.py passes"
+        },
+        {
+          "criterion": "The gate passes on a fixture and fails on a broken lifecycle",
+          "testable": true,
+          "definition_of_done": "The gate passes on a fixture and fails on a broken lifecycle"
+        }
+      ],
+      "dependencies": [
+        {
+          "depends_on": "T03",
+          "dependency_type": "prerequisite"
+        },
+        {
+          "depends_on": "T04",
+          "dependency_type": "prerequisite"
+        },
+        {
+          "depends_on": "T05",
+          "dependency_type": "prerequisite"
+        }
+      ],
+      "source_requirements": [
+        "R-020"
+      ],
+      "source_goals": [
+        "SC-005"
+      ],
+      "deliverables": [
+        "gate.json, orchestrator, INDEX.md, README.md"
+      ],
+      "risk_factors": [
+        {
+          "risk": "The description cap of 1,024 characters",
+          "mitigation": "Run the full suite, which checks it"
+        }
+      ],
+      "file": "T07-gate-and-catalogue.md"
+    },
+    {
+      "task_id": "T08",
+      "title": "Confirm which of this organization's entities need a lifecycle",
+      "description": "Run the list over this orgModel and confirm it with the owner.",
+      "category": "deployment",
+      "phase": "Phase 4 - This Organization's Lifecycles",
+      "priority": "P0",
+      "estimated_effort": "TBD",
+      "acceptance_criteria": [
+        {
+          "criterion": "The owner confirms the list",
+          "testable": true,
+          "definition_of_done": "The owner confirms the list"
+        },
+        {
+          "criterion": "The check reports no entity without a decision",
+          "testable": true,
+          "definition_of_done": "The check reports no entity without a decision"
+        }
+      ],
+      "dependencies": [
+        {
+          "depends_on": "T04",
+          "dependency_type": "prerequisite"
+        }
+      ],
+      "source_requirements": [
+        "R-004",
+        "R-016"
+      ],
+      "source_goals": [
+        "SC-001",
+        "SC-003"
+      ],
+      "deliverables": [
+        "decisions in the orgModel"
+      ],
+      "risk_factors": [
+        {
+          "risk": "Too many entities to review one by one",
+          "mitigation": "Group them by model and reason"
+        }
+      ],
+      "file": "T08-confirm-entities.md"
+    },
+    {
+      "task_id": "T09",
+      "title": "Write and check this organization's lifecycles",
+      "description": "Propose, review and apply a lifecycle for each confirmed entity, at its class home, and bring the check to no unexplained warnings.",
+      "category": "deployment",
+      "phase": "Phase 4 - This Organization's Lifecycles",
+      "priority": "P0",
+      "estimated_effort": "TBD",
+      "acceptance_criteria": [
+        {
+          "criterion": "Every confirmed entity has a lifecycle that renders on GitHub",
+          "testable": true,
+          "definition_of_done": "Every confirmed entity has a lifecycle that renders on GitHub"
+        },
+        {
+          "criterion": "The check reports no errors and no unexplained warnings",
+          "testable": true,
+          "definition_of_done": "The check reports no errors and no unexplained warnings"
+        },
+        {
+          "criterion": "Existing suites and gates still pass",
+          "testable": true,
+          "definition_of_done": "Existing suites and gates still pass"
+        }
+      ],
+      "dependencies": [
+        {
+          "depends_on": "T05",
+          "dependency_type": "prerequisite"
+        },
+        {
+          "depends_on": "T06",
+          "dependency_type": "prerequisite"
+        },
+        {
+          "depends_on": "T08",
+          "dependency_type": "prerequisite"
+        }
+      ],
+      "source_requirements": [
+        "R-002",
+        "R-004",
+        "R-008",
+        "R-009",
+        "R-011",
+        "R-012"
+      ],
+      "source_goals": [
+        "SC-001",
+        "SC-002"
+      ],
+      "deliverables": [
+        "orgModel domain-model.md files"
+      ],
+      "risk_factors": [
+        {
+          "risk": "Lifecycles expose messages that are inconsistent today",
+          "mitigation": "Record each as a finding; fix the model only with the owner's agreement"
+        }
+      ],
+      "file": "T09-write-lifecycles.md"
+    },
+    {
+      "task_id": "T10",
+      "title": "Tests across the skills",
+      "description": "Make sure the new checks and the kept sections are covered, and the suites pass without this repository's orgModel.",
+      "category": "testing",
+      "phase": "Phase 5 - Verify and Release",
+      "priority": "P0",
+      "estimated_effort": "TBD",
+      "acceptance_criteria": [
+        {
+          "criterion": "run_suite.py and gate lint pass",
+          "testable": true,
+          "definition_of_done": "run_suite.py and gate lint pass"
+        },
+        {
+          "criterion": "Tests pass without the orgModel",
+          "testable": true,
+          "definition_of_done": "Tests pass without the orgModel"
+        }
+      ],
+      "dependencies": [
+        {
+          "depends_on": "T06",
+          "dependency_type": "prerequisite"
+        },
+        {
+          "depends_on": "T07",
+          "dependency_type": "prerequisite"
+        },
+        {
+          "depends_on": "T09",
+          "dependency_type": "prerequisite"
+        }
+      ],
+      "source_requirements": [
+        "R-013",
+        "R-018",
+        "R-019",
+        "R-020"
+      ],
+      "source_goals": [
+        "SC-002",
+        "SC-004",
+        "SC-005"
+      ],
+      "deliverables": [
+        "tests"
+      ],
+      "risk_factors": [
+        {
+          "risk": "Tests depend on this orgModel",
+          "mitigation": "Use fixtures; check the real orgModel only when present"
+        }
+      ],
+      "file": "T10-tests.md"
+    },
+    {
+      "task_id": "T11",
+      "title": "Review the lifecycles with the owner",
+      "description": "The owner reads the lifecycles on GitHub and confirms they explain the entities.",
+      "category": "testing",
+      "phase": "Phase 5 - Verify and Release",
+      "priority": "P1",
+      "estimated_effort": "TBD",
+      "acceptance_criteria": [
+        {
+          "criterion": "The owner confirms the lifecycles read correctly",
+          "testable": true,
+          "definition_of_done": "The owner confirms the lifecycles read correctly"
+        }
+      ],
+      "dependencies": [
+        {
+          "depends_on": "T09",
+          "dependency_type": "prerequisite"
+        }
+      ],
+      "source_requirements": [
+        "R-001",
+        "R-002",
+        "R-009"
+      ],
+      "source_goals": [
+        "SC-006"
+      ],
+      "deliverables": [
+        "review notes"
+      ],
+      "risk_factors": [
+        {
+          "risk": "Feedback reopens the design",
+          "mitigation": "Keep refinements within the design; larger changes become new tasks"
+        }
+      ],
+      "file": "T11-owner-review.md"
+    },
+    {
+      "task_id": "T12",
+      "title": "Document the lifecycles and close the project",
+      "description": "Update the SKILL.md files, INDEX.md and README.md, raise versions, write the change summary and get the owner's sign-off.",
+      "category": "documentation",
+      "phase": "Phase 5 - Verify and Release",
+      "priority": "P0",
+      "estimated_effort": "TBD",
+      "acceptance_criteria": [
+        {
+          "criterion": "Every command in the SKILL.md files runs",
+          "testable": true,
+          "definition_of_done": "Every command in the SKILL.md files runs"
+        },
+        {
+          "criterion": "run_suite.py and gate lint pass",
+          "testable": true,
+          "definition_of_done": "run_suite.py and gate lint pass"
+        },
+        {
+          "criterion": "The owner signs off",
+          "testable": true,
+          "definition_of_done": "The owner signs off"
+        }
+      ],
+      "dependencies": [
+        {
+          "depends_on": "T07",
+          "dependency_type": "prerequisite"
+        },
+        {
+          "depends_on": "T10",
+          "dependency_type": "prerequisite"
+        },
+        {
+          "depends_on": "T11",
+          "dependency_type": "prerequisite"
+        }
+      ],
+      "source_requirements": [
+        "R-003",
+        "R-020"
+      ],
+      "source_goals": [
+        "SC-001",
+        "SC-002",
+        "SC-003",
+        "SC-004",
+        "SC-005",
+        "SC-006"
+      ],
+      "deliverables": [
+        "SKILL.md files",
+        "INDEX.md",
+        "README.md",
+        "change-summary.md"
+      ],
+      "risk_factors": [
+        {
+          "risk": "Docs drift from the scripts",
+          "mitigation": "Run the documented commands as part of the check"
+        }
+      ],
+      "file": "T12-docs-and-closeout.md"
+    }
+  ],
+  "dependency_graph": {
+    "critical_path": [
+      "T01",
+      "T02",
+      "T03",
+      "T05",
+      "T09",
+      "T11",
+      "T12"
+    ],
+    "parallel_tracks": [
+      {
+        "track_name": "Checks",
+        "tasks": [
+          "T03",
+          "T04"
+        ]
+      },
+      {
+        "track_name": "Existing skills",
+        "tasks": [
+          "T06"
+        ]
+      },
+      {
+        "track_name": "Gate and catalogue",
+        "tasks": [
+          "T07"
+        ]
+      },
+      {
+        "track_name": "This organization's list",
+        "tasks": [
+          "T08"
+        ]
+      }
+    ]
+  }
+}

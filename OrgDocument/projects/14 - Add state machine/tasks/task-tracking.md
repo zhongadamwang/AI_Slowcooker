@@ -2,21 +2,31 @@
 
 **Project**: 14 - Add state machine
 **Last Updated**: 2026-12-25
-**Total Tasks**: 0
+**Total Tasks**: 12
 **Completed**: 0
 **In Progress**: 0
-**Not Started**: 0
+**Not Started**: 12
 **Blocked**: 0
 
 ## Task List
 
 | Task | Title | Phase | Priority | Status | Depends On |
 |---|---|---|---|---|---|
-
-No tasks yet.
+| [T01](T01-lifecycle-design.md) | Design the lifecycle notation and the checks | 1 | P0 | Not Started | — |
+| [T02](T02-read-and-check.md) | Read and check lifecycles | 2 | P0 | Not Started | T01 |
+| [T03](T03-message-checks.md) | Compare lifecycles with the messages | 2 | P0 | Not Started | T02 |
+| [T04](T04-which-entities.md) | Find the entities that need a lifecycle | 2 | P1 | Not Started | T02 |
+| [T05](T05-propose-lifecycles.md) | Propose draft lifecycles | 2 | P1 | Not Started | T03, T04 |
+| [T06](T06-keep-lifecycles.md) | Existing skills keep lifecycles and run the check | 3 | P1 | Not Started | T02 |
+| [T07](T07-gate-and-catalogue.md) | Gate, catalogue and suite for the new skill | 3 | P1 | Not Started | T03, T04, T05 |
+| [T08](T08-confirm-entities.md) | Confirm which of this organization's entities need a lifecycle | 4 | P0 | Not Started | T04 |
+| [T09](T09-write-lifecycles.md) | Write and check this organization's lifecycles | 4 | P0 | Not Started | T05, T06, T08 |
+| [T10](T10-tests.md) | Tests across the skills | 5 | P0 | Not Started | T06, T07, T09 |
+| [T11](T11-owner-review.md) | Review the lifecycles with the owner | 5 | P1 | Not Started | T09 |
+| [T12](T12-docs-and-closeout.md) | Document the lifecycles and close the project | 5 | P0 | Not Started | T07, T10, T11 |
 
 ## Progress Against Schedule
 No schedule yet.
 
 ## Blockers
-None.
+- None

@@ -7,7 +7,7 @@ Add state machines to the EDPS skill system: each business entity in the orgMode
 
 **Archetype**: flat  
 **Collaboration Mode**: Solo  
-**Status**: Analysis — Requirements Done  
+**Status**: Planning — Tasks Defined  
 **Created**: 2026-12-25  
 **Branch**: `iteration-9` (started from `main` at `119cb01`)  
 
@@ -19,6 +19,8 @@ Add state machines to the EDPS skill system: each business entity in the orgMode
 - [`project-plan.md`](project-plan.md) — Project planning and timeline
 - [`README.md`](README.md) — Project summary and quick reference
 - [`tasks/README.md`](tasks/README.md) — Task overview and tracking
+- [`artifacts/Analysis/goals.md`](artifacts/Analysis/goals.md) — Goals SC-001 to SC-006
+- [`artifacts/Analysis/task-breakdown.md`](artifacts/Analysis/task-breakdown.md) — Tasks T01-T12 in five phases
 - [`artifacts/Analysis/requirements.md`](artifacts/Analysis/requirements.md) — Requirements R-001 to R-021; open questions OQ-1 to OQ-4 answered
 - [`artifacts/Source Materials/main.md`](artifacts/Source%20Materials/main.md) — Original project documents, notes and references
 
@@ -27,12 +29,12 @@ Add state machines to the EDPS skill system: each business entity in the orgMode
 - The process models in [`OrgDocument/orgModel`](../../orgModel/hierarchy-index.md) (01, 02, 03) and their domain models
 
 ## Success Criteria
-To be defined from the requirements.
+SC-001 to SC-006 in [goals.md](artifacts/Analysis/goals.md): every entity that changes has a lifecycle at its class home, or is recorded as needing none; the check reports structure and message mismatches as warnings; the skill proposes the list and drafts; existing skills keep lifecycles; the skill is generic, gated and tested; the owner confirms the lifecycles are useful.
 
 ## Timeline
 To be defined in [project-plan.md](project-plan.md).
 
 ---
-**Project Status**: Analysis — Requirements Done  
+**Project Status**: Planning — Tasks Defined  
 **Last Updated**: 2026-12-25  
-**Next Steps**: Goals and task breakdown, then estimates and schedule
+**Next Steps**: Effort estimates and schedule, then T01 (design)

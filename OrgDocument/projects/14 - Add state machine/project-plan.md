@@ -4,22 +4,34 @@
 **Archetype**: flat  
 **Start Date**: 2026-12-25  
 **Target Completion**: TBD  
-**Status**: Planning Phase — Awaiting Requirements Analysis  
+**Status**: Planning — Tasks Defined  
 
 ## Executive Summary
-The orgModel describes each business entity by its properties, relationships and the messages that use it, but not by the states it moves through. This project adds a state machine for each entity's lifecycle, kept beside its domain model, written and checked by the skills. To be refined from the requirements.
+The orgModel describes each business entity by its properties, relationships and the messages that use it, but not by the states it moves through. This project adds a state machine for each entity's lifecycle, kept beside its domain model, written and checked by the skills.
 
 ## Project Phases
 
-### Phase 0: Requirements Analysis and Planning
-**Duration**: TBD  
-**Deliverables**: Requirements, goals, task breakdown
+Five phases, twelve tasks ([task breakdown](artifacts/Analysis/task-breakdown.md)):
 
-### Phase 1: Build
-**Deliverables**: TBD
+### Phase 1: Design
+**Tasks**: T01  
+**Deliverables**: Design note with worked lifecycles, approved by the owner
 
-### Phase 2: Integration and Testing
-**Deliverables**: Lifecycles for the entities of orgModel 01, 02 and 03, testing, documentation updates
+### Phase 2: The Lifecycle Skill
+**Tasks**: T02-T05  
+**Deliverables**: New skill: lifecycle reader and checks, message checks, entity list, draft proposals
+
+### Phase 3: Integration
+**Tasks**: T06-T07  
+**Deliverables**: Existing skills keep lifecycles and run the check; gate, catalogue and suite
+
+### Phase 4: This Organization's Lifecycles
+**Tasks**: T08-T09  
+**Deliverables**: Confirmed entity list; lifecycles in this orgModel's domain models
+
+### Phase 5: Verify and Release
+**Tasks**: T10-T12  
+**Deliverables**: Tests, owner review, documentation, sign-off
 
 ## Risk Management
 - Where a lifecycle lives (in the entity's `domain-model.md`, or a file of its own) and in what notation (for example a Mermaid `stateDiagram-v2`) is to be decided; it decides which skills write and read it

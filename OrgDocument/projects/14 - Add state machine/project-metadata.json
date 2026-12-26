@@ -6,8 +6,8 @@
   "collaboration_mode": "solo",
   "created": "2026-12-25",
   "last_updated": "2026-12-25",
-  "status": "Analysis",
-  "version": "1.1.0",
+  "status": "Planning",
+  "version": "1.2.0",
   "evolution_history": [
     {
       "version": "1.0.0",
@@ -22,11 +22,19 @@
       "date": "2026-12-25",
       "change": "Requirements R-001 to R-021 from the description and the answers to OQ-1 to OQ-4",
       "changed_by": "edps-requirements-ingest"
+    },
+    {
+      "version": "1.2.0",
+      "date": "2026-12-25",
+      "change": "Goals SC-001 to SC-006 and tasks T01-T12 in five phases",
+      "changed_by": "edps-goals-extract, edps-plan-derivetasks"
     }
   ],
   "linked_orgmodel": null,
   "skills_used": [
     "edps-project-document-management",
-    "edps-requirements-ingest"
+    "edps-requirements-ingest",
+    "edps-goals-extract",
+    "edps-plan-derivetasks"
   ]
 }
