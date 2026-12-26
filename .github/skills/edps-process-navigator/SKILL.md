@@ -3,8 +3,8 @@ name: edps-process-navigator
 description: Build the Process Navigator for an organization - one self-contained HTML page that plays each process level in OrgDocument/orgModel as a scene for people who do not read sequence diagrams. Each collaboration diagram becomes a stage of flat, game-style SVG figures, played message by message with next/back controls, a caption, and the input or deliverable each step moves (entity Read is an input, Write/Update/Create a deliverable). Stepping into a decomposed control plays its sub-model's scene. The figures and item icons are designed for each organization from its own context and model, kept with its org model as navigator-figure-set.js and checked against a contract; a neutral default set is used until then. Covers every process in hierarchy-index.json, opens from disk with no server, and links both ways with the Org Model Map. Use when the user wants a process explained or presented as a story, wants the navigator built or refreshed, or wants the organization's figure set designed or updated.
 license: MIT
 metadata:
-  version: 1.0.0
-  last-updated: "2026-12-24"
+  version: 2.0.0
+  last-updated: "2026-12-25"
 ---
 
 # Process Navigator
@@ -135,8 +135,10 @@ Check a file with `python3 .github/skills/edps-process-navigator/scripts/scene_f
 ### 4. Build the page
 
 ```bash
-python3 .github/skills/edps-process-navigator/scripts/build_navigator_page.py --refresh
+python3 .github/skills/edps-process-navigator/scripts/build_navigator_page.py --refresh --out "<folder>/process-navigator.html"
 ```
+
+This writes one page of every process. The per-level pages, one navigator per model level, are built by `edps-model-navigation` from this skill's page and [level scene data](references/level-scene-format.md).
 
 | Option | Default | Meaning |
 |---|---|---|

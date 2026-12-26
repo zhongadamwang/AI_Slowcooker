@@ -45,3 +45,4 @@
 **Tasks**: T12, T13, T14, T15
 
 **Criteria**: Tests, gates and measurements pass, the owner has walked through and signed off.
+**Reached**: 2026-12-25 (T12 to T15); the owner signed off the project.

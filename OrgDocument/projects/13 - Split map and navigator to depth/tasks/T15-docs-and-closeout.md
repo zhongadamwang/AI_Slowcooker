@@ -4,7 +4,7 @@
 **Phase**: Phase 5 - Verify and Release  
 **Priority**: P0-Critical  
 **Estimated Effort**: 1.67 person-days (PERT; calibrated 0.5–1.0 h)  
-**Status**: Not Started  
+**Status**: Complete  
 **Assigned**: Developer  
 **Created**: 2026-12-25  
 **Last Updated**: 2026-12-25
@@ -28,9 +28,17 @@ Covers R-018, R-025, R-028 (goals SC-001, SC-002, SC-003, SC-004, SC-005, SC-006
 
 ## Acceptance Criteria
 
-- [ ] Every command in the SKILL.md files runs
-- [ ] run_suite.py and gate lint pass
-- [ ] The owner signs off
+- [x] Every command in the SKILL.md files runs
+- [x] run_suite.py and gate lint pass
+- [x] The owner signs off: "Yes, I will sign off the project" (2026-12-25)
+
+## Work Done (2026-12-25)
+
+- **Docs**: `edps-process-navigator`'s page-build command gained the `--out` it now requires (it failed as written) and points to the per-level pages; `edps-org-model-map` describes its level data and names `edps-model-navigation` downstream; a project mention removed from `edps-orgmodel-update`; README rows for the map and navigator name the per-level formats.
+- **Versions**: `edps-model-navigation` 0.5.0 → 1.0.0, `edps-org-model-map` 2.8.0 → 2.9.0, `edps-process-navigator` 1.0.0 → 2.0.0 (`--out` required), `edps-orgmodel-update` 1.5.0 → 1.5.1.
+- **Commands run**: every command in the four changed SKILL.md files, with outputs in a scratch folder where they take `--out`; all exit 0. `build_navigation.py --refresh` rewrote nothing.
+- **Checks**: run_suite 123/123; gate lint 45/45; S44 gate passes; unit tests 74 + 109 + 41 pass.
+- **Change summary**: [change-summary.md](../artifacts/Documentation/change-summary.md).
 
 ## Dependencies
 

@@ -3,9 +3,9 @@
 **Project**: 13 - Split map and navigator to depth
 **Last Updated**: 2026-12-25
 **Total Tasks**: 15
-**Completed**: 14
+**Completed**: 15
 **In Progress**: 0
-**Not Started**: 1
+**Not Started**: 0
 **Blocked**: 0
 
 ## Task List
@@ -26,7 +26,7 @@
 | [T12](T12-tests-and-gates.md) | Tests and gates for the per-level pages | 5 | P0 | Complete | T05, T06, T07, T08 |
 | [T13](T13-measure-the-cost.md) | Measure the rebuild cost against a full rebuild | 5 | P1 | Complete | T05 |
 | [T14](T14-owner-walkthrough.md) | Walk through the per-level pages with the owner | 5 | P1 | Complete | T11, T12 |
-| [T15](T15-docs-and-closeout.md) | Document the per-level pages and close the project | 5 | P0 | Not Started | T09, T10, T13, T14 |
+| [T15](T15-docs-and-closeout.md) | Document the per-level pages and close the project | 5 | P0 | Complete | T09, T10, T13, T14 |
 
 ## Progress Against Schedule
 Schedule set 2026-12-25 ([schedule](../artifacts/Analysis/project-schedule.md)), calendar uncommitted: 27.71 working days for one person on the PERT estimates, plus a 3.37-day buffer. At PRJ-12's recorded pace, about 8–17 hours.
@@ -47,6 +47,7 @@ Schedule set 2026-12-25 ([schedule](../artifacts/Analysis/project-schedule.md)),
 | 2026-12-25 | T12 | 2.25 | about 20 minutes (most tests were written with each task) |
 | 2026-12-25 | T13 | 1.08 | about 1 hour, including three fixes the measurement found |
 | 2026-12-25 | T14 | 1.25 | about 2 hours over two rounds, including the map changes from round 1 (R-034 to R-036) |
+| 2026-12-25 | T15 | 1.67 | about 30 minutes |
 
 ## Blockers
 - None
