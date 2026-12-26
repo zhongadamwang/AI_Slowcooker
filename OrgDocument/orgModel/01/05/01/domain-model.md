@@ -67,6 +67,20 @@ classDiagram
 | MigrationReport | Preview or report of a conversion | here | MigrationTools |
 | ParticipantStereotype | Actor, boundary, control or entity (kept from model 01) | here | CollaborationDiagram |
 
+## Lifecycles
+
+### ProcessNode
+
+```mermaid
+stateDiagram-v2
+    [*] --> Available : (recorded from the collaboration diagram)
+    Available --> Decomposed : (its sub-model folder is created)
+    Available --> Leaf : (ruled a leaf, or out of scope)
+    Leaf --> Decomposed : (decomposed after all)
+    Decomposed --> [*]
+    Leaf --> [*]
+```
+
 ## Relationships to Other Models
 
 - HierarchyMetadata **describes** OrgModel ([the organization's domain model](../../../domain-model.md)).

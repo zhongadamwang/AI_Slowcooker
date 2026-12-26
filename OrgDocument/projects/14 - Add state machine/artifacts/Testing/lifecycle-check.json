@@ -2,8 +2,8 @@
   "format": "lifecycle-check",
   "format_version": "1.0",
   "errors": 0,
-  "warnings": 11,
-  "undecided": 11,
+  "warnings": 0,
+  "undecided": 0,
   "counts": {
     "LC-1": 0,
     "LC-2": 0,
@@ -12,18 +12,26 @@
     "LC-5": 0,
     "LC-6": 0,
     "LC-7": 0,
-    "LC-8": 11
+    "LC-8": 0
   },
-  "lifecycles": [],
+  "lifecycles": [
+    "ChangeRecord",
+    "GitHubIssue",
+    "ModelFolder",
+    "ProcessNode",
+    "ProjectRecord",
+    "TaskFile"
+  ],
   "needs": [
     {
       "class": "ChangeRecord",
       "home": "OrgDocument/orgModel/01/06/domain-model.md",
       "reasons": [
         "has a status or state property",
+        "changed by 'Record the decision'",
         "changed by 'Mark implemented'"
       ],
-      "decision": null,
+      "decision": "lifecycle",
       "reason_without": null
     },
     {
@@ -32,8 +40,8 @@
       "reasons": [
         "changed by 'Log each item with its screen'"
       ],
-      "decision": null,
-      "reason_without": null
+      "decision": "without",
+      "reason_without": "Logged once and handed on as a change record; nothing in the model changes it afterwards"
     },
     {
       "class": "GitHubIssue",
@@ -42,7 +50,7 @@
         "has a status or state property",
         "changed by 'Store the issue'"
       ],
-      "decision": null,
+      "decision": "lifecycle",
       "reason_without": null
     },
     {
@@ -51,8 +59,8 @@
       "reasons": [
         "changed by 'Record the node and refresh the index'"
       ],
-      "decision": null,
-      "reason_without": null
+      "decision": "without",
+      "reason_without": "Rebuilt from the diagrams by each refresh, never edited by hand"
     },
     {
       "class": "ModelFolder",
@@ -61,7 +69,7 @@
         "changed by 'Replace the stubs'",
         "changed by 'Rename folders and rewrite links'"
       ],
-      "decision": null,
+      "decision": "lifecycle",
       "reason_without": null
     },
     {
@@ -72,8 +80,8 @@
         "changed by 'Update model documents'",
         "changed by 'Update process, collaboration, domain model, vocabulary and test cases'"
       ],
-      "decision": null,
-      "reason_without": null
+      "decision": "without",
+      "reason_without": "The whole model, a collection always being updated; the entities in it have their own lifecycles"
     },
     {
       "class": "ProcessNode",
@@ -81,7 +89,7 @@
       "reasons": [
         "has a status or state property"
       ],
-      "decision": null,
+      "decision": "lifecycle",
       "reason_without": null
     },
     {
@@ -90,7 +98,7 @@
       "reasons": [
         "has a status or state property"
       ],
-      "decision": null,
+      "decision": "lifecycle",
       "reason_without": null
     },
     {
@@ -99,8 +107,8 @@
       "reasons": [
         "changed by 'Save progress'"
       ],
-      "decision": null,
-      "reason_without": null
+      "decision": "without",
+      "reason_without": "Workflow progress: a process's state, not a business entity's"
     },
     {
       "class": "SkillRegistry",
@@ -108,8 +116,8 @@
       "reasons": [
         "changed by 'Add it to the catalogue'"
       ],
-      "decision": null,
-      "reason_without": null
+      "decision": "without",
+      "reason_without": "A catalogue that only grows as skills are added"
     },
     {
       "class": "TaskFile",
@@ -120,98 +128,9 @@
         "changed by 'Update status and criteria'",
         "changed by 'Update status'"
       ],
-      "decision": null,
+      "decision": "lifecycle",
       "reason_without": null
     }
   ],
-  "findings": [
-    {
-      "code": "LC-8",
-      "level": "warning",
-      "file": "OrgDocument/orgModel/01/01/domain-model.md",
-      "line": null,
-      "class": "GitHubIssue",
-      "message": "GitHubIssue needs a lifecycle (has a status or state property; changed by 'Store the issue'): add one, or a 'Without a lifecycle' row, in its home OrgDocument/orgModel/01/01/domain-model.md"
-    },
-    {
-      "code": "LC-8",
-      "level": "warning",
-      "file": "OrgDocument/orgModel/01/01/domain-model.md",
-      "line": null,
-      "class": "TaskFile",
-      "message": "TaskFile needs a lifecycle (has a status or state property; changed by 'Record the issue number'; changed by 'Update status and criteria'; changed by 'Update status'): add one, or a 'Without a lifecycle' row, in its home OrgDocument/orgModel/01/01/domain-model.md"
-    },
-    {
-      "code": "LC-8",
-      "level": "warning",
-      "file": "OrgDocument/orgModel/01/05/01/domain-model.md",
-      "line": null,
-      "class": "ProcessNode",
-      "message": "ProcessNode needs a lifecycle (has a status or state property): add one, or a 'Without a lifecycle' row, in its home OrgDocument/orgModel/01/05/01/domain-model.md"
-    },
-    {
-      "code": "LC-8",
-      "level": "warning",
-      "file": "OrgDocument/orgModel/01/05/domain-model.md",
-      "line": null,
-      "class": "ModelFolder",
-      "message": "ModelFolder needs a lifecycle (changed by 'Replace the stubs'; changed by 'Rename folders and rewrite links'): add one, or a 'Without a lifecycle' row, in its home OrgDocument/orgModel/01/05/domain-model.md"
-    },
-    {
-      "code": "LC-8",
-      "level": "warning",
-      "file": "OrgDocument/orgModel/01/06/domain-model.md",
-      "line": null,
-      "class": "ChangeRecord",
-      "message": "ChangeRecord needs a lifecycle (has a status or state property; changed by 'Mark implemented'): add one, or a 'Without a lifecycle' row, in its home OrgDocument/orgModel/01/06/domain-model.md"
-    },
-    {
-      "code": "LC-8",
-      "level": "warning",
-      "file": "OrgDocument/orgModel/01/08/domain-model.md",
-      "line": null,
-      "class": "ProjectState",
-      "message": "ProjectState needs a lifecycle (changed by 'Save progress'): add one, or a 'Without a lifecycle' row, in its home OrgDocument/orgModel/01/08/domain-model.md"
-    },
-    {
-      "code": "LC-8",
-      "level": "warning",
-      "file": "OrgDocument/orgModel/01/08/domain-model.md",
-      "line": null,
-      "class": "SkillRegistry",
-      "message": "SkillRegistry needs a lifecycle (changed by 'Add it to the catalogue'): add one, or a 'Without a lifecycle' row, in its home OrgDocument/orgModel/01/08/domain-model.md"
-    },
-    {
-      "code": "LC-8",
-      "level": "warning",
-      "file": "OrgDocument/orgModel/02/domain-model.md",
-      "line": null,
-      "class": "FeedbackItem",
-      "message": "FeedbackItem needs a lifecycle (changed by 'Log each item with its screen'): add one, or a 'Without a lifecycle' row, in its home OrgDocument/orgModel/02/domain-model.md"
-    },
-    {
-      "code": "LC-8",
-      "level": "warning",
-      "file": "OrgDocument/orgModel/domain-model.md",
-      "line": null,
-      "class": "HierarchyMetadata",
-      "message": "HierarchyMetadata needs a lifecycle (changed by 'Record the node and refresh the index'): add one, or a 'Without a lifecycle' row, in its home OrgDocument/orgModel/domain-model.md"
-    },
-    {
-      "code": "LC-8",
-      "level": "warning",
-      "file": "OrgDocument/orgModel/domain-model.md",
-      "line": null,
-      "class": "OrgModel",
-      "message": "OrgModel needs a lifecycle (changed by 'Refresh metadata and build the map'; changed by 'Update model documents'; changed by 'Update process, collaboration, domain model, vocabulary and test cases'): add one, or a 'Without a lifecycle' row, in its home OrgDocument/orgModel/domain-model.md"
-    },
-    {
-      "code": "LC-8",
-      "level": "warning",
-      "file": "OrgDocument/orgModel/domain-model.md",
-      "line": null,
-      "class": "ProjectRecord",
-      "message": "ProjectRecord needs a lifecycle (has a status or state property): add one, or a 'Without a lifecycle' row, in its home OrgDocument/orgModel/domain-model.md"
-    }
-  ]
+  "findings": []
 }

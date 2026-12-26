@@ -37,4 +37,4 @@ SC-001 to SC-006 in [goals.md](artifacts/Analysis/goals.md): every entity that c
 ---
 **Project Status**: Development — M3 Reached  
 **Last Updated**: 2026-12-25  
-**Next Steps**: T09 — write and check the lifecycles of the six confirmed entities
+**Next Steps**: T10 — tests across the skills; T11 — review the lifecycles with the owner

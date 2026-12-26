@@ -25,7 +25,7 @@ Classify the change, link the affected requirements and record it as Proposed.
 **Skill**: edps-change-management. **Test cases**: [tc-change-001](test-cases/tc-change-001.md)
 
 ### 2. Analyse the impact
-Trace the change up and down the hierarchy and give it a risk level; the Project Owner then accepts or rejects it.
+Trace the change up and down the hierarchy and give it a risk level; the Project Owner then accepts or rejects it, and the decision is recorded on the change.
 
 **Skill**: edps-change-impact-analysis. **Test cases**: [tc-impact-001](test-cases/tc-impact-001.md), [tc-impact-002](test-cases/tc-impact-002.md), [tc-impact-003](test-cases/tc-impact-003.md)
 

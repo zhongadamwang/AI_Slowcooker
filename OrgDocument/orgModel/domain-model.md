@@ -114,6 +114,17 @@ classDiagram
 
 ## Lifecycles
 
+### ProjectRecord
+
+```mermaid
+stateDiagram-v2
+    [*] --> Initialized : Write folders, metadata and registry row / Write folders, plan and tracking
+    Initialized --> Planned : Write project plan and task tracking
+    Planned --> Development : (work on the first task starts)
+    Development --> Complete : (the Project Owner signs off)
+    Complete --> [*]
+```
+
 ### Without a lifecycle
 
 | Class | Reason |

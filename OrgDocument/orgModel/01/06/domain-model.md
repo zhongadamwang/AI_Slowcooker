@@ -73,6 +73,21 @@ classDiagram
 | IntegrationPlan | Where concepts go in the models | here | IntegrationPlanning |
 | RiskLevel | Impact severity (kept from model 01) | here | ImpactReport |
 
+## Lifecycles
+
+### ChangeRecord
+
+```mermaid
+stateDiagram-v2
+    [*] --> Proposed : Write the change record
+    Proposed --> Approved : Record the decision
+    Proposed --> Rejected : Record the decision
+    Approved --> Implemented : Mark implemented
+    Implemented --> Verified : (the updated model is checked)
+    Verified --> [*]
+    Rejected --> [*]
+```
+
 ## Relationships to Other Models
 
 - IntegrationPlan **integrates** DomainConcepts ([the organization's domain model](../../domain-model.md)), which [03 Domain Analysis](../03/main.md) writes.

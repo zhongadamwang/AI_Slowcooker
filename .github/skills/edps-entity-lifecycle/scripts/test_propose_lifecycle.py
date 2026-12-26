@@ -86,6 +86,18 @@ class ApplyTest(Case):
         self.assertEqual([l["class"] for l in section["lifecycles"]], ["Ticket", "Reply"])
         self.assertLess(after.index("### Reply"), after.index("## Business Rules"))
 
+    def test_lifecycles_go_before_the_without_table_with_one_blank_line(self):
+        text = ("## Lifecycles\n\n### Ticket\n\n```mermaid\nstateDiagram-v2\n    [*] --> Open\n```\n\n"
+                "### Without a lifecycle\n\n| Class | Reason |\n|---|---|\n| Reply | Never changed |\n\n## Business Rules\n")
+        block = "### Note\n\n```mermaid\nstateDiagram-v2\n    [*] --> Kept\n```\n"
+        after = pl.insert(pl.insert(text, block), block.replace("Note", "Memo"))
+        self.assertLess(after.index("### Note"), after.index("### Memo"))
+        self.assertLess(after.index("### Memo"), after.index("### Without a lifecycle"))
+        self.assertNotIn("\n\n\n", after)
+        at_end = pl.insert(text.split("\n\n## Business Rules")[0] + "\n", block)
+        self.assertTrue(at_end.endswith("| Reply | Never changed |\n"))
+        self.assertNotIn("\n\n\n", at_end)
+
     def test_section_created_after_entities(self):
         org = self.org()
         home = org / "domain-model.md"  # the organization's: no Lifecycles section, nothing after Entities

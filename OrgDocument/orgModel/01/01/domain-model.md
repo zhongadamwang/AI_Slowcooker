@@ -60,6 +60,36 @@ classDiagram
 | GitHubIssue | An issue on GitHub | here | GitHubIssue |
 | SyncDirection | Which way a sync goes (kept from model 01) | here | IssueSync |
 
+## Lifecycles
+
+### TaskFile
+
+```mermaid
+stateDiagram-v2
+    state "Not Started" as NotStarted
+    state "In Progress" as InProgress
+    [*] --> NotStarted : (generated from the task breakdown)
+    NotStarted --> InProgress : Update status and criteria
+    InProgress --> Blocked : Update status and criteria
+    Blocked --> InProgress : Update status and criteria
+    InProgress --> Completed : Update status and criteria / Update status
+    NotStarted --> Completed : Update status
+    Completed --> NotStarted : Update status
+    Completed --> [*]
+```
+
+**Changes without a state change**: Record the issue number
+
+### GitHubIssue
+
+```mermaid
+stateDiagram-v2
+    [*] --> Open : Store the issue
+    Open --> Closed : (closed on GitHub)
+    Closed --> Open : (reopened on GitHub)
+    Closed --> [*]
+```
+
 ## Relationships to Other Models
 
 - TaskFile **is generated from** TaskBreakdown ([the organization's domain model](../../domain-model.md)), which [04 Planning](../04/main.md) writes.

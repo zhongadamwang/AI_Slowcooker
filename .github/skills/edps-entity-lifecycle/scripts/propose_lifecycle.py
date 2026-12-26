@@ -30,7 +30,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 from check_lifecycles import CREATING, check, class_homes, load_verbs, messages_to_entities  # noqa: E402
-from lifecycle_format import SECTION, SEPARATOR, UNCHANGED, normalise, read  # noqa: E402
+from lifecycle_format import SECTION, SEPARATOR, UNCHANGED, WITHOUT, normalise, read  # noqa: E402
 
 PROPOSED = "%% Proposed from the model: review the states and transitions"
 IRREGULAR = {"log": "Logged", "set": "Set", "put": "Put"}
@@ -80,18 +80,20 @@ def draft(cls, messages, deliverable):
 
 
 def insert(home_text, block):
-    """`home_text` with `block` added at the end of its Lifecycles section, creating the section right after the
-    Entities section and its Exposed from Sub-Domains table (or at the end of the file) when missing. Only the inserted
-    lines are new."""
+    """`home_text` with `block` added after the last lifecycle of its Lifecycles section (before the Without a
+    lifecycle table), creating the section right after the Entities section and its Exposed from Sub-Domains table (or
+    at the end of the file) when missing. Only the inserted lines are new."""
     lines = home_text.split("\n")
     start = next((i for i, l in enumerate(lines) if l.strip() == f"## {SECTION}"), None)
     if start is not None:
         end = next((i for i in range(start + 1, len(lines)) if lines[i].startswith("## ")), len(lines))
-        new = block.rstrip("\n").split("\n") + [""]
-        while end > start + 1 and lines[end - 1].strip() == "":
-            end -= 1
-        return "\n".join(lines[:end] + [""] + new + lines[end:]) if end < len(lines) else \
-            "\n".join(lines[:end] + [""] + block.rstrip("\n").split("\n")) + "\n"
+        at = next((i for i in range(start + 1, end) if lines[i].strip() == f"### {WITHOUT}"), end)
+        while at > start + 1 and lines[at - 1].strip() == "":
+            at -= 1
+        rest = lines[at:]
+        while rest and rest[0].strip() == "":
+            rest = rest[1:]
+        return "\n".join(lines[:at] + [""] + block.rstrip("\n").split("\n") + [""] + rest)
     ent = next((i for i, l in enumerate(lines) if l.strip() == "## Entities"), None)
     section = [f"## {SECTION}", ""] + block.rstrip("\n").split("\n") + [""]
     if ent is not None:
