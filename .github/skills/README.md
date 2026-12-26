@@ -40,6 +40,7 @@ Skills are grouped by category below. `S`-numbers (S00–S44) are **skill IDs**,
 | `edps-domain-extractconcepts` | Identify domain entities and concepts | requirements.json | domain-concepts.json/md | → `edps-domain-alignentities` |
 | `edps-domain-alignentities` | Align concepts with existing org domain models | domain-concepts.json | domain-alignment.json/md | → `edps-domain-proposenewconcepts` |
 | `edps-domain-proposenewconcepts` | Propose new concepts to fill domain gaps | domain-alignment.json | domain-newconcepts.json/md | → `edps-diagram-generatecollaboration` |
+| `edps-entity-lifecycle` | Read and check entity lifecycles: a Mermaid state diagram per business entity in the Lifecycles section of the domain-model.md that defines its class | domain-model.md | lifecycle findings (LC-1 to LC-8) | → `edps-orgmodel-update` |
 
 ### Planning
 | Skill | Purpose | Input | Output | Next Step |

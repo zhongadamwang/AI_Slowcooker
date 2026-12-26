@@ -2,7 +2,7 @@
 
 Complete navigation guide for EDPS (Evolutionary Development Process System) skills documentation.
 
-**Version**: 2.12.0 | **Last Updated**: 2026-12-25 | **Skills**: every folder in this directory with a `SKILL.md` (skill IDs S00–S44, see the [orchestrator's Skill Catalogue](edps-workflow-orchestrator/SKILL.md#skill-catalogue); `edps-migration-tools` is deprecated)
+**Version**: 2.13.0 | **Last Updated**: 2026-12-25 | **Skills**: every folder in this directory with a `SKILL.md` (skill IDs S00–S45, see the [orchestrator's Skill Catalogue](edps-workflow-orchestrator/SKILL.md#skill-catalogue); `edps-migration-tools` is deprecated)
 
 > **Update (November 2026)**: Added `edps-usecase-generatemodel` (S32), `edps-model-validatealignment` (S39), and `edps-ui-generatemodel` (S40) (Project 07), and listed the six `screen-*` skills and `edps-workflow-orchestrator` in the category tables below. Fixed the per-skill documentation links, which pointed at a non-existent nested `.github/skills/` path.
 
@@ -102,6 +102,7 @@ Complete navigation guide for EDPS (Evolutionary Development Process System) ski
 | **edps-domain-alignentities** | Align concepts with existing systems | [Individual skill docs](edps-domain-alignentities/SKILL.md) |
 | **edps-domain-proposenewconcepts** | Propose new concepts for gaps | [Individual skill docs](edps-domain-proposenewconcepts/SKILL.md) |
 | **edps-diagram-generatecollaboration** | Generate system interaction diagrams | [Individual skill docs](edps-diagram-generatecollaboration/SKILL.md) |
+| **edps-entity-lifecycle** | Read and check each business entity's lifecycle, a state diagram kept beside its class in the domain model | [Individual skill docs](edps-entity-lifecycle/SKILL.md) |
 | **edps-model-integration** | Integrate new domain models into existing organizational structures | [Individual skill docs](edps-model-integration/SKILL.md) |
 | **edps-hierarchy-management** | Decompose control-type participants into sub-processes; manage folder structure, metadata, and cross-reference navigation; `--op migrate` absorbs `edps-migration-tools` for non-destructive P1→P3 upgrades | [Individual skill docs](edps-hierarchy-management/SKILL.md) |
 | **edps-documentation-automation** | Auto-generate `main.md`, `process.md`, `collaboration.md`, and `domain-model.md` for each process hierarchy level with level-appropriate content; takes precedence over `edps-orgmodel-update` for the four shared files in hierarchy-managed folders | [Individual skill docs](edps-documentation-automation/SKILL.md) |

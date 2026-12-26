@@ -1,0 +1,28 @@
+{
+  "$schema": "https://edps.dev/schemas/gate/v1.0.0",
+  "skill_id": "S45",
+  "skill_name": "edps-entity-lifecycle",
+  "version": "0.1.0",
+  "gate_type": "completion",
+  "severity": "soft",
+  "description": "Validates that the orgModel the lifecycles are read from is indexed; the lifecycle checks themselves are added with the check command",
+  "checks": [
+    {
+      "id": "hierarchy_index_exists",
+      "type": "artifact_existence",
+      "severity": "hard",
+      "description": "The orgModel index the checks read must exist",
+      "artifacts": [
+        "{repo}/OrgDocument/orgModel/hierarchy-index.json"
+      ],
+      "remediation": "Run edps-hierarchy-management: build_metadata.py --index OrgDocument/orgModel"
+    }
+  ],
+  "quality_score_weight": 0.1,
+  "bypass_allowed": true,
+  "workflow_archetypes": {
+    "standard": "soft",
+    "rapid": "soft",
+    "compliance": "soft"
+  }
+}

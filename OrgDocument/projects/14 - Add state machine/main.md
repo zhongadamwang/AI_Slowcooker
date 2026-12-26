@@ -37,4 +37,4 @@ SC-001 to SC-006 in [goals.md](artifacts/Analysis/goals.md): every entity that c
 ---
 **Project Status**: Development — M1 Reached  
 **Last Updated**: 2026-12-25  
-**Next Steps**: T02 — create edps-entity-lifecycle: read and check lifecycles
+**Next Steps**: T03 — compare lifecycles with the messages; T04 — find the entities that need a lifecycle

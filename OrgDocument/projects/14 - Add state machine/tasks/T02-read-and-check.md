@@ -4,7 +4,7 @@
 **Phase**: Phase 2 - The Lifecycle Skill  
 **Priority**: P0-Critical  
 **Estimated Effort**: 2.17 person-days (PERT; calibrated 0.7–1.3 h)  
-**Status**: Not Started  
+**Status**: Complete  
 **Assigned**: Developer  
 **Created**: 2026-12-25  
 **Last Updated**: 2026-12-25
@@ -28,9 +28,17 @@ Covers R-003, R-007, R-018, R-020, R-021 (goals SC-002, SC-005).
 
 ## Acceptance Criteria
 
-- [ ] Fixtures for each check pass and fail as designed
-- [ ] The checker runs over the whole orgModel in under a second
-- [ ] No mention of this project in the skill
+- [x] Fixtures for each check pass and fail as designed (23 tests in `test_lifecycle_format.py`)
+- [x] The checker runs over the whole orgModel in under a second (15 files in 0.04 s; no Lifecycles sections yet, so no findings)
+- [x] No mention of this project in the skill
+
+## Work Done (2026-12-25)
+
+- New skill `edps-entity-lifecycle` 0.1.0 (S45): `SKILL.md`, [lifecycle format 1.0](../../../../.github/skills/edps-entity-lifecycle/references/lifecycle-format.md), `scripts/lifecycle_format.py` and its tests.
+- The reader takes each `### <Class>` block of a `## Lifecycles` section into states (with display names), transitions (with labels and file lines) and the "changes without a state change" entries; it reads the `Without a lifecycle` table; it finds the classes a file defines from its Entities table.
+- Checks LC-1 to LC-4 (errors) and LC-7 (warning) with file lines; text or `--json`; exit 1 on errors.
+- To keep the integration suite passing, the skill gets a starter gate (the orgModel index exists) and its catalogue entry now rather than in T07: orchestrator 2.3.0 (S45, Domain), INDEX 2.13.0, README row. T07 gives the gate its real checks.
+- run_suite 126/126; gate lint 46/46.
 
 ## Dependencies
 
