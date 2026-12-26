@@ -7,7 +7,7 @@
   "created": "2026-12-25",
   "last_updated": "2026-12-25",
   "status": "Planning",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "evolution_history": [
     {
       "version": "1.0.0",
@@ -28,6 +28,12 @@
       "date": "2026-12-25",
       "change": "Goals SC-001 to SC-006 and tasks T01-T12 in five phases",
       "changed_by": "edps-goals-extract, edps-plan-derivetasks"
+    },
+    {
+      "version": "1.3.0",
+      "date": "2026-12-25",
+      "change": "Effort estimates (16.07 person-days PERT, about 5-10 hours calibrated) and schedule with milestones M1-M5",
+      "changed_by": "edps-plan-estimateeffort, edps-plan-buildschedule"
     }
   ],
   "linked_orgmodel": null,
@@ -35,6 +41,8 @@
     "edps-project-document-management",
     "edps-requirements-ingest",
     "edps-goals-extract",
-    "edps-plan-derivetasks"
+    "edps-plan-derivetasks",
+    "edps-plan-estimateeffort",
+    "edps-plan-buildschedule"
   ]
 }

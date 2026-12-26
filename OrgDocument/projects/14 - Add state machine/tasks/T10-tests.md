@@ -3,7 +3,7 @@
 **Task ID**: T10  
 **Phase**: Phase 5 - Verify and Release  
 **Priority**: P0-Critical  
-**Estimated Effort**: TBD  
+**Estimated Effort**: 1.08 person-days (PERT; calibrated 0.3–0.6 h)  
 **Status**: Not Started  
 **Assigned**: Developer  
 **Created**: 2026-12-25  

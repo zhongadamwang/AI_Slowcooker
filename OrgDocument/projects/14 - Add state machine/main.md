@@ -7,7 +7,7 @@ Add state machines to the EDPS skill system: each business entity in the orgMode
 
 **Archetype**: flat  
 **Collaboration Mode**: Solo  
-**Status**: Planning — Tasks Defined  
+**Status**: Planning — Scheduled  
 **Created**: 2026-12-25  
 **Branch**: `iteration-9` (started from `main` at `119cb01`)  
 
@@ -32,9 +32,9 @@ Add state machines to the EDPS skill system: each business entity in the orgMode
 SC-001 to SC-006 in [goals.md](artifacts/Analysis/goals.md): every entity that changes has a lifecycle at its class home, or is recorded as needing none; the check reports structure and message mismatches as warnings; the skill proposes the list and drafts; existing skills keep lifecycles; the skill is generic, gated and tested; the owner confirms the lifecycles are useful.
 
 ## Timeline
-To be defined in [project-plan.md](project-plan.md).
+16.07 person-days on the conventional estimates (one person, calendar uncommitted); about 5–10 hours of work at the recorded pace of PRJ-12 and PRJ-13. Milestones M1–M5 in the [milestone plan](artifacts/Analysis/milestone-plan.md); [schedule](artifacts/Analysis/project-schedule.md).
 
 ---
-**Project Status**: Planning — Tasks Defined  
+**Project Status**: Planning — Scheduled  
 **Last Updated**: 2026-12-25  
-**Next Steps**: Effort estimates and schedule, then T01 (design)
+**Next Steps**: T01 — design the lifecycle notation and the checks, with worked examples, for the owner's approval

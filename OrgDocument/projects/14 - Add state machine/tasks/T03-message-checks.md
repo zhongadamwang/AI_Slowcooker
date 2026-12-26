@@ -3,7 +3,7 @@
 **Task ID**: T03  
 **Phase**: Phase 2 - The Lifecycle Skill  
 **Priority**: P0-Critical  
-**Estimated Effort**: TBD  
+**Estimated Effort**: 1.67 person-days (PERT; calibrated 0.5–1.0 h)  
 **Status**: Not Started  
 **Assigned**: Developer  
 **Created**: 2026-12-25  

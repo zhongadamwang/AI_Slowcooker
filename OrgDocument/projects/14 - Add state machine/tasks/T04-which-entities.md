@@ -3,7 +3,7 @@
 **Task ID**: T04  
 **Phase**: Phase 2 - The Lifecycle Skill  
 **Priority**: P1-High  
-**Estimated Effort**: TBD  
+**Estimated Effort**: 1.08 person-days (PERT; calibrated 0.3–0.6 h)  
 **Status**: Not Started  
 **Assigned**: Developer  
 **Created**: 2026-12-25  

@@ -3,7 +3,7 @@
 **Task ID**: T08  
 **Phase**: Phase 4 - This Organization's Lifecycles  
 **Priority**: P0-Critical  
-**Estimated Effort**: TBD  
+**Estimated Effort**: 0.62 person-days (PERT; calibrated 0.2–0.4 h)  
 **Status**: Not Started  
 **Assigned**: Developer  
 **Created**: 2026-12-25  

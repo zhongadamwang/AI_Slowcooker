@@ -3,8 +3,8 @@
 **Project ID**: PRJ-14  
 **Archetype**: flat  
 **Start Date**: 2026-12-25  
-**Target Completion**: TBD  
-**Status**: Planning — Tasks Defined  
+**Target Completion**: working day 16.07 (calendar uncommitted); about 5–10 hours of work  
+**Status**: Planning — Scheduled  
 
 ## Executive Summary
 The orgModel describes each business entity by its properties, relationships and the messages that use it, but not by the states it moves through. This project adds a state machine for each entity's lifecycle, kept beside its domain model, written and checked by the skills.

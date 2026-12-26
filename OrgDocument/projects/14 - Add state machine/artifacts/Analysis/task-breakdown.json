@@ -20,7 +20,7 @@
         "T01"
       ],
       "dependencies": [],
-      "estimated_duration": "TBD"
+      "estimated_duration": "1.62 person-days"
     },
     {
       "phase_id": "P2",
@@ -35,7 +35,7 @@
       "dependencies": [
         "P1"
       ],
-      "estimated_duration": "TBD"
+      "estimated_duration": "6.59 person-days"
     },
     {
       "phase_id": "P3",
@@ -48,7 +48,7 @@
       "dependencies": [
         "P2"
       ],
-      "estimated_duration": "TBD"
+      "estimated_duration": "2.16 person-days"
     },
     {
       "phase_id": "P4",
@@ -61,7 +61,7 @@
       "dependencies": [
         "P3"
       ],
-      "estimated_duration": "TBD"
+      "estimated_duration": "2.79 person-days"
     },
     {
       "phase_id": "P5",
@@ -75,7 +75,7 @@
       "dependencies": [
         "P4"
       ],
-      "estimated_duration": "TBD"
+      "estimated_duration": "2.91 person-days"
     }
   ],
   "tasks": [
@@ -86,7 +86,7 @@
       "category": "design",
       "phase": "Phase 1 - Design",
       "priority": "P0",
-      "estimated_effort": "TBD",
+      "estimated_effort": 1.62,
       "acceptance_criteria": [
         {
           "criterion": "A design note in artifacts/Design covers each item above",
@@ -140,7 +140,7 @@
       "category": "development",
       "phase": "Phase 2 - The Lifecycle Skill",
       "priority": "P0",
-      "estimated_effort": "TBD",
+      "estimated_effort": 2.17,
       "acceptance_criteria": [
         {
           "criterion": "Fixtures for each check pass and fail as designed",
@@ -193,7 +193,7 @@
       "category": "development",
       "phase": "Phase 2 - The Lifecycle Skill",
       "priority": "P0",
-      "estimated_effort": "TBD",
+      "estimated_effort": 1.67,
       "acceptance_criteria": [
         {
           "criterion": "Fixtures cover a matched message, an unmatched one, a missing message and an entity used at another level",
@@ -241,7 +241,7 @@
       "category": "development",
       "phase": "Phase 2 - The Lifecycle Skill",
       "priority": "P1",
-      "estimated_effort": "TBD",
+      "estimated_effort": 1.08,
       "acceptance_criteria": [
         {
           "criterion": "The list for a fixture orgModel matches the rule",
@@ -286,7 +286,7 @@
       "category": "development",
       "phase": "Phase 2 - The Lifecycle Skill",
       "priority": "P1",
-      "estimated_effort": "TBD",
+      "estimated_effort": 1.67,
       "acceptance_criteria": [
         {
           "criterion": "A draft for a fixture entity passes the checks",
@@ -339,7 +339,7 @@
       "category": "integration",
       "phase": "Phase 3 - Integration",
       "priority": "P1",
-      "estimated_effort": "TBD",
+      "estimated_effort": 1.08,
       "acceptance_criteria": [
         {
           "criterion": "A test regenerates a fixture model with a Lifecycles section and keeps it",
@@ -383,7 +383,7 @@
       "category": "integration",
       "phase": "Phase 3 - Integration",
       "priority": "P1",
-      "estimated_effort": "TBD",
+      "estimated_effort": 1.08,
       "acceptance_criteria": [
         {
           "criterion": "Gate lint passes",
@@ -439,7 +439,7 @@
       "category": "deployment",
       "phase": "Phase 4 - This Organization's Lifecycles",
       "priority": "P0",
-      "estimated_effort": "TBD",
+      "estimated_effort": 0.62,
       "acceptance_criteria": [
         {
           "criterion": "The owner confirms the list",
@@ -484,7 +484,7 @@
       "category": "deployment",
       "phase": "Phase 4 - This Organization's Lifecycles",
       "priority": "P0",
-      "estimated_effort": "TBD",
+      "estimated_effort": 2.17,
       "acceptance_criteria": [
         {
           "criterion": "Every confirmed entity has a lifecycle that renders on GitHub",
@@ -546,7 +546,7 @@
       "category": "testing",
       "phase": "Phase 5 - Verify and Release",
       "priority": "P0",
-      "estimated_effort": "TBD",
+      "estimated_effort": 1.08,
       "acceptance_criteria": [
         {
           "criterion": "run_suite.py and gate lint pass",
@@ -602,7 +602,7 @@
       "category": "testing",
       "phase": "Phase 5 - Verify and Release",
       "priority": "P1",
-      "estimated_effort": "TBD",
+      "estimated_effort": 0.71,
       "acceptance_criteria": [
         {
           "criterion": "The owner confirms the lifecycles read correctly",
@@ -642,7 +642,7 @@
       "category": "documentation",
       "phase": "Phase 5 - Verify and Release",
       "priority": "P0",
-      "estimated_effort": "TBD",
+      "estimated_effort": 1.12,
       "acceptance_criteria": [
         {
           "criterion": "Every command in the SKILL.md files runs",
@@ -708,7 +708,7 @@
       "T03",
       "T05",
       "T09",
-      "T11",
+      "T10",
       "T12"
     ],
     "parallel_tracks": [

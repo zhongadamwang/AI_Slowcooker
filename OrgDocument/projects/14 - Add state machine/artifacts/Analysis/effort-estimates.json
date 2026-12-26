@@ -1,0 +1,457 @@
+{
+  "project_id": "PRJ-14",
+  "generated_at": "2026-12-25T00:00:00Z",
+  "estimation_methods": [
+    "PERT",
+    "complexity-points",
+    "historical-analogy",
+    "risk-adjustment"
+  ],
+  "historical_data_used": true,
+  "historical_basis": {
+    "PRJ-12 T12-T26": "34.88 person-days (PERT) done in about 15 hours on 2026-12-24",
+    "PRJ-13 T01-T15": "27.71 person-days (PERT) done in about 13.5 hours on 2026-12-25",
+    "pace_factor": {
+      "low": 0.3,
+      "high": 0.6,
+      "measured": 0.46,
+      "meaning": "hours of work per estimated person-day, both projects together"
+    }
+  },
+  "total_project_estimate": {
+    "optimistic_days": 8.0,
+    "most_likely_days": 14.5,
+    "pessimistic_days": 30.5,
+    "expected_days": 16.07,
+    "standard_deviation": 1.13,
+    "confidence_interval_80": {
+      "min": 14.62,
+      "max": 17.52
+    },
+    "confidence_interval_95": {
+      "min": 13.85,
+      "max": 18.29
+    },
+    "calibrated_hours": {
+      "low": 4.8,
+      "high": 9.6
+    }
+  },
+  "estimation_factors": {
+    "team_experience": "built and revised the orgModel skills on this codebase",
+    "technology_familiarity": "familiar: Python checkers over Markdown and Mermaid; state diagrams new to the skills",
+    "project_complexity": "moderate",
+    "requirements_clarity": "good: all open questions answered; T01 settles the notation and matching rules",
+    "integration_complexity": "moderate: a new skill, two writing skills keep its section, and the catalogue and gate"
+  },
+  "task_estimates": [
+    {
+      "task_id": "T01",
+      "title": "Design the lifecycle notation and the checks",
+      "category": "design",
+      "pert_estimate": {
+        "optimistic_days": 0.75,
+        "most_likely_days": 1.5,
+        "pessimistic_days": 3,
+        "expected_days": 1.62,
+        "variance": 0.141
+      },
+      "risk_adjusted_days": 1.62,
+      "risk_multiplier": 1.0,
+      "complexity_factors": {
+        "technical_complexity": 2,
+        "business_logic_complexity": 3,
+        "integration_complexity": 2,
+        "uncertainty_factor": 3,
+        "total_story_points": 2.5
+      },
+      "risk_factors": [
+        {
+          "risk": "Lifecycles drawn for the example become the design for all entities",
+          "mitigation": "Keep the examples as examples; the rules decide, and T09 writes the rest"
+        }
+      ],
+      "confidence_percent": 64,
+      "analogy": "PRJ-13 T01 (2.17 pd; about 2.5 h)",
+      "rationale": "Design note with two worked lifecycles; settles syntax, message matching, recorded decisions and check codes. The owner's review is the main uncertainty.",
+      "calibrated_hours": {
+        "low": 0.5,
+        "high": 1.0
+      }
+    },
+    {
+      "task_id": "T02",
+      "title": "Read and check lifecycles",
+      "category": "development",
+      "pert_estimate": {
+        "optimistic_days": 1,
+        "most_likely_days": 2,
+        "pessimistic_days": 4,
+        "expected_days": 2.17,
+        "variance": 0.25
+      },
+      "risk_adjusted_days": 2.17,
+      "risk_multiplier": 1.0,
+      "complexity_factors": {
+        "technical_complexity": 3,
+        "business_logic_complexity": 2,
+        "integration_complexity": 2,
+        "uncertainty_factor": 3,
+        "total_story_points": 2.5
+      },
+      "risk_factors": [
+        {
+          "risk": "Mermaid's state diagram syntax is broad",
+          "mitigation": "Support the subset the design names and report anything else as unreadable, never silently drop it"
+        }
+      ],
+      "confidence_percent": 64,
+      "analogy": "PRJ-13 T02 (2.75 pd; about 1 h)",
+      "rationale": "New skill folder, a reader for a subset of stateDiagram-v2 and the structural checks; Mermaid's syntax breadth is the risk.",
+      "calibrated_hours": {
+        "low": 0.7,
+        "high": 1.3
+      }
+    },
+    {
+      "task_id": "T03",
+      "title": "Compare lifecycles with the messages",
+      "category": "development",
+      "pert_estimate": {
+        "optimistic_days": 1,
+        "most_likely_days": 1.5,
+        "pessimistic_days": 3,
+        "expected_days": 1.67,
+        "variance": 0.111
+      },
+      "risk_adjusted_days": 1.67,
+      "risk_multiplier": 1.0,
+      "complexity_factors": {
+        "technical_complexity": 3,
+        "business_logic_complexity": 3,
+        "integration_complexity": 3,
+        "uncertainty_factor": 3,
+        "total_story_points": 3.0
+      },
+      "risk_factors": [
+        {
+          "risk": "Message text changes and breaks the links",
+          "mitigation": "The warning names the message and the closest transition, so fixing it is quick"
+        }
+      ],
+      "confidence_percent": 64,
+      "analogy": "PRJ-13 T03 (2.17 pd; about 30 min)",
+      "rationale": "Reads every collaboration diagram's messages and class homes through the hierarchy metadata, and the navigator's verbs; matching rules from T01.",
+      "calibrated_hours": {
+        "low": 0.5,
+        "high": 1.0
+      }
+    },
+    {
+      "task_id": "T04",
+      "title": "Find the entities that need a lifecycle",
+      "category": "development",
+      "pert_estimate": {
+        "optimistic_days": 0.5,
+        "most_likely_days": 1,
+        "pessimistic_days": 2,
+        "expected_days": 1.08,
+        "variance": 0.062
+      },
+      "risk_adjusted_days": 1.08,
+      "risk_multiplier": 1.0,
+      "complexity_factors": {
+        "technical_complexity": 2,
+        "business_logic_complexity": 2,
+        "integration_complexity": 2,
+        "uncertainty_factor": 3,
+        "total_story_points": 2.25
+      },
+      "risk_factors": [
+        {
+          "risk": "The rule lists almost every entity, since most are written by some message",
+          "mitigation": "Show the reason per entity so the owner can rule out many at once"
+        }
+      ],
+      "confidence_percent": 76,
+      "analogy": "—",
+      "rationale": "A rule over class properties and messages, plus a place to record the owner's decisions.",
+      "calibrated_hours": {
+        "low": 0.3,
+        "high": 0.6
+      }
+    },
+    {
+      "task_id": "T05",
+      "title": "Propose draft lifecycles",
+      "category": "development",
+      "pert_estimate": {
+        "optimistic_days": 1,
+        "most_likely_days": 1.5,
+        "pessimistic_days": 3,
+        "expected_days": 1.67,
+        "variance": 0.111
+      },
+      "risk_adjusted_days": 1.67,
+      "risk_multiplier": 1.0,
+      "complexity_factors": {
+        "technical_complexity": 3,
+        "business_logic_complexity": 3,
+        "integration_complexity": 2,
+        "uncertainty_factor": 3,
+        "total_story_points": 2.75
+      },
+      "risk_factors": [
+        {
+          "risk": "Drafts look final and are accepted without thought",
+          "mitigation": "Mark drafts as proposed; the owner reviews each in T09"
+        }
+      ],
+      "confidence_percent": 64,
+      "analogy": "—",
+      "rationale": "Drafts from status values and message order; writing one section without touching the rest of the file needs care.",
+      "calibrated_hours": {
+        "low": 0.5,
+        "high": 1.0
+      }
+    },
+    {
+      "task_id": "T06",
+      "title": "Existing skills keep lifecycles and run the check",
+      "category": "integration",
+      "pert_estimate": {
+        "optimistic_days": 0.5,
+        "most_likely_days": 1,
+        "pessimistic_days": 2,
+        "expected_days": 1.08,
+        "variance": 0.062
+      },
+      "risk_adjusted_days": 1.08,
+      "risk_multiplier": 1.0,
+      "complexity_factors": {
+        "technical_complexity": 2,
+        "business_logic_complexity": 2,
+        "integration_complexity": 3,
+        "uncertainty_factor": 2,
+        "total_story_points": 2.25
+      },
+      "risk_factors": [
+        {
+          "risk": "A skill rewrites the whole domain-model.md",
+          "mitigation": "Test with a fixture that has a lifecycle, in each writing skill"
+        }
+      ],
+      "confidence_percent": 84,
+      "analogy": "PRJ-13 T09 (0.54 pd; about 10 min)",
+      "rationale": "Two skills' instructions and templates keep the section and run the check; finding any other writer of domain-model.md.",
+      "calibrated_hours": {
+        "low": 0.3,
+        "high": 0.6
+      }
+    },
+    {
+      "task_id": "T07",
+      "title": "Gate, catalogue and suite for the new skill",
+      "category": "integration",
+      "pert_estimate": {
+        "optimistic_days": 0.5,
+        "most_likely_days": 1,
+        "pessimistic_days": 2,
+        "expected_days": 1.08,
+        "variance": 0.062
+      },
+      "risk_adjusted_days": 1.08,
+      "risk_multiplier": 1.0,
+      "complexity_factors": {
+        "technical_complexity": 1,
+        "business_logic_complexity": 1,
+        "integration_complexity": 2,
+        "uncertainty_factor": 1,
+        "total_story_points": 1.25
+      },
+      "risk_factors": [
+        {
+          "risk": "The description cap of 1,024 characters",
+          "mitigation": "Run the full suite, which checks it"
+        }
+      ],
+      "confidence_percent": 96,
+      "analogy": "PRJ-13 T04 part (S44 catalogue, gate)",
+      "rationale": "Gate file, catalogue row, INDEX and README rows, suite entry.",
+      "calibrated_hours": {
+        "low": 0.3,
+        "high": 0.6
+      }
+    },
+    {
+      "task_id": "T08",
+      "title": "Confirm which of this organization's entities need a lifecycle",
+      "category": "deployment",
+      "pert_estimate": {
+        "optimistic_days": 0.25,
+        "most_likely_days": 0.5,
+        "pessimistic_days": 1.5,
+        "expected_days": 0.62,
+        "variance": 0.043
+      },
+      "risk_adjusted_days": 0.62,
+      "risk_multiplier": 1.0,
+      "complexity_factors": {
+        "technical_complexity": 1,
+        "business_logic_complexity": 2,
+        "integration_complexity": 1,
+        "uncertainty_factor": 4,
+        "total_story_points": 2.0
+      },
+      "risk_factors": [
+        {
+          "risk": "Too many entities to review one by one",
+          "mitigation": "Group them by model and reason"
+        }
+      ],
+      "confidence_percent": 52,
+      "analogy": "—",
+      "rationale": "Mostly the owner's time over a list of up to 54 entities.",
+      "calibrated_hours": {
+        "low": 0.2,
+        "high": 0.4
+      }
+    },
+    {
+      "task_id": "T09",
+      "title": "Write and check this organization's lifecycles",
+      "category": "deployment",
+      "pert_estimate": {
+        "optimistic_days": 1,
+        "most_likely_days": 2,
+        "pessimistic_days": 4,
+        "expected_days": 2.17,
+        "variance": 0.25
+      },
+      "risk_adjusted_days": 2.17,
+      "risk_multiplier": 1.0,
+      "complexity_factors": {
+        "technical_complexity": 2,
+        "business_logic_complexity": 3,
+        "integration_complexity": 2,
+        "uncertainty_factor": 4,
+        "total_story_points": 2.75
+      },
+      "risk_factors": [
+        {
+          "risk": "Lifecycles expose messages that are inconsistent today",
+          "mitigation": "Record each as a finding; fix the model only with the owner's agreement"
+        }
+      ],
+      "confidence_percent": 52,
+      "analogy": "PRJ-10 (orgModel revisions)",
+      "rationale": "Propose, refine and apply lifecycles for the confirmed entities and clear the warnings; inconsistent messages may surface.",
+      "calibrated_hours": {
+        "low": 0.7,
+        "high": 1.3
+      }
+    },
+    {
+      "task_id": "T10",
+      "title": "Tests across the skills",
+      "category": "testing",
+      "pert_estimate": {
+        "optimistic_days": 0.5,
+        "most_likely_days": 1,
+        "pessimistic_days": 2,
+        "expected_days": 1.08,
+        "variance": 0.062
+      },
+      "risk_adjusted_days": 1.08,
+      "risk_multiplier": 1.0,
+      "complexity_factors": {
+        "technical_complexity": 2,
+        "business_logic_complexity": 1,
+        "integration_complexity": 2,
+        "uncertainty_factor": 2,
+        "total_story_points": 1.75
+      },
+      "risk_factors": [
+        {
+          "risk": "Tests depend on this orgModel",
+          "mitigation": "Use fixtures; check the real orgModel only when present"
+        }
+      ],
+      "confidence_percent": 84,
+      "analogy": "PRJ-13 T12 (2.25 pd; about 20 min)",
+      "rationale": "Most tests are written with each task; this closes the gaps and checks independence from the orgModel.",
+      "calibrated_hours": {
+        "low": 0.3,
+        "high": 0.6
+      }
+    },
+    {
+      "task_id": "T11",
+      "title": "Review the lifecycles with the owner",
+      "category": "testing",
+      "pert_estimate": {
+        "optimistic_days": 0.25,
+        "most_likely_days": 0.5,
+        "pessimistic_days": 2,
+        "expected_days": 0.71,
+        "variance": 0.085
+      },
+      "risk_adjusted_days": 0.71,
+      "risk_multiplier": 1.0,
+      "complexity_factors": {
+        "technical_complexity": 1,
+        "business_logic_complexity": 2,
+        "integration_complexity": 1,
+        "uncertainty_factor": 4,
+        "total_story_points": 2.0
+      },
+      "risk_factors": [
+        {
+          "risk": "Feedback reopens the design",
+          "mitigation": "Keep refinements within the design; larger changes become new tasks"
+        }
+      ],
+      "confidence_percent": 52,
+      "analogy": "PRJ-13 T14 (1.25 pd; about 2 h over two rounds)",
+      "rationale": "The owner's time; feedback may add fixes.",
+      "calibrated_hours": {
+        "low": 0.2,
+        "high": 0.4
+      }
+    },
+    {
+      "task_id": "T12",
+      "title": "Document the lifecycles and close the project",
+      "category": "documentation",
+      "pert_estimate": {
+        "optimistic_days": 0.75,
+        "most_likely_days": 1,
+        "pessimistic_days": 2,
+        "expected_days": 1.12,
+        "variance": 0.043
+      },
+      "risk_adjusted_days": 1.12,
+      "risk_multiplier": 1.0,
+      "complexity_factors": {
+        "technical_complexity": 1,
+        "business_logic_complexity": 1,
+        "integration_complexity": 2,
+        "uncertainty_factor": 1,
+        "total_story_points": 1.25
+      },
+      "risk_factors": [
+        {
+          "risk": "Docs drift from the scripts",
+          "mitigation": "Run the documented commands as part of the check"
+        }
+      ],
+      "confidence_percent": 96,
+      "analogy": "PRJ-13 T15 (1.67 pd; about 30 min)",
+      "rationale": "SKILL.md files, catalogue, change summary, sign-off.",
+      "calibrated_hours": {
+        "low": 0.3,
+        "high": 0.7
+      }
+    }
+  ]
+}
