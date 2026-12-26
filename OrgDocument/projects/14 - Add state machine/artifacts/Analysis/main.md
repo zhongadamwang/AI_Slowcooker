@@ -3,4 +3,5 @@
 ## Purpose
 Generated analysis outputs: requirements, goals, task breakdown, estimates and schedule.
 
-No content has been added yet.
+## Contents
+- [`requirements.md`](requirements.md) — Requirements R-001 to R-021 and the answered open questions ([JSON](requirements.json))

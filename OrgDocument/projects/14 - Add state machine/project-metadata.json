@@ -6,8 +6,8 @@
   "collaboration_mode": "solo",
   "created": "2026-12-25",
   "last_updated": "2026-12-25",
-  "status": "Initialized",
-  "version": "1.0.0",
+  "status": "Analysis",
+  "version": "1.1.0",
   "evolution_history": [
     {
       "version": "1.0.0",
@@ -16,10 +16,17 @@
       "archetype": "flat",
       "collaboration_mode": "solo",
       "changed_by": "edps-project-document-management"
+    },
+    {
+      "version": "1.1.0",
+      "date": "2026-12-25",
+      "change": "Requirements R-001 to R-021 from the description and the answers to OQ-1 to OQ-4",
+      "changed_by": "edps-requirements-ingest"
     }
   ],
   "linked_orgmodel": null,
   "skills_used": [
-    "edps-project-document-management"
+    "edps-project-document-management",
+    "edps-requirements-ingest"
   ]
 }

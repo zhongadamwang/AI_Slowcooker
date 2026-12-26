@@ -1,0 +1,294 @@
+{
+  "project_id": "PRJ-14",
+  "generated_at": "2026-12-25T00:00:00Z",
+  "source_files": [
+    "state-machine-description.md",
+    "open-question-answers.md"
+  ],
+  "total_requirements": 21,
+  "requirements": [
+    {
+      "id": "R-001",
+      "source_file": "state-machine-description.md",
+      "location_hint": "Intake: scope",
+      "section": "Problem",
+      "text": "Today the orgModel describes each business entity by its properties, its relationships and the messages that read or change it, but not by the states it moves through.",
+      "tags": [
+        "assumption"
+      ],
+      "confidence": 0.9
+    },
+    {
+      "id": "R-002",
+      "source_file": "state-machine-description.md",
+      "location_hint": "Intake: scope",
+      "section": "Lifecycles",
+      "text": "Each business entity whose state changes shall have a lifecycle: a state machine of its states and the transitions between them.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.9
+    },
+    {
+      "id": "R-003",
+      "source_file": "state-machine-description.md",
+      "location_hint": "Intake: scope",
+      "section": "Lifecycles",
+      "text": "Lifecycles shall be built and checked by the skills, not only written by hand.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.9
+    },
+    {
+      "id": "R-004",
+      "source_file": "state-machine-description.md",
+      "location_hint": "Intake: scope",
+      "section": "Lifecycles",
+      "text": "The entities of this organization's orgModel (01, 02, 03 and the organization's master data) shall get their lifecycles within this project.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.7
+    },
+    {
+      "id": "R-005",
+      "source_file": "state-machine-description.md",
+      "location_hint": "Intake: scope",
+      "section": "Scope",
+      "text": "Showing lifecycles on the Org Model Map or in the Process Navigator is out of scope for this project.",
+      "tags": [
+        "constraint"
+      ],
+      "confidence": 0.9
+    },
+    {
+      "id": "R-006",
+      "source_file": "state-machine-description.md",
+      "location_hint": "Intake: scope",
+      "section": "Scope",
+      "text": "States of processes or workflows themselves (for example a project's or a task's workflow as a process) are out of scope; only entity lifecycles are modelled.",
+      "tags": [
+        "constraint"
+      ],
+      "confidence": 0.9
+    },
+    {
+      "id": "R-007",
+      "source_file": "open-question-answers.md",
+      "location_hint": "OQ-1",
+      "section": "Where lifecycles live",
+      "text": "An entity's lifecycle shall be a Mermaid stateDiagram-v2 block in a \"## Lifecycles\" section of the domain-model.md where the entity's class is defined.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.9
+    },
+    {
+      "id": "R-008",
+      "source_file": "open-question-answers.md",
+      "location_hint": "OQ-1",
+      "section": "Where lifecycles live",
+      "text": "An entity used at a level other than its class's home shall use the lifecycle kept at the home; the lifecycle shall not be repeated at the levels that use it.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.7
+    },
+    {
+      "id": "R-009",
+      "source_file": "open-question-answers.md",
+      "location_hint": "OQ-1",
+      "section": "Where lifecycles live",
+      "text": "A lifecycle shall render as a diagram on GitHub, so it is readable beside the class diagram without other tools.",
+      "tags": [
+        "nonfunctional"
+      ],
+      "confidence": 0.7
+    },
+    {
+      "id": "R-010",
+      "source_file": "open-question-answers.md",
+      "location_hint": "OQ-2",
+      "section": "Messages and transitions",
+      "text": "A transition may name the message that causes it, by the message's text in a collaboration diagram.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.9
+    },
+    {
+      "id": "R-011",
+      "source_file": "open-question-answers.md",
+      "location_hint": "OQ-2",
+      "section": "Messages and transitions",
+      "text": "A check shall warn when a message changes an entity (a deliverable verb such as Write, Update, Record or Create) and no transition of the entity's lifecycle matches it.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.9
+    },
+    {
+      "id": "R-012",
+      "source_file": "open-question-answers.md",
+      "location_hint": "OQ-2",
+      "section": "Messages and transitions",
+      "text": "A check shall warn when a transition names a message that no collaboration diagram contains.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.9
+    },
+    {
+      "id": "R-013",
+      "source_file": "open-question-answers.md",
+      "location_hint": "OQ-2",
+      "section": "Messages and transitions",
+      "text": "Mismatches between lifecycles and messages shall be warnings, not errors.",
+      "tags": [
+        "constraint"
+      ],
+      "confidence": 0.9
+    },
+    {
+      "id": "R-014",
+      "source_file": "open-question-answers.md",
+      "location_hint": "OQ-2",
+      "section": "Messages and transitions",
+      "text": "The verbs that count as changing an entity shall be the same deliverable verbs the Process Navigator uses, including the organization's own override.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.7
+    },
+    {
+      "id": "R-015",
+      "source_file": "open-question-answers.md",
+      "location_hint": "OQ-3",
+      "section": "Which entities",
+      "text": "An entity shall need a lifecycle when its class has a status or state property, or when a message changes it; enumerations and reference data shall not.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.9
+    },
+    {
+      "id": "R-016",
+      "source_file": "open-question-answers.md",
+      "location_hint": "OQ-3",
+      "section": "Which entities",
+      "text": "The skill shall propose which entities need a lifecycle and the owner shall confirm the list; an entity confirmed to need none shall not be flagged again.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.9
+    },
+    {
+      "id": "R-017",
+      "source_file": "open-question-answers.md",
+      "location_hint": "OQ-4",
+      "section": "Skills",
+      "text": "A new skill shall propose lifecycles from the model: the entity's status or state property and its values, and the messages that change the entity.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.9
+    },
+    {
+      "id": "R-018",
+      "source_file": "open-question-answers.md",
+      "location_hint": "OQ-4",
+      "section": "Skills",
+      "text": "The new skill shall check each lifecycle: well-formed Mermaid, one initial state, every state reachable from it, and the message checks of R-011 and R-012.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.9
+    },
+    {
+      "id": "R-019",
+      "source_file": "open-question-answers.md",
+      "location_hint": "OQ-4",
+      "section": "Skills",
+      "text": "The skills that write domain models and collaboration diagrams (edps-documentation-automation, edps-orgmodel-update) shall keep an existing Lifecycles section and run the check after their changes.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.9
+    },
+    {
+      "id": "R-020",
+      "source_file": "open-question-answers.md",
+      "location_hint": "OQ-4",
+      "section": "Skills",
+      "text": "The new skill shall be organization-generic, catalogued in the workflow orchestrator with a completion gate, and covered by the integration suite.",
+      "tags": [
+        "constraint"
+      ],
+      "confidence": 0.9
+    },
+    {
+      "id": "R-021",
+      "source_file": "open-question-answers.md",
+      "location_hint": "OQ-1",
+      "section": "Where lifecycles live",
+      "text": "Adding lifecycles shall not change the rest of a domain-model.md: the class diagram, the Entities table and the other sections stay as they are.",
+      "tags": [
+        "constraint"
+      ],
+      "confidence": 0.7
+    }
+  ],
+  "open_questions": [
+    {
+      "id": "OQ-1",
+      "refs": [
+        "R-002",
+        "R-003"
+      ],
+      "question": "Where should an entity's lifecycle be written, and in what form: in its domain-model.md, a file of its own, or JSON data?",
+      "status": "answered 2026-12-25",
+      "answered_by": "R-007, R-008, R-009, R-021"
+    },
+    {
+      "id": "OQ-2",
+      "refs": [
+        "R-002"
+      ],
+      "question": "How should a lifecycle relate to the messages in the collaboration diagrams: linked and checked, a strict match, or not linked?",
+      "status": "answered 2026-12-25",
+      "answered_by": "R-010, R-011, R-012, R-013, R-014"
+    },
+    {
+      "id": "OQ-3",
+      "refs": [
+        "R-002",
+        "R-004"
+      ],
+      "question": "Which entities should get a lifecycle: those that change, every entity, or ones the owner chooses?",
+      "status": "answered 2026-12-25",
+      "answered_by": "R-015, R-016"
+    },
+    {
+      "id": "OQ-4",
+      "refs": [
+        "R-003"
+      ],
+      "question": "How should lifecycles be produced and kept up to date: a new skill plus the existing ones, the existing skills only, or by hand with a check?",
+      "status": "answered 2026-12-25",
+      "answered_by": "R-017, R-018, R-019, R-020"
+    }
+  ],
+  "glossary_suspects": [
+    "Lifecycle (state machine)",
+    "State",
+    "Transition",
+    "Initial state",
+    "Business entity",
+    "Class home (the domain-model.md where a class is defined)",
+    "Deliverable verb",
+    "Organization master data",
+    "Reference data",
+    "Mermaid stateDiagram-v2"
+  ]
+}

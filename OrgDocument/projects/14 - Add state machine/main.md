@@ -7,7 +7,7 @@ Add state machines to the EDPS skill system: each business entity in the orgMode
 
 **Archetype**: flat  
 **Collaboration Mode**: Solo  
-**Status**: Initialized — Awaiting Requirements Analysis  
+**Status**: Analysis — Requirements Done  
 **Created**: 2026-12-25  
 **Branch**: `iteration-9` (started from `main` at `119cb01`)  
 
@@ -19,6 +19,7 @@ Add state machines to the EDPS skill system: each business entity in the orgMode
 - [`project-plan.md`](project-plan.md) — Project planning and timeline
 - [`README.md`](README.md) — Project summary and quick reference
 - [`tasks/README.md`](tasks/README.md) — Task overview and tracking
+- [`artifacts/Analysis/requirements.md`](artifacts/Analysis/requirements.md) — Requirements R-001 to R-021; open questions OQ-1 to OQ-4 answered
 - [`artifacts/Source Materials/main.md`](artifacts/Source%20Materials/main.md) — Original project documents, notes and references
 
 ## Dependencies
@@ -32,6 +33,6 @@ To be defined from the requirements.
 To be defined in [project-plan.md](project-plan.md).
 
 ---
-**Project Status**: Initialized — Awaiting Requirements Analysis  
+**Project Status**: Analysis — Requirements Done  
 **Last Updated**: 2026-12-25  
-**Next Steps**: Analyse the owner's description into requirements, settle the open questions, then plan the work
+**Next Steps**: Goals and task breakdown, then estimates and schedule

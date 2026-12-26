@@ -7,7 +7,7 @@ Give each business entity in the orgModel a lifecycle: a state machine kept besi
 | Project ID | PRJ-14 |
 | Archetype | flat |
 | Collaboration mode | Solo |
-| Status | Initialized — awaiting requirements analysis |
+| Status | Analysis — requirements done (R-001 to R-021) |
 | Created | 2026-12-25 |
 | Branch | `iteration-9` |
 | Process model | None of its own (flat project; adds entity lifecycles to orgModel/01, 02, 03) |
