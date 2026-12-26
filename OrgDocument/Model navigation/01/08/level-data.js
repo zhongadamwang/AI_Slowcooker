@@ -25,7 +25,11 @@
     "edps-skill-development-process/AIAgentSkill"
    ],
    "placeholders": [],
-   "linked_models": [],
+   "linked_models": [
+    "01",
+    "01/01",
+    "01/07"
+   ],
    "child_boundaries": {}
   },
   "boundaries": [
@@ -145,7 +149,44 @@
     "home": ""
    }
   ],
-  "far_entities": [],
+  "far_entities": [
+   {
+    "id": "edps-skill-development-process/DomainConcepts",
+    "model": "edps-skill-development-process",
+    "name": "Domain Concepts",
+    "class": "DomainConcepts"
+   },
+   {
+    "id": "edps-skill-development-process/IntegrationTestReport",
+    "model": "edps-skill-development-process/ComplianceValidation",
+    "name": "Integration Test Report",
+    "class": "IntegrationTestReport"
+   },
+   {
+    "id": "edps-skill-development-process/RequirementsSet",
+    "model": "edps-skill-development-process",
+    "name": "Requirements Set",
+    "class": "RequirementsSet"
+   },
+   {
+    "id": "edps-skill-development-process/StatusReport",
+    "model": "edps-skill-development-process/ProjectTracking",
+    "name": "Status Report",
+    "class": "StatusReport"
+   },
+   {
+    "id": "edps-skill-development-process/TaskBreakdown",
+    "model": "edps-skill-development-process",
+    "name": "Task Breakdown",
+    "class": "TaskBreakdown"
+   },
+   {
+    "id": "edps-skill-development-process/TaskFile",
+    "model": "edps-skill-development-process/ProjectTracking",
+    "name": "Task File",
+    "class": "TaskFile"
+   }
+  ],
   "relationships": [
    {
     "id": "edps-skill-development-process/ComplianceValidation:CheckReport->AIAgentSkill:1",
@@ -160,6 +201,20 @@
     "target_entity": "edps-skill-development-process/AIAgentSkill",
     "cross_boundary": false,
     "cross_model": false
+   },
+   {
+    "id": "edps-skill-development-process/ComplianceValidation:IntegrationTestReport->AIAgentSkill:1",
+    "model": "edps-skill-development-process/ComplianceValidation",
+    "kind": "association",
+    "label": "checks",
+    "source_class": "IntegrationTestReport",
+    "target_class": "AIAgentSkill",
+    "source_cardinality": null,
+    "target_cardinality": null,
+    "source_entity": "edps-skill-development-process/IntegrationTestReport",
+    "target_entity": "edps-skill-development-process/AIAgentSkill",
+    "cross_boundary": true,
+    "cross_model": true
    },
    {
     "id": "edps-skill-development-process/OrchestrationMeta:ProjectState->AIAgentSkill:1",
@@ -218,6 +273,34 @@
     "cross_model": false
    },
    {
+    "id": "edps-skill-development-process/ProjectTracking:ProjectRecord->TaskFile:1",
+    "model": "edps-skill-development-process/ProjectTracking",
+    "kind": "composition",
+    "label": "tasks",
+    "source_class": "ProjectRecord",
+    "target_class": "TaskFile",
+    "source_cardinality": "1",
+    "target_cardinality": "1..*",
+    "source_entity": "edps-skill-development-process/ProjectRecord",
+    "target_entity": "edps-skill-development-process/TaskFile",
+    "cross_boundary": true,
+    "cross_model": true
+   },
+   {
+    "id": "edps-skill-development-process/ProjectTracking:StatusReport->ProjectRecord:1",
+    "model": "edps-skill-development-process/ProjectTracking",
+    "kind": "association",
+    "label": "reports on",
+    "source_class": "StatusReport",
+    "target_class": "ProjectRecord",
+    "source_cardinality": null,
+    "target_cardinality": null,
+    "source_entity": "edps-skill-development-process/StatusReport",
+    "target_entity": "edps-skill-development-process/ProjectRecord",
+    "cross_boundary": true,
+    "cross_model": true
+   },
+   {
     "id": "edps-skill-development-process:Developer->ProjectRecord:1",
     "model": "edps-skill-development-process",
     "kind": "association",
@@ -272,6 +355,48 @@
     "target_entity": "edps-skill-development-process/AIAgentSkill",
     "cross_boundary": false,
     "cross_model": false
+   },
+   {
+    "id": "organisation:ProjectRecord->DomainConcepts:1@edps-skill-development-process",
+    "model": "organisation",
+    "kind": "composition",
+    "label": "holds",
+    "source_class": "ProjectRecord",
+    "target_class": "DomainConcepts",
+    "source_cardinality": "1",
+    "target_cardinality": "0..1",
+    "source_entity": "edps-skill-development-process/ProjectRecord",
+    "target_entity": "edps-skill-development-process/DomainConcepts",
+    "cross_boundary": true,
+    "cross_model": true
+   },
+   {
+    "id": "organisation:ProjectRecord->RequirementsSet:1@edps-skill-development-process",
+    "model": "organisation",
+    "kind": "composition",
+    "label": "holds",
+    "source_class": "ProjectRecord",
+    "target_class": "RequirementsSet",
+    "source_cardinality": "1",
+    "target_cardinality": "1",
+    "source_entity": "edps-skill-development-process/ProjectRecord",
+    "target_entity": "edps-skill-development-process/RequirementsSet",
+    "cross_boundary": true,
+    "cross_model": true
+   },
+   {
+    "id": "organisation:ProjectRecord->TaskBreakdown:1@edps-skill-development-process",
+    "model": "organisation",
+    "kind": "composition",
+    "label": "holds",
+    "source_class": "ProjectRecord",
+    "target_class": "TaskBreakdown",
+    "source_cardinality": "1",
+    "target_cardinality": "1",
+    "source_entity": "edps-skill-development-process/ProjectRecord",
+    "target_entity": "edps-skill-development-process/TaskBreakdown",
+    "cross_boundary": true,
+    "cross_model": true
    }
   ],
   "placeholders": [],

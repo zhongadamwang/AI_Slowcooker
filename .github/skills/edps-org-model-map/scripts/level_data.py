@@ -7,9 +7,8 @@ of other models come from the model index the page loads beside it, so a level's
 level's own model changes.
 
 An entity whose class is defined at another level (its home) carries the home's folder and no properties; the
-page loads them from the home level's data, which lists the classes it defines. Such an entity, when it is
-declared in another diagram, keeps only the relationships whose other end is drawn on this level; the rest show
-on its home.
+page loads them from the home level's data, which lists the classes it defines. Every relationship of an entity
+drawn here is kept; an end at another level is a far entity, which the page draws as that level's ring.
 
 The output is deterministic (no timestamp; arrays in a fixed order), so an unchanged level gives identical text.
 
@@ -100,7 +99,7 @@ def level_data(doc, folder, orgmodel_dir):
     participants = parse_collaboration(diagram)[0] if diagram.is_file() else []
     boxes = {b["label"]: dict(b, entities=[]) for b in ix["boxes"].get(mid, [])}
     own = [eid for eid in me["entities"]]
-    entities, order, elsewhere = {}, [], set()
+    entities, order = {}, []
 
     def home_of(e):
         if e.get("owner") == "Organization":
@@ -108,17 +107,15 @@ def level_data(doc, folder, orgmodel_dir):
         h = homes.get((pkey, e.get("class")))
         return folders.get(h, folders[e["model"]]) if h else folders[e["model"]]
 
-    def add(e, declared_here):
+    def add(e):
         home = home_of(e)
         e = dict(e) if home == folder else _bare(e)
         e["home"] = None if home == folder else home
         entities[e["id"]] = e
         order.append(e["id"])
-        if not declared_here:
-            elsewhere.add(e["id"])
 
     for eid in own:
-        add(E[eid], True)
+        add(E[eid])
     for p in participants:  # entities this diagram uses that are declared in another diagram of the process
         if p["type"] != "entity":
             continue
@@ -126,7 +123,7 @@ def level_data(doc, folder, orgmodel_dir):
         if eid in entities or eid not in E:
             continue
         box = boxes.get(p["box"])
-        add(dict(E[eid], model=mid, boundary=box["id"] if box else None, placed_under=None), False)
+        add(dict(E[eid], model=mid, boundary=box["id"] if box else None, placed_under=None))
     for e in entities.values():
         b = next((x for x in boxes.values() if x["id"] == e["boundary"]), None)
         if b is not None:
@@ -139,8 +136,6 @@ def level_data(doc, folder, orgmodel_dir):
         ends = {r.get("source_entity"), r.get("target_entity")} - {None}
         if not ends & drawn:
             continue
-        if ends & elsewhere and not ends <= drawn:
-            continue  # an entity declared elsewhere keeps only its relationships within this level
         a, b = entities.get(r.get("source_entity")), entities.get(r.get("target_entity"))
         both = r.get("source_entity") is not None and r.get("target_entity") is not None
         # flags as drawn here: an end at another level crosses the model; two ends here compare their boxes

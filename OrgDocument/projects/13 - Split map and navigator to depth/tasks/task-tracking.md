@@ -4,8 +4,8 @@
 **Last Updated**: 2026-12-25
 **Total Tasks**: 15
 **Completed**: 13
-**In Progress**: 0
-**Not Started**: 2
+**In Progress**: 1
+**Not Started**: 1
 **Blocked**: 0
 
 ## Task List
@@ -25,7 +25,7 @@
 | [T11](T11-move-the-pages.md) | Build this organization's pages and retire the root pages | 4 | P1 | Complete | T05, T06, T07, T08 |
 | [T12](T12-tests-and-gates.md) | Tests and gates for the per-level pages | 5 | P0 | Complete | T05, T06, T07, T08 |
 | [T13](T13-measure-the-cost.md) | Measure the rebuild cost against a full rebuild | 5 | P1 | Complete | T05 |
-| [T14](T14-owner-walkthrough.md) | Walk through the per-level pages with the owner | 5 | P1 | Not Started | T11, T12 |
+| [T14](T14-owner-walkthrough.md) | Walk through the per-level pages with the owner | 5 | P1 | In Progress | T11, T12 |
 | [T15](T15-docs-and-closeout.md) | Document the per-level pages and close the project | 5 | P0 | Not Started | T09, T10, T13, T14 |
 
 ## Progress Against Schedule

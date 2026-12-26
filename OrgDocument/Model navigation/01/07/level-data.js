@@ -26,7 +26,14 @@
     "edps-skill-development-process/AIAgentSkill"
    ],
    "placeholders": [],
-   "linked_models": [],
+   "linked_models": [
+    "01",
+    "01/03",
+    "01/05",
+    "01/05/01",
+    "01/06",
+    "01/08"
+   ],
    "child_boundaries": {}
   },
   "boundaries": [
@@ -180,8 +187,111 @@
     "home": ""
    }
   ],
-  "far_entities": [],
+  "far_entities": [
+   {
+    "id": "edps-skill-development-process/DomainAlignment",
+    "model": "edps-skill-development-process/DomainAnalysis",
+    "name": "Domain Alignment",
+    "class": "DomainAlignment"
+   },
+   {
+    "id": "edps-skill-development-process/DomainConcepts",
+    "model": "edps-skill-development-process",
+    "name": "Domain Concepts",
+    "class": "DomainConcepts"
+   },
+   {
+    "id": "edps-skill-development-process/HierarchyMetadata",
+    "model": "edps-skill-development-process/ProcessModeling",
+    "name": "Hierarchy Metadata",
+    "class": "HierarchyMetadata"
+   },
+   {
+    "id": "edps-skill-development-process/ImpactReport",
+    "model": "edps-skill-development-process/ChangeIntegration",
+    "name": "Impact Report",
+    "class": "ImpactReport"
+   },
+   {
+    "id": "edps-skill-development-process/IntegrationPlan",
+    "model": "edps-skill-development-process/ChangeIntegration",
+    "name": "Integration Plan",
+    "class": "IntegrationPlan"
+   },
+   {
+    "id": "edps-skill-development-process/ModelFolder",
+    "model": "edps-skill-development-process/DesignVisualization",
+    "name": "Model Folder",
+    "class": "ModelFolder"
+   },
+   {
+    "id": "edps-skill-development-process/OrgModelUpdatePlan",
+    "model": "edps-skill-development-process/ChangeIntegration",
+    "name": "Org Model Update Plan",
+    "class": "OrgModelUpdatePlan"
+   },
+   {
+    "id": "edps-skill-development-process/ProjectRecord",
+    "model": "edps-skill-development-process",
+    "name": "Project Record",
+    "class": "ProjectRecord"
+   },
+   {
+    "id": "edps-skill-development-process/ProjectState",
+    "model": "edps-skill-development-process/OrchestrationMeta",
+    "name": "Project State",
+    "class": "ProjectState"
+   },
+   {
+    "id": "edps-skill-development-process/SkillRegistry",
+    "model": "edps-skill-development-process/OrchestrationMeta",
+    "name": "Skill Registry",
+    "class": "SkillRegistry"
+   }
+  ],
   "relationships": [
+   {
+    "id": "edps-skill-development-process/ChangeIntegration:ImpactReport->OrgModel:1",
+    "model": "edps-skill-development-process/ChangeIntegration",
+    "kind": "association",
+    "label": "traces through",
+    "source_class": "ImpactReport",
+    "target_class": "OrgModel",
+    "source_cardinality": null,
+    "target_cardinality": null,
+    "source_entity": "edps-skill-development-process/ImpactReport",
+    "target_entity": "edps-skill-development-process/OrgModel",
+    "cross_boundary": true,
+    "cross_model": true
+   },
+   {
+    "id": "edps-skill-development-process/ChangeIntegration:IntegrationPlan->OrgModel:1",
+    "model": "edps-skill-development-process/ChangeIntegration",
+    "kind": "association",
+    "label": "targets",
+    "source_class": "IntegrationPlan",
+    "target_class": "OrgModel",
+    "source_cardinality": null,
+    "target_cardinality": null,
+    "source_entity": "edps-skill-development-process/IntegrationPlan",
+    "target_entity": "edps-skill-development-process/OrgModel",
+    "cross_boundary": true,
+    "cross_model": true
+   },
+   {
+    "id": "edps-skill-development-process/ChangeIntegration:OrgModelUpdatePlan->OrgModel:1",
+    "model": "edps-skill-development-process/ChangeIntegration",
+    "kind": "association",
+    "label": "changes",
+    "source_class": "OrgModelUpdatePlan",
+    "target_class": "OrgModel",
+    "source_cardinality": null,
+    "target_cardinality": null,
+    "source_entity": "edps-skill-development-process/OrgModelUpdatePlan",
+    "target_entity": "edps-skill-development-process/OrgModel",
+    "cross_boundary": true,
+    "cross_model": true
+   },
    {
     "id": "edps-skill-development-process/ComplianceValidation:CheckReport->AIAgentSkill:1",
     "model": "edps-skill-development-process/ComplianceValidation",
@@ -337,6 +447,62 @@
     "cross_model": false
    },
    {
+    "id": "edps-skill-development-process/DesignVisualization:OrgModel->ModelFolder:1",
+    "model": "edps-skill-development-process/DesignVisualization",
+    "kind": "composition",
+    "label": "folders",
+    "source_class": "OrgModel",
+    "target_class": "ModelFolder",
+    "source_cardinality": "1",
+    "target_cardinality": "1..*",
+    "source_entity": "edps-skill-development-process/OrgModel",
+    "target_entity": "edps-skill-development-process/ModelFolder",
+    "cross_boundary": true,
+    "cross_model": true
+   },
+   {
+    "id": "edps-skill-development-process/DomainAnalysis:DomainAlignment->OrgModel:1",
+    "model": "edps-skill-development-process/DomainAnalysis",
+    "kind": "association",
+    "label": "compares with",
+    "source_class": "DomainAlignment",
+    "target_class": "OrgModel",
+    "source_cardinality": null,
+    "target_cardinality": null,
+    "source_entity": "edps-skill-development-process/DomainAlignment",
+    "target_entity": "edps-skill-development-process/OrgModel",
+    "cross_boundary": true,
+    "cross_model": true
+   },
+   {
+    "id": "edps-skill-development-process/OrchestrationMeta:ProjectState->AIAgentSkill:1",
+    "model": "edps-skill-development-process/OrchestrationMeta",
+    "kind": "association",
+    "label": "next to run",
+    "source_class": "ProjectState",
+    "target_class": "AIAgentSkill",
+    "source_cardinality": null,
+    "target_cardinality": null,
+    "source_entity": "edps-skill-development-process/ProjectState",
+    "target_entity": "edps-skill-development-process/AIAgentSkill",
+    "cross_boundary": true,
+    "cross_model": true
+   },
+   {
+    "id": "edps-skill-development-process/OrchestrationMeta:SkillRegistry->AIAgentSkill:1",
+    "model": "edps-skill-development-process/OrchestrationMeta",
+    "kind": "association",
+    "label": "lists",
+    "source_class": "SkillRegistry",
+    "target_class": "AIAgentSkill",
+    "source_cardinality": "1",
+    "target_cardinality": "1..*",
+    "source_entity": "edps-skill-development-process/SkillRegistry",
+    "target_entity": "edps-skill-development-process/AIAgentSkill",
+    "cross_boundary": true,
+    "cross_model": true
+   },
+   {
     "id": "organisation:AIAgentSkill->SkillCategory:1@edps-skill-development-process",
     "model": "organisation",
     "kind": "association",
@@ -349,6 +515,62 @@
     "target_entity": null,
     "cross_boundary": false,
     "cross_model": false
+   },
+   {
+    "id": "organisation:DomainConcepts->OrgModel:1@edps-skill-development-process",
+    "model": "organisation",
+    "kind": "association",
+    "label": "aligned with",
+    "source_class": "DomainConcepts",
+    "target_class": "OrgModel",
+    "source_cardinality": null,
+    "target_cardinality": null,
+    "source_entity": "edps-skill-development-process/DomainConcepts",
+    "target_entity": "edps-skill-development-process/OrgModel",
+    "cross_boundary": true,
+    "cross_model": true
+   },
+   {
+    "id": "organisation:HierarchyMetadata->OrgModel:1@edps-skill-development-process",
+    "model": "organisation",
+    "kind": "association",
+    "label": "describes",
+    "source_class": "HierarchyMetadata",
+    "target_class": "OrgModel",
+    "source_cardinality": null,
+    "target_cardinality": null,
+    "source_entity": "edps-skill-development-process/HierarchyMetadata",
+    "target_entity": "edps-skill-development-process/OrgModel",
+    "cross_boundary": true,
+    "cross_model": true
+   },
+   {
+    "id": "organisation:OrgModel->DomainConcepts:1@edps-skill-development-process",
+    "model": "organisation",
+    "kind": "association",
+    "label": "models",
+    "source_class": "OrgModel",
+    "target_class": "DomainConcepts",
+    "source_cardinality": null,
+    "target_cardinality": null,
+    "source_entity": "edps-skill-development-process/OrgModel",
+    "target_entity": "edps-skill-development-process/DomainConcepts",
+    "cross_boundary": true,
+    "cross_model": true
+   },
+   {
+    "id": "organisation:ProjectRecord->AIAgentSkill:1@edps-skill-development-process",
+    "model": "organisation",
+    "kind": "association",
+    "label": "builds or changes",
+    "source_class": "ProjectRecord",
+    "target_class": "AIAgentSkill",
+    "source_cardinality": "1",
+    "target_cardinality": "1..*",
+    "source_entity": "edps-skill-development-process/ProjectRecord",
+    "target_entity": "edps-skill-development-process/AIAgentSkill",
+    "cross_boundary": true,
+    "cross_model": true
    }
   ],
   "placeholders": [],

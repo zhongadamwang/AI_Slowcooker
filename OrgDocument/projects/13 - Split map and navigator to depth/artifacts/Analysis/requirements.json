@@ -5,9 +5,10 @@
     "split-by-depth-description.md",
     "open-question-answers.md",
     "navigation-folder-decision.md",
-    "model-folder-links-decision.md"
+    "model-folder-links-decision.md",
+    "walkthrough-feedback.md"
   ],
-  "total_requirements": 33,
+  "total_requirements": 36,
   "requirements": [
     {
       "id": "R-001",
@@ -378,6 +379,41 @@
         "functional"
       ],
       "confidence": 0.6
+    },
+    {
+      "id": "R-034",
+      "source_file": "walkthrough-feedback.md",
+      "location_hint": "1. Feedback (verbatim)",
+      "section": "Walkthrough",
+      "text": "A level's map shall show every relationship of the entities it draws, including those declared in another diagram; a relationship to an entity at another level shall be drawn as a line to that level's ring.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.9
+    },
+    {
+      "id": "R-035",
+      "source_file": "walkthrough-feedback.md",
+      "location_hint": "1. Feedback (verbatim)",
+      "section": "Walkthrough",
+      "text": "The entities of a box shall be laid out so that the lines between them do not run through another entity or overlap, and each line can be clicked on its own.",
+      "tags": [
+        "functional",
+        "usability"
+      ],
+      "confidence": 0.9
+    },
+    {
+      "id": "R-036",
+      "source_file": "walkthrough-feedback.md",
+      "location_hint": "1. Feedback (verbatim)",
+      "section": "Walkthrough",
+      "text": "Models (the focused model, its rings, sub-model icons and placeholders) shall be drawn as rounded rectangles and entities as rectangles, so that the map uses the screen better.",
+      "tags": [
+        "functional",
+        "usability"
+      ],
+      "confidence": 0.9
     }
   ],
   "open_questions": [

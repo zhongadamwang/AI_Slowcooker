@@ -45,7 +45,7 @@ The 2.2 Entity, with every entity's `model` set to the level's model (it is draw
 
 When `home` is not null, `properties` and `operations` are empty: the page loads them from the home level's `classes`.
 
-**Entities declared elsewhere.** An entity node belongs to the diagram that declares it first. When a level's diagram uses an entity declared in another diagram of the process, the level still draws it, in the box the diagram puts it in, with `placed_under` null. Such an entity keeps only the relationships whose other end is also drawn on this level; its other relationships are shown at its home.
+**Entities declared elsewhere.** An entity node belongs to the diagram that declares it first. When a level's diagram uses an entity declared in another diagram of the process, the level still draws it, in the box the diagram puts it in, with `placed_under` null. Like the level's own entities, it keeps every relationship: an end at another level is a far entity, so the context around the level shows as lines to the rings.
 
 **Organization level.** Each organization master-data class (a class the organization's domain model gives to the `Organization`) is one entity, `organisation/<Class>`, in the master-data box, with its members and `home` null.
 

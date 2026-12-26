@@ -84,6 +84,8 @@ python3 .github/skills/edps-model-navigation/scripts/model_links.py --add    # a
 
 A file is written only when its content changed, and files no longer produced are removed. Pages take other models' names from the model index, so renaming a model rewrites the index and that model's own data, not the pages below it.
 
+**Opening a level page from disk in Safari.** Safari lets a page opened from `file://` load files only from its own folder and the folders below it. A level page loads `shared/` from above its folder, so opened directly in Safari (for example by double-clicking it) it shows an empty page. Browsing down from the root page works, as does opening a level page directly in Chrome, Edge or Firefox, or in Safari with Develop → Developer Settings → "Disable local file restrictions" turned on.
+
 ## Tests
 
 ```bash

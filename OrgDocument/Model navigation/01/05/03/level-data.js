@@ -28,7 +28,9 @@
     "edps-skill-development-process/UIModel"
    ],
    "placeholders": [],
-   "linked_models": [],
+   "linked_models": [
+    "01/05"
+   ],
    "child_boundaries": {}
   },
   "boundaries": [
@@ -149,8 +151,29 @@
     "home": "01/05"
    }
   ],
-  "far_entities": [],
+  "far_entities": [
+   {
+    "id": "edps-skill-development-process/ModelFolder",
+    "model": "edps-skill-development-process/DesignVisualization",
+    "name": "Model Folder",
+    "class": "ModelFolder"
+   }
+  ],
   "relationships": [
+   {
+    "id": "edps-skill-development-process/DesignVisualization:ModelFolder->UIModel:1",
+    "model": "edps-skill-development-process/DesignVisualization",
+    "kind": "composition",
+    "label": "holds, software only",
+    "source_class": "ModelFolder",
+    "target_class": "UIModel",
+    "source_cardinality": "1",
+    "target_cardinality": "0..1",
+    "source_entity": "edps-skill-development-process/ModelFolder",
+    "target_entity": "edps-skill-development-process/UIModel",
+    "cross_boundary": true,
+    "cross_model": true
+   },
    {
     "id": "edps-skill-development-process/DesignVisualization:ScreenInventory->UIModel:1",
     "model": "edps-skill-development-process/DesignVisualization",

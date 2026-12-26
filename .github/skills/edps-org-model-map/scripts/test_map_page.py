@@ -271,16 +271,16 @@ class TreeTest(unittest.TestCase):
 
 FOCUS_JS = """
 const S = require(process.argv[1]);
-const data = JSON.parse(require("fs").readFileSync(0, "utf8"));
+const [data, w, h] = JSON.parse(require("fs").readFileSync(0, "utf8"));
 const ix = S.index(data);
 const out = {};
-for (const m of data.models) out[m.id] = S.focusScene(ix, m.id, 1000, 700);
+for (const m of data.models) out[m.id] = S.focusScene(ix, m.id, w, h);
 process.stdout.write(JSON.stringify(out));
 """
 
 
-def focus_scenes(doc):
-    res = subprocess.run([NODE, "-e", FOCUS_JS, str(ASSETS / "map-scene.js")], input=json.dumps(doc),
+def focus_scenes(doc, width=1000, height=700):
+    res = subprocess.run([NODE, "-e", FOCUS_JS, str(ASSETS / "map-scene.js")], input=json.dumps([doc, width, height]),
                          capture_output=True, text=True, check=True)
     return json.loads(res.stdout)
 
@@ -341,9 +341,13 @@ class FocusChecks:
                 if M[f]["parent"]:
                     parent = next(b for b in scene["bubbles"] if b["role"] == "parent")
                     self.assertLess(parent["y"], big[0]["y"])  # parent ring at the top
-                drawn_boxes = {x["id"] for x in scene["boxes"]}
-                for shown in [f, *rings]:
-                    self.assertLessEqual(set(M[shown]["boundaries"]), drawn_boxes)
+                # the focused model's boxes are drawn; a ring holds only its name
+                self.assertEqual({x["id"] for x in scene["boxes"]}, set(M[f]["boundaries"]))
+                focus = big[0]
+                for b in scene["bubbles"]:
+                    if b["role"] != "focus":  # rings stay outside the focused model's outline
+                        self.assertTrue(abs(b["x"] - focus["x"]) >= (b["w"] + focus["w"]) / 2 or
+                                        abs(b["y"] - focus["y"]) >= (b["h"] + focus["h"]) / 2, b["model"])
                 self.assertEqual({s["model"] for s in scene["submodels"] if s["parent"] == f}, set(M[f]["children"]))
                 # every relationship of the focused model's entities is on exactly one line
                 mine = set(M[f]["entities"])
@@ -431,8 +435,9 @@ class GhostChecks:
                 for sm in scene["submodels"]:
                     if sm["labelled"] and sm["parent"] == f:
                         box = next((b for b in boxes if b["id"] == M_boundary(doc, sm["model"])), None)
-                        if box:  # the name under the icon stays above the box's bottom edge
-                            self.assertLessEqual(sm["y"] + sm["r"] + 13, box["y"] + box["h"] - 2, sm["model"])
+                        if box:  # the icon, its name inside it, stays inside the box
+                            self.assertLessEqual(sm["y"] + sm["h"] / 2, box["y"] + box["h"], sm["model"])
+                            self.assertGreaterEqual(sm["y"] - sm["h"] / 2, box["y"], sm["model"])
 
 
 def M_boundary(doc, mid):
@@ -591,6 +596,79 @@ class PickTest(PickChecks, unittest.TestCase):
             real, _ = build(REAL, repo_root=REPO_ROOT)
             _, n_real = self.check_picks(real)
             self.assertGreaterEqual(n_real, 2)  # Hierarchy Metadata and Assessment Report
+
+
+def hub_doc():
+    """A model with one box of four entities, one of them (Hub) related to the other three, which relate to each other
+    in a row, and a second box whose entity relates to one of them: in one column, every line would run down the
+    middle through the entities between its ends."""
+    names = ["Hub", "Alpha", "Beta", "Gamma"]
+    ents = [{"id": f"p/{n}", "name": n, "model": "p/M", "boundary": "p/M#Work", "participant": n, "class": n, "class_source": None,
+             "properties": [], "operations": [], "owner": None, "placed_under": None} for n in names]
+    ents.append(dict(ents[0], id="p/Remote", name="Remote", boundary="p/M#Other", participant="Remote", **{"class": "Remote"}))
+    pairs = [("Hub", "Alpha"), ("Hub", "Beta"), ("Hub", "Gamma"), ("Alpha", "Beta"), ("Beta", "Gamma"), ("Gamma", "Remote")]
+    rels = [{"id": f"r{i}", "model": "p/M", "kind": "association", "label": "uses", "source_class": a, "target_class": b,
+             "source_cardinality": None, "target_cardinality": None, "source_entity": f"p/{a}", "target_entity": f"p/{b}",
+             "cross_boundary": b == "Remote", "cross_model": False} for i, (a, b) in enumerate(pairs)]
+    model = lambda mid, name, level, parent, children, **kw: dict({"id": mid, "name": name, "process": "p", "level": level, "parent": parent,  # noqa: E731
+                                                                   "children": children, "boundary": None, "diagram": None, "domain_model": None,
+                                                                   "boundaries": [], "entities": [], "placeholders": [], "linked_models": []}, **kw)
+    return {"format": "org-model-map", "format_version": "2.2", "generated_at": "", "sources": [],
+            "models": [model("org", "Organisation", 0, None, ["p"], process=None), model("p", "Process", 1, "org", ["p/M"]),
+                       model("p/M", "Work Boundary", 2, "p", [], boundaries=["p/M#Work", "p/M#Other"], entities=[e["id"] for e in ents])],
+            "levels": [{"level": 0, "models": ["org"]}, {"level": 1, "models": ["p"]}, {"level": 2, "models": ["p/M"]}],
+            "boundaries": [{"id": "p/M#Work", "model": "p/M", "label": "Work", "color": None, "entities": [e["id"] for e in ents[:4]]},
+                           {"id": "p/M#Other", "model": "p/M", "label": "Other", "color": None, "entities": ["p/Remote"]}],
+            "entities": ents, "relationships": rels, "placeholders": [], "class_homes": [], "warnings": []}
+
+
+def passes_through(a, b, o):
+    """Does the straight segment a-b cross the inside of rectangle o (centre x, y, size w, h)?"""
+    for i in range(2, 98):
+        x, y = a["x"] + (b["x"] - a["x"]) * i / 100, a["y"] + (b["y"] - a["y"]) * i / 100
+        if abs(x - o["x"]) < o["w"] / 2 and abs(y - o["y"]) < o["h"] / 2:
+            return True
+    return False
+
+
+@unittest.skipUnless(NODE, "Node.js is not installed")
+class LayoutTest(unittest.TestCase):
+    """Models are rounded rectangles; entities in a box are placed so that lines between them stay clear."""
+
+    def check_clear(self, scene):
+        pills = [e for e in scene["entities"] if not e["dot"]]
+        for ln in scene["lines"]:
+            ends = {ln["a"]["key"], ln["b"]["key"]}
+            for o in pills:
+                if o["id"] not in ends:
+                    self.assertFalse(passes_through(ln["from"], ln["to"], o), f"{ln['key']} runs through {o['id']}")
+            for end, p in ((ln["a"], ln["from"]), (ln["b"], ln["to"])):  # a line starts at its entity's edge
+                if end["kind"] == "entity":
+                    e = next(x for x in pills if x["id"] == end["key"])
+                    on_side = abs(abs(p["x"] - e["x"]) - e["w"] / 2) < 0.5 or abs(abs(p["y"] - e["y"]) - e["h"] / 2) < 0.5
+                    self.assertTrue(on_side, f"{ln['key']} does not start at the edge of {e['id']}")
+
+    def test_linked_entities_are_not_stacked_in_one_column(self):
+        doc = hub_doc()
+        for width, height in ((958, 796), (1300, 900), (760, 640)):
+            with self.subTest(size=(width, height)):
+                scene = focus_scenes(doc, width, height)["p/M"]
+                work = [e for e in scene["entities"] if e["boundary"] == "p/M#Work"]
+                self.assertGreater(len({round(e["x"]) for e in work}), 1, "all in one column")
+                self.check_clear(scene)
+                focus = next(b for b in scene["bubbles"] if b["role"] == "focus")
+                for e in scene["entities"]:  # inside the focused model's outline
+                    self.assertLessEqual(abs(e["x"] - focus["x"]) + e["w"] / 2, focus["w"] / 2)
+                    self.assertLessEqual(abs(e["y"] - focus["y"]) + e["h"] / 2, focus["h"] / 2)
+
+    def test_real_levels_keep_lines_between_entities_clear(self):
+        if not HAS_REAL:
+            self.skipTest("this repository's orgModel is not present")
+        real, _ = build(REAL)
+        for f, scene in focus_scenes(real).items():
+            with self.subTest(focus=f):
+                scene["lines"] = [ln for ln in scene["lines"] if ln["a"]["kind"] == ln["b"]["kind"] == "entity"]
+                self.check_clear(scene)
 
 
 class PageTest(unittest.TestCase):

@@ -85,14 +85,15 @@ class LevelDataTest(unittest.TestCase):
         self.assertEqual([p["name"] for p in home["properties"]], ["catalog_id", "notes"])
         self.assertIn("Catalog", [c["class"] for c in self.L["01"]["classes"]])
 
-    def test_entity_declared_elsewhere_keeps_only_relationships_within_the_level(self):
+    def test_every_relationship_of_a_drawn_entity_is_kept(self):
         child = self.L["01/01"]
-        labels = {r["label"] for r in child["relationships"]}
-        self.assertNotIn("lists", labels)  # Catalog -> Invoice: Invoice is not on this level
+        # Catalog is declared elsewhere: its relationship to Invoice, which is not on this level, is kept as well
+        lists = next(r for r in child["relationships"] if r["label"] == "lists")
+        self.assertTrue(lists["cross_model"] and lists["cross_boundary"])
         # an entity declared here keeps a relationship to another level; the far end is listed for its ring
         applies = next(r for r in child["relationships"] if r["label"] == "applies_to")
         self.assertTrue(applies["cross_model"])
-        # Order Record (declared here) bills from the root's Invoice and is applied to by the grandchild's Rule Set
+        # Order Record bills from the root's Invoice and is applied to by the grandchild's Rule Set
         self.assertEqual(sorted(f["model"] for f in child["far_entities"]), ["order-process", "order-process/Pricing"])
         self.assertEqual(child["model"]["linked_models"], ["01", "01/01/01"])
 

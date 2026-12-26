@@ -1,11 +1,11 @@
 # Requirements Analysis Report
 
 **Project**: PRJ-13
-**Source**: [split-by-depth-description.md](../Source%20Materials/split-by-depth-description.md), [open-question-answers.md](../Source%20Materials/open-question-answers.md), [navigation-folder-decision.md](../Source%20Materials/navigation-folder-decision.md), [model-folder-links-decision.md](../Source%20Materials/model-folder-links-decision.md)
+**Source**: [split-by-depth-description.md](../Source%20Materials/split-by-depth-description.md), [open-question-answers.md](../Source%20Materials/open-question-answers.md), [navigation-folder-decision.md](../Source%20Materials/navigation-folder-decision.md), [model-folder-links-decision.md](../Source%20Materials/model-folder-links-decision.md), [walkthrough-feedback.md](../Source%20Materials/walkthrough-feedback.md)
 **Generated**: 2026-12-25T00:00:00Z
-**Total Requirements**: 33
+**Total Requirements**: 36
 
-R-001 to R-014 come from the owner's description. R-015 is inferred from the current pages, which link to each other, and is scored low until the owner confirms it. R-016 to R-027 come from the owner's answers to OQ-1 to OQ-8 (2026-12-25). R-028 to R-030 come from the owner's decision to build the pages in a separate Model navigation folder, which also revised R-017 to R-019 the same day. R-031 to R-033 come from the owner's decision that each model folder links to its map and navigator.
+R-001 to R-014 come from the owner's description. R-015 is inferred from the current pages, which link to each other, and is scored low until the owner confirms it. R-016 to R-027 come from the owner's answers to OQ-1 to OQ-8 (2026-12-25). R-028 to R-030 come from the owner's decision to build the pages in a separate Model navigation folder, which also revised R-017 to R-019 the same day. R-031 to R-033 come from the owner's decision that each model folder links to its map and navigator. R-034 to R-036 come from the owner's walkthrough of the pages (T14).
 
 ## Requirements
 
@@ -44,6 +44,9 @@ R-001 to R-014 come from the owner's description. R-015 is inferred from the cur
 | R-031 | Links from model folders | Each model folder's main.md shall link to that level's map and navigator in the Model navigation folder. | functional | high |
 | R-032 | Links from model folders | The link shall be written when a model folder is created, by the skills that create model folders, and once for the existing model folders; the page builders shall not write it. | functional, constraint | medium |
 | R-033 | Links from model folders | The orgModel's hierarchy index (hierarchy-index.md) shall link to the organization level's map and navigator. | functional | medium |
+| R-034 | Walkthrough | A level's map shall show every relationship of the entities it draws, including those declared in another diagram; a relationship to an entity at another level shall be drawn as a line to that level's ring. | functional | high |
+| R-035 | Walkthrough | The entities of a box shall be laid out so that the lines between them do not run through another entity or overlap, and each line can be clicked on its own. | functional, usability | high |
+| R-036 | Walkthrough | Models (the focused model, its rings, sub-model icons and placeholders) shall be drawn as rounded rectangles and entities as rectangles, so that the map uses the screen better. | functional, usability | high |
 
 ## Current State
 
