@@ -17,6 +17,7 @@ Format: Project Identifier, Project Description, Project folder path mapping, Re
 - PRJ-11, Building Skills Iteration 8 - Fix decomposition allocation in the EDPS skill system, projects/11 - Building Skills Iteration 8, None (flat project)
 - PRJ-12, Building Process Navigator - Build software for exploring the orgModel processes level by level, projects/12 - Building Process Navigator, None of its own (flat project; reads orgModel/01, 02, 03)
 - PRJ-13, Split map and navigator to depth - Build the org model map and process navigator per model level, linked to parent and children, projects/13 - Split map and navigator to depth, None of its own (flat project; builds pages for orgModel/01, 02, 03)
+- PRJ-14, Add state machine - Give each orgModel business entity a lifecycle state machine, kept beside its domain model and built and checked by the skills, projects/14 - Add state machine, None of its own (flat project; adds lifecycles to orgModel/01, 02, 03)
 
 ## Active Projects
 
@@ -33,6 +34,7 @@ Format: Project Identifier, Project Description, Project folder path mapping, Re
 | 11 | Building Skills Iteration 8 | Fix decomposition allocation in the EDPS skill system | Complete | 2026-12-14 | 15/15 done; owner signed off and completed 2026-12-15; branch fix-decomposition-allocation |
 | 12 | Building Process Navigator | Build software for exploring the orgModel processes level by level | Complete | 2026-12-16 | 26/26 done; owner signed off 2026-12-24; merged to main in PR #7 |
 | 13 | Split map and navigator to depth | Build the org model map and process navigator per model level, linked to parent and children | Complete | 2026-12-25 | 15/15 done, M1–M5 reached; owner signed off 2026-12-25; merged to main in PR #8 |
+| 14 | Add state machine | Give each orgModel business entity a lifecycle state machine | Initialized | 2026-12-25 | Project initiation; branch iteration-9 |
 
 ## Completed Projects
 
