@@ -87,13 +87,13 @@
     {
       "id": "R-008",
       "source_file": "open-question-answers.md",
-      "location_hint": "OQ-1",
+      "location_hint": "OQ-1; confirmed with the T01 design (2026-12-25)",
       "section": "Where lifecycles live",
       "text": "An entity used at a level other than its class's home shall use the lifecycle kept at the home; the lifecycle shall not be repeated at the levels that use it.",
       "tags": [
         "functional"
       ],
-      "confidence": 0.7
+      "confidence": 0.9
     },
     {
       "id": "R-009",
@@ -230,13 +230,13 @@
     {
       "id": "R-021",
       "source_file": "open-question-answers.md",
-      "location_hint": "OQ-1",
+      "location_hint": "OQ-1; confirmed with the T01 design (2026-12-25)",
       "section": "Where lifecycles live",
       "text": "Adding lifecycles shall not change the rest of a domain-model.md: the class diagram, the Entities table and the other sections stay as they are.",
       "tags": [
         "constraint"
       ],
-      "confidence": 0.7
+      "confidence": 0.9
     }
   ],
   "open_questions": [

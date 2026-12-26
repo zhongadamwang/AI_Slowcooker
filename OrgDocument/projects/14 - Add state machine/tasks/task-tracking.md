@@ -3,16 +3,16 @@
 **Project**: 14 - Add state machine
 **Last Updated**: 2026-12-25
 **Total Tasks**: 12
-**Completed**: 0
+**Completed**: 1
 **In Progress**: 0
-**Not Started**: 12
+**Not Started**: 11
 **Blocked**: 0
 
 ## Task List
 
 | Task | Title | Phase | Priority | Status | Depends On |
 |---|---|---|---|---|---|
-| [T01](T01-lifecycle-design.md) | Design the lifecycle notation and the checks | 1 | P0 | Not Started | — |
+| [T01](T01-lifecycle-design.md) | Design the lifecycle notation and the checks | 1 | P0 | Complete | — |
 | [T02](T02-read-and-check.md) | Read and check lifecycles | 2 | P0 | Not Started | T01 |
 | [T03](T03-message-checks.md) | Compare lifecycles with the messages | 2 | P0 | Not Started | T02 |
 | [T04](T04-which-entities.md) | Find the entities that need a lifecycle | 2 | P1 | Not Started | T02 |
@@ -30,8 +30,7 @@ Schedule set 2026-12-25 ([schedule](../artifacts/Analysis/project-schedule.md)),
 
 | Date | Task | Estimate (person-days) | Actual |
 |---|---|---|---|
-
-No task done yet.
+| 2026-12-25 | T01 | 1.62 | about 30 minutes |
 
 ## Blockers
 - None

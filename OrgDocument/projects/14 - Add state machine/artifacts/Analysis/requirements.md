@@ -5,7 +5,7 @@
 **Generated**: 2026-12-25T00:00:00Z
 **Total Requirements**: 21
 
-R-001 to R-006 come from the owner's description and the scope chosen at intake. R-007 to R-021 come from the owner's answers to OQ-1 to OQ-4 (2026-12-25); R-008 and R-021 follow from OQ-1's answer (the lifecycle sits where the class is defined, in a section of its own) and are scored medium until the owner confirms them.
+R-001 to R-006 come from the owner's description and the scope chosen at intake. R-007 to R-021 come from the owner's answers to OQ-1 to OQ-4 (2026-12-25); R-008 and R-021 follow from OQ-1's answer (the lifecycle sits where the class is defined, in a section of its own); the owner confirmed them with the T01 design.
 
 ## Requirements
 
@@ -18,7 +18,7 @@ R-001 to R-006 come from the owner's description and the scope chosen at intake.
 | R-005 | Scope | Showing lifecycles on the Org Model Map or in the Process Navigator is out of scope for this project. | constraint | high |
 | R-006 | Scope | States of processes or workflows themselves (for example a project's or a task's workflow as a process) are out of scope; only entity lifecycles are modelled. | constraint | high |
 | R-007 | Where lifecycles live | An entity's lifecycle shall be a Mermaid stateDiagram-v2 block in a "## Lifecycles" section of the domain-model.md where the entity's class is defined. | functional | high |
-| R-008 | Where lifecycles live | An entity used at a level other than its class's home shall use the lifecycle kept at the home; the lifecycle shall not be repeated at the levels that use it. | functional | medium |
+| R-008 | Where lifecycles live | An entity used at a level other than its class's home shall use the lifecycle kept at the home; the lifecycle shall not be repeated at the levels that use it. | functional | high |
 | R-009 | Where lifecycles live | A lifecycle shall render as a diagram on GitHub, so it is readable beside the class diagram without other tools. | nonfunctional | medium |
 | R-010 | Messages and transitions | A transition may name the message that causes it, by the message's text in a collaboration diagram. | functional | high |
 | R-011 | Messages and transitions | A check shall warn when a message changes an entity (a deliverable verb such as Write, Update, Record or Create) and no transition of the entity's lifecycle matches it. | functional | high |
@@ -31,7 +31,7 @@ R-001 to R-006 come from the owner's description and the scope chosen at intake.
 | R-018 | Skills | The new skill shall check each lifecycle: well-formed Mermaid, one initial state, every state reachable from it, and the message checks of R-011 and R-012. | functional | high |
 | R-019 | Skills | The skills that write domain models and collaboration diagrams (edps-documentation-automation, edps-orgmodel-update) shall keep an existing Lifecycles section and run the check after their changes. | functional | high |
 | R-020 | Skills | The new skill shall be organization-generic, catalogued in the workflow orchestrator with a completion gate, and covered by the integration suite. | constraint | high |
-| R-021 | Where lifecycles live | Adding lifecycles shall not change the rest of a domain-model.md: the class diagram, the Entities table and the other sections stay as they are. | constraint | medium |
+| R-021 | Where lifecycles live | Adding lifecycles shall not change the rest of a domain-model.md: the class diagram, the Entities table and the other sections stay as they are. | constraint | high |
 
 ## Current State
 

@@ -4,7 +4,7 @@
 **Phase**: Phase 1 - Design  
 **Priority**: P0-Critical  
 **Estimated Effort**: 1.62 person-days (PERT; calibrated 0.5–1.0 h)  
-**Status**: Not Started  
+**Status**: Complete  
 **Assigned**: Developer  
 **Created**: 2026-12-25  
 **Last Updated**: 2026-12-25
@@ -30,9 +30,9 @@ Covers R-001, R-005, R-006, R-007, R-008, R-009, R-010, R-015, R-016, R-021 (goa
 
 ## Acceptance Criteria
 
-- [ ] A design note in artifacts/Design covers each item above
-- [ ] Worked lifecycles for TaskFile and ChangeRecord render on GitHub and pass the designed checks by hand
-- [ ] The owner approves the design, including R-008 and R-021
+- [x] A design note in artifacts/Design covers each item above ([lifecycle-design.md](../artifacts/Design/lifecycle-design.md))
+- [x] Worked lifecycles for TaskFile and ChangeRecord render on GitHub and pass the designed checks by hand (rendered with Mermaid 10.9.1: [worked-lifecycles.png](../artifacts/Design/worked-lifecycles.png))
+- [x] The owner approves the design, including R-008 and R-021: "Yes, I approve the design" (2026-12-25)
 
 ## Dependencies
 
