@@ -7,7 +7,7 @@ A business entity's **lifecycle** is the set of states it moves through and the 
 
 ## The Lifecycles Section
 
-A `## Lifecycles` section comes right after `## Entities`, before `## Relationships to Other Models` and `## Business Rules`. Each lifecycle has its own `### <Class>` heading and exactly one mermaid block. Entities ruled out go in a `### Without a lifecycle` table.
+A `## Lifecycles` section comes right after `## Entities` (and `## Exposed from Sub-Domains`, when the model has it), before `## Relationships to Other Models` and `## Business Rules`. Each lifecycle has its own `### <Class>` heading and exactly one mermaid block. Entities ruled out go in a `### Without a lifecycle` table.
 
 ````markdown
 ## Lifecycles

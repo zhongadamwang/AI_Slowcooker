@@ -3,8 +3,8 @@ name: edps-orgmodel-update
 description: Apply accepted changes to the organization's model documents in OrgDocument/orgModel - process overviews, domain models with class diagrams, process flows, collaboration diagrams, vocabulary, and test case lists - from a project's domain analysis and the accepted plans of edps-process-merge, edps-model-integration, and edps-process-findtopandupdate, without overwriting files edps-documentation-automation owns, and record what changed in orgmodel-update-summary.md. The only skill that writes the orgModel from project analysis. Use when analysis or an accepted integration plan should now be reflected in the organizational model, or when the user asks to update the orgModel, vocabulary, or test case list.
 license: MIT
 metadata:
-  version: 1.5.1
-  last-updated: "2026-12-25"
+  version: 1.6.0
+  last-updated: "2026-12-26"
 ---
 
 # OrgModel Update
@@ -98,6 +98,7 @@ edps-domain-alignentities   ├─→ edps-orgmodel-update ─→ vocabulary.md,
 
 ### Validation Results
 - [ ] Entity references: [N] HE-1 errors, [N] HE-2 warnings (details below)
+- [ ] Entity lifecycles: [N] LC errors, [N] LC warnings (details below)
 - [ ] Cross-reference integrity maintained
 - [ ] Terminology consistency verified
 - [ ] Process flow completeness validated
@@ -221,7 +222,7 @@ classDiagram
 [Textual descriptions of relationships shown in diagram]
 ```
 
-When updating a `domain-model.md`, keep the `Owner` column and the `Exposed from Sub-Domains` table as they are unless the accepted change is about them; `edps-hierarchy-management`'s `build_metadata.py` reads both. When editing a `collaboration.md` this skill may write, keep every `%% Decomposition:` and `%% Disposition:` comment, and add one `entity` participant per business class (no participant standing for several classes).
+When updating a `domain-model.md`, keep the `Owner` column, the `Exposed from Sub-Domains` table and the `## Lifecycles` section (`edps-entity-lifecycle`) as they are unless the accepted change is about them; `edps-hierarchy-management`'s `build_metadata.py` reads both. When editing a `collaboration.md` this skill may write, keep every `%% Decomposition:` and `%% Disposition:` comment, and add one `entity` participant per business class (no participant standing for several classes).
 
 #### Class Placement
 
@@ -269,6 +270,7 @@ The checks are `edps-hierarchy-validation`'s HE-1 (Entity Participant Resolves),
 4. **HE-3 to HE-5 — ERROR.** For a class this run added, a second definition, an unjustified or unlisted exposure, or a relationship stated in the wrong model is fixed before finishing, by [Class Placement](#class-placement). Findings about classes this run did not touch are reported; `edps-hierarchy-management`'s `place_classes.py` fixes them.
 5. **HT-1 — WARNING.** When the process's references cite more than one project, a reference this run wrote in a `**Source Requirements**:` line or an entities table's reference column names its project (`PRJ-02 R-005`, or `PRJ-02 R-005, R-007` for a list). Fix the references this run wrote; report the others.
 6. Write every finding (process, rule, severity, location, message, fix) to the `### Entity References` section of `orgmodel-update-summary.md`, and list unresolved HE-1 errors under Next Steps. HC findings in the same output are left to `edps-hierarchy-management`; mention their count only.
+7. **Lifecycles.** When this run changed a `domain-model.md` or `collaboration.md`, run `python3 .github/skills/edps-entity-lifecycle/scripts/check_lifecycles.py`. Fix an LC error this run caused before finishing. A message this run added or renamed that changes an entity with a lifecycle shows as LC-5 (and the old text as LC-6): update the lifecycle's transition when the accepted change says which state it leads to, otherwise report it. A new entity with a status or state property, or changed by a message, shows as LC-8 for its owner to decide. Write the findings to a `### Entity Lifecycles` section of `orgmodel-update-summary.md`.
 
 **Structure Integrity**:
 - Confirm file naming conventions compliance

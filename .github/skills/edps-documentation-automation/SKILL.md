@@ -3,8 +3,8 @@ name: edps-documentation-automation
 description: Automate generation of process documentation at each hierarchy level following organizational standards. Auto-generates main.md (with hierarchy navigation and breadcrumb), process.md (level-appropriate activity diagram and description), collaboration.md (EDPS-compliant sequencing with box boundaries and participant stereotypes), and domain-model.md (a class diagram of the classes the boundary defines and uses, each defined class with its owning participant, placed by the entity placement rule). Use when a new process folder has been created (e.g., after edps-hierarchy-management decomposition), when existing docs need to be regenerated from collaboration.md, or when a user asks to "document a process", "generate docs", "regenerate documentation", or "fill in the templates" for a hierarchy level.
 license: MIT
 metadata:
-  version: 1.4.0
-  last-updated: "2026-12-25"
+  version: 1.5.0
+  last-updated: "2026-12-26"
 ---
 
 # Documentation Automation
@@ -272,6 +272,10 @@ classDiagram
 |-------|------|-----------------|
 | [ClassName defined in a sub-model] | [[NN - Sub-Model Name]([NN]/domain-model.md)] | [the class or classes outside that sub-model it relates to] |
 
+## Lifecycles  <!-- keep an existing section exactly as it is; omit when there is none -->
+
+[the existing ### <Class> lifecycles and Without a lifecycle table, unchanged]
+
 ## Participant Summary
 
 | Participant | Type | Role |
@@ -302,6 +306,8 @@ classDiagram
 - otherwise, in the lowest model that contains both homes.
 
 Where a relationship involves a class of this model but is stated elsewhere, add a line under `Relationships to Other Models` naming where it is stated. Do not repeat it in the class diagram.
+
+**Lifecycles.** A `## Lifecycles` section holds the state diagrams of the classes this model defines (`edps-entity-lifecycle`). When regenerating a `domain-model.md` that has one, carry it over unchanged, right after `Entities` and `Exposed from Sub-Domains`; never drop or rewrite it. After writing a `domain-model.md` or `collaboration.md`, run `python3 .github/skills/edps-entity-lifecycle/scripts/check_lifecycles.py` and report its errors and warnings with the other checks; a renamed message shows up as LC-5 and LC-6 warnings, to fix in the lifecycle.
 
 **Ownership (the `Owner` column).** Every class in the entities table has exactly one owner: the control or entity participant of this model's `collaboration.md` whose scope holds the class, (organization master data is owned by the `Organization`, in the organization's domain model, never in a process). When several controls use a class, the owner is the one control whose scope holds it; the others only reference it. An entity participant usually owns its own class. `edps-hierarchy-management`'s `build_metadata.py` reads the column into `domain_classes`, and `edps-hierarchy-validation` HE-2 reports a class without a valid owner. Ask the user when the owner is not clear from the diagram; do not guess.
 
@@ -374,6 +380,7 @@ After generating all files, confirm:
 - [ ] Every class is defined in one model only; elsewhere it is drawn by name only, with no table row (HE-3)
 - [ ] A sub-domain class shown here is in `Exposed from Sub-Domains` with its home and reason (HE-4)
 - [ ] Each relationship is stated once, where the Relationships rule puts it (HE-5)
+- [ ] An existing `## Lifecycles` section is kept unchanged, and `check_lifecycles.py` reports no LC error
 - [ ] No entity participant stands for several business classes
 - [ ] The class diagram holds business entities only; roles are in the Participant Summary
 - [ ] `%% Decomposition:` and `%% Disposition:` comments in `collaboration.md` are unchanged, and `main.md`'s Sub-Processes and Decomposition Status list every control

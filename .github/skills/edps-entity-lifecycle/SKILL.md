@@ -3,7 +3,7 @@ name: edps-entity-lifecycle
 description: Read and check the lifecycles of an organization's business entities - one Mermaid stateDiagram-v2 per entity in a Lifecycles section of the domain-model.md where its class is defined in OrgDocument/orgModel, each transition labelled with the collaboration-diagram message that causes it. Reports unreadable or unsupported blocks, lifecycles for classes defined elsewhere, a missing or repeated initial state, unreachable states and unlabelled transitions; warns where a lifecycle and the messages disagree, both ways; lists the entities that need a lifecycle (a status or state property, or changed by a message) with the owner's decision for each; and drafts a lifecycle from the messages, adding it to the class's home on request. Use when the user wants entity lifecycles or state machines written, checked or explained, wants to know which entities need one, or after editing a domain model or collaboration diagram that has lifecycles.
 license: MIT
 metadata:
-  version: 0.3.0
+  version: 0.4.0
   last-updated: "2026-12-26"
 ---
 
@@ -72,6 +72,16 @@ Drafts a lifecycle from the messages that change the entity, in the diagrams' or
 | `--apply` | Add each draft to the Lifecycles section of its class's home `domain-model.md`, creating the section after Entities when missing; nothing else in the file changes. A class that already has a lifecycle or a `Without a lifecycle` row is left alone |
 | `--orgmodel DIR` | orgModel folder (default `OrgDocument/orgModel`) |
 
+## Gate
+
+```bash
+python3 .github/skills/edps-entity-lifecycle/scripts/check_lifecycles.py --report "<project>/artifacts/<folder>/lifecycle-check.json"
+python3 .github/skills/edps-workflow-orchestrator/scripts/run_gate.py edps-entity-lifecycle \
+    --project "OrgDocument/projects/[NN] - [Project Name]"
+```
+
+The gate reads the report in the project's `artifacts/`: it must be in format 1.0 with no errors (hard), and every entity that needs a lifecycle should have a decision (soft).
+
 ## Tests
 
 ```bash
@@ -80,6 +90,8 @@ python3 -m unittest discover -s .github/skills/edps-entity-lifecycle/scripts -p 
 
 ## Integration
 
-**Upstream**: `edps-hierarchy-management` (hierarchy metadata, class homes), `edps-documentation-automation` and `edps-orgmodel-update` (they write the domain models and collaboration diagrams it reads)
+**Upstream**: `edps-hierarchy-management` (hierarchy metadata, `domain_class`), `edps-process-navigator` (deliverable verbs)
+
+**Kept by**: `edps-documentation-automation` and `edps-orgmodel-update` keep a model's Lifecycles section when they write its `domain-model.md`, and run `check_lifecycles.py` after writing a domain model or collaboration diagram; `edps-hierarchy-management`'s `place_classes.py` moves a lifecycle with its class when the class's home changes
 
 **Downstream**: whoever reviews or edits the domain models

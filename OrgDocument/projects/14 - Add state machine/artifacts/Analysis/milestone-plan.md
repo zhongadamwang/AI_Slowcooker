@@ -25,6 +25,7 @@
 **Tasks**: T06, T07
 
 **Criteria**: The writing skills keep lifecycles and run the check; the skill is gated, catalogued and in the suite.
+**Reached**: 2026-12-26 (T06, T07), against a target of working day 10.37.
 
 ## M4 - This organization's lifecycles
 

@@ -107,6 +107,16 @@ class ApplyTest(Case):
         ops = {op for op, *_ in difflib.SequenceMatcher(None, text.splitlines(), after.splitlines()).get_opcodes()}
         self.assertEqual(ops, {"equal", "insert"})
 
+    def test_new_section_goes_after_the_exposed_table(self):
+        org = self.org(lifecycles="")
+        home = org / "01" / "domain-model.md"
+        text = home.read_text().replace("## Lifecycles\n\n\n", "## Exposed from Sub-Domains\n\n| Class | Home | Exposed because |\n|---|---|---|\n| Note | [01](01/domain-model.md) | Relates to Ticket |\n\n")
+        home.write_text(text)
+        self.run_main("--orgmodel", str(org), "--class", "Ticket", "--apply")
+        after = home.read_text()
+        self.assertLess(after.index("## Exposed from Sub-Domains"), after.index("## Lifecycles"))
+        self.assertLess(after.index("## Lifecycles"), after.index("## Business Rules"))
+
     def test_applying_twice_changes_nothing(self):
         org = self.org(lifecycles="", desk=DESK, child=())
         home = org / "01" / "domain-model.md"

@@ -3,9 +3,9 @@
 **Project**: 14 - Add state machine
 **Last Updated**: 2026-12-26
 **Total Tasks**: 12
-**Completed**: 5
+**Completed**: 7
 **In Progress**: 0
-**Not Started**: 7
+**Not Started**: 5
 **Blocked**: 0
 
 ## Task List
@@ -17,8 +17,8 @@
 | [T03](T03-message-checks.md) | Compare lifecycles with the messages | 2 | P0 | Complete | T02 |
 | [T04](T04-which-entities.md) | Find the entities that need a lifecycle | 2 | P1 | Complete | T02 |
 | [T05](T05-propose-lifecycles.md) | Propose draft lifecycles | 2 | P1 | Complete | T03, T04 |
-| [T06](T06-keep-lifecycles.md) | Existing skills keep lifecycles and run the check | 3 | P1 | Not Started | T02 |
-| [T07](T07-gate-and-catalogue.md) | Gate, catalogue and suite for the new skill | 3 | P1 | Not Started | T03, T04, T05 |
+| [T06](T06-keep-lifecycles.md) | Existing skills keep lifecycles and run the check | 3 | P1 | Complete | T02 |
+| [T07](T07-gate-and-catalogue.md) | Gate, catalogue and suite for the new skill | 3 | P1 | Complete | T03, T04, T05 |
 | [T08](T08-confirm-entities.md) | Confirm which of this organization's entities need a lifecycle | 4 | P0 | Not Started | T04 |
 | [T09](T09-write-lifecycles.md) | Write and check this organization's lifecycles | 4 | P0 | Not Started | T05, T06, T08 |
 | [T10](T10-tests.md) | Tests across the skills | 5 | P0 | Not Started | T06, T07, T09 |
@@ -35,6 +35,8 @@ Schedule set 2026-12-25 ([schedule](../artifacts/Analysis/project-schedule.md)),
 | 2026-12-26 | T03 | 1.67 | about 25 minutes, with T04 (one script) |
 | 2026-12-26 | T04 | 1.08 | with T03 |
 | 2026-12-26 | T05 | 1.67 | about 20 minutes |
+| 2026-12-26 | T06 | 1.08 | about 30 minutes, including moving lifecycles in place_classes.py |
+| 2026-12-26 | T07 | 1.08 | about 10 minutes |
 
 ## Blockers
 - None

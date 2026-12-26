@@ -19,7 +19,7 @@ Usage:
 
   --undecided  every entity that needs a lifecycle and has no decision yet (check_lifecycles.py --needs)
   --apply      add each draft to the Lifecycles section of its class's home domain-model.md (created after the
-               Entities section when missing); nothing else in the file changes. A class that already has a
+               Entities section, and Exposed from Sub-Domains, when missing); nothing else in the file changes. A class that already has a
                lifecycle or a "Without a lifecycle" row is left alone. Without --apply the drafts are printed.
 """
 import argparse
@@ -81,7 +81,8 @@ def draft(cls, messages, deliverable):
 
 def insert(home_text, block):
     """`home_text` with `block` added at the end of its Lifecycles section, creating the section right after the
-    Entities section (or at the end of the file) when missing. Only the inserted lines are new."""
+    Entities section and its Exposed from Sub-Domains table (or at the end of the file) when missing. Only the inserted
+    lines are new."""
     lines = home_text.split("\n")
     start = next((i for i, l in enumerate(lines) if l.strip() == f"## {SECTION}"), None)
     if start is not None:
@@ -94,7 +95,8 @@ def insert(home_text, block):
     ent = next((i for i, l in enumerate(lines) if l.strip() == "## Entities"), None)
     section = [f"## {SECTION}", ""] + block.rstrip("\n").split("\n") + [""]
     if ent is not None:
-        nxt = next((i for i in range(ent + 1, len(lines)) if lines[i].startswith("## ")), None)
+        nxt = next((i for i in range(ent + 1, len(lines))
+                    if lines[i].startswith("## ") and lines[i].strip() != "## Exposed from Sub-Domains"), None)
         if nxt is not None:
             return "\n".join(lines[:nxt] + section + lines[nxt:])
     body = home_text.rstrip("\n")

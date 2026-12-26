@@ -224,7 +224,8 @@ class CommandTest(OrgModelCase):
             report = Path(d) / "out" / "lifecycle-check.json"
             self.run_main("--report", str(report))
             rep = json.loads(report.read_text())
-        self.assertEqual((rep["format"], rep["errors"], rep["warnings"], rep["counts"]["LC-8"]), ("lifecycle-check", 0, 1, 1))
+        self.assertEqual((rep["format"], rep["errors"], rep["warnings"], rep["counts"]["LC-8"], rep["undecided"]),
+                         ("lifecycle-check", 0, 1, 1, 1))
         self.assertEqual(rep["lifecycles"], ["Ticket"])
 
     def test_missing_orgmodel(self):

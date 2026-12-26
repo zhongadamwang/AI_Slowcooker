@@ -2,10 +2,10 @@
   "$schema": "https://edps.dev/schemas/gate/v1.0.0",
   "skill_id": "S45",
   "skill_name": "edps-entity-lifecycle",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "gate_type": "completion",
   "severity": "soft",
-  "description": "Validates that the orgModel the lifecycles are read from is indexed; the lifecycle checks themselves are added with the check command",
+  "description": "Validates that the orgModel's entity lifecycles were checked for the project: no lifecycle errors, and every entity that needs a lifecycle has a decision",
   "checks": [
     {
       "id": "hierarchy_index_exists",
@@ -16,6 +16,46 @@
         "{repo}/OrgDocument/orgModel/hierarchy-index.json"
       ],
       "remediation": "Run edps-hierarchy-management: build_metadata.py --index OrgDocument/orgModel"
+    },
+    {
+      "id": "lifecycle_report_exists",
+      "type": "artifact_existence",
+      "severity": "hard",
+      "description": "A lifecycle check report must have been written into the project's artifacts",
+      "artifacts": [
+        "{project}/artifacts/**/lifecycle-check.json"
+      ],
+      "remediation": "Run check_lifecycles.py --report \"<project>/artifacts/<folder>/lifecycle-check.json\""
+    },
+    {
+      "id": "lifecycle_report_format",
+      "type": "json_query",
+      "severity": "hard",
+      "description": "The report must be a lifecycle check report in format 1.0",
+      "file": "{project}/artifacts/**/lifecycle-check.json",
+      "json_path": "$.format_version",
+      "expected_value": "1.0",
+      "remediation": "Rewrite the report with the current check_lifecycles.py"
+    },
+    {
+      "id": "no_lifecycle_errors",
+      "type": "json_query",
+      "severity": "hard",
+      "description": "No lifecycle may be unreadable, at the wrong home, without exactly one initial state, or with an unreachable state (LC-1 to LC-4)",
+      "file": "{project}/artifacts/**/lifecycle-check.json",
+      "json_path": "$.errors",
+      "max_value": 0,
+      "remediation": "Fix the errors check_lifecycles.py reports, then write the report again"
+    },
+    {
+      "id": "every_entity_decided",
+      "type": "json_query",
+      "severity": "soft",
+      "description": "Every entity that needs a lifecycle has one or a Without a lifecycle row (LC-8)",
+      "file": "{project}/artifacts/**/lifecycle-check.json",
+      "json_path": "$.undecided",
+      "max_value": 0,
+      "remediation": "Run check_lifecycles.py --needs; add a lifecycle (propose_lifecycle.py) or a Without a lifecycle row for each one listed"
     }
   ],
   "quality_score_weight": 0.1,

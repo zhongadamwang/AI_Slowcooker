@@ -18,7 +18,8 @@ Usage:
 
   --needs        list the entities that need a lifecycle, with the reason and the decision recorded for each
   --json         print the findings (or, with --needs, the list) as JSON
-  --report FILE  also write the JSON report (findings, counts, the list) to FILE
+  --report FILE  also write the JSON report (error, warning and undecided counts, counts per code, the list,
+                 the findings) to FILE; the completion gate reads it
 
 Exit code 1 when there is an error; warnings never fail the check.
 """
@@ -164,6 +165,7 @@ def report(result):
     errors = sum(f["level"] == "error" for f in result["findings"])
     return {"format": "lifecycle-check", "format_version": "1.0", "errors": errors,
             "warnings": len(result["findings"]) - errors,
+            "undecided": sum(e["decision"] is None for e in result["needs"]),
             "counts": {code: sum(f["code"] == code for f in result["findings"]) for code in LEVELS},
             "lifecycles": result["lifecycles"], "needs": result["needs"], "findings": result["findings"]}
 
