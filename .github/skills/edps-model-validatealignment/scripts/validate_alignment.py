@@ -39,7 +39,8 @@ def run_round(round_id: str, folders: list, base_dir: Path, output_dir=None, gen
     """Load the boundary folders, validate them, and (optionally) persist the report."""
     loaded = load_round(folders, base_dir)
     report = validate_round(round_id, loaded.boundaries, loaded.domain_models,
-                            loaded.use_case_models, loaded.ui_models, loaded.load_errors)
+                            loaded.use_case_models, loaded.ui_models, loaded.load_errors,
+                            loaded.api_models, loaded.collaborations)
     if output_dir is not None:
         write_report(report, loaded.boundaries, loaded.versions, Path(output_dir), generated_at)
     return report_to_json(report, loaded.boundaries, loaded.versions, generated_at)

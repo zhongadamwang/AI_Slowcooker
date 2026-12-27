@@ -25,6 +25,7 @@
 **Tasks**: T04, T05, T06
 
 **Criteria**: The alignment round checks references, collaboration messages and missing API models.
+**Reached**: 2026-12-26 (T04 to T06), against a target of working day 8.74.
 
 ## M4 - Proved and integrated
 

@@ -4,7 +4,7 @@
 **Phase**: Phase 3 - Alignment Checks  
 **Priority**: P0-Critical  
 **Estimated Effort**: 1.62 person-days (PERT; calibrated 0.4–0.8 h)  
-**Status**: Not Started  
+**Status**: Complete  
 **Assigned**: Developer  
 **Created**: 2026-12-26  
 **Last Updated**: 2026-12-26
@@ -27,8 +27,14 @@ Covers R-009, R-017 (goals SC-003).
 
 ## Acceptance Criteria
 
-- [ ] Tests for each reference that can fail
-- [ ] Existing validator tests pass unchanged
+- [x] Tests for each reference that can fail: test_api_alignment.py covers boundary_ref (A4), callers (A5), use cases (A6), entities in reads, changes and fields (A7), unresolved markers and an unreadable api-model.json
+- [x] Existing validator tests pass unchanged: the 54 earlier tests pass; validate_round's new arguments are optional
+
+## Work Done (2026-12-26)
+
+- `alignment_loader.py` loads `api-model.json` (APIModelDoc) and `collaboration.md` (CollaborationDoc: participants with their box, messages with their text) and versions both (`api_model`, `collaboration_model`).
+- `alignment_validator.py` checks API models (`_check_api_model`); `validate_alignment.py` passes them through. On this organization's orgModel the round's output is identical before and after (11 findings, all missing use-case models, which predate this project).
+- edps-model-validatealignment 1.1.1 → 1.2.0: SKILL.md description, inputs, checks table, limits and tests list.
 
 ## Dependencies
 

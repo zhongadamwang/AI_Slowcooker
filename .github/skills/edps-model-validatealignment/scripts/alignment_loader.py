@@ -5,6 +5,8 @@ A boundary folder is any folder holding a main.md. The loader reads:
   domain-model.md       -> DomainModelDoc
   use-case-model.json   -> UseCaseModelDoc (plus the scripts it links to)
   ui-model.json         -> UIModelDoc
+  api-model.json        -> APIModelDoc
+  collaboration.md      -> CollaborationDoc
 and computes a content version (hash) for each model, so a later edit can be
 detected as staleness (contract Section 4.4).
 """
@@ -20,11 +22,13 @@ from pathlib import Path
 from typing import Optional
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "edps-hierarchy-management" / "scripts"))
-from build_metadata import organization_master_data, parse_domain_model as parse_entities_table  # noqa: E402
+from build_metadata import FENCE, organization_master_data, parse_diagram, parse_domain_model as parse_entities_table  # noqa: E402
 
 from alignment_validator import (
     BOUNDARY_TYPES,
+    APIModelDoc,
     BoundaryRef,
+    CollaborationDoc,
     DomainModelDoc,
     ScopedEntityRef,
     ScriptDoc,
@@ -36,6 +40,7 @@ _FIELD = re.compile(r"^\s*[-*]\s*\*\*(.+?)\*\*\s*:\s*(.*)$")
 _ENTITY_HEADING = re.compile(r"^#{2,4}\s+(.+?)\s*\*\((E-\d+)\)\*\s*$")
 _MERMAID_CLASS = re.compile(r"^\s*class\s+([A-Za-z_]\w*)")
 _ENTITY_ID = re.compile(r"\bE-\d{3,}\b")
+_MESSAGE = re.compile(r"^\s*([^\s:]+?)\s*(-->>|->>|-->|->|--x|-x|--\)|-\))\s*[+-]?\s*([^\s:+-][^\s:]*)\s*:\s*(.*?)\s*$")
 
 
 @dataclass
@@ -45,6 +50,8 @@ class LoadedRound:
     domain_models: dict = field(default_factory=dict)
     use_case_models: dict = field(default_factory=dict)
     ui_models: dict = field(default_factory=dict)
+    api_models: dict = field(default_factory=dict)
+    collaborations: dict = field(default_factory=dict)
     versions: dict = field(default_factory=dict)         # boundary_id -> {model: hash | None}
     load_errors: list = field(default_factory=list)      # (boundary_id, model, message)
 
@@ -189,6 +196,20 @@ def _load_use_case_model(folder: Path, label: str, boundary: BoundaryRef) -> tup
     return doc, script_paths
 
 
+def parse_collaboration_doc(path: Path) -> CollaborationDoc:
+    """Participants (with their box) and messages (sender, arrow, receiver, text) of every sequence diagram."""
+    doc = CollaborationDoc()
+    for block in FENCE.findall(path.read_text(encoding="utf-8")):
+        if not block.lstrip().startswith("sequenceDiagram"):
+            continue
+        doc.participants += parse_diagram(block)[0]
+        for line in block.splitlines():
+            m = _MESSAGE.match(line)
+            if m:
+                doc.messages.append(m.groups())
+    return doc
+
+
 def discover_boundaries(root: Path) -> list:
     """Every folder at or below root whose main.md has a System Boundary section, parents first."""
     found = []
@@ -238,12 +259,27 @@ def load_round(folders: list, base_dir: Path) -> LoadedRound:
             except (json.JSONDecodeError, AttributeError) as exc:
                 loaded.load_errors.append((bid, "ui", f"{label}/ui-model.json: {exc}"))
 
+        loaded.api_models[bid] = None
+        if (folder / "api-model.json").is_file():
+            try:
+                data = json.loads((folder / "api-model.json").read_text(encoding="utf-8"))
+                if not isinstance(data, dict):
+                    raise TypeError("not a JSON object")
+                loaded.api_models[bid] = APIModelDoc(data=data)
+            except (json.JSONDecodeError, TypeError) as exc:
+                loaded.load_errors.append((bid, "api", f"{label}/api-model.json: {exc}"))
+
+        collaboration = folder / "collaboration.md"
+        loaded.collaborations[bid] = parse_collaboration_doc(collaboration) if collaboration.is_file() else None
+
         loaded.versions[bid] = {
             "boundary": _hash([main_md]),
             "domain_model": _hash([domain_path]),
             "process_model": _hash([folder / "process.md"]),
             "use_case_model": _hash([folder / "use-case-model.json"] + script_paths),
             "ui_model": _hash([folder / "ui-model.json"]),
+            "api_model": _hash([folder / "api-model.json"]),
+            "collaboration_model": _hash([collaboration]),
         }
     return loaded
 

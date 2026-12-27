@@ -51,3 +51,13 @@
 ```
 
 An empty `entries` array is the correct, deliberate outcome here — not a sign that `edps-ui-generatemodel` failed or that `edps-screen-generateinventory` has nothing to work from because of an error. `edps-ui-generatemodel` examined this boundary's use cases and determined none warrant a screen (there is no human actor with anything to look at), consistent with `edps-screen-generateinventory`'s own existing convention that an orphaned/empty situation should be a deliberate, noted decision rather than silently treated as broken.
+
+## API Model (exists: the scheduler is an automated caller)
+
+The scheduler is an actor with `interaction: automated`, so the boundary needs an API model (contract Section 2.3), and its `collaboration.md` shows the one message the scheduler sends into the entry participant "Batch API":
+
+```text
+NightlyScheduler->>BatchAPI: Start the reconciliation
+```
+
+`api-model.json` has one operation answering it (OP-001, *Start the reconciliation*, use case UC-001, reads E-021, changes E-020). The boundary needs no screen but does offer an interface: an empty UI model and a one-operation API model, both correct.

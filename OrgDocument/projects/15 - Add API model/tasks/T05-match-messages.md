@@ -4,7 +4,7 @@
 **Phase**: Phase 3 - Alignment Checks  
 **Priority**: P0-Critical  
 **Estimated Effort**: 1.67 person-days (PERT; calibrated 0.4–0.8 h)  
-**Status**: Not Started  
+**Status**: Complete  
 **Assigned**: Developer  
 **Created**: 2026-12-26  
 **Last Updated**: 2026-12-26
@@ -27,8 +27,12 @@ Covers R-008, R-017 (goals SC-003).
 
 ## Acceptance Criteria
 
-- [ ] Tests for a matched message, an unmatched message and an operation with no message
-- [ ] Messages from people to a UI boundary are not asked for operations
+- [x] Tests for a matched message, an unmatched message and an operation with no message: A8 (no operation, two operations), A9 (operation answering no message), case and spaces ignored, replies and inner messages left out
+- [x] Messages from people to a UI boundary are not asked for operations: a boundary used by a direct Clerk and an automated client passes with the Clerk's message unmatched
+
+## Work Done (2026-12-26)
+
+- The entry participant is a `boundary` participant inside the box; diagram actors are linked to use-case actors by label or id against `actor_name`; matching is done in `_check_api_model` with the other API checks.
 
 ## Dependencies
 
