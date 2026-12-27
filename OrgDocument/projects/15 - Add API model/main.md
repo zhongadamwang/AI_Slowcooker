@@ -1,0 +1,38 @@
+<!-- Identifier: PRJ-15 -->
+
+# 15 - Add API model
+
+## Overview
+Model the interface of a software boundary that other systems use. A boundary used by people gets a UI model (its screens); a boundary used only by other systems today gets an empty UI model, and its interface is spread over the collaboration diagram's messages, the use-case scripts and the domain classes, with no contract and no check that they agree. This project adds an **API model**: the operations such a boundary offers, each with its use case, the entities it reads and changes, its data and errors, built and checked by the skills.
+
+**Archetype**: flat  
+**Collaboration Mode**: Solo  
+**Status**: Initialized — Requirements Drafted  
+**Created**: 2026-12-26  
+**Branch**: `iteration-10` (started from `main` at `d100bd0`)  
+
+## Structure
+- [`artifacts/main.md`](artifacts/main.md) — Index of supporting materials and analysis outputs
+- [`tasks/main.md`](tasks/main.md) — Index of individual task files and tracking documents
+
+## Key Documents
+- [`project-plan.md`](project-plan.md) — Project planning and timeline
+- [`README.md`](README.md) — Project summary and quick reference
+- [`tasks/README.md`](tasks/README.md) — Task overview and tracking
+- [`artifacts/Analysis/requirements.md`](artifacts/Analysis/requirements.md) — Requirements R-001 to R-020; open questions OQ-1 to OQ-5 answered
+- [`artifacts/Source Materials/main.md`](artifacts/Source%20Materials/main.md) — Original project documents, notes and references
+
+## Dependencies
+- The boundary modelling skills: `edps-usecase-generatemodel`, `edps-ui-generatemodel`, `edps-model-validatealignment`, `edps-diagram-generatecollaboration`, `edps-hierarchy-management` (boundary type)
+- The process models in [`OrgDocument/orgModel`](../../orgModel/hierarchy-index.md), whose boundaries are all software and none of which offers an API today
+
+## Success Criteria
+To be defined from the requirements.
+
+## Timeline
+To be defined in [project-plan.md](project-plan.md).
+
+---
+**Project Status**: Initialized — Requirements Drafted  
+**Last Updated**: 2026-12-26  
+**Next Steps**: The owner reviews the requirements; then goals and tasks

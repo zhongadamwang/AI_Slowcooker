@@ -1,0 +1,295 @@
+{
+  "project_id": "PRJ-15",
+  "generated_at": "2026-12-26T00:00:00Z",
+  "status": "approved 2026-12-26",
+  "source_files": [
+    "api-model-description.md",
+    "open-question-answers.md"
+  ],
+  "total_requirements": 20,
+  "requirements": [
+    {
+      "id": "R-001",
+      "source_file": "api-model-description.md",
+      "location_hint": "Description §1–2",
+      "section": "Problem",
+      "text": "Today a software boundary used by people gets a UI model, but a software boundary used only by other systems gets an empty UI model, and nothing describes its interface as a contract.",
+      "tags": [
+        "assumption"
+      ],
+      "confidence": 0.9
+    },
+    {
+      "id": "R-002",
+      "source_file": "api-model-description.md",
+      "location_hint": "Description §2",
+      "section": "API model",
+      "text": "A software boundary that other systems use shall have an API model: the operations it offers them.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.9
+    },
+    {
+      "id": "R-003",
+      "source_file": "api-model-description.md",
+      "location_hint": "Description §2",
+      "section": "API model",
+      "text": "Each operation shall name the use case it serves and the domain entities it reads and changes.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.9
+    },
+    {
+      "id": "R-004",
+      "source_file": "api-model-description.md",
+      "location_hint": "OQ-3",
+      "section": "API model",
+      "text": "Each operation shall describe its request and response data in terms of the boundary's domain classes, and the errors it can return.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.9
+    },
+    {
+      "id": "R-005",
+      "source_file": "api-model-description.md",
+      "location_hint": "Description §1",
+      "section": "API model",
+      "text": "A boundary used by both people and other systems shall have both a UI model and an API model.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.9
+    },
+    {
+      "id": "R-006",
+      "source_file": "api-model-description.md",
+      "location_hint": "Description §2",
+      "section": "API model",
+      "text": "The UI model of a boundary used only by other systems shall stay an explained empty model, as today.",
+      "tags": [
+        "constraint"
+      ],
+      "confidence": 0.9
+    },
+    {
+      "id": "R-007",
+      "source_file": "api-model-description.md",
+      "location_hint": "OQ-2",
+      "section": "Which boundaries",
+      "text": "Whether a boundary needs an API model shall be decided from its use-case model's actors (actor_kind external-system, interaction automated), which edps-usecase-generatemodel already records.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.9
+    },
+    {
+      "id": "R-008",
+      "source_file": "api-model-description.md",
+      "location_hint": "OQ-4",
+      "section": "Checks",
+      "text": "The API model shall be checked against the collaboration diagram: each message from an outside actor into the boundary's entry participant shall match an operation, and each operation a message.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.9
+    },
+    {
+      "id": "R-009",
+      "source_file": "api-model-description.md",
+      "location_hint": "OQ-4",
+      "section": "Checks",
+      "text": "The API model shall be checked against the use-case and domain models: each operation's use case and entities shall exist.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.9
+    },
+    {
+      "id": "R-010",
+      "source_file": "api-model-description.md",
+      "location_hint": "Description §2",
+      "section": "Skills",
+      "text": "API models shall be generated and checked by the skills, not only written by hand.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.9
+    },
+    {
+      "id": "R-011",
+      "source_file": "api-model-description.md",
+      "location_hint": "OQ-5a",
+      "section": "Skills",
+      "text": "The new skill shall be organization-generic, catalogued in the workflow orchestrator with a completion gate, and covered by the integration suite.",
+      "tags": [
+        "constraint"
+      ],
+      "confidence": 0.9
+    },
+    {
+      "id": "R-012",
+      "source_file": "api-model-description.md",
+      "location_hint": "OQ-5b",
+      "section": "Scope",
+      "text": "Adding the API model shall not change the shape of the existing collaboration, use-case, domain and UI models.",
+      "tags": [
+        "constraint"
+      ],
+      "confidence": 0.9
+    },
+    {
+      "id": "R-013",
+      "source_file": "api-model-description.md",
+      "location_hint": "Inferred",
+      "section": "Scope",
+      "text": "Generating server or client code, and calling a live API, are out of scope.",
+      "tags": [
+        "constraint"
+      ],
+      "confidence": 0.9
+    },
+    {
+      "id": "R-014",
+      "source_file": "open-question-answers.md",
+      "location_hint": "OQ-1",
+      "section": "Where the model lives",
+      "text": "A boundary's API model shall be written as api-model.md (for readers) and api-model.json (for the checks) in the boundary's folder, beside ui-model.md and ui-model.json.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.9
+    },
+    {
+      "id": "R-015",
+      "source_file": "open-question-answers.md",
+      "location_hint": "OQ-2",
+      "section": "Which boundaries",
+      "text": "APIs a boundary calls (for example the GitHub REST API in 01/01) shall not get an API model; they stay boundary participants in the collaboration diagram.",
+      "tags": [
+        "constraint"
+      ],
+      "confidence": 0.9
+    },
+    {
+      "id": "R-016",
+      "source_file": "open-question-answers.md",
+      "location_hint": "OQ-3",
+      "section": "Scope",
+      "text": "Authentication, versioning and an OpenAPI export are out of scope.",
+      "tags": [
+        "constraint"
+      ],
+      "confidence": 0.9
+    },
+    {
+      "id": "R-017",
+      "source_file": "open-question-answers.md",
+      "location_hint": "OQ-4",
+      "section": "Checks",
+      "text": "The API model checks shall be part of edps-model-validatealignment: a mismatch with the collaboration messages, use cases or domain entities shall fail the alignment round, as a UI model mismatch does.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.9
+    },
+    {
+      "id": "R-018",
+      "source_file": "open-question-answers.md",
+      "location_hint": "Follows from OQ-2 and OQ-4",
+      "section": "Checks",
+      "text": "A boundary that needs an API model and has none shall fail the alignment round as a missing applicable model; a boundary that needs none shall not be asked for one.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.9
+    },
+    {
+      "id": "R-019",
+      "source_file": "open-question-answers.md",
+      "location_hint": "OQ-5a",
+      "section": "Skills",
+      "text": "A new skill, edps-api-generatemodel, shall generate and revise API models after edps-usecase-generatemodel, keeping operation IDs stable on revision; edps-ui-generatemodel shall stay as it is.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.9
+    },
+    {
+      "id": "R-020",
+      "source_file": "open-question-answers.md",
+      "location_hint": "OQ-5b",
+      "section": "Proof",
+      "text": "The API model shall be proved on a generic worked example: an API-only boundary added to the skills' three-level worked example and alignment fixtures. This organization's orgModel shall not change.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.9
+    }
+  ],
+  "open_questions": [
+    {
+      "id": "OQ-1",
+      "refs": [
+        "R-002",
+        "R-012"
+      ],
+      "question": "Where should the API model live and in what form: api-model.md/.json beside the UI model, a section of the collaboration or domain model, or an OpenAPI file?",
+      "status": "answered 2026-12-26",
+      "answered_by": "R-014"
+    },
+    {
+      "id": "OQ-2",
+      "refs": [
+        "R-002",
+        "R-007"
+      ],
+      "question": "Which boundaries get an API model: those with external-system actors only, those also used by an internal role through a script or agent, or ones the owner chooses? And should an API the boundary calls (like the GitHub REST API in 01/01) be modelled too, or only APIs it offers?",
+      "status": "answered 2026-12-26",
+      "answered_by": "R-007, R-015"
+    },
+    {
+      "id": "OQ-3",
+      "refs": [
+        "R-004"
+      ],
+      "question": "How much detail per operation: use case and entities only; plus request, response and errors; or a full contract with authentication, versioning and an OpenAPI export?",
+      "status": "answered 2026-12-26",
+      "answered_by": "R-004, R-016"
+    },
+    {
+      "id": "OQ-4",
+      "refs": [
+        "R-008",
+        "R-009"
+      ],
+      "question": "How strict should the checks be: warnings, as for lifecycles; errors that fail the alignment round (edps-model-validatealignment), as for the UI model; or no check against the diagrams?",
+      "status": "answered 2026-12-26",
+      "answered_by": "R-008, R-009, R-017, R-018"
+    },
+    {
+      "id": "OQ-5",
+      "refs": [
+        "R-010",
+        "R-011"
+      ],
+      "question": "How should it be produced: a new skill, an extension of edps-ui-generatemodel (one 'interface model' for screens and APIs), or by hand with a check? And since no boundary in this orgModel offers an API, should the project add a worked example, or model one of this organization's boundaries?",
+      "status": "answered 2026-12-26",
+      "answered_by": "R-011, R-012, R-019, R-020"
+    }
+  ],
+  "glossary_suspects": [
+    "API model",
+    "Operation",
+    "Software boundary",
+    "Boundary entry participant",
+    "External-system actor",
+    "Automated interaction",
+    "UI model (UIModel, UIModelEntry)",
+    "Use-case script",
+    "Interface contract",
+    "OpenAPI"
+  ]
+}
