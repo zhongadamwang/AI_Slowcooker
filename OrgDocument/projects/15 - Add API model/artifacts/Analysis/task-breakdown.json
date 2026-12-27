@@ -20,7 +20,7 @@
         "T01"
       ],
       "dependencies": [],
-      "estimated_duration": "TBD"
+      "estimated_duration": "1.62 person-days"
     },
     {
       "phase_id": "P2",
@@ -33,7 +33,7 @@
       "dependencies": [
         "P1"
       ],
-      "estimated_duration": "TBD"
+      "estimated_duration": "2.75 person-days"
     },
     {
       "phase_id": "P3",
@@ -47,7 +47,7 @@
       "dependencies": [
         "P2"
       ],
-      "estimated_duration": "TBD"
+      "estimated_duration": "4.37 person-days"
     },
     {
       "phase_id": "P4",
@@ -61,7 +61,7 @@
       "dependencies": [
         "P3"
       ],
-      "estimated_duration": "TBD"
+      "estimated_duration": "3.83 person-days"
     },
     {
       "phase_id": "P5",
@@ -75,7 +75,7 @@
       "dependencies": [
         "P4"
       ],
-      "estimated_duration": "TBD"
+      "estimated_duration": "2.91 person-days"
     }
   ],
   "tasks": [
@@ -86,7 +86,7 @@
       "category": "design",
       "phase": "Phase 1 - Design",
       "priority": "P0",
-      "estimated_effort": "TBD",
+      "estimated_effort": 1.62,
       "acceptance_criteria": [
         {
           "criterion": "A design note in artifacts/Design covers each item above",
@@ -140,7 +140,7 @@
       "category": "development",
       "phase": "Phase 2 - The API Model Skill",
       "priority": "P0",
-      "estimated_effort": "TBD",
+      "estimated_effort": 1.08,
       "acceptance_criteria": [
         {
           "criterion": "The contract describes every rule the design names",
@@ -186,7 +186,7 @@
       "category": "development",
       "phase": "Phase 2 - The API Model Skill",
       "priority": "P0",
-      "estimated_effort": "TBD",
+      "estimated_effort": 1.67,
       "acceptance_criteria": [
         {
           "criterion": "The script accepts the worked API model and rejects broken ones in tests",
@@ -239,7 +239,7 @@
       "category": "development",
       "phase": "Phase 3 - Alignment Checks",
       "priority": "P0",
-      "estimated_effort": "TBD",
+      "estimated_effort": 1.62,
       "acceptance_criteria": [
         {
           "criterion": "Tests for each reference that can fail",
@@ -283,7 +283,7 @@
       "category": "development",
       "phase": "Phase 3 - Alignment Checks",
       "priority": "P0",
-      "estimated_effort": "TBD",
+      "estimated_effort": 1.67,
       "acceptance_criteria": [
         {
           "criterion": "Tests for a matched message, an unmatched message and an operation with no message",
@@ -327,7 +327,7 @@
       "category": "development",
       "phase": "Phase 3 - Alignment Checks",
       "priority": "P1",
-      "estimated_effort": "TBD",
+      "estimated_effort": 1.08,
       "acceptance_criteria": [
         {
           "criterion": "Tests for a needed and missing model, a needed and present one, and a boundary that needs none",
@@ -372,7 +372,7 @@
       "category": "deployment",
       "phase": "Phase 4 - Worked Example and Integration",
       "priority": "P0",
-      "estimated_effort": "TBD",
+      "estimated_effort": 1.67,
       "acceptance_criteria": [
         {
           "criterion": "The example passes alignment",
@@ -423,7 +423,7 @@
       "category": "testing",
       "phase": "Phase 4 - Worked Example and Integration",
       "priority": "P0",
-      "estimated_effort": "TBD",
+      "estimated_effort": 1.08,
       "acceptance_criteria": [
         {
           "criterion": "run_fixtures.py passes every fixture with the expected status and findings",
@@ -473,7 +473,7 @@
       "category": "integration",
       "phase": "Phase 4 - Worked Example and Integration",
       "priority": "P1",
-      "estimated_effort": "TBD",
+      "estimated_effort": 1.08,
       "acceptance_criteria": [
         {
           "criterion": "Gate lint passes",
@@ -527,7 +527,7 @@
       "category": "testing",
       "phase": "Phase 5 - Verify and Release",
       "priority": "P0",
-      "estimated_effort": "TBD",
+      "estimated_effort": 1.08,
       "acceptance_criteria": [
         {
           "criterion": "run_suite.py and gate lint pass",
@@ -581,7 +581,7 @@
       "category": "testing",
       "phase": "Phase 5 - Verify and Release",
       "priority": "P1",
-      "estimated_effort": "TBD",
+      "estimated_effort": 0.71,
       "acceptance_criteria": [
         {
           "criterion": "The owner confirms the API model reads correctly",
@@ -620,7 +620,7 @@
       "category": "documentation",
       "phase": "Phase 5 - Verify and Release",
       "priority": "P0",
-      "estimated_effort": "TBD",
+      "estimated_effort": 1.12,
       "acceptance_criteria": [
         {
           "criterion": "Every command in the SKILL.md files runs",
@@ -683,8 +683,8 @@
     "critical_path": [
       "T01",
       "T02",
-      "T04",
-      "T05",
+      "T03",
+      "T07",
       "T08",
       "T10",
       "T12"

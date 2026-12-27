@@ -3,7 +3,7 @@
 **Task ID**: T08  
 **Phase**: Phase 4 - Worked Example and Integration  
 **Priority**: P0-Critical  
-**Estimated Effort**: TBD  
+**Estimated Effort**: 1.08 person-days (PERT; calibrated 0.3–0.5 h)  
 **Status**: Not Started  
 **Assigned**: Developer  
 **Created**: 2026-12-26  

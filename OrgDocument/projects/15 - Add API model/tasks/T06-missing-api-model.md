@@ -3,7 +3,7 @@
 **Task ID**: T06  
 **Phase**: Phase 3 - Alignment Checks  
 **Priority**: P1-High  
-**Estimated Effort**: TBD  
+**Estimated Effort**: 1.08 person-days (PERT; calibrated 0.3–0.5 h)  
 **Status**: Not Started  
 **Assigned**: Developer  
 **Created**: 2026-12-26  

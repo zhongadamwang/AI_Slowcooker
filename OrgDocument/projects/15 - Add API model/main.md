@@ -7,7 +7,7 @@ Model the interface of a software boundary that other systems use. A boundary us
 
 **Archetype**: flat  
 **Collaboration Mode**: Solo  
-**Status**: Planning — Tasks Defined  
+**Status**: Planning — Scheduled  
 **Created**: 2026-12-26  
 **Branch**: `iteration-10` (started from `main` at `d100bd0`)  
 
@@ -32,9 +32,9 @@ Model the interface of a software boundary that other systems use. A boundary us
 SC-001 to SC-006 in [goals.md](artifacts/Analysis/goals.md): software boundaries used by other systems have an API model of their operations; which boundaries need one follows from their actors; the alignment round checks it against the messages, use cases and entities; a new generic skill produces it; it is proved on the worked example with this orgModel unchanged; the owner confirms it is useful.
 
 ## Timeline
-To be defined in [project-plan.md](project-plan.md).
+15.48 person-days on the conventional estimates (one person, calendar uncommitted); about 4–8 hours of work at the recorded pace of PRJ-12 to PRJ-14. Milestones M1–M5 in the [milestone plan](artifacts/Analysis/milestone-plan.md); [schedule](artifacts/Analysis/project-schedule.md).
 
 ---
-**Project Status**: Planning — Tasks Defined  
+**Project Status**: Planning — Scheduled  
 **Last Updated**: 2026-12-26  
-**Next Steps**: The owner reviews the goals and tasks; then estimates and schedule
+**Next Steps**: T01 — design the API model and its checks, with a worked API model, for the owner's approval
