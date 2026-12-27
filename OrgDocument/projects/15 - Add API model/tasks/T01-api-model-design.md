@@ -4,7 +4,7 @@
 **Phase**: Phase 1 - Design  
 **Priority**: P0-Critical  
 **Estimated Effort**: 1.62 person-days (PERT; calibrated 0.4–0.8 h)  
-**Status**: Not Started  
+**Status**: Complete  
 **Assigned**: Developer  
 **Created**: 2026-12-26  
 **Last Updated**: 2026-12-26
@@ -30,9 +30,9 @@ Covers R-001, R-002, R-003, R-004, R-005, R-007, R-013, R-014, R-015, R-016 (goa
 
 ## Acceptance Criteria
 
-- [ ] A design note in artifacts/Design covers each item above
-- [ ] A worked API model for an example boundary passes the designed checks by hand
-- [ ] The owner approves the design
+- [x] A design note in artifacts/Design covers each item above: [api-model-design.md](../artifacts/Design/api-model-design.md)
+- [x] A worked API model for an example boundary passes the designed checks by hand: OP-001 of "Service Status API" (§3–§5) names an automated caller, a use case, resolving entities and the message it answers
+- [x] The owner approves the design: "Yes, I approve the design and three decision" (2026-12-26), with D-1 (a scheduled trigger counts as a caller), D-2 (self-contained worked example in the new skill) and D-3 (the mixed boundary as a fixture)
 
 ## Dependencies
 

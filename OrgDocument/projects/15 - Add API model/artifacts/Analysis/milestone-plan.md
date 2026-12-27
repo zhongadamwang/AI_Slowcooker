@@ -9,6 +9,7 @@
 **Tasks**: T01
 
 **Criteria**: The owner has approved the API model's shape, which boundaries need one, and the checks.
+**Reached**: 2026-12-26 (T01), against a target of working day 1.62.
 
 ## M2 - Contract and skill
 

@@ -7,7 +7,7 @@ Model the interface of a software boundary that other systems use: an API model 
 | Project ID | PRJ-15 |
 | Archetype | flat |
 | Collaboration mode | Solo |
-| Status | Planning — scheduled: 15.48 person-days, about 4–8 hours |
+| Status | Development — M1 reached (design approved) |
 | Created | 2026-12-26 |
 | Branch | `iteration-10` |
 | Process model | None of its own (flat project; changes the boundary modelling skills) |

@@ -3,16 +3,16 @@
 **Project**: 15 - Add API model
 **Last Updated**: 2026-12-26
 **Total Tasks**: 12
-**Completed**: 0
+**Completed**: 1
 **In Progress**: 0
-**Not Started**: 12
+**Not Started**: 11
 **Blocked**: 0
 
 ## Task List
 
 | Task | Title | Phase | Priority | Status | Depends On |
 |---|---|---|---|---|---|
-| [T01](T01-api-model-design.md) | Design the API model and its checks | 1 | P0 | Not Started | — |
+| [T01](T01-api-model-design.md) | Design the API model and its checks | 1 | P0 | Complete | — |
 | [T02](T02-alignment-contract.md) | Add the API model to the alignment contract | 2 | P0 | Not Started | T01 |
 | [T03](T03-api-skill.md) | Create the edps-api-generatemodel skill | 2 | P0 | Not Started | T02 |
 | [T04](T04-validate-references.md) | Check API model references in the alignment round | 3 | P0 | Not Started | T02 |
@@ -31,7 +31,7 @@ Schedule set 2026-12-26 ([schedule](../artifacts/Analysis/project-schedule.md)),
 | Date | Task | Estimate (person-days) | Actual |
 |---|---|---|---|
 
-No task done yet.
+| 2026-12-26 | T01 | 1.62 | about 20 minutes, plus the owner's review |
 
 ## Blockers
 - None
