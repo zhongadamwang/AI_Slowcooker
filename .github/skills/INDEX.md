@@ -2,7 +2,7 @@
 
 Complete navigation guide for EDPS (Evolutionary Development Process System) skills documentation.
 
-**Version**: 2.13.0 | **Last Updated**: 2026-12-25 | **Skills**: every folder in this directory with a `SKILL.md` (skill IDs S00–S45, see the [orchestrator's Skill Catalogue](edps-workflow-orchestrator/SKILL.md#skill-catalogue); `edps-migration-tools` is deprecated)
+**Version**: 2.14.0 | **Last Updated**: 2026-12-26 | **Skills**: every folder in this directory with a `SKILL.md` (skill IDs S00–S46, see the [orchestrator's Skill Catalogue](edps-workflow-orchestrator/SKILL.md#skill-catalogue); `edps-migration-tools` is deprecated)
 
 > **Update (November 2026)**: Added `edps-usecase-generatemodel` (S32), `edps-model-validatealignment` (S39), and `edps-ui-generatemodel` (S40) (Project 07), and listed the six `screen-*` skills and `edps-workflow-orchestrator` in the category tables below. Fixed the per-skill documentation links, which pointed at a non-existent nested `.github/skills/` path.
 
@@ -116,6 +116,7 @@ Complete navigation guide for EDPS (Evolutionary Development Process System) ski
 |-------|---------|---------------|
 | **edps-usecase-generatemodel** | Generate a boundary-scoped use-case model and linked detailed scripts for any explicitly-typed boundary | [Individual skill docs](edps-usecase-generatemodel/SKILL.md) |
 | **edps-ui-generatemodel** | Generate a software boundary's UI Model from its use-case and domain models | [Individual skill docs](edps-ui-generatemodel/SKILL.md) |
+| **edps-api-generatemodel** | Generate the API Model of a software boundary that other systems use: its operations, traced to callers, use cases and entities | [Individual skill docs](edps-api-generatemodel/SKILL.md) |
 | **edps-model-validatealignment** | Validate cross-model entity/boundary alignment at the end of every modeling round | [Individual skill docs](edps-model-validatealignment/SKILL.md) |
 | **edps-screen-generateinventory** | Generate a traceable screen inventory from a UI Model and requirements | [Individual skill docs](edps-screen-generateinventory/SKILL.md) |
 | **edps-screen-generatelayout** | Generate a literal HTML/CSS layout specification per screen | [Individual skill docs](edps-screen-generatelayout/SKILL.md) |

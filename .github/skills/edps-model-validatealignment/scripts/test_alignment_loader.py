@@ -32,7 +32,7 @@ class FixtureFilesTests(unittest.TestCase):
 
     def test_every_fixture_matches_its_expected_report(self):
         fixtures = sorted(p for p in FIXTURES_DIR.iterdir() if (p / "expected-report.json").is_file())
-        self.assertEqual(len(fixtures), 5)
+        self.assertEqual(len(fixtures), 10)
         for fixture in fixtures:
             with self.subTest(fixture=fixture.name):
                 expected = json.loads((fixture / "expected-report.json").read_text(encoding="utf-8"))

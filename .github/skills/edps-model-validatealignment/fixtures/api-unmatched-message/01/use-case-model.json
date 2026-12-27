@@ -1,0 +1,36 @@
+{
+  "model_id": "UCM-STATUS-API",
+  "boundary_ref": {
+    "boundary_id": "BND-STATUS-API",
+    "boundary_name": "Service Status API",
+    "boundary_type": "software",
+    "hierarchy_level": 0,
+    "hierarchy_path": "01/",
+    "parent_boundary_id": null
+  },
+  "actors": [
+    { "actor_id": "A-001", "actor_name": "Customer CRM", "boundary_id": "BND-STATUS-API", "actor_kind": "external-system", "interaction": "automated" }
+  ],
+  "use_cases": [
+    {
+      "use_case_id": "UC-001",
+      "name": "Report Service Request",
+      "goal": "The customer's CRM reports a new field-service request and gets its request id",
+      "primary_actor_ref": "A-001",
+      "boundary_ref": "BND-STATUS-API",
+      "requirement_refs": ["R-801"],
+      "script_ref": "use-case-scripts/UC-001.md"
+    },
+    {
+      "use_case_id": "UC-002",
+      "name": "Follow Request Status",
+      "goal": "The customer's CRM asks where a request stands and when the technician will come",
+      "primary_actor_ref": "A-001",
+      "boundary_ref": "BND-STATUS-API",
+      "requirement_refs": ["R-802"],
+      "script_ref": "use-case-scripts/UC-002.md"
+    }
+  ],
+  "generated_at": "2026-12-26T00:00:00Z",
+  "changelog": [{ "version": "1.0", "date": "2026-12-26", "change": "Initial generation" }]
+}

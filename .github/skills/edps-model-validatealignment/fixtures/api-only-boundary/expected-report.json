@@ -1,0 +1,14 @@
+{
+  "round_id": "ROUND-FIXTURE-006",
+  "boundary_scope": [
+    {
+      "boundary_id": "BND-STATUS-API",
+      "boundary_type": "software"
+    }
+  ],
+  "status": "PASS",
+  "findings": [],
+  "clarification_questions": [],
+  "fixture_notes": "Demonstrates PASS for a boundary used only by another system: every message the automated actor sends into the entry participant has exactly one operation, every operation answers one, and every caller, use case and entity reference resolves (contract Sections 2.3 and 3.4).",
+  "_comparison": "run_fixtures.py compares status and each finding's finding_id and severity. Model versions and timestamps are computed at run time and appear only in generated-report.json."
+}

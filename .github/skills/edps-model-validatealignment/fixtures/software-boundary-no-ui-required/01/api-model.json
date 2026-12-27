@@ -1,0 +1,36 @@
+{
+  "model_id": "APIM-BATCH-RECON",
+  "boundary_ref": "BND-BATCH-RECON",
+  "source_use_case_model": "use-case-model.json",
+  "source_domain_model": "domain-model.md",
+  "source_collaboration": "collaboration.md",
+  "generation_note": "The only caller is a scheduled trigger; its one operation is the job it starts.",
+  "generated_at": "2026-11-08T00:00:00Z",
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-11-08",
+      "change": "Initial generation from use-case-model.json (UCM-BATCH-RECON)"
+    }
+  ],
+  "operations": [
+    {
+      "operation_id": "OP-001",
+      "name": "Start the reconciliation",
+      "caller_refs": ["A-001"],
+      "message": "Start the reconciliation",
+      "use_case_refs": ["UC-001"],
+      "reads": ["E-021"],
+      "changes": ["E-020"],
+      "request": [
+        { "name": "businessDate", "type": "date", "description": "The day whose transactions are reconciled" }
+      ],
+      "response": [
+        { "name": "unmatched", "entity_ref": "E-020", "description": "The Transactions left unmatched" }
+      ],
+      "errors": [
+        { "code": "DAY_NOT_CLOSED", "condition": "The day's Transactions are not closed yet" }
+      ]
+    }
+  ]
+}

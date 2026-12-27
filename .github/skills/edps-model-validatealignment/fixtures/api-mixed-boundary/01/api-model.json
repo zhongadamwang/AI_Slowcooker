@@ -1,0 +1,53 @@
+{
+  "model_id": "APIM-STATUS-API",
+  "boundary_ref": "BND-STATUS-API",
+  "source_use_case_model": "use-case-model.json",
+  "source_domain_model": "domain-model.md",
+  "source_collaboration": "collaboration.md",
+  "generated_at": "2026-12-26T00:00:00Z",
+  "changelog": [{ "version": "1.0", "date": "2026-12-26", "change": "Initial generation from use-case-model.json (UCM-STATUS-API)" }],
+  "operations": [
+    {
+      "operation_id": "OP-001",
+      "name": "Report a service request",
+      "caller_refs": ["A-001"],
+      "message": "Report a service request",
+      "use_case_refs": ["UC-001"],
+      "reads": ["E-031"],
+      "changes": ["E-030"],
+      "request": [
+        { "name": "customerId", "entity_ref": "E-031" },
+        { "name": "description", "entity_ref": "E-030", "property": "description" },
+        { "name": "externalReference", "type": "string", "description": "The CRM's own case number" }
+      ],
+      "response": [
+        { "name": "requestId", "entity_ref": "E-030", "property": "requestId" },
+        { "name": "status", "entity_ref": "E-030", "property": "status" }
+      ],
+      "errors": [
+        { "code": "UNKNOWN_CUSTOMER", "condition": "No Customer has that id; nothing is recorded" },
+        { "code": "DESCRIPTION_REQUIRED", "condition": "The description is empty" }
+      ]
+    },
+    {
+      "operation_id": "OP-002",
+      "name": "Get the request status",
+      "caller_refs": ["A-001"],
+      "message": "Get the request status",
+      "use_case_refs": ["UC-002"],
+      "reads": ["E-030", "E-032"],
+      "changes": [],
+      "request": [
+        { "name": "requestId", "entity_ref": "E-030", "property": "requestId" }
+      ],
+      "response": [
+        { "name": "status", "entity_ref": "E-030", "property": "status" },
+        { "name": "scheduledVisit", "entity_ref": "E-030", "property": "scheduledVisit" },
+        { "name": "technicianName", "entity_ref": "E-032", "property": "name" }
+      ],
+      "errors": [
+        { "code": "UNKNOWN_REQUEST", "condition": "No ServiceRequest has that id" }
+      ]
+    }
+  ]
+}

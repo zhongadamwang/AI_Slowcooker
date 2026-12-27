@@ -1,0 +1,244 @@
+{
+  "project_id": "PRJ-15",
+  "generated_at": "2026-12-26T00:00:00Z",
+  "schedule_version": "1.0",
+  "calendar_status": "uncommitted: no start date given; working days from day 0",
+  "staffing_assumption": "one person (the developer, with an AI assistant); the owner reviews T01, decides any fixture change in T06, reviews T11 and signs off T12",
+  "project_duration": {
+    "one_person_days": 15.48,
+    "buffer_days": 2.05,
+    "with_buffer_days": 17.53,
+    "critical_path_days": 9.32,
+    "calibrated_hours": {
+      "low": 3.9,
+      "high": 7.7
+    }
+  },
+  "critical_path": {
+    "tasks": [
+      "T01",
+      "T02",
+      "T03",
+      "T07",
+      "T08",
+      "T10",
+      "T12"
+    ],
+    "duration_days": 9.32,
+    "standard_deviation": 0.77
+  },
+  "resource_allocation": {
+    "Developer": [
+      "T01",
+      "T02",
+      "T03",
+      "T04",
+      "T05",
+      "T06",
+      "T07",
+      "T08",
+      "T09",
+      "T10",
+      "T11",
+      "T12"
+    ]
+  },
+  "milestones": [
+    {
+      "id": "M1",
+      "name": "Design approved",
+      "tasks": [
+        "T01"
+      ],
+      "criteria": "The owner has approved the API model's shape, which boundaries need one, and the checks.",
+      "target_working_day": 1.62
+    },
+    {
+      "id": "M2",
+      "name": "Contract and skill",
+      "tasks": [
+        "T02",
+        "T03"
+      ],
+      "criteria": "The alignment contract describes the API model and the new skill generates and checks api-model.json.",
+      "target_working_day": 4.37
+    },
+    {
+      "id": "M3",
+      "name": "Alignment checks",
+      "tasks": [
+        "T04",
+        "T05",
+        "T06"
+      ],
+      "criteria": "The alignment round checks references, collaboration messages and missing API models.",
+      "target_working_day": 8.74
+    },
+    {
+      "id": "M4",
+      "name": "Proved and integrated",
+      "tasks": [
+        "T07",
+        "T08",
+        "T09"
+      ],
+      "criteria": "The worked example and fixtures pass as expected; the skill is gated, catalogued and in the suite.",
+      "target_working_day": 12.57
+    },
+    {
+      "id": "M5",
+      "name": "Verified and signed off",
+      "tasks": [
+        "T10",
+        "T11",
+        "T12"
+      ],
+      "criteria": "Tests and gates pass, the owner has reviewed the worked API model and signed off.",
+      "target_working_day": 15.48
+    }
+  ],
+  "schedule_tasks": [
+    {
+      "task_id": "T01",
+      "duration": 1.62,
+      "start": 0.0,
+      "finish": 1.62,
+      "early_start": 0,
+      "late_start": 0.0,
+      "slack": 0.0,
+      "critical": true,
+      "resource": "Developer"
+    },
+    {
+      "task_id": "T02",
+      "duration": 1.08,
+      "start": 1.62,
+      "finish": 2.7,
+      "early_start": 1.62,
+      "late_start": 1.62,
+      "slack": 0.0,
+      "critical": true,
+      "resource": "Developer"
+    },
+    {
+      "task_id": "T03",
+      "duration": 1.67,
+      "start": 2.7,
+      "finish": 4.37,
+      "early_start": 2.7,
+      "late_start": 2.7,
+      "slack": 0.0,
+      "critical": true,
+      "resource": "Developer"
+    },
+    {
+      "task_id": "T04",
+      "duration": 1.62,
+      "start": 4.37,
+      "finish": 5.99,
+      "early_start": 2.7,
+      "late_start": 2.75,
+      "slack": 0.05,
+      "critical": false,
+      "resource": "Developer"
+    },
+    {
+      "task_id": "T05",
+      "duration": 1.67,
+      "start": 5.99,
+      "finish": 7.66,
+      "early_start": 4.32,
+      "late_start": 4.37,
+      "slack": 0.05,
+      "critical": false,
+      "resource": "Developer"
+    },
+    {
+      "task_id": "T06",
+      "duration": 1.08,
+      "start": 7.66,
+      "finish": 8.74,
+      "early_start": 4.32,
+      "late_start": 4.96,
+      "slack": 0.64,
+      "critical": false,
+      "resource": "Developer"
+    },
+    {
+      "task_id": "T07",
+      "duration": 1.67,
+      "start": 8.74,
+      "finish": 10.41,
+      "early_start": 4.37,
+      "late_start": 4.37,
+      "slack": 0.0,
+      "critical": true,
+      "resource": "Developer"
+    },
+    {
+      "task_id": "T08",
+      "duration": 1.08,
+      "start": 10.41,
+      "finish": 11.49,
+      "early_start": 6.04,
+      "late_start": 6.04,
+      "slack": 0.0,
+      "critical": true,
+      "resource": "Developer"
+    },
+    {
+      "task_id": "T09",
+      "duration": 1.08,
+      "start": 11.49,
+      "finish": 12.57,
+      "early_start": 4.37,
+      "late_start": 6.04,
+      "slack": 1.67,
+      "critical": false,
+      "resource": "Developer"
+    },
+    {
+      "task_id": "T10",
+      "duration": 1.08,
+      "start": 12.57,
+      "finish": 13.65,
+      "early_start": 7.12,
+      "late_start": 7.12,
+      "slack": 0.0,
+      "critical": true,
+      "resource": "Developer"
+    },
+    {
+      "task_id": "T11",
+      "duration": 0.71,
+      "start": 13.65,
+      "finish": 14.36,
+      "early_start": 6.04,
+      "late_start": 7.49,
+      "slack": 1.45,
+      "critical": false,
+      "resource": "Developer"
+    },
+    {
+      "task_id": "T12",
+      "duration": 1.12,
+      "start": 14.36,
+      "finish": 15.48,
+      "early_start": 8.2,
+      "late_start": 8.2,
+      "slack": 0.0,
+      "critical": true,
+      "resource": "Developer"
+    }
+  ],
+  "schedule_optimization": {
+    "note": "With one person the order is sequential; the skill (T03, T07) and the alignment checks (T04-T06) could run in parallel with a second person after T02."
+  },
+  "what_if_scenarios": [
+    {
+      "scenario": "Two people after T01",
+      "duration_days": 9.32,
+      "note": "Bounded by the critical path"
+    }
+  ]
+}

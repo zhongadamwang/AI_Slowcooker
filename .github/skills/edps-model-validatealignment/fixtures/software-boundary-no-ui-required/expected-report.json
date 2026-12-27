@@ -8,6 +8,6 @@
   ],
   "status": "PASS",
   "findings": [],
-  "fixture_notes": "Demonstrates PASS with zero findings for a software boundary that has a real use-case model but a deliberately empty UIModel.entries array. A validator implementation must NOT report this as a finding, missing model, or incompleteness -- R-011 explicitly states software boundaries do not automatically require a screen. This is the negative-space counterpart to unknown-boundary-type and missing-applicable-model: absence of UI content here is correct, not an error.",
+  "fixture_notes": "Demonstrates PASS with zero findings for a software boundary that has a real use-case model but a deliberately empty UIModel.entries array. A validator implementation must NOT report this as a finding, missing model, or incompleteness -- R-011 explicitly states software boundaries do not automatically require a screen. This is the negative-space counterpart to unknown-boundary-type and missing-applicable-model: absence of UI content here is correct, not an error. Its only actor is an automated scheduler, so it also has an API model with one operation and a collaboration diagram showing the message the operation answers (contract Sections 2.3 and 3.4); without them the round would report a missing applicable model.",
   "_comparison": "run_fixtures.py compares status and each finding's finding_id and severity. Model versions and timestamps are computed at run time and appear only in generated-report.json."
 }

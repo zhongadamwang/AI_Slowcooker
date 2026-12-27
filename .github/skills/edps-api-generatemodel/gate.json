@@ -1,0 +1,95 @@
+{
+  "$schema": "https://edps.dev/schemas/gate/v1.0.0",
+  "skill_id": "S46",
+  "skill_name": "edps-api-generatemodel",
+  "version": "1.0.0",
+  "gate_type": "completion",
+  "severity": "hard",
+  "description": "Validates that a boundary used by other systems has an API Model in the contract's shape, with every operation traced to its callers, use cases and the message it answers. Run with --boundary pointing at the boundary folder.",
+  "checks": [
+    {
+      "id": "api_model_exists",
+      "type": "artifact_existence",
+      "severity": "hard",
+      "description": "api-model.json and api-model.md must exist",
+      "artifacts": [
+        "{boundary}/api-model.json",
+        "{boundary}/api-model.md"
+      ],
+      "remediation": "Run edps-api-generatemodel, then api_model.py --render to write api-model.md"
+    },
+    {
+      "id": "only_for_software_boundaries",
+      "type": "json_query",
+      "severity": "hard",
+      "description": "An API model may exist only in a software boundary",
+      "file": "{boundary}/use-case-model.json",
+      "json_path": "$.boundary_ref.boundary_type",
+      "expected_value": "software",
+      "remediation": "Remove the API model, or declare the boundary software in its main.md if it is (contract Sections 2.1 and 2.3)"
+    },
+    {
+      "id": "model_identity_present",
+      "type": "json_schema",
+      "severity": "hard",
+      "description": "The model must carry its identity, boundary, changelog and operations",
+      "file": "{boundary}/api-model.json",
+      "required_fields": [
+        "model_id",
+        "boundary_ref",
+        "changelog",
+        "operations"
+      ],
+      "remediation": "Write the model-level fields of contract Section 3.4"
+    },
+    {
+      "id": "operations_traced",
+      "type": "json_schema",
+      "severity": "hard",
+      "description": "Every operation must name its callers, the message it answers, its use cases, the entities it touches, its data and its errors",
+      "file": "{boundary}/api-model.json",
+      "json_path": "$.operations[*]",
+      "required_fields": [
+        "operation_id",
+        "name",
+        "caller_refs",
+        "message",
+        "use_case_refs",
+        "reads",
+        "changes",
+        "request",
+        "response",
+        "errors"
+      ],
+      "remediation": "Complete each operation; api_model.py --check lists what is missing"
+    },
+    {
+      "id": "operation_id_format_valid",
+      "type": "content_pattern",
+      "severity": "soft",
+      "description": "Operation IDs should follow the OP-[###] convention",
+      "file": "{boundary}/api-model.json",
+      "json_path": "$.operations[*].operation_id",
+      "must_contain_pattern": "^OP-\\d{3}$",
+      "remediation": "Use the OP-[###] zero-padded 3-digit format and keep existing IDs on revision"
+    },
+    {
+      "id": "changelog_present",
+      "type": "content_pattern",
+      "severity": "hard",
+      "description": "The Markdown model must carry a changelog",
+      "file": "{boundary}/api-model.md",
+      "must_contain": [
+        "## Changelog"
+      ],
+      "remediation": "Write api-model.md with api_model.py --render, which adds the changelog"
+    }
+  ],
+  "quality_score_weight": 0.07,
+  "bypass_allowed": false,
+  "workflow_archetypes": {
+    "standard": "hard",
+    "rapid": "soft",
+    "compliance": "hard"
+  }
+}

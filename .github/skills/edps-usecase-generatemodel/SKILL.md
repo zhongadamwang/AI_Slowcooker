@@ -3,8 +3,8 @@ name: edps-usecase-generatemodel
 description: Generate or revise the use-case model of one system boundary, software or not - its actors (defined relative to that boundary), its use cases each traced to requirements, and a detailed script per use case (trigger, preconditions, main flow, alternatives, postconditions) - written as use-case-model.md, use-case-model.json, and use-case-scripts/ beside the boundary's domain and process models. Use when modeling who interacts with a boundary and how, when the user asks for use cases or use-case scripts, after edps-hierarchy-management has created a boundary and its boundary_type is declared, or when a boundary's domain or process model changed; and before edps-ui-generatemodel, which reads it.
 license: MIT
 metadata:
-  version: 0.2.0
-  last-updated: "2026-11-17"
+  version: 0.2.1
+  last-updated: "2026-12-26"
 ---
 
 # Use Case Generate Model
@@ -79,7 +79,7 @@ Field conventions (per contract Section 3.1/3.3):
 #### Script file names
 
 A script file is named by its use case ID and nothing else: `UC-001.md`, `UC-002.md`, … `UC-999.md`. The use case's name belongs in the script's heading (`# Use Case Script — [Name] (UC-001)`) and in `use-case-scripts/main.md`, not in the file name. Short, fixed-length names keep deep model trees under the Windows path limit (`edps-hierarchy-validation` HN-5). Scripts written by earlier skill versions as `UC-[###]-[slug].md` are renamed by `edps-migration-tools` (`convert_naming.py`), which also fixes every link and `script_ref` to them.
-- `actor_kind` says **what the actor is**; `interaction` says **how it engages this boundary**. `direct` means a person performs the steps themselves (a customer, a coordinator, a technician — including an `internal-role` held by a person). `automated` means no person is present at the moment of interaction (another system, a scheduled trigger, a batch job). `edps-ui-generatemodel` uses `interaction`, not `actor_kind`, to decide whether a use case can need a screen, so set it deliberately.
+- `actor_kind` says **what the actor is**; `interaction` says **how it engages this boundary**. `direct` means a person performs the steps themselves (a customer, a coordinator, a technician — including an `internal-role` held by a person). `automated` means no person is present at the moment of interaction (another system, a scheduled trigger, a batch job). `edps-ui-generatemodel` uses `interaction`, not `actor_kind`, to decide whether a use case can need a screen, and `edps-api-generatemodel` to decide whether the boundary needs an API model, so set it deliberately.
 - `primary_actor_ref`: singular — a use case has exactly one primary actor (secondary/supporting actors, if any, are documented in the script's Main Flow narrative, not modeled as additional structured references in v1).
 - `boundary_ref` (on each use case): always identical to the model's own `boundary_ref.boundary_id` — a use case never references a different boundary than the model it belongs to. (A use case's *script* may reference process activities or entities from the same boundary; it does not reach into a different boundary's use-case model.)
 
@@ -199,7 +199,7 @@ On a re-run against an existing `use-case-model.json` (e.g., after the boundary'
 
 **Upstream**: `edps-hierarchy-management` (boundary folder/`main.md` existence, `boundary_type` declaration), `edps-domain-extractconcepts`/`edps-domain-alignentities` (domain model), `edps-documentation-automation`/process-modeling skills (process model), `edps-diagram-generatecollaboration` (collaboration model, actor/boundary evidence), `edps-requirements-ingest`
 
-**Downstream**: `edps-ui-generatemodel` (consumes a software boundary's use-case model as one input), `edps-model-validatealignment` (validates this skill's output for cross-model alignment at end of round — this skill does not self-certify), `edps-screen-generateinventory` indirectly (via `edps-ui-generatemodel`'s output)
+**Downstream**: `edps-ui-generatemodel` (consumes a software boundary's use-case model as one input), `edps-api-generatemodel` (the same, for a software boundary with an automated actor), `edps-model-validatealignment` (validates this skill's output for cross-model alignment at end of round — this skill does not self-certify), `edps-screen-generateinventory` indirectly (via `edps-ui-generatemodel`'s output)
 
 **Typical pipeline**:
 ```

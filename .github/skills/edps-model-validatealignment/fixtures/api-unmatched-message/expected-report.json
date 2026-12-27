@@ -1,0 +1,43 @@
+{
+  "round_id": "ROUND-FIXTURE-009",
+  "boundary_scope": [
+    {
+      "boundary_id": "BND-STATUS-API",
+      "boundary_type": "software"
+    }
+  ],
+  "status": "INVALID_INPUT",
+  "findings": [
+    {
+      "finding_id": "F-001",
+      "severity": "error",
+      "reference_a": {
+        "message": "Cancel a service request",
+        "boundary_id": "BND-STATUS-API"
+      },
+      "reference_b": null,
+      "description": "The message 'Cancel a service request' that A-001 sends into boundary BND-STATUS-API matches no operation of its API model.",
+      "affected_models": [
+        "api",
+        "collaboration"
+      ]
+    },
+    {
+      "finding_id": "F-002",
+      "severity": "error",
+      "reference_a": {
+        "operation_id": "OP-003",
+        "boundary_id": "BND-STATUS-API"
+      },
+      "reference_b": null,
+      "description": "Operation OP-003 in boundary BND-STATUS-API answers the message 'Close a service request', which none of its callers sends into the boundary's entry participant in collaboration.md.",
+      "affected_models": [
+        "api",
+        "collaboration"
+      ]
+    }
+  ],
+  "clarification_questions": [],
+  "fixture_notes": "Demonstrates INVALID_INPUT with both directions of the match: a message from the automated actor with no operation (A8), and an operation whose message none of its callers sends (A9).",
+  "_comparison": "run_fixtures.py compares status and each finding's finding_id and severity. Model versions and timestamps are computed at run time and appear only in generated-report.json."
+}

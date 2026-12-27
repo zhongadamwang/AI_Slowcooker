@@ -3,7 +3,7 @@
 Implements the decision logic of `references/cross-model-alignment-contract.md`
 Section 4 over in-memory model documents. `alignment_loader.py` builds those
 documents from real boundary folders (main.md, domain-model.md,
-use-case-model.json + scripts, ui-model.json); `validate_alignment.py` is the
+use-case-model.json + scripts, ui-model.json, api-model.json, collaboration.md); `validate_alignment.py` is the
 command-line entry point. Tests may also construct the documents directly.
 """
 
@@ -105,6 +105,18 @@ class UIModelDoc:
 
 
 @dataclass
+class APIModelDoc:
+    data: dict = field(default_factory=dict)  # api-model.json as written (contract Section 3.4)
+
+
+@dataclass
+class CollaborationDoc:
+    """The participants and messages of a boundary's collaboration.md, every sequence diagram together."""
+    participants: list = field(default_factory=list)  # dicts with id, label, type, box (None outside every box)
+    messages: list = field(default_factory=list)      # (sender id, arrow, receiver id, text)
+
+
+@dataclass
 class Finding:
     finding_id: str
     severity: str  # "error" | "clarification-needed"
@@ -140,6 +152,8 @@ def validate_round(
     use_case_models: dict,            # boundary_id -> UseCaseModelDoc | None (None = missing)
     ui_models: dict,                  # boundary_id -> UIModelDoc | None (None = absent)
     load_errors: Optional[list] = None,  # (boundary_id, model, message) for files that exist but could not be read
+    api_models: Optional[dict] = None,    # boundary_id -> APIModelDoc | None (None = absent)
+    collaborations: Optional[dict] = None,  # boundary_id -> CollaborationDoc | None (None = absent)
 ) -> AlignmentReport:
     """Decide PASS / NEEDS_CLARIFICATION / INVALID_INPUT per contract Section 4.3,
     resolving every reference against the documents it claims to point at.
@@ -204,6 +218,12 @@ def validate_round(
                 f"UIModelEntry/entries referencing it. UI may only exist in "
                 f"explicitly software-typed boundaries.", ["ui"], bref)
 
+        api_model = (api_models or {}).get(bid)
+        if boundary.boundary_type == "non-software" and api_model is not None:
+            add("error",
+                f"Boundary {bid} is non-software but has an API model. An API model may only exist in a "
+                f"software boundary (Section 2.3).", ["api"], bref)
+
         # --- Missing applicable models (Section 4.3: INVALID_INPUT, not a silent skip) ---
         domain_model = domain_models.get(bid)
         if domain_model is None and (bid, "domain") not in unreadable:
@@ -224,6 +244,9 @@ def validate_round(
 
         if boundary.boundary_type == "software":
             _check_ui_model(boundary, ui_entries, domain_model, use_case_model, add, clarifications)
+            if use_case_model is not None:
+                _check_api_model(boundary, api_model, (collaborations or {}).get(bid), use_case_model,
+                                 domain_model, (bid, "api") in unreadable, add, clarifications)
 
     if any(f.severity == "error" for f in findings):
         status = "INVALID_INPUT"
@@ -342,6 +365,115 @@ def _check_ui_model(boundary, entries, domain_model, use_case_model, add, clarif
                 add("error",
                     f"UIModelEntry {eid} cites use case {ref}, which is not defined in "
                     f"boundary {bid}'s use-case model.", ["use-case", "ui"], eref, {"use_case_id": ref})
+
+
+def _norm(text) -> str:
+    return " ".join(str(text).split()).casefold()
+
+
+def _check_api_model(boundary, api_model, collaboration, use_case_model, domain_model, api_unreadable, add,
+                     clarifications):
+    """Section 2.3 and 3.4: whether the boundary needs an API model, and whether its operations agree with the
+    boundary's actors, use cases, entities and collaboration messages (findings A1 to A9)."""
+    bid = boundary.boundary_id
+    bref = {"boundary_id": bid, "boundary_type": boundary.boundary_type}
+    automated = {a.get("actor_id"): a for a in use_case_model.actors
+                 if isinstance(a, dict) and a.get("interaction") == "automated"}
+    if not automated:
+        if api_model is not None:
+            add("error",
+                f"Boundary {bid} has an API model, but no actor of its use-case model is automated: only people "
+                f"use it, so it needs a UI model, not an API model (Section 2.3).", ["api", "use-case"], bref)
+        return
+    if api_model is None:
+        if not api_unreadable:
+            add("error",
+                f"api-model.json is required for boundary {bid}, which other systems use "
+                f"({', '.join(sorted(automated))}), but does not exist. Reported as a missing applicable model.",
+                ["api"], bref)
+    if collaboration is None:
+        add("error",
+            f"collaboration.md is required for boundary {bid}, whose operations are matched against the messages "
+            f"its automated actors send, but does not exist.", ["collaboration", "api"], bref)
+    if api_model is None:
+        return
+
+    data = api_model.data
+    declared = data.get("boundary_ref")
+    if declared is not None and declared != bid:
+        add("error",
+            f"The API model in boundary {bid}'s folder declares boundary_ref {declared}. A model belongs to the "
+            f"boundary whose folder holds it.", ["api"], bref, {"boundary_id": declared})
+    use_case_ids = {uc.get("use_case_id") for uc in use_case_model.use_cases}
+    operations = [op for op in data.get("operations") or [] if isinstance(op, dict)]
+
+    def unresolved(ref, oid, what, affected):
+        if UNRESOLVED_MARKER in str(ref):
+            clarifications.append(f"Operation {oid} in boundary {bid} has an unresolved {what} reference ({ref}). "
+                                  f"Which {what} should it reference, or should the operation be removed?")
+            add("clarification-needed", f"Operation {oid} in boundary {bid} carries an unresolved {what} reference: {ref}",
+                affected, {"operation_id": oid, "boundary_id": bid})
+            return True
+        return False
+
+    for op in operations:
+        oid = op.get("operation_id", "<no id>")
+        oref = {"operation_id": oid, "boundary_id": bid}
+        for ref in op.get("caller_refs") or []:
+            if not unresolved(ref, oid, "caller", ["api", "use-case"]) and ref not in automated:
+                add("error",
+                    f"Operation {oid} in boundary {bid} names caller {ref}, which is not an automated actor of the "
+                    f"boundary's use-case model.", ["api", "use-case"], oref, {"actor_id": ref})
+        refs = op.get("use_case_refs") or []
+        if not refs:
+            add("error", f"Operation {oid} in boundary {bid} names no use case.", ["api", "use-case"], oref)
+        for ref in refs:
+            if not unresolved(ref, oid, "use-case", ["api", "use-case"]) and ref not in use_case_ids:
+                add("error",
+                    f"Operation {oid} cites use case {ref}, which is not defined in boundary {bid}'s use-case model.",
+                    ["api", "use-case"], oref, {"use_case_id": ref})
+        fields = [f for k in ("request", "response") for f in op.get(k) or [] if isinstance(f, dict)]
+        entity_refs = list(op.get("reads") or []) + list(op.get("changes") or []) + \
+            [f["entity_ref"] for f in fields if "entity_ref" in f]
+        for ref in dict.fromkeys(entity_refs):
+            if not unresolved(ref, oid, "entity", ["api", "domain"]) and \
+                    (domain_model is None or not domain_model.resolves(str(ref))):
+                add("error",
+                    f"Operation {oid} references entity {ref}, which is not defined in boundary {bid}'s domain model"
+                    f"{', nor in the model it names' if QUALIFIED_REF.match(str(ref)) else ''}, nor organization "
+                    f"master data.", ["api", "domain"], oref, {"entity_ref": ref})
+    if collaboration is None:
+        return
+
+    # Section 3.4: messages from automated actors into the entry participant, matched both ways.
+    names = {_norm(a.get("actor_name", "")): aid for aid, a in automated.items()}
+    callers = {p["id"]: names.get(_norm(p["label"])) or names.get(_norm(p["id"]))
+               for p in collaboration.participants if p.get("type") == "actor"}
+    callers = {pid: aid for pid, aid in callers.items() if aid}
+    entry = {p["id"] for p in collaboration.participants if p.get("type") == "boundary" and p.get("box")}
+    incoming = [(callers[src], text) for src, arrow, dst, text in collaboration.messages
+                if src in callers and dst in entry and not arrow.startswith("--")]
+    by_message = {}
+    for op in operations:
+        by_message.setdefault(_norm(op.get("message", "")), []).append(op.get("operation_id", "<no id>"))
+    for actor_id, text in dict.fromkeys(incoming):
+        matched = by_message.get(_norm(text), [])
+        if len(matched) != 1:
+            add("error",
+                f"The message '{text}' that {actor_id} sends into boundary {bid} "
+                f"{'matches no operation' if not matched else 'matches more than one operation: ' + ', '.join(matched)} "
+                f"of its API model.", ["api", "collaboration"], {"message": text, "boundary_id": bid})
+    sent = {}
+    for actor_id, text in incoming:
+        sent.setdefault(_norm(text), set()).add(actor_id)
+    for op in operations:
+        oid = op.get("operation_id", "<no id>")
+        senders = sent.get(_norm(op.get("message", "")), set())
+        if not senders & set(op.get("caller_refs") or []):
+            add("error",
+                f"Operation {oid} in boundary {bid} answers the message '{op.get('message', '')}', which none of its "
+                f"callers sends into the boundary's entry participant in collaboration.md.",
+                ["api", "collaboration"], {"operation_id": oid, "boundary_id": bid})
 
 
 def entity_identity_demo(entity_a: ScopedEntityRef, entity_b: ScopedEntityRef) -> bool:

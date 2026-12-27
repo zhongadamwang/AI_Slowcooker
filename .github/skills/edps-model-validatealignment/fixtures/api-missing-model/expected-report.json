@@ -1,0 +1,28 @@
+{
+  "round_id": "ROUND-FIXTURE-008",
+  "boundary_scope": [
+    {
+      "boundary_id": "BND-STATUS-API",
+      "boundary_type": "software"
+    }
+  ],
+  "status": "INVALID_INPUT",
+  "findings": [
+    {
+      "finding_id": "F-001",
+      "severity": "error",
+      "reference_a": {
+        "boundary_id": "BND-STATUS-API",
+        "boundary_type": "software"
+      },
+      "reference_b": null,
+      "description": "api-model.json is required for boundary BND-STATUS-API, which other systems use (A-001), but does not exist. Reported as a missing applicable model.",
+      "affected_models": [
+        "api"
+      ]
+    }
+  ],
+  "clarification_questions": [],
+  "fixture_notes": "Demonstrates INVALID_INPUT (A1): a software boundary with an automated actor and no API model is a missing applicable model, never silently treated as not applicable.",
+  "_comparison": "run_fixtures.py compares status and each finding's finding_id and severity. Model versions and timestamps are computed at run time and appear only in generated-report.json."
+}
