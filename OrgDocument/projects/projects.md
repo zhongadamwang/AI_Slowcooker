@@ -36,7 +36,7 @@ Format: Project Identifier, Project Description, Project folder path mapping, Re
 | 12 | Building Process Navigator | Build software for exploring the orgModel processes level by level | Complete | 2026-12-16 | 26/26 done; owner signed off 2026-12-24; merged to main in PR #7 |
 | 13 | Split map and navigator to depth | Build the org model map and process navigator per model level, linked to parent and children | Complete | 2026-12-25 | 15/15 done, M1–M5 reached; owner signed off 2026-12-25; merged to main in PR #8 |
 | 14 | Add state machine | Give each orgModel business entity a lifecycle state machine | Complete | 2026-12-26 | 12/12 done, M1–M5 reached; owner signed off 2026-12-26; merged to main in PR #9 |
-| 15 | Add API model | Model the interface of a software boundary that other systems use | Initialized | 2026-12-26 | Requirements drafted; branch iteration-10 |
+| 15 | Add API model | Model the interface of a software boundary that other systems use | Complete | 2026-12-27 | 12/12 done, M1–M5 reached; owner signed off 2026-12-27; branch iteration-10 |
 
 ## Completed Projects
 

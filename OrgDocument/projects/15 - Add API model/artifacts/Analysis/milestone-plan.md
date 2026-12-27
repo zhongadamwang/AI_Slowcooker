@@ -41,3 +41,4 @@
 **Tasks**: T10, T11, T12
 
 **Criteria**: Tests and gates pass, the owner has reviewed the worked API model and signed off.
+**Reached**: 2026-12-27 (T10 to T12), against a target of working day 15.48; owner signed off.

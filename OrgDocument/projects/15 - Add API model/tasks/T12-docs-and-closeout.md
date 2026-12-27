@@ -4,7 +4,7 @@
 **Phase**: Phase 5 - Verify and Release  
 **Priority**: P0-Critical  
 **Estimated Effort**: 1.12 person-days (PERT; calibrated 0.3–0.6 h)  
-**Status**: Not Started  
+**Status**: Complete  
 **Assigned**: Developer  
 **Created**: 2026-12-26  
 **Last Updated**: 2026-12-26
@@ -28,9 +28,14 @@ Covers R-010, R-011 (goals SC-001, SC-002, SC-003, SC-004, SC-005, SC-006).
 
 ## Acceptance Criteria
 
-- [ ] Every command in the SKILL.md files runs
-- [ ] run_suite.py and gate lint pass
-- [ ] The owner signs off
+- [x] Every command in the SKILL.md files runs: all commands in edps-api-generatemodel and edps-model-validatealignment exit 0 (validation written to a scratch folder; `--render` on the example leaves it unchanged)
+- [x] run_suite.py and gate lint pass: 134/134, 47/47
+- [x] The owner signs off: "I would like to sign off the project" (2026-12-27)
+
+## Work Done (2026-12-27)
+
+- **Versions**: `edps-api-generatemodel` 0.2.0 → 1.0.0 and its gate 1.0.0. Raised earlier: edps-model-validatealignment 1.2.0 (contract 1.3.0), workflow-orchestrator 2.4.0, usecase-generatemodel and ui-generatemodel 0.2.1, INDEX 2.14.0.
+- **Change summary**: [change-summary.md](../artifacts/Documentation/change-summary.md).
 
 ## Dependencies
 

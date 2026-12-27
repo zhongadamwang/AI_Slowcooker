@@ -4,7 +4,7 @@
 **Archetype**: flat  
 **Start Date**: 2026-12-26  
 **Target Completion**: working day 15.48 (calendar uncommitted); about 4–8 hours of work  
-**Status**: Planning — Scheduled  
+**Status**: Complete — owner signed off 2026-12-27  
 
 ## Executive Summary
 A software boundary used only by other systems has no model of its interface. This project adds an API model beside the UI model: the operations the boundary offers, traced to its use cases and domain entities and checked against its collaboration diagram.

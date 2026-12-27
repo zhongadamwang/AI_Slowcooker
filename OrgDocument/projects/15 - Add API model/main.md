@@ -7,7 +7,7 @@ Model the interface of a software boundary that other systems use. A boundary us
 
 **Archetype**: flat  
 **Collaboration Mode**: Solo  
-**Status**: Development — M4 Reached  
+**Status**: Complete — owner signed off 2026-12-27  
 **Created**: 2026-12-26  
 **Branch**: `iteration-10` (started from `main` at `d100bd0`)  
 
@@ -23,6 +23,7 @@ Model the interface of a software boundary that other systems use. A boundary us
 - [`artifacts/Analysis/goals.md`](artifacts/Analysis/goals.md) — Goals SC-001 to SC-006
 - [`artifacts/Analysis/task-breakdown.md`](artifacts/Analysis/task-breakdown.md) — Tasks T01-T12 in five phases
 - [`artifacts/Analysis/requirements.md`](artifacts/Analysis/requirements.md) — Requirements R-001 to R-020; open questions OQ-1 to OQ-5 answered
+- [`artifacts/Documentation/change-summary.md`](artifacts/Documentation/change-summary.md) — What the project changed, for the owner's sign-off
 - [`artifacts/Source Materials/main.md`](artifacts/Source%20Materials/main.md) — Original project documents, notes and references
 
 ## Dependencies
@@ -36,6 +37,6 @@ SC-001 to SC-006 in [goals.md](artifacts/Analysis/goals.md): software boundaries
 15.48 person-days on the conventional estimates (one person, calendar uncommitted); about 4–8 hours of work at the recorded pace of PRJ-12 to PRJ-14. Milestones M1–M5 in the [milestone plan](artifacts/Analysis/milestone-plan.md); [schedule](artifacts/Analysis/project-schedule.md).
 
 ---
-**Project Status**: Development — M4 Reached  
-**Last Updated**: 2026-12-26  
-**Next Steps**: T11 — the owner reviews the worked API model; then T12 — docs, versions and close-out
+**Project Status**: Complete — owner signed off 2026-12-27  
+**Last Updated**: 2026-12-27  
+**Next Steps**: none; merge `iteration-10` to main when the owner chooses ([change summary](artifacts/Documentation/change-summary.md))
