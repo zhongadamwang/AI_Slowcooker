@@ -7,7 +7,7 @@ Model the interface of a software boundary that other systems use. A boundary us
 
 **Archetype**: flat  
 **Collaboration Mode**: Solo  
-**Status**: Development — M3 Reached  
+**Status**: Development — M4 Reached  
 **Created**: 2026-12-26  
 **Branch**: `iteration-10` (started from `main` at `d100bd0`)  
 
@@ -36,6 +36,6 @@ SC-001 to SC-006 in [goals.md](artifacts/Analysis/goals.md): software boundaries
 15.48 person-days on the conventional estimates (one person, calendar uncommitted); about 4–8 hours of work at the recorded pace of PRJ-12 to PRJ-14. Milestones M1–M5 in the [milestone plan](artifacts/Analysis/milestone-plan.md); [schedule](artifacts/Analysis/project-schedule.md).
 
 ---
-**Project Status**: Development — M3 Reached  
+**Project Status**: Development — M4 Reached  
 **Last Updated**: 2026-12-26  
-**Next Steps**: T07 — the worked example; T08 — fixtures; T09 — gate and catalogue
+**Next Steps**: T10 — tests; T11 — the owner reviews the worked API model

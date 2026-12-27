@@ -1,0 +1,47 @@
+{
+  "round_id": "ROUND-FIXTURE-010",
+  "boundary_scope": [
+    {
+      "boundary_id": "BND-STATUS-API",
+      "boundary_type": "software"
+    }
+  ],
+  "status": "INVALID_INPUT",
+  "findings": [
+    {
+      "finding_id": "F-001",
+      "severity": "error",
+      "reference_a": {
+        "operation_id": "OP-001",
+        "boundary_id": "BND-STATUS-API"
+      },
+      "reference_b": {
+        "use_case_id": "UC-009"
+      },
+      "description": "Operation OP-001 cites use case UC-009, which is not defined in boundary BND-STATUS-API's use-case model.",
+      "affected_models": [
+        "api",
+        "use-case"
+      ]
+    },
+    {
+      "finding_id": "F-002",
+      "severity": "error",
+      "reference_a": {
+        "operation_id": "OP-002",
+        "boundary_id": "BND-STATUS-API"
+      },
+      "reference_b": {
+        "entity_ref": "E-099"
+      },
+      "description": "Operation OP-002 references entity E-099, which is not defined in boundary BND-STATUS-API's domain model, nor organization master data.",
+      "affected_models": [
+        "api",
+        "domain"
+      ]
+    }
+  ],
+  "clarification_questions": [],
+  "fixture_notes": "Demonstrates INVALID_INPUT for operation references that do not resolve: an unknown use case (A6) and an unknown entity (A7).",
+  "_comparison": "run_fixtures.py compares status and each finding's finding_id and severity. Model versions and timestamps are computed at run time and appear only in generated-report.json."
+}

@@ -1,0 +1,14 @@
+{
+  "round_id": "ROUND-FIXTURE-007",
+  "boundary_scope": [
+    {
+      "boundary_id": "BND-STATUS-API",
+      "boundary_type": "software"
+    }
+  ],
+  "status": "PASS",
+  "findings": [],
+  "clarification_questions": [],
+  "fixture_notes": "Demonstrates PASS for a boundary with both a direct and an automated actor: the UI model serves the person and the API model the system; the person's message is not asked for an operation.",
+  "_comparison": "run_fixtures.py compares status and each finding's finding_id and severity. Model versions and timestamps are computed at run time and appear only in generated-report.json."
+}

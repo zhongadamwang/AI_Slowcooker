@@ -33,6 +33,7 @@
 **Tasks**: T07, T08, T09
 
 **Criteria**: The worked example and fixtures pass as expected; the skill is gated, catalogued and in the suite.
+**Reached**: 2026-12-26 (T07 to T09), against a target of working day 12.57.
 
 ## M5 - Verified and signed off
 

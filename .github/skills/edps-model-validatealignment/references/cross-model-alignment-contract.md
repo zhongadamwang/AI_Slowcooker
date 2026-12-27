@@ -372,6 +372,14 @@ Per Acceptance Criteria 2–3, this contract ships with worked fixtures validati
 - `fixtures/manifest-source-disagreement/` — a round report whose manifest claims an entity exists in a `domain-model.md` that does not actually contain it, demonstrating the validator actually opens and checks the referenced document rather than trusting the manifest at face value.
 - `fixtures/software-boundary-no-ui-required/` — a `software`-typed boundary with use cases and process activities but deliberately zero UIModelEntries, demonstrating R-011's "software boundaries do not automatically require a screen" is respected, not silently flagged as incomplete. Its only actor is an automated scheduler, so it carries a one-operation API model and the collaboration diagram that operation answers (Section 2.3).
 
+For the API model (Sections 2.3 and 3.4), copies of `edps-api-generatemodel`'s worked example boundary, each with one thing changed:
+
+- `fixtures/api-only-boundary/`: a boundary used only by another system, with an explained empty UI model and an API model matching every incoming message, demonstrating `PASS`.
+- `fixtures/api-mixed-boundary/`: the same boundary also used by a person, with a UI entry for the person and operations for the system, demonstrating `PASS`.
+- `fixtures/api-missing-model/`: the API model removed, demonstrating `INVALID_INPUT` (A1).
+- `fixtures/api-unmatched-message/`: a message with no operation and an operation answering no message, demonstrating `INVALID_INPUT` (A8, A9).
+- `fixtures/api-bad-reference/`: an operation citing an unknown use case and another an unknown entity, demonstrating `INVALID_INPUT` (A6, A7).
+
 Each fixture folder contains the boundary tree for its scenario as real files (`main.md`, `domain-model.md`, and the use-case and UI models the scenario calls for), a `scenario.md` explaining it, and an `expected-report.json`. `scripts/run_fixtures.py` loads each tree from disk, validates it, and compares status and each finding's ID and severity with the expected report.
 
 ## 9. Glossary Additions (extends `vocabulary.md`, does not redefine it)

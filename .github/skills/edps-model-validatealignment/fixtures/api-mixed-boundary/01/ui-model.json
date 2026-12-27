@@ -1,0 +1,40 @@
+{
+  "model_id": "UIM-STATUS-API",
+  "model_type": "base",
+  "derives_from": null,
+  "role_scope": null,
+  "source_domain_model": "domain-model.md",
+  "generated_at": "2026-12-26T00:00:00Z",
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-26",
+      "change": "Initial generation -- no UI-worthy use cases"
+    }
+  ],
+  "entries": [
+    {
+      "entry_id": "UME-001",
+      "ui_concept_name": "Open Requests",
+      "domain_entity_refs": [
+        "E-030",
+        "E-031"
+      ],
+      "aggregation_description": "The reported requests with their customers, for the dispatcher (UC-003)",
+      "boundary_ref": "BND-STATUS-API",
+      "source_use_case_refs": [
+        "UC-003"
+      ]
+    }
+  ],
+  "aggregations": [
+    {
+      "aggregation_id": "AGG-001",
+      "member_entities": [
+        "E-030",
+        "E-031"
+      ],
+      "resulting_ui_concept": "UME-001"
+    }
+  ]
+}

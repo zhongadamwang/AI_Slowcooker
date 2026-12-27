@@ -3,8 +3,8 @@ name: edps-ui-generatemodel
 description: Generate or revise the UI Model (UIModel, UIModelEntry, Aggregation) of a software-typed boundary from its use-case and domain models, deciding which use cases need screens and which domain entities each screen concept aggregates, written as ui-model.md and ui-model.json beside the boundary's other models. Keeps existing UME IDs stable on revision and records an explained empty model where no UI applies. Use after edps-usecase-generatemodel for a boundary declared software, when the user asks for a UI model or which screens a boundary needs, or when a boundary's use-case or domain model changed; and before edps-screen-generateinventory, which reads ui-model.json.
 license: MIT
 metadata:
-  version: 0.2.0
-  last-updated: "2026-11-17"
+  version: 0.2.1
+  last-updated: "2026-12-26"
 ---
 
 # UI Generate Model
@@ -98,7 +98,7 @@ If `use-case-model.json` does not exist, stop and say so: run `edps-usecase-gene
 A software boundary does not automatically need screens. For each use case, look at its primary actor's `interaction` field:
 
 - **`direct`**: a person performs the steps themselves, whatever their `actor_kind` (a customer, or an `internal-role` such as a coordinator or technician). This use case is UI-worthy.
-- **`automated`**: no person is present (another system, a scheduled trigger). It does not need a screen.
+- **`automated`**: no person is present (another system, a scheduled trigger). It does not need a screen; the boundary's interface to that actor is its API model (`edps-api-generatemodel`).
 
 Decide on `interaction`, never on `actor_kind` alone: an `internal-role` actor is usually a person using the system. If an actor has no `interaction` value (a model written before the field existed), read the script to see whether a person performs the steps, and record your conclusion in the changelog.
 
@@ -154,5 +154,7 @@ Then, at the end of the modeling round, run `edps-model-validatealignment`.
 ## Integration
 
 **Upstream**: `edps-usecase-generatemodel` (use cases and actor interaction), `edps-domain-extractconcepts` / `edps-domain-alignentities` (domain model), `edps-hierarchy-management` (boundary folder and `boundary_type`)
+
+**Alongside**: `edps-api-generatemodel`, for the other systems that use the same boundary
 
 **Downstream**: `edps-screen-generateinventory`, `edps-model-validatealignment`

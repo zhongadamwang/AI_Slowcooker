@@ -4,7 +4,7 @@
 **Phase**: Phase 4 - Worked Example and Integration  
 **Priority**: P0-Critical  
 **Estimated Effort**: 1.67 person-days (PERT; calibrated 0.4–0.8 h)  
-**Status**: Not Started  
+**Status**: Complete  
 **Assigned**: Developer  
 **Created**: 2026-12-26  
 **Last Updated**: 2026-12-26
@@ -27,9 +27,14 @@ Covers R-005, R-006, R-020 (goals SC-002, SC-005).
 
 ## Acceptance Criteria
 
-- [ ] The example passes alignment
-- [ ] Every incoming message has an operation
-- [ ] Nothing in this organization's orgModel changes
+- [x] The example passes alignment: validate_alignment.py over it reports PASS
+- [x] Every incoming message has an operation: two messages from Customer CRM, OP-001 and OP-002
+- [x] Nothing in this organization's orgModel changes: git shows no change under OrgDocument/orgModel
+
+## Work Done (2026-12-26)
+
+- `edps-api-generatemodel/examples/api-only-boundary/`: "Service Status API" (BND-STATUS-API), self-contained as the owner chose (D-2): main.md, domain model (E-030 to E-032), collaboration diagram, use-case model with UC-001 and UC-002 and their scripts, an empty UI model with its note, and the API model rendered by `api_model.py`; README with how each operation was derived. The gate passes on it.
+- SKILL.md gains a Worked example section; skill 0.1.0 → 0.2.0.
 
 ## Dependencies
 

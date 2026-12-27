@@ -3,7 +3,7 @@ name: edps-api-generatemodel
 description: Generate or revise the API Model of a software-typed boundary that other systems use - one operation per message an automated actor sends into the boundary in its collaboration diagram, each traced to its callers, use case, the domain entities it reads and changes, its request and response data and its errors - written as api-model.json and api-model.md beside the boundary's UI model. Keeps operation IDs stable on revision and checks the file's shape with a bundled script. Use after edps-usecase-generatemodel for a software boundary with an automated actor, when the user asks how a system used only by other systems is modelled or which operations a boundary offers, or when a boundary's use-case, domain or collaboration model changed; edps-model-validatealignment then checks it against the other models.
 license: MIT
 metadata:
-  version: 0.1.0
+  version: 0.2.0
   last-updated: "2026-12-26"
 ---
 
@@ -130,6 +130,10 @@ python3 .github/skills/edps-workflow-orchestrator/scripts/run_gate.py edps-api-g
 - Every operation names its callers and at least one use case; every entity reference is defined in this boundary's domain model or shared with its process.
 - Existing `operation_id`s are unchanged for operations that still apply.
 - `api-model.md` was written by `--render` from the current JSON.
+
+## Worked example
+
+[`examples/api-only-boundary/`](examples/api-only-boundary/) is one complete boundary, "Service Status API" (`BND-STATUS-API`, software), used only by a customer's CRM system (`external-system`, `automated`). Its collaboration diagram shows two messages the CRM sends into the entry participant "Status API"; its API model has one operation for each (OP-001 *Report a service request*, OP-002 *Get the request status*), traced to use cases UC-001 and UC-002 and to the entities they read and change. Its UI model is empty, with a note that no person uses the boundary. It passes alignment, and `edps-model-validatealignment`'s `api-*` fixtures are copies of it with one thing changed.
 
 ## Tests
 

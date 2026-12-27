@@ -100,7 +100,7 @@ State these limits when reporting a `PASS`, if the user asks what was verified.
 
 ## Tests and fixtures
 
-`fixtures/` holds five boundary trees as real files, each with a `scenario.md` and an `expected-report.json`: `three-level-valid`, `unknown-boundary-type`, `missing-applicable-model`, `manifest-source-disagreement`, `software-boundary-no-ui-required`. Fixture folders hold test inputs and expected results only; never save run output in them.
+`fixtures/` holds ten boundary trees as real files, each with a `scenario.md` and an `expected-report.json`: `three-level-valid`, `unknown-boundary-type`, `missing-applicable-model`, `manifest-source-disagreement`, `software-boundary-no-ui-required`, and for the API model `api-only-boundary`, `api-mixed-boundary`, `api-missing-model`, `api-unmatched-message`, `api-bad-reference`. Fixture folders hold test inputs and expected results only; never save run output in them.
 
 ```bash
 cd .github/skills/edps-model-validatealignment/scripts

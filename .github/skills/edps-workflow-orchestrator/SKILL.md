@@ -85,7 +85,7 @@ Every EDPS skill is registered below with its skill ID, category, and prerequisi
 | S36 | `edps-screen-generateflow` | Design & Visualization | S33, S35 |
 | S37 | `edps-screen-assembledocument` | Design & Visualization | S34, S35, S36 |
 | S38 | `edps-screen-discussfeedback` | Design & Visualization | S35 |
-| S39 | `edps-model-validatealignment` | Design & Visualization | S32 *(round-scoped; validates whichever of S32/S40 are in round scope)* |
+| S39 | `edps-model-validatealignment` | Design & Visualization | S32 *(round-scoped; validates whichever of S32/S40/S46 are in round scope)* |
 | S40 | `edps-ui-generatemodel` | Design & Visualization | S32 *(software boundary only)* |
 | S41 | `skill-creator` | Meta | *(none — create-only; not a DAG node)* |
 | S42 | `edps-org-model-map` | Visualization | S10 *(hierarchy metadata and index; a utility run on demand, not part of an archetype workflow)* |
@@ -225,17 +225,20 @@ Design & Visualization — Conditional on boundary_type: software (per boundary)
   [S36] edps-screen-generateflow                    (requires: S33, S35)
   [S37] edps-screen-assembledocument                (requires: S34, S35, S36)
   [S38] edps-screen-discussfeedback                 (requires: S35)
+
+Design & Visualization — Conditional on a software boundary with an automated actor (per boundary)
+  [S46] edps-api-generatemodel                      (requires: S32, boundary_type == software, an actor with interaction: automated)
 ```
 
-**Parallel execution opportunities**: S36 and S37 both only require S34/S35 (plus S33 for S36) and can run in either order or in parallel once their shared prerequisites are satisfied; S38 can begin as soon as S35 produces at least one screen's mockup, independent of whether S36/S37 have run yet. S32/S39 can run per-boundary in parallel across independent, non-overlapping boundaries.
+**Parallel execution opportunities**: S36 and S37 both only require S34/S35 (plus S33 for S36) and can run in either order or in parallel once their shared prerequisites are satisfied; S38 can begin as soon as S35 produces at least one screen's mockup, independent of whether S36/S37 have run yet. S32/S39 can run per-boundary in parallel across independent, non-overlapping boundaries. S40 and S46 both need only S32 and can run in either order for a boundary used by both people and other systems.
 
 **S32/S39 are unconditional Design & Visualization members; S40/S33–S38 remain conditional on boundary_type.** Every EDPS project that reaches this phase runs `edps-usecase-generatemodel` and `edps-model-validatealignment` against every identified boundary — these are not an optional extension, unlike the removed "UI Prototyping Extension" framing. What remains genuinely conditional is **UI execution**: `edps-ui-generatemodel` (S40) and the six `screen-*` skills only ever engage for a boundary whose `main.md` declares `boundary_type: software`. A project with zero software boundaries completes S32/S39 for all its boundaries and simply never reaches S40/S33–S38 — this is the correct, documented outcome (R-011), not an incomplete workflow.
 
 **The former S06-only UI-Model-readiness proxy is removed.** `edps-screen-generateinventory` (S33) now has a real, orchestrator-verifiable prerequisite on **S40** (`edps-ui-generatemodel`'s completion), not merely "S06 has run" as a necessary-but-insufficient stand-in. The orchestrator can now mark S33 `available` only once S40 has actually produced a non-empty `ui-model.json` for at least one software boundary — closing the gap this catalogue previously had to document as a manual pre-condition workaround.
 
-#### Modeling Rounds (S32/S39/S40 lifecycle)
+#### Modeling Rounds (S32/S39/S40/S46 lifecycle)
 
-A **modeling round** (full definition: [cross-model-alignment-contract.md](../edps-model-validatealignment/references/cross-model-alignment-contract.md) Section 4) is a bounded creation/revision of the domain/process/use-case/UI models for one or more boundaries, concluding in an **Alignment Report** (`PASS` / `NEEDS_CLARIFICATION` / `INVALID_INPUT`). This is layered on top of the existing linear DAG above — it is **not** a cyclic DAG node; refinement is represented as a **new round**, not a new graph edge back to an earlier skill.
+A **modeling round** (full definition: [cross-model-alignment-contract.md](../edps-model-validatealignment/references/cross-model-alignment-contract.md) Section 4) is a bounded creation/revision of the domain/process/use-case/UI/API models for one or more boundaries, concluding in an **Alignment Report** (`PASS` / `NEEDS_CLARIFICATION` / `INVALID_INPUT`). This is layered on top of the existing linear DAG above — it is **not** a cyclic DAG node; refinement is represented as a **new round**, not a new graph edge back to an earlier skill.
 
 **Project state additions** (see [Project State Schema](#project-state-schema) below for the full `modeling_rounds` field): each round records its `round_id`, `boundary_scope`, `source_model_versions` (as they stood when the round ran), and its `status`. `S39`'s own `completed` state in the `skills` map means "at least one round has reached a terminal status" — it does **not** by itself mean every round is `PASS`; the orchestrator must inspect `modeling_rounds` for the actual per-boundary status, exactly as `edps-model-validatealignment`'s own `resolve_round_for_resume()` does (see its `scripts/alignment_report.py`).
 
@@ -484,7 +487,7 @@ python3 .github/skills/edps-workflow-orchestrator/scripts/run_gate.py <skill-nam
     [--archetype standard|rapid|compliance] [--json]
 ```
 
-Pass `--process` for skills that write into an orgModel process folder (S09, S10, S11) and `--boundary` for skills that work on one boundary (S32, S40); run those gates once per folder. The collaboration mode is read from `project-metadata.json`. S10's gate needs every control in the process to be decomposed or to have a recorded disposition (`edps-hierarchy-validation` HC-1, check type `hierarchy_rules`); one decomposition is not enough. Under `rapid`, where S10's gate is soft, a missing disposition is a warning.
+Pass `--process` for skills that write into an orgModel process folder (S09, S10, S11) and `--boundary` for skills that work on one boundary (S32, S40, S46); run those gates once per folder. The collaboration mode is read from `project-metadata.json`. S10's gate needs every control in the process to be decomposed or to have a recorded disposition (`edps-hierarchy-validation` HC-1, check type `hierarchy_rules`); one decomposition is not enough. Under `rapid`, where S10's gate is soft, a missing disposition is a warning.
 
 | Runner status | Exit code | What the orchestrator does |
 |---|---|---|
@@ -639,7 +642,7 @@ Both skills read the same Skill Catalogue. The navigator answers single requests
 ---
 
 **Version History**:
-- **2.4.0** (2026-12-26): Catalogued `edps-api-generatemodel` (S46, Design & Visualization), which writes the API Model of a software boundary that other systems use.
+- **2.4.0** (2026-12-26): Catalogued `edps-api-generatemodel` (S46, Design & Visualization), which writes the API Model of a software boundary that other systems use; it runs after S32 for a software boundary with an automated actor, alongside S40, and S39 validates it in the modeling round.
 - **2.3.0** (2026-12-25): Catalogued `edps-entity-lifecycle` (S45, Domain), which reads and checks entity lifecycles in the domain models; a utility run on demand.
 - **2.2.0** (2026-12-25): Catalogued `edps-model-navigation` (S44, Visualization), which builds the map and navigator per model level; a utility run on demand.
 - **2.1.0** (2026-12-24): Catalogued `edps-process-navigator` (S43, Visualization), a utility run on demand like `edps-org-model-map`.
