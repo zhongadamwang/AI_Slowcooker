@@ -71,6 +71,19 @@ Classes defined in a sub-domain, shown here because a relationship crosses that 
 | UIPrototype | [03 - UI Prototyping Boundary](03/domain-model.md) | Relates to UIModel |
 | UseCaseModel | [02 - Use-Case and UI Models Boundary](02/domain-model.md) | Relates to ModelFolder |
 
+## Lifecycles
+
+### ModelFolder
+
+```mermaid
+stateDiagram-v2
+    [*] --> Stubbed : Create the numbered folder and stubs / Write model folders and diagrams
+    Stubbed --> Documented : Replace the stubs
+    Documented --> [*]
+```
+
+**Changes without a state change**: Rename folders and rewrite links / Write use-case models
+
 ## Relationships to Other Models
 
 - DomainConcepts **is extracted from** RequirementsSet ([the organization's domain model](../../domain-model.md)).

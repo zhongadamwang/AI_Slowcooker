@@ -1,0 +1,136 @@
+{
+  "format": "lifecycle-check",
+  "format_version": "1.0",
+  "errors": 0,
+  "warnings": 0,
+  "undecided": 0,
+  "counts": {
+    "LC-1": 0,
+    "LC-2": 0,
+    "LC-3": 0,
+    "LC-4": 0,
+    "LC-5": 0,
+    "LC-6": 0,
+    "LC-7": 0,
+    "LC-8": 0
+  },
+  "lifecycles": [
+    "ChangeRecord",
+    "GitHubIssue",
+    "ModelFolder",
+    "ProcessNode",
+    "ProjectRecord",
+    "TaskFile"
+  ],
+  "needs": [
+    {
+      "class": "ChangeRecord",
+      "home": "OrgDocument/orgModel/01/06/domain-model.md",
+      "reasons": [
+        "has a status or state property",
+        "changed by 'Record the decision'",
+        "changed by 'Mark implemented'"
+      ],
+      "decision": "lifecycle",
+      "reason_without": null
+    },
+    {
+      "class": "FeedbackItem",
+      "home": "OrgDocument/orgModel/02/domain-model.md",
+      "reasons": [
+        "changed by 'Log each item with its screen'"
+      ],
+      "decision": "without",
+      "reason_without": "Logged once and handed on as a change record; nothing in the model changes it afterwards"
+    },
+    {
+      "class": "GitHubIssue",
+      "home": "OrgDocument/orgModel/01/01/domain-model.md",
+      "reasons": [
+        "has a status or state property",
+        "changed by 'Store the issue'"
+      ],
+      "decision": "lifecycle",
+      "reason_without": null
+    },
+    {
+      "class": "HierarchyMetadata",
+      "home": "OrgDocument/orgModel/domain-model.md",
+      "reasons": [
+        "changed by 'Record the node and refresh the index'"
+      ],
+      "decision": "without",
+      "reason_without": "Rebuilt from the diagrams by each refresh, never edited by hand"
+    },
+    {
+      "class": "ModelFolder",
+      "home": "OrgDocument/orgModel/01/05/domain-model.md",
+      "reasons": [
+        "changed by 'Replace the stubs'",
+        "changed by 'Rename folders and rewrite links'"
+      ],
+      "decision": "lifecycle",
+      "reason_without": null
+    },
+    {
+      "class": "OrgModel",
+      "home": "OrgDocument/orgModel/domain-model.md",
+      "reasons": [
+        "changed by 'Refresh metadata and build the map'",
+        "changed by 'Update model documents'",
+        "changed by 'Update process, collaboration, domain model, vocabulary and test cases'"
+      ],
+      "decision": "without",
+      "reason_without": "The whole model, a collection always being updated; the entities in it have their own lifecycles"
+    },
+    {
+      "class": "ProcessNode",
+      "home": "OrgDocument/orgModel/01/05/01/domain-model.md",
+      "reasons": [
+        "has a status or state property"
+      ],
+      "decision": "lifecycle",
+      "reason_without": null
+    },
+    {
+      "class": "ProjectRecord",
+      "home": "OrgDocument/orgModel/domain-model.md",
+      "reasons": [
+        "has a status or state property"
+      ],
+      "decision": "lifecycle",
+      "reason_without": null
+    },
+    {
+      "class": "ProjectState",
+      "home": "OrgDocument/orgModel/01/08/domain-model.md",
+      "reasons": [
+        "changed by 'Save progress'"
+      ],
+      "decision": "without",
+      "reason_without": "Workflow progress: a process's state, not a business entity's"
+    },
+    {
+      "class": "SkillRegistry",
+      "home": "OrgDocument/orgModel/01/08/domain-model.md",
+      "reasons": [
+        "changed by 'Add it to the catalogue'"
+      ],
+      "decision": "without",
+      "reason_without": "A catalogue that only grows as skills are added"
+    },
+    {
+      "class": "TaskFile",
+      "home": "OrgDocument/orgModel/01/01/domain-model.md",
+      "reasons": [
+        "has a status or state property",
+        "changed by 'Record the issue number'",
+        "changed by 'Update status and criteria'",
+        "changed by 'Update status'"
+      ],
+      "decision": "lifecycle",
+      "reason_without": null
+    }
+  ],
+  "findings": []
+}

@@ -160,6 +160,30 @@ class PlaceTest(unittest.TestCase):
         out, problems, *_ = plan(self.proc)
         self.assertEqual((out, problems), ({}, []))
 
+    def test_lifecycles_move_with_their_class(self):
+        lifecycle = "### Order\n\n```mermaid\nstateDiagram-v2\n    [*] --> Placed : Place\n```\n"
+        (self.proc / "domain-model.md").write_text(
+            ROOT_DOMAIN.replace("## Business Rules", "## Lifecycles\n\n" + lifecycle + "\n## Business Rules"), encoding="utf-8")
+        (self.child / "domain-model.md").write_text(
+            CHILD_DOMAIN + "\n## Lifecycles\n\n### Without a lifecycle\n\n| Class | Reason |\n|---|---|\n| Price | Set once |\n",
+            encoding="utf-8")
+        code, out = self.run_main("--apply", "--home", "Order=01", "--home", "Price=01/01")
+        self.assertEqual(code, 0, out)
+        root, child, grandchild = self.read(self.proc), self.read(self.child), self.read(self.grandchild)
+        self.assertNotIn("## Lifecycles", root)  # emptied, so removed
+        self.assertIn("## Business Rules", root)
+        self.assertIn("## Lifecycles\n\n" + lifecycle, child)
+        self.assertNotIn("| Price | Set once |", child)
+        self.assertIn("## Lifecycles\n\n### Without a lifecycle\n\n| Class | Reason |\n|---|---|\n| Price | Set once |\n", grandchild)
+        self.assertEqual(plan(self.proc)[0], {})  # running again changes nothing
+
+    def test_a_lifecycle_already_at_its_home_stays(self):
+        lifecycle = "### Catalog\n\n```mermaid\nstateDiagram-v2\n    [*] --> Listed : Search\n```\n"
+        text = ROOT_DOMAIN.replace("## Business Rules", "## Lifecycles\n\n" + lifecycle + "\n## Business Rules")
+        (self.proc / "domain-model.md").write_text(text, encoding="utf-8")
+        self.run_main("--apply", "--home", "Order=01", "--home", "Price=01/01")
+        self.assertIn("## Lifecycles\n\n" + lifecycle + "\n## Business Rules", self.read(self.proc))
+
     def test_master_data_moves_to_the_organization(self):
         code, out = self.run_main("--apply", "--accept-suggested", "--master", "Catalog")
         self.assertEqual(code, 0, out)

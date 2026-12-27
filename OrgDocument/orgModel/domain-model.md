@@ -111,3 +111,23 @@ classDiagram
 | RequirementsSet | The project's requirements and goals | `artifacts/Analysis/requirements.*`, `goals.*` | Organization |
 | SkillCategory | The stages of the skill catalogue | `.github/skills/README.md` | Organization |
 | TaskBreakdown | Tasks, effort estimates, schedule and milestones | `artifacts/Analysis/task-breakdown.*` and the planning files | Organization |
+
+## Lifecycles
+
+### ProjectRecord
+
+```mermaid
+stateDiagram-v2
+    [*] --> Initialized : Write folders, metadata and registry row / Write folders, plan and tracking
+    Initialized --> Planned : Write project plan and task tracking
+    Planned --> Development : (work on the first task starts)
+    Development --> Complete : (the Project Owner signs off)
+    Complete --> [*]
+```
+
+### Without a lifecycle
+
+| Class | Reason |
+|---|---|
+| HierarchyMetadata | Rebuilt from the diagrams by each refresh, never edited by hand |
+| OrgModel | The whole model, a collection always being updated; the entities in it have their own lifecycles |

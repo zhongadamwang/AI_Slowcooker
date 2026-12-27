@@ -71,6 +71,10 @@ sequenceDiagram
     ChangeIntegration-->>Developer: Change and impact ready
     Developer->>ProjectOwner: Ask for a decision
     ProjectOwner-->>Developer: Accept or reject
+    Developer->>ChangeIntegration: Record the decision
+    ChangeIntegration->>AIAssistant: Record the decision
+    AIAssistant->>ChangeRecording: Record the decision
+    ChangeRecording->>ChangeRecord: Record the decision
     Developer->>ChangeIntegration: Integrate the accepted changes
     ChangeIntegration->>AIAssistant: Integrate the accepted changes
     AIAssistant->>ProcessMergePlanning: Plan where new processes fit

@@ -1,0 +1,244 @@
+{
+  "project_id": "PRJ-14",
+  "generated_at": "2026-12-25T00:00:00Z",
+  "schedule_version": "1.0",
+  "calendar_status": "uncommitted: no start date given; working days from day 0",
+  "staffing_assumption": "one person (the developer, with an AI assistant); the owner reviews T01, confirms T08, reviews T11 and signs off T12",
+  "project_duration": {
+    "one_person_days": 16.07,
+    "buffer_days": 2.26,
+    "with_buffer_days": 18.33,
+    "critical_path_days": 11.5,
+    "calibrated_hours": {
+      "low": 4.8,
+      "high": 9.6
+    }
+  },
+  "critical_path": {
+    "tasks": [
+      "T01",
+      "T02",
+      "T03",
+      "T05",
+      "T09",
+      "T10",
+      "T12"
+    ],
+    "duration_days": 11.5,
+    "standard_deviation": 0.98
+  },
+  "resource_allocation": {
+    "Developer": [
+      "T01",
+      "T02",
+      "T03",
+      "T04",
+      "T05",
+      "T06",
+      "T07",
+      "T08",
+      "T09",
+      "T10",
+      "T11",
+      "T12"
+    ]
+  },
+  "milestones": [
+    {
+      "id": "M1",
+      "name": "Design approved",
+      "tasks": [
+        "T01"
+      ],
+      "criteria": "The owner has approved the lifecycle notation, the message matching and the checks.",
+      "target_working_day": 1.62
+    },
+    {
+      "id": "M2",
+      "name": "Lifecycle skill works",
+      "tasks": [
+        "T02",
+        "T03",
+        "T04",
+        "T05"
+      ],
+      "criteria": "The new skill reads and checks lifecycles, compares them with the messages, lists the entities that need one and proposes drafts.",
+      "target_working_day": 8.21
+    },
+    {
+      "id": "M3",
+      "name": "Integrated",
+      "tasks": [
+        "T06",
+        "T07"
+      ],
+      "criteria": "The writing skills keep lifecycles and run the check; the skill is gated, catalogued and in the suite.",
+      "target_working_day": 10.37
+    },
+    {
+      "id": "M4",
+      "name": "This organization's lifecycles",
+      "tasks": [
+        "T08",
+        "T09"
+      ],
+      "criteria": "The owner has confirmed the entity list and every confirmed entity has a checked lifecycle.",
+      "target_working_day": 13.16
+    },
+    {
+      "id": "M5",
+      "name": "Verified and signed off",
+      "tasks": [
+        "T10",
+        "T11",
+        "T12"
+      ],
+      "criteria": "Tests and gates pass, the owner has reviewed the lifecycles and signed off.",
+      "target_working_day": 16.07
+    }
+  ],
+  "schedule_tasks": [
+    {
+      "task_id": "T01",
+      "duration": 1.62,
+      "start": 0.0,
+      "finish": 1.62,
+      "early_start": 0,
+      "late_start": 0.0,
+      "slack": 0.0,
+      "critical": true,
+      "resource": "Developer"
+    },
+    {
+      "task_id": "T02",
+      "duration": 2.17,
+      "start": 1.62,
+      "finish": 3.79,
+      "early_start": 1.62,
+      "late_start": 1.62,
+      "slack": 0.0,
+      "critical": true,
+      "resource": "Developer"
+    },
+    {
+      "task_id": "T03",
+      "duration": 1.67,
+      "start": 3.79,
+      "finish": 5.46,
+      "early_start": 3.79,
+      "late_start": 3.79,
+      "slack": 0.0,
+      "critical": true,
+      "resource": "Developer"
+    },
+    {
+      "task_id": "T04",
+      "duration": 1.08,
+      "start": 5.46,
+      "finish": 6.54,
+      "early_start": 3.79,
+      "late_start": 4.38,
+      "slack": 0.59,
+      "critical": false,
+      "resource": "Developer"
+    },
+    {
+      "task_id": "T05",
+      "duration": 1.67,
+      "start": 6.54,
+      "finish": 8.21,
+      "early_start": 5.46,
+      "late_start": 5.46,
+      "slack": 0.0,
+      "critical": true,
+      "resource": "Developer"
+    },
+    {
+      "task_id": "T06",
+      "duration": 1.08,
+      "start": 8.21,
+      "finish": 9.29,
+      "early_start": 3.79,
+      "late_start": 6.05,
+      "slack": 2.26,
+      "critical": false,
+      "resource": "Developer"
+    },
+    {
+      "task_id": "T07",
+      "duration": 1.08,
+      "start": 9.29,
+      "finish": 10.37,
+      "early_start": 7.13,
+      "late_start": 8.22,
+      "slack": 1.09,
+      "critical": false,
+      "resource": "Developer"
+    },
+    {
+      "task_id": "T08",
+      "duration": 0.62,
+      "start": 10.37,
+      "finish": 10.99,
+      "early_start": 4.87,
+      "late_start": 6.51,
+      "slack": 1.64,
+      "critical": false,
+      "resource": "Developer"
+    },
+    {
+      "task_id": "T09",
+      "duration": 2.17,
+      "start": 10.99,
+      "finish": 13.16,
+      "early_start": 7.13,
+      "late_start": 7.13,
+      "slack": 0.0,
+      "critical": true,
+      "resource": "Developer"
+    },
+    {
+      "task_id": "T10",
+      "duration": 1.08,
+      "start": 13.16,
+      "finish": 14.24,
+      "early_start": 9.3,
+      "late_start": 9.3,
+      "slack": 0.0,
+      "critical": true,
+      "resource": "Developer"
+    },
+    {
+      "task_id": "T11",
+      "duration": 0.71,
+      "start": 14.24,
+      "finish": 14.95,
+      "early_start": 9.3,
+      "late_start": 9.67,
+      "slack": 0.37,
+      "critical": false,
+      "resource": "Developer"
+    },
+    {
+      "task_id": "T12",
+      "duration": 1.12,
+      "start": 14.95,
+      "finish": 16.07,
+      "early_start": 10.38,
+      "late_start": 10.38,
+      "slack": 0.0,
+      "critical": true,
+      "resource": "Developer"
+    }
+  ],
+  "schedule_optimization": {
+    "note": "With one person the order is sequential; T03, T04 and T06 could run in parallel with a second person after T02."
+  },
+  "what_if_scenarios": [
+    {
+      "scenario": "Two people after T01",
+      "duration_days": 11.5,
+      "note": "Bounded by the critical path"
+    }
+  ]
+}

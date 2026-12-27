@@ -1,0 +1,64 @@
+{
+  "project_id": "PRJ-14",
+  "project_name": "Add state machine",
+  "project_number": "14",
+  "archetype": "flat",
+  "collaboration_mode": "solo",
+  "created": "2026-12-25",
+  "last_updated": "2026-12-26",
+  "status": "Complete",
+  "version": "1.5.0",
+  "evolution_history": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-25",
+      "change": "Initial project structure created",
+      "archetype": "flat",
+      "collaboration_mode": "solo",
+      "changed_by": "edps-project-document-management"
+    },
+    {
+      "version": "1.1.0",
+      "date": "2026-12-25",
+      "change": "Requirements R-001 to R-021 from the description and the answers to OQ-1 to OQ-4",
+      "changed_by": "edps-requirements-ingest"
+    },
+    {
+      "version": "1.2.0",
+      "date": "2026-12-25",
+      "change": "Goals SC-001 to SC-006 and tasks T01-T12 in five phases",
+      "changed_by": "edps-goals-extract, edps-plan-derivetasks"
+    },
+    {
+      "version": "1.3.0",
+      "date": "2026-12-25",
+      "change": "Effort estimates (16.07 person-days PERT, about 5-10 hours calibrated) and schedule with milestones M1-M5",
+      "changed_by": "edps-plan-estimateeffort, edps-plan-buildschedule"
+    },
+    {
+      "version": "1.4.0",
+      "date": "2026-12-26",
+      "change": "T01-T11 complete: edps-entity-lifecycle 1.0.0 (S45), writing skills keep lifecycles, six lifecycles and five Without rows in the orgModel; change summary for sign-off",
+      "changed_by": "edps-entity-lifecycle, edps-hierarchy-management, edps-project-planning-tracking"
+    },
+    {
+      "version": "1.5.0",
+      "date": "2026-12-26",
+      "change": "T12 complete; owner signed off; M5 reached",
+      "changed_by": "edps-project-planning-tracking"
+    }
+  ],
+  "linked_orgmodel": null,
+  "skills_used": [
+    "edps-project-document-management",
+    "edps-requirements-ingest",
+    "edps-goals-extract",
+    "edps-plan-derivetasks",
+    "edps-plan-estimateeffort",
+    "edps-plan-buildschedule",
+    "edps-entity-lifecycle",
+    "edps-hierarchy-management",
+    "edps-model-navigation",
+    "edps-project-planning-tracking"
+  ]
+}

@@ -457,7 +457,80 @@ def plan(proc, homes_given=None, master_given=(), accept_suggested=False):
         text = re.sub(r"\n{3,}", "\n\n", text)
         if text != mod.text:
             out[rel] = text
+    move_lifecycles(models, out, homes)
     return out, problems, homes, master, manual
+
+
+def lifecycle_blocks(text):
+    """[(class, start, end)] of each `### <Class>` block of the text's Lifecycles section, and the section's end;
+    ([], None) without a section. A `Without a lifecycle` table is listed by its rows' classes."""
+    sect = re.search(r"^## Lifecycles[ \t]*\n", text, re.M)
+    if not sect:
+        return [], None
+    nxt = re.search(r"^## ", text[sect.end():], re.M)
+    end = sect.end() + nxt.start() if nxt else len(text)
+    heads = [m for m in re.finditer(r"^### (.+?)[ \t]*$", text[:end], re.M) if m.start() >= sect.end()]
+    blocks = []
+    for k, m in enumerate(heads):
+        stop = heads[k + 1].start() if k + 1 < len(heads) else end
+        if m.group(1).strip() == "Without a lifecycle":
+            for row in re.finditer(r"^\|\s*`?(\w+)`?\s*\|.*\n", text[m.start():stop], re.M):
+                if row.group(1) not in ("Class",):
+                    blocks.append((row.group(1), m.start() + row.start(), m.start() + row.end(), "row"))
+        else:
+            blocks.append((m.group(1).strip().strip("`"), m.start(), stop, "block"))
+    return blocks, end
+
+
+def add_lifecycle(text, piece, kind):
+    """The text with a lifecycle block (or a Without-a-lifecycle row) added to its Lifecycles section, which is
+    created after the Entities section (and Exposed from Sub-Domains), or before Business Rules, or at the end."""
+    if lifecycle_blocks(text)[1] is None:
+        at = len(text)
+        ent = re.search(r"^## Entities[ \t]*\n", text, re.M)
+        nxt = re.search(r"^## (?!Exposed from Sub-Domains)", text[ent.end():], re.M) if ent else None
+        if nxt:
+            at = ent.end() + nxt.start()
+        elif not ent and "## Business Rules" in text:
+            at = text.index("## Business Rules")
+        rest = text[at:].lstrip("\n")
+        text = text[:at].rstrip("\n") + "\n\n## Lifecycles\n\n" + ("\n" + rest if rest else "")
+    if kind == "row":
+        rows = [b for b in lifecycle_blocks(text)[0] if b[3] == "row"]
+        if rows:
+            return text[:rows[-1][2]] + piece + text[rows[-1][2]:]
+        piece = "### Without a lifecycle\n\n| Class | Reason |\n|---|---|\n" + piece
+    at = lifecycle_blocks(text)[1]
+    before, after = text[:at].rstrip("\n") + "\n\n" + piece.rstrip("\n") + "\n", text[at:].lstrip("\n")
+    return before + ("\n" + after if after else "")
+
+
+def drop_empty_section(text):
+    """The text without a Without-a-lifecycle table, or a Lifecycles section, that holds nothing any more."""
+    text = re.sub(r"^### Without a lifecycle[ \t]*\n\n\|[^\n]*\|\n\|[-| :]+\|\n(?!\|)\n*", "", text, flags=re.M)
+    blocks, end = lifecycle_blocks(text)
+    sect = re.search(r"^## Lifecycles[ \t]*\n", text, re.M)
+    if sect and not blocks and not text[sect.end():end].strip():
+        rest = text[end:].lstrip("\n")
+        return text[:sect.start()] + rest if rest else text[:sect.start()].rstrip("\n") + "\n"
+    return text
+
+
+def move_lifecycles(models, out, homes):
+    """Move each class's lifecycle (and its Without-a-lifecycle row) to the class's home, in `out`."""
+    moving = []
+    for rel in list(models):
+        text = out.get(rel, models[rel].text)
+        blocks, _ = lifecycle_blocks(text)
+        for cls, start, stop, kind in sorted(blocks, key=lambda b: -b[1]):
+            home = homes.get(cls)
+            if home is not None and home != rel and home in models:
+                moving.append((home, text[start:stop], kind))
+                text = text[:start] + text[stop:]
+        if blocks and text != out.get(rel, models[rel].text):
+            out[rel] = drop_empty_section(re.sub(r"\n{3,}", "\n\n", text))
+    for home, piece, kind in reversed(moving):
+        out[home] = add_lifecycle(out.get(home, models[home].text), piece, kind)
 
 
 def main(argv=None):
