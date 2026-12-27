@@ -7,7 +7,7 @@ Model the interface of a software boundary that other systems use. A boundary us
 
 **Archetype**: flat  
 **Collaboration Mode**: Solo  
-**Status**: Initialized — Requirements Drafted  
+**Status**: Planning — Tasks Defined  
 **Created**: 2026-12-26  
 **Branch**: `iteration-10` (started from `main` at `d100bd0`)  
 
@@ -19,6 +19,8 @@ Model the interface of a software boundary that other systems use. A boundary us
 - [`project-plan.md`](project-plan.md) — Project planning and timeline
 - [`README.md`](README.md) — Project summary and quick reference
 - [`tasks/README.md`](tasks/README.md) — Task overview and tracking
+- [`artifacts/Analysis/goals.md`](artifacts/Analysis/goals.md) — Goals SC-001 to SC-006
+- [`artifacts/Analysis/task-breakdown.md`](artifacts/Analysis/task-breakdown.md) — Tasks T01-T12 in five phases
 - [`artifacts/Analysis/requirements.md`](artifacts/Analysis/requirements.md) — Requirements R-001 to R-020; open questions OQ-1 to OQ-5 answered
 - [`artifacts/Source Materials/main.md`](artifacts/Source%20Materials/main.md) — Original project documents, notes and references
 
@@ -27,12 +29,12 @@ Model the interface of a software boundary that other systems use. A boundary us
 - The process models in [`OrgDocument/orgModel`](../../orgModel/hierarchy-index.md), whose boundaries are all software and none of which offers an API today
 
 ## Success Criteria
-To be defined from the requirements.
+SC-001 to SC-006 in [goals.md](artifacts/Analysis/goals.md): software boundaries used by other systems have an API model of their operations; which boundaries need one follows from their actors; the alignment round checks it against the messages, use cases and entities; a new generic skill produces it; it is proved on the worked example with this orgModel unchanged; the owner confirms it is useful.
 
 ## Timeline
 To be defined in [project-plan.md](project-plan.md).
 
 ---
-**Project Status**: Initialized — Requirements Drafted  
+**Project Status**: Planning — Tasks Defined  
 **Last Updated**: 2026-12-26  
-**Next Steps**: The owner reviews the requirements; then goals and tasks
+**Next Steps**: The owner reviews the goals and tasks; then estimates and schedule

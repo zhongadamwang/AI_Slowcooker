@@ -7,7 +7,7 @@ Model the interface of a software boundary that other systems use: an API model 
 | Project ID | PRJ-15 |
 | Archetype | flat |
 | Collaboration mode | Solo |
-| Status | Initialized — requirements drafted, open questions answered |
+| Status | Planning — 12 tasks defined |
 | Created | 2026-12-26 |
 | Branch | `iteration-10` |
 | Process model | None of its own (flat project; changes the boundary modelling skills) |
