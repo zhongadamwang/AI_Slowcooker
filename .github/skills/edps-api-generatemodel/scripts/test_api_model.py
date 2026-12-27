@@ -101,6 +101,15 @@ class RenderTest(unittest.TestCase):
         self.assertIn("No operations.", md)
 
 
+class WorkedExampleTest(unittest.TestCase):
+    """The worked example's api-model.json is valid, and its api-model.md is exactly what --render writes."""
+    FOLDER = HERE.parent / "examples" / "api-only-boundary" / "01"
+
+    def test_valid_and_rendered(self):
+        model = json.loads((self.FOLDER / "api-model.json").read_text())
+        self.assertEqual(am.check(model), [])
+        self.assertEqual(am.render(model, self.FOLDER), (self.FOLDER / "api-model.md").read_text())
+
 class CommandTest(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()

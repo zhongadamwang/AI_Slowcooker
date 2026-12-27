@@ -38,4 +38,4 @@ SC-001 to SC-006 in [goals.md](artifacts/Analysis/goals.md): software boundaries
 ---
 **Project Status**: Development — M4 Reached  
 **Last Updated**: 2026-12-26  
-**Next Steps**: T10 — tests; T11 — the owner reviews the worked API model
+**Next Steps**: T11 — the owner reviews the worked API model; then T12 — docs, versions and close-out

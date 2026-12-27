@@ -3,9 +3,9 @@
 **Project**: 15 - Add API model
 **Last Updated**: 2026-12-26
 **Total Tasks**: 12
-**Completed**: 9
+**Completed**: 10
 **In Progress**: 0
-**Not Started**: 3
+**Not Started**: 2
 **Blocked**: 0
 
 ## Task List
@@ -21,7 +21,7 @@
 | [T07](T07-worked-example.md) | Add an API-only boundary to the worked example | 4 | P0 | Complete | T03 |
 | [T08](T08-fixtures.md) | Alignment fixtures for the API model | 4 | P0 | Complete | T05, T06, T07 |
 | [T09](T09-gate-and-catalogue.md) | Gate, catalogue and integration | 4 | P1 | Complete | T03, T04 |
-| [T10](T10-tests.md) | Tests across the skills | 5 | P0 | Not Started | T08, T09 |
+| [T10](T10-tests.md) | Tests across the skills | 5 | P0 | Complete | T08, T09 |
 | [T11](T11-owner-review.md) | Review the worked API model with the owner | 5 | P1 | Not Started | T07 |
 | [T12](T12-docs-and-closeout.md) | Document the API model and close the project | 5 | P0 | Not Started | T09, T10, T11 |
 
@@ -40,6 +40,7 @@ Schedule set 2026-12-26 ([schedule](../artifacts/Analysis/project-schedule.md)),
 | 2026-12-26 | T07 | 1.67 | about 15 minutes |
 | 2026-12-26 | T08 | 1.08 | about 15 minutes |
 | 2026-12-26 | T09 | 1.08 | about 10 minutes |
+| 2026-12-26 | T10 | 1.08 | about 10 minutes |
 
 ## Blockers
 - None
