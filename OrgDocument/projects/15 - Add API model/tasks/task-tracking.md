@@ -3,9 +3,9 @@
 **Project**: 15 - Add API model
 **Last Updated**: 2026-12-26
 **Total Tasks**: 12
-**Completed**: 1
+**Completed**: 3
 **In Progress**: 0
-**Not Started**: 11
+**Not Started**: 9
 **Blocked**: 0
 
 ## Task List
@@ -13,8 +13,8 @@
 | Task | Title | Phase | Priority | Status | Depends On |
 |---|---|---|---|---|---|
 | [T01](T01-api-model-design.md) | Design the API model and its checks | 1 | P0 | Complete | — |
-| [T02](T02-alignment-contract.md) | Add the API model to the alignment contract | 2 | P0 | Not Started | T01 |
-| [T03](T03-api-skill.md) | Create the edps-api-generatemodel skill | 2 | P0 | Not Started | T02 |
+| [T02](T02-alignment-contract.md) | Add the API model to the alignment contract | 2 | P0 | Complete | T01 |
+| [T03](T03-api-skill.md) | Create the edps-api-generatemodel skill | 2 | P0 | Complete | T02 |
 | [T04](T04-validate-references.md) | Check API model references in the alignment round | 3 | P0 | Not Started | T02 |
 | [T05](T05-match-messages.md) | Match operations to collaboration messages | 3 | P0 | Not Started | T04 |
 | [T06](T06-missing-api-model.md) | Report a missing API model | 3 | P1 | Not Started | T04 |
@@ -32,6 +32,8 @@ Schedule set 2026-12-26 ([schedule](../artifacts/Analysis/project-schedule.md)),
 |---|---|---|---|
 
 | 2026-12-26 | T01 | 1.62 | about 20 minutes, plus the owner's review |
+| 2026-12-26 | T02 | 1.08 | about 10 minutes |
+| 2026-12-26 | T03 | 1.67 | about 25 minutes, including the starter catalogue entry |
 
 ## Blockers
 - None

@@ -17,6 +17,7 @@
 **Tasks**: T02, T03
 
 **Criteria**: The alignment contract describes the API model and the new skill generates and checks api-model.json.
+**Reached**: 2026-12-26 (T02, T03), against a target of working day 4.37.
 
 ## M3 - Alignment checks
 
