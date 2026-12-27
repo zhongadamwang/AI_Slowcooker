@@ -3,9 +3,9 @@
 **Project**: 14 - Add state machine
 **Last Updated**: 2026-12-26
 **Total Tasks**: 12
-**Completed**: 10
+**Completed**: 12
 **In Progress**: 0
-**Not Started**: 2
+**Not Started**: 0
 **Blocked**: 0
 
 ## Task List
@@ -22,8 +22,8 @@
 | [T08](T08-confirm-entities.md) | Confirm which of this organization's entities need a lifecycle | 4 | P0 | Complete | T04 |
 | [T09](T09-write-lifecycles.md) | Write and check this organization's lifecycles | 4 | P0 | Complete | T05, T06, T08 |
 | [T10](T10-tests.md) | Tests across the skills | 5 | P0 | Complete | T06, T07, T09 |
-| [T11](T11-owner-review.md) | Review the lifecycles with the owner | 5 | P1 | Not Started | T09 |
-| [T12](T12-docs-and-closeout.md) | Document the lifecycles and close the project | 5 | P0 | Not Started | T07, T10, T11 |
+| [T11](T11-owner-review.md) | Review the lifecycles with the owner | 5 | P1 | Complete | T09 |
+| [T12](T12-docs-and-closeout.md) | Document the lifecycles and close the project | 5 | P0 | Complete | T07, T10, T11 |
 
 ## Progress Against Schedule
 Schedule set 2026-12-25 ([schedule](../artifacts/Analysis/project-schedule.md)), calendar uncommitted: 16.07 working days for one person on the PERT estimates, plus a 2.26-day buffer. At the recorded pace of PRJ-12 and PRJ-13, about 5–10 hours.
@@ -40,6 +40,8 @@ Schedule set 2026-12-25 ([schedule](../artifacts/Analysis/project-schedule.md)),
 | 2026-12-26 | T08 | 0.62 | about 10 minutes, plus the owner's decision |
 | 2026-12-26 | T09 | 2.17 | about 35 minutes, plus the owner's answers |
 | 2026-12-26 | T10 | 1.67 | about 10 minutes |
+| 2026-12-26 | T11 | 0.71 | the owner's review |
+| 2026-12-26 | T12 | 1.08 | about 25 minutes |
 
 ## Blockers
 - None

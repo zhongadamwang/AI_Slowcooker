@@ -161,6 +161,15 @@ class CommandTest(Case):
         self.assertIn("### Customer", out)
         self.assertNotIn("### Ticket", out)
 
+    def test_undecided_with_every_entity_decided(self):
+        org = self.org(desk=DESK_MESSAGES, child=())
+        home = org / "domain-model.md"
+        home.write_text(home.read_text() + "\n## Lifecycles\n\n### Without a lifecycle\n\n| Class | Reason |\n|---|---|\n"
+                        "| Customer | Reference data |\n")
+        code, out = self.run_main("--orgmodel", str(org), "--undecided", "--apply")
+        self.assertEqual((code, home.read_text().count("### Without")), (0, 1))
+        self.assertIn("nothing to draft", out)
+
     def test_unknown_class(self):
         self.assertEqual(self.run_main("--orgmodel", str(self.org()), "--class", "Nobody")[0], 1)
 

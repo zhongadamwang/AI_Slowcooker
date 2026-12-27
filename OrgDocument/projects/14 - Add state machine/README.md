@@ -7,7 +7,7 @@ Give each business entity in the orgModel a lifecycle: a state machine kept besi
 | Project ID | PRJ-14 |
 | Archetype | flat |
 | Collaboration mode | Solo |
-| Status | Planning — scheduled: 16.07 person-days, about 5–10 hours |
+| Status | Complete — owner signed off 2026-12-26; change summary in [artifacts/Documentation](artifacts/Documentation/change-summary.md) |
 | Created | 2026-12-25 |
 | Branch | `iteration-9` |
 | Process model | None of its own (flat project; adds entity lifecycles to orgModel/01, 02, 03) |

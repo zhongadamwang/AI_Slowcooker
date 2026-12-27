@@ -7,7 +7,7 @@ Add state machines to the EDPS skill system: each business entity in the orgMode
 
 **Archetype**: flat  
 **Collaboration Mode**: Solo  
-**Status**: Development — M4 Reached  
+**Status**: Complete — owner signed off 2026-12-26  
 **Created**: 2026-12-25  
 **Branch**: `iteration-9` (started from `main` at `119cb01`)  
 
@@ -22,6 +22,7 @@ Add state machines to the EDPS skill system: each business entity in the orgMode
 - [`artifacts/Analysis/goals.md`](artifacts/Analysis/goals.md) — Goals SC-001 to SC-006
 - [`artifacts/Analysis/task-breakdown.md`](artifacts/Analysis/task-breakdown.md) — Tasks T01-T12 in five phases
 - [`artifacts/Analysis/requirements.md`](artifacts/Analysis/requirements.md) — Requirements R-001 to R-021; open questions OQ-1 to OQ-4 answered
+- [`artifacts/Documentation/change-summary.md`](artifacts/Documentation/change-summary.md) — What the project changed, for the owner's sign-off
 - [`artifacts/Source Materials/main.md`](artifacts/Source%20Materials/main.md) — Original project documents, notes and references
 
 ## Dependencies
@@ -35,6 +36,6 @@ SC-001 to SC-006 in [goals.md](artifacts/Analysis/goals.md): every entity that c
 16.07 person-days on the conventional estimates (one person, calendar uncommitted); about 5–10 hours of work at the recorded pace of PRJ-12 and PRJ-13. Milestones M1–M5 in the [milestone plan](artifacts/Analysis/milestone-plan.md); [schedule](artifacts/Analysis/project-schedule.md).
 
 ---
-**Project Status**: Development — M4 Reached  
-**Last Updated**: 2026-12-25  
-**Next Steps**: T11 — review the lifecycles with the owner; then T12 — docs, versions and close-out
+**Project Status**: Complete — owner signed off 2026-12-26  
+**Last Updated**: 2026-12-26  
+**Next Steps**: none; merge `iteration-9` to main when the owner chooses ([change summary](artifacts/Documentation/change-summary.md))

@@ -18,8 +18,9 @@ Usage:
   python3 propose_lifecycle.py --undecided [--orgmodel DIR] [--apply]
 
   --undecided  every entity that needs a lifecycle and has no decision yet (check_lifecycles.py --needs)
-  --apply      add each draft to the Lifecycles section of its class's home domain-model.md (created after the
-               Entities section, and Exposed from Sub-Domains, when missing); nothing else in the file changes. A class that already has a
+  --apply      add each draft to the Lifecycles section of its class's home domain-model.md, before its Without a
+               lifecycle table (the section is created after the Entities section, and Exposed from Sub-Domains, when
+               missing); nothing else in the file changes. A class that already has a
                lifecycle or a "Without a lifecycle" row is left alone. Without --apply the drafts are printed.
 """
 import argparse
@@ -120,6 +121,9 @@ def main(argv=None):
     if args.undecided:
         classes += [e["class"] for e in check(org)["needs"] if e["decision"] is None and e["class"] not in classes]
     if not classes:
+        if args.undecided:
+            print("every entity that needs a lifecycle has a decision; nothing to draft")
+            return 0
         ap.error("name a class with --class, or use --undecided")
     homes, messages = class_homes(org), messages_to_entities(org)
     deliverable = set(load_verbs(org)[0]["deliverable"])
