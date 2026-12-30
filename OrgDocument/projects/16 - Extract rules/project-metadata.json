@@ -1,0 +1,32 @@
+{
+  "project_id": "PRJ-16",
+  "project_name": "Extract rules",
+  "project_number": "16",
+  "archetype": "flat",
+  "collaboration_mode": "solo",
+  "created": "2026-12-30",
+  "last_updated": "2026-12-30",
+  "status": "Initialized",
+  "version": "1.1.0",
+  "evolution_history": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-30",
+      "change": "Initial project structure created",
+      "archetype": "flat",
+      "collaboration_mode": "solo",
+      "changed_by": "edps-project-document-management"
+    },
+    {
+      "version": "1.1.0",
+      "date": "2026-12-30",
+      "change": "Requirements R-001 to R-024 from the owner's description, the brief and the answers to OQ-1 to OQ-7",
+      "changed_by": "edps-requirements-ingest"
+    }
+  ],
+  "linked_orgmodel": null,
+  "skills_used": [
+    "edps-project-document-management",
+    "edps-requirements-ingest"
+  ]
+}

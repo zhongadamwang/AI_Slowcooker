@@ -1,0 +1,353 @@
+{
+  "project_id": "PRJ-16",
+  "generated_at": "2026-12-30T00:00:00Z",
+  "status": "approved 2026-12-30",
+  "source_files": [
+    "rules-description.md",
+    "open-question-answers.md"
+  ],
+  "total_requirements": 24,
+  "requirements": [
+    {
+      "id": "R-001",
+      "source_file": "rules-description.md",
+      "location_hint": "Review §1",
+      "section": "Problem",
+      "text": "Business rules and constraints are recognised in a project's analysis (sanitized requirements, requirement tags, goals, W5H) but have no defined home in the orgModel: the 14 `## Business Rules` sections of its domain models are written by hand, with no IDs, no source references and no checks.",
+      "tags": [
+        "assumption"
+      ],
+      "confidence": 0.9
+    },
+    {
+      "id": "R-002",
+      "source_file": "rules-description.md",
+      "location_hint": "Review §4",
+      "section": "Problem",
+      "text": "The orgModel's references to sources (project requirement IDs such as `PRJ-10 R-014`, links into project analysis files) do not carry what they refer to, so an agent must open project files to understand the model.",
+      "tags": [
+        "assumption"
+      ],
+      "confidence": 0.9
+    },
+    {
+      "id": "R-003",
+      "source_file": "rules-description.md",
+      "location_hint": "Description",
+      "section": "Rules in the model",
+      "text": "Business rules and constraints shall be saved in the orgModel, in each model folder beside its other models, in a defined format.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.9
+    },
+    {
+      "id": "R-004",
+      "source_file": "rules-description.md",
+      "location_hint": "Brief R-002",
+      "section": "Rules in the model",
+      "text": "Each rule shall have a stable ID, a statement in plain business language, a kind (business rule, entity constraint, regulatory or policy constraint) and what it applies to (entity, use case, API operation, lifecycle transition, or the process as a whole).",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.9
+    },
+    {
+      "id": "R-005",
+      "source_file": "rules-description.md",
+      "location_hint": "Brief R-003",
+      "section": "Rules in the model",
+      "text": "A rule shall live in the lowest model it applies to, as an entity lives in its home; parent and child models shall refer to it, not copy it.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.9
+    },
+    {
+      "id": "R-006",
+      "source_file": "rules-description.md",
+      "location_hint": "Description",
+      "section": "Tracing",
+      "text": "Each rule shall keep a reference to its original source for tracing; when the source is not known, the rule shall say so.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.9
+    },
+    {
+      "id": "R-007",
+      "source_file": "rules-description.md",
+      "location_hint": "Description",
+      "section": "Self-sufficiency",
+      "text": "A rule's statement and what it applies to shall be enough to use it; the source reference shall serve tracing only.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.9
+    },
+    {
+      "id": "R-008",
+      "source_file": "rules-description.md",
+      "location_hint": "Brief R-006",
+      "section": "Extraction",
+      "text": "A skill shall extract rules and constraints from a project's requirements and sources, starting from the statements the analysis skills already classify as rules or constraints and the conditions stated inside requirements, each with its source reference.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.9
+    },
+    {
+      "id": "R-009",
+      "source_file": "rules-description.md",
+      "location_hint": "Brief R-007",
+      "section": "Extraction",
+      "text": "Extraction shall propose rules; edps-orgmodel-update shall stay the only writer to the orgModel and apply them only after the owner accepts them.",
+      "tags": [
+        "constraint"
+      ],
+      "confidence": 0.9
+    },
+    {
+      "id": "R-010",
+      "source_file": "rules-description.md",
+      "location_hint": "Brief R-008",
+      "section": "Extraction",
+      "text": "On revision, rule IDs shall stay stable, a removed rule's ID shall never be reused, and a changed rule shall be recorded in the changelog.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.9
+    },
+    {
+      "id": "R-011",
+      "source_file": "rules-description.md",
+      "location_hint": "Brief R-009",
+      "section": "Use by other models",
+      "text": "Other models shall be able to cite a rule by its ID instead of restating it.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.9
+    },
+    {
+      "id": "R-012",
+      "source_file": "rules-description.md",
+      "location_hint": "Brief R-010",
+      "section": "Checks",
+      "text": "The alignment round shall check rule references: a reference to a rule that does not exist shall be an error, and a rule that nothing applies to shall be a warning.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.9
+    },
+    {
+      "id": "R-013",
+      "source_file": "rules-description.md",
+      "location_hint": "Description",
+      "section": "Self-sufficiency",
+      "text": "The orgModel's references to sources shall be trace-only: no model content shall need a source or project analysis file to be understood.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.9
+    },
+    {
+      "id": "R-014",
+      "source_file": "rules-description.md",
+      "location_hint": "Description",
+      "section": "Self-sufficiency",
+      "text": "A stated context rule shall tell agents to work from the orgModel and to open project source materials and analysis only when tracing is explicitly allowed.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.9
+    },
+    {
+      "id": "R-015",
+      "source_file": "rules-description.md",
+      "location_hint": "Brief R-013",
+      "section": "Migration",
+      "text": "The existing `## Business Rules` sections shall be moved to the new format, with their sources traced where they can be; statements that are design decisions rather than business rules shall be reclassified or left out.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.9
+    },
+    {
+      "id": "R-016",
+      "source_file": "rules-description.md",
+      "location_hint": "Brief R-014",
+      "section": "Skills",
+      "text": "The new skill shall be organization-generic, catalogued in the workflow orchestrator with a completion gate, covered by tests and passing the integration suite.",
+      "tags": [
+        "constraint"
+      ],
+      "confidence": 0.9
+    },
+    {
+      "id": "R-017",
+      "source_file": "open-question-answers.md",
+      "location_hint": "OQ-1",
+      "section": "Where rules live",
+      "text": "A model's rules shall be written as rules.md (for readers) and rules.json (for the checks) in the model folder beside domain-model.md; the domain model's `## Business Rules` section shall be replaced by a pointer to rules.md.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.9
+    },
+    {
+      "id": "R-018",
+      "source_file": "open-question-answers.md",
+      "location_hint": "OQ-2",
+      "section": "What counts",
+      "text": "Rules and constraints on the organization's processes and data, including regulatory ones, shall be in scope; constraints of a project only (budget, deadline, mandated technology) shall stay in the project's goals.",
+      "tags": [
+        "constraint"
+      ],
+      "confidence": 0.9
+    },
+    {
+      "id": "R-019",
+      "source_file": "open-question-answers.md",
+      "location_hint": "OQ-3",
+      "section": "Tracing",
+      "text": "A source reference shall give the project, the source document's path, the requirement ID or location in it, and optionally a short verbatim quote.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.9
+    },
+    {
+      "id": "R-020",
+      "source_file": "open-question-answers.md",
+      "location_hint": "OQ-4",
+      "section": "Self-sufficiency",
+      "text": "For existing references, this project shall define and check that they are trace-only and state the context rule; it shall not rewrite the existing `**Source Requirements**` lines across the orgModel.",
+      "tags": [
+        "constraint"
+      ],
+      "confidence": 0.9
+    },
+    {
+      "id": "R-021",
+      "source_file": "open-question-answers.md",
+      "location_hint": "OQ-5",
+      "section": "Migration",
+      "text": "All existing `## Business Rules` sections of this orgModel shall be migrated in this project; the migrated orgModel is the proof of the format.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.9
+    },
+    {
+      "id": "R-022",
+      "source_file": "open-question-answers.md",
+      "location_hint": "OQ-6",
+      "section": "Use by other models",
+      "text": "Use-case scripts and API model errors shall cite rules by ID, checked as alignment errors; lifecycle transitions may cite rules, and a cited rule that does not exist shall be reported by the lifecycle check.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.9
+    },
+    {
+      "id": "R-023",
+      "source_file": "open-question-answers.md",
+      "location_hint": "OQ-7",
+      "section": "Skills",
+      "text": "A new skill shall extract and revise rules; edps-orgmodel-update shall apply the accepted ones; edps-domain-extractconcepts shall stay as it is apart from handing rules on to the new skill.",
+      "tags": [
+        "functional"
+      ],
+      "confidence": 0.9
+    },
+    {
+      "id": "R-024",
+      "source_file": "rules-description.md",
+      "location_hint": "Brief",
+      "section": "Scope",
+      "text": "Rules are statements, not executable logic: a rule engine, executable rule syntax and code generation from rules are out of scope; the shapes of the other models shall not change beyond optional rule references.",
+      "tags": [
+        "constraint"
+      ],
+      "confidence": 0.9
+    }
+  ],
+  "open_questions": [
+    {
+      "id": "OQ-1",
+      "refs": [
+        "R-003"
+      ],
+      "question": "Where should rules live: separate rules.md/rules.json in each model folder, or a structured section inside domain-model.md?",
+      "status": "answered 2026-12-30",
+      "answered_by": "R-017"
+    },
+    {
+      "id": "OQ-2",
+      "refs": [
+        "R-004"
+      ],
+      "question": "What counts as a rule or constraint: the organization's process and data rules including regulatory ones, or also project-only constraints such as budget and deadline?",
+      "status": "answered 2026-12-30",
+      "answered_by": "R-018"
+    },
+    {
+      "id": "OQ-3",
+      "refs": [
+        "R-006"
+      ],
+      "question": "How detailed should a source reference be: project, document path, requirement ID and an optional quote, or the requirement ID only?",
+      "status": "answered 2026-12-30",
+      "answered_by": "R-019"
+    },
+    {
+      "id": "OQ-4",
+      "refs": [
+        "R-013"
+      ],
+      "question": "How far should trace-only references go: define and check them and state the context rule, or also rewrite the existing Source Requirements lines across the orgModel?",
+      "status": "answered 2026-12-30",
+      "answered_by": "R-013, R-014, R-020"
+    },
+    {
+      "id": "OQ-5",
+      "refs": [
+        "R-015"
+      ],
+      "question": "Should the existing Business Rules sections be migrated in this project, or only the format, skill and a worked example?",
+      "status": "answered 2026-12-30",
+      "answered_by": "R-015, R-021"
+    },
+    {
+      "id": "OQ-6",
+      "refs": [
+        "R-011",
+        "R-012"
+      ],
+      "question": "Which models cite rules: use-case scripts and API errors with checks, and lifecycle transitions optionally?",
+      "status": "answered 2026-12-30",
+      "answered_by": "R-011, R-012, R-022"
+    },
+    {
+      "id": "OQ-7",
+      "refs": [
+        "R-008"
+      ],
+      "question": "A new extraction skill with edps-orgmodel-update applying accepted rules, or an extension of edps-domain-extractconcepts?",
+      "status": "answered 2026-12-30",
+      "answered_by": "R-008, R-009, R-016, R-023"
+    }
+  ],
+  "glossary_suspects": [
+    "Business rule",
+    "Constraint (entity, regulatory, policy)",
+    "Rule kind",
+    "Applies to (rule target)",
+    "Rule home",
+    "Source reference",
+    "Trace-only reference",
+    "Context rule",
+    "Self-sufficient model"
+  ]
+}
