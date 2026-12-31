@@ -38,7 +38,7 @@ ALLOWED_KEYS = {"name", "description", "license", "allowed-tools", "metadata"}
 
 # Skills each archetype runs, in catalogue order (see the orchestrator's Workflow Archetypes).
 ARCHETYPE_SKILLS = {
-    "standard": ["S18", "S00", "S01", "S02", "S03", "S04", "S05", "S06", "S07", "S08", "S09", "S10",
+    "standard": ["S18", "S00", "S01", "S02", "S03", "S04", "S05", "S06", "S07", "S08", "S47", "S09", "S10",
                  "S11", "S12", "S13", "S15", "S16", "S17", "S19", "S23", "S24", "S25", "S26", "S27", "S20"],
     "rapid": ["S03", "S05", "S06", "S09", "S15", "S16", "S12", "S13"],
     "compliance": ["S10", "S12", "S13", "S22", "S11", "S26", "S27", "S20"],

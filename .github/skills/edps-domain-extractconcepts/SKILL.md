@@ -161,6 +161,7 @@ When the user also wants a class diagram, hand `domain-concepts.json` to `edps-d
 - edps-domain-alignentities skill ← domain-concepts.json
 - edps-diagram-generatecollaboration skill ← domain-concepts.json (for class diagrams)
 - edps-domain-proposenewconcepts skill ← domain-concepts.json
+- edps-rules-extract skill ← domain-concepts.json (validation and business rules named with entities; proposed for the orgModel's rules)
 
 ### Diagram Generation Integration:
 When integrated with edps-diagram-generatecollaboration skill:

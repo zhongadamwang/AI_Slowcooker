@@ -131,7 +131,7 @@ Use these signals to identify non-business content:
 
 **Upstream**: None — this skill is the first step in the pipeline when source documents are unclean.
 
-**Downstream**: `edps-requirements-ingest` — pass `sanitized-requirements.md` as the input document.
+**Downstream**: `edps-requirements-ingest` — pass `sanitized-requirements.md` as the input document. `edps-rules-extract` reads its Business Rules section to propose the rules for the orgModel.
 
 **Typical pipeline**:
 ```

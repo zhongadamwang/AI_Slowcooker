@@ -154,4 +154,4 @@ python3 .github/skills/edps-workflow-orchestrator/scripts/run_gate.py edps-requi
 
 **Upstream**: `edps-project-document-management` (project folder), `edps-requirements-sanitize` (optional clean-up of mixed-perspective sources)
 
-**Downstream**: `edps-goals-extract`, `edps-process-w5h`, `edps-process-scopemin`, `edps-domain-extractconcepts`, `edps-requirements-merge`, `edps-plan-derivetasks`, `edps-change-management`
+**Downstream**: `edps-goals-extract`, `edps-process-w5h`, `edps-process-scopemin`, `edps-domain-extractconcepts`, `edps-requirements-merge`, `edps-plan-derivetasks`, `edps-change-management`, `edps-rules-extract` (requirements tagged `constraint`, and conditions stated in others)

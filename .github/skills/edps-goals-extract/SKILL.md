@@ -125,4 +125,4 @@ python3 .github/skills/edps-workflow-orchestrator/scripts/run_gate.py edps-goals
 
 **Upstream**: `edps-requirements-ingest`
 
-**Downstream**: `edps-process-scopemin` (business-value weighting), `edps-plan-derivetasks`, `edps-domain-extractconcepts` (optional context), `edps-project-status-reporting`
+**Downstream**: `edps-process-scopemin` (business-value weighting), `edps-plan-derivetasks`, `edps-domain-extractconcepts` (optional context), `edps-project-status-reporting`, `edps-rules-extract` (constraints that are organizational rules rather than this project's limits)

@@ -120,4 +120,4 @@ python3 .github/skills/edps-workflow-orchestrator/scripts/run_gate.py edps-proce
 
 **Upstream**: `edps-requirements-ingest`, optionally `edps-goals-extract`
 
-**Downstream**: `edps-process-scopemin` (stakeholder context), `edps-process-merge`, `edps-plan-derivetasks`, `edps-diagram-generatecollaboration` (actors)
+**Downstream**: `edps-process-scopemin` (stakeholder context), `edps-process-merge`, `edps-plan-derivetasks`, `edps-diagram-generatecollaboration` (actors), `edps-rules-extract` (the business rules under What)

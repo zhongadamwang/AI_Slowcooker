@@ -3,7 +3,7 @@ name: edps-workflow-orchestrator
 description: Run an EDPS workflow end to end across sessions - choose the standard, rapid, or compliance archetype, resolve which skills are available or blocked from the skill catalogue's prerequisites, run each skill's completion gate before marking it complete, track modeling rounds and their alignment status, and keep progress in project-state.json so work resumes where it stopped. Holds the Skill Catalogue (skill IDs S00-S47 and prerequisites). Use when the user wants to start, continue, or resume a full EDPS project workflow, asks for progress or the next step across a project, wants a skill skipped or marked complete, or needs the prerequisite order of skills.
 license: MIT
 metadata:
-  version: 2.4.0
+  version: 2.5.0
   last-updated: "2026-12-25"
 ---
 
@@ -137,6 +137,7 @@ Phase 2 — Domain Modeling
   [S06] edps-domain-extractconcepts             (requires: S01)
   [S07] edps-domain-alignentities               (requires: S06)
   [S08] edps-domain-proposenewconcepts          (requires: S07)   [optional]
+  [S47] edps-rules-extract                      (requires: S06)   [when the requirements state rules, limits, approvals or conditions]
 
 Phase 3 — Visualization & Hierarchy
   [S09] edps-diagram-generatecollaboration      (requires: S06)
@@ -157,7 +158,7 @@ Phase 6 — Integration
   [S23] edps-process-merge                      (requires: S04, S09)
   [S24] edps-process-findtopandupdate           (requires: S23)
   [S25] edps-model-integration                  (requires: S24)
-  [S26] edps-orgmodel-update                    (requires: S11, S25)
+  [S26] edps-orgmodel-update                    (requires: S11, S25; applies accepted S47 rules)
 
 Phase 7 — Final Validation
   [S27] edps-integration-testing               (requires: S26)
@@ -166,6 +167,7 @@ Phase 7 — Final Validation
 
 **Parallel execution opportunities** (skills safe to run simultaneously within a phase):
 - Phase 1: S03 ∥ S04 ∥ S06 (all only require S01)
+- Phase 2: S07 ∥ S47 (both only require S06)
 - Phase 3: S11 can begin as soon as first boundary folder from S10 is created
 - Phase 5: S15 → S16 ∥ S17 (S16 and S17 can run as soon as S15 is done; S17 also needs S16)
 - Phase 6: S23 and S15 are independent and can run in parallel
@@ -651,6 +653,7 @@ Both skills read the same Skill Catalogue. The navigator answers single requests
 ---
 
 **Version History**:
+- **2.5.0** (2026-12-30): Placed `edps-rules-extract` (S47, Domain) in the standard workflow after S06, alongside S07; it proposes a project's business rules for the orgModel, and S26 applies the accepted ones.
 - **2.4.0** (2026-12-26): Catalogued `edps-api-generatemodel` (S46, Design & Visualization), which writes the API Model of a software boundary that other systems use; it runs after S32 for a software boundary with an automated actor, alongside S40, and S39 validates it in the modeling round.
 - **2.3.0** (2026-12-25): Catalogued `edps-entity-lifecycle` (S45, Domain), which reads and checks entity lifecycles in the domain models; a utility run on demand.
 - **2.2.0** (2026-12-25): Catalogued `edps-model-navigation` (S44, Visualization), which builds the map and navigator per model level; a utility run on demand.
