@@ -3,7 +3,7 @@
 **Task ID**: T08  
 **Phase**: Phase 3 - Citations and Checks  
 **Priority**: P1-High  
-**Estimated Effort**: TBD  
+**Estimated Effort**: 1.62 person-days (PERT; calibrated 0.2–0.7 h)  
 **Status**: Not Started  
 **Assigned**: Developer  
 **Created**: 2026-12-30  

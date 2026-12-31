@@ -3,7 +3,7 @@
 **Task ID**: T02  
 **Phase**: Phase 2 - Rules Format and Skill  
 **Priority**: P0-Critical  
-**Estimated Effort**: TBD  
+**Estimated Effort**: 1.08 person-days (PERT; calibrated 0.2–0.5 h)  
 **Status**: Not Started  
 **Assigned**: Developer  
 **Created**: 2026-12-30  

@@ -3,8 +3,8 @@
 **Project ID**: PRJ-16  
 **Archetype**: flat  
 **Start Date**: 2026-12-30  
-**Target Completion**: TBD  
-**Status**: Planning — Tasks Defined  
+**Target Completion**: working day 20.14 (calendar uncommitted); about 3–9 hours of work  
+**Status**: Planning — Scheduled  
 
 ## Executive Summary
 Business rules and constraints get a home in the orgModel: `rules.md`/`rules.json` beside each model's other files, each rule with an ID, statement, kind, target and trace-only source reference. A new skill extracts them, `edps-orgmodel-update` applies them, use-case scripts and API errors cite them, the alignment round checks the references, and the orgModel's 14 existing `## Business Rules` sections are migrated.

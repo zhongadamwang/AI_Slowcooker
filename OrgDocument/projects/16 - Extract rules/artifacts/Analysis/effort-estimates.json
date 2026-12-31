@@ -1,0 +1,527 @@
+{
+  "project_id": "PRJ-16",
+  "generated_at": "2026-12-30T00:00:00Z",
+  "estimation_methods": [
+    "PERT",
+    "complexity-points",
+    "historical-analogy",
+    "risk-adjustment"
+  ],
+  "historical_data_used": true,
+  "historical_basis": {
+    "PRJ-12 T12-T26": "34.88 person-days (PERT) done in about 15 hours on 2026-12-24",
+    "PRJ-13 T01-T15": "27.71 person-days (PERT) done in about 13.5 hours on 2026-12-25",
+    "PRJ-14 T01-T12": "16.07 person-days (PERT) done in about 4 hours on 2026-12-25 and 2026-12-26",
+    "PRJ-15 T01-T12": "15.48 person-days (PERT) done in about 2.5 hours on 2026-12-26 and 2026-12-27",
+    "pace_factor": {
+      "low": 0.15,
+      "high": 0.45,
+      "measured": 0.37,
+      "meaning": "hours of work per estimated person-day, the four projects together"
+    }
+  },
+  "total_project_estimate": {
+    "optimistic_days": 10.0,
+    "most_likely_days": 18.5,
+    "pessimistic_days": 37,
+    "expected_days": 20.14,
+    "standard_deviation": 1.25,
+    "confidence_interval_80": {
+      "min": 18.54,
+      "max": 21.74
+    },
+    "confidence_interval_95": {
+      "min": 17.7,
+      "max": 22.58
+    },
+    "calibrated_hours": {
+      "low": 3.0,
+      "high": 9.1
+    }
+  },
+  "estimation_factors": {
+    "team_experience": "built and revised the orgModel skills on this codebase",
+    "technology_familiarity": "familiar: Python checkers over Markdown and JSON; the alignment validator and lifecycle checker were changed in the last two projects",
+    "project_complexity": "moderate",
+    "requirements_clarity": "good: all open questions answered; T01 settles the format, citations and the trace-only check",
+    "integration_complexity": "moderate to high: a new skill, edps-orgmodel-update, the alignment validator and contract, the lifecycle checker, two model skills, the worked example and a migration of the real orgModel"
+  },
+  "task_estimates": [
+    {
+      "task_id": "T01",
+      "title": "Design the rules format and its checks",
+      "category": "design",
+      "pert_estimate": {
+        "optimistic_days": 0.75,
+        "most_likely_days": 1.5,
+        "pessimistic_days": 3,
+        "expected_days": 1.62,
+        "variance": 0.141
+      },
+      "risk_adjusted_days": 1.62,
+      "risk_multiplier": 1.0,
+      "complexity_factors": {
+        "technical_complexity": 2,
+        "business_logic_complexity": 3,
+        "integration_complexity": 2,
+        "uncertainty_factor": 3,
+        "total_story_points": 2.5
+      },
+      "risk_factors": [
+        {
+          "risk": "The format grows into a rule language",
+          "mitigation": "Keep rules as plain statements (R-024); only the fields R-004 and R-019 name"
+        }
+      ],
+      "confidence_percent": 64,
+      "analogy": "PRJ-15 T01 (1.62 pd; about 20 min)",
+      "rationale": "Design note covering the rules format, ID scheme, kinds and targets, source reference, citation syntax, findings and the context rule, with one real model's rules rewritten. The owner's review is the main uncertainty.",
+      "calibrated_hours": {
+        "low": 0.2,
+        "high": 0.7
+      }
+    },
+    {
+      "task_id": "T02",
+      "title": "Add rules to the alignment contract",
+      "category": "development",
+      "pert_estimate": {
+        "optimistic_days": 0.5,
+        "most_likely_days": 1,
+        "pessimistic_days": 2,
+        "expected_days": 1.08,
+        "variance": 0.062
+      },
+      "risk_adjusted_days": 1.08,
+      "risk_multiplier": 1.0,
+      "complexity_factors": {
+        "technical_complexity": 2,
+        "business_logic_complexity": 2,
+        "integration_complexity": 2,
+        "uncertainty_factor": 2,
+        "total_story_points": 2.0
+      },
+      "risk_factors": [
+        {
+          "risk": "Changing the contract breaks existing rounds",
+          "mitigation": "Additive only: a model with no rules changes nothing"
+        }
+      ],
+      "confidence_percent": 84,
+      "analogy": "PRJ-15 T02 (1.08 pd; about 10 min)",
+      "rationale": "Additive contract sections: shape, home, source reference, citations, report fields.",
+      "calibrated_hours": {
+        "low": 0.2,
+        "high": 0.5
+      }
+    },
+    {
+      "task_id": "T03",
+      "title": "Create the rules extraction skill",
+      "category": "development",
+      "pert_estimate": {
+        "optimistic_days": 1,
+        "most_likely_days": 1.5,
+        "pessimistic_days": 3,
+        "expected_days": 1.67,
+        "variance": 0.111
+      },
+      "risk_adjusted_days": 1.67,
+      "risk_multiplier": 1.0,
+      "complexity_factors": {
+        "technical_complexity": 2,
+        "business_logic_complexity": 3,
+        "integration_complexity": 2,
+        "uncertainty_factor": 3,
+        "total_story_points": 2.5
+      },
+      "risk_factors": [
+        {
+          "risk": "Extraction picks up project-only constraints",
+          "mitigation": "Apply R-018's scope rule; project constraints stay in goals"
+        }
+      ],
+      "confidence_percent": 64,
+      "analogy": "PRJ-15 T03 (1.67 pd; about 25 min)",
+      "rationale": "New skill folder: SKILL.md for extraction from five kinds of analysis output, and a script that checks rules.json and writes rules.md.",
+      "calibrated_hours": {
+        "low": 0.3,
+        "high": 0.8
+      }
+    },
+    {
+      "task_id": "T04",
+      "title": "Apply accepted rules with edps-orgmodel-update",
+      "category": "development",
+      "pert_estimate": {
+        "optimistic_days": 0.75,
+        "most_likely_days": 1.5,
+        "pessimistic_days": 3,
+        "expected_days": 1.62,
+        "variance": 0.141
+      },
+      "risk_adjusted_days": 1.62,
+      "risk_multiplier": 1.0,
+      "complexity_factors": {
+        "technical_complexity": 3,
+        "business_logic_complexity": 2,
+        "integration_complexity": 3,
+        "uncertainty_factor": 3,
+        "total_story_points": 2.75
+      },
+      "risk_factors": [
+        {
+          "risk": "Moving the section breaks the tools that use its heading",
+          "mitigation": "Keep the heading as the pointer, or update every user of it in the same task"
+        }
+      ],
+      "confidence_percent": 64,
+      "analogy": "—",
+      "rationale": "edps-orgmodel-update gains a targeted write like class placement; place_classes.py and the lifecycle format find sections by the Business Rules heading and must keep working.",
+      "calibrated_hours": {
+        "low": 0.2,
+        "high": 0.7
+      }
+    },
+    {
+      "task_id": "T05",
+      "title": "Check rules in the alignment round",
+      "category": "development",
+      "pert_estimate": {
+        "optimistic_days": 0.75,
+        "most_likely_days": 1.5,
+        "pessimistic_days": 3,
+        "expected_days": 1.62,
+        "variance": 0.141
+      },
+      "risk_adjusted_days": 1.62,
+      "risk_multiplier": 1.0,
+      "complexity_factors": {
+        "technical_complexity": 3,
+        "business_logic_complexity": 2,
+        "integration_complexity": 3,
+        "uncertainty_factor": 3,
+        "total_story_points": 2.75
+      },
+      "risk_factors": [
+        {
+          "risk": "The report format changes",
+          "mitigation": "Add findings only; keep the report shape"
+        }
+      ],
+      "confidence_percent": 64,
+      "analogy": "PRJ-15 T04 (1.62 pd; about 30 min with T05-T06)",
+      "rationale": "Load rules.json in the alignment loader; check home, targets, sources and unused rules without changing the report shape.",
+      "calibrated_hours": {
+        "low": 0.2,
+        "high": 0.7
+      }
+    },
+    {
+      "task_id": "T06",
+      "title": "Cite rules from use-case scripts and API errors",
+      "category": "development",
+      "pert_estimate": {
+        "optimistic_days": 1,
+        "most_likely_days": 1.5,
+        "pessimistic_days": 3,
+        "expected_days": 1.67,
+        "variance": 0.111
+      },
+      "risk_adjusted_days": 1.67,
+      "risk_multiplier": 1.0,
+      "complexity_factors": {
+        "technical_complexity": 2,
+        "business_logic_complexity": 3,
+        "integration_complexity": 3,
+        "uncertainty_factor": 3,
+        "total_story_points": 2.75
+      },
+      "risk_factors": [
+        {
+          "risk": "Citations change the models' shapes",
+          "mitigation": "Citations are optional fields and inline IDs (R-024)"
+        }
+      ],
+      "confidence_percent": 64,
+      "analogy": "PRJ-15 T05 (1.67 pd)",
+      "rationale": "Citation syntax in two other skills, a citation check, and rules added to the API worked example, which must still render exactly.",
+      "calibrated_hours": {
+        "low": 0.3,
+        "high": 0.8
+      }
+    },
+    {
+      "task_id": "T07",
+      "title": "Let lifecycle transitions cite rules",
+      "category": "development",
+      "pert_estimate": {
+        "optimistic_days": 0.25,
+        "most_likely_days": 0.5,
+        "pessimistic_days": 1,
+        "expected_days": 0.54,
+        "variance": 0.016
+      },
+      "risk_adjusted_days": 0.54,
+      "risk_multiplier": 1.0,
+      "complexity_factors": {
+        "technical_complexity": 2,
+        "business_logic_complexity": 1,
+        "integration_complexity": 2,
+        "uncertainty_factor": 2,
+        "total_story_points": 1.75
+      },
+      "risk_factors": [
+        {
+          "risk": "Lifecycle tables become hard to read",
+          "mitigation": "Cite by ID only; the statement stays in rules.md"
+        }
+      ],
+      "confidence_percent": 84,
+      "analogy": "—",
+      "rationale": "A citation column or marker in the Lifecycles section and one more finding in check_lifecycles.py.",
+      "calibrated_hours": {
+        "low": 0.1,
+        "high": 0.2
+      }
+    },
+    {
+      "task_id": "T08",
+      "title": "Make source references trace-only and state the context rule",
+      "category": "development",
+      "pert_estimate": {
+        "optimistic_days": 0.75,
+        "most_likely_days": 1.5,
+        "pessimistic_days": 3,
+        "expected_days": 1.62,
+        "variance": 0.141
+      },
+      "risk_adjusted_days": 1.62,
+      "risk_multiplier": 1.0,
+      "complexity_factors": {
+        "technical_complexity": 2,
+        "business_logic_complexity": 3,
+        "integration_complexity": 2,
+        "uncertainty_factor": 4,
+        "total_story_points": 2.75
+      },
+      "risk_factors": [
+        {
+          "risk": "The check is too vague to automate",
+          "mitigation": "Check only what can be decided from the text; the rest is the owner review in T13"
+        }
+      ],
+      "confidence_percent": 52,
+      "analogy": "—",
+      "rationale": "Deciding what text can be checked as trace-only is the least defined part of the project; the context rule goes in three places.",
+      "calibrated_hours": {
+        "low": 0.2,
+        "high": 0.7
+      }
+    },
+    {
+      "task_id": "T09",
+      "title": "Classify the orgModel's existing rules with the owner",
+      "category": "research",
+      "pert_estimate": {
+        "optimistic_days": 1,
+        "most_likely_days": 2,
+        "pessimistic_days": 4,
+        "expected_days": 2.17,
+        "variance": 0.25
+      },
+      "risk_adjusted_days": 2.17,
+      "risk_multiplier": 1.0,
+      "complexity_factors": {
+        "technical_complexity": 1,
+        "business_logic_complexity": 4,
+        "integration_complexity": 1,
+        "uncertainty_factor": 4,
+        "total_story_points": 2.5
+      },
+      "risk_factors": [
+        {
+          "risk": "Judgement on 63 statements takes the owner's time",
+          "mitigation": "Group by model and show only the doubtful ones in detail"
+        }
+      ],
+      "confidence_percent": 36,
+      "analogy": "—",
+      "rationale": "63 statements in 14 models to classify, home and trace through earlier projects and git history; the owner's judgement on the doubtful ones.",
+      "calibrated_hours": {
+        "low": 0.3,
+        "high": 1.0
+      }
+    },
+    {
+      "task_id": "T10",
+      "title": "Migrate the orgModel's rules",
+      "category": "deployment",
+      "pert_estimate": {
+        "optimistic_days": 1,
+        "most_likely_days": 2,
+        "pessimistic_days": 3,
+        "expected_days": 2.0,
+        "variance": 0.111
+      },
+      "risk_adjusted_days": 2.0,
+      "risk_multiplier": 1.0,
+      "complexity_factors": {
+        "technical_complexity": 2,
+        "business_logic_complexity": 2,
+        "integration_complexity": 3,
+        "uncertainty_factor": 3,
+        "total_story_points": 2.5
+      },
+      "risk_factors": [
+        {
+          "risk": "Migration changes more than the rules",
+          "mitigation": "Diff the orgModel and keep changes to the rules and pointers"
+        }
+      ],
+      "confidence_percent": 64,
+      "analogy": "PRJ-14 orgModel lifecycles (six models)",
+      "rationale": "rules.md and rules.json in up to 14 models through edps-orgmodel-update, pointers, navigation rebuild, alignment and hierarchy checks.",
+      "calibrated_hours": {
+        "low": 0.3,
+        "high": 0.9
+      }
+    },
+    {
+      "task_id": "T11",
+      "title": "Gate, catalogue and integration",
+      "category": "integration",
+      "pert_estimate": {
+        "optimistic_days": 0.5,
+        "most_likely_days": 1,
+        "pessimistic_days": 2,
+        "expected_days": 1.08,
+        "variance": 0.062
+      },
+      "risk_adjusted_days": 1.08,
+      "risk_multiplier": 1.0,
+      "complexity_factors": {
+        "technical_complexity": 1,
+        "business_logic_complexity": 1,
+        "integration_complexity": 2,
+        "uncertainty_factor": 1,
+        "total_story_points": 1.25
+      },
+      "risk_factors": [
+        {
+          "risk": "The description cap of 1,024 characters",
+          "mitigation": "Run the full suite, which checks it"
+        }
+      ],
+      "confidence_percent": 96,
+      "analogy": "PRJ-15 T09 (1.08 pd; about 10 min)",
+      "rationale": "Gate file, catalogue row and order, INDEX and README rows, hand-on lines in five analysis skills.",
+      "calibrated_hours": {
+        "low": 0.2,
+        "high": 0.5
+      }
+    },
+    {
+      "task_id": "T12",
+      "title": "Fixtures and tests across the skills",
+      "category": "testing",
+      "pert_estimate": {
+        "optimistic_days": 0.75,
+        "most_likely_days": 1.5,
+        "pessimistic_days": 3,
+        "expected_days": 1.62,
+        "variance": 0.141
+      },
+      "risk_adjusted_days": 1.62,
+      "risk_multiplier": 1.0,
+      "complexity_factors": {
+        "technical_complexity": 2,
+        "business_logic_complexity": 2,
+        "integration_complexity": 2,
+        "uncertainty_factor": 2,
+        "total_story_points": 2.0
+      },
+      "risk_factors": [
+        {
+          "risk": "Tests depend on this orgModel",
+          "mitigation": "Use the worked example and fixtures"
+        }
+      ],
+      "confidence_percent": 84,
+      "analogy": "PRJ-15 T08 and T10 (2.16 pd; about 25 min)",
+      "rationale": "Four or more fixtures with expected reports, closing test gaps, the run without the orgModel.",
+      "calibrated_hours": {
+        "low": 0.2,
+        "high": 0.7
+      }
+    },
+    {
+      "task_id": "T13",
+      "title": "Review the migrated rules with the owner",
+      "category": "testing",
+      "pert_estimate": {
+        "optimistic_days": 0.25,
+        "most_likely_days": 0.5,
+        "pessimistic_days": 2,
+        "expected_days": 0.71,
+        "variance": 0.085
+      },
+      "risk_adjusted_days": 0.71,
+      "risk_multiplier": 1.0,
+      "complexity_factors": {
+        "technical_complexity": 1,
+        "business_logic_complexity": 2,
+        "integration_complexity": 1,
+        "uncertainty_factor": 4,
+        "total_story_points": 2.0
+      },
+      "risk_factors": [
+        {
+          "risk": "Feedback reopens the design",
+          "mitigation": "Keep refinements within the design; larger changes become new tasks"
+        }
+      ],
+      "confidence_percent": 52,
+      "analogy": "PRJ-15 T11 (0.71 pd)",
+      "rationale": "The owner's time, including questions to an agent with only the orgModel in context; feedback may add fixes.",
+      "calibrated_hours": {
+        "low": 0.1,
+        "high": 0.3
+      }
+    },
+    {
+      "task_id": "T14",
+      "title": "Document rules and close the project",
+      "category": "documentation",
+      "pert_estimate": {
+        "optimistic_days": 0.75,
+        "most_likely_days": 1,
+        "pessimistic_days": 2,
+        "expected_days": 1.12,
+        "variance": 0.043
+      },
+      "risk_adjusted_days": 1.12,
+      "risk_multiplier": 1.0,
+      "complexity_factors": {
+        "technical_complexity": 1,
+        "business_logic_complexity": 1,
+        "integration_complexity": 2,
+        "uncertainty_factor": 1,
+        "total_story_points": 1.25
+      },
+      "risk_factors": [
+        {
+          "risk": "Docs drift from the scripts",
+          "mitigation": "Run the documented commands as part of the check"
+        }
+      ],
+      "confidence_percent": 96,
+      "analogy": "PRJ-15 T12 (1.12 pd; about 15 min)",
+      "rationale": "SKILL.md files, catalogue, change summary, sign-off.",
+      "calibrated_hours": {
+        "low": 0.2,
+        "high": 0.5
+      }
+    }
+  ]
+}

@@ -7,7 +7,7 @@ Business rules and constraints are recognised by the analysis skills but stay in
 
 **Archetype**: flat  
 **Collaboration Mode**: Solo  
-**Status**: Planning — Tasks Defined  
+**Status**: Planning — Scheduled  
 **Created**: 2026-12-30  
 **Branch**: `extract-rules` (started from `main` at `a66aec8`)  
 
@@ -33,9 +33,9 @@ Business rules and constraints are recognised by the analysis skills but stay in
 SC-001 to SC-006 in [goals.md](artifacts/Analysis/goals.md): each model's rules and constraints are in rules.md/rules.json with ID, statement, kind, target and source; a new generic skill extracts them and edps-orgmodel-update applies them; use-case scripts and API errors cite them, checked in the alignment round; source references are trace-only and a context rule is stated; the 14 existing sections are migrated; the owner confirms an agent can work from the orgModel alone.
 
 ## Timeline
-To be defined in [project-plan.md](project-plan.md).
+20.14 person-days on the conventional estimates (one person, calendar uncommitted); about 3–9 hours of work at the recorded pace of PRJ-12 to PRJ-15. Milestones M1–M5 in the [milestone plan](artifacts/Analysis/milestone-plan.md); [schedule](artifacts/Analysis/project-schedule.md).
 
 ---
-**Project Status**: Planning — Tasks Defined  
+**Project Status**: Planning — Scheduled  
 **Last Updated**: 2026-12-30  
-**Next Steps**: The owner reviews the goals and tasks; then estimates and schedule
+**Next Steps**: The owner reviews the estimates and schedule; then T01 — design the rules format and its checks, for the owner's approval

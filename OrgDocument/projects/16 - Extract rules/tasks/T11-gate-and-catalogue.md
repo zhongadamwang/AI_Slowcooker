@@ -3,7 +3,7 @@
 **Task ID**: T11  
 **Phase**: Phase 4 - Migration and Integration  
 **Priority**: P1-High  
-**Estimated Effort**: TBD  
+**Estimated Effort**: 1.08 person-days (PERT; calibrated 0.2–0.5 h)  
 **Status**: Not Started  
 **Assigned**: Developer  
 **Created**: 2026-12-30  

@@ -20,7 +20,7 @@
         "T01"
       ],
       "dependencies": [],
-      "estimated_duration": "TBD"
+      "estimated_duration": "1.62 person-days"
     },
     {
       "phase_id": "P2",
@@ -34,7 +34,7 @@
       "dependencies": [
         "P1"
       ],
-      "estimated_duration": "TBD"
+      "estimated_duration": "4.37 person-days"
     },
     {
       "phase_id": "P3",
@@ -49,7 +49,7 @@
       "dependencies": [
         "P2"
       ],
-      "estimated_duration": "TBD"
+      "estimated_duration": "5.45 person-days"
     },
     {
       "phase_id": "P4",
@@ -63,7 +63,7 @@
       "dependencies": [
         "P3"
       ],
-      "estimated_duration": "TBD"
+      "estimated_duration": "5.25 person-days"
     },
     {
       "phase_id": "P5",
@@ -77,7 +77,7 @@
       "dependencies": [
         "P4"
       ],
-      "estimated_duration": "TBD"
+      "estimated_duration": "3.45 person-days"
     }
   ],
   "dependency_graph": {
@@ -128,7 +128,7 @@
       "category": "design",
       "phase": "Phase 1 - Design",
       "priority": "P0",
-      "estimated_effort": "TBD",
+      "estimated_effort": 1.62,
       "acceptance_criteria": [
         {
           "criterion": "A design note in artifacts/Design covers each item above",
@@ -181,7 +181,7 @@
       "category": "development",
       "phase": "Phase 2 - Rules Format and Skill",
       "priority": "P0",
-      "estimated_effort": "TBD",
+      "estimated_effort": 1.08,
       "acceptance_criteria": [
         {
           "criterion": "The contract describes every rule the design names",
@@ -228,7 +228,7 @@
       "category": "development",
       "phase": "Phase 2 - Rules Format and Skill",
       "priority": "P0",
-      "estimated_effort": "TBD",
+      "estimated_effort": 1.67,
       "acceptance_criteria": [
         {
           "criterion": "The script accepts the designed rules and rejects broken ones in tests",
@@ -281,7 +281,7 @@
       "category": "development",
       "phase": "Phase 2 - Rules Format and Skill",
       "priority": "P0",
-      "estimated_effort": "TBD",
+      "estimated_effort": 1.62,
       "acceptance_criteria": [
         {
           "criterion": "Tests for adding rules, a revised rule and the pointer",
@@ -326,7 +326,7 @@
       "category": "development",
       "phase": "Phase 3 - Citations and Checks",
       "priority": "P0",
-      "estimated_effort": "TBD",
+      "estimated_effort": 1.62,
       "acceptance_criteria": [
         {
           "criterion": "Tests for each check that can fail",
@@ -373,7 +373,7 @@
       "category": "development",
       "phase": "Phase 3 - Citations and Checks",
       "priority": "P0",
-      "estimated_effort": "TBD",
+      "estimated_effort": 1.67,
       "acceptance_criteria": [
         {
           "criterion": "Tests for a resolved and a missing citation",
@@ -418,7 +418,7 @@
       "category": "development",
       "phase": "Phase 3 - Citations and Checks",
       "priority": "P2",
-      "estimated_effort": "TBD",
+      "estimated_effort": 0.54,
       "acceptance_criteria": [
         {
           "criterion": "Tests for a resolved and a missing citation",
@@ -462,7 +462,7 @@
       "category": "development",
       "phase": "Phase 3 - Citations and Checks",
       "priority": "P1",
-      "estimated_effort": "TBD",
+      "estimated_effort": 1.62,
       "acceptance_criteria": [
         {
           "criterion": "Tests for the check",
@@ -514,7 +514,7 @@
       "category": "research",
       "phase": "Phase 4 - Migration and Integration",
       "priority": "P0",
-      "estimated_effort": "TBD",
+      "estimated_effort": 2.17,
       "acceptance_criteria": [
         {
           "criterion": "A classification table in artifacts/Analysis covers all 63 statements",
@@ -560,7 +560,7 @@
       "category": "deployment",
       "phase": "Phase 4 - Migration and Integration",
       "priority": "P0",
-      "estimated_effort": "TBD",
+      "estimated_effort": 2.0,
       "acceptance_criteria": [
         {
           "criterion": "The alignment round shows no new errors",
@@ -621,7 +621,7 @@
       "category": "integration",
       "phase": "Phase 4 - Migration and Integration",
       "priority": "P1",
-      "estimated_effort": "TBD",
+      "estimated_effort": 1.08,
       "acceptance_criteria": [
         {
           "criterion": "Gate lint passes",
@@ -674,7 +674,7 @@
       "category": "testing",
       "phase": "Phase 5 - Verify and Release",
       "priority": "P0",
-      "estimated_effort": "TBD",
+      "estimated_effort": 1.62,
       "acceptance_criteria": [
         {
           "criterion": "run_fixtures.py, run_suite.py and gate lint pass",
@@ -736,7 +736,7 @@
       "category": "testing",
       "phase": "Phase 5 - Verify and Release",
       "priority": "P1",
-      "estimated_effort": "TBD",
+      "estimated_effort": 0.71,
       "acceptance_criteria": [
         {
           "criterion": "The owner confirms the rules read correctly and the answers needed no project file",
@@ -775,7 +775,7 @@
       "category": "documentation",
       "phase": "Phase 5 - Verify and Release",
       "priority": "P0",
-      "estimated_effort": "TBD",
+      "estimated_effort": 1.12,
       "acceptance_criteria": [
         {
           "criterion": "Every command in the SKILL.md files runs",

@@ -1,0 +1,270 @@
+{
+  "project_id": "PRJ-16",
+  "generated_at": "2026-12-30T00:00:00Z",
+  "schedule_version": "1.0",
+  "calendar_status": "uncommitted: no start date given; working days from day 0",
+  "staffing_assumption": "one person (the developer, with an AI assistant); the owner approves T01, decides the doubtful statements in T09, reviews T13 and signs off T14",
+  "project_duration": {
+    "one_person_days": 20.14,
+    "buffer_days": 2.49,
+    "with_buffer_days": 22.63,
+    "critical_path_days": 10.73,
+    "calibrated_hours": {
+      "low": 3.0,
+      "high": 9.1
+    }
+  },
+  "critical_path": {
+    "tasks": [
+      "T01",
+      "T02",
+      "T03",
+      "T04",
+      "T10",
+      "T12",
+      "T14"
+    ],
+    "duration_days": 10.73,
+    "standard_deviation": 0.87
+  },
+  "resource_allocation": {
+    "Developer": [
+      "T01",
+      "T02",
+      "T03",
+      "T04",
+      "T05",
+      "T06",
+      "T07",
+      "T08",
+      "T09",
+      "T10",
+      "T11",
+      "T12",
+      "T13",
+      "T14"
+    ]
+  },
+  "milestones": [
+    {
+      "id": "M1",
+      "name": "Design approved",
+      "tasks": [
+        "T01"
+      ],
+      "criteria": "The owner has approved the rules format, citations, checks and the context rule.",
+      "target_working_day": 1.62
+    },
+    {
+      "id": "M2",
+      "name": "Format, skill and writer",
+      "tasks": [
+        "T02",
+        "T03",
+        "T04"
+      ],
+      "criteria": "The contract describes rules, the new skill proposes them and edps-orgmodel-update applies them.",
+      "target_working_day": 5.99
+    },
+    {
+      "id": "M3",
+      "name": "Checks and citations",
+      "tasks": [
+        "T05",
+        "T06",
+        "T07",
+        "T08"
+      ],
+      "criteria": "The alignment round checks rules and citations, lifecycle transitions may cite rules, references are trace-only and the context rule is stated.",
+      "target_working_day": 11.44
+    },
+    {
+      "id": "M4",
+      "name": "Migrated and integrated",
+      "tasks": [
+        "T09",
+        "T10",
+        "T11"
+      ],
+      "criteria": "The 63 existing statements are classified and migrated; the skill is gated, catalogued and in the suite.",
+      "target_working_day": 16.69
+    },
+    {
+      "id": "M5",
+      "name": "Verified and signed off",
+      "tasks": [
+        "T12",
+        "T13",
+        "T14"
+      ],
+      "criteria": "Fixtures, tests and gates pass, the owner has reviewed the migrated rules and signed off.",
+      "target_working_day": 20.14
+    }
+  ],
+  "schedule_tasks": [
+    {
+      "task_id": "T01",
+      "duration": 1.62,
+      "start": 0.0,
+      "finish": 1.62,
+      "early_start": 0,
+      "late_start": 0.0,
+      "slack": 0.0,
+      "critical": true,
+      "resource": "Developer"
+    },
+    {
+      "task_id": "T02",
+      "duration": 1.08,
+      "start": 1.62,
+      "finish": 2.7,
+      "early_start": 1.62,
+      "late_start": 1.62,
+      "slack": 0.0,
+      "critical": true,
+      "resource": "Developer"
+    },
+    {
+      "task_id": "T03",
+      "duration": 1.67,
+      "start": 2.7,
+      "finish": 4.37,
+      "early_start": 2.7,
+      "late_start": 2.7,
+      "slack": 0.0,
+      "critical": true,
+      "resource": "Developer"
+    },
+    {
+      "task_id": "T04",
+      "duration": 1.62,
+      "start": 4.37,
+      "finish": 5.99,
+      "early_start": 4.37,
+      "late_start": 4.37,
+      "slack": 0.0,
+      "critical": true,
+      "resource": "Developer"
+    },
+    {
+      "task_id": "T05",
+      "duration": 1.62,
+      "start": 5.99,
+      "finish": 7.61,
+      "early_start": 2.7,
+      "late_start": 4.37,
+      "slack": 1.67,
+      "critical": false,
+      "resource": "Developer"
+    },
+    {
+      "task_id": "T06",
+      "duration": 1.67,
+      "start": 7.61,
+      "finish": 9.28,
+      "early_start": 4.32,
+      "late_start": 6.32,
+      "slack": 2.0,
+      "critical": false,
+      "resource": "Developer"
+    },
+    {
+      "task_id": "T07",
+      "duration": 0.54,
+      "start": 9.28,
+      "finish": 9.82,
+      "early_start": 4.32,
+      "late_start": 7.45,
+      "slack": 3.13,
+      "critical": false,
+      "resource": "Developer"
+    },
+    {
+      "task_id": "T08",
+      "duration": 1.62,
+      "start": 9.82,
+      "finish": 11.44,
+      "early_start": 2.7,
+      "late_start": 6.37,
+      "slack": 3.67,
+      "critical": false,
+      "resource": "Developer"
+    },
+    {
+      "task_id": "T09",
+      "duration": 2.17,
+      "start": 11.44,
+      "finish": 13.61,
+      "early_start": 2.7,
+      "late_start": 3.82,
+      "slack": 1.12,
+      "critical": false,
+      "resource": "Developer"
+    },
+    {
+      "task_id": "T10",
+      "duration": 2.0,
+      "start": 13.61,
+      "finish": 15.61,
+      "early_start": 5.99,
+      "late_start": 5.99,
+      "slack": 0.0,
+      "critical": true,
+      "resource": "Developer"
+    },
+    {
+      "task_id": "T11",
+      "duration": 1.08,
+      "start": 15.61,
+      "finish": 16.69,
+      "early_start": 5.99,
+      "late_start": 6.91,
+      "slack": 0.92,
+      "critical": false,
+      "resource": "Developer"
+    },
+    {
+      "task_id": "T12",
+      "duration": 1.62,
+      "start": 16.69,
+      "finish": 18.31,
+      "early_start": 7.99,
+      "late_start": 7.99,
+      "slack": 0.0,
+      "critical": true,
+      "resource": "Developer"
+    },
+    {
+      "task_id": "T13",
+      "duration": 0.71,
+      "start": 18.31,
+      "finish": 19.02,
+      "early_start": 7.99,
+      "late_start": 8.9,
+      "slack": 0.91,
+      "critical": false,
+      "resource": "Developer"
+    },
+    {
+      "task_id": "T14",
+      "duration": 1.12,
+      "start": 19.02,
+      "finish": 20.14,
+      "early_start": 9.61,
+      "late_start": 9.61,
+      "slack": 0.0,
+      "critical": true,
+      "resource": "Developer"
+    }
+  ],
+  "schedule_optimization": {
+    "note": "With one person the order is sequential; after T02 the skill and writer (T03, T04), the checks (T05-T07), the trace-only references (T08) and the classification (T09) could run in parallel."
+  },
+  "what_if_scenarios": [
+    {
+      "scenario": "Two people after T01",
+      "duration_days": 10.73,
+      "note": "Bounded by the critical path"
+    }
+  ]
+}

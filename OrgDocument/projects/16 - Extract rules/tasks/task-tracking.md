@@ -28,7 +28,12 @@
 | [T14](T14-docs-and-closeout.md) | Document rules and close the project | 5 | P0 | Not Started | T12, T13 |
 
 ## Progress Against Schedule
-No schedule yet.
+Schedule set 2026-12-30 ([schedule](../artifacts/Analysis/project-schedule.md)), calendar uncommitted: 20.14 working days for one person on the PERT estimates, plus a 2.49-day buffer. At the recorded pace of PRJ-12 to PRJ-15, about 3–9 hours.
+
+No task done yet.
+
+| Date | Task | Estimate (person-days) | Actual |
+|---|---|---|---|
 
 ## Blockers
 - None
