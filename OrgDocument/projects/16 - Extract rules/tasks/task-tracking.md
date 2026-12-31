@@ -3,9 +3,9 @@
 **Project**: 16 - Extract rules
 **Last Updated**: 2026-12-30
 **Total Tasks**: 14
-**Completed**: 8
+**Completed**: 9
 **In Progress**: 0
-**Not Started**: 6
+**Not Started**: 5
 **Blocked**: 0
 
 ## Task List
@@ -20,7 +20,7 @@
 | [T06](T06-cite-rules.md) | Cite rules from use-case scripts and API errors | 3 | P0 | Complete | T05 |
 | [T07](T07-lifecycle-citations.md) | Let lifecycle transitions cite rules | 3 | P2 | Complete | T05 |
 | [T08](T08-trace-only.md) | Make source references trace-only and state the context rule | 3 | P1 | Complete | T02 |
-| [T09](T09-classify-rules.md) | Classify the orgModel's existing rules with the owner | 4 | P0 | Not Started | T02 |
+| [T09](T09-classify-rules.md) | Classify the orgModel's existing rules with the owner | 4 | P0 | Complete | T02 |
 | [T10](T10-migrate-rules.md) | Migrate the orgModel's rules | 4 | P0 | Not Started | T04, T05, T09 |
 | [T11](T11-gate-and-catalogue.md) | Gate, catalogue and integration | 4 | P1 | Not Started | T03, T04 |
 | [T12](T12-tests.md) | Fixtures and tests across the skills | 5 | P0 | Not Started | T06, T07, T08, T10, T11 |
@@ -40,6 +40,7 @@ Schedule set 2026-12-30 ([schedule](../artifacts/Analysis/project-schedule.md)),
 | 2026-12-30 | T06 | 1.67 | about 25 minutes |
 | 2026-12-30 | T07 | 0.54 | about 15 minutes |
 | 2026-12-30 | T08 | 1.62 | about 15 minutes; the checks (RL-5, RL-10) came with T05 |
+| 2026-12-30 | T09 | 2.17 | about 30 minutes; the owner accepted all ten recommendations |
 
 ## Blockers
 - None
