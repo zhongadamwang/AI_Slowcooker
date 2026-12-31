@@ -479,6 +479,13 @@ For the API model (Sections 2.3 and 3.4), copies of `edps-api-generatemodel`'s w
 - `fixtures/api-unmatched-message/`: a message with no operation and an operation answering no message, demonstrating `INVALID_INPUT` (A8, A9).
 - `fixtures/api-bad-reference/`: an operation citing an unknown use case and another an unknown entity, demonstrating `INVALID_INPUT` (A6, A7).
 
+For rules (Section 3.5), copies of the same worked example with its rules, each with one thing changed:
+
+- `fixtures/rules-valid/`: two rules with sources and resolving targets, cited from a use-case script and API errors, demonstrating `PASS`.
+- `fixtures/rules-no-source/`: a rule with no source, demonstrating `INVALID_INPUT` (RL-4).
+- `fixtures/rules-unresolved-target/`: a rule applying to an entity its model does not have, demonstrating `INVALID_INPUT` (RL-3).
+- `fixtures/rules-missing-cited-rule/`: a use-case script citing a rule no model has, demonstrating `INVALID_INPUT` (RL-8).
+
 Each fixture folder contains the boundary tree for its scenario as real files (`main.md`, `domain-model.md`, and the use-case and UI models the scenario calls for), a `scenario.md` explaining it, and an `expected-report.json`. `scripts/run_fixtures.py` loads each tree from disk, validates it, and compares status and each finding's ID and severity with the expected report.
 
 ## 9. Glossary Additions (extends `vocabulary.md`, does not redefine it)

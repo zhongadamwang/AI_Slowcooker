@@ -284,10 +284,22 @@ def check(root, folders=None):
     return out
 
 
+def relative(path, base):
+    """path relative to base when it lies below it, otherwise unchanged; a line suffix (":18") is kept."""
+    try:
+        return Path(path).resolve().relative_to(Path(base).resolve()).as_posix()
+    except ValueError:
+        name, sep, line = str(path).rpartition(":")
+        if sep and line.isdigit():
+            rel = relative(name, base)
+            return f"{rel}:{line}" if rel != name else str(path)
+        return str(path)
+
+
 def report(findings):
     if not findings:
         return "Rules: no findings."
-    lines = [f"{f['code']} {f['level'].upper()} {f['path']}: {f['message']}" for f in findings]
+    lines = [f"{f['code']} {f['level'].upper()} {relative(f['path'], Path.cwd())}: {f['message']}" for f in findings]
     errors = sum(f["level"] == "error" for f in findings)
     return "\n".join(lines + [f"{errors} error(s), {len(findings) - errors} other finding(s)."])
 

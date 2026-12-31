@@ -200,6 +200,7 @@ class CheckRulesTest(unittest.TestCase):
         self.assertEqual(st, "INVALID_INPUT")
         self.assertEqual(len(rules), 1)
         self.assertTrue(rules[0].startswith("RL-8 in boundary BND-REFUNDS: BR-009 is not a rule of the orgModel"))
+        self.assertTrue(rules[0].endswith("(01/02/use-case-scripts/UC-001.md:1)"), "paths are relative to the round's base folder")
         self.assertIsNotNone(load_round([self.child], self.root).versions["BND-REFUNDS"]["rules_model"])
 
 

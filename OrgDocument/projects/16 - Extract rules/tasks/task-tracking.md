@@ -3,9 +3,9 @@
 **Project**: 16 - Extract rules
 **Last Updated**: 2026-12-30
 **Total Tasks**: 14
-**Completed**: 11
+**Completed**: 12
 **In Progress**: 0
-**Not Started**: 3
+**Not Started**: 2
 **Blocked**: 0
 
 ## Task List
@@ -23,7 +23,7 @@
 | [T09](T09-classify-rules.md) | Classify the orgModel's existing rules with the owner | 4 | P0 | Complete | T02 |
 | [T10](T10-migrate-rules.md) | Migrate the orgModel's rules | 4 | P0 | Complete | T04, T05, T09 |
 | [T11](T11-gate-and-catalogue.md) | Gate, catalogue and integration | 4 | P1 | Complete | T03, T04 |
-| [T12](T12-tests.md) | Fixtures and tests across the skills | 5 | P0 | Not Started | T06, T07, T08, T10, T11 |
+| [T12](T12-tests.md) | Fixtures and tests across the skills | 5 | P0 | Complete | T06, T07, T08, T10, T11 |
 | [T13](T13-owner-review.md) | Review the migrated rules with the owner | 5 | P1 | Not Started | T10 |
 | [T14](T14-docs-and-closeout.md) | Document rules and close the project | 5 | P0 | Not Started | T12, T13 |
 
@@ -43,6 +43,7 @@ Schedule set 2026-12-30 ([schedule](../artifacts/Analysis/project-schedule.md)),
 | 2026-12-30 | T09 | 2.17 | about 30 minutes; the owner accepted all ten recommendations |
 | 2026-12-30 | T10 | 2.0 | about 40 minutes, mostly finding exact quotes |
 | 2026-12-30 | T11 | 1.08 | about 15 minutes; the gate came with T03 |
+| 2026-12-30 | T12 | 1.62 | about 25 minutes, including relative paths in rule findings |
 
 ## Blockers
 - None

@@ -1,0 +1,27 @@
+{
+  "round_id": "ROUND-FIXTURE-013",
+  "boundary_scope": [
+    {
+      "boundary_id": "BND-STATUS-API",
+      "boundary_type": "software"
+    }
+  ],
+  "status": "INVALID_INPUT",
+  "findings": [
+    {
+      "finding_id": "F-001",
+      "severity": "error",
+      "reference_a": {
+        "boundary_id": "BND-STATUS-API"
+      },
+      "reference_b": null,
+      "description": "RL-3 in boundary BND-STATUS-API: BR-001's entity target 'Invoice' is not in model 01 (01/rules.json)",
+      "affected_models": [
+        "rules"
+      ]
+    }
+  ],
+  "clarification_questions": [],
+  "fixture_notes": "Demonstrates INVALID_INPUT for a rule target that does not resolve in the rule's model (RL-3).",
+  "_comparison": "run_fixtures.py compares status and each finding's finding_id and severity. Model versions and timestamps are computed at run time and appear only in generated-report.json."
+}

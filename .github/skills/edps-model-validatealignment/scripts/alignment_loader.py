@@ -221,12 +221,13 @@ def discover_boundaries(root: Path) -> list:
     return found
 
 
-def _rule_findings(folder: Path) -> list:
-    """check_rules.py's findings for one boundary folder: its rules, and the citations in its scripts and API model.
-    Imported here, not at the top, because check_rules.py imports this module."""
+def _rule_findings(folder: Path, base_dir: Path) -> list:
+    """check_rules.py's findings for one boundary folder: its rules, and the citations in its scripts and API model,
+    with paths relative to base_dir like the round's other paths. Imported here, not at the top, because
+    check_rules.py imports this module."""
     sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "edps-rules-extract" / "scripts"))
-    from check_rules import check, orgmodel_root
-    return check(orgmodel_root(folder), [folder])
+    from check_rules import check, orgmodel_root, relative
+    return [dict(f, path=relative(f["path"], base_dir)) for f in check(orgmodel_root(folder), [folder])]
 
 
 def load_round(folders: list, base_dir: Path) -> LoadedRound:
@@ -282,7 +283,7 @@ def load_round(folders: list, base_dir: Path) -> LoadedRound:
         collaboration = folder / "collaboration.md"
         loaded.collaborations[bid] = parse_collaboration_doc(collaboration) if collaboration.is_file() else None
 
-        loaded.rule_findings[bid] = _rule_findings(folder)
+        loaded.rule_findings[bid] = _rule_findings(folder, base_dir)
 
         loaded.versions[bid] = {
             "boundary": _hash([main_md]),

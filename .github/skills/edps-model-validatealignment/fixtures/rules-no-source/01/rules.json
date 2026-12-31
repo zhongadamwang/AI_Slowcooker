@@ -1,0 +1,66 @@
+{
+  "model_path": "01",
+  "generated_at": "2026-12-30T00:00:00Z",
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-30",
+      "change": "Rules from PRJ-80: add BR-001, add BR-002"
+    }
+  ],
+  "rules": [
+    {
+      "rule_id": "BR-001",
+      "title": "Requests only for known customers",
+      "statement": "A service request is recorded only for a customer the service already knows.",
+      "kind": "entity-constraint",
+      "strength": "must",
+      "applies_to": [
+        {
+          "type": "entity",
+          "ref": "ServiceRequest"
+        },
+        {
+          "type": "entity",
+          "ref": "Customer"
+        },
+        {
+          "type": "use-case",
+          "ref": "UC-001"
+        },
+        {
+          "type": "operation",
+          "ref": "OP-001"
+        }
+      ],
+      "sources": [
+        {
+          "type": "requirement",
+          "project": "PRJ-80",
+          "requirement": "R-801",
+          "document": "OrgDocument/projects/80 - Service Status/artifacts/Analysis/requirements.md"
+        }
+      ],
+      "status": "active"
+    },
+    {
+      "rule_id": "BR-002",
+      "title": "A request describes the problem",
+      "statement": "A service request is not recorded without a description of the problem.",
+      "kind": "entity-constraint",
+      "strength": "must",
+      "applies_to": [
+        {
+          "type": "entity",
+          "ref": "ServiceRequest"
+        },
+        {
+          "type": "operation",
+          "ref": "OP-001"
+        }
+      ],
+      "sources": [],
+      "status": "active"
+    }
+  ]
+}

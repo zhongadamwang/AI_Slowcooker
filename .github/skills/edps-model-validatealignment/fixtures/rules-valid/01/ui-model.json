@@ -1,0 +1,12 @@
+{
+  "model_id": "UIM-STATUS-API",
+  "model_type": "base",
+  "derives_from": null,
+  "role_scope": null,
+  "source_domain_model": "domain-model.md",
+  "generation_note": "Boundary BND-STATUS-API is software-typed but its only actor, Customer CRM, is another system (interaction: automated); no person uses it, so zero screens are generated. Its interface is described by its API model.",
+  "generated_at": "2026-12-26T00:00:00Z",
+  "changelog": [{ "version": "1.0", "date": "2026-12-26", "change": "Initial generation -- no UI-worthy use cases" }],
+  "entries": [],
+  "aggregations": []
+}

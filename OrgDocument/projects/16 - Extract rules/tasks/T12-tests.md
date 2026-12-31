@@ -4,7 +4,7 @@
 **Phase**: Phase 5 - Verify and Release  
 **Priority**: P0-Critical  
 **Estimated Effort**: 1.62 person-days (PERT; calibrated 0.2–0.7 h)  
-**Status**: Not Started  
+**Status**: Complete  
 **Assigned**: Developer  
 **Created**: 2026-12-30  
 **Last Updated**: 2026-12-30
@@ -27,8 +27,8 @@ Covers R-012, R-016, R-024 (goals SC-003, SC-005).
 
 ## Acceptance Criteria
 
-- [ ] run_fixtures.py, run_suite.py and gate lint pass
-- [ ] Tests pass without the orgModel
+- [x] run_fixtures.py, run_suite.py and gate lint pass
+- [x] Tests pass without the orgModel
 
 ## Dependencies
 
@@ -37,3 +37,7 @@ Covers R-012, R-016, R-024 (goals SC-003, SC-005).
 - T08 (Make source references trace-only and state the context rule)
 - T10 (Migrate the orgModel's rules)
 - T11 (Gate, catalogue and integration)
+
+## Outcome
+
+Four alignment fixtures, copies of the API worked example with its rules: `rules-valid` (PASS), `rules-no-source` (RL-4), `rules-unresolved-target` (RL-3), `rules-missing-cited-rule` (RL-8); listed in the skill and contract Section 8. The API fixtures without rules still pass, so citations stay optional. Found and fixed: rule findings carried absolute paths into round reports; they are now relative to the round's base folder, and check_rules.py prints them relative to the current folder. 14/14 fixtures; suite 141/141 with and without the orgModel (a copy of `.github` alone); lint 48/48; real alignment output unchanged.

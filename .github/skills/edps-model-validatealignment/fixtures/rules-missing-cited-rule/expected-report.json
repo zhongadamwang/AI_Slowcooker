@@ -1,0 +1,27 @@
+{
+  "round_id": "ROUND-FIXTURE-014",
+  "boundary_scope": [
+    {
+      "boundary_id": "BND-STATUS-API",
+      "boundary_type": "software"
+    }
+  ],
+  "status": "INVALID_INPUT",
+  "findings": [
+    {
+      "finding_id": "F-001",
+      "severity": "error",
+      "reference_a": {
+        "boundary_id": "BND-STATUS-API"
+      },
+      "reference_b": null,
+      "description": "RL-8 in boundary BND-STATUS-API: BR-009 is not a rule of the orgModel (01/use-case-scripts/UC-001.md:17)",
+      "affected_models": [
+        "rules"
+      ]
+    }
+  ],
+  "clarification_questions": [],
+  "fixture_notes": "Demonstrates INVALID_INPUT for a use-case script citing a rule that does not exist (RL-8).",
+  "_comparison": "run_fixtures.py compares status and each finding's finding_id and severity. Model versions and timestamps are computed at run time and appear only in generated-report.json."
+}
