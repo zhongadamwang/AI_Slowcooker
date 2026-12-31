@@ -22,6 +22,14 @@ Run a multi-skill EDPS workflow to completion across sessions:
 
 For a one-off "which skill should I use?" question, `edps-skill-navigator` answers from the same catalogue without keeping state.
 
+## Context Rule
+
+Every skill a workflow runs, and the agent running it, follows the cross-model alignment contract's context rule (Section 3.6):
+
+> Work from the orgModel: its documents, including each model's `rules.md`, are meant to be enough. Source references (rule sources, Source Requirements lines, Requirements Source sections, links into `OrgDocument/projects/`) are for tracing only. Open a project's source materials or analysis only when the task is to trace something, or the user allows it.
+
+A project's own analysis is the input of the skills that produce it and of the next steps in the same project; the rule is about the organization's models, which later projects and other agents read without that project in context.
+
 ## Inputs
 
 - **Workflow command**: One of `start`, `status`, `next`, `resume`, `reset`, or `skip` (see [Quick Commands](#quick-commands))

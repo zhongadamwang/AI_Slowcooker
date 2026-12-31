@@ -15,6 +15,10 @@ Answer "which skill, in what order, starting from here?" for a single request. T
 - **What each skill does and when to use it**: each skill's own `description`, listed in [`../README.md`](../README.md).
 - **Where the project stands**: the files that exist under `OrgDocument/projects/[NN] - [Project Name]/` and the relevant `OrgDocument/orgModel/` folders.
 
+When the request is about the organization's processes rather than a project's own work, answer from the orgModel, following the [alignment contract](../edps-model-validatealignment/references/cross-model-alignment-contract.md)'s context rule (Section 3.6):
+
+> Work from the orgModel: its documents, including each model's `rules.md`, are meant to be enough. Source references (rule sources, Source Requirements lines, Requirements Source sections, links into `OrgDocument/projects/`) are for tracing only. Open a project's source materials or analysis only when the task is to trace something, or the user allows it.
+
 ## Workflow
 
 ### 1. Identify the goal

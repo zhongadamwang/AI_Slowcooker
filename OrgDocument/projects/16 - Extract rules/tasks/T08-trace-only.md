@@ -4,7 +4,7 @@
 **Phase**: Phase 3 - Citations and Checks  
 **Priority**: P1-High  
 **Estimated Effort**: 1.62 person-days (PERT; calibrated 0.2–0.7 h)  
-**Status**: Not Started  
+**Status**: Complete  
 **Assigned**: Developer  
 **Created**: 2026-12-30  
 **Last Updated**: 2026-12-30
@@ -28,9 +28,9 @@ Covers R-002, R-007, R-013, R-014, R-020 (goals SC-004).
 
 ## Acceptance Criteria
 
-- [ ] Tests for the check
-- [ ] The context rule appears where the design says
-- [ ] No Source Requirements line changed
+- [x] Tests for the check
+- [x] The context rule appears where the design says
+- [x] No Source Requirements line changed
 
 ## Dependencies
 
