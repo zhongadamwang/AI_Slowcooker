@@ -67,6 +67,11 @@ class CheckTest(unittest.TestCase):
         self.assertIn("OP-001.errors[0]: an error needs a code and a condition",
                       broken(lambda m: m["operations"][0]["errors"][0].pop("condition")))
 
+    def test_rule_ref(self):
+        self.assertEqual(broken(lambda m: m["operations"][0]["errors"][0].update(rule_ref="BR-012")), [])
+        self.assertEqual(broken(lambda m: m["operations"][0]["errors"][0].update(rule_ref="rule 12")),
+                         ["OP-001.errors[0]: rule_ref must be a rule ID like BR-001"])
+
     def test_not_an_object(self):
         self.assertEqual(am.check([]), ["model: not a JSON object"])
 
@@ -91,6 +96,12 @@ class RenderTest(unittest.TestCase):
         self.assertIn("| UNKNOWN_CUSTOMER | No customer with that id |", md)
         self.assertIn("*(Boundary: BND-STATUS; Ref: UC-001)*", md)
         self.assertIn("## Changelog", md)
+
+    def test_rule_column_only_when_an_error_cites_a_rule(self):
+        cited = copy.deepcopy(MODEL)
+        cited["operations"][0]["errors"][0]["rule_ref"] = "BR-012"
+        self.assertIn("| UNKNOWN_CUSTOMER | No customer with that id | BR-012 |", am.render(cited))
+        self.assertIn("| Error | When |\n|---|---|\n", am.render(MODEL))
 
     def test_ids_without_the_other_models(self):
         self.assertIn("**Called by**: A-001", am.render(MODEL))

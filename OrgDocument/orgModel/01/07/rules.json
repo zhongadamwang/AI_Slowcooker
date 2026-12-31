@@ -1,0 +1,123 @@
+{
+  "model_path": "01/07",
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-30",
+      "change": "Migrated from the domain model's Business Rules section (BR-047 and BR-048 restated to stand on their own): add BR-045, add BR-046, add BR-047, add BR-048"
+    },
+    {
+      "version": "1.1",
+      "date": "2026-12-30",
+      "change": "Owner review: revise BR-048"
+    }
+  ],
+  "rules": [
+    {
+      "rule_id": "BR-045",
+      "title": "Blocked when the hierarchy is invalid",
+      "statement": "Groups B and C are BLOCKED when the hierarchy is INVALID.",
+      "kind": "business-rule",
+      "strength": "must",
+      "applies_to": [
+        {
+          "type": "participant",
+          "ref": "ComplianceCheck"
+        },
+        {
+          "type": "entity",
+          "ref": "ComplianceReport"
+        }
+      ],
+      "sources": [
+        {
+          "type": "document",
+          "document": ".github/skills/edps-compliance/SKILL.md",
+          "location": "Pre-condition and status values",
+          "quote": "edps-hierarchy-validation has not been run or did not achieve VALID/MOSTLY_VALID on the same target scope"
+        }
+      ],
+      "status": "active"
+    },
+    {
+      "rule_id": "BR-046",
+      "title": "Auto-fix never repairs structure",
+      "statement": "Auto-fix repairs only metadata and navigation links, never structural errors.",
+      "kind": "business-rule",
+      "strength": "must",
+      "applies_to": [
+        {
+          "type": "participant",
+          "ref": "HierarchyValidationCheck"
+        },
+        {
+          "type": "entity",
+          "ref": "HierarchyValidationReport"
+        }
+      ],
+      "sources": [
+        {
+          "type": "document",
+          "document": ".github/skills/edps-hierarchy-validation/SKILL.md",
+          "location": "Step 6",
+          "quote": "Fixes for structural ERROR-severity rules (HV-*, HN-1/2/3/5) are **not** auto-applied — they require human review."
+        }
+      ],
+      "status": "active"
+    },
+    {
+      "rule_id": "BR-047",
+      "title": "Failures name their rule and fix",
+      "statement": "Every failure in a check report names its rule and the skill that fixes it.",
+      "kind": "entity-constraint",
+      "strength": "must",
+      "applies_to": [
+        {
+          "type": "entity",
+          "ref": "HierarchyValidationReport"
+        },
+        {
+          "type": "entity",
+          "ref": "ComplianceReport"
+        }
+      ],
+      "sources": [
+        {
+          "type": "document",
+          "document": ".github/skills/edps-compliance/SKILL.md",
+          "location": "Report, remediation guidance"
+        },
+        {
+          "type": "document",
+          "document": ".github/skills/edps-hierarchy-validation/SKILL.md",
+          "location": "Step 6",
+          "quote": "Report them with explicit remediation instructions instead."
+        }
+      ],
+      "status": "active"
+    },
+    {
+      "rule_id": "BR-048",
+      "title": "Boundary rules are not re-implemented",
+      "statement": "The compliance check uses the boundary validation of the Process Modeling and Hierarchy model (01/05/01) and does not re-implement the boundary rules.",
+      "kind": "business-rule",
+      "strength": "must",
+      "applies_to": [
+        {
+          "type": "participant",
+          "ref": "ComplianceCheck"
+        }
+      ],
+      "sources": [
+        {
+          "type": "document",
+          "document": ".github/skills/edps-diagram-generatecollaboration/SKILL.md",
+          "location": "Overview",
+          "quote": "Other skills (`edps-compliance`, `edps-hierarchy-management`, `edps-migration-tools`) apply these rules by reference; they do not restate them."
+        }
+      ],
+      "status": "active"
+    }
+  ],
+  "generated_at": "2026-12-30T00:00:00Z"
+}

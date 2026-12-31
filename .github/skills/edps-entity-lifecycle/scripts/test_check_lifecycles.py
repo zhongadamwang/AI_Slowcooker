@@ -199,6 +199,29 @@ class NeedsTest(OrgModelCase):
         self.assertNotIn("Reply", needs)
 
 
+class RuleCitationTest(OrgModelCase):
+    """LC-9: a transition's rule must exist, be active, and live in the lifecycle's model or one above it."""
+
+    def cited(self, rules_at, status="active"):
+        org = make(tempfile.mkdtemp(dir=self.tmp.name), lifecycles=TICKET + "\n**Transition rules**: Open --> Closed: BR-001\n")
+        rule = {"rule_id": "BR-001", "title": "t", "statement": "Only a resolved ticket is closed.", "kind": "business-rule",
+                "strength": "must", "applies_to": [{"type": "process"}], "sources": [{"type": "unknown", "note": "n"}],
+                "status": status}
+        if rules_at is not None:
+            (org / rules_at / "rules.json").write_text(json.dumps(
+                {"model_path": rules_at, "changelog": [{"version": "1.0", "date": "d", "change": "c"}], "rules": [rule]}))
+        return [f["message"] for f in cl.check(org)["findings"] if f["code"] == "LC-9"]
+
+    def test_rule_of_the_model_is_fine(self):
+        self.assertEqual(self.cited("01"), [])
+
+    def test_missing_retired_or_below(self):
+        self.assertEqual(self.cited(None), ["Ticket: Open --> Closed cites BR-001 is not a rule of the orgModel"])
+        self.assertEqual(self.cited("01", "retired"), ["Ticket: Open --> Closed cites BR-001 is retired"])
+        self.assertEqual(self.cited("01/01"), ["Ticket: Open --> Closed cites BR-001 lives in 01/01, which is neither "
+                                               "this model (01) nor one of its ancestors"])
+
+
 class CommandTest(OrgModelCase):
     def run_main(self, *args, **kw):
         org = make(self.tmp.name, **kw)

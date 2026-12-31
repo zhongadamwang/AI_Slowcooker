@@ -7,6 +7,7 @@ A boundary folder is any folder holding a main.md. The loader reads:
   ui-model.json         -> UIModelDoc
   api-model.json        -> APIModelDoc
   collaboration.md      -> CollaborationDoc
+  rules.json            -> rule findings, from edps-rules-extract's check_rules.py (contract Section 3.5)
 and computes a content version (hash) for each model, so a later edit can be
 detected as staleness (contract Section 4.4).
 """
@@ -52,6 +53,7 @@ class LoadedRound:
     ui_models: dict = field(default_factory=dict)
     api_models: dict = field(default_factory=dict)
     collaborations: dict = field(default_factory=dict)
+    rule_findings: dict = field(default_factory=dict)    # boundary_id -> check_rules.py findings for its folder
     versions: dict = field(default_factory=dict)         # boundary_id -> {model: hash | None}
     load_errors: list = field(default_factory=list)      # (boundary_id, model, message)
 
@@ -219,6 +221,15 @@ def discover_boundaries(root: Path) -> list:
     return found
 
 
+def _rule_findings(folder: Path, base_dir: Path) -> list:
+    """check_rules.py's findings for one boundary folder: its rules, and the citations in its scripts and API model,
+    with paths relative to base_dir like the round's other paths. Imported here, not at the top, because
+    check_rules.py imports this module."""
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "edps-rules-extract" / "scripts"))
+    from check_rules import check, orgmodel_root, relative
+    return [dict(f, path=relative(f["path"], base_dir)) for f in check(orgmodel_root(folder), [folder])]
+
+
 def load_round(folders: list, base_dir: Path) -> LoadedRound:
     """Load every boundary folder in scope. Paths recorded in the result are relative to base_dir."""
     loaded = LoadedRound()
@@ -272,6 +283,8 @@ def load_round(folders: list, base_dir: Path) -> LoadedRound:
         collaboration = folder / "collaboration.md"
         loaded.collaborations[bid] = parse_collaboration_doc(collaboration) if collaboration.is_file() else None
 
+        loaded.rule_findings[bid] = _rule_findings(folder, base_dir)
+
         loaded.versions[bid] = {
             "boundary": _hash([main_md]),
             "domain_model": _hash([domain_path]),
@@ -280,6 +293,7 @@ def load_round(folders: list, base_dir: Path) -> LoadedRound:
             "ui_model": _hash([folder / "ui-model.json"]),
             "api_model": _hash([folder / "api-model.json"]),
             "collaboration_model": _hash([collaboration]),
+            "rules_model": _hash([folder / "rules.json"]),
         }
     return loaded
 

@@ -255,12 +255,7 @@ classDiagram
 
 ## Business Rules
 
-1. **No Direct Domain Reference**: Screens must never reference domain entities directly; all traceability routes through a UIModelEntry
-2. **Single Base Model**: Every project has exactly one base UIModel; derived models are filtered/adapted views, never independently authored
-3. **Regenerate, Don't Flag**: When a UIModel entry changes, dependent Screens are regenerated (with changelog entries), not merely flagged stale
-4. **Conditional Conformance**: ComponentInventory rigor is `evolving` by default, but becomes `strict-conformance` the moment a DesignSpecification is imported
-5. **No Target Framework Assumption**: No entity in this model assumes or targets a specific application framework; scope stops at standalone HTML/CSS/JS artifacts
-6. **Gate/Mode Reuse**: Stakeholder confirmation and collaboration-mode behavior are not modeled here as new mechanisms — they reference the existing `stakeholder_confirmation` gate check type and `collaboration_mode` setting from Iteration 3/4
+This model's rules are in [rules.md](rules.md): BR-053, BR-054.
 
 ---
 **See also**: `artifacts/Analysis/domain-concepts.md` (source extraction), `artifacts/Analysis/domain-alignment.md` (alignment rationale against the organizational model)

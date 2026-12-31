@@ -1,0 +1,34 @@
+{
+  "project_id": "PRJ-16",
+  "generated_at": "2026-12-30T00:00:00Z",
+  "proposals": [
+    {
+      "action": "revise",
+      "model_path": "01/07",
+      "reason": "Owner review: \"model 05/01\" left out the process; the statement now names the model and its full path",
+      "rule": {
+        "rule_id": "BR-048",
+        "title": "Boundary rules are not re-implemented",
+        "statement": "The compliance check uses the boundary validation of the Process Modeling and Hierarchy model (01/05/01) and does not re-implement the boundary rules.",
+        "kind": "business-rule",
+        "strength": "must",
+        "applies_to": [
+          {
+            "type": "participant",
+            "ref": "ComplianceCheck"
+          }
+        ],
+        "sources": [
+          {
+            "type": "document",
+            "document": ".github/skills/edps-diagram-generatecollaboration/SKILL.md",
+            "location": "Overview",
+            "quote": "Other skills (`edps-compliance`, `edps-hierarchy-management`, `edps-migration-tools`) apply these rules by reference; they do not restate them."
+          }
+        ],
+        "status": "active"
+      }
+    }
+  ],
+  "not_rules": []
+}

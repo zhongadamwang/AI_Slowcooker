@@ -64,7 +64,4 @@ classDiagram
 
 ## Business Rules
 
-1. A workflow stops at the first gate that fails.
-2. Every skill has a completion gate and is listed in the catalogue.
-3. A resumed workflow never re-runs a completed skill.
-4. Recommendations say why, citing what the project already has.
+This model's rules are in [rules.md](rules.md): BR-049 to BR-052.

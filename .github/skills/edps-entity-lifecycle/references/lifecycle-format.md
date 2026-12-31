@@ -47,6 +47,8 @@ A transition's label, after the colon, says what causes it:
 
 A message that changes the entity's data but not its state is listed once, under the diagram, on a `**Changes without a state change**:` line (several separated by ` / `).
 
+A transition that a business rule governs cites the rule, under the diagram, on a `**Transition rules**:` line: `Proposed --> Rejected: BR-026`, several rules as `BR-026, BR-027`, several transitions separated by ` · `. The rule lives in the `rules.json` of this model or one above it (`edps-rules-extract`); its statement is not repeated here.
+
 ## Supported Subset
 
 `stateDiagram-v2` as the first line; `direction`; `[*]` as the initial (source) or final (target) state; transitions `A --> B` with an optional `: label`; state declarations `A`, `A : description` and `state "Display name" as A`; `%%` comments; `note left|right of A : text` and note blocks closed by `end note`. Anything else, such as composite states, forks, joins and choices, is reported as unsupported (LC-1).
@@ -67,5 +69,6 @@ An entity needs a lifecycle when its class has a `status` or `state` property, o
 | LC-6 | warning | A transition label that names a message no collaboration diagram sends to that class |
 | LC-7 | warning | A transition without a label, other than into the final state |
 | LC-8 | warning | An entity that needs a lifecycle and has neither a lifecycle nor a `Without a lifecycle` row |
+| LC-9 | error | A `Transition rules` entry that is not `From --> To: BR-###`, names a transition the lifecycle does not have, or cites a rule that does not exist, is retired, or is not in this model or one above it |
 
 Errors fail the check; warnings are reported and never fail it.

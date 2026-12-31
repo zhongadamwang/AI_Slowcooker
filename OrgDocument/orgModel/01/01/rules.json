@@ -1,0 +1,149 @@
+{
+  "model_path": "01/01",
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-30",
+      "change": "Migrated from the domain model's Business Rules section (BR-008 restated to match its source): add BR-006, add BR-007, add BR-008, add BR-009, add BR-010"
+    }
+  ],
+  "rules": [
+    {
+      "rule_id": "BR-006",
+      "title": "main.md in every folder and a registry row",
+      "statement": "Every project has a main.md in every folder it creates, and a registry row in projects.md.",
+      "kind": "entity-constraint",
+      "strength": "must",
+      "applies_to": [
+        {
+          "type": "participant",
+          "ref": "ProjectSetup"
+        },
+        {
+          "type": "entity",
+          "ref": "ProjectRecord"
+        }
+      ],
+      "sources": [
+        {
+          "type": "document",
+          "document": ".github/skills/edps-project-document-management/SKILL.md",
+          "location": "main.md Directory Documentation Rules",
+          "quote": "every directory created or managed by this skill must contain a `main.md` that describes the directory and its contents"
+        },
+        {
+          "type": "document",
+          "document": ".github/skills/edps-project-document-management/SKILL.md",
+          "location": "Project registry",
+          "quote": "Add row to `OrgDocument/projects/projects.md`"
+        }
+      ],
+      "status": "active"
+    },
+    {
+      "rule_id": "BR-007",
+      "title": "Complete only when criteria are met",
+      "statement": "A task is marked complete only when its acceptance criteria are met.",
+      "kind": "entity-constraint",
+      "strength": "must",
+      "applies_to": [
+        {
+          "type": "participant",
+          "ref": "PlanningTracking"
+        },
+        {
+          "type": "entity",
+          "ref": "TaskFile"
+        }
+      ],
+      "sources": [
+        {
+          "type": "document",
+          "document": ".github/skills/edps-project-planning-tracking/SKILL.md",
+          "location": "Tracking progress",
+          "quote": "Mark a task completed only when its acceptance criteria are met."
+        }
+      ],
+      "status": "active"
+    },
+    {
+      "rule_id": "BR-008",
+      "title": "Report figures come from project documents",
+      "statement": "Every figure in a status report comes from a project document, which the report names; a figure no document records is left out, never estimated.",
+      "kind": "entity-constraint",
+      "strength": "must",
+      "applies_to": [
+        {
+          "type": "participant",
+          "ref": "StatusReporting"
+        },
+        {
+          "type": "entity",
+          "ref": "StatusReport"
+        }
+      ],
+      "sources": [
+        {
+          "type": "document",
+          "document": ".github/skills/edps-project-status-reporting/SKILL.md",
+          "location": "Rules",
+          "quote": "Every figure comes from a project document; cite which one."
+        }
+      ],
+      "status": "active"
+    },
+    {
+      "rule_id": "BR-009",
+      "title": "Collaboration mode never inferred",
+      "statement": "A project's collaboration mode is never inferred: missing means traditional.",
+      "kind": "entity-constraint",
+      "strength": "must",
+      "applies_to": [
+        {
+          "type": "participant",
+          "ref": "ProjectSetup"
+        },
+        {
+          "type": "entity",
+          "ref": "ProjectRecord"
+        }
+      ],
+      "sources": [
+        {
+          "type": "document",
+          "document": ".github/skills/edps-project-document-management/SKILL.md",
+          "location": "Rules, rule 8",
+          "quote": "**Never infer `collaboration_mode`**: If `project-metadata.json` lacks the field, treat the project as `traditional`."
+        }
+      ],
+      "status": "active"
+    },
+    {
+      "rule_id": "BR-010",
+      "title": "Credentials never committed",
+      "statement": "GitHub credentials stay in the local credentials file and are never committed.",
+      "kind": "business-rule",
+      "strength": "must",
+      "applies_to": [
+        {
+          "type": "participant",
+          "ref": "IssueCreateUpdate"
+        },
+        {
+          "type": "participant",
+          "ref": "IssueSync"
+        }
+      ],
+      "sources": [
+        {
+          "type": "document",
+          "document": ".github/skills/edps-github-issue-create-update/SKILL.md",
+          "location": "Inputs, Credentials",
+          "quote": "Never put a token in a task file, a command line that gets logged, or a commit."
+        }
+      ],
+      "status": "active"
+    }
+  ],
+  "generated_at": "2026-12-30T00:00:00Z"
+}

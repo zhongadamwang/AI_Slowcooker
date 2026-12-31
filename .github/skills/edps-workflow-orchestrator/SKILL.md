@@ -1,15 +1,15 @@
 ---
 name: edps-workflow-orchestrator
-description: Run an EDPS workflow end to end across sessions - choose the standard, rapid, or compliance archetype, resolve which skills are available or blocked from the skill catalogue's prerequisites, run each skill's completion gate before marking it complete, track modeling rounds and their alignment status, and keep progress in project-state.json so work resumes where it stopped. Holds the Skill Catalogue (skill IDs S00-S46 and prerequisites). Use when the user wants to start, continue, or resume a full EDPS project workflow, asks for progress or the next step across a project, wants a skill skipped or marked complete, or needs the prerequisite order of skills.
+description: Run an EDPS workflow end to end across sessions - choose the standard, rapid, or compliance archetype, resolve which skills are available or blocked from the skill catalogue's prerequisites, run each skill's completion gate before marking it complete, track modeling rounds and their alignment status, and keep progress in project-state.json so work resumes where it stopped. Holds the Skill Catalogue (skill IDs S00-S47 and prerequisites). Use when the user wants to start, continue, or resume a full EDPS project workflow, asks for progress or the next step across a project, wants a skill skipped or marked complete, or needs the prerequisite order of skills.
 license: MIT
 metadata:
-  version: 2.4.0
-  last-updated: "2026-12-25"
+  version: 2.5.0
+  last-updated: "2026-12-30"
 ---
 
 # EDPS Workflow Orchestrator
 
-The central coordination hub for end-to-end EDPS methodology execution. Sits above `edps-skill-navigator` to provide workflow lifecycle management, prerequisite enforcement, and persistent project state across every EDPS skill in the catalogue below (skill IDs S00–S46).
+The central coordination hub for end-to-end EDPS methodology execution. Sits above `edps-skill-navigator` to provide workflow lifecycle management, prerequisite enforcement, and persistent project state across every EDPS skill in the catalogue below (skill IDs S00–S47).
 
 ## Intent
 
@@ -21,6 +21,14 @@ Run a multi-skill EDPS workflow to completion across sessions:
 5. Report **progress** with completed / available / blocked status
 
 For a one-off "which skill should I use?" question, `edps-skill-navigator` answers from the same catalogue without keeping state.
+
+## Context Rule
+
+Every skill a workflow runs, and the agent running it, follows the cross-model alignment contract's context rule (Section 3.6):
+
+> Work from the orgModel: its documents, including each model's `rules.md`, are meant to be enough. Source references (rule sources, Source Requirements lines, Requirements Source sections, links into `OrgDocument/projects/`) are for tracing only. Open a project's source materials or analysis only when the task is to trace something, or the user allows it.
+
+A project's own analysis is the input of the skills that produce it and of the next steps in the same project; the rule is about the organization's models, which later projects and other agents read without that project in context.
 
 ## Inputs
 
@@ -93,6 +101,7 @@ Every EDPS skill is registered below with its skill ID, category, and prerequisi
 | S44 | `edps-model-navigation` | Visualization | S10, S42, S43 *(builds both pages per model level; a utility run on demand, not part of an archetype workflow)* |
 | S45 | `edps-entity-lifecycle` | Domain | S10 *(hierarchy metadata and index; reads and checks entity lifecycles in the domain models; a utility run on demand, not part of an archetype workflow)* |
 | S46 | `edps-api-generatemodel` | Design & Visualization | S32 *(software boundary with an automated actor only)* |
+| S47 | `edps-rules-extract` | Domain | S06 *(proposes rules for the owner to accept; S26 applies them)* |
 
 > **Note**: `skill-creator` (S41, meta, create-only) and `edps-migration-tools` (deprecated, use `edps-hierarchy-management --op migrate`) are catalogued but excluded from archetype workflows by default. Include them explicitly with the `--include-deprecated` flag. `edps-requirements-sanitize` (S00) is an optional pre-step; it is included automatically when the orchestrator detects that the source document is not already a clean business requirements document.
 >
@@ -128,6 +137,7 @@ Phase 2 — Domain Modeling
   [S06] edps-domain-extractconcepts             (requires: S01)
   [S07] edps-domain-alignentities               (requires: S06)
   [S08] edps-domain-proposenewconcepts          (requires: S07)   [optional]
+  [S47] edps-rules-extract                      (requires: S06)   [when the requirements state rules, limits, approvals or conditions]
 
 Phase 3 — Visualization & Hierarchy
   [S09] edps-diagram-generatecollaboration      (requires: S06)
@@ -148,7 +158,7 @@ Phase 6 — Integration
   [S23] edps-process-merge                      (requires: S04, S09)
   [S24] edps-process-findtopandupdate           (requires: S23)
   [S25] edps-model-integration                  (requires: S24)
-  [S26] edps-orgmodel-update                    (requires: S11, S25)
+  [S26] edps-orgmodel-update                    (requires: S11, S25; applies accepted S47 rules)
 
 Phase 7 — Final Validation
   [S27] edps-integration-testing               (requires: S26)
@@ -157,6 +167,7 @@ Phase 7 — Final Validation
 
 **Parallel execution opportunities** (skills safe to run simultaneously within a phase):
 - Phase 1: S03 ∥ S04 ∥ S06 (all only require S01)
+- Phase 2: S07 ∥ S47 (both only require S06)
 - Phase 3: S11 can begin as soon as first boundary folder from S10 is created
 - Phase 5: S15 → S16 ∥ S17 (S16 and S17 can run as soon as S15 is done; S17 also needs S16)
 - Phase 6: S23 and S15 are independent and can run in parallel
@@ -642,6 +653,7 @@ Both skills read the same Skill Catalogue. The navigator answers single requests
 ---
 
 **Version History**:
+- **2.5.0** (2026-12-30): Placed `edps-rules-extract` (S47, Domain) in the standard workflow after S06, alongside S07; it proposes a project's business rules for the orgModel, and S26 applies the accepted ones. Added the Context Rule: agents work from the orgModel, and source references are for tracing only (cross-model alignment contract Section 3.6).
 - **2.4.0** (2026-12-26): Catalogued `edps-api-generatemodel` (S46, Design & Visualization), which writes the API Model of a software boundary that other systems use; it runs after S32 for a software boundary with an automated actor, alongside S40, and S39 validates it in the modeling round.
 - **2.3.0** (2026-12-25): Catalogued `edps-entity-lifecycle` (S45, Domain), which reads and checks entity lifecycles in the domain models; a utility run on demand.
 - **2.2.0** (2026-12-25): Catalogued `edps-model-navigation` (S44, Visualization), which builds the map and navigator per model level; a utility run on demand.

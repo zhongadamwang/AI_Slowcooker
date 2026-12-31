@@ -1,0 +1,123 @@
+{
+  "model_path": "01/08",
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-30",
+      "change": "Migrated from the domain model's Business Rules section (BR-049 restated to match the orchestrator): add BR-049, add BR-050, add BR-051, add BR-052"
+    }
+  ],
+  "rules": [
+    {
+      "rule_id": "BR-049",
+      "title": "Complete only when the gate passes",
+      "statement": "A skill is marked complete only when its completion gate passes; the skills that need it wait.",
+      "kind": "business-rule",
+      "strength": "must",
+      "applies_to": [
+        {
+          "type": "participant",
+          "ref": "WorkflowOrchestration"
+        },
+        {
+          "type": "entity",
+          "ref": "ProjectState"
+        }
+      ],
+      "sources": [
+        {
+          "type": "document",
+          "document": ".github/skills/edps-workflow-orchestrator/SKILL.md",
+          "location": "What it does, item 4",
+          "quote": "Run each skill's **completion gate** with `scripts/run_gate.py` before marking it complete"
+        },
+        {
+          "type": "document",
+          "document": ".github/skills/edps-workflow-orchestrator/SKILL.md",
+          "location": "DAG Prerequisite Engine, states",
+          "quote": "One or more prerequisites are not yet `completed`"
+        }
+      ],
+      "status": "active"
+    },
+    {
+      "rule_id": "BR-050",
+      "title": "Every skill has a gate and a catalogue row",
+      "statement": "Every skill has a completion gate and is listed in the catalogue.",
+      "kind": "entity-constraint",
+      "strength": "must",
+      "applies_to": [
+        {
+          "type": "participant",
+          "ref": "SkillCreation"
+        },
+        {
+          "type": "entity",
+          "ref": "AIAgentSkill"
+        },
+        {
+          "type": "entity",
+          "ref": "SkillRegistry"
+        }
+      ],
+      "sources": [
+        {
+          "type": "document",
+          "document": ".github/skills/edps-workflow-orchestrator/SKILL.md",
+          "location": "Skill Catalogue",
+          "quote": "This catalogue is the source of truth for skill IDs (each skill's `gate.json` `skill_id` must match it)"
+        }
+      ],
+      "status": "active"
+    },
+    {
+      "rule_id": "BR-051",
+      "title": "Completed skills not re-run",
+      "statement": "A resumed workflow never re-runs a completed skill.",
+      "kind": "business-rule",
+      "strength": "must",
+      "applies_to": [
+        {
+          "type": "participant",
+          "ref": "WorkflowOrchestration"
+        },
+        {
+          "type": "entity",
+          "ref": "ProjectState"
+        }
+      ],
+      "sources": [
+        {
+          "type": "document",
+          "document": ".github/skills/edps-workflow-orchestrator/SKILL.md",
+          "location": "DAG Prerequisite Engine, resolution algorithm",
+          "quote": "if skill.state in [completed, skipped]:"
+        }
+      ],
+      "status": "active"
+    },
+    {
+      "rule_id": "BR-052",
+      "title": "Recommendations say why",
+      "statement": "Recommendations say why, citing what the project already has.",
+      "kind": "business-rule",
+      "strength": "must",
+      "applies_to": [
+        {
+          "type": "participant",
+          "ref": "SkillNavigation"
+        }
+      ],
+      "sources": [
+        {
+          "type": "document",
+          "document": ".github/skills/edps-skill-navigator/SKILL.md",
+          "location": "Workflow",
+          "quote": "the target skill and why it fits"
+        }
+      ],
+      "status": "active"
+    }
+  ],
+  "generated_at": "2026-12-30T00:00:00Z"
+}

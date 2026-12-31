@@ -1,0 +1,65 @@
+{
+  "model_path": "01/03",
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-30",
+      "change": "Migrated from the domain model's Business Rules section (the statement that this stage never edits the org model is left out: BR-005 in 01 governs it): add BR-015, add BR-016"
+    }
+  ],
+  "rules": [
+    {
+      "rule_id": "BR-015",
+      "title": "Concepts cite their requirements",
+      "statement": "Every concept, entity and relationship cites the requirements it came from.",
+      "kind": "entity-constraint",
+      "strength": "must",
+      "applies_to": [
+        {
+          "type": "participant",
+          "ref": "ConceptExtraction"
+        },
+        {
+          "type": "entity",
+          "ref": "DomainConcepts"
+        }
+      ],
+      "sources": [
+        {
+          "type": "document",
+          "document": ".github/skills/edps-domain-extractconcepts/SKILL.md",
+          "location": "Description",
+          "quote": "grouped by domain area and traced to requirement IDs"
+        }
+      ],
+      "status": "active"
+    },
+    {
+      "rule_id": "BR-016",
+      "title": "Use the organization's term",
+      "statement": "A concept that matches an existing one uses the organization's term.",
+      "kind": "business-rule",
+      "strength": "must",
+      "applies_to": [
+        {
+          "type": "participant",
+          "ref": "EntityAlignment"
+        },
+        {
+          "type": "entity",
+          "ref": "DomainAlignment"
+        }
+      ],
+      "sources": [
+        {
+          "type": "document",
+          "document": ".github/skills/edps-domain-alignentities/SKILL.md",
+          "location": "Description",
+          "quote": "map each entity, operation, term, and relationship to an existing one where it matches"
+        }
+      ],
+      "status": "active"
+    }
+  ],
+  "generated_at": "2026-12-30T00:00:00Z"
+}

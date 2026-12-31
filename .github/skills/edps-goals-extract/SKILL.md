@@ -3,8 +3,8 @@ name: edps-goals-extract
 description: Extract the business goal, success criteria, KPIs, constraints, assumptions, and open questions from a project's requirements, each traced to the requirement it came from, written as goals.md and goals.json. Use after edps-requirements-ingest when the user asks what the project is trying to achieve, how success will be measured, or what is still undecided, and before scoping (edps-process-scopemin) or planning (edps-plan-derivetasks), which both read goals.json.
 license: MIT
 metadata:
-  version: 1.1.0
-  last-updated: "2026-11-15"
+  version: 1.1.1
+  last-updated: "2026-12-30"
 ---
 
 # Goals Extract
@@ -125,4 +125,4 @@ python3 .github/skills/edps-workflow-orchestrator/scripts/run_gate.py edps-goals
 
 **Upstream**: `edps-requirements-ingest`
 
-**Downstream**: `edps-process-scopemin` (business-value weighting), `edps-plan-derivetasks`, `edps-domain-extractconcepts` (optional context), `edps-project-status-reporting`
+**Downstream**: `edps-process-scopemin` (business-value weighting), `edps-plan-derivetasks`, `edps-domain-extractconcepts` (optional context), `edps-project-status-reporting`, `edps-rules-extract` (constraints that are organizational rules rather than this project's limits)

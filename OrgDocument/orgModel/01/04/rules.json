@@ -1,0 +1,115 @@
+{
+  "model_path": "01/04",
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-30",
+      "change": "Migrated from the domain model's Business Rules section (BR-019 kept with no source found): add BR-017, add BR-018, add BR-019, add BR-020"
+    }
+  ],
+  "rules": [
+    {
+      "rule_id": "BR-017",
+      "title": "Every requirement covered by a task",
+      "statement": "Every in-scope requirement is covered by at least one task.",
+      "kind": "entity-constraint",
+      "strength": "must",
+      "applies_to": [
+        {
+          "type": "participant",
+          "ref": "TaskDerivation"
+        },
+        {
+          "type": "entity",
+          "ref": "TaskBreakdown"
+        }
+      ],
+      "sources": [
+        {
+          "type": "document",
+          "document": ".github/skills/edps-plan-derivetasks/SKILL.md",
+          "location": "Workflow, coverage",
+          "quote": "Every in-scope requirement is covered by at least one task's `source_requirements`"
+        }
+      ],
+      "status": "active"
+    },
+    {
+      "rule_id": "BR-018",
+      "title": "Acceptance criteria are testable",
+      "statement": "Every acceptance criterion is testable.",
+      "kind": "entity-constraint",
+      "strength": "must",
+      "applies_to": [
+        {
+          "type": "participant",
+          "ref": "TaskDerivation"
+        },
+        {
+          "type": "entity",
+          "ref": "TaskBreakdown"
+        }
+      ],
+      "sources": [
+        {
+          "type": "document",
+          "document": ".github/skills/edps-plan-derivetasks/SKILL.md",
+          "location": "Quality checks",
+          "quote": "Every acceptance criterion is testable."
+        }
+      ],
+      "status": "active"
+    },
+    {
+      "rule_id": "BR-019",
+      "title": "Estimates without history are labelled",
+      "statement": "Estimates made without historical data are labelled as such and given a wider interval.",
+      "kind": "entity-constraint",
+      "strength": "must",
+      "applies_to": [
+        {
+          "type": "participant",
+          "ref": "EffortEstimation"
+        },
+        {
+          "type": "entity",
+          "ref": "EffortEstimate"
+        }
+      ],
+      "sources": [
+        {
+          "type": "unknown",
+          "note": "Searched edps-plan-estimateeffort/SKILL.md, which names historical data as an optional input but does not state this rule, and PRJ-10's target structure; first written in 01/04's domain model by PRJ-10. Kept as the planning practice it records (owner decision 4)."
+        }
+      ],
+      "status": "active"
+    },
+    {
+      "rule_id": "BR-020",
+      "title": "Dates follow from a start date",
+      "statement": "Every date follows from a stated start date, or the calendar is marked uncommitted.",
+      "kind": "entity-constraint",
+      "strength": "must",
+      "applies_to": [
+        {
+          "type": "participant",
+          "ref": "ScheduleBuilding"
+        },
+        {
+          "type": "entity",
+          "ref": "ProjectSchedule"
+        }
+      ],
+      "sources": [
+        {
+          "type": "document",
+          "document": ".github/skills/edps-plan-buildschedule/SKILL.md",
+          "location": "Inputs",
+          "quote": "mark the calendar as uncommitted. Do not invent dates."
+        }
+      ],
+      "status": "active"
+    }
+  ],
+  "generated_at": "2026-12-30T00:00:00Z"
+}

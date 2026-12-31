@@ -3,8 +3,8 @@ name: edps-requirements-sanitize
 description: Sanitize raw requirements documents before ingestion by removing or reclassifying non-business content. Filters out IT infrastructure details, software implementation specifics, and operational procedures that obscure business intent. Outputs a clean, business-focused requirements document ready for edps-requirements-ingest. Use when the source document mixes business requirements with technical/operational/infrastructure perspectives and needs to be cleaned up first.
 license: MIT
 metadata:
-  version: 1.1.0
-  last-updated: "2026-11-15"
+  version: 1.1.1
+  last-updated: "2026-12-30"
 ---
 
 # Requirements Sanitize
@@ -131,7 +131,7 @@ Use these signals to identify non-business content:
 
 **Upstream**: None — this skill is the first step in the pipeline when source documents are unclean.
 
-**Downstream**: `edps-requirements-ingest` — pass `sanitized-requirements.md` as the input document.
+**Downstream**: `edps-requirements-ingest` — pass `sanitized-requirements.md` as the input document. `edps-rules-extract` reads its Business Rules section to propose the rules for the orgModel.
 
 **Typical pipeline**:
 ```

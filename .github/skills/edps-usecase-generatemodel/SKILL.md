@@ -3,8 +3,8 @@ name: edps-usecase-generatemodel
 description: Generate or revise the use-case model of one system boundary, software or not - its actors (defined relative to that boundary), its use cases each traced to requirements, and a detailed script per use case (trigger, preconditions, main flow, alternatives, postconditions) - written as use-case-model.md, use-case-model.json, and use-case-scripts/ beside the boundary's domain and process models. Use when modeling who interacts with a boundary and how, when the user asks for use cases or use-case scripts, after edps-hierarchy-management has created a boundary and its boundary_type is declared, or when a boundary's domain or process model changed; and before edps-ui-generatemodel, which reads it.
 license: MIT
 metadata:
-  version: 0.2.1
-  last-updated: "2026-12-26"
+  version: 0.3.0
+  last-updated: "2026-12-30"
 ---
 
 # Use Case Generate Model
@@ -134,14 +134,14 @@ Exactly the shape in contract Section 3.2 — reproduced here for convenience, c
 [What starts this use case]
 
 ## Preconditions
-- [condition, ...]
+- [condition, ...] *(Rule: BR-###, only where a rule states it)*
 
 ## Main Flow
 1. [Actor/system step, referencing process activities/domain entities where applicable]
 
 ## Alternative / Exception Paths
 *(Omit entirely if none apply.)*
-- **[Condition]**: [what happens instead, from which main-flow step]
+- **[Condition]**: [what happens instead, from which main-flow step] *(Rule: BR-###, only where a rule states it)*
 
 ## Postconditions
 - [condition, ...]
@@ -176,6 +176,8 @@ For each distinct actor goal at this boundary evidenced by the requirements and 
 ### Step 3 — Write the detailed script per use case
 
 For every use case, write its linked script per the structure above. The Main Flow's steps should reference actual process activities and domain entities already defined at this boundary (per their own IDs in `process.md`/`domain-model.md`) wherever a step corresponds to one — do not invent new process/domain content here; this skill consumes those models, it does not extend them. If a step has no corresponding existing process activity, write it directly in prose instead of forcing a fabricated reference.
+
+**Rules.** Read the `rules.json` of this boundary and of each model above it. Where a precondition, step, exception path or postcondition is what a rule states, write the condition in the script's own words and end the line with `*(Rule: BR-###)*`; several as `*(Rule: BR-001, BR-004)*`. Cite only rules that exist and are active; a condition no rule states stays plain prose, and a rule the requirements imply but the model lacks is raised for `edps-rules-extract`, not invented here. The alignment round checks every citation (RL-8).
 
 **UI References section**: only ever include this section if (a) `boundary_type` is `software`, and (b) a concrete Screen/UIModelEntry mapping actually exists for that step (e.g., because `edps-ui-generatemodel`/`edps-screen-generateinventory` already ran). This skill never fabricates a UI reference to a screen that doesn't exist, and never includes an empty/placeholder UI References section for a step that doesn't have one — per the contract's "Omit entirely if none apply" discipline already established for Alternative/Exception Paths.
 

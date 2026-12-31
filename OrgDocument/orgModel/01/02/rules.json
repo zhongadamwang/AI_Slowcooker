@@ -1,0 +1,126 @@
+{
+  "model_path": "01/02",
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-30",
+      "change": "Migrated from the domain model's Business Rules section (BR-014 made should: sanitizing is an optional step): add BR-011, add BR-012, add BR-013, add BR-014"
+    }
+  ],
+  "rules": [
+    {
+      "rule_id": "BR-011",
+      "title": "Requirement IDs are permanent",
+      "statement": "Requirement IDs are permanent: a re-ingest keeps them, and a removed ID is never reused.",
+      "kind": "entity-constraint",
+      "strength": "must",
+      "applies_to": [
+        {
+          "type": "participant",
+          "ref": "Ingest"
+        },
+        {
+          "type": "entity",
+          "ref": "Requirement"
+        }
+      ],
+      "sources": [
+        {
+          "type": "document",
+          "document": ".github/skills/edps-requirements-ingest/SKILL.md",
+          "location": "Re-ingesting",
+          "quote": "Never reuse the number of a removed requirement."
+        }
+      ],
+      "status": "active"
+    },
+    {
+      "rule_id": "BR-012",
+      "title": "Nothing invented",
+      "statement": "No requirement, target or KPI is invented; what the sources leave open becomes an open question.",
+      "kind": "business-rule",
+      "strength": "must",
+      "applies_to": [
+        {
+          "type": "participant",
+          "ref": "Ingest"
+        },
+        {
+          "type": "participant",
+          "ref": "GoalsExtraction"
+        }
+      ],
+      "sources": [
+        {
+          "type": "document",
+          "document": ".github/skills/edps-goals-extract/SKILL.md",
+          "location": "Rules",
+          "quote": "Do not invent targets."
+        }
+      ],
+      "status": "active"
+    },
+    {
+      "rule_id": "BR-013",
+      "title": "Goals cite requirements",
+      "statement": "Every goal, criterion and KPI cites at least one requirement.",
+      "kind": "business-rule",
+      "strength": "must",
+      "applies_to": [
+        {
+          "type": "participant",
+          "ref": "GoalsExtraction"
+        }
+      ],
+      "sources": [
+        {
+          "type": "document",
+          "document": ".github/skills/edps-goals-extract/SKILL.md",
+          "location": "Output format: source_refs on every criterion, KPI and constraint"
+        }
+      ],
+      "status": "active"
+    },
+    {
+      "rule_id": "BR-014",
+      "title": "Sanitize mixed sources first",
+      "statement": "A source that mixes business needs with implementation detail should be sanitized before ingestion.",
+      "kind": "business-rule",
+      "strength": "should",
+      "applies_to": [
+        {
+          "type": "participant",
+          "ref": "Sanitize"
+        },
+        {
+          "type": "participant",
+          "ref": "Ingest"
+        },
+        {
+          "type": "entity",
+          "ref": "SourceMaterial"
+        },
+        {
+          "type": "entity",
+          "ref": "SanitizedRequirements"
+        }
+      ],
+      "sources": [
+        {
+          "type": "document",
+          "document": ".github/skills/edps-workflow-orchestrator/SKILL.md",
+          "location": "Skill Catalogue, S00 and S01",
+          "quote": "optional pre-step before S01"
+        },
+        {
+          "type": "document",
+          "document": ".github/skills/edps-workflow-orchestrator/SKILL.md",
+          "location": "Skill Catalogue, S01",
+          "quote": "use S00 output when source is mixed-perspective"
+        }
+      ],
+      "status": "active"
+    }
+  ],
+  "generated_at": "2026-12-30T00:00:00Z"
+}

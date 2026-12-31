@@ -1,0 +1,27 @@
+{
+  "round_id": "ROUND-FIXTURE-012",
+  "boundary_scope": [
+    {
+      "boundary_id": "BND-STATUS-API",
+      "boundary_type": "software"
+    }
+  ],
+  "status": "INVALID_INPUT",
+  "findings": [
+    {
+      "finding_id": "F-001",
+      "severity": "error",
+      "reference_a": {
+        "boundary_id": "BND-STATUS-API"
+      },
+      "reference_b": null,
+      "description": "RL-4 in boundary BND-STATUS-API: BR-002: sources must name at least one source (type unknown, with a note, counts) (01/rules.json)",
+      "affected_models": [
+        "rules"
+      ]
+    }
+  ],
+  "clarification_questions": [],
+  "fixture_notes": "Demonstrates INVALID_INPUT for a rule with no source (RL-4).",
+  "_comparison": "run_fixtures.py compares status and each finding's finding_id and severity. Model versions and timestamps are computed at run time and appear only in generated-report.json."
+}

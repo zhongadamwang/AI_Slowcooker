@@ -1,0 +1,157 @@
+{
+  "model_path": "01/06",
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-30",
+      "change": "Migrated from the domain model's Business Rules section (BR-040 to BR-043 restated to match their sources; half of BR-044 has no source): add BR-040, add BR-041, add BR-042, add BR-043, add BR-044"
+    }
+  ],
+  "rules": [
+    {
+      "rule_id": "BR-040",
+      "title": "Only Org Model Update writes the orgModel",
+      "statement": "Only the Org Model Update step writes to the orgModel; the other steps produce plans.",
+      "kind": "business-rule",
+      "strength": "must",
+      "applies_to": [
+        {
+          "type": "participant",
+          "ref": "OrgModelUpdate"
+        },
+        {
+          "type": "entity",
+          "ref": "OrgModel"
+        }
+      ],
+      "sources": [
+        {
+          "type": "document",
+          "document": ".github/skills/edps-orgmodel-update/SKILL.md",
+          "location": "Intent",
+          "quote": "This is the only skill that writes organizational model documents from project analysis."
+        }
+      ],
+      "status": "active"
+    },
+    {
+      "rule_id": "BR-041",
+      "title": "No plan applied before acceptance",
+      "statement": "No plan is applied to the orgModel before it is accepted: by the process owner, or in solo mode by the developer, stated explicitly.",
+      "kind": "business-rule",
+      "strength": "must",
+      "applies_to": [
+        {
+          "type": "participant",
+          "ref": "OrgModelUpdate"
+        },
+        {
+          "type": "entity",
+          "ref": "OrgModelUpdatePlan"
+        },
+        {
+          "type": "entity",
+          "ref": "IntegrationPlan"
+        },
+        {
+          "type": "entity",
+          "ref": "ProcessMergePlan"
+        }
+      ],
+      "sources": [
+        {
+          "type": "document",
+          "document": ".github/skills/edps-orgmodel-update/SKILL.md",
+          "location": "Intent",
+          "quote": "apply a plan only once it is accepted (in `traditional` collaboration mode by the process owner; in `solo` mode by the developer, stated explicitly)"
+        }
+      ],
+      "status": "active"
+    },
+    {
+      "rule_id": "BR-042",
+      "title": "Impact analysis previews first",
+      "statement": "Impact analysis first runs without changing anything; repairs are made only after the user confirms them.",
+      "kind": "business-rule",
+      "strength": "must",
+      "applies_to": [
+        {
+          "type": "participant",
+          "ref": "ImpactAnalysis"
+        },
+        {
+          "type": "entity",
+          "ref": "ImpactReport"
+        }
+      ],
+      "sources": [
+        {
+          "type": "document",
+          "document": ".github/skills/edps-change-impact-analysis/SKILL.md",
+          "location": "Step 5, What-If vs Apply Mode",
+          "quote": "Generate reports (Step 6) without modifying any files."
+        },
+        {
+          "type": "document",
+          "document": ".github/skills/edps-change-impact-analysis/SKILL.md",
+          "location": "Step 5, Apply Mode",
+          "quote": "Apply the following safe navigational fixes **only** after user confirmation."
+        }
+      ],
+      "status": "active"
+    },
+    {
+      "rule_id": "BR-043",
+      "title": "Critical risk reported as high with a flag",
+      "statement": "A CRITICAL risk is reported as HIGH with the critical flag set.",
+      "kind": "entity-constraint",
+      "strength": "must",
+      "applies_to": [
+        {
+          "type": "entity",
+          "ref": "ImpactReport"
+        }
+      ],
+      "sources": [
+        {
+          "type": "document",
+          "document": ".github/skills/edps-change-impact-analysis/SKILL.md",
+          "location": "Risk levels table",
+          "quote": "capped at High with `critical_flag: true` to preserve visibility"
+        }
+      ],
+      "status": "active"
+    },
+    {
+      "rule_id": "BR-044",
+      "title": "Change records keep their IDs",
+      "statement": "A change record keeps its ID, and a rejected change stays recorded.",
+      "kind": "entity-constraint",
+      "strength": "must",
+      "applies_to": [
+        {
+          "type": "entity",
+          "ref": "ChangeRecord"
+        },
+        {
+          "type": "transition",
+          "ref": "ChangeRecord: Proposed --> Rejected"
+        }
+      ],
+      "sources": [
+        {
+          "type": "document",
+          "document": ".github/skills/edps-change-management/SKILL.md",
+          "location": "Change ID Management",
+          "quote": "Verify ID uniqueness before document creation"
+        },
+        {
+          "type": "unknown",
+          "note": "For the rejected change: searched edps-change-management/SKILL.md and PRJ-10's target structure; first written in 01/06's domain model by PRJ-10 (owner decision 9)."
+        }
+      ],
+      "status": "active"
+    }
+  ],
+  "generated_at": "2026-12-30T00:00:00Z"
+}

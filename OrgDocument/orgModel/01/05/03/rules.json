@@ -1,0 +1,178 @@
+{
+  "model_path": "01/05/03",
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-30",
+      "change": "Migrated from the domain model's Business Rules section: add BR-035, add BR-036, add BR-037, add BR-038, add BR-039"
+    }
+  ],
+  "rules": [
+    {
+      "rule_id": "BR-035",
+      "title": "Screens trace through the UI model",
+      "statement": "A screen never refers to a domain entity directly; it traces to a UI model entry.",
+      "kind": "entity-constraint",
+      "strength": "must",
+      "applies_to": [
+        {
+          "type": "participant",
+          "ref": "InventoryGeneration"
+        },
+        {
+          "type": "entity",
+          "ref": "ScreenInventory"
+        },
+        {
+          "type": "entity",
+          "ref": "UIModel"
+        }
+      ],
+      "sources": [
+        {
+          "type": "document",
+          "document": ".github/skills/edps-model-validatealignment/references/cross-model-alignment-contract.md",
+          "location": "Purpose and Scope",
+          "quote": "It **preserves** every screen's singular `ui_model_ref` (never a direct domain-entity reference)"
+        },
+        {
+          "type": "document",
+          "document": "OrgDocument/orgModel/02/domain-model.md",
+          "location": "Business Rules, rule 1 \"No Direct Domain Reference\" (before this migration)",
+          "project": "PRJ-06"
+        }
+      ],
+      "status": "active"
+    },
+    {
+      "rule_id": "BR-036",
+      "title": "Mockups open without a build step",
+      "statement": "Mockups are standalone HTML, CSS and JavaScript that open without a build step.",
+      "kind": "entity-constraint",
+      "strength": "must",
+      "applies_to": [
+        {
+          "type": "participant",
+          "ref": "MockupGeneration"
+        },
+        {
+          "type": "entity",
+          "ref": "InteractiveMockup"
+        }
+      ],
+      "sources": [
+        {
+          "type": "document",
+          "document": ".github/skills/edps-screen-generatemockup/SKILL.md",
+          "location": "Intent",
+          "quote": "every generated mockup must open directly via `file://`, with zero build step, zero package manager, and zero local server"
+        }
+      ],
+      "status": "active"
+    },
+    {
+      "rule_id": "BR-037",
+      "title": "Regenerate, don't flag",
+      "statement": "When a UI model entry changes, the dependent screens are regenerated with a changelog entry, not just flagged.",
+      "kind": "business-rule",
+      "strength": "must",
+      "applies_to": [
+        {
+          "type": "participant",
+          "ref": "InventoryGeneration"
+        },
+        {
+          "type": "participant",
+          "ref": "LayoutGeneration"
+        },
+        {
+          "type": "participant",
+          "ref": "MockupGeneration"
+        },
+        {
+          "type": "entity",
+          "ref": "UIModel"
+        }
+      ],
+      "sources": [
+        {
+          "type": "requirement",
+          "project": "PRJ-06",
+          "requirement": "R-629a",
+          "document": "OrgDocument/projects/06 - Building UI Prototype skills/artifacts/Analysis/requirements.md",
+          "quote": "all screens/mockups whose UI Model entry changed must be **regenerated**, not merely flagged as stale"
+        },
+        {
+          "type": "decision",
+          "project": "PRJ-06",
+          "decision": "D-11",
+          "document": "OrgDocument/projects/06 - Building UI Prototype skills/artifacts/Analysis/requirements.md"
+        }
+      ],
+      "status": "active"
+    },
+    {
+      "rule_id": "BR-038",
+      "title": "Flows match the mockup",
+      "statement": "The interaction flows and the mockup's real transitions must match.",
+      "kind": "entity-constraint",
+      "strength": "must",
+      "applies_to": [
+        {
+          "type": "participant",
+          "ref": "FlowGeneration"
+        },
+        {
+          "type": "entity",
+          "ref": "InteractionFlow"
+        },
+        {
+          "type": "entity",
+          "ref": "InteractiveMockup"
+        }
+      ],
+      "sources": [
+        {
+          "type": "document",
+          "document": ".github/skills/edps-screen-generateflow/SKILL.md",
+          "location": "Verification",
+          "quote": "must match a working link; local-state transitions must match exercised behavior."
+        }
+      ],
+      "status": "active"
+    },
+    {
+      "rule_id": "BR-039",
+      "title": "Feedback recorded and routed",
+      "statement": "All feedback is recorded and routed to change management; in solo mode it is marked role-played.",
+      "kind": "business-rule",
+      "strength": "must",
+      "applies_to": [
+        {
+          "type": "participant",
+          "ref": "FeedbackDiscussion"
+        },
+        {
+          "type": "entity",
+          "ref": "FeedbackItem"
+        }
+      ],
+      "sources": [
+        {
+          "type": "document",
+          "document": ".github/skills/edps-screen-discussfeedback/SKILL.md",
+          "location": "Purpose",
+          "quote": "capture stakeholder feedback, and route it directly into `edps-change-management`'s existing change-document workflow"
+        },
+        {
+          "type": "document",
+          "document": ".github/skills/edps-screen-discussfeedback/SKILL.md",
+          "location": "Intent",
+          "quote": "the developer may role-play the relevant stakeholder perspective, with assumptions documented inline"
+        }
+      ],
+      "status": "active"
+    }
+  ],
+  "generated_at": "2026-12-30T00:00:00Z"
+}

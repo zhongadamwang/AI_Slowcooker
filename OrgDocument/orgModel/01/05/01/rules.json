@@ -1,0 +1,181 @@
+{
+  "model_path": "01/05/01",
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-30",
+      "change": "Migrated from the domain model's Business Rules section: add BR-024, add BR-025, add BR-026, add BR-027, add BR-028, add BR-029"
+    }
+  ],
+  "rules": [
+    {
+      "rule_id": "BR-024",
+      "title": "Only controls are decomposed",
+      "statement": "Only a control participant may be decomposed (VR-3).",
+      "kind": "business-rule",
+      "strength": "must",
+      "applies_to": [
+        {
+          "type": "participant",
+          "ref": "HierarchyManagement"
+        },
+        {
+          "type": "entity",
+          "ref": "CollaborationDiagram"
+        }
+      ],
+      "sources": [
+        {
+          "type": "document",
+          "document": ".github/skills/edps-diagram-generatecollaboration/SKILL.md",
+          "location": "Hierarchical collaboration diagrams",
+          "quote": "only control-type participants may become sub-processes"
+        }
+      ],
+      "status": "active"
+    },
+    {
+      "rule_id": "BR-025",
+      "title": "One actor sends into a boundary",
+      "statement": "Exactly one external actor sends into a boundary (VR-1), and its first message lands on a boundary participant (VR-2).",
+      "kind": "entity-constraint",
+      "strength": "must",
+      "applies_to": [
+        {
+          "type": "participant",
+          "ref": "DiagramGeneration"
+        },
+        {
+          "type": "entity",
+          "ref": "CollaborationDiagram"
+        }
+      ],
+      "sources": [
+        {
+          "type": "document",
+          "document": ".github/skills/edps-diagram-generatecollaboration/SKILL.md",
+          "location": "Boundary validation rules, VR-1 Single External Interface and VR-2 Boundary-First Reception"
+        }
+      ],
+      "status": "active"
+    },
+    {
+      "rule_id": "BR-026",
+      "title": "Participants share one concern",
+      "statement": "A boundary's participants should share one concern (VR-4).",
+      "kind": "entity-constraint",
+      "strength": "should",
+      "applies_to": [
+        {
+          "type": "participant",
+          "ref": "DiagramGeneration"
+        },
+        {
+          "type": "entity",
+          "ref": "CollaborationDiagram"
+        }
+      ],
+      "sources": [
+        {
+          "type": "document",
+          "document": ".github/skills/edps-diagram-generatecollaboration/SKILL.md",
+          "location": "Boundary validation rules, VR-4 (a warning)"
+        }
+      ],
+      "status": "active"
+    },
+    {
+      "rule_id": "BR-027",
+      "title": "Folders named by number",
+      "statement": "Folders are named by number only; a model's name comes from its main.md heading.",
+      "kind": "entity-constraint",
+      "strength": "must",
+      "applies_to": [
+        {
+          "type": "participant",
+          "ref": "HierarchyManagement"
+        },
+        {
+          "type": "entity",
+          "ref": "ModelFolder"
+        }
+      ],
+      "sources": [
+        {
+          "type": "document",
+          "document": ".github/skills/edps-hierarchy-management/SKILL.md",
+          "location": "Folder naming",
+          "quote": "Process folders (`orgModel/[NN]`) and sub-model folders (`[NN]`) are named by their two-digit number only"
+        },
+        {
+          "type": "document",
+          "document": ".github/skills/edps-hierarchy-management/SKILL.md",
+          "location": "Folder naming",
+          "quote": "A model's name lives in the first heading of its `main.md` (`# [NN] - [Name]`)"
+        }
+      ],
+      "status": "active"
+    },
+    {
+      "rule_id": "BR-028",
+      "title": "Filled documents not overwritten",
+      "statement": "A filled document is never overwritten by a stub generator without confirmation.",
+      "kind": "business-rule",
+      "strength": "must",
+      "applies_to": [
+        {
+          "type": "participant",
+          "ref": "DocumentationAutomation"
+        },
+        {
+          "type": "entity",
+          "ref": "ModelFolder"
+        }
+      ],
+      "sources": [
+        {
+          "type": "document",
+          "document": ".github/skills/edps-documentation-automation/SKILL.md",
+          "location": "2b. Content Guard Pre-Check",
+          "quote": "[filename] already contains generated content. Overwrite? (y/N)"
+        }
+      ],
+      "status": "active"
+    },
+    {
+      "rule_id": "BR-029",
+      "title": "Metadata refreshed before the map",
+      "statement": "The metadata is refreshed before the map is built.",
+      "kind": "business-rule",
+      "strength": "must",
+      "applies_to": [
+        {
+          "type": "participant",
+          "ref": "HierarchyManagement"
+        },
+        {
+          "type": "participant",
+          "ref": "OrgModelMapBuild"
+        },
+        {
+          "type": "entity",
+          "ref": "HierarchyMetadata"
+        },
+        {
+          "type": "entity",
+          "ref": "OrgModelMapPage"
+        }
+      ],
+      "sources": [
+        {
+          "type": "document",
+          "document": ".github/skills/edps-org-model-map/SKILL.md",
+          "location": "Inputs",
+          "quote": "Refresh them first when the orgModel has changed"
+        }
+      ],
+      "status": "active"
+    }
+  ],
+  "generated_at": "2026-12-30T00:00:00Z"
+}

@@ -3,8 +3,8 @@ name: edps-api-generatemodel
 description: Generate or revise the API Model of a software-typed boundary that other systems use - one operation per message an automated actor sends into the boundary in its collaboration diagram, each traced to its callers, use case, the domain entities it reads and changes, its request and response data and its errors - written as api-model.json and api-model.md beside the boundary's UI model. Keeps operation IDs stable on revision and checks the file's shape with a bundled script. Use after edps-usecase-generatemodel for a software boundary with an automated actor, when the user asks how a system used only by other systems is modelled or which operations a boundary offers, or when a boundary's use-case, domain or collaboration model changed; edps-model-validatealignment then checks it against the other models.
 license: MIT
 metadata:
-  version: 1.0.0
-  last-updated: "2026-12-27"
+  version: 1.1.0
+  last-updated: "2026-12-30"
 ---
 
 # API Generate Model
@@ -51,7 +51,7 @@ Written into the boundary's own folder, beside `ui-model.json`:
         { "name": "externalReference", "type": "string", "description": "The caller's own order number" }
       ],
       "response": [{ "name": "orderId", "entity_ref": "E-001", "property": "orderId" }],
-      "errors": [{ "code": "UNKNOWN_CUSTOMER", "condition": "No Customer with that id" }]
+      "errors": [{ "code": "UNKNOWN_CUSTOMER", "condition": "No Customer with that id", "rule_ref": "BR-012" }]
     }
   ]
 }
@@ -65,7 +65,7 @@ Written into the boundary's own folder, beside `ui-model.json`:
 | `use_case_refs` | At least one `use_case_id` of this boundary's use-case model |
 | `reads`, `changes` | Entity references, resolved as UI entries' `domain_entity_refs` are (contract Section 1.1) |
 | `request`, `response` | Fields, each with an `entity_ref` (optionally a `property`) or a plain `type` for data that is not an entity's |
-| `errors` | A `code`, unique within the operation, and the `condition` in plain words |
+| `errors` | A `code`, unique within the operation, and the `condition` in plain words; `rule_ref` when a rule of this boundary or an ancestor states the condition (contract Section 3.5) |
 | `generation_note` | Only when a decision needs explaining |
 
 Authentication, versioning, transport details (paths, verbs, status codes), an OpenAPI export and code generation are out of scope.
@@ -98,7 +98,7 @@ For each message, write one operation:
 - `use_case_refs`: the use case whose script describes that step; read the Main Flow of the scripts whose primary actor is the caller
 - `reads` and `changes`: the entities that step's script lines cite, split by whether the step only looks them up or records something
 - `request` and `response`: what the caller supplies and gets back, as fields of those entities wherever they are; a plain `type` only for data no entity holds
-- `errors`: one per Alternative / Exception path of the script that stops the step, with a short upper-case code
+- `errors`: one per Alternative / Exception path of the script that stops the step, with a short upper-case code; when the path cites a rule (`*(Rule: BR-###)*`), give the error that `rule_ref`
 
 Use only entity IDs the scripts cite and the domain model defines. Never cite an entity of another boundary.
 
@@ -128,6 +128,7 @@ python3 .github/skills/edps-workflow-orchestrator/scripts/run_gate.py edps-api-g
 - An API model only for a software boundary with an automated actor.
 - Every message an automated actor sends into the entry participant has exactly one operation, and every operation answers one.
 - Every operation names its callers and at least one use case; every entity reference is defined in this boundary's domain model or shared with its process.
+- Every `rule_ref` names an active rule of this boundary or an ancestor.
 - Existing `operation_id`s are unchanged for operations that still apply.
 - `api-model.md` was written by `--render` from the current JSON.
 

@@ -75,6 +75,19 @@ class ReadTest(unittest.TestCase):
         self.assertEqual(r["lifecycles"][0]["states"]["Waiting"], "Waiting on customer")
 
 
+class TransitionRulesTest(unittest.TestCase):
+    def test_citations_are_read(self):
+        text = model(TICKET + "**Transition rules**: Open --> Closed: BR-001 · Closed --> Open: BR-002, BR-003\n\n")
+        r = lf.read(text)
+        self.assertEqual(r["findings"], [])
+        self.assertEqual([(c["from"], c["to"], c["rules"]) for c in r["lifecycles"][0]["rules"]],
+                         [("Open", "Closed", ["BR-001"]), ("Closed", "Open", ["BR-002", "BR-003"])])
+
+    def test_lc9_badly_written_or_no_such_transition(self):
+        self.assertEqual(codes(model(TICKET + "**Transition rules**: Open --> Closed: rule one\n\n")), ["LC-9"])
+        self.assertEqual(codes(model(TICKET + "**Transition rules**: Open --> Open: BR-001\n\n")), ["LC-9"])
+
+
 class LabelTest(unittest.TestCase):
     def test_kinds_of_label(self):
         self.assertEqual(lf.split_label("Update status / Close it"), ("messages", ["Update status", "Close it"]))

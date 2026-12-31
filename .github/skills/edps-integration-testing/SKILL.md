@@ -3,8 +3,8 @@ name: edps-integration-testing
 description: Verify the EDPS skill suite end to end by running its executable checks - skill frontmatter and links, catalogue and gate ID consistency, gate definition lint, every unit test suite, the alignment validator fixtures - and optionally every completion gate of an archetype against a real project, written as integration-test-report.md/.json. Use after changing any skill, gate, script, or the orchestrator's catalogue; before merging or releasing skill changes; or when the user asks whether the skills still work together or where a project stands across all its gates.
 license: MIT
 metadata:
-  version: 2.0.0
-  last-updated: "2026-11-17"
+  version: 2.0.1
+  last-updated: "2026-12-30"
 ---
 
 # Integration Testing

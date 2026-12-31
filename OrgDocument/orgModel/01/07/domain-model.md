@@ -83,7 +83,4 @@ classDiagram
 
 ## Business Rules
 
-1. Groups B and C are BLOCKED when the hierarchy is INVALID.
-2. Auto-fix repairs only metadata and navigation links, never structural errors.
-3. Every failure names its rule and the skill that fixes it.
-4. The boundary rules are owned by 05/01; this stage only calls them.
+This model's rules are in [rules.md](rules.md): BR-045 to BR-048.

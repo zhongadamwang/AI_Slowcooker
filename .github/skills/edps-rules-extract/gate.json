@@ -1,0 +1,99 @@
+{
+  "$schema": "https://edps.dev/schemas/gate/v1.0.0",
+  "skill_id": "S47",
+  "skill_name": "edps-rules-extract",
+  "version": "1.0.0",
+  "gate_type": "completion",
+  "severity": "hard",
+  "description": "Validates that a project's business rules and constraints have been proposed for the orgModel, each with its kind, strength, home model and at least one trace-only source, ready for the owner to accept.",
+  "checks": [
+    {
+      "id": "proposal_files_exist",
+      "type": "artifact_existence",
+      "severity": "hard",
+      "description": "rules-proposal.json and rules-proposal.md must exist",
+      "artifacts": [
+        "artifacts/Analysis/rules-proposal.json",
+        "artifacts/Analysis/rules-proposal.md"
+      ],
+      "remediation": "Run edps-rules-extract, then rules_model.py --render to write rules-proposal.md"
+    },
+    {
+      "id": "proposal_identity_present",
+      "type": "json_schema",
+      "severity": "hard",
+      "description": "The proposal must name its project and list its proposals (empty when the analysis states no rules)",
+      "file": "artifacts/Analysis/rules-proposal.json",
+      "required_fields": [
+        "project_id",
+        "proposals"
+      ],
+      "remediation": "Write project_id and the proposals array; list candidates judged not to be rules under not_rules"
+    },
+    {
+      "id": "proposals_placed",
+      "type": "json_schema",
+      "severity": "hard",
+      "description": "Every proposal must say what to do, in which model, and why",
+      "file": "artifacts/Analysis/rules-proposal.json",
+      "json_path": "$.proposals[*]",
+      "required_fields": [
+        "action",
+        "model_path",
+        "rule",
+        "reason"
+      ],
+      "remediation": "Give each proposal an action (add, revise, retire), the rule's home model_path and the reason"
+    },
+    {
+      "id": "rules_complete_and_traced",
+      "type": "json_schema",
+      "severity": "hard",
+      "description": "Every proposed rule must carry its statement, kind, strength, targets, status and at least one source",
+      "file": "artifacts/Analysis/rules-proposal.json",
+      "json_path": "$.proposals[*].rule",
+      "required_fields": [
+        "rule_id",
+        "title",
+        "statement",
+        "kind",
+        "strength",
+        "applies_to",
+        "sources",
+        "status"
+      ],
+      "non_empty_fields": [
+        "sources"
+      ],
+      "remediation": "Complete each rule; rules_model.py --check lists what is missing, and an unknown source is written as type unknown with a note"
+    },
+    {
+      "id": "rule_id_format_valid",
+      "type": "content_pattern",
+      "severity": "soft",
+      "description": "Rule IDs should follow the BR-[###] convention",
+      "file": "artifacts/Analysis/rules-proposal.json",
+      "json_path": "$.proposals[*].rule.rule_id",
+      "must_contain_pattern": "^BR-\\d{3}$",
+      "remediation": "Use rules_model.py --next-id for new rules and keep existing IDs on revision"
+    },
+    {
+      "id": "proposal_rendered",
+      "type": "content_pattern",
+      "severity": "hard",
+      "description": "The Markdown proposal must be written by the script",
+      "file": "artifacts/Analysis/rules-proposal.md",
+      "must_contain": [
+        "# Rules Proposal"
+      ],
+      "remediation": "Write rules-proposal.md with rules_model.py --render"
+    }
+  ],
+  "quality_score_weight": 0.07,
+  "bypass_allowed": false,
+  "workflow_archetypes": {
+    "standard": "hard",
+    "rapid": "soft",
+    "compliance": "hard"
+  }
+}

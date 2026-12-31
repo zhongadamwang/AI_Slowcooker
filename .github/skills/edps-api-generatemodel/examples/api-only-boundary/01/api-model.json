@@ -5,7 +5,8 @@
   "source_domain_model": "domain-model.md",
   "source_collaboration": "collaboration.md",
   "generated_at": "2026-12-26T00:00:00Z",
-  "changelog": [{ "version": "1.0", "date": "2026-12-26", "change": "Initial generation from use-case-model.json (UCM-STATUS-API)" }],
+  "changelog": [{ "version": "1.0", "date": "2026-12-26", "change": "Initial generation from use-case-model.json (UCM-STATUS-API)" },
+                { "version": "1.1", "date": "2026-12-30", "change": "OP-001's errors cite the rules they enforce (BR-001, BR-002)" }],
   "operations": [
     {
       "operation_id": "OP-001",
@@ -25,8 +26,8 @@
         { "name": "status", "entity_ref": "E-030", "property": "status" }
       ],
       "errors": [
-        { "code": "UNKNOWN_CUSTOMER", "condition": "No Customer has that id; nothing is recorded" },
-        { "code": "DESCRIPTION_REQUIRED", "condition": "The description is empty" }
+        { "code": "UNKNOWN_CUSTOMER", "condition": "No Customer has that id; nothing is recorded", "rule_ref": "BR-001" },
+        { "code": "DESCRIPTION_REQUIRED", "condition": "The description is empty", "rule_ref": "BR-002" }
       ]
     },
     {

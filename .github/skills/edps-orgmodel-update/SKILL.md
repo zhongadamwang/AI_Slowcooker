@@ -1,10 +1,10 @@
 ---
 name: edps-orgmodel-update
-description: Apply accepted changes to the organization's model documents in OrgDocument/orgModel - process overviews, domain models with class diagrams, process flows, collaboration diagrams, vocabulary, and test case lists - from a project's domain analysis and the accepted plans of edps-process-merge, edps-model-integration, and edps-process-findtopandupdate, without overwriting files edps-documentation-automation owns, and record what changed in orgmodel-update-summary.md. The only skill that writes the orgModel from project analysis. Use when analysis or an accepted integration plan should now be reflected in the organizational model, or when the user asks to update the orgModel, vocabulary, or test case list.
+description: Apply accepted changes to the organization's model documents in OrgDocument/orgModel - process overviews, domain models with class diagrams, process flows, collaboration diagrams, vocabulary, test case lists and each model's business rules - from a project's domain analysis and the accepted plans of edps-process-merge, edps-model-integration, edps-process-findtopandupdate and edps-rules-extract, without overwriting files edps-documentation-automation owns, and record what changed in orgmodel-update-summary.md. The only skill that writes the orgModel from project analysis. Use when analysis or an accepted integration plan should now be reflected in the organizational model, or when the user asks to update the orgModel, vocabulary, or test case list.
 license: MIT
 metadata:
-  version: 1.6.0
-  last-updated: "2026-12-26"
+  version: 1.7.0
+  last-updated: "2026-12-30"
 ---
 
 # OrgModel Update
@@ -61,6 +61,7 @@ edps-domain-alignentities   ├─→ edps-orgmodel-update ─→ vocabulary.md,
 - **Existing**: `OrgDocument/orgModel/[NN]/` (existing organizational model content)
 - **Diagram Updates**: Class diagram updates triggered by domain alignment results
 - **Accepted plans** (when the integration skills ran): `process-integration-plan.md` (from `edps-process-merge`), `model-integration.json` (from `edps-model-integration`), `orgmodel-update-plan.md` (from `edps-process-findtopandupdate`)
+- **Accepted rules** (when `edps-rules-extract` ran): `rules-proposal.json`, applied by [Rules](#rules)
 
 ## Outputs
 **Files Updated/Generated:**
@@ -70,6 +71,7 @@ edps-domain-alignentities   ├─→ edps-orgmodel-update ─→ vocabulary.md,
 - `OrgDocument/orgModel/[NN]/collaboration.md` - Updated collaboration diagrams
 - `OrgDocument/orgModel/[NN]/vocabulary.md` - Updated terminology consistency mapping
 - `OrgDocument/orgModel/[NN]/test-case-list.md` - Updated test case master list
+- `rules.md` / `rules.json` in each model folder an accepted rule belongs to, and that model's `domain-model.md` Business Rules pointer (see [Rules](#rules))
 - `OrgDocument/projects/[NN] - [Project Name]/artifacts/Analysis/orgmodel-update-summary.md` - Change summary and validation report
 
 ### Update Summary Structure (`orgmodel-update-summary.md`)
@@ -99,6 +101,7 @@ edps-domain-alignentities   ├─→ edps-orgmodel-update ─→ vocabulary.md,
 ### Validation Results
 - [ ] Entity references: [N] HE-1 errors, [N] HE-2 warnings (details below)
 - [ ] Entity lifecycles: [N] LC errors, [N] LC warnings (details below)
+- [ ] Rules: [N] added, [N] revised, [N] retired; [N] RL errors, [N] RL warnings (details below)
 - [ ] Cross-reference integrity maintained
 - [ ] Terminology consistency verified
 - [ ] Process flow completeness validated
@@ -236,6 +239,24 @@ A class added by an accepted change goes into its **home**, not into the process
 
 These are targeted edits: add rows, class blocks, relationship lines and participants, and keep everything else in the file, including in hierarchy-managed folders (see the guard's exception below).
 
+#### Rules
+
+Business rules and constraints live in each model's `rules.json`, with `rules.md` written from it, and the model's `domain-model.md` keeps its `## Business Rules` heading with a one-line pointer instead of a list (contract Section 3.5). They come from an accepted `rules-proposal.json` of `edps-rules-extract`; never write a rule straight into a domain model.
+
+1. **Apply the accepted proposals** with the script, which adds, revises or retires each accepted rule in its home model, adds one changelog entry per changed model, renders `rules.md` and writes the pointer. It checks the whole proposal first and writes nothing if any accepted item cannot be applied (an `add` of an existing ID, a `revise` or `retire` of a missing one, a model folder that does not exist):
+   ```bash
+   python3 .github/skills/edps-rules-extract/scripts/apply_rules.py "OrgDocument/projects/[NN] - [Project Name]/artifacts/Analysis/rules-proposal.json" \
+       --orgmodel OrgDocument/orgModel --accept-all --change "Rules from PRJ-[NN]"
+   ```
+   Use `--accept BR-014,BR-015` when only some proposals were accepted, and `--dry-run` to preview. Never delete a rule: a retired rule stays in its file so its ID is never reused.
+2. **Check** the rules and every citation of them, and fix an error this run caused before finishing:
+   ```bash
+   python3 .github/skills/edps-rules-extract/scripts/check_rules.py OrgDocument/orgModel
+   ```
+3. **Report** each model changed, each rule ID applied and the RL findings in a `### Rules` section of `orgmodel-update-summary.md`.
+
+These are targeted edits, allowed in hierarchy-managed folders (see the guard's exception below): the script touches only `rules.json`, `rules.md` and the Business Rules section of the same folder's `domain-model.md`.
+
 #### Diagram-Text Synchronization
 - **Entity alignment**: Ensure diagram entities match textual descriptions
 - **Attribute consistency**: Sync diagram attributes with detailed attribute lists  
@@ -295,6 +316,7 @@ The checks are `edps-hierarchy-validation`'s HE-1 (Entity Participant Resolves),
    - **Do NOT generate** `main.md`, `process.md`, `collaboration.md`, or `domain-model.md` directly.
    - Instead, write all proposed additions (new domain entities, aligned concepts, process notes) to `[folder]/pending-orgmodel-updates.md` using the format below.
    - Log a recommendation: *"Re-run `edps-documentation-automation` with the updated `domain-concepts.json` as context to incorporate these changes into the hierarchy-managed files."*
+   - **Exception — rules**: applying accepted rules by [Rules](#rules) is allowed in a hierarchy-managed folder; it writes only `rules.json`, `rules.md` and the domain model's Business Rules pointer.
    - **Exception — class placement**: the targeted edits of [Class Placement](#class-placement) are allowed in a hierarchy-managed folder, in the `domain-model.md` of the class's home and, when the accepted change names the control that uses the class, its `collaboration.md`. They add; they never regenerate or rewrite other content.
    - **Exception — `--force-overwrite` flag**: When `edps-orgmodel-update` is invoked with `--force-overwrite`, skip the guard and overwrite all files unconditionally. Use only for deliberate full regeneration in controlled workflows.
 3. **If the folder is NOT hierarchy-managed** (no metadata file, or a file with no decomposition) → generate all files normally per existing behavior.
