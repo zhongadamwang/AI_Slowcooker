@@ -119,6 +119,19 @@ Never edit `rules-proposal.md` by hand; render it again.
 
 Show the owner `rules-proposal.md`: the proposed rules by model, and the candidates judged not to be rules. In solo mode the developer accepts it, stated explicitly. `edps-orgmodel-update` then applies the accepted proposals: it writes each model's `rules.json`, renders its `rules.md`, replaces the domain model's Business Rules list with a pointer, and runs the checks.
 
+## Check the orgModel's rules
+
+`check_rules.py` checks every `rules.json` in the orgModel and every citation of a rule (contract Section 3.5, RL-1 to RL-10), for the whole tree or one model folder. `edps-orgmodel-update` runs it after applying rules, and the alignment round runs it for its boundaries, where its errors fail the round and its warnings do not:
+
+```bash
+python3 .github/skills/edps-rules-extract/scripts/check_rules.py OrgDocument/orgModel
+python3 .github/skills/edps-rules-extract/scripts/check_rules.py OrgDocument/orgModel --folder 01/06 --json
+```
+
+Errors: a bad shape or `model_path` (RL-1), an ID used twice (RL-2), a target not in the rule's model (RL-3), a missing source (RL-4), a project ID or link in a statement (RL-5), a citation of a missing, retired or out-of-scope rule (RL-8). Warnings: a rule that applies to nothing (RL-6), the same statement in two models (RL-7), a Business Rules section that still lists rules or names IDs `rules.json` does not have (RL-9), a link into a project's `artifacts/` outside a trace place (RL-10). An `[UNRESOLVED` marker in a target or citation needs clarification.
+
+`apply_rules.py` is the write `edps-orgmodel-update` makes for an accepted proposal; see that skill's Rules section.
+
 ## Quality checks
 
 - Every statement makes sense without opening its source, and contains no requirement ID, project ID or link.

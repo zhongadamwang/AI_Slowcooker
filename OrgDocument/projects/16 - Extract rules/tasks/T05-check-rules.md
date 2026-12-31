@@ -4,7 +4,7 @@
 **Phase**: Phase 3 - Citations and Checks  
 **Priority**: P0-Critical  
 **Estimated Effort**: 1.62 person-days (PERT; calibrated 0.2–0.7 h)  
-**Status**: Not Started  
+**Status**: Complete  
 **Assigned**: Developer  
 **Created**: 2026-12-30  
 **Last Updated**: 2026-12-30
@@ -28,8 +28,8 @@ Covers R-005, R-006, R-012, R-019 (goals SC-001, SC-003).
 
 ## Acceptance Criteria
 
-- [ ] Tests for each check that can fail
-- [ ] Existing validator tests pass unchanged
+- [x] Tests for each check that can fail
+- [x] Existing validator tests pass unchanged
 
 ## Dependencies
 

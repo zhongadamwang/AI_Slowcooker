@@ -3,9 +3,9 @@
 **Project**: 16 - Extract rules
 **Last Updated**: 2026-12-30
 **Total Tasks**: 14
-**Completed**: 3
+**Completed**: 5
 **In Progress**: 0
-**Not Started**: 11
+**Not Started**: 9
 **Blocked**: 0
 
 ## Task List
@@ -15,8 +15,8 @@
 | [T01](T01-rules-design.md) | Design the rules format and its checks | 1 | P0 | Complete | — |
 | [T02](T02-alignment-contract.md) | Add rules to the alignment contract | 2 | P0 | Complete | T01 |
 | [T03](T03-rules-skill.md) | Create the rules extraction skill | 2 | P0 | Complete | T02 |
-| [T04](T04-orgmodel-apply.md) | Apply accepted rules with edps-orgmodel-update | 2 | P0 | Not Started | T03 |
-| [T05](T05-check-rules.md) | Check rules in the alignment round | 3 | P0 | Not Started | T02 |
+| [T04](T04-orgmodel-apply.md) | Apply accepted rules with edps-orgmodel-update | 2 | P0 | Complete | T03 |
+| [T05](T05-check-rules.md) | Check rules in the alignment round | 3 | P0 | Complete | T02 |
 | [T06](T06-cite-rules.md) | Cite rules from use-case scripts and API errors | 3 | P0 | Not Started | T05 |
 | [T07](T07-lifecycle-citations.md) | Let lifecycle transitions cite rules | 3 | P2 | Not Started | T05 |
 | [T08](T08-trace-only.md) | Make source references trace-only and state the context rule | 3 | P1 | Not Started | T02 |
@@ -35,6 +35,8 @@ Schedule set 2026-12-30 ([schedule](../artifacts/Analysis/project-schedule.md)),
 | 2026-12-30 | T01 | 1.62 | about 30 minutes, plus the owner's review |
 | 2026-12-30 | T02 | 1.08 | about 10 minutes |
 | 2026-12-30 | T03 | 1.67 | about 30 minutes, including the starter gate and catalogue row |
+| 2026-12-30 | T04 | 1.62 | about 20 minutes |
+| 2026-12-30 | T05 | 1.62 | about 30 minutes, including RL-8 citations and RL-10 links (check_rules.py does them all) |
 
 ## Blockers
 - None

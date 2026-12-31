@@ -4,7 +4,7 @@
 **Phase**: Phase 2 - Rules Format and Skill  
 **Priority**: P0-Critical  
 **Estimated Effort**: 1.62 person-days (PERT; calibrated 0.2–0.7 h)  
-**Status**: Not Started  
+**Status**: Complete  
 **Assigned**: Developer  
 **Created**: 2026-12-30  
 **Last Updated**: 2026-12-30
@@ -28,8 +28,8 @@ Covers R-009, R-017, R-023 (goals SC-002).
 
 ## Acceptance Criteria
 
-- [ ] Tests for adding rules, a revised rule and the pointer
-- [ ] Existing hierarchy-management and lifecycle tests pass
+- [x] Tests for adding rules, a revised rule and the pointer
+- [x] Existing hierarchy-management and lifecycle tests pass
 
 ## Dependencies
 

@@ -15,7 +15,7 @@ This skill owns the shared contract the modeling skills implement against: [`ref
 
 ## Inputs
 
-- The boundary folders in the round's scope. A boundary folder holds `main.md` (with a `## System Boundary` section) and, alongside it, `domain-model.md`, `use-case-model.json` with its `use-case-scripts/`, and where applicable `ui-model.json`, `api-model.json` and `collaboration.md`.
+- The boundary folders in the round's scope. A boundary folder holds `main.md` (with a `## System Boundary` section) and, alongside it, `domain-model.md`, `use-case-model.json` with its `use-case-scripts/`, and where applicable `ui-model.json`, `api-model.json`, `collaboration.md` and `rules.json`.
 - A round ID that has not been used before in this project (for example `ROUND-003`).
 - The project's `artifacts/Analysis/` folder, where reports are written.
 
@@ -76,9 +76,12 @@ For each boundary in scope:
 | A software boundary with an `automated` actor has `api-model.json` and `collaboration.md`; no other boundary has an API model (contract Section 2.3) | `INVALID_INPUT` |
 | Each API operation's `boundary_ref` is this boundary, its callers are `automated` actors of this boundary, it names at least one use case of this boundary, and its entity references (`reads`, `changes`, fields' `entity_ref`) resolve as UI entries' do | `INVALID_INPUT` |
 | Every message an `automated` actor sends into the entry participant in `collaboration.md` matches exactly one operation, and every operation's `message` is sent by one of its callers (case and repeated spaces ignored; replies and messages inside the boundary are not matched) | `INVALID_INPUT` |
+| The boundary's rules pass `edps-rules-extract`'s `check_rules.py` errors (contract Section 3.5: shape, IDs unique across the orgModel, targets that resolve, sources, statements free of project IDs and links), and every rule its use-case scripts (`*(Rule: BR-###)*`) and API errors (`rule_ref`) cite exists, is active and lives in this boundary or one of its ancestors | `INVALID_INPUT` |
 | No reference carries an `[UNRESOLVED` marker | `NEEDS_CLARIFICATION` |
 
 Entity identity is `(boundary, entity_id)`. Two boundaries may both define `E-002`; that is not a conflict. An unqualified reference resolves against the domain model of the boundary it appears in, then against the classes shared with its whole process: organization master data (the classes `OrgDocument/orgModel/domain-model.md` gives the `Organization` as owner) and the classes its process root defines. The process root is the outermost folder at or above the boundary with a `hierarchy-metadata.json`, so a sub-folder holding its own copy does not cut the process short. A folder outside an orgModel process, with no `hierarchy-metadata.json` at or above it, has none. A qualified reference `<model folder>:<Class>` (folder relative to the process root, `root` for the root) resolves only in the model it names; see the contract's Section 1.1.
+
+Rule warnings (a rule that applies to nothing, the same rule in two models, an unmigrated Business Rules list, a link into a project's artifacts outside a trace place) do not change a round's status; `check_rules.py` reports them.
 
 A software boundary used only by people needs no API model, and is never asked for one. A software boundary with an empty UI model, or with no `ui-model.json` yet, is not a finding: software boundaries do not automatically need screens, and whether `edps-ui-generatemodel` has run is its own gate's concern.
 

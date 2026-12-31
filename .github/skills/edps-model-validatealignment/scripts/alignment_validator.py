@@ -154,6 +154,7 @@ def validate_round(
     load_errors: Optional[list] = None,  # (boundary_id, model, message) for files that exist but could not be read
     api_models: Optional[dict] = None,    # boundary_id -> APIModelDoc | None (None = absent)
     collaborations: Optional[dict] = None,  # boundary_id -> CollaborationDoc | None (None = absent)
+    rule_findings: Optional[dict] = None,   # boundary_id -> check_rules.py findings for its folder
 ) -> AlignmentReport:
     """Decide PASS / NEEDS_CLARIFICATION / INVALID_INPUT per contract Section 4.3,
     resolving every reference against the documents it claims to point at.
@@ -247,6 +248,15 @@ def validate_round(
             if use_case_model is not None:
                 _check_api_model(boundary, api_model, (collaborations or {}).get(bid), use_case_model,
                                  domain_model, (bid, "api") in unreadable, add, clarifications)
+
+        # --- Rules (Section 3.5): errors and clarifications count; warnings do not change the status ---
+        for rf in (rule_findings or {}).get(bid) or []:
+            text = f"{rf['code']} in boundary {bid}: {rf['message']} ({rf['path']})"
+            if rf["level"] == "error":
+                add("error", text, ["rules"], {"boundary_id": bid})
+            elif rf["level"] == "clarification":
+                clarifications.append(f"{text}. Which rule or target is meant?")
+                add("clarification-needed", text, ["rules"], {"boundary_id": bid})
 
     if any(f.severity == "error" for f in findings):
         status = "INVALID_INPUT"
