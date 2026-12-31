@@ -5,6 +5,11 @@
       "version": "1.0",
       "date": "2026-12-30",
       "change": "Migrated from the domain model's Business Rules section (BR-047 and BR-048 restated to stand on their own): add BR-045, add BR-046, add BR-047, add BR-048"
+    },
+    {
+      "version": "1.1",
+      "date": "2026-12-30",
+      "change": "Owner review: revise BR-048"
     }
   ],
   "rules": [
@@ -94,7 +99,7 @@
     {
       "rule_id": "BR-048",
       "title": "Boundary rules are not re-implemented",
-      "statement": "The compliance check uses the boundary validation of model 05/01 and does not re-implement the boundary rules.",
+      "statement": "The compliance check uses the boundary validation of the Process Modeling and Hierarchy model (01/05/01) and does not re-implement the boundary rules.",
       "kind": "business-rule",
       "strength": "must",
       "applies_to": [

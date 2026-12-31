@@ -183,6 +183,12 @@ class CommandTest(unittest.TestCase):
         proposal.write_text(json.dumps(PROPOSAL))
         self.assertEqual(self.run_main("--render", str(proposal))[0], 0)
         self.assertTrue((self.root / "rules-proposal.md").is_file())
+        second = self.root / "rules-proposal-review.json"
+        second.write_text(json.dumps(PROPOSAL))
+        before = (self.root / "rules-proposal.md").stat().st_mtime_ns
+        self.assertEqual(self.run_main("--render", str(second))[0], 0)
+        self.assertTrue((self.root / "rules-proposal-review.md").is_file(), "a second proposal gets its own Markdown")
+        self.assertEqual((self.root / "rules-proposal.md").stat().st_mtime_ns, before)
         self.path.write_text(json.dumps(dict(MODEL, rules="x")))
         self.path.with_name("rules.md").unlink()
         self.assertEqual(self.run_main("--render", str(self.path))[0], 1)

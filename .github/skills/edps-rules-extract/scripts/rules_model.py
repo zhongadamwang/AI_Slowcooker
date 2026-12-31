@@ -12,7 +12,7 @@ Usage:
   python3 rules_model.py --next-id ORGMODEL [--proposal FILE]
 
   --check    report every shape problem, each with its RL code; exit code 1 when there is one
-  --render   write rules.md (or rules-proposal.md) beside FILE, or to --out; participant labels come from the
+  --render   write the Markdown beside FILE under the same name (rules.json gives rules.md), or to --out; participant labels come from the
              model's collaboration.md and the heading from its main.md when they are in the same folder
   --next-id  print the next unused rule ID across every rules.json under ORGMODEL (retired rules included),
              and the IDs a proposal already uses
@@ -324,8 +324,7 @@ def main(argv=None):
     if problems:
         print("\n".join(problems), file=sys.stderr)
         return 1
-    default = "rules-proposal.md" if "proposals" in model else "rules.md"
-    out = Path(args.out) if args.out else Path(args.render).with_name(default)
+    out = Path(args.out) if args.out else Path(args.render).with_suffix(".md")
     out.write_text(render(model, Path(args.render).parent), encoding="utf-8")
     print(f"wrote {out}")
     return 0

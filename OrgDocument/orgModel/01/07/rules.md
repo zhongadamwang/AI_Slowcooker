@@ -25,7 +25,7 @@ Every failure in a check report names its rule and the skill that fixes it.
 - `.github/skills/edps-hierarchy-validation/SKILL.md`, Step 6: "Report them with explicit remediation instructions instead."
 
 ## BR-048 Boundary rules are not re-implemented *(business rule, must)*
-The compliance check uses the boundary validation of model 05/01 and does not re-implement the boundary rules.
+The compliance check uses the boundary validation of the Process Modeling and Hierarchy model (01/05/01) and does not re-implement the boundary rules.
 
 **Applies to**: Compliance Check (participant)  
 **Source**: `.github/skills/edps-diagram-generatecollaboration/SKILL.md`, Overview: "Other skills (`edps-compliance`, `edps-hierarchy-management`, `edps-migration-tools`) apply these rules by reference; they do not restate them."
@@ -35,3 +35,4 @@ The compliance check uses the boundary validation of model 05/01 and does not re
 | Version | Date | Change |
 |---|---|---|
 | 1.0 | 2026-12-30 | Migrated from the domain model's Business Rules section (BR-047 and BR-048 restated to stand on their own): add BR-045, add BR-046, add BR-047, add BR-048 |
+| 1.1 | 2026-12-30 | Owner review: revise BR-048 |
