@@ -4,7 +4,7 @@
 **Phase**: Phase 3 - Citations and Checks  
 **Priority**: P2-Medium  
 **Estimated Effort**: 0.54 person-days (PERT; calibrated 0.1–0.2 h)  
-**Status**: Not Started  
+**Status**: Complete  
 **Assigned**: Developer  
 **Created**: 2026-12-30  
 **Last Updated**: 2026-12-30
@@ -26,8 +26,8 @@ Covers R-011, R-022 (goals SC-003).
 
 ## Acceptance Criteria
 
-- [ ] Tests for a resolved and a missing citation
-- [ ] The orgModel's lifecycles still pass
+- [x] Tests for a resolved and a missing citation
+- [x] The orgModel's lifecycles still pass
 
 ## Dependencies
 

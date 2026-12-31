@@ -3,9 +3,9 @@
 **Project**: 16 - Extract rules
 **Last Updated**: 2026-12-30
 **Total Tasks**: 14
-**Completed**: 5
+**Completed**: 7
 **In Progress**: 0
-**Not Started**: 9
+**Not Started**: 7
 **Blocked**: 0
 
 ## Task List
@@ -17,8 +17,8 @@
 | [T03](T03-rules-skill.md) | Create the rules extraction skill | 2 | P0 | Complete | T02 |
 | [T04](T04-orgmodel-apply.md) | Apply accepted rules with edps-orgmodel-update | 2 | P0 | Complete | T03 |
 | [T05](T05-check-rules.md) | Check rules in the alignment round | 3 | P0 | Complete | T02 |
-| [T06](T06-cite-rules.md) | Cite rules from use-case scripts and API errors | 3 | P0 | Not Started | T05 |
-| [T07](T07-lifecycle-citations.md) | Let lifecycle transitions cite rules | 3 | P2 | Not Started | T05 |
+| [T06](T06-cite-rules.md) | Cite rules from use-case scripts and API errors | 3 | P0 | Complete | T05 |
+| [T07](T07-lifecycle-citations.md) | Let lifecycle transitions cite rules | 3 | P2 | Complete | T05 |
 | [T08](T08-trace-only.md) | Make source references trace-only and state the context rule | 3 | P1 | Not Started | T02 |
 | [T09](T09-classify-rules.md) | Classify the orgModel's existing rules with the owner | 4 | P0 | Not Started | T02 |
 | [T10](T10-migrate-rules.md) | Migrate the orgModel's rules | 4 | P0 | Not Started | T04, T05, T09 |
@@ -37,6 +37,8 @@ Schedule set 2026-12-30 ([schedule](../artifacts/Analysis/project-schedule.md)),
 | 2026-12-30 | T03 | 1.67 | about 30 minutes, including the starter gate and catalogue row |
 | 2026-12-30 | T04 | 1.62 | about 20 minutes |
 | 2026-12-30 | T05 | 1.62 | about 30 minutes, including RL-8 citations and RL-10 links (check_rules.py does them all) |
+| 2026-12-30 | T06 | 1.67 | about 25 minutes |
+| 2026-12-30 | T07 | 0.54 | about 15 minutes |
 
 ## Blockers
 - None

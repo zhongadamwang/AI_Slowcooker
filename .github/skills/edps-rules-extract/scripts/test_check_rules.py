@@ -203,5 +203,19 @@ class CheckRulesTest(unittest.TestCase):
         self.assertIsNotNone(load_round([self.child], self.root).versions["BND-REFUNDS"]["rules_model"])
 
 
+
+class WorkedExampleTest(unittest.TestCase):
+    """The API worked example's rules and the citations of them have no findings, and rules.md is what --render writes."""
+    EXAMPLE = HERE.parents[1] / "edps-api-generatemodel" / "examples" / "api-only-boundary"
+
+    def test_example(self):
+        import rules_model as rm
+        self.assertEqual(cr.check(self.EXAMPLE), [])
+        model = json.loads((self.EXAMPLE / "01" / "rules.json").read_text())
+        self.assertEqual(rm.render(model, self.EXAMPLE / "01"), (self.EXAMPLE / "01" / "rules.md").read_text())
+        cited = (self.EXAMPLE / "01" / "use-case-scripts" / "UC-001.md").read_text().count("*(Rule: ")
+        self.assertEqual(cited, 3)
+
+
 if __name__ == "__main__":
     unittest.main()

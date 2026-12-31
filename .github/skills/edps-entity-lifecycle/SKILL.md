@@ -44,6 +44,7 @@ Reads every `domain-model.md` and `collaboration.md` under `--orgmodel` (default
 | LC-6 | warning | A transition naming a message no collaboration diagram sends to that class |
 | LC-7 | warning | A transition without a label, other than into the final state |
 | LC-8 | warning | An entity that needs a lifecycle and has neither one nor a `Without a lifecycle` row |
+| LC-9 | error | A `**Transition rules**:` entry that is badly written, names a transition the lifecycle lacks, or cites a rule that does not exist, is retired, or is not in the lifecycle's model or one above it |
 
 | Option | Meaning |
 |---|---|

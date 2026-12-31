@@ -24,6 +24,7 @@ sys.path.insert(0, str(HERE.parents[1] / "edps-model-validatealignment" / "scrip
 from alignment_loader import parse_domain_model  # noqa: E402
 
 OPERATION_ID = re.compile(r"^OP-\d{3}$")
+RULE_ID = re.compile(r"^BR-\d{3}$")
 MODEL_FIELDS = ("model_id", "boundary_ref", "changelog", "operations")
 OPERATION_FIELDS = ("operation_id", "name", "caller_refs", "message", "use_case_refs", "reads", "changes",
                     "request", "response", "errors")
@@ -90,6 +91,8 @@ def check(model):
             if not isinstance(err, dict) or not text(err.get("code")) or not text(err.get("condition")):
                 problems.append(f"{at}: an error needs a code and a condition")
                 continue
+            if "rule_ref" in err and not (text(err["rule_ref"]) and RULE_ID.match(err["rule_ref"])):
+                problems.append(f"{at}: rule_ref must be a rule ID like BR-001")
             if err["code"] in codes:
                 problems.append(f"{at}: error code {err['code']} used more than once")
             codes.add(err["code"])
@@ -144,7 +147,10 @@ def render(model, folder=None):
         for kind in ("request", "response"):
             if op[kind]:
                 out += [f"| {kind.title()} | From |", "|---|---|"] + [f"| {f['name']} | {source(f)} |" for f in op[kind]] + [""]
-        if op["errors"]:
+        if any("rule_ref" in e for e in op["errors"]):
+            out += ["| Error | When | Rule |", "|---|---|---|"]
+            out += [f"| {e['code']} | {e['condition']} | {e.get('rule_ref', '—')} |" for e in op["errors"]] + [""]
+        elif op["errors"]:
             out += ["| Error | When |", "|---|---|"] + [f"| {e['code']} | {e['condition']} |" for e in op["errors"]] + [""]
         out += [f"*(Boundary: {bid}; Ref: {', '.join(op['use_case_refs'])})*", ""]
     out += ["## Changelog", "", "| Version | Date | Change |", "|---|---|---|"]

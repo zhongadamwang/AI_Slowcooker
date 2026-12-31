@@ -9,8 +9,10 @@ where the class is defined (references/lifecycle-format.md). This module reads t
   LC-3 error    a lifecycle without exactly one initial transition ([*] --> State)
   LC-4 error    a state that cannot be reached from the initial state
   LC-7 warning  a transition without a label, other than into the final state
+  LC-9 error    a "Transition rules" entry that is not 'From --> To: BR-###' or names a transition the lifecycle lacks
 
-The checks against the collaboration diagrams (LC-5, LC-6, LC-8) are check_lifecycles.py's.
+The checks against the collaboration diagrams (LC-5, LC-6, LC-8), and whether each cited rule exists (LC-9), are
+check_lifecycles.py's.
 
 Usage:
   python3 lifecycle_format.py FILE [FILE ...] [--json]
@@ -26,11 +28,13 @@ from pathlib import Path
 SECTION = "Lifecycles"
 WITHOUT = "Without a lifecycle"
 UNCHANGED = "Changes without a state change"
+RULES = "Transition rules"
+RULE_CITATION = re.compile(r"^(\S+)\s*-->\s*(\S+)\s*:\s*(.+)$")
 SEPARATOR = " / "
 START = "[*]"
 
 LEVELS = {"LC-1": "error", "LC-2": "error", "LC-3": "error", "LC-4": "error", "LC-5": "warning", "LC-6": "warning",
-          "LC-7": "warning", "LC-8": "warning"}
+          "LC-7": "warning", "LC-8": "warning", "LC-9": "error"}
 
 STATE_ID = r"(?:\[\*\]|[A-Za-z_][\w]*)"
 TRANSITION = re.compile(rf"^({STATE_ID})\s*-->\s*({STATE_ID})\s*(?::\s*(.*))?$")
@@ -111,7 +115,7 @@ def parse_block(body, first_line, cls, path=None):
     """One stateDiagram-v2 block → (lifecycle dict, findings). `body` is the list of lines between the fences;
     `first_line` the 1-based file line of body[0]."""
     out = []
-    life = {"class": cls, "line": first_line - 1, "states": {}, "transitions": [], "unchanged": []}
+    life = {"class": cls, "line": first_line - 1, "states": {}, "transitions": [], "unchanged": [], "rules": []}
     lines = [(first_line + k, raw.strip()) for k, raw in enumerate(body)]
     lines = [(n, l) for n, l in lines if l and not l.startswith("%%")]
     if not lines or lines[0][1] != "stateDiagram-v2":
@@ -150,6 +154,23 @@ def parse_block(body, first_line, cls, path=None):
     if in_note:
         out.append(finding("LC-1", lines[-1][0], "a note block is not closed with 'end note'", cls, path))
     return life, out
+
+
+def rule_citations(life, text, line, path=None):
+    """Parse a '**Transition rules**:' line into life["rules"]; LC-9 for a part that is not 'From --> To: BR-###'
+    or names a transition the lifecycle does not have. Whether each rule exists is check_lifecycles.py's check."""
+    out, cls = [], life["class"]
+    for part in (p.strip() for p in text.split(" · ") if p.strip()):
+        m = RULE_CITATION.match(part)
+        ids = [r.strip() for r in m.group(3).split(",") if r.strip()] if m else []
+        if not m or not all(re.fullmatch(r"BR-\d{3}", r) for r in ids):
+            out.append(finding("LC-9", line, f"'{part}' is not 'From --> To: BR-###'", cls, path))
+            continue
+        if not any(t["from"] == m.group(1) and t["to"] == m.group(2) for t in life["transitions"]):
+            out.append(finding("LC-9", line, f"{m.group(1)} --> {m.group(2)} is not a transition of {cls}'s lifecycle", cls, path))
+            continue
+        life["rules"].append({"from": m.group(1), "to": m.group(2), "rules": ids, "line": line})
+    return out
 
 
 def structure_findings(life, path=None):
@@ -211,6 +232,9 @@ def read(text, path=None):
             m = re.match(rf"^\*\*{re.escape(UNCHANGED)}\*\*:\s*(.+)$", lines[k].strip())
             if m:
                 life["unchanged"] += [p.strip() for p in m.group(1).split(SEPARATOR.strip()) if p.strip()]
+            m = re.match(rf"^\*\*{re.escape(RULES)}\*\*:\s*(.+)$", lines[k].strip())
+            if m:
+                found += rule_citations(life, m.group(1), k + 1, path)
         result["findings"] += found
         if not any(f["code"] == "LC-1" for f in found):
             result["findings"] += structure_findings(life, path)

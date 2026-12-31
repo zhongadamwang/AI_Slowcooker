@@ -4,7 +4,7 @@
 **Phase**: Phase 3 - Citations and Checks  
 **Priority**: P0-Critical  
 **Estimated Effort**: 1.67 person-days (PERT; calibrated 0.3–0.8 h)  
-**Status**: Not Started  
+**Status**: Complete  
 **Assigned**: Developer  
 **Created**: 2026-12-30  
 **Last Updated**: 2026-12-30
@@ -28,8 +28,8 @@ Covers R-011, R-012, R-022 (goals SC-003).
 
 ## Acceptance Criteria
 
-- [ ] Tests for a resolved and a missing citation
-- [ ] The worked example passes alignment and still renders exactly
+- [x] Tests for a resolved and a missing citation
+- [x] The worked example passes alignment and still renders exactly
 
 ## Dependencies
 

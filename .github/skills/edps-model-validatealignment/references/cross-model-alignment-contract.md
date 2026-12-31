@@ -194,7 +194,7 @@ Per the Implementation Analysis's Use-Case Script Contract, each script records:
 [What starts this use case]
 
 ## Preconditions
-- [condition, ...]
+- [condition, ...] *(Rule: BR-###, only where a rule states it; Section 3.5)*
 
 ## Main Flow
 1. [Actor/system step, referencing process activities/domain entities where applicable]

@@ -7,6 +7,8 @@ under the orgModel, and reports, besides lifecycle_format.py's structural findin
   LC-5 warning  a message that changes an entity matches no transition or "changes without a state change" entry
   LC-6 warning  a transition names a message no collaboration diagram sends to that class
   LC-8 warning  an entity that needs a lifecycle has neither a lifecycle nor a "Without a lifecycle" row
+  LC-9 error    a transition rule cites a rule that does not exist, is retired, or is not in the lifecycle's model or
+                an ancestor (edps-rules-extract's rules.json files)
 
 A participant's class is its hierarchy-metadata node's domain_class, else its id. A class's home is the domain-model.md
 that defines it, at any level; its lifecycle there covers the messages sent to it from every level. A message changes
@@ -157,8 +159,27 @@ def check(orgmodel):
             where = f"its home {homes[cls]}" if cls in homes else "the domain model that defines it (none found)"
             findings.append(finding("LC-8", None, f"{cls} needs a lifecycle ({'; '.join(needs[cls])}): add one, or a 'Without a lifecycle' row, in {where}",
                                     cls, homes.get(cls)))
+    findings += rule_findings(orgmodel, lifecycles)
     findings.sort(key=lambda f: (f["file"] or "", f["line"] or 0, f["code"]))
     return {"findings": findings, "needs": listed, "lifecycles": sorted(lifecycles)}
+
+
+def rule_findings(orgmodel, lifecycles):
+    """LC-9 for each cited rule that may not be cited from the lifecycle's model (contract Section 3.5)."""
+    cited = [(cls, life, c) for cls, life in lifecycles.items() for c in life.get("rules", [])]
+    if not cited:
+        return []
+    sys.path.insert(0, str(SKILLS / "edps-rules-extract" / "scripts"))
+    from check_rules import cite, load_rules
+    index = load_rules(orgmodel)[0]
+    out = []
+    for cls, life, c in cited:
+        model = Path(life["file"]).parent.relative_to(orgmodel).as_posix()
+        for rid in c["rules"]:
+            why = cite(rid, model, index)
+            if why:
+                out.append(finding("LC-9", c["line"], f"{cls}: {c['from']} --> {c['to']} cites {why}", cls, life["file"]))
+    return out
 
 
 def report(result):

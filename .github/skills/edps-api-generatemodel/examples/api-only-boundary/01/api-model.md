@@ -21,10 +21,10 @@
 | requestId | ServiceRequest (E-030).requestId |
 | status | ServiceRequest (E-030).status |
 
-| Error | When |
-|---|---|
-| UNKNOWN_CUSTOMER | No Customer has that id; nothing is recorded |
-| DESCRIPTION_REQUIRED | The description is empty |
+| Error | When | Rule |
+|---|---|---|
+| UNKNOWN_CUSTOMER | No Customer has that id; nothing is recorded | BR-001 |
+| DESCRIPTION_REQUIRED | The description is empty | BR-002 |
 
 *(Boundary: BND-STATUS-API; Ref: UC-001)*
 
@@ -53,3 +53,4 @@
 | Version | Date | Change |
 |---|---|---|
 | 1.0 | 2026-12-26 | Initial generation from use-case-model.json (UCM-STATUS-API) |
+| 1.1 | 2026-12-30 | OP-001's errors cite the rules they enforce (BR-001, BR-002) |
