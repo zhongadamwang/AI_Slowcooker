@@ -3,8 +3,8 @@ name: edps-requirements-ingest
 description: Turn requirements documents in any format (Markdown, PDF, Word, email, pasted text, meeting notes) into a numbered list of atomic requirements with classification tags, source traceability, and confidence, written as requirements.md and requirements.json. Use when starting analysis on a new project, when the user supplies a requirements or specification document to process, when new source material must be added to an existing requirements set, or before any skill that needs requirements.json (edps-goals-extract, edps-process-w5h, edps-domain-extractconcepts, edps-plan-derivetasks).
 license: MIT
 metadata:
-  version: 1.1.0
-  last-updated: "2026-11-15"
+  version: 1.1.1
+  last-updated: "2026-12-30"
 ---
 
 # Requirements Ingest

@@ -7,7 +7,7 @@ Keep business rules and constraints in the orgModel with the models they govern,
 | Project ID | PRJ-16 |
 | Archetype | flat |
 | Collaboration mode | Solo |
-| Status | Planning — scheduled: 20.14 person-days, about 3–9 hours |
+| Status | Complete — owner signed off 2026-12-31 |
 | Created | 2026-12-30 |
 | Branch | `extract-rules` |
 | Process model | None of its own (flat project; changes the modelling skills and migrates the orgModel's rules) |

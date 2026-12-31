@@ -3,8 +3,8 @@ name: edps-domain-extractconcepts
 description: Extract the domain entities (with attributes and operations), business concepts, terminology, and relationships from a project's requirements, grouped by domain area and traced to requirement IDs, written as domain-concepts.md and domain-concepts.json. Use after edps-requirements-ingest when the user asks for a domain model, the entities or concepts in a set of requirements, a glossary, or a class diagram's raw material; and before edps-domain-alignentities or edps-diagram-generatecollaboration, which read domain-concepts.json.
 license: MIT
 metadata:
-  version: 1.1.0
-  last-updated: "2026-11-15"
+  version: 1.1.1
+  last-updated: "2026-12-30"
 ---
 
 # Domain Extract Concepts

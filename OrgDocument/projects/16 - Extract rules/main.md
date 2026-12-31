@@ -7,7 +7,7 @@ Business rules and constraints are recognised by the analysis skills but stay in
 
 **Archetype**: flat  
 **Collaboration Mode**: Solo  
-**Status**: Planning — Scheduled  
+**Status**: Complete — owner signed off 2026-12-31  
 **Created**: 2026-12-30  
 **Branch**: `extract-rules` (started from `main` at `a66aec8`)  
 
@@ -36,6 +36,6 @@ SC-001 to SC-006 in [goals.md](artifacts/Analysis/goals.md): each model's rules 
 20.14 person-days on the conventional estimates (one person, calendar uncommitted); about 3–9 hours of work at the recorded pace of PRJ-12 to PRJ-15. Milestones M1–M5 in the [milestone plan](artifacts/Analysis/milestone-plan.md); [schedule](artifacts/Analysis/project-schedule.md).
 
 ---
-**Project Status**: Planning — Scheduled  
+**Project Status**: Complete — owner signed off 2026-12-31  
 **Last Updated**: 2026-12-30  
 **Next Steps**: The owner reviews the estimates and schedule; then T01 — design the rules format and its checks, for the owner's approval

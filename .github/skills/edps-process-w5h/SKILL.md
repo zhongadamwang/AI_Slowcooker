@@ -3,8 +3,8 @@ name: edps-process-w5h
 description: Analyse a project's requirements along six dimensions (Who, What, When, Where, Why, How) to surface stakeholders and their roles, functional scope, timing, operating context, business rationale, and implementation approach, written as w5h-analysis.md and w5h-analysis.json. Use after edps-requirements-ingest when the user asks who is involved or affected, wants a stakeholder analysis, wants the requirements examined from several perspectives, or needs gaps in the requirements exposed before domain modeling or planning.
 license: MIT
 metadata:
-  version: 1.1.0
-  last-updated: "2026-11-15"
+  version: 1.1.1
+  last-updated: "2026-12-30"
 ---
 
 # Process W5H Analysis

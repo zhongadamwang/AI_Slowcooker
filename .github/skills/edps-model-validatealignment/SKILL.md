@@ -3,8 +3,8 @@ name: edps-model-validatealignment
 description: Validate that a boundary's domain, use-case, UI and API models agree on the entities and system boundaries they reference, and that its API model's operations match the messages other systems send it, at the end of every modeling round. Runs a deterministic validator over the real boundary folders and reports PASS, NEEDS_CLARIFICATION, or INVALID_INPUT with item-level findings and clarification questions. Owns the shared cross-model alignment contract. Use after edps-usecase-generatemodel, edps-ui-generatemodel or edps-api-generatemodel has run, after any model in a boundary was edited, when resuming a project to check whether an earlier PASS is stale, or when asked whether the models are aligned. Does not generate models itself.
 license: MIT
 metadata:
-  version: 1.2.0
-  last-updated: "2026-12-24"
+  version: 1.3.0
+  last-updated: "2026-12-30"
 ---
 
 # Model Validate Alignment

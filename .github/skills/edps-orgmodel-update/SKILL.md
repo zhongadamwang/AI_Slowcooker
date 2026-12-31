@@ -3,8 +3,8 @@ name: edps-orgmodel-update
 description: Apply accepted changes to the organization's model documents in OrgDocument/orgModel - process overviews, domain models with class diagrams, process flows, collaboration diagrams, vocabulary, test case lists and each model's business rules - from a project's domain analysis and the accepted plans of edps-process-merge, edps-model-integration, edps-process-findtopandupdate and edps-rules-extract, without overwriting files edps-documentation-automation owns, and record what changed in orgmodel-update-summary.md. The only skill that writes the orgModel from project analysis. Use when analysis or an accepted integration plan should now be reflected in the organizational model, or when the user asks to update the orgModel, vocabulary, or test case list.
 license: MIT
 metadata:
-  version: 1.6.0
-  last-updated: "2026-12-26"
+  version: 1.7.0
+  last-updated: "2026-12-30"
 ---
 
 # OrgModel Update

@@ -3,8 +3,8 @@ name: edps-usecase-generatemodel
 description: Generate or revise the use-case model of one system boundary, software or not - its actors (defined relative to that boundary), its use cases each traced to requirements, and a detailed script per use case (trigger, preconditions, main flow, alternatives, postconditions) - written as use-case-model.md, use-case-model.json, and use-case-scripts/ beside the boundary's domain and process models. Use when modeling who interacts with a boundary and how, when the user asks for use cases or use-case scripts, after edps-hierarchy-management has created a boundary and its boundary_type is declared, or when a boundary's domain or process model changed; and before edps-ui-generatemodel, which reads it.
 license: MIT
 metadata:
-  version: 0.2.1
-  last-updated: "2026-12-26"
+  version: 0.3.0
+  last-updated: "2026-12-30"
 ---
 
 # Use Case Generate Model

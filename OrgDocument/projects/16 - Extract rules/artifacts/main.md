@@ -10,3 +10,4 @@ Supporting materials and analysis outputs for project 16 - Extract rules.
 - [`Changes/`](Changes/main.md) — Numbered change documents
 - [`Sample Data/`](Sample%20Data/main.md) — Example models used to build and test the rules format
 - [`Testing/`](Testing/main.md) — Test plans and results
+- [`Documentation/`](Documentation/main.md) — The change summary written at the project's close

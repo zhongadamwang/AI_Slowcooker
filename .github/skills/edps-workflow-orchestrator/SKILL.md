@@ -4,7 +4,7 @@ description: Run an EDPS workflow end to end across sessions - choose the standa
 license: MIT
 metadata:
   version: 2.5.0
-  last-updated: "2026-12-25"
+  last-updated: "2026-12-30"
 ---
 
 # EDPS Workflow Orchestrator
@@ -653,7 +653,7 @@ Both skills read the same Skill Catalogue. The navigator answers single requests
 ---
 
 **Version History**:
-- **2.5.0** (2026-12-30): Placed `edps-rules-extract` (S47, Domain) in the standard workflow after S06, alongside S07; it proposes a project's business rules for the orgModel, and S26 applies the accepted ones.
+- **2.5.0** (2026-12-30): Placed `edps-rules-extract` (S47, Domain) in the standard workflow after S06, alongside S07; it proposes a project's business rules for the orgModel, and S26 applies the accepted ones. Added the Context Rule: agents work from the orgModel, and source references are for tracing only (cross-model alignment contract Section 3.6).
 - **2.4.0** (2026-12-26): Catalogued `edps-api-generatemodel` (S46, Design & Visualization), which writes the API Model of a software boundary that other systems use; it runs after S32 for a software boundary with an automated actor, alongside S40, and S39 validates it in the modeling round.
 - **2.3.0** (2026-12-25): Catalogued `edps-entity-lifecycle` (S45, Domain), which reads and checks entity lifecycles in the domain models; a utility run on demand.
 - **2.2.0** (2026-12-25): Catalogued `edps-model-navigation` (S44, Visualization), which builds the map and navigator per model level; a utility run on demand.

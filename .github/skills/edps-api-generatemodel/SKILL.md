@@ -3,8 +3,8 @@ name: edps-api-generatemodel
 description: Generate or revise the API Model of a software-typed boundary that other systems use - one operation per message an automated actor sends into the boundary in its collaboration diagram, each traced to its callers, use case, the domain entities it reads and changes, its request and response data and its errors - written as api-model.json and api-model.md beside the boundary's UI model. Keeps operation IDs stable on revision and checks the file's shape with a bundled script. Use after edps-usecase-generatemodel for a software boundary with an automated actor, when the user asks how a system used only by other systems is modelled or which operations a boundary offers, or when a boundary's use-case, domain or collaboration model changed; edps-model-validatealignment then checks it against the other models.
 license: MIT
 metadata:
-  version: 1.0.0
-  last-updated: "2026-12-27"
+  version: 1.1.0
+  last-updated: "2026-12-30"
 ---
 
 # API Generate Model

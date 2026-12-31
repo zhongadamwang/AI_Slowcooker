@@ -3,8 +3,8 @@ name: edps-skill-navigator
 description: Recommend which EDPS skill or sequence of skills fits a request, and what to run next on a project, by matching the request against the skill catalogue and checking which artifacts the project already has - then run the chosen skill if the user agrees. Use when the user asks which skill to use, what to do next, how to get from what they have to what they want (for example "turn these notes into a schedule"), or describes a goal in general terms without naming a skill. For running and tracking a whole multi-skill workflow with saved state, use edps-workflow-orchestrator.
 license: MIT
 metadata:
-  version: 3.1.0
-  last-updated: "2026-12-15"
+  version: 3.2.0
+  last-updated: "2026-12-30"
 ---
 
 # EDPS Skill Navigator

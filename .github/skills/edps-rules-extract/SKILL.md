@@ -3,7 +3,7 @@ name: edps-rules-extract
 description: Extract a project's business rules and constraints from its analysis - sanitized requirements, requirements, goals, W5H analysis and domain concepts - and propose them for the orgModel, each stated once in plain business language with its kind, strength, the model it belongs to, what it applies to and a trace-only reference to its source, as rules-proposal.json and rules-proposal.md for the owner to accept. Keeps rule IDs stable on revision, retires instead of deleting, and checks shapes with a bundled script; edps-orgmodel-update then writes the accepted rules into each model's rules.md and rules.json. Use after edps-domain-extractconcepts when a project's requirements state rules, limits, approvals or conditions, when the user asks where a process's business rules are or wants them kept in the model, or when a model's rules changed.
 license: MIT
 metadata:
-  version: 0.1.0
+  version: 1.0.0
   last-updated: "2026-12-30"
 ---
 
