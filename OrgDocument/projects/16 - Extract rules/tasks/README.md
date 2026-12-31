@@ -1,6 +1,6 @@
 # Tasks — 16 - Extract rules
 
-No tasks yet. Tasks will be derived from the approved requirements.
+14 tasks (T01-T14) in 5 phases, derived from requirements R-001 to R-024 and goals SC-001 to SC-006; see the [task breakdown](../artifacts/Analysis/task-breakdown.md).
 
 - Tracking: [task-tracking.md](task-tracking.md)
 - Template: [task-template.md](task-template.md)

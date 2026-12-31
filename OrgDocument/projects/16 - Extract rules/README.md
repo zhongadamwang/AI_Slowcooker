@@ -7,7 +7,7 @@ Keep business rules and constraints in the orgModel with the models they govern,
 | Project ID | PRJ-16 |
 | Archetype | flat |
 | Collaboration mode | Solo |
-| Status | Initialized — requirements approved, open questions answered |
+| Status | Planning — 14 tasks defined |
 | Created | 2026-12-30 |
 | Branch | `extract-rules` |
 | Process model | None of its own (flat project; changes the modelling skills and migrates the orgModel's rules) |

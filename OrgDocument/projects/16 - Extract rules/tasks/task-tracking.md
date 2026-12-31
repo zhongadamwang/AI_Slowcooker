@@ -2,21 +2,33 @@
 
 **Project**: 16 - Extract rules
 **Last Updated**: 2026-12-30
-**Total Tasks**: 0
+**Total Tasks**: 14
 **Completed**: 0
 **In Progress**: 0
-**Not Started**: 0
+**Not Started**: 14
 **Blocked**: 0
 
 ## Task List
 
 | Task | Title | Phase | Priority | Status | Depends On |
 |---|---|---|---|---|---|
-
-No tasks yet.
+| [T01](T01-rules-design.md) | Design the rules format and its checks | 1 | P0 | Not Started | — |
+| [T02](T02-alignment-contract.md) | Add rules to the alignment contract | 2 | P0 | Not Started | T01 |
+| [T03](T03-rules-skill.md) | Create the rules extraction skill | 2 | P0 | Not Started | T02 |
+| [T04](T04-orgmodel-apply.md) | Apply accepted rules with edps-orgmodel-update | 2 | P0 | Not Started | T03 |
+| [T05](T05-check-rules.md) | Check rules in the alignment round | 3 | P0 | Not Started | T02 |
+| [T06](T06-cite-rules.md) | Cite rules from use-case scripts and API errors | 3 | P0 | Not Started | T05 |
+| [T07](T07-lifecycle-citations.md) | Let lifecycle transitions cite rules | 3 | P2 | Not Started | T05 |
+| [T08](T08-trace-only.md) | Make source references trace-only and state the context rule | 3 | P1 | Not Started | T02 |
+| [T09](T09-classify-rules.md) | Classify the orgModel's existing rules with the owner | 4 | P0 | Not Started | T02 |
+| [T10](T10-migrate-rules.md) | Migrate the orgModel's rules | 4 | P0 | Not Started | T04, T05, T09 |
+| [T11](T11-gate-and-catalogue.md) | Gate, catalogue and integration | 4 | P1 | Not Started | T03, T04 |
+| [T12](T12-tests.md) | Fixtures and tests across the skills | 5 | P0 | Not Started | T06, T07, T08, T10, T11 |
+| [T13](T13-owner-review.md) | Review the migrated rules with the owner | 5 | P1 | Not Started | T10 |
+| [T14](T14-docs-and-closeout.md) | Document rules and close the project | 5 | P0 | Not Started | T12, T13 |
 
 ## Progress Against Schedule
 No schedule yet.
 
 ## Blockers
-None.
+- None

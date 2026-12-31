@@ -1,0 +1,833 @@
+{
+  "project_id": "PRJ-16",
+  "generated_at": "2026-12-30T00:00:00Z",
+  "total_tasks": 14,
+  "task_categories": [
+    "development",
+    "design",
+    "testing",
+    "documentation",
+    "integration",
+    "deployment",
+    "research"
+  ],
+  "phases": [
+    {
+      "phase_id": "P1",
+      "phase_name": "Phase 1 - Design",
+      "description": "Settle with the owner the rules format, where rules live, how they are cited and checked, and the context rule, with one model's rules worked through.",
+      "tasks": [
+        "T01"
+      ],
+      "dependencies": [],
+      "estimated_duration": "TBD"
+    },
+    {
+      "phase_id": "P2",
+      "phase_name": "Phase 2 - Rules Format and Skill",
+      "description": "Add rules to the alignment contract, build the extraction skill, and let edps-orgmodel-update apply accepted rules.",
+      "tasks": [
+        "T02",
+        "T03",
+        "T04"
+      ],
+      "dependencies": [
+        "P1"
+      ],
+      "estimated_duration": "TBD"
+    },
+    {
+      "phase_id": "P3",
+      "phase_name": "Phase 3 - Citations and Checks",
+      "description": "Check rules in the alignment round, let use-case scripts, API errors and lifecycle transitions cite them, and make source references trace-only.",
+      "tasks": [
+        "T05",
+        "T06",
+        "T07",
+        "T08"
+      ],
+      "dependencies": [
+        "P2"
+      ],
+      "estimated_duration": "TBD"
+    },
+    {
+      "phase_id": "P4",
+      "phase_name": "Phase 4 - Migration and Integration",
+      "description": "Classify and migrate the orgModel's existing Business Rules sections, and catalogue the new skill with its gate.",
+      "tasks": [
+        "T09",
+        "T10",
+        "T11"
+      ],
+      "dependencies": [
+        "P3"
+      ],
+      "estimated_duration": "TBD"
+    },
+    {
+      "phase_id": "P5",
+      "phase_name": "Phase 5 - Verify and Release",
+      "description": "Test, review with the owner, document and close.",
+      "tasks": [
+        "T12",
+        "T13",
+        "T14"
+      ],
+      "dependencies": [
+        "P4"
+      ],
+      "estimated_duration": "TBD"
+    }
+  ],
+  "dependency_graph": {
+    "critical_path": [
+      "T01",
+      "T02",
+      "T03",
+      "T04",
+      "T10",
+      "T12",
+      "T14"
+    ],
+    "parallel_tracks": [
+      {
+        "track_name": "The skill and the writer",
+        "tasks": [
+          "T03",
+          "T04"
+        ]
+      },
+      {
+        "track_name": "Checks and citations",
+        "tasks": [
+          "T05",
+          "T06",
+          "T07"
+        ]
+      },
+      {
+        "track_name": "Trace-only references",
+        "tasks": [
+          "T08"
+        ]
+      },
+      {
+        "track_name": "Classification",
+        "tasks": [
+          "T09"
+        ]
+      }
+    ]
+  },
+  "tasks": [
+    {
+      "task_id": "T01",
+      "title": "Design the rules format and its checks",
+      "description": "Decide the details the answers leave open and show them to the owner as a design note, with one orgModel model's existing rules worked through in the new format.",
+      "category": "design",
+      "phase": "Phase 1 - Design",
+      "priority": "P0",
+      "estimated_effort": "TBD",
+      "acceptance_criteria": [
+        {
+          "criterion": "A design note in artifacts/Design covers each item above",
+          "testable": true,
+          "definition_of_done": "A design note in artifacts/Design covers each item above"
+        },
+        {
+          "criterion": "One model's existing rules rewritten in the new format pass the designed checks by hand",
+          "testable": true,
+          "definition_of_done": "One model's existing rules rewritten in the new format pass the designed checks by hand"
+        },
+        {
+          "criterion": "The owner approves the design",
+          "testable": true,
+          "definition_of_done": "The owner approves the design"
+        }
+      ],
+      "dependencies": [],
+      "source_requirements": [
+        "R-001",
+        "R-002",
+        "R-003",
+        "R-004",
+        "R-005",
+        "R-007",
+        "R-018",
+        "R-019",
+        "R-024"
+      ],
+      "source_goals": [
+        "SC-001",
+        "SC-003",
+        "SC-004"
+      ],
+      "deliverables": [
+        "artifacts/Design/rules-design.md"
+      ],
+      "risk_factors": [
+        {
+          "risk": "The format grows into a rule language",
+          "mitigation": "Keep rules as plain statements (R-024); only the fields R-004 and R-019 name"
+        }
+      ],
+      "file": "T01-rules-design.md"
+    },
+    {
+      "task_id": "T02",
+      "title": "Add rules to the alignment contract",
+      "description": "Extend the cross-model alignment contract with the rules model's shape, its place in the model folder, citations and the rules the validator applies.",
+      "category": "development",
+      "phase": "Phase 2 - Rules Format and Skill",
+      "priority": "P0",
+      "estimated_effort": "TBD",
+      "acceptance_criteria": [
+        {
+          "criterion": "The contract describes every rule the design names",
+          "testable": true,
+          "definition_of_done": "The contract describes every rule the design names"
+        },
+        {
+          "criterion": "Existing fixtures still pass unchanged",
+          "testable": true,
+          "definition_of_done": "Existing fixtures still pass unchanged"
+        }
+      ],
+      "dependencies": [
+        {
+          "depends_on": "T01",
+          "dependency_type": "prerequisite"
+        }
+      ],
+      "source_requirements": [
+        "R-003",
+        "R-004",
+        "R-017",
+        "R-019"
+      ],
+      "source_goals": [
+        "SC-001",
+        "SC-003"
+      ],
+      "deliverables": [
+        "cross-model-alignment-contract.md"
+      ],
+      "risk_factors": [
+        {
+          "risk": "Changing the contract breaks existing rounds",
+          "mitigation": "Additive only: a model with no rules changes nothing"
+        }
+      ],
+      "file": "T02-alignment-contract.md"
+    },
+    {
+      "task_id": "T03",
+      "title": "Create the rules extraction skill",
+      "description": "Create the new skill that extracts rules and constraints from a project's requirements and analysis, with source references, as a proposal for the owner.",
+      "category": "development",
+      "phase": "Phase 2 - Rules Format and Skill",
+      "priority": "P0",
+      "estimated_effort": "TBD",
+      "acceptance_criteria": [
+        {
+          "criterion": "The script accepts the designed rules and rejects broken ones in tests",
+          "testable": true,
+          "definition_of_done": "The script accepts the designed rules and rejects broken ones in tests"
+        },
+        {
+          "criterion": "rules.md is regenerated identically from the JSON",
+          "testable": true,
+          "definition_of_done": "rules.md is regenerated identically from the JSON"
+        },
+        {
+          "criterion": "Description within the 1,024-character cap",
+          "testable": true,
+          "definition_of_done": "Description within the 1,024-character cap"
+        }
+      ],
+      "dependencies": [
+        {
+          "depends_on": "T02",
+          "dependency_type": "prerequisite"
+        }
+      ],
+      "source_requirements": [
+        "R-004",
+        "R-006",
+        "R-008",
+        "R-010",
+        "R-023"
+      ],
+      "source_goals": [
+        "SC-001",
+        "SC-002"
+      ],
+      "deliverables": [
+        "new skill: SKILL.md, scripts, tests"
+      ],
+      "risk_factors": [
+        {
+          "risk": "Extraction picks up project-only constraints",
+          "mitigation": "Apply R-018's scope rule; project constraints stay in goals"
+        }
+      ],
+      "file": "T03-rules-skill.md"
+    },
+    {
+      "task_id": "T04",
+      "title": "Apply accepted rules with edps-orgmodel-update",
+      "description": "Let edps-orgmodel-update write accepted rules into the model folders and replace the domain model's Business Rules section with a pointer.",
+      "category": "development",
+      "phase": "Phase 2 - Rules Format and Skill",
+      "priority": "P0",
+      "estimated_effort": "TBD",
+      "acceptance_criteria": [
+        {
+          "criterion": "Tests for adding rules, a revised rule and the pointer",
+          "testable": true,
+          "definition_of_done": "Tests for adding rules, a revised rule and the pointer"
+        },
+        {
+          "criterion": "Existing hierarchy-management and lifecycle tests pass",
+          "testable": true,
+          "definition_of_done": "Existing hierarchy-management and lifecycle tests pass"
+        }
+      ],
+      "dependencies": [
+        {
+          "depends_on": "T03",
+          "dependency_type": "prerequisite"
+        }
+      ],
+      "source_requirements": [
+        "R-009",
+        "R-017",
+        "R-023"
+      ],
+      "source_goals": [
+        "SC-002"
+      ],
+      "deliverables": [
+        "edps-orgmodel-update SKILL.md, place_classes.py, lifecycle format, tests"
+      ],
+      "risk_factors": [
+        {
+          "risk": "Moving the section breaks the tools that use its heading",
+          "mitigation": "Keep the heading as the pointer, or update every user of it in the same task"
+        }
+      ],
+      "file": "T04-orgmodel-apply.md"
+    },
+    {
+      "task_id": "T05",
+      "title": "Check rules in the alignment round",
+      "description": "Load rules.json in the alignment validator and check each rule's shape, home, targets and source reference.",
+      "category": "development",
+      "phase": "Phase 3 - Citations and Checks",
+      "priority": "P0",
+      "estimated_effort": "TBD",
+      "acceptance_criteria": [
+        {
+          "criterion": "Tests for each check that can fail",
+          "testable": true,
+          "definition_of_done": "Tests for each check that can fail"
+        },
+        {
+          "criterion": "Existing validator tests pass unchanged",
+          "testable": true,
+          "definition_of_done": "Existing validator tests pass unchanged"
+        }
+      ],
+      "dependencies": [
+        {
+          "depends_on": "T02",
+          "dependency_type": "prerequisite"
+        }
+      ],
+      "source_requirements": [
+        "R-005",
+        "R-006",
+        "R-012",
+        "R-019"
+      ],
+      "source_goals": [
+        "SC-001",
+        "SC-003"
+      ],
+      "deliverables": [
+        "alignment_loader.py, alignment_validator.py, tests"
+      ],
+      "risk_factors": [
+        {
+          "risk": "The report format changes",
+          "mitigation": "Add findings only; keep the report shape"
+        }
+      ],
+      "file": "T05-check-rules.md"
+    },
+    {
+      "task_id": "T06",
+      "title": "Cite rules from use-case scripts and API errors",
+      "description": "Let use-case scripts and API model errors cite rules by ID, check the citations in the alignment round, and show them in the worked example.",
+      "category": "development",
+      "phase": "Phase 3 - Citations and Checks",
+      "priority": "P0",
+      "estimated_effort": "TBD",
+      "acceptance_criteria": [
+        {
+          "criterion": "Tests for a resolved and a missing citation",
+          "testable": true,
+          "definition_of_done": "Tests for a resolved and a missing citation"
+        },
+        {
+          "criterion": "The worked example passes alignment and still renders exactly",
+          "testable": true,
+          "definition_of_done": "The worked example passes alignment and still renders exactly"
+        }
+      ],
+      "dependencies": [
+        {
+          "depends_on": "T05",
+          "dependency_type": "prerequisite"
+        }
+      ],
+      "source_requirements": [
+        "R-011",
+        "R-012",
+        "R-022"
+      ],
+      "source_goals": [
+        "SC-003"
+      ],
+      "deliverables": [
+        "usecase and api skills, alignment_validator.py, worked example, tests"
+      ],
+      "risk_factors": [
+        {
+          "risk": "Citations change the models' shapes",
+          "mitigation": "Citations are optional fields and inline IDs (R-024)"
+        }
+      ],
+      "file": "T06-cite-rules.md"
+    },
+    {
+      "task_id": "T07",
+      "title": "Let lifecycle transitions cite rules",
+      "description": "Allow a lifecycle transition to cite a rule, and have the lifecycle check report a cited rule that does not exist.",
+      "category": "development",
+      "phase": "Phase 3 - Citations and Checks",
+      "priority": "P2",
+      "estimated_effort": "TBD",
+      "acceptance_criteria": [
+        {
+          "criterion": "Tests for a resolved and a missing citation",
+          "testable": true,
+          "definition_of_done": "Tests for a resolved and a missing citation"
+        },
+        {
+          "criterion": "The orgModel's lifecycles still pass",
+          "testable": true,
+          "definition_of_done": "The orgModel's lifecycles still pass"
+        }
+      ],
+      "dependencies": [
+        {
+          "depends_on": "T05",
+          "dependency_type": "prerequisite"
+        }
+      ],
+      "source_requirements": [
+        "R-011",
+        "R-022"
+      ],
+      "source_goals": [
+        "SC-003"
+      ],
+      "deliverables": [
+        "edps-entity-lifecycle format, check_lifecycles.py, tests"
+      ],
+      "risk_factors": [
+        {
+          "risk": "Lifecycle tables become hard to read",
+          "mitigation": "Cite by ID only; the statement stays in rules.md"
+        }
+      ],
+      "file": "T07-lifecycle-citations.md"
+    },
+    {
+      "task_id": "T08",
+      "title": "Make source references trace-only and state the context rule",
+      "description": "Define and check that the orgModel's source references are trace-only, and state the context rule where agents read it.",
+      "category": "development",
+      "phase": "Phase 3 - Citations and Checks",
+      "priority": "P1",
+      "estimated_effort": "TBD",
+      "acceptance_criteria": [
+        {
+          "criterion": "Tests for the check",
+          "testable": true,
+          "definition_of_done": "Tests for the check"
+        },
+        {
+          "criterion": "The context rule appears where the design says",
+          "testable": true,
+          "definition_of_done": "The context rule appears where the design says"
+        },
+        {
+          "criterion": "No Source Requirements line changed",
+          "testable": true,
+          "definition_of_done": "No Source Requirements line changed"
+        }
+      ],
+      "dependencies": [
+        {
+          "depends_on": "T02",
+          "dependency_type": "prerequisite"
+        }
+      ],
+      "source_requirements": [
+        "R-002",
+        "R-007",
+        "R-013",
+        "R-014",
+        "R-020"
+      ],
+      "source_goals": [
+        "SC-004"
+      ],
+      "deliverables": [
+        "contract, check script, orchestrator and orgModel root page"
+      ],
+      "risk_factors": [
+        {
+          "risk": "The check is too vague to automate",
+          "mitigation": "Check only what can be decided from the text; the rest is the owner review in T13"
+        }
+      ],
+      "file": "T08-trace-only.md"
+    },
+    {
+      "task_id": "T09",
+      "title": "Classify the orgModel's existing rules with the owner",
+      "description": "Go through the 63 statements in the 14 Business Rules sections: classify each, choose its home and targets, and trace its source.",
+      "category": "research",
+      "phase": "Phase 4 - Migration and Integration",
+      "priority": "P0",
+      "estimated_effort": "TBD",
+      "acceptance_criteria": [
+        {
+          "criterion": "A classification table in artifacts/Analysis covers all 63 statements",
+          "testable": true,
+          "definition_of_done": "A classification table in artifacts/Analysis covers all 63 statements"
+        },
+        {
+          "criterion": "The owner approves the classification",
+          "testable": true,
+          "definition_of_done": "The owner approves the classification"
+        }
+      ],
+      "dependencies": [
+        {
+          "depends_on": "T02",
+          "dependency_type": "prerequisite"
+        }
+      ],
+      "source_requirements": [
+        "R-001",
+        "R-006",
+        "R-015",
+        "R-018"
+      ],
+      "source_goals": [
+        "SC-005"
+      ],
+      "deliverables": [
+        "artifacts/Analysis/rule-classification.md"
+      ],
+      "risk_factors": [
+        {
+          "risk": "Judgement on 63 statements takes the owner's time",
+          "mitigation": "Group by model and show only the doubtful ones in detail"
+        }
+      ],
+      "file": "T09-classify-rules.md"
+    },
+    {
+      "task_id": "T10",
+      "title": "Migrate the orgModel's rules",
+      "description": "Write the classified rules into the orgModel through edps-orgmodel-update and replace the 14 sections with pointers.",
+      "category": "deployment",
+      "phase": "Phase 4 - Migration and Integration",
+      "priority": "P0",
+      "estimated_effort": "TBD",
+      "acceptance_criteria": [
+        {
+          "criterion": "The alignment round shows no new errors",
+          "testable": true,
+          "definition_of_done": "The alignment round shows no new errors"
+        },
+        {
+          "criterion": "Hierarchy validation and the lifecycle check pass",
+          "testable": true,
+          "definition_of_done": "Hierarchy validation and the lifecycle check pass"
+        },
+        {
+          "criterion": "Every one of the 63 statements is migrated or recorded as left out",
+          "testable": true,
+          "definition_of_done": "Every one of the 63 statements is migrated or recorded as left out"
+        }
+      ],
+      "dependencies": [
+        {
+          "depends_on": "T04",
+          "dependency_type": "prerequisite"
+        },
+        {
+          "depends_on": "T05",
+          "dependency_type": "prerequisite"
+        },
+        {
+          "depends_on": "T09",
+          "dependency_type": "prerequisite"
+        }
+      ],
+      "source_requirements": [
+        "R-003",
+        "R-005",
+        "R-015",
+        "R-017",
+        "R-021"
+      ],
+      "source_goals": [
+        "SC-001",
+        "SC-005"
+      ],
+      "deliverables": [
+        "orgModel rules files and domain models"
+      ],
+      "risk_factors": [
+        {
+          "risk": "Migration changes more than the rules",
+          "mitigation": "Diff the orgModel and keep changes to the rules and pointers"
+        }
+      ],
+      "file": "T10-migrate-rules.md"
+    },
+    {
+      "task_id": "T11",
+      "title": "Gate, catalogue and integration",
+      "description": "Give the new skill a completion gate, catalogue it in the workflow orchestrator, and point the neighbouring skills to it.",
+      "category": "integration",
+      "phase": "Phase 4 - Migration and Integration",
+      "priority": "P1",
+      "estimated_effort": "TBD",
+      "acceptance_criteria": [
+        {
+          "criterion": "Gate lint passes",
+          "testable": true,
+          "definition_of_done": "Gate lint passes"
+        },
+        {
+          "criterion": "run_suite.py passes",
+          "testable": true,
+          "definition_of_done": "run_suite.py passes"
+        },
+        {
+          "criterion": "The gate passes on a valid rules file and fails on a broken one",
+          "testable": true,
+          "definition_of_done": "The gate passes on a valid rules file and fails on a broken one"
+        }
+      ],
+      "dependencies": [
+        {
+          "depends_on": "T03",
+          "dependency_type": "prerequisite"
+        },
+        {
+          "depends_on": "T04",
+          "dependency_type": "prerequisite"
+        }
+      ],
+      "source_requirements": [
+        "R-016",
+        "R-023"
+      ],
+      "source_goals": [
+        "SC-002"
+      ],
+      "deliverables": [
+        "gate.json, orchestrator, INDEX.md, README.md, neighbouring SKILL.md files"
+      ],
+      "risk_factors": [
+        {
+          "risk": "The description cap of 1,024 characters",
+          "mitigation": "Run the full suite, which checks it"
+        }
+      ],
+      "file": "T11-gate-and-catalogue.md"
+    },
+    {
+      "task_id": "T12",
+      "title": "Fixtures and tests across the skills",
+      "description": "Add alignment fixtures for rules and citations, and make sure the suites pass, also without this repository's orgModel.",
+      "category": "testing",
+      "phase": "Phase 5 - Verify and Release",
+      "priority": "P0",
+      "estimated_effort": "TBD",
+      "acceptance_criteria": [
+        {
+          "criterion": "run_fixtures.py, run_suite.py and gate lint pass",
+          "testable": true,
+          "definition_of_done": "run_fixtures.py, run_suite.py and gate lint pass"
+        },
+        {
+          "criterion": "Tests pass without the orgModel",
+          "testable": true,
+          "definition_of_done": "Tests pass without the orgModel"
+        }
+      ],
+      "dependencies": [
+        {
+          "depends_on": "T06",
+          "dependency_type": "prerequisite"
+        },
+        {
+          "depends_on": "T07",
+          "dependency_type": "prerequisite"
+        },
+        {
+          "depends_on": "T08",
+          "dependency_type": "prerequisite"
+        },
+        {
+          "depends_on": "T10",
+          "dependency_type": "prerequisite"
+        },
+        {
+          "depends_on": "T11",
+          "dependency_type": "prerequisite"
+        }
+      ],
+      "source_requirements": [
+        "R-012",
+        "R-016",
+        "R-024"
+      ],
+      "source_goals": [
+        "SC-003",
+        "SC-005"
+      ],
+      "deliverables": [
+        "fixtures, tests"
+      ],
+      "risk_factors": [
+        {
+          "risk": "Tests depend on this orgModel",
+          "mitigation": "Use the worked example and fixtures"
+        }
+      ],
+      "file": "T12-tests.md"
+    },
+    {
+      "task_id": "T13",
+      "title": "Review the migrated rules with the owner",
+      "description": "The owner reads the migrated rules and asks an agent questions about a process's rules that it answers from the orgModel alone.",
+      "category": "testing",
+      "phase": "Phase 5 - Verify and Release",
+      "priority": "P1",
+      "estimated_effort": "TBD",
+      "acceptance_criteria": [
+        {
+          "criterion": "The owner confirms the rules read correctly and the answers needed no project file",
+          "testable": true,
+          "definition_of_done": "The owner confirms the rules read correctly and the answers needed no project file"
+        }
+      ],
+      "dependencies": [
+        {
+          "depends_on": "T10",
+          "dependency_type": "prerequisite"
+        }
+      ],
+      "source_requirements": [
+        "R-007",
+        "R-021"
+      ],
+      "source_goals": [
+        "SC-006"
+      ],
+      "deliverables": [
+        "review notes"
+      ],
+      "risk_factors": [
+        {
+          "risk": "Feedback reopens the design",
+          "mitigation": "Keep refinements within the design; larger changes become new tasks"
+        }
+      ],
+      "file": "T13-owner-review.md"
+    },
+    {
+      "task_id": "T14",
+      "title": "Document rules and close the project",
+      "description": "Update the SKILL.md files, INDEX.md and README.md, raise versions, write the change summary and get the owner's sign-off.",
+      "category": "documentation",
+      "phase": "Phase 5 - Verify and Release",
+      "priority": "P0",
+      "estimated_effort": "TBD",
+      "acceptance_criteria": [
+        {
+          "criterion": "Every command in the SKILL.md files runs",
+          "testable": true,
+          "definition_of_done": "Every command in the SKILL.md files runs"
+        },
+        {
+          "criterion": "run_suite.py and gate lint pass",
+          "testable": true,
+          "definition_of_done": "run_suite.py and gate lint pass"
+        },
+        {
+          "criterion": "The owner signs off",
+          "testable": true,
+          "definition_of_done": "The owner signs off"
+        }
+      ],
+      "dependencies": [
+        {
+          "depends_on": "T12",
+          "dependency_type": "prerequisite"
+        },
+        {
+          "depends_on": "T13",
+          "dependency_type": "prerequisite"
+        }
+      ],
+      "source_requirements": [
+        "R-016",
+        "R-023"
+      ],
+      "source_goals": [
+        "SC-001",
+        "SC-002",
+        "SC-003",
+        "SC-004",
+        "SC-005",
+        "SC-006"
+      ],
+      "deliverables": [
+        "SKILL.md files",
+        "INDEX.md",
+        "README.md",
+        "change-summary.md"
+      ],
+      "risk_factors": [
+        {
+          "risk": "Docs drift from the scripts",
+          "mitigation": "Run the documented commands as part of the check"
+        }
+      ],
+      "file": "T14-docs-and-closeout.md"
+    }
+  ]
+}

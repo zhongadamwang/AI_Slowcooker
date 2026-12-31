@@ -1,0 +1,209 @@
+{
+  "project_id": "PRJ-16",
+  "goal_statement": "Make the orgModel enough for an agent to work from: each model's business rules and constraints kept beside its other models, each usable on its own and traced to its source for tracing only, extracted by a skill, cited by the other models and checked, so the project's source materials and analysis are opened only when tracing is allowed.",
+  "success_criteria": [
+    {
+      "id": "SC-001",
+      "criteria": "Each orgModel model's business rules and constraints are in rules.md and rules.json beside its other models, each with an ID, a plain statement, a kind, what it applies to and a source reference, in the lowest model it applies to.",
+      "source_refs": [
+        "R-003",
+        "R-004",
+        "R-005",
+        "R-006",
+        "R-017",
+        "R-019"
+      ]
+    },
+    {
+      "id": "SC-002",
+      "criteria": "A new organization-generic skill extracts rules from a project's analysis with their sources and stable IDs, edps-orgmodel-update applies the accepted ones, and the skill is gated, catalogued and covered by the suite.",
+      "source_refs": [
+        "R-008",
+        "R-009",
+        "R-010",
+        "R-016",
+        "R-023"
+      ]
+    },
+    {
+      "id": "SC-003",
+      "criteria": "Use-case scripts and API model errors cite rules by ID and the alignment round checks rules and their references; lifecycle transitions may cite rules, checked by the lifecycle check.",
+      "source_refs": [
+        "R-011",
+        "R-012",
+        "R-022"
+      ]
+    },
+    {
+      "id": "SC-004",
+      "criteria": "The orgModel's source references are trace-only and checked as such, and a stated context rule tells agents to work from the orgModel and open project sources only when tracing is allowed.",
+      "source_refs": [
+        "R-002",
+        "R-007",
+        "R-013",
+        "R-014",
+        "R-020"
+      ]
+    },
+    {
+      "id": "SC-005",
+      "criteria": "All 14 existing Business Rules sections are migrated: rules moved to the new format with sources traced or stated unknown, design decisions reclassified or left out; the other models keep their shape and the suite passes.",
+      "source_refs": [
+        "R-001",
+        "R-015",
+        "R-018",
+        "R-021",
+        "R-024"
+      ]
+    },
+    {
+      "id": "SC-006",
+      "criteria": "An owner review confirms the migrated rules read correctly and that an agent can answer questions about a process's rules from the orgModel alone.",
+      "source_refs": [
+        "R-007",
+        "R-021"
+      ]
+    }
+  ],
+  "kpis": [
+    {
+      "kpi": "Existing Business Rules statements migrated or reclassified",
+      "source_refs": [
+        "R-015",
+        "R-021"
+      ],
+      "target_value": "All 63",
+      "timeframe": "Checked in T10"
+    },
+    {
+      "kpi": "Rules with a source reference, or a stated unknown source",
+      "source_refs": [
+        "R-006",
+        "R-019"
+      ],
+      "target_value": "All",
+      "timeframe": "Checked in T05 and T10"
+    },
+    {
+      "kpi": "Rule citations that resolve",
+      "source_refs": [
+        "R-011",
+        "R-012"
+      ],
+      "target_value": "All, in the worked example and the orgModel",
+      "timeframe": "Checked in T06 and T12"
+    },
+    {
+      "kpi": "Rule statements that need a project file to be understood",
+      "source_refs": [
+        "R-007",
+        "R-013"
+      ],
+      "target_value": "None",
+      "timeframe": "Reviewed in T13"
+    }
+  ],
+  "constraints": [
+    {
+      "constraint": "Rules live in rules.md and rules.json in each model folder; the domain model's Business Rules section becomes a pointer.",
+      "source_refs": [
+        "R-017"
+      ]
+    },
+    {
+      "constraint": "Only the organization's process and data rules are kept; project-only constraints stay in the project's goals.",
+      "source_refs": [
+        "R-018"
+      ]
+    },
+    {
+      "constraint": "edps-orgmodel-update stays the only writer to the orgModel, after the owner accepts.",
+      "source_refs": [
+        "R-009"
+      ]
+    },
+    {
+      "constraint": "Existing Source Requirements lines are not rewritten in this project.",
+      "source_refs": [
+        "R-020"
+      ]
+    },
+    {
+      "constraint": "Rules are statements, not executable logic; the other models change only to allow rule citations.",
+      "source_refs": [
+        "R-024"
+      ]
+    },
+    {
+      "constraint": "The skills stay organization-generic.",
+      "source_refs": [
+        "R-016"
+      ]
+    }
+  ],
+  "assumptions": [
+    {
+      "assumption": "Most existing rules can be traced through the projects' requirements and git history; those that cannot are marked as of unknown source.",
+      "source_refs": [
+        "R-006",
+        "R-015"
+      ]
+    },
+    {
+      "assumption": "This orgModel has no use-case or API models, so rule citations are proved on the skills' worked example and fixtures.",
+      "source_refs": [
+        "R-011",
+        "R-022"
+      ]
+    },
+    {
+      "assumption": "The rule ID scheme, the citation syntax and the findings are settled with the owner in the design (T01).",
+      "source_refs": [
+        "R-004",
+        "R-011",
+        "R-012"
+      ]
+    },
+    {
+      "assumption": "Lifecycle transitions and API errors already name conditions that rules can replace without changing those models' shapes.",
+      "source_refs": [
+        "R-022",
+        "R-024"
+      ]
+    }
+  ],
+  "open_questions": [],
+  "traceability": {
+    "source_requirements": [
+      "R-001",
+      "R-002",
+      "R-003",
+      "R-004",
+      "R-005",
+      "R-006",
+      "R-007",
+      "R-008",
+      "R-009",
+      "R-010",
+      "R-011",
+      "R-012",
+      "R-013",
+      "R-014",
+      "R-015",
+      "R-016",
+      "R-017",
+      "R-018",
+      "R-019",
+      "R-020",
+      "R-021",
+      "R-022",
+      "R-023",
+      "R-024"
+    ],
+    "extraction_timestamp": "2026-12-30T00:00:00Z",
+    "confidence_scores": {
+      "goal_statement": 0.9,
+      "overall": 0.85
+    }
+  }
+}
