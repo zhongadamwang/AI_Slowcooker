@@ -92,6 +92,4 @@ stateDiagram-v2
 
 ## Business Rules
 
-1. Process models come before boundary models, and boundary models before prototypes.
-2. Only a software boundary with an aligned UI model is prototyped.
-3. The org model map is rebuilt after models change.
+This model's rules are in [rules.md](rules.md): BR-021 to BR-023.

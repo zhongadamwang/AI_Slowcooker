@@ -97,8 +97,4 @@ stateDiagram-v2
 
 ## Business Rules
 
-1. Every project has a main.md in every folder it creates, and a registry row in `projects.md`.
-2. A task is marked complete only when its acceptance criteria are met.
-3. Every figure in the plan comes from a plan-* output.
-4. A project's collaboration mode is never inferred: missing means traditional.
-5. GitHub credentials stay in the local credentials file and are never committed.
+This model's rules are in [rules.md](rules.md): BR-006 to BR-010.

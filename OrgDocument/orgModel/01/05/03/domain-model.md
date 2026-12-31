@@ -49,8 +49,4 @@ classDiagram
 
 ## Business Rules
 
-1. A screen never refers to a domain entity directly; it traces to a UI model entry.
-2. Mockups are standalone HTML, CSS and JavaScript that open without a build step.
-3. When a UI model entry changes, the dependent screens are regenerated with a changelog entry, not just flagged.
-4. The interaction flows and the mockup's real transitions must match.
-5. All feedback is recorded and routed to change management; in solo mode it is marked role-played.
+This model's rules are in [rules.md](rules.md): BR-035 to BR-039.

@@ -57,8 +57,4 @@ classDiagram
 
 ## Business Rules
 
-1. A boundary's type must be declared before any use-case or UI model is made.
-2. Only a software boundary gets a UI model.
-3. Every use case traces to at least one requirement.
-4. A UI model entry refers only to entities defined in its own boundary's domain model.
-5. Every modeling round ends with an alignment check.
+This model's rules are in [rules.md](rules.md): BR-030 to BR-034.

@@ -1,0 +1,2020 @@
+{
+  "project_id": "PRJ-16",
+  "generated_at": "2026-12-30T00:00:00Z",
+  "proposals": [
+    {
+      "action": "add",
+      "model_path": "01",
+      "reason": "Migrated from the domain model's Business Rules section, as written",
+      "rule": {
+        "rule_id": "BR-001",
+        "title": "A project record before analysis",
+        "statement": "Every iteration project has a project record before any analysis starts.",
+        "kind": "business-rule",
+        "strength": "must",
+        "applies_to": [
+          {
+            "type": "participant",
+            "ref": "ProjectTracking"
+          },
+          {
+            "type": "participant",
+            "ref": "RequirementsProcessing"
+          },
+          {
+            "type": "entity",
+            "ref": "ProjectRecord"
+          }
+        ],
+        "sources": [
+          {
+            "type": "document",
+            "document": "OrgDocument/projects/10 - Building Skills Iteration 7/artifacts/Analysis/target-structure.md",
+            "location": "Section 3, Process, step 1",
+            "project": "PRJ-10",
+            "quote": "Owner requests an improvement; the Developer starts an iteration project (C1)"
+          }
+        ],
+        "status": "active"
+      }
+    },
+    {
+      "action": "add",
+      "model_path": "01",
+      "reason": "Migrated from the domain model's Business Rules section, as written",
+      "rule": {
+        "rule_id": "BR-002",
+        "title": "Owner approves the plan and signs off",
+        "statement": "The Project Owner approves the plan before tasks start, and signs off before release; in solo mode the Developer may record this approval for themself.",
+        "kind": "business-rule",
+        "strength": "must",
+        "applies_to": [
+          {
+            "type": "participant",
+            "ref": "Planning"
+          },
+          {
+            "type": "participant",
+            "ref": "ProjectTracking"
+          },
+          {
+            "type": "entity",
+            "ref": "TaskBreakdown"
+          }
+        ],
+        "sources": [
+          {
+            "type": "document",
+            "document": "OrgDocument/projects/10 - Building Skills Iteration 7/artifacts/Analysis/target-structure.md",
+            "location": "Section 3, Process, step 4",
+            "project": "PRJ-10",
+            "quote": "Plan: tasks, estimates and schedule (C4); the owner approves the plan"
+          },
+          {
+            "type": "document",
+            "document": "OrgDocument/projects/10 - Building Skills Iteration 7/artifacts/Analysis/target-structure.md",
+            "location": "Section 3, Process, step 7",
+            "project": "PRJ-10",
+            "quote": "The owner reviews and signs off; the release is recorded (C1)"
+          },
+          {
+            "type": "document",
+            "document": ".github/skills/edps-project-document-management/SKILL.md",
+            "location": "Workflow, collaboration mode",
+            "quote": "`solo` allows documented assumptions and self-attestation"
+          }
+        ],
+        "status": "active"
+      }
+    },
+    {
+      "action": "add",
+      "model_path": "01",
+      "reason": "Migrated from the domain model's Business Rules section, as written",
+      "rule": {
+        "rule_id": "BR-003",
+        "title": "Released only when its checks pass",
+        "statement": "An AI agent skill is released only when its gate passes and the suite's checks pass.",
+        "kind": "business-rule",
+        "strength": "must",
+        "applies_to": [
+          {
+            "type": "participant",
+            "ref": "ComplianceValidation"
+          },
+          {
+            "type": "entity",
+            "ref": "AIAgentSkill"
+          }
+        ],
+        "sources": [
+          {
+            "type": "document",
+            "document": ".github/skills/edps-workflow-orchestrator/SKILL.md",
+            "location": "What it does, item 4",
+            "quote": "Run each skill's **completion gate** with `scripts/run_gate.py` before marking it complete"
+          },
+          {
+            "type": "document",
+            "document": ".github/skills/edps-integration-testing/SKILL.md",
+            "location": "Running the suite"
+          }
+        ],
+        "status": "active"
+      }
+    },
+    {
+      "action": "add",
+      "model_path": "01",
+      "reason": "Migrated from the domain model's Business Rules section; restated: the old wording (\"traces back to the project record\") was vague; owner decision 1 in the classification",
+      "rule": {
+        "rule_id": "BR-004",
+        "title": "Work belongs to its iteration's project record",
+        "statement": "Every requirement set, task breakdown and check belongs to the project record of the iteration that made it.",
+        "kind": "entity-constraint",
+        "strength": "must",
+        "applies_to": [
+          {
+            "type": "entity",
+            "ref": "ProjectRecord"
+          },
+          {
+            "type": "entity",
+            "ref": "RequirementsSet"
+          },
+          {
+            "type": "entity",
+            "ref": "TaskBreakdown"
+          }
+        ],
+        "sources": [
+          {
+            "type": "document",
+            "document": "OrgDocument/projects/10 - Building Skills Iteration 7/artifacts/Analysis/target-structure.md",
+            "location": "Section 3, Model 01: process and top-level classes",
+            "project": "PRJ-10"
+          }
+        ],
+        "status": "active"
+      }
+    },
+    {
+      "action": "add",
+      "model_path": "01",
+      "reason": "Migrated from the domain model's Business Rules section, as written",
+      "rule": {
+        "rule_id": "BR-005",
+        "title": "Org model changed only by model integration",
+        "statement": "Changes to the org model are made only through the Process, Change and Model Integration stage.",
+        "kind": "business-rule",
+        "strength": "must",
+        "applies_to": [
+          {
+            "type": "participant",
+            "ref": "ChangeIntegration"
+          },
+          {
+            "type": "entity",
+            "ref": "OrgModel"
+          }
+        ],
+        "sources": [
+          {
+            "type": "document",
+            "document": ".github/skills/edps-orgmodel-update/SKILL.md",
+            "location": "Intent",
+            "quote": "This is the only skill that writes organizational model documents from project analysis."
+          }
+        ],
+        "status": "active"
+      }
+    },
+    {
+      "action": "add",
+      "model_path": "01/01",
+      "reason": "Migrated from the domain model's Business Rules section, as written",
+      "rule": {
+        "rule_id": "BR-006",
+        "title": "main.md in every folder and a registry row",
+        "statement": "Every project has a main.md in every folder it creates, and a registry row in projects.md.",
+        "kind": "entity-constraint",
+        "strength": "must",
+        "applies_to": [
+          {
+            "type": "participant",
+            "ref": "ProjectSetup"
+          },
+          {
+            "type": "entity",
+            "ref": "ProjectRecord"
+          }
+        ],
+        "sources": [
+          {
+            "type": "document",
+            "document": ".github/skills/edps-project-document-management/SKILL.md",
+            "location": "main.md Directory Documentation Rules",
+            "quote": "every directory created or managed by this skill must contain a `main.md` that describes the directory and its contents"
+          },
+          {
+            "type": "document",
+            "document": ".github/skills/edps-project-document-management/SKILL.md",
+            "location": "Project registry",
+            "quote": "Add row to `OrgDocument/projects/projects.md`"
+          }
+        ],
+        "status": "active"
+      }
+    },
+    {
+      "action": "add",
+      "model_path": "01/01",
+      "reason": "Migrated from the domain model's Business Rules section, as written",
+      "rule": {
+        "rule_id": "BR-007",
+        "title": "Complete only when criteria are met",
+        "statement": "A task is marked complete only when its acceptance criteria are met.",
+        "kind": "entity-constraint",
+        "strength": "must",
+        "applies_to": [
+          {
+            "type": "participant",
+            "ref": "PlanningTracking"
+          },
+          {
+            "type": "entity",
+            "ref": "TaskFile"
+          }
+        ],
+        "sources": [
+          {
+            "type": "document",
+            "document": ".github/skills/edps-project-planning-tracking/SKILL.md",
+            "location": "Tracking progress",
+            "quote": "Mark a task completed only when its acceptance criteria are met."
+          }
+        ],
+        "status": "active"
+      }
+    },
+    {
+      "action": "add",
+      "model_path": "01/01",
+      "reason": "Migrated from the domain model's Business Rules section; restated: the old wording said figures come \"from a plan-* output\"; the skill says from any project document, which the report names",
+      "rule": {
+        "rule_id": "BR-008",
+        "title": "Report figures come from project documents",
+        "statement": "Every figure in a status report comes from a project document, which the report names; a figure no document records is left out, never estimated.",
+        "kind": "entity-constraint",
+        "strength": "must",
+        "applies_to": [
+          {
+            "type": "participant",
+            "ref": "StatusReporting"
+          },
+          {
+            "type": "entity",
+            "ref": "StatusReport"
+          }
+        ],
+        "sources": [
+          {
+            "type": "document",
+            "document": ".github/skills/edps-project-status-reporting/SKILL.md",
+            "location": "Rules",
+            "quote": "Every figure comes from a project document; cite which one."
+          }
+        ],
+        "status": "active"
+      }
+    },
+    {
+      "action": "add",
+      "model_path": "01/01",
+      "reason": "Migrated from the domain model's Business Rules section, as written",
+      "rule": {
+        "rule_id": "BR-009",
+        "title": "Collaboration mode never inferred",
+        "statement": "A project's collaboration mode is never inferred: missing means traditional.",
+        "kind": "entity-constraint",
+        "strength": "must",
+        "applies_to": [
+          {
+            "type": "participant",
+            "ref": "ProjectSetup"
+          },
+          {
+            "type": "entity",
+            "ref": "ProjectRecord"
+          }
+        ],
+        "sources": [
+          {
+            "type": "document",
+            "document": ".github/skills/edps-project-document-management/SKILL.md",
+            "location": "Rules, rule 8",
+            "quote": "**Never infer `collaboration_mode`**: If `project-metadata.json` lacks the field, treat the project as `traditional`."
+          }
+        ],
+        "status": "active"
+      }
+    },
+    {
+      "action": "add",
+      "model_path": "01/01",
+      "reason": "Migrated from the domain model's Business Rules section, as written",
+      "rule": {
+        "rule_id": "BR-010",
+        "title": "Credentials never committed",
+        "statement": "GitHub credentials stay in the local credentials file and are never committed.",
+        "kind": "business-rule",
+        "strength": "must",
+        "applies_to": [
+          {
+            "type": "participant",
+            "ref": "IssueCreateUpdate"
+          },
+          {
+            "type": "participant",
+            "ref": "IssueSync"
+          }
+        ],
+        "sources": [
+          {
+            "type": "document",
+            "document": ".github/skills/edps-github-issue-create-update/SKILL.md",
+            "location": "Inputs, Credentials",
+            "quote": "Never put a token in a task file, a command line that gets logged, or a commit."
+          }
+        ],
+        "status": "active"
+      }
+    },
+    {
+      "action": "add",
+      "model_path": "01/02",
+      "reason": "Migrated from the domain model's Business Rules section, as written",
+      "rule": {
+        "rule_id": "BR-011",
+        "title": "Requirement IDs are permanent",
+        "statement": "Requirement IDs are permanent: a re-ingest keeps them, and a removed ID is never reused.",
+        "kind": "entity-constraint",
+        "strength": "must",
+        "applies_to": [
+          {
+            "type": "participant",
+            "ref": "Ingest"
+          },
+          {
+            "type": "entity",
+            "ref": "Requirement"
+          }
+        ],
+        "sources": [
+          {
+            "type": "document",
+            "document": ".github/skills/edps-requirements-ingest/SKILL.md",
+            "location": "Re-ingesting",
+            "quote": "Never reuse the number of a removed requirement."
+          }
+        ],
+        "status": "active"
+      }
+    },
+    {
+      "action": "add",
+      "model_path": "01/02",
+      "reason": "Migrated from the domain model's Business Rules section, as written",
+      "rule": {
+        "rule_id": "BR-012",
+        "title": "Nothing invented",
+        "statement": "No requirement, target or KPI is invented; what the sources leave open becomes an open question.",
+        "kind": "business-rule",
+        "strength": "must",
+        "applies_to": [
+          {
+            "type": "participant",
+            "ref": "Ingest"
+          },
+          {
+            "type": "participant",
+            "ref": "GoalsExtraction"
+          }
+        ],
+        "sources": [
+          {
+            "type": "document",
+            "document": ".github/skills/edps-goals-extract/SKILL.md",
+            "location": "Rules",
+            "quote": "Do not invent targets."
+          }
+        ],
+        "status": "active"
+      }
+    },
+    {
+      "action": "add",
+      "model_path": "01/02",
+      "reason": "Migrated from the domain model's Business Rules section, as written",
+      "rule": {
+        "rule_id": "BR-013",
+        "title": "Goals cite requirements",
+        "statement": "Every goal, criterion and KPI cites at least one requirement.",
+        "kind": "business-rule",
+        "strength": "must",
+        "applies_to": [
+          {
+            "type": "participant",
+            "ref": "GoalsExtraction"
+          }
+        ],
+        "sources": [
+          {
+            "type": "document",
+            "document": ".github/skills/edps-goals-extract/SKILL.md",
+            "location": "Output format: source_refs on every criterion, KPI and constraint"
+          }
+        ],
+        "status": "active"
+      }
+    },
+    {
+      "action": "add",
+      "model_path": "01/02",
+      "reason": "Migrated from the domain model's Business Rules section; restated: must became should; the orchestrator treats sanitizing as an optional pre-step (owner decision 2)",
+      "rule": {
+        "rule_id": "BR-014",
+        "title": "Sanitize mixed sources first",
+        "statement": "A source that mixes business needs with implementation detail should be sanitized before ingestion.",
+        "kind": "business-rule",
+        "strength": "should",
+        "applies_to": [
+          {
+            "type": "participant",
+            "ref": "Sanitize"
+          },
+          {
+            "type": "participant",
+            "ref": "Ingest"
+          },
+          {
+            "type": "entity",
+            "ref": "SourceMaterial"
+          },
+          {
+            "type": "entity",
+            "ref": "SanitizedRequirements"
+          }
+        ],
+        "sources": [
+          {
+            "type": "document",
+            "document": ".github/skills/edps-workflow-orchestrator/SKILL.md",
+            "location": "Skill Catalogue, S00 and S01",
+            "quote": "optional pre-step before S01"
+          },
+          {
+            "type": "document",
+            "document": ".github/skills/edps-workflow-orchestrator/SKILL.md",
+            "location": "Skill Catalogue, S01",
+            "quote": "use S00 output when source is mixed-perspective"
+          }
+        ],
+        "status": "active"
+      }
+    },
+    {
+      "action": "add",
+      "model_path": "01/03",
+      "reason": "Migrated from the domain model's Business Rules section, as written",
+      "rule": {
+        "rule_id": "BR-015",
+        "title": "Concepts cite their requirements",
+        "statement": "Every concept, entity and relationship cites the requirements it came from.",
+        "kind": "entity-constraint",
+        "strength": "must",
+        "applies_to": [
+          {
+            "type": "participant",
+            "ref": "ConceptExtraction"
+          },
+          {
+            "type": "entity",
+            "ref": "DomainConcepts"
+          }
+        ],
+        "sources": [
+          {
+            "type": "document",
+            "document": ".github/skills/edps-domain-extractconcepts/SKILL.md",
+            "location": "Description",
+            "quote": "grouped by domain area and traced to requirement IDs"
+          }
+        ],
+        "status": "active"
+      }
+    },
+    {
+      "action": "add",
+      "model_path": "01/03",
+      "reason": "Migrated from the domain model's Business Rules section, as written",
+      "rule": {
+        "rule_id": "BR-016",
+        "title": "Use the organization's term",
+        "statement": "A concept that matches an existing one uses the organization's term.",
+        "kind": "business-rule",
+        "strength": "must",
+        "applies_to": [
+          {
+            "type": "participant",
+            "ref": "EntityAlignment"
+          },
+          {
+            "type": "entity",
+            "ref": "DomainAlignment"
+          }
+        ],
+        "sources": [
+          {
+            "type": "document",
+            "document": ".github/skills/edps-domain-alignentities/SKILL.md",
+            "location": "Description",
+            "quote": "map each entity, operation, term, and relationship to an existing one where it matches"
+          }
+        ],
+        "status": "active"
+      }
+    },
+    {
+      "action": "add",
+      "model_path": "01/04",
+      "reason": "Migrated from the domain model's Business Rules section, as written",
+      "rule": {
+        "rule_id": "BR-017",
+        "title": "Every requirement covered by a task",
+        "statement": "Every in-scope requirement is covered by at least one task.",
+        "kind": "entity-constraint",
+        "strength": "must",
+        "applies_to": [
+          {
+            "type": "participant",
+            "ref": "TaskDerivation"
+          },
+          {
+            "type": "entity",
+            "ref": "TaskBreakdown"
+          }
+        ],
+        "sources": [
+          {
+            "type": "document",
+            "document": ".github/skills/edps-plan-derivetasks/SKILL.md",
+            "location": "Workflow, coverage",
+            "quote": "Every in-scope requirement is covered by at least one task's `source_requirements`"
+          }
+        ],
+        "status": "active"
+      }
+    },
+    {
+      "action": "add",
+      "model_path": "01/04",
+      "reason": "Migrated from the domain model's Business Rules section, as written",
+      "rule": {
+        "rule_id": "BR-018",
+        "title": "Acceptance criteria are testable",
+        "statement": "Every acceptance criterion is testable.",
+        "kind": "entity-constraint",
+        "strength": "must",
+        "applies_to": [
+          {
+            "type": "participant",
+            "ref": "TaskDerivation"
+          },
+          {
+            "type": "entity",
+            "ref": "TaskBreakdown"
+          }
+        ],
+        "sources": [
+          {
+            "type": "document",
+            "document": ".github/skills/edps-plan-derivetasks/SKILL.md",
+            "location": "Quality checks",
+            "quote": "Every acceptance criterion is testable."
+          }
+        ],
+        "status": "active"
+      }
+    },
+    {
+      "action": "add",
+      "model_path": "01/04",
+      "reason": "Migrated from the domain model's Business Rules section, as written; no source found (owner decision 4)",
+      "rule": {
+        "rule_id": "BR-019",
+        "title": "Estimates without history are labelled",
+        "statement": "Estimates made without historical data are labelled as such and given a wider interval.",
+        "kind": "entity-constraint",
+        "strength": "must",
+        "applies_to": [
+          {
+            "type": "participant",
+            "ref": "EffortEstimation"
+          },
+          {
+            "type": "entity",
+            "ref": "EffortEstimate"
+          }
+        ],
+        "sources": [
+          {
+            "type": "unknown",
+            "note": "Searched edps-plan-estimateeffort/SKILL.md, which names historical data as an optional input but does not state this rule, and PRJ-10's target structure; first written in 01/04's domain model by PRJ-10. Kept as the planning practice it records (owner decision 4)."
+          }
+        ],
+        "status": "active"
+      }
+    },
+    {
+      "action": "add",
+      "model_path": "01/04",
+      "reason": "Migrated from the domain model's Business Rules section, as written",
+      "rule": {
+        "rule_id": "BR-020",
+        "title": "Dates follow from a start date",
+        "statement": "Every date follows from a stated start date, or the calendar is marked uncommitted.",
+        "kind": "entity-constraint",
+        "strength": "must",
+        "applies_to": [
+          {
+            "type": "participant",
+            "ref": "ScheduleBuilding"
+          },
+          {
+            "type": "entity",
+            "ref": "ProjectSchedule"
+          }
+        ],
+        "sources": [
+          {
+            "type": "document",
+            "document": ".github/skills/edps-plan-buildschedule/SKILL.md",
+            "location": "Inputs",
+            "quote": "mark the calendar as uncommitted. Do not invent dates."
+          }
+        ],
+        "status": "active"
+      }
+    },
+    {
+      "action": "add",
+      "model_path": "01/05",
+      "reason": "Migrated from the domain model's Business Rules section, as written",
+      "rule": {
+        "rule_id": "BR-021",
+        "title": "Process models first",
+        "statement": "Process models come before boundary models, and boundary models before prototypes.",
+        "kind": "business-rule",
+        "strength": "must",
+        "applies_to": [
+          {
+            "type": "participant",
+            "ref": "ProcessModeling"
+          },
+          {
+            "type": "participant",
+            "ref": "UseCaseUIModeling"
+          },
+          {
+            "type": "participant",
+            "ref": "UIPrototyping"
+          }
+        ],
+        "sources": [
+          {
+            "type": "document",
+            "document": ".github/skills/edps-workflow-orchestrator/SKILL.md",
+            "location": "Skill Catalogue, S32",
+            "quote": "S09, S10 *(boundary_type declared)*"
+          },
+          {
+            "type": "document",
+            "document": ".github/skills/edps-workflow-orchestrator/SKILL.md",
+            "location": "Skill Catalogue, S33",
+            "quote": "S40 *(UI Model)*, S01"
+          }
+        ],
+        "status": "active"
+      }
+    },
+    {
+      "action": "add",
+      "model_path": "01/05",
+      "reason": "Migrated from the domain model's Business Rules section, as written",
+      "rule": {
+        "rule_id": "BR-022",
+        "title": "Only aligned software boundaries are prototyped",
+        "statement": "Only a software boundary with an aligned UI model is prototyped.",
+        "kind": "business-rule",
+        "strength": "must",
+        "applies_to": [
+          {
+            "type": "participant",
+            "ref": "UIPrototyping"
+          },
+          {
+            "type": "entity",
+            "ref": "UIModel"
+          }
+        ],
+        "sources": [
+          {
+            "type": "document",
+            "document": ".github/skills/edps-workflow-orchestrator/SKILL.md",
+            "location": "Skill Catalogue, S33",
+            "quote": "S40 *(UI Model)*, S01"
+          },
+          {
+            "type": "document",
+            "document": ".github/skills/edps-model-validatealignment/references/cross-model-alignment-contract.md",
+            "location": "Section 2.2, UI Applicability Rule"
+          }
+        ],
+        "status": "active"
+      }
+    },
+    {
+      "action": "add",
+      "model_path": "01/05",
+      "reason": "Migrated from the domain model's Business Rules section, as written",
+      "rule": {
+        "rule_id": "BR-023",
+        "title": "Map rebuilt after models change",
+        "statement": "The org model map is rebuilt after models change.",
+        "kind": "business-rule",
+        "strength": "must",
+        "applies_to": [
+          {
+            "type": "participant",
+            "ref": "ProcessModeling"
+          },
+          {
+            "type": "entity",
+            "ref": "OrgModel"
+          }
+        ],
+        "sources": [
+          {
+            "type": "document",
+            "document": ".github/skills/edps-orgmodel-update/SKILL.md",
+            "location": "EDPS-Hierarchy Guard, step 5",
+            "quote": "**Rebuild the model navigation pages** in the same step"
+          }
+        ],
+        "status": "active"
+      }
+    },
+    {
+      "action": "add",
+      "model_path": "01/05/01",
+      "reason": "Migrated from the domain model's Business Rules section, as written",
+      "rule": {
+        "rule_id": "BR-024",
+        "title": "Only controls are decomposed",
+        "statement": "Only a control participant may be decomposed (VR-3).",
+        "kind": "business-rule",
+        "strength": "must",
+        "applies_to": [
+          {
+            "type": "participant",
+            "ref": "HierarchyManagement"
+          },
+          {
+            "type": "entity",
+            "ref": "CollaborationDiagram"
+          }
+        ],
+        "sources": [
+          {
+            "type": "document",
+            "document": ".github/skills/edps-diagram-generatecollaboration/SKILL.md",
+            "location": "Hierarchical collaboration diagrams",
+            "quote": "only control-type participants may become sub-processes"
+          }
+        ],
+        "status": "active"
+      }
+    },
+    {
+      "action": "add",
+      "model_path": "01/05/01",
+      "reason": "Migrated from the domain model's Business Rules section, as written",
+      "rule": {
+        "rule_id": "BR-025",
+        "title": "One actor sends into a boundary",
+        "statement": "Exactly one external actor sends into a boundary (VR-1), and its first message lands on a boundary participant (VR-2).",
+        "kind": "entity-constraint",
+        "strength": "must",
+        "applies_to": [
+          {
+            "type": "participant",
+            "ref": "DiagramGeneration"
+          },
+          {
+            "type": "entity",
+            "ref": "CollaborationDiagram"
+          }
+        ],
+        "sources": [
+          {
+            "type": "document",
+            "document": ".github/skills/edps-diagram-generatecollaboration/SKILL.md",
+            "location": "Boundary validation rules, VR-1 Single External Interface and VR-2 Boundary-First Reception"
+          }
+        ],
+        "status": "active"
+      }
+    },
+    {
+      "action": "add",
+      "model_path": "01/05/01",
+      "reason": "Migrated from the domain model's Business Rules section, as written; should, because VR-4 is a warning",
+      "rule": {
+        "rule_id": "BR-026",
+        "title": "Participants share one concern",
+        "statement": "A boundary's participants should share one concern (VR-4).",
+        "kind": "entity-constraint",
+        "strength": "should",
+        "applies_to": [
+          {
+            "type": "participant",
+            "ref": "DiagramGeneration"
+          },
+          {
+            "type": "entity",
+            "ref": "CollaborationDiagram"
+          }
+        ],
+        "sources": [
+          {
+            "type": "document",
+            "document": ".github/skills/edps-diagram-generatecollaboration/SKILL.md",
+            "location": "Boundary validation rules, VR-4 (a warning)"
+          }
+        ],
+        "status": "active"
+      }
+    },
+    {
+      "action": "add",
+      "model_path": "01/05/01",
+      "reason": "Migrated from the domain model's Business Rules section, as written",
+      "rule": {
+        "rule_id": "BR-027",
+        "title": "Folders named by number",
+        "statement": "Folders are named by number only; a model's name comes from its main.md heading.",
+        "kind": "entity-constraint",
+        "strength": "must",
+        "applies_to": [
+          {
+            "type": "participant",
+            "ref": "HierarchyManagement"
+          },
+          {
+            "type": "entity",
+            "ref": "ModelFolder"
+          }
+        ],
+        "sources": [
+          {
+            "type": "document",
+            "document": ".github/skills/edps-hierarchy-management/SKILL.md",
+            "location": "Folder naming",
+            "quote": "Process folders (`orgModel/[NN]`) and sub-model folders (`[NN]`) are named by their two-digit number only"
+          },
+          {
+            "type": "document",
+            "document": ".github/skills/edps-hierarchy-management/SKILL.md",
+            "location": "Folder naming",
+            "quote": "A model's name lives in the first heading of its `main.md` (`# [NN] - [Name]`)"
+          }
+        ],
+        "status": "active"
+      }
+    },
+    {
+      "action": "add",
+      "model_path": "01/05/01",
+      "reason": "Migrated from the domain model's Business Rules section, as written",
+      "rule": {
+        "rule_id": "BR-028",
+        "title": "Filled documents not overwritten",
+        "statement": "A filled document is never overwritten by a stub generator without confirmation.",
+        "kind": "business-rule",
+        "strength": "must",
+        "applies_to": [
+          {
+            "type": "participant",
+            "ref": "DocumentationAutomation"
+          },
+          {
+            "type": "entity",
+            "ref": "ModelFolder"
+          }
+        ],
+        "sources": [
+          {
+            "type": "document",
+            "document": ".github/skills/edps-documentation-automation/SKILL.md",
+            "location": "2b. Content Guard Pre-Check",
+            "quote": "[filename] already contains generated content. Overwrite? (y/N)"
+          }
+        ],
+        "status": "active"
+      }
+    },
+    {
+      "action": "add",
+      "model_path": "01/05/01",
+      "reason": "Migrated from the domain model's Business Rules section, as written",
+      "rule": {
+        "rule_id": "BR-029",
+        "title": "Metadata refreshed before the map",
+        "statement": "The metadata is refreshed before the map is built.",
+        "kind": "business-rule",
+        "strength": "must",
+        "applies_to": [
+          {
+            "type": "participant",
+            "ref": "HierarchyManagement"
+          },
+          {
+            "type": "participant",
+            "ref": "OrgModelMapBuild"
+          },
+          {
+            "type": "entity",
+            "ref": "HierarchyMetadata"
+          },
+          {
+            "type": "entity",
+            "ref": "OrgModelMapPage"
+          }
+        ],
+        "sources": [
+          {
+            "type": "document",
+            "document": ".github/skills/edps-org-model-map/SKILL.md",
+            "location": "Inputs",
+            "quote": "Refresh them first when the orgModel has changed"
+          }
+        ],
+        "status": "active"
+      }
+    },
+    {
+      "action": "add",
+      "model_path": "01/05/02",
+      "reason": "Migrated from the domain model's Business Rules section, as written",
+      "rule": {
+        "rule_id": "BR-030",
+        "title": "Boundary type declared first",
+        "statement": "A boundary's type must be declared before any use-case or UI model is made.",
+        "kind": "business-rule",
+        "strength": "must",
+        "applies_to": [
+          {
+            "type": "participant",
+            "ref": "UseCaseModeling"
+          },
+          {
+            "type": "participant",
+            "ref": "UIModeling"
+          },
+          {
+            "type": "entity",
+            "ref": "ModelFolder"
+          }
+        ],
+        "sources": [
+          {
+            "type": "document",
+            "document": ".github/skills/edps-usecase-generatemodel/SKILL.md",
+            "location": "Step 0, Verify the boundary is ready",
+            "quote": "If it reads `unknown` or is absent entirely, **stop** and surface the clarification question from the contract (Section 2.1) rather than guessing or defaulting."
+          },
+          {
+            "type": "document",
+            "document": ".github/skills/edps-model-validatealignment/references/cross-model-alignment-contract.md",
+            "location": "Section 2.1, Explicit Declaration, Never Inferred"
+          }
+        ],
+        "status": "active"
+      }
+    },
+    {
+      "action": "add",
+      "model_path": "01/05/02",
+      "reason": "Migrated from the domain model's Business Rules section, as written",
+      "rule": {
+        "rule_id": "BR-031",
+        "title": "UI models only for software boundaries",
+        "statement": "Only a software boundary gets a UI model.",
+        "kind": "entity-constraint",
+        "strength": "must",
+        "applies_to": [
+          {
+            "type": "participant",
+            "ref": "UIModeling"
+          },
+          {
+            "type": "entity",
+            "ref": "UIModel"
+          }
+        ],
+        "sources": [
+          {
+            "type": "document",
+            "document": ".github/skills/edps-model-validatealignment/references/cross-model-alignment-contract.md",
+            "location": "Section 2.2, UI Applicability Rule"
+          }
+        ],
+        "status": "active"
+      }
+    },
+    {
+      "action": "add",
+      "model_path": "01/05/02",
+      "reason": "Migrated from the domain model's Business Rules section; restated: must became should; the skill calls a use case without requirements a signal to reconsider (owner decision 5)",
+      "rule": {
+        "rule_id": "BR-032",
+        "title": "Use cases trace to requirements",
+        "statement": "Every use case should trace to at least one requirement.",
+        "kind": "entity-constraint",
+        "strength": "should",
+        "applies_to": [
+          {
+            "type": "participant",
+            "ref": "UseCaseModeling"
+          },
+          {
+            "type": "entity",
+            "ref": "UseCaseModel"
+          }
+        ],
+        "sources": [
+          {
+            "type": "document",
+            "document": ".github/skills/edps-usecase-generatemodel/SKILL.md",
+            "location": "Step 2",
+            "quote": "A use case with no supporting `requirement_refs` is a signal to reconsider whether it's actually needed"
+          }
+        ],
+        "status": "active"
+      }
+    },
+    {
+      "action": "add",
+      "model_path": "01/05/02",
+      "reason": "Migrated from the domain model's Business Rules section; restated: the old wording forbade the classes shared with the whole process, which the contract allows (owner decision 6)",
+      "rule": {
+        "rule_id": "BR-033",
+        "title": "UI entries use the boundary's or shared classes",
+        "statement": "A UI model entry refers only to entities of its own boundary's domain model or classes shared with the whole process.",
+        "kind": "entity-constraint",
+        "strength": "must",
+        "applies_to": [
+          {
+            "type": "participant",
+            "ref": "UIModeling"
+          },
+          {
+            "type": "entity",
+            "ref": "UIModel"
+          }
+        ],
+        "sources": [
+          {
+            "type": "document",
+            "document": ".github/skills/edps-model-validatealignment/references/cross-model-alignment-contract.md",
+            "location": "Section 1.1, Scoped Entity Reference"
+          },
+          {
+            "type": "document",
+            "document": ".github/skills/edps-model-validatealignment/references/cross-model-alignment-contract.md",
+            "location": "Section 6, Compatibility Notes for edps-ui-generatemodel"
+          }
+        ],
+        "status": "active"
+      }
+    },
+    {
+      "action": "add",
+      "model_path": "01/05/02",
+      "reason": "Migrated from the domain model's Business Rules section, as written",
+      "rule": {
+        "rule_id": "BR-034",
+        "title": "Rounds end with an alignment check",
+        "statement": "Every modeling round ends with an alignment check.",
+        "kind": "business-rule",
+        "strength": "must",
+        "applies_to": [
+          {
+            "type": "participant",
+            "ref": "AlignmentValidation"
+          },
+          {
+            "type": "entity",
+            "ref": "AlignmentReport"
+          }
+        ],
+        "sources": [
+          {
+            "type": "document",
+            "document": ".github/skills/edps-model-validatealignment/references/cross-model-alignment-contract.md",
+            "location": "Section 4.4, Non-Bypassable Alignment Completion"
+          }
+        ],
+        "status": "active"
+      }
+    },
+    {
+      "action": "add",
+      "model_path": "01/05/03",
+      "reason": "Migrated from the domain model's Business Rules section, as written; 02's copy of this rule is left out (owner decision 7)",
+      "rule": {
+        "rule_id": "BR-035",
+        "title": "Screens trace through the UI model",
+        "statement": "A screen never refers to a domain entity directly; it traces to a UI model entry.",
+        "kind": "entity-constraint",
+        "strength": "must",
+        "applies_to": [
+          {
+            "type": "participant",
+            "ref": "InventoryGeneration"
+          },
+          {
+            "type": "entity",
+            "ref": "ScreenInventory"
+          },
+          {
+            "type": "entity",
+            "ref": "UIModel"
+          }
+        ],
+        "sources": [
+          {
+            "type": "document",
+            "document": ".github/skills/edps-model-validatealignment/references/cross-model-alignment-contract.md",
+            "location": "Purpose and Scope",
+            "quote": "It **preserves** every screen's singular `ui_model_ref` (never a direct domain-entity reference)"
+          },
+          {
+            "type": "document",
+            "document": "OrgDocument/orgModel/02/domain-model.md",
+            "location": "Business Rules, rule 1 \"No Direct Domain Reference\" (before this migration)",
+            "project": "PRJ-06"
+          }
+        ],
+        "status": "active"
+      }
+    },
+    {
+      "action": "add",
+      "model_path": "01/05/03",
+      "reason": "Migrated from the domain model's Business Rules section, as written",
+      "rule": {
+        "rule_id": "BR-036",
+        "title": "Mockups open without a build step",
+        "statement": "Mockups are standalone HTML, CSS and JavaScript that open without a build step.",
+        "kind": "entity-constraint",
+        "strength": "must",
+        "applies_to": [
+          {
+            "type": "participant",
+            "ref": "MockupGeneration"
+          },
+          {
+            "type": "entity",
+            "ref": "InteractiveMockup"
+          }
+        ],
+        "sources": [
+          {
+            "type": "document",
+            "document": ".github/skills/edps-screen-generatemockup/SKILL.md",
+            "location": "Intent",
+            "quote": "every generated mockup must open directly via `file://`, with zero build step, zero package manager, and zero local server"
+          }
+        ],
+        "status": "active"
+      }
+    },
+    {
+      "action": "add",
+      "model_path": "01/05/03",
+      "reason": "Migrated from the domain model's Business Rules section, as written; 02's copy is left out (owner decision 7). The classification found no source in the skills; T10 found it in the UI prototype project's requirements",
+      "rule": {
+        "rule_id": "BR-037",
+        "title": "Regenerate, don't flag",
+        "statement": "When a UI model entry changes, the dependent screens are regenerated with a changelog entry, not just flagged.",
+        "kind": "business-rule",
+        "strength": "must",
+        "applies_to": [
+          {
+            "type": "participant",
+            "ref": "InventoryGeneration"
+          },
+          {
+            "type": "participant",
+            "ref": "LayoutGeneration"
+          },
+          {
+            "type": "participant",
+            "ref": "MockupGeneration"
+          },
+          {
+            "type": "entity",
+            "ref": "UIModel"
+          }
+        ],
+        "sources": [
+          {
+            "type": "requirement",
+            "project": "PRJ-06",
+            "requirement": "R-629a",
+            "document": "OrgDocument/projects/06 - Building UI Prototype skills/artifacts/Analysis/requirements.md",
+            "quote": "all screens/mockups whose UI Model entry changed must be **regenerated**, not merely flagged as stale"
+          },
+          {
+            "type": "decision",
+            "project": "PRJ-06",
+            "decision": "D-11",
+            "document": "OrgDocument/projects/06 - Building UI Prototype skills/artifacts/Analysis/requirements.md"
+          }
+        ],
+        "status": "active"
+      }
+    },
+    {
+      "action": "add",
+      "model_path": "01/05/03",
+      "reason": "Migrated from the domain model's Business Rules section, as written",
+      "rule": {
+        "rule_id": "BR-038",
+        "title": "Flows match the mockup",
+        "statement": "The interaction flows and the mockup's real transitions must match.",
+        "kind": "entity-constraint",
+        "strength": "must",
+        "applies_to": [
+          {
+            "type": "participant",
+            "ref": "FlowGeneration"
+          },
+          {
+            "type": "entity",
+            "ref": "InteractionFlow"
+          },
+          {
+            "type": "entity",
+            "ref": "InteractiveMockup"
+          }
+        ],
+        "sources": [
+          {
+            "type": "document",
+            "document": ".github/skills/edps-screen-generateflow/SKILL.md",
+            "location": "Verification",
+            "quote": "must match a working link; local-state transitions must match exercised behavior."
+          }
+        ],
+        "status": "active"
+      }
+    },
+    {
+      "action": "add",
+      "model_path": "01/05/03",
+      "reason": "Migrated from the domain model's Business Rules section, as written",
+      "rule": {
+        "rule_id": "BR-039",
+        "title": "Feedback recorded and routed",
+        "statement": "All feedback is recorded and routed to change management; in solo mode it is marked role-played.",
+        "kind": "business-rule",
+        "strength": "must",
+        "applies_to": [
+          {
+            "type": "participant",
+            "ref": "FeedbackDiscussion"
+          },
+          {
+            "type": "entity",
+            "ref": "FeedbackItem"
+          }
+        ],
+        "sources": [
+          {
+            "type": "document",
+            "document": ".github/skills/edps-screen-discussfeedback/SKILL.md",
+            "location": "Purpose",
+            "quote": "capture stakeholder feedback, and route it directly into `edps-change-management`'s existing change-document workflow"
+          },
+          {
+            "type": "document",
+            "document": ".github/skills/edps-screen-discussfeedback/SKILL.md",
+            "location": "Intent",
+            "quote": "the developer may role-play the relevant stakeholder perspective, with assumptions documented inline"
+          }
+        ],
+        "status": "active"
+      }
+    },
+    {
+      "action": "add",
+      "model_path": "01/06",
+      "reason": "Migrated from the domain model's Business Rules section; restated: made usable on its own, naming the step and what the other steps produce",
+      "rule": {
+        "rule_id": "BR-040",
+        "title": "Only Org Model Update writes the orgModel",
+        "statement": "Only the Org Model Update step writes to the orgModel; the other steps produce plans.",
+        "kind": "business-rule",
+        "strength": "must",
+        "applies_to": [
+          {
+            "type": "participant",
+            "ref": "OrgModelUpdate"
+          },
+          {
+            "type": "entity",
+            "ref": "OrgModel"
+          }
+        ],
+        "sources": [
+          {
+            "type": "document",
+            "document": ".github/skills/edps-orgmodel-update/SKILL.md",
+            "location": "Intent",
+            "quote": "This is the only skill that writes organizational model documents from project analysis."
+          }
+        ],
+        "status": "active"
+      }
+    },
+    {
+      "action": "add",
+      "model_path": "01/06",
+      "reason": "Migrated from the domain model's Business Rules section; restated: the old wording said \"before the Project Owner accepts it\"; the skill says the process owner, or the developer in solo mode",
+      "rule": {
+        "rule_id": "BR-041",
+        "title": "No plan applied before acceptance",
+        "statement": "No plan is applied to the orgModel before it is accepted: by the process owner, or in solo mode by the developer, stated explicitly.",
+        "kind": "business-rule",
+        "strength": "must",
+        "applies_to": [
+          {
+            "type": "participant",
+            "ref": "OrgModelUpdate"
+          },
+          {
+            "type": "entity",
+            "ref": "OrgModelUpdatePlan"
+          },
+          {
+            "type": "entity",
+            "ref": "IntegrationPlan"
+          },
+          {
+            "type": "entity",
+            "ref": "ProcessMergePlan"
+          }
+        ],
+        "sources": [
+          {
+            "type": "document",
+            "document": ".github/skills/edps-orgmodel-update/SKILL.md",
+            "location": "Intent",
+            "quote": "apply a plan only once it is accepted (in `traditional` collaboration mode by the process owner; in `solo` mode by the developer, stated explicitly)"
+          }
+        ],
+        "status": "active"
+      }
+    },
+    {
+      "action": "add",
+      "model_path": "01/06",
+      "reason": "Migrated from the domain model's Business Rules section; restated: the old wording (\"runs in what-if mode before any repair\") was stronger than the skill: what-if is the default, and fixes wait for the user's confirmation",
+      "rule": {
+        "rule_id": "BR-042",
+        "title": "Impact analysis previews first",
+        "statement": "Impact analysis first runs without changing anything; repairs are made only after the user confirms them.",
+        "kind": "business-rule",
+        "strength": "must",
+        "applies_to": [
+          {
+            "type": "participant",
+            "ref": "ImpactAnalysis"
+          },
+          {
+            "type": "entity",
+            "ref": "ImpactReport"
+          }
+        ],
+        "sources": [
+          {
+            "type": "document",
+            "document": ".github/skills/edps-change-impact-analysis/SKILL.md",
+            "location": "Step 5, What-If vs Apply Mode",
+            "quote": "Generate reports (Step 6) without modifying any files."
+          },
+          {
+            "type": "document",
+            "document": ".github/skills/edps-change-impact-analysis/SKILL.md",
+            "location": "Step 5, Apply Mode",
+            "quote": "Apply the following safe navigational fixes **only** after user confirmation."
+          }
+        ],
+        "status": "active"
+      }
+    },
+    {
+      "action": "add",
+      "model_path": "01/06",
+      "reason": "Migrated from the domain model's Business Rules section; restated: made usable on its own",
+      "rule": {
+        "rule_id": "BR-043",
+        "title": "Critical risk reported as high with a flag",
+        "statement": "A CRITICAL risk is reported as HIGH with the critical flag set.",
+        "kind": "entity-constraint",
+        "strength": "must",
+        "applies_to": [
+          {
+            "type": "entity",
+            "ref": "ImpactReport"
+          }
+        ],
+        "sources": [
+          {
+            "type": "document",
+            "document": ".github/skills/edps-change-impact-analysis/SKILL.md",
+            "location": "Risk levels table",
+            "quote": "capped at High with `critical_flag: true` to preserve visibility"
+          }
+        ],
+        "status": "active"
+      }
+    },
+    {
+      "action": "add",
+      "model_path": "01/06",
+      "reason": "Migrated from the domain model's Business Rules section, as written; half without a source (owner decision 9)",
+      "rule": {
+        "rule_id": "BR-044",
+        "title": "Change records keep their IDs",
+        "statement": "A change record keeps its ID, and a rejected change stays recorded.",
+        "kind": "entity-constraint",
+        "strength": "must",
+        "applies_to": [
+          {
+            "type": "entity",
+            "ref": "ChangeRecord"
+          },
+          {
+            "type": "transition",
+            "ref": "ChangeRecord: Proposed --> Rejected"
+          }
+        ],
+        "sources": [
+          {
+            "type": "document",
+            "document": ".github/skills/edps-change-management/SKILL.md",
+            "location": "Change ID Management",
+            "quote": "Verify ID uniqueness before document creation"
+          },
+          {
+            "type": "unknown",
+            "note": "For the rejected change: searched edps-change-management/SKILL.md and PRJ-10's target structure; first written in 01/06's domain model by PRJ-10 (owner decision 9)."
+          }
+        ],
+        "status": "active"
+      }
+    },
+    {
+      "action": "add",
+      "model_path": "01/07",
+      "reason": "Migrated from the domain model's Business Rules section, as written",
+      "rule": {
+        "rule_id": "BR-045",
+        "title": "Blocked when the hierarchy is invalid",
+        "statement": "Groups B and C are BLOCKED when the hierarchy is INVALID.",
+        "kind": "business-rule",
+        "strength": "must",
+        "applies_to": [
+          {
+            "type": "participant",
+            "ref": "ComplianceCheck"
+          },
+          {
+            "type": "entity",
+            "ref": "ComplianceReport"
+          }
+        ],
+        "sources": [
+          {
+            "type": "document",
+            "document": ".github/skills/edps-compliance/SKILL.md",
+            "location": "Pre-condition and status values",
+            "quote": "edps-hierarchy-validation has not been run or did not achieve VALID/MOSTLY_VALID on the same target scope"
+          }
+        ],
+        "status": "active"
+      }
+    },
+    {
+      "action": "add",
+      "model_path": "01/07",
+      "reason": "Migrated from the domain model's Business Rules section, as written",
+      "rule": {
+        "rule_id": "BR-046",
+        "title": "Auto-fix never repairs structure",
+        "statement": "Auto-fix repairs only metadata and navigation links, never structural errors.",
+        "kind": "business-rule",
+        "strength": "must",
+        "applies_to": [
+          {
+            "type": "participant",
+            "ref": "HierarchyValidationCheck"
+          },
+          {
+            "type": "entity",
+            "ref": "HierarchyValidationReport"
+          }
+        ],
+        "sources": [
+          {
+            "type": "document",
+            "document": ".github/skills/edps-hierarchy-validation/SKILL.md",
+            "location": "Step 6",
+            "quote": "Fixes for structural ERROR-severity rules (HV-*, HN-1/2/3/5) are **not** auto-applied — they require human review."
+          }
+        ],
+        "status": "active"
+      }
+    },
+    {
+      "action": "add",
+      "model_path": "01/07",
+      "reason": "Migrated from the domain model's Business Rules section; restated: made usable on its own, for both reports",
+      "rule": {
+        "rule_id": "BR-047",
+        "title": "Failures name their rule and fix",
+        "statement": "Every failure in a check report names its rule and the skill that fixes it.",
+        "kind": "entity-constraint",
+        "strength": "must",
+        "applies_to": [
+          {
+            "type": "entity",
+            "ref": "HierarchyValidationReport"
+          },
+          {
+            "type": "entity",
+            "ref": "ComplianceReport"
+          }
+        ],
+        "sources": [
+          {
+            "type": "document",
+            "document": ".github/skills/edps-compliance/SKILL.md",
+            "location": "Report, remediation guidance"
+          },
+          {
+            "type": "document",
+            "document": ".github/skills/edps-hierarchy-validation/SKILL.md",
+            "location": "Step 6",
+            "quote": "Report them with explicit remediation instructions instead."
+          }
+        ],
+        "status": "active"
+      }
+    },
+    {
+      "action": "add",
+      "model_path": "01/07",
+      "reason": "Migrated from the domain model's Business Rules section; restated: made usable on its own, naming the model that owns the boundary rules",
+      "rule": {
+        "rule_id": "BR-048",
+        "title": "Boundary rules are not re-implemented",
+        "statement": "The compliance check uses the boundary validation of model 05/01 and does not re-implement the boundary rules.",
+        "kind": "business-rule",
+        "strength": "must",
+        "applies_to": [
+          {
+            "type": "participant",
+            "ref": "ComplianceCheck"
+          }
+        ],
+        "sources": [
+          {
+            "type": "document",
+            "document": ".github/skills/edps-diagram-generatecollaboration/SKILL.md",
+            "location": "Overview",
+            "quote": "Other skills (`edps-compliance`, `edps-hierarchy-management`, `edps-migration-tools`) apply these rules by reference; they do not restate them."
+          }
+        ],
+        "status": "active"
+      }
+    },
+    {
+      "action": "add",
+      "model_path": "01/08",
+      "reason": "Migrated from the domain model's Business Rules section; restated: the old wording (\"stops at the first gate that fails\") was stronger than the orchestrator (owner decision 10)",
+      "rule": {
+        "rule_id": "BR-049",
+        "title": "Complete only when the gate passes",
+        "statement": "A skill is marked complete only when its completion gate passes; the skills that need it wait.",
+        "kind": "business-rule",
+        "strength": "must",
+        "applies_to": [
+          {
+            "type": "participant",
+            "ref": "WorkflowOrchestration"
+          },
+          {
+            "type": "entity",
+            "ref": "ProjectState"
+          }
+        ],
+        "sources": [
+          {
+            "type": "document",
+            "document": ".github/skills/edps-workflow-orchestrator/SKILL.md",
+            "location": "What it does, item 4",
+            "quote": "Run each skill's **completion gate** with `scripts/run_gate.py` before marking it complete"
+          },
+          {
+            "type": "document",
+            "document": ".github/skills/edps-workflow-orchestrator/SKILL.md",
+            "location": "DAG Prerequisite Engine, states",
+            "quote": "One or more prerequisites are not yet `completed`"
+          }
+        ],
+        "status": "active"
+      }
+    },
+    {
+      "action": "add",
+      "model_path": "01/08",
+      "reason": "Migrated from the domain model's Business Rules section, as written",
+      "rule": {
+        "rule_id": "BR-050",
+        "title": "Every skill has a gate and a catalogue row",
+        "statement": "Every skill has a completion gate and is listed in the catalogue.",
+        "kind": "entity-constraint",
+        "strength": "must",
+        "applies_to": [
+          {
+            "type": "participant",
+            "ref": "SkillCreation"
+          },
+          {
+            "type": "entity",
+            "ref": "AIAgentSkill"
+          },
+          {
+            "type": "entity",
+            "ref": "SkillRegistry"
+          }
+        ],
+        "sources": [
+          {
+            "type": "document",
+            "document": ".github/skills/edps-workflow-orchestrator/SKILL.md",
+            "location": "Skill Catalogue",
+            "quote": "This catalogue is the source of truth for skill IDs (each skill's `gate.json` `skill_id` must match it)"
+          }
+        ],
+        "status": "active"
+      }
+    },
+    {
+      "action": "add",
+      "model_path": "01/08",
+      "reason": "Migrated from the domain model's Business Rules section, as written",
+      "rule": {
+        "rule_id": "BR-051",
+        "title": "Completed skills not re-run",
+        "statement": "A resumed workflow never re-runs a completed skill.",
+        "kind": "business-rule",
+        "strength": "must",
+        "applies_to": [
+          {
+            "type": "participant",
+            "ref": "WorkflowOrchestration"
+          },
+          {
+            "type": "entity",
+            "ref": "ProjectState"
+          }
+        ],
+        "sources": [
+          {
+            "type": "document",
+            "document": ".github/skills/edps-workflow-orchestrator/SKILL.md",
+            "location": "DAG Prerequisite Engine, resolution algorithm",
+            "quote": "if skill.state in [completed, skipped]:"
+          }
+        ],
+        "status": "active"
+      }
+    },
+    {
+      "action": "add",
+      "model_path": "01/08",
+      "reason": "Migrated from the domain model's Business Rules section, as written",
+      "rule": {
+        "rule_id": "BR-052",
+        "title": "Recommendations say why",
+        "statement": "Recommendations say why, citing what the project already has.",
+        "kind": "business-rule",
+        "strength": "must",
+        "applies_to": [
+          {
+            "type": "participant",
+            "ref": "SkillNavigation"
+          }
+        ],
+        "sources": [
+          {
+            "type": "document",
+            "document": ".github/skills/edps-skill-navigator/SKILL.md",
+            "location": "Workflow",
+            "quote": "the target skill and why it fits"
+          }
+        ],
+        "status": "active"
+      }
+    },
+    {
+      "action": "add",
+      "model_path": "02",
+      "reason": "Migrated from the domain model's Business Rules section; restated: plain wording for \"Single Base Model\"",
+      "rule": {
+        "rule_id": "BR-053",
+        "title": "One base UI model",
+        "statement": "Every project has exactly one base UI model; derived models are filtered or adapted views of it, never written on their own.",
+        "kind": "entity-constraint",
+        "strength": "must",
+        "applies_to": [
+          {
+            "type": "entity",
+            "ref": "UIModel"
+          }
+        ],
+        "sources": [
+          {
+            "type": "requirement",
+            "project": "PRJ-06",
+            "requirement": "R-630",
+            "document": "OrgDocument/projects/06 - Building UI Prototype skills/artifacts/Analysis/requirements.md",
+            "quote": "Every project must have exactly one **base UI Model**"
+          },
+          {
+            "type": "requirement",
+            "project": "PRJ-06",
+            "requirement": "R-631",
+            "document": "OrgDocument/projects/06 - Building UI Prototype skills/artifacts/Analysis/requirements.md",
+            "quote": "each one a filtered/adapted view of the base UI Model (R-630) rather than an independently authored model"
+          },
+          {
+            "type": "document",
+            "document": ".github/skills/edps-ui-generatemodel/SKILL.md",
+            "location": "Rules",
+            "quote": "Keep exactly one `base` UIModel per boundary."
+          }
+        ],
+        "status": "active"
+      }
+    },
+    {
+      "action": "add",
+      "model_path": "02",
+      "reason": "Migrated from the domain model's Business Rules section; restated: plain wording for \"Conditional Conformance\"",
+      "rule": {
+        "rule_id": "BR-054",
+        "title": "Strict conformance once a design is imported",
+        "statement": "A component inventory evolves freely until a design specification is imported; from then on it must reuse exactly what the specification shows.",
+        "kind": "entity-constraint",
+        "strength": "must",
+        "applies_to": [
+          {
+            "type": "entity",
+            "ref": "ComponentInventory"
+          },
+          {
+            "type": "entity",
+            "ref": "DesignSpecification"
+          }
+        ],
+        "sources": [
+          {
+            "type": "requirement",
+            "project": "PRJ-06",
+            "requirement": "R-604",
+            "document": "OrgDocument/projects/06 - Building UI Prototype skills/artifacts/Analysis/requirements.md",
+            "quote": "When an import **is** present, component conventions instead follow R-616's strict-conformance rule"
+          },
+          {
+            "type": "decision",
+            "project": "PRJ-06",
+            "decision": "D-8",
+            "document": "OrgDocument/projects/06 - Building UI Prototype skills/artifacts/Analysis/requirements.md"
+          }
+        ],
+        "status": "active"
+      }
+    },
+    {
+      "action": "add",
+      "model_path": "03",
+      "reason": "Migrated from the domain model's Business Rules section; restated: made usable on its own, naming the org model",
+      "rule": {
+        "rule_id": "BR-055",
+        "title": "Only accepted changes applied",
+        "statement": "Only accepted changes are applied to the org model.",
+        "kind": "business-rule",
+        "strength": "must",
+        "applies_to": [
+          {
+            "type": "participant",
+            "ref": "ModelUpdate"
+          },
+          {
+            "type": "entity",
+            "ref": "OrgModel"
+          }
+        ],
+        "sources": [
+          {
+            "type": "document",
+            "document": ".github/skills/edps-orgmodel-update/SKILL.md",
+            "location": "Intent",
+            "quote": "apply a plan only once it is accepted (in `traditional` collaboration mode by the process owner; in `solo` mode by the developer, stated explicitly)"
+          }
+        ],
+        "status": "active"
+      }
+    },
+    {
+      "action": "add",
+      "model_path": "03",
+      "reason": "Migrated from the domain model's Business Rules section, as written",
+      "rule": {
+        "rule_id": "BR-056",
+        "title": "Metadata refreshed after every change",
+        "statement": "The metadata is refreshed after every change to the model documents, and before the map is built.",
+        "kind": "business-rule",
+        "strength": "must",
+        "applies_to": [
+          {
+            "type": "participant",
+            "ref": "MetadataRefresh"
+          },
+          {
+            "type": "participant",
+            "ref": "MapBuild"
+          },
+          {
+            "type": "entity",
+            "ref": "HierarchyMetadata"
+          }
+        ],
+        "sources": [
+          {
+            "type": "document",
+            "document": ".github/skills/edps-orgmodel-update/SKILL.md",
+            "location": "EDPS-Hierarchy Guard, step 5",
+            "quote": "**Refresh the hierarchy metadata**"
+          },
+          {
+            "type": "document",
+            "document": ".github/skills/edps-org-model-map/SKILL.md",
+            "location": "Inputs",
+            "quote": "Refresh them first when the orgModel has changed"
+          }
+        ],
+        "status": "active"
+      }
+    },
+    {
+      "action": "add",
+      "model_path": "03",
+      "reason": "Migrated from the domain model's Business Rules section, as written",
+      "rule": {
+        "rule_id": "BR-057",
+        "title": "Rename by rebuilding the metadata",
+        "statement": "A model's name comes from its main.md heading; to rename it, remove and rebuild its metadata file.",
+        "kind": "entity-constraint",
+        "strength": "must",
+        "applies_to": [
+          {
+            "type": "entity",
+            "ref": "HierarchyMetadata"
+          }
+        ],
+        "sources": [
+          {
+            "type": "document",
+            "document": "OrgDocument/projects/10 - Building Skills Iteration 7/artifacts/Analysis/target-structure.md",
+            "location": "Renaming Models 01 and 03",
+            "project": "PRJ-10",
+            "quote": "`build_metadata.py` keeps a process's name and id from its existing `hierarchy-metadata.json` and does not re-read the `main.md` heading."
+          },
+          {
+            "type": "document",
+            "document": ".github/skills/edps-hierarchy-management/SKILL.md",
+            "location": "Folder naming",
+            "quote": "A model's name lives in the first heading of its `main.md` (`# [NN] - [Name]`)"
+          }
+        ],
+        "status": "active"
+      }
+    },
+    {
+      "action": "add",
+      "model_path": "03",
+      "reason": "Migrated from the domain model's Business Rules section, as written",
+      "rule": {
+        "rule_id": "BR-058",
+        "title": "The map is rebuilt, not edited",
+        "statement": "The map is rebuilt, never edited by hand.",
+        "kind": "entity-constraint",
+        "strength": "must",
+        "applies_to": [
+          {
+            "type": "participant",
+            "ref": "MapBuild"
+          },
+          {
+            "type": "entity",
+            "ref": "OrgModelMapPage"
+          }
+        ],
+        "sources": [
+          {
+            "type": "document",
+            "document": ".github/skills/edps-org-model-map/SKILL.md",
+            "location": "Build the page",
+            "quote": "After any orgModel edit, this is the whole update step:"
+          }
+        ],
+        "status": "active"
+      }
+    }
+  ],
+  "not_rules": [
+    {
+      "text": "01/03 #2: This stage never edits the org model.",
+      "reason": "Covered by BR-005 in 01, which governs every model below it (owner decision 3)",
+      "source": {
+        "type": "document",
+        "document": "OrgDocument/projects/16 - Extract rules/artifacts/Analysis/rule-classification.md",
+        "location": "the statement's model"
+      }
+    },
+    {
+      "text": "02 #1: No Direct Domain Reference",
+      "reason": "Duplicate of BR-035 in 01/05/03, where the screens are made (owner decision 7)",
+      "source": {
+        "type": "document",
+        "document": "OrgDocument/projects/16 - Extract rules/artifacts/Analysis/rule-classification.md",
+        "location": "the statement's model"
+      }
+    },
+    {
+      "text": "02 #3: Regenerate, Don't Flag",
+      "reason": "Duplicate of BR-037 in 01/05/03 (owner decision 7)",
+      "source": {
+        "type": "document",
+        "document": "OrgDocument/projects/16 - Extract rules/artifacts/Analysis/rule-classification.md",
+        "location": "the statement's model"
+      }
+    },
+    {
+      "text": "02 #5: No Target Framework Assumption",
+      "reason": "A design decision about how 02's model was built; mockups' portability is BR-036 (owner decision 8)",
+      "source": {
+        "type": "document",
+        "document": "OrgDocument/projects/16 - Extract rules/artifacts/Analysis/rule-classification.md",
+        "location": "the statement's model"
+      }
+    },
+    {
+      "text": "02 #6: Gate/Mode Reuse",
+      "reason": "A design decision about how 02's model was built, not a rule of the process (owner decision 8)",
+      "source": {
+        "type": "document",
+        "document": "OrgDocument/projects/16 - Extract rules/artifacts/Analysis/rule-classification.md",
+        "location": "the statement's model"
+      }
+    }
+  ]
+}

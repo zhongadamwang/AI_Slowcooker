@@ -92,9 +92,4 @@ stateDiagram-v2
 
 ## Business Rules
 
-1. Only a control participant may be decomposed (VR-3).
-2. Exactly one external actor sends into a boundary (VR-1), and its first message lands on a boundary participant (VR-2).
-3. A boundary's participants should share one concern (VR-4, a warning only).
-4. Folders are named by number only; a model's name comes from its main.md heading.
-5. A filled document is never overwritten by a stub generator without confirmation (Content Guard).
-6. The metadata is refreshed before the map is built.
+This model's rules are in [rules.md](rules.md): BR-024 to BR-029.

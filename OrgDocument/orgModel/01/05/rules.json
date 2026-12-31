@@ -1,0 +1,106 @@
+{
+  "model_path": "01/05",
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-30",
+      "change": "Migrated from the domain model's Business Rules section: add BR-021, add BR-022, add BR-023"
+    }
+  ],
+  "rules": [
+    {
+      "rule_id": "BR-021",
+      "title": "Process models first",
+      "statement": "Process models come before boundary models, and boundary models before prototypes.",
+      "kind": "business-rule",
+      "strength": "must",
+      "applies_to": [
+        {
+          "type": "participant",
+          "ref": "ProcessModeling"
+        },
+        {
+          "type": "participant",
+          "ref": "UseCaseUIModeling"
+        },
+        {
+          "type": "participant",
+          "ref": "UIPrototyping"
+        }
+      ],
+      "sources": [
+        {
+          "type": "document",
+          "document": ".github/skills/edps-workflow-orchestrator/SKILL.md",
+          "location": "Skill Catalogue, S32",
+          "quote": "S09, S10 *(boundary_type declared)*"
+        },
+        {
+          "type": "document",
+          "document": ".github/skills/edps-workflow-orchestrator/SKILL.md",
+          "location": "Skill Catalogue, S33",
+          "quote": "S40 *(UI Model)*, S01"
+        }
+      ],
+      "status": "active"
+    },
+    {
+      "rule_id": "BR-022",
+      "title": "Only aligned software boundaries are prototyped",
+      "statement": "Only a software boundary with an aligned UI model is prototyped.",
+      "kind": "business-rule",
+      "strength": "must",
+      "applies_to": [
+        {
+          "type": "participant",
+          "ref": "UIPrototyping"
+        },
+        {
+          "type": "entity",
+          "ref": "UIModel"
+        }
+      ],
+      "sources": [
+        {
+          "type": "document",
+          "document": ".github/skills/edps-workflow-orchestrator/SKILL.md",
+          "location": "Skill Catalogue, S33",
+          "quote": "S40 *(UI Model)*, S01"
+        },
+        {
+          "type": "document",
+          "document": ".github/skills/edps-model-validatealignment/references/cross-model-alignment-contract.md",
+          "location": "Section 2.2, UI Applicability Rule"
+        }
+      ],
+      "status": "active"
+    },
+    {
+      "rule_id": "BR-023",
+      "title": "Map rebuilt after models change",
+      "statement": "The org model map is rebuilt after models change.",
+      "kind": "business-rule",
+      "strength": "must",
+      "applies_to": [
+        {
+          "type": "participant",
+          "ref": "ProcessModeling"
+        },
+        {
+          "type": "entity",
+          "ref": "OrgModel"
+        }
+      ],
+      "sources": [
+        {
+          "type": "document",
+          "document": ".github/skills/edps-orgmodel-update/SKILL.md",
+          "location": "EDPS-Hierarchy Guard, step 5",
+          "quote": "**Rebuild the model navigation pages** in the same step"
+        }
+      ],
+      "status": "active"
+    }
+  ],
+  "generated_at": "2026-12-30T00:00:00Z"
+}

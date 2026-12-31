@@ -49,6 +49,4 @@ classDiagram
 
 ## Business Rules
 
-1. Every concept, entity and relationship cites the requirements it came from.
-2. This stage never edits the org model.
-3. A concept that matches an existing one uses the organization's term.
+This model's rules are in [rules.md](rules.md): BR-015, BR-016.

@@ -51,8 +51,4 @@ None: the shared artifacts are organization master data (see above).
 
 ## Business Rules
 
-1. Every iteration project has a project record before any analysis starts.
-2. The Project Owner approves the plan before tasks start, and signs off before release. In solo mode the Developer may record this approval for themself.
-3. An AI agent skill is released only when its gate passes and the suite's checks pass.
-4. Every requirement, task and check traces back to the project record it belongs to.
-5. Changes to the org model are made only through the Process, Change and Model Integration stage.
+This model's rules are in [rules.md](rules.md): BR-001 to BR-005.

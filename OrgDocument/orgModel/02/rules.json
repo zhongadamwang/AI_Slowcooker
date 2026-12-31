@@ -1,0 +1,82 @@
+{
+  "model_path": "02",
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-30",
+      "change": "Migrated from the domain model's Business Rules section (BR-053 and BR-054 restated in plain words; four statements left out: two repeat rules of 01/05/03 and two were design decisions): add BR-053, add BR-054"
+    }
+  ],
+  "rules": [
+    {
+      "rule_id": "BR-053",
+      "title": "One base UI model",
+      "statement": "Every project has exactly one base UI model; derived models are filtered or adapted views of it, never written on their own.",
+      "kind": "entity-constraint",
+      "strength": "must",
+      "applies_to": [
+        {
+          "type": "entity",
+          "ref": "UIModel"
+        }
+      ],
+      "sources": [
+        {
+          "type": "requirement",
+          "project": "PRJ-06",
+          "requirement": "R-630",
+          "document": "OrgDocument/projects/06 - Building UI Prototype skills/artifacts/Analysis/requirements.md",
+          "quote": "Every project must have exactly one **base UI Model**"
+        },
+        {
+          "type": "requirement",
+          "project": "PRJ-06",
+          "requirement": "R-631",
+          "document": "OrgDocument/projects/06 - Building UI Prototype skills/artifacts/Analysis/requirements.md",
+          "quote": "each one a filtered/adapted view of the base UI Model (R-630) rather than an independently authored model"
+        },
+        {
+          "type": "document",
+          "document": ".github/skills/edps-ui-generatemodel/SKILL.md",
+          "location": "Rules",
+          "quote": "Keep exactly one `base` UIModel per boundary."
+        }
+      ],
+      "status": "active"
+    },
+    {
+      "rule_id": "BR-054",
+      "title": "Strict conformance once a design is imported",
+      "statement": "A component inventory evolves freely until a design specification is imported; from then on it must reuse exactly what the specification shows.",
+      "kind": "entity-constraint",
+      "strength": "must",
+      "applies_to": [
+        {
+          "type": "entity",
+          "ref": "ComponentInventory"
+        },
+        {
+          "type": "entity",
+          "ref": "DesignSpecification"
+        }
+      ],
+      "sources": [
+        {
+          "type": "requirement",
+          "project": "PRJ-06",
+          "requirement": "R-604",
+          "document": "OrgDocument/projects/06 - Building UI Prototype skills/artifacts/Analysis/requirements.md",
+          "quote": "When an import **is** present, component conventions instead follow R-616's strict-conformance rule"
+        },
+        {
+          "type": "decision",
+          "project": "PRJ-06",
+          "decision": "D-8",
+          "document": "OrgDocument/projects/06 - Building UI Prototype skills/artifacts/Analysis/requirements.md"
+        }
+      ],
+      "status": "active"
+    }
+  ],
+  "generated_at": "2026-12-30T00:00:00Z"
+}

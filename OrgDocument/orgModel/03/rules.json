@@ -1,0 +1,130 @@
+{
+  "model_path": "03",
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-30",
+      "change": "Migrated from the domain model's Business Rules section (BR-055 restated to stand on its own): add BR-055, add BR-056, add BR-057, add BR-058"
+    }
+  ],
+  "rules": [
+    {
+      "rule_id": "BR-055",
+      "title": "Only accepted changes applied",
+      "statement": "Only accepted changes are applied to the org model.",
+      "kind": "business-rule",
+      "strength": "must",
+      "applies_to": [
+        {
+          "type": "participant",
+          "ref": "ModelUpdate"
+        },
+        {
+          "type": "entity",
+          "ref": "OrgModel"
+        }
+      ],
+      "sources": [
+        {
+          "type": "document",
+          "document": ".github/skills/edps-orgmodel-update/SKILL.md",
+          "location": "Intent",
+          "quote": "apply a plan only once it is accepted (in `traditional` collaboration mode by the process owner; in `solo` mode by the developer, stated explicitly)"
+        }
+      ],
+      "status": "active"
+    },
+    {
+      "rule_id": "BR-056",
+      "title": "Metadata refreshed after every change",
+      "statement": "The metadata is refreshed after every change to the model documents, and before the map is built.",
+      "kind": "business-rule",
+      "strength": "must",
+      "applies_to": [
+        {
+          "type": "participant",
+          "ref": "MetadataRefresh"
+        },
+        {
+          "type": "participant",
+          "ref": "MapBuild"
+        },
+        {
+          "type": "entity",
+          "ref": "HierarchyMetadata"
+        }
+      ],
+      "sources": [
+        {
+          "type": "document",
+          "document": ".github/skills/edps-orgmodel-update/SKILL.md",
+          "location": "EDPS-Hierarchy Guard, step 5",
+          "quote": "**Refresh the hierarchy metadata**"
+        },
+        {
+          "type": "document",
+          "document": ".github/skills/edps-org-model-map/SKILL.md",
+          "location": "Inputs",
+          "quote": "Refresh them first when the orgModel has changed"
+        }
+      ],
+      "status": "active"
+    },
+    {
+      "rule_id": "BR-057",
+      "title": "Rename by rebuilding the metadata",
+      "statement": "A model's name comes from its main.md heading; to rename it, remove and rebuild its metadata file.",
+      "kind": "entity-constraint",
+      "strength": "must",
+      "applies_to": [
+        {
+          "type": "entity",
+          "ref": "HierarchyMetadata"
+        }
+      ],
+      "sources": [
+        {
+          "type": "document",
+          "document": "OrgDocument/projects/10 - Building Skills Iteration 7/artifacts/Analysis/target-structure.md",
+          "location": "Renaming Models 01 and 03",
+          "project": "PRJ-10",
+          "quote": "`build_metadata.py` keeps a process's name and id from its existing `hierarchy-metadata.json` and does not re-read the `main.md` heading."
+        },
+        {
+          "type": "document",
+          "document": ".github/skills/edps-hierarchy-management/SKILL.md",
+          "location": "Folder naming",
+          "quote": "A model's name lives in the first heading of its `main.md` (`# [NN] - [Name]`)"
+        }
+      ],
+      "status": "active"
+    },
+    {
+      "rule_id": "BR-058",
+      "title": "The map is rebuilt, not edited",
+      "statement": "The map is rebuilt, never edited by hand.",
+      "kind": "entity-constraint",
+      "strength": "must",
+      "applies_to": [
+        {
+          "type": "participant",
+          "ref": "MapBuild"
+        },
+        {
+          "type": "entity",
+          "ref": "OrgModelMapPage"
+        }
+      ],
+      "sources": [
+        {
+          "type": "document",
+          "document": ".github/skills/edps-org-model-map/SKILL.md",
+          "location": "Build the page",
+          "quote": "After any orgModel edit, this is the whole update step:"
+        }
+      ],
+      "status": "active"
+    }
+  ],
+  "generated_at": "2026-12-30T00:00:00Z"
+}

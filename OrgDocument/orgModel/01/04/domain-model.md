@@ -50,7 +50,4 @@ classDiagram
 
 ## Business Rules
 
-1. Every in-scope requirement is covered by at least one task.
-2. Every acceptance criterion is testable.
-3. Estimates made without historical data are labelled as such and given a wider interval.
-4. Every date follows from a stated start date, or the calendar is marked uncommitted.
+This model's rules are in [rules.md](rules.md): BR-017 to BR-020.

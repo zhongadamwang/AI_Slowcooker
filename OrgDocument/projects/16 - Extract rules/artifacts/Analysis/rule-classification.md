@@ -108,7 +108,7 @@ Columns: **#** is the statement's number in its domain model today. **Decision**
 |---|---|---|---|---|---|---|
 | 1 | BR-035 | Keep | A screen never refers to a domain entity directly; it traces to a UI model entry. | EC | P InventoryGeneration · E ScreenInventory, UIModel | Alignment contract (Purpose: every screen keeps its single `ui_model_ref`); 02's rule 1 |
 | 2 | BR-036 | Keep | Mockups are standalone HTML, CSS and JavaScript that open without a build step. | EC | P MockupGeneration · E InteractiveMockup | `edps-screen-generatemockup/SKILL.md`: "open directly via file://, with zero build steps" |
-| 3 | BR-037 | Keep | When a UI model entry changes, the dependent screens are regenerated with a changelog entry, not just flagged. | BR | P InventoryGeneration, LayoutGeneration, MockupGeneration · E UIModel | **Unknown** in the skills; first written as 02's rule 3 "Regenerate, Don't Flag" (PRJ-06) |
+| 3 | BR-037 | Keep | When a UI model entry changes, the dependent screens are regenerated with a changelog entry, not just flagged. | BR | P InventoryGeneration, LayoutGeneration, MockupGeneration · E UIModel | **Unknown** in the skills; first written as 02's rule 3 "Regenerate, Don't Flag" (PRJ-06). *T10 found it: PRJ-06 R-629a and decision D-11* |
 | 4 | BR-038 | Keep | The interaction flows and the mockup's real transitions must match. | EC | P FlowGeneration · E InteractionFlow, InteractiveMockup | `edps-screen-generateflow/SKILL.md`: "must match a working link" |
 | 5 | BR-039 | Keep | All feedback is recorded and routed to change management; in solo mode it is marked role-played. | BR | P FeedbackDiscussion · E FeedbackItem | `edps-screen-discussfeedback/SKILL.md`, Intent |
 

@@ -1,0 +1,175 @@
+{
+  "model_path": "01",
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-30",
+      "change": "Migrated from the domain model's Business Rules section (BR-004 restated: the old wording was vague): add BR-001, add BR-002, add BR-003, add BR-004, add BR-005"
+    }
+  ],
+  "rules": [
+    {
+      "rule_id": "BR-001",
+      "title": "A project record before analysis",
+      "statement": "Every iteration project has a project record before any analysis starts.",
+      "kind": "business-rule",
+      "strength": "must",
+      "applies_to": [
+        {
+          "type": "participant",
+          "ref": "ProjectTracking"
+        },
+        {
+          "type": "participant",
+          "ref": "RequirementsProcessing"
+        },
+        {
+          "type": "entity",
+          "ref": "ProjectRecord"
+        }
+      ],
+      "sources": [
+        {
+          "type": "document",
+          "document": "OrgDocument/projects/10 - Building Skills Iteration 7/artifacts/Analysis/target-structure.md",
+          "location": "Section 3, Process, step 1",
+          "project": "PRJ-10",
+          "quote": "Owner requests an improvement; the Developer starts an iteration project (C1)"
+        }
+      ],
+      "status": "active"
+    },
+    {
+      "rule_id": "BR-002",
+      "title": "Owner approves the plan and signs off",
+      "statement": "The Project Owner approves the plan before tasks start, and signs off before release; in solo mode the Developer may record this approval for themself.",
+      "kind": "business-rule",
+      "strength": "must",
+      "applies_to": [
+        {
+          "type": "participant",
+          "ref": "Planning"
+        },
+        {
+          "type": "participant",
+          "ref": "ProjectTracking"
+        },
+        {
+          "type": "entity",
+          "ref": "TaskBreakdown"
+        }
+      ],
+      "sources": [
+        {
+          "type": "document",
+          "document": "OrgDocument/projects/10 - Building Skills Iteration 7/artifacts/Analysis/target-structure.md",
+          "location": "Section 3, Process, step 4",
+          "project": "PRJ-10",
+          "quote": "Plan: tasks, estimates and schedule (C4); the owner approves the plan"
+        },
+        {
+          "type": "document",
+          "document": "OrgDocument/projects/10 - Building Skills Iteration 7/artifacts/Analysis/target-structure.md",
+          "location": "Section 3, Process, step 7",
+          "project": "PRJ-10",
+          "quote": "The owner reviews and signs off; the release is recorded (C1)"
+        },
+        {
+          "type": "document",
+          "document": ".github/skills/edps-project-document-management/SKILL.md",
+          "location": "Workflow, collaboration mode",
+          "quote": "`solo` allows documented assumptions and self-attestation"
+        }
+      ],
+      "status": "active"
+    },
+    {
+      "rule_id": "BR-003",
+      "title": "Released only when its checks pass",
+      "statement": "An AI agent skill is released only when its gate passes and the suite's checks pass.",
+      "kind": "business-rule",
+      "strength": "must",
+      "applies_to": [
+        {
+          "type": "participant",
+          "ref": "ComplianceValidation"
+        },
+        {
+          "type": "entity",
+          "ref": "AIAgentSkill"
+        }
+      ],
+      "sources": [
+        {
+          "type": "document",
+          "document": ".github/skills/edps-workflow-orchestrator/SKILL.md",
+          "location": "What it does, item 4",
+          "quote": "Run each skill's **completion gate** with `scripts/run_gate.py` before marking it complete"
+        },
+        {
+          "type": "document",
+          "document": ".github/skills/edps-integration-testing/SKILL.md",
+          "location": "Running the suite"
+        }
+      ],
+      "status": "active"
+    },
+    {
+      "rule_id": "BR-004",
+      "title": "Work belongs to its iteration's project record",
+      "statement": "Every requirement set, task breakdown and check belongs to the project record of the iteration that made it.",
+      "kind": "entity-constraint",
+      "strength": "must",
+      "applies_to": [
+        {
+          "type": "entity",
+          "ref": "ProjectRecord"
+        },
+        {
+          "type": "entity",
+          "ref": "RequirementsSet"
+        },
+        {
+          "type": "entity",
+          "ref": "TaskBreakdown"
+        }
+      ],
+      "sources": [
+        {
+          "type": "document",
+          "document": "OrgDocument/projects/10 - Building Skills Iteration 7/artifacts/Analysis/target-structure.md",
+          "location": "Section 3, Model 01: process and top-level classes",
+          "project": "PRJ-10"
+        }
+      ],
+      "status": "active"
+    },
+    {
+      "rule_id": "BR-005",
+      "title": "Org model changed only by model integration",
+      "statement": "Changes to the org model are made only through the Process, Change and Model Integration stage.",
+      "kind": "business-rule",
+      "strength": "must",
+      "applies_to": [
+        {
+          "type": "participant",
+          "ref": "ChangeIntegration"
+        },
+        {
+          "type": "entity",
+          "ref": "OrgModel"
+        }
+      ],
+      "sources": [
+        {
+          "type": "document",
+          "document": ".github/skills/edps-orgmodel-update/SKILL.md",
+          "location": "Intent",
+          "quote": "This is the only skill that writes organizational model documents from project analysis."
+        }
+      ],
+      "status": "active"
+    }
+  ],
+  "generated_at": "2026-12-30T00:00:00Z"
+}

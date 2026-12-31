@@ -1,0 +1,154 @@
+{
+  "model_path": "01/05/02",
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-12-30",
+      "change": "Migrated from the domain model's Business Rules section (BR-032 made should; BR-033 restated to allow classes shared with the process): add BR-030, add BR-031, add BR-032, add BR-033, add BR-034"
+    }
+  ],
+  "rules": [
+    {
+      "rule_id": "BR-030",
+      "title": "Boundary type declared first",
+      "statement": "A boundary's type must be declared before any use-case or UI model is made.",
+      "kind": "business-rule",
+      "strength": "must",
+      "applies_to": [
+        {
+          "type": "participant",
+          "ref": "UseCaseModeling"
+        },
+        {
+          "type": "participant",
+          "ref": "UIModeling"
+        },
+        {
+          "type": "entity",
+          "ref": "ModelFolder"
+        }
+      ],
+      "sources": [
+        {
+          "type": "document",
+          "document": ".github/skills/edps-usecase-generatemodel/SKILL.md",
+          "location": "Step 0, Verify the boundary is ready",
+          "quote": "If it reads `unknown` or is absent entirely, **stop** and surface the clarification question from the contract (Section 2.1) rather than guessing or defaulting."
+        },
+        {
+          "type": "document",
+          "document": ".github/skills/edps-model-validatealignment/references/cross-model-alignment-contract.md",
+          "location": "Section 2.1, Explicit Declaration, Never Inferred"
+        }
+      ],
+      "status": "active"
+    },
+    {
+      "rule_id": "BR-031",
+      "title": "UI models only for software boundaries",
+      "statement": "Only a software boundary gets a UI model.",
+      "kind": "entity-constraint",
+      "strength": "must",
+      "applies_to": [
+        {
+          "type": "participant",
+          "ref": "UIModeling"
+        },
+        {
+          "type": "entity",
+          "ref": "UIModel"
+        }
+      ],
+      "sources": [
+        {
+          "type": "document",
+          "document": ".github/skills/edps-model-validatealignment/references/cross-model-alignment-contract.md",
+          "location": "Section 2.2, UI Applicability Rule"
+        }
+      ],
+      "status": "active"
+    },
+    {
+      "rule_id": "BR-032",
+      "title": "Use cases trace to requirements",
+      "statement": "Every use case should trace to at least one requirement.",
+      "kind": "entity-constraint",
+      "strength": "should",
+      "applies_to": [
+        {
+          "type": "participant",
+          "ref": "UseCaseModeling"
+        },
+        {
+          "type": "entity",
+          "ref": "UseCaseModel"
+        }
+      ],
+      "sources": [
+        {
+          "type": "document",
+          "document": ".github/skills/edps-usecase-generatemodel/SKILL.md",
+          "location": "Step 2",
+          "quote": "A use case with no supporting `requirement_refs` is a signal to reconsider whether it's actually needed"
+        }
+      ],
+      "status": "active"
+    },
+    {
+      "rule_id": "BR-033",
+      "title": "UI entries use the boundary's or shared classes",
+      "statement": "A UI model entry refers only to entities of its own boundary's domain model or classes shared with the whole process.",
+      "kind": "entity-constraint",
+      "strength": "must",
+      "applies_to": [
+        {
+          "type": "participant",
+          "ref": "UIModeling"
+        },
+        {
+          "type": "entity",
+          "ref": "UIModel"
+        }
+      ],
+      "sources": [
+        {
+          "type": "document",
+          "document": ".github/skills/edps-model-validatealignment/references/cross-model-alignment-contract.md",
+          "location": "Section 1.1, Scoped Entity Reference"
+        },
+        {
+          "type": "document",
+          "document": ".github/skills/edps-model-validatealignment/references/cross-model-alignment-contract.md",
+          "location": "Section 6, Compatibility Notes for edps-ui-generatemodel"
+        }
+      ],
+      "status": "active"
+    },
+    {
+      "rule_id": "BR-034",
+      "title": "Rounds end with an alignment check",
+      "statement": "Every modeling round ends with an alignment check.",
+      "kind": "business-rule",
+      "strength": "must",
+      "applies_to": [
+        {
+          "type": "participant",
+          "ref": "AlignmentValidation"
+        },
+        {
+          "type": "entity",
+          "ref": "AlignmentReport"
+        }
+      ],
+      "sources": [
+        {
+          "type": "document",
+          "document": ".github/skills/edps-model-validatealignment/references/cross-model-alignment-contract.md",
+          "location": "Section 4.4, Non-Bypassable Alignment Completion"
+        }
+      ],
+      "status": "active"
+    }
+  ],
+  "generated_at": "2026-12-30T00:00:00Z"
+}

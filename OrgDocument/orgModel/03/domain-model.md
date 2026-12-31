@@ -48,7 +48,4 @@ classDiagram
 
 ## Business Rules
 
-1. Only accepted changes are applied.
-2. The metadata is refreshed after every change to the model documents, and before the map is built.
-3. A model's name comes from its main.md heading; to rename it, remove and rebuild its metadata file.
-4. The map is rebuilt, never edited by hand.
+This model's rules are in [rules.md](rules.md): BR-055 to BR-058.

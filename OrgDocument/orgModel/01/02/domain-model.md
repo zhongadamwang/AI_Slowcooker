@@ -72,7 +72,4 @@ classDiagram
 
 ## Business Rules
 
-1. Requirement ids are permanent: a re-ingest keeps them, and a removed id is never reused.
-2. No requirement, target or KPI is invented; what the sources leave open becomes an open question.
-3. Every goal, criterion and KPI cites at least one requirement.
-4. A source that mixes business needs with implementation detail is sanitized before ingestion.
+This model's rules are in [rules.md](rules.md): BR-011 to BR-014.
