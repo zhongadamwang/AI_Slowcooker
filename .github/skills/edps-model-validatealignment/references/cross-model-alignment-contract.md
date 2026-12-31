@@ -1,9 +1,9 @@
 # Cross-Model Alignment Contract
 
 **Owning skill**: `edps-model-validatealignment` (new, S39 — see Skill ID Ledger below)
-**Consumed by**: `edps-usecase-generatemodel` (new, S32), `edps-ui-generatemodel` (new, S40), `edps-api-generatemodel` (S46), the six existing `screen-*` skills (S33–S38), `edps-domain-alignentities`, `edps-model-integration`, `edps-orgmodel-update`, `edps-hierarchy-management`, `edps-hierarchy-validation`, `edps-diagram-generatecollaboration`, `edps-workflow-orchestrator`
+**Consumed by**: `edps-usecase-generatemodel` (new, S32), `edps-ui-generatemodel` (new, S40), `edps-api-generatemodel` (S46), `edps-rules-extract` (S47), `edps-entity-lifecycle`, the six existing `screen-*` skills (S33–S38), `edps-domain-alignentities`, `edps-model-integration`, `edps-orgmodel-update`, `edps-hierarchy-management`, `edps-hierarchy-validation`, `edps-diagram-generatecollaboration`, `edps-workflow-orchestrator`
 **Status**: Active — implemented by `scripts/validate_alignment.py`
-**Version**: 1.3.0
+**Version**: 1.4.0
 **Created**: 2026-11-08
 
 ## Purpose and Scope
@@ -11,6 +11,8 @@
 This is the single shared contract referenced by every skill that participates in cross-model alignment across the **UI model**, **use-case model**, **domain model**, and **process model**. It exists so that T02 (`edps-usecase-generatemodel`), T03 (`edps-ui-generatemodel`), and T04 (`edps-model-validatealignment`'s own validator) implement against one agreed schema rather than three incompatible ad-hoc ones.
 
 Version 1.3.0 adds the **API model**: the operations a software boundary offers to the other systems that use it (Sections 2.3 and 3.4). It is checked in the same round as the other models.
+
+Version 1.4.0 adds **rules**: each model's business rules and constraints, stated once in the model they govern, cited by the other models and traced to their sources for tracing only (Sections 3.5 and 3.6).
 
 This document **extends** existing conventions; it does not replace or compete with them:
 - It **reuses** `UIModel`/`UIModelEntry`/`Aggregation` exactly as defined in `OrgDocument/orgModel/02/domain-model.md` (02 - UI Prototype Skill Development Process) (D-02). No competing UI schema is introduced here.
@@ -29,7 +31,7 @@ Per the orchestrator's Skill Catalogue (`edps-workflow-orchestrator/SKILL.md`), 
 | `edps-model-validatealignment` | **S39** | New sequential ID, first allocated past the existing S38 ceiling |
 | `edps-ui-generatemodel` | **S40** | New sequential ID, second allocated past S38 |
 
-`edps-api-generatemodel` was later allocated **S46**, the next free ID past S45.
+`edps-api-generatemodel` was later allocated **S46**, the next free ID past S45, and `edps-rules-extract` **S47**.
 
 No existing skill ID is renumbered. `edps-documentation-automation` keeps **S11**; `edps-screen-generateinventory` through `edps-screen-discussfeedback` keep **S33–S38** exactly as registered in T10 (PRJ-06). This satisfies the acceptance criterion "new responsibility-based names and unused skill IDs are selected without renumbering S11 or S33-S38."
 
@@ -265,6 +267,96 @@ The validator reports each of these as an `error` (INVALID_INPUT):
 
 An `[UNRESOLVED` marker in any of these references is `clarification-needed`, as for use-case and UI references.
 
+### 3.5 Rules (`rules.md`/`.json`)
+
+Stored per model folder, in any model that has rules: a boundary folder or a process root. `rules.json` is what the checks read; `rules.md` is written from it for people and agents, with a `## Changelog` section. The model's `domain-model.md` keeps its `## Business Rules` heading, with a pointer instead of a list:
+
+```markdown
+## Business Rules
+
+This model's rules are in [rules.md](rules.md): BR-022 to BR-026.
+```
+
+```json
+{
+  "model_path": "string (the model folder relative to the orgModel root, e.g. 01/06; 01 for a process root)",
+  "generated_at": "ISO-8601",
+  "changelog": [{ "version": "string", "date": "string", "change": "string" }],
+  "rules": [
+    {
+      "rule_id": "string (BR-[###], unique across the whole orgModel; kept on revision and when the rule moves; never reused)",
+      "title": "string (a short name for the rule's heading)",
+      "statement": "string (plain business language; no requirement IDs, project IDs or links)",
+      "kind": "business-rule | entity-constraint | external-constraint",
+      "strength": "must | should",
+      "applies_to": [{ "type": "process | participant | entity | transition | use-case | operation", "ref": "string, absent for process" }],
+      "sources": [{ "type": "requirement | document | decision | unknown", "...": "fields by type, see below" }],
+      "rationale": "string, optional",
+      "status": "active | retired",
+      "replaced_by": "BR-[###], optional, for a retired rule"
+    }
+  ]
+}
+```
+
+- **Kinds.** `business-rule`: how the process is run (who may do what, approvals, order). `entity-constraint`: an entity's data, identity, values or states. `external-constraint`: a limit set outside the organization (law, regulation, contract, an adopted standard). Project-only constraints (budget, deadline, mandated technology) and design decisions about how a model is built are not rules. A rule is a statement, never executable logic.
+- **Strength.** `must` is a rule whose breach is an error in the process; `should` is a recommendation.
+- **Home.** A rule lives in the lowest model whose own content it governs, and governs that model and every model below it. A child cites its ancestors' rules; it never copies them. A parent may state its own rule about one of its participants even when a child refines it.
+- **Targets.** Each `applies_to` entry resolves in the rule's own model:
+
+  | `type` | `ref` | Resolves when |
+  |---|---|---|
+  | `process` | none | Always |
+  | `participant` | participant id | A participant of the model's `collaboration.md` |
+  | `entity` | class name, or `<folder>:<Class>` | As Section 1.1 resolves an entity reference |
+  | `transition` | `Class: From --> To` | A transition in the class's lifecycle, in its home `domain-model.md` |
+  | `use-case` | `UC-[###]` | A use case of the model's `use-case-model.json` |
+  | `operation` | `OP-[###]` | An operation of the model's `api-model.json` |
+
+- **Sources.** At least one per rule. `requirement`: `project`, `requirement`, `document`. `document`: `document` (path from the repository root), `location`. `decision`: `project`, `decision`, `document`. `unknown`: `note`, saying what was searched and where the rule was first written. Any source may add `quote`, at most 300 characters copied exactly, and `requirement` and `decision` sources may add `location`. Sources are trace references (Section 3.6).
+- **Retiring.** A rule no longer needed stays in the file with `status: retired` and a changelog entry, so its ID is never reused; `replaced_by` names its successor, if any.
+
+**Citations.** Other models cite a rule by its ID instead of restating it:
+
+| Where | How |
+|---|---|
+| Use-case script (Section 3.2) | `*(Rule: BR-024)*` at the end of a line in Preconditions, Main Flow, Alternative / Exception Paths or Postconditions; several as `*(Rule: BR-024, BR-026)*` |
+| API model error (Section 3.4) | Optional `"rule_ref": "BR-026"` on an error |
+| Lifecycle transition | A `**Transition rules**:` line under the lifecycle diagram (`edps-entity-lifecycle`'s format): `Proposed --> Rejected: BR-026`, several separated by ` · ` |
+
+A citation resolves when the rule exists, is `active`, and lives in the citing model or one of its ancestors.
+
+**Checks.** `edps-rules-extract`'s `check_rules.py` runs these on one model folder or the whole orgModel; the alignment round runs them for the boundaries in its scope, and `edps-orgmodel-update` after each write. Errors in a round's scope are `INVALID_INPUT`; warnings are reported by `check_rules.py` and do not change a round's status. `edps-entity-lifecycle`'s `check_lifecycles.py` reports a bad lifecycle citation as LC-9.
+
+| # | Level | Finding |
+|---|---|---|
+| RL-1 | error | `rules.json` cannot be read, or a rule lacks a field, has an unknown `kind`, `strength`, `status` or target `type`, or an ID not of the form `BR-[###]` |
+| RL-2 | error | A rule ID is used twice in the orgModel |
+| RL-3 | error | An `applies_to` target does not resolve in the rule's model |
+| RL-4 | error | A rule has no source, or a source lacks its type's fields |
+| RL-5 | error | A statement contains a requirement ID, a project ID or a link |
+| RL-6 | warning | A rule applies to nothing yet |
+| RL-7 | warning | The same statement, ignoring case and spaces, is in two models |
+| RL-8 | error | A use-case script or API error cites a rule that does not exist, is retired, or is not in the citing model or an ancestor |
+| RL-9 | warning | A `domain-model.md` whose `## Business Rules` section lists rules instead of the pointer, or whose pointer names IDs its `rules.json` does not have |
+| RL-10 | warning | A link from an orgModel document into a project's `artifacts/` outside a trace place (Section 3.6) |
+
+An `[UNRESOLVED` marker in a rule or a citation is `clarification-needed`.
+
+### 3.6 Trace References and the Context Rule
+
+The orgModel is meant to be enough for an agent to work from. Its references to the sources it was built from are **trace references**: they let someone check where something came from, and the model must make sense without following them. Trace places are:
+
+- a rule's `sources` (Section 3.5);
+- a `**Source Requirements**:`, `**Source Analysis**:` or `**See also**:` line, and a `## Requirements Source` section in `main.md`;
+- a short label such as a project and decision ID after a statement that already says what it means.
+
+RL-5 keeps project IDs and links out of rule statements, and RL-10 reports links into a project's `artifacts/` from anywhere else. Whether a sentence still makes sense without its reference is for people to judge.
+
+Agents are told this **context rule** wherever they start working with the models (the workflow orchestrator, the navigation skills, and the orgModel's own `README.md`):
+
+> Work from the orgModel: its documents, including each model's `rules.md`, are meant to be enough. Source references (rule sources, Source Requirements lines, Requirements Source sections, links into `OrgDocument/projects/`) are for tracing only. Open a project's source materials or analysis only when the task is to trace something, or the user allows it.
+
 ## 4. Alignment Validation and the Modeling Round
 
 ### 4.1 Round Definition
@@ -287,7 +379,8 @@ Every round, on completion, produces an **Alignment Report**, written to that pr
       "use_case_model": "content hash of use-case-model.json and its script files, or null if absent",
       "ui_model": "content hash of ui-model.json, or null if absent",
       "api_model": "content hash of api-model.json, or null if absent",
-      "collaboration_model": "content hash of collaboration.md, or null if absent"
+      "collaboration_model": "content hash of collaboration.md, or null if absent",
+      "rules_model": "content hash of rules.json, or null if absent"
     }
   },
   "status": "PASS | NEEDS_CLARIFICATION | INVALID_INPUT",
@@ -298,7 +391,7 @@ Every round, on completion, produces an **Alignment Report**, written to that pr
       "reference_a": "the reference (Section 1) found in one model",
       "reference_b": "the conflicting or unresolved reference found in another model, or null if reference_a simply fails to resolve",
       "description": "string",
-      "affected_models": ["domain | process | use-case | ui | api | collaboration, ..."]
+      "affected_models": ["domain | process | use-case | ui | api | collaboration | rules, ..."]
     }
   ],
   "clarification_questions": ["string, ... (one per clarification-needed finding; empty otherwise)"],
@@ -312,7 +405,7 @@ Alongside the round reports, the validator maintains `artifacts/Analysis/alignme
 
 ### 4.3 Status Semantics
 
-- **`PASS`**: every entity and system-boundary reference across the applicable model set for this round's scope resolves consistently — same `(scope, entity_id)` pairs mean the same thing everywhere they're referenced, every `boundary_type` in scope is explicitly declared (never `unknown` left unresolved), no UIModelEntry references a non-software or unknown boundary, and every API model agrees with its boundary's actors, use cases, entities and collaboration messages (Section 3.4).
+- **`PASS`**: every entity and system-boundary reference across the applicable model set for this round's scope resolves consistently — same `(scope, entity_id)` pairs mean the same thing everywhere they're referenced, every `boundary_type` in scope is explicitly declared (never `unknown` left unresolved), no UIModelEntry references a non-software or unknown boundary, every API model agrees with its boundary's actors, use cases, entities and collaboration messages (Section 3.4), and every rule and rule citation in scope passes the error checks of Section 3.5.
 - **`NEEDS_CLARIFICATION`**: at least one finding exists that is genuinely ambiguous (e.g., an entity-name collision across boundaries without an established scoping relationship, a boundary with `unknown` type that a use case or UI model depends on). The round **cannot** be reported as aligned. Clarification questions are specific and reference the actual conflicting items (same discipline already used by `edps-screen-discussfeedback`'s `[REVIEW NEEDED]` convention and the price-book-test pipeline run's handling of genuinely ambiguous fields — do not invent a plausible-sounding resolution).
 - **`INVALID_INPUT`**: a reference fails to resolve to its `defined_in` target at all (e.g., points to a `domain-model.md` that doesn't contain that entity), or a required model is missing entirely for a boundary in scope. This is reported, not silently treated as "not applicable" (per the Implementation Analysis's explicit instruction: "Missing applicable models are reported rather than silently marked not applicable").
 
@@ -338,6 +431,8 @@ Alongside the round reports, the validator maintains `artifacts/Analysis/alignme
 │   └── UC-001.md                   ← Section 3.2, one file per use case
 ├── api-model.md                    ← API model for people, written from api-model.json (Section 3.4); only where Section 2.3 requires one
 ├── api-model.json                  ← API model the validator reads
+├── rules.md                        ← the model's rules for people, written from rules.json (Section 3.5); in any model folder that has rules, process roots included
+├── rules.json                      ← the model's rules the checks read
 ├── ui-model.md                     ← existing per D-02 (T03, PRJ-06); NOW machine-generated by edps-ui-generatemodel (T03 of PRJ-07) where boundary_type is software, instead of manually authored
 └── ui-model.json                   ← existing per D-02
 
@@ -357,6 +452,10 @@ A `UIModelEntry`'s `domain_entity_refs` (existing field, D-02) must, under this 
 ### 6.1 Compatibility Notes for `edps-api-generatemodel`
 
 The API model is additive. It changes nothing in the use-case, UI, domain or collaboration models, and a boundary that needs no API model (Section 2.3) is checked exactly as before. `edps-api-generatemodel` produces only compliant models; `edps-model-validatealignment` checks them. The two rounds' `source_model_versions` entries for the API model and the collaboration diagram are optional, so a report written before version 1.3.0 still loads.
+
+### 6.2 Compatibility Notes for Rules
+
+Rules are additive. A model with no `rules.json` is checked exactly as before. Citations are optional: an inline `*(Rule: …)*` marker in a use-case script, an optional `rule_ref` on an API error and an optional line under a lifecycle; no existing field changes. The domain model keeps its `## Business Rules` heading, so tools that find sections by it still work. The round report's `rules_model` entry is optional, so a report written before version 1.4.0 still loads.
 
 ## 7. Compatibility Notes for the Six Existing Screen Skills (S33–S38)
 
@@ -390,4 +489,9 @@ Each fixture folder contains the boundary tree for its scenario as real files (`
 - **API model**: the operations a software boundary offers to the other systems that use it, each traced to its callers, use cases, entities and the collaboration message it answers. See Sections 2.3 and 3.4.
 - **Operation**: one entry of an API model, answering one collaboration message from an automated actor. See Section 3.4.
 - **Entry participant**: the `boundary` participant inside a boundary's box that receives the outside actors' messages. See Section 3.4.
+- **Rule**: a business rule or constraint, stated once in the model it governs, with its kind, strength, targets and trace-only sources. See Section 3.5.
+- **Rule home**: the lowest model whose own content a rule governs; the rule governs that model and every model below it. See Section 3.5.
+- **Rule citation**: a reference to a rule by its ID from a use-case script, an API error or a lifecycle transition. See Section 3.5.
+- **Trace reference**: a reference to a source the orgModel was built from, kept for tracing only. See Section 3.6.
+- **Context rule**: the instruction that agents work from the orgModel and open project sources only for tracing or with the user's leave. See Section 3.6.
 - **Use case** (confirmed terminology, per `requirements.md`'s Confirmed Decisions): a named actor–boundary interaction with a goal, documented via a linked script. See Section 3.

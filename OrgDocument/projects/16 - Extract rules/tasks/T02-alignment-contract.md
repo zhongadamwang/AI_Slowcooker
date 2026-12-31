@@ -4,7 +4,7 @@
 **Phase**: Phase 2 - Rules Format and Skill  
 **Priority**: P0-Critical  
 **Estimated Effort**: 1.08 person-days (PERT; calibrated 0.2–0.5 h)  
-**Status**: Not Started  
+**Status**: Complete  
 **Assigned**: Developer  
 **Created**: 2026-12-30  
 **Last Updated**: 2026-12-30
@@ -28,8 +28,8 @@ Covers R-003, R-004, R-017, R-019 (goals SC-001, SC-003).
 
 ## Acceptance Criteria
 
-- [ ] The contract describes every rule the design names
-- [ ] Existing fixtures still pass unchanged
+- [x] The contract describes every rule the design names
+- [x] Existing fixtures still pass unchanged
 
 ## Dependencies
 

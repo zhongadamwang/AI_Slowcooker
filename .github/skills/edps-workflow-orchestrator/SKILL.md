@@ -1,6 +1,6 @@
 ---
 name: edps-workflow-orchestrator
-description: Run an EDPS workflow end to end across sessions - choose the standard, rapid, or compliance archetype, resolve which skills are available or blocked from the skill catalogue's prerequisites, run each skill's completion gate before marking it complete, track modeling rounds and their alignment status, and keep progress in project-state.json so work resumes where it stopped. Holds the Skill Catalogue (skill IDs S00-S46 and prerequisites). Use when the user wants to start, continue, or resume a full EDPS project workflow, asks for progress or the next step across a project, wants a skill skipped or marked complete, or needs the prerequisite order of skills.
+description: Run an EDPS workflow end to end across sessions - choose the standard, rapid, or compliance archetype, resolve which skills are available or blocked from the skill catalogue's prerequisites, run each skill's completion gate before marking it complete, track modeling rounds and their alignment status, and keep progress in project-state.json so work resumes where it stopped. Holds the Skill Catalogue (skill IDs S00-S47 and prerequisites). Use when the user wants to start, continue, or resume a full EDPS project workflow, asks for progress or the next step across a project, wants a skill skipped or marked complete, or needs the prerequisite order of skills.
 license: MIT
 metadata:
   version: 2.4.0
@@ -9,7 +9,7 @@ metadata:
 
 # EDPS Workflow Orchestrator
 
-The central coordination hub for end-to-end EDPS methodology execution. Sits above `edps-skill-navigator` to provide workflow lifecycle management, prerequisite enforcement, and persistent project state across every EDPS skill in the catalogue below (skill IDs S00–S46).
+The central coordination hub for end-to-end EDPS methodology execution. Sits above `edps-skill-navigator` to provide workflow lifecycle management, prerequisite enforcement, and persistent project state across every EDPS skill in the catalogue below (skill IDs S00–S47).
 
 ## Intent
 
@@ -93,6 +93,7 @@ Every EDPS skill is registered below with its skill ID, category, and prerequisi
 | S44 | `edps-model-navigation` | Visualization | S10, S42, S43 *(builds both pages per model level; a utility run on demand, not part of an archetype workflow)* |
 | S45 | `edps-entity-lifecycle` | Domain | S10 *(hierarchy metadata and index; reads and checks entity lifecycles in the domain models; a utility run on demand, not part of an archetype workflow)* |
 | S46 | `edps-api-generatemodel` | Design & Visualization | S32 *(software boundary with an automated actor only)* |
+| S47 | `edps-rules-extract` | Domain | S06 *(proposes rules for the owner to accept; S26 applies them)* |
 
 > **Note**: `skill-creator` (S41, meta, create-only) and `edps-migration-tools` (deprecated, use `edps-hierarchy-management --op migrate`) are catalogued but excluded from archetype workflows by default. Include them explicitly with the `--include-deprecated` flag. `edps-requirements-sanitize` (S00) is an optional pre-step; it is included automatically when the orchestrator detects that the source document is not already a clean business requirements document.
 >

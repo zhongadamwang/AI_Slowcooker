@@ -4,7 +4,7 @@
 **Phase**: Phase 2 - Rules Format and Skill  
 **Priority**: P0-Critical  
 **Estimated Effort**: 1.67 person-days (PERT; calibrated 0.3–0.8 h)  
-**Status**: Not Started  
+**Status**: Complete  
 **Assigned**: Developer  
 **Created**: 2026-12-30  
 **Last Updated**: 2026-12-30
@@ -28,9 +28,9 @@ Covers R-004, R-006, R-008, R-010, R-023 (goals SC-001, SC-002).
 
 ## Acceptance Criteria
 
-- [ ] The script accepts the designed rules and rejects broken ones in tests
-- [ ] rules.md is regenerated identically from the JSON
-- [ ] Description within the 1,024-character cap
+- [x] The script accepts the designed rules and rejects broken ones in tests
+- [x] rules.md is regenerated identically from the JSON
+- [x] Description within the 1,024-character cap
 
 ## Dependencies
 

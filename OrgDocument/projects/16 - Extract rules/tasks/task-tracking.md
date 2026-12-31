@@ -3,18 +3,18 @@
 **Project**: 16 - Extract rules
 **Last Updated**: 2026-12-30
 **Total Tasks**: 14
-**Completed**: 0
+**Completed**: 3
 **In Progress**: 0
-**Not Started**: 14
+**Not Started**: 11
 **Blocked**: 0
 
 ## Task List
 
 | Task | Title | Phase | Priority | Status | Depends On |
 |---|---|---|---|---|---|
-| [T01](T01-rules-design.md) | Design the rules format and its checks | 1 | P0 | Not Started | — |
-| [T02](T02-alignment-contract.md) | Add rules to the alignment contract | 2 | P0 | Not Started | T01 |
-| [T03](T03-rules-skill.md) | Create the rules extraction skill | 2 | P0 | Not Started | T02 |
+| [T01](T01-rules-design.md) | Design the rules format and its checks | 1 | P0 | Complete | — |
+| [T02](T02-alignment-contract.md) | Add rules to the alignment contract | 2 | P0 | Complete | T01 |
+| [T03](T03-rules-skill.md) | Create the rules extraction skill | 2 | P0 | Complete | T02 |
 | [T04](T04-orgmodel-apply.md) | Apply accepted rules with edps-orgmodel-update | 2 | P0 | Not Started | T03 |
 | [T05](T05-check-rules.md) | Check rules in the alignment round | 3 | P0 | Not Started | T02 |
 | [T06](T06-cite-rules.md) | Cite rules from use-case scripts and API errors | 3 | P0 | Not Started | T05 |
@@ -30,10 +30,11 @@
 ## Progress Against Schedule
 Schedule set 2026-12-30 ([schedule](../artifacts/Analysis/project-schedule.md)), calendar uncommitted: 20.14 working days for one person on the PERT estimates, plus a 2.49-day buffer. At the recorded pace of PRJ-12 to PRJ-15, about 3–9 hours.
 
-No task done yet.
-
 | Date | Task | Estimate (person-days) | Actual |
 |---|---|---|---|
+| 2026-12-30 | T01 | 1.62 | about 30 minutes, plus the owner's review |
+| 2026-12-30 | T02 | 1.08 | about 10 minutes |
+| 2026-12-30 | T03 | 1.67 | about 30 minutes, including the starter gate and catalogue row |
 
 ## Blockers
 - None

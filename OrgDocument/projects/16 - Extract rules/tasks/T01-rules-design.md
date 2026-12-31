@@ -4,7 +4,7 @@
 **Phase**: Phase 1 - Design  
 **Priority**: P0-Critical  
 **Estimated Effort**: 1.62 person-days (PERT; calibrated 0.2–0.7 h)  
-**Status**: Not Started  
+**Status**: Complete  
 **Assigned**: Developer  
 **Created**: 2026-12-30  
 **Last Updated**: 2026-12-30
@@ -32,9 +32,9 @@ Covers R-001, R-002, R-003, R-004, R-005, R-007, R-018, R-019, R-024 (goals SC-0
 
 ## Acceptance Criteria
 
-- [ ] A design note in artifacts/Design covers each item above
-- [ ] One model's existing rules rewritten in the new format pass the designed checks by hand
-- [ ] The owner approves the design
+- [x] A design note in artifacts/Design covers each item above
+- [x] One model's existing rules rewritten in the new format pass the designed checks by hand
+- [x] The owner approves the design
 
 ## Dependencies
 
